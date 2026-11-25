@@ -1,0 +1,67 @@
+name: Set up the project for Edict
+description: >-
+  Prepares the checkout of this repository for the Edict routine: the JDK and tools that the Kotlin import and the agents' 
+  commands use, the Gradle, Kotlin/Native and IDE project caches, the nightly Qodana CLI, and qodana.yml configuration file
+inputs:
+  extraction-source:
+    description: The GitHub repository, as owner/name, whose pull requests Signals are extracted from.
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: 17
+    - name: Install tools
+      shell: bash
+      # Gradle finds the JDK 17 toolchain of the Kotlin build through JDK_17_0; the agents' commands use ripgrep.
+      run: |
+        echo "JDK_17_0=$JAVA_HOME" >> "$GITHUB_ENV"
+        command -v rg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ripgrep >/dev/null; }
+    - name: Restore the Kotlin caches
+      # The IDE imports Kotlin with Gradle on its first inspection call. The cache keeps what that import downloads and
+      # the project files it generates in .idea, all of which Kotlin's .gitignore ignores, so the files Kotlin commits
+      # there stay as checked out. The key follows the build's dependencies; a new key starts from the latest cache.
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.gradle/caches
+          ~/.gradle/wrapper
+          ~/.gradle/jdks
+          ~/.konan
+          .idea/gradle.xml
+          .idea/modules.xml
+          .idea/modules
+          .idea/libraries
+          .idea/compiler.xml
+          .idea/misc.xml
+          .idea/jarRepositories.xml
+          .idea/workspace.xml
+        key: kotlin-${{ runner.os }}-${{ hashFiles('gradle.properties', 'kotlin-native/gradle.properties', 'gradle/libs.versions.toml', 'gradle/verification-metadata.xml', 'gradle/wrapper/gradle-wrapper.properties') }}
+        restore-keys: kotlin-${{ runner.os }}-
+    - name: Install the nightly Qodana CLI
+      # The nightly of the main branch has the highest version among the -nightly releases; its IDE is downloaded by
+      # 'qodana edict mcp start --ide-linter'.
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -o pipefail
+        tag=$(gh release list -R JetBrains/qodana-cli --exclude-drafts --limit 50 --json tagName --jq '.[].tagName' |
+          grep -E '^v[0-9.]+-nightly$' | sort -V | tail -1)
+        cd "$RUNNER_TEMP"
+        gh release download "$tag" -R JetBrains/qodana-cli -p qodana_linux_x86_64.tar.gz -p checksums.txt --clobber
+        sha256sum --check --ignore-missing checksums.txt
+        mkdir -p ~/.local/bin
+        tar -xzf qodana_linux_x86_64.tar.gz -C ~/.local/bin qodana
+        echo ~/.local/bin >> "$GITHUB_PATH"
+        echo "Qodana CLI $tag"
+    - name: Select the extraction source
+      shell: bash
+      env:
+        EXTRACTION_SOURCE: ${{ inputs.extraction-source }}
+      # Only extraction reads edict.ci.url: feedback answers come from the pull requests their records name.
+      run: |
+        sed -i "/^  ci:\$/{n;s|^    url: .*|    url: https://github.com/$EXTRACTION_SOURCE|}" qodana.yaml
+        grep -A1 '^  ci:$' qodana.yaml | grep -qx "    url: https://github.com/$EXTRACTION_SOURCE"

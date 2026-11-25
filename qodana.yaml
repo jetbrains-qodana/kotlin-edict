@@ -1,0 +1,17 @@
+version: "1.0"
+# The linter of Qodana scans; Edict starts its IDE from the workflow's --ide-linter, which does not read this.
+linter: qodana-jvm
+
+exclude:
+  - name: All
+    paths:
+      - log
+
+edict:
+  calculatePrice: true
+  ci:
+    url: https://github.com/JetBrains/kotlin
+  promotion:
+    url: https://github.com/jetbrains-qodana/kotlin-edict
+    reviewer: avafanasiev
+    targetBranch: main

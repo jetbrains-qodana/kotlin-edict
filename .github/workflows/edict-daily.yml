@@ -1,0 +1,83 @@
+# Runs the daily Edict routine on main and opens promotion PRs here.
+name: Daily Edict routine
+
+on:
+  workflow_dispatch:
+    inputs:
+      extraction-source:
+        description: >-
+          Temporary choice option to showcase both extraction modes: from regular pull requests and from comments added by the edict
+        type: choice
+        options:
+          - JetBrains/kotlin
+          - jetbrains-qodana/kotlin-edict
+        default: JetBrains/kotlin
+      prompt:
+        description: The request to the Edict manager, such as "run generation only".
+        type: string
+        default: run daily edict routine
+
+concurrency:
+  group: edict-daily
+  cancel-in-progress: false
+
+# The job token pushes the Edict state and opens promotion pull requests.
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  routine:
+    runs-on: ubuntu-latest-4-cores-x64
+    # The longest a job on a GitHub-hosted runner may run.
+    timeout-minutes: 360
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      # The feed of the nightly IDE builds: the nightly CLI, stamped 2027.1-nightly, takes the latest 2027.1 nightly of
+      # --ide-linter from <feed>/qodana-jvm.releases.json.
+      QD_PRODUCT_INTERNAL_FEED: https://download.jetbrains.com/qodana/nightly/2027.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: ./.github/actions/setup-project
+        with:
+          extraction-source: ${{ inputs.extraction-source }}
+      - uses: ./.github/actions/setup-codex
+        with:
+          central-client-id: ${{ secrets.CENTRAL_CLIENT_ID }}
+          central-client-secret: ${{ secrets.CENTRAL_CLIENT_SECRET }}
+      - name: Start Edict
+        # The IDE's default heap is 70% of the runner's 16 GiB, which leaves too little for the Gradle daemon of the
+        # import (up to 6 GiB in Kotlin's gradle.properties) and the agents.
+        run: |
+          qodana edict install
+          qodana edict mcp start --ide-linter qodana-jvm --ide-property=-Xmx8g
+      - name: Run the daily Edict routine
+        env:
+          # Through the environment, so the shell does not interpret the text.
+          PROMPT: ${{ inputs.prompt }}
+        run: codex exec --dangerously-bypass-hook-trust --skip-git-repo-check "$PROMPT"
+      - name: Stop Edict
+        if: always()
+        # The Gradle and Kotlin daemons would keep writing to the caches while they are saved.
+        run: |
+          qodana edict mcp stop
+          pkill -f GradleDaemon || true
+          pkill -f KotlinCompileDaemon || true
+      - name: Push the Edict state
+        if: ${{ !cancelled() }}
+        run: qodana edict state push
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: edict-${{ github.run_id }}
+          path: |
+            log
+            ~/.cache/JetBrains/Qodana/edict/servers
+            ~/.codex/sessions
+            ~/.jetbrains-central/logs
+          if-no-files-found: warn

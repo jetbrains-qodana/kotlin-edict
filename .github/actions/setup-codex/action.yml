@@ -1,0 +1,58 @@
+name: Set up Codex
+description: >-
+  Installs Codex and configures LLM provider (JB Central). Also adds current project to trusted, as this is required for the Edict.
+inputs:
+  central-client-id:
+    description: The client ID of the JetBrains Central service account.
+    required: true
+  central-client-secret:
+    description: The client secret of the JetBrains Central service account.
+    required: true
+  model:
+    description: The model Codex runs.
+    default: gpt-6.2-sol
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - name: Install Codex
+      shell: bash
+      env:
+        MODEL: ${{ inputs.model }}
+      # Codex sandboxes its commands with bubblewrap, which needs the unprivileged user namespaces that Ubuntu's
+      # AppArmor restricts by default.
+      run: |
+        sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0
+        npm install --global @openai/codex@0.155.1
+        mkdir -p ~/.codex
+        cat > ~/.codex/config.toml <<EOF
+        model = "$MODEL"
+
+        [projects."$(pwd -P)"]
+        trust_level = "trusted"
+        EOF
+    - name: Route Codex through JetBrains Central
+      shell: bash
+      env:
+        CENTRAL_CLIENT_ID: ${{ inputs.central-client-id }}
+        CENTRAL_CLIENT_SECRET: ${{ inputs.central-client-secret }}
+      # Central keeps its tokens in the Secret Service keyring, so a session bus with an unlocked keyring serves it for the
+      # rest of the job. 'central add codex' adds its model provider to ~/.codex/config.toml.
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y -qq gnome-keyring >/dev/null
+        bus=$(dbus-daemon --session --fork --print-address)
+        export DBUS_SESSION_BUS_ADDRESS=$bus
+        echo "DBUS_SESSION_BUS_ADDRESS=$bus" >> "$GITHUB_ENV"
+        printf edict | gnome-keyring-daemon --unlock --components=secrets >/dev/null
+        curl -fsSL https://central-cli.labs.jb.gg/install.sh | bash -s 2.8.1
+        echo ~/.local/bin >> "$GITHUB_PATH"
+        export PATH=~/.local/bin:$PATH
+        central config set release-track 2.8.1
+        central config set google-analytics off
+        central login --clientId "$CENTRAL_CLIENT_ID" --secret "$CENTRAL_CLIENT_SECRET"
+        central add codex
+        central proxy start
+        central status
