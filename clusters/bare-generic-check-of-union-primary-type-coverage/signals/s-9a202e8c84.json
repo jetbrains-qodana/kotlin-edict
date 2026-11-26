@@ -1,0 +1,30 @@
+{
+    "id": "s-9a202e8c84",
+    "idempotencyKey": "pr-9998-9abac15c6e869665|0|NEGATIVE|compiler/testData/diagnostics/tests/richErrors/bareUnionType.kt|481fe8047bb5f17a6d9c84289840c0bba037fa7f|10:10",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/richErrors/bareUnionType.kt",
+        "revision": "481fe8047bb5f17a6d9c84289840c0bba037fa7f",
+        "expectedRanges": [
+            {
+                "start": 10,
+                "end": 10
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9998,
+        "title": "Union Types Type Operators",
+        "discussionMessages": [
+            "`x is I` actually might make sense, too."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/tests/richErrors/bareUnionType.kt\n+++ b/compiler/testData/diagnostics/tests/richErrors/bareUnionType.kt\n@@ -7,6 +7,7 @@\n }\n \n fun unionToPrimary(x: I<String> | E1) {\n+    val _ = x is I\n     if (x is J) {\n         x.foo()\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9998#discussion_r4631680337"
+    },
+    "label": "NEGATIVE",
+    "description": "The diagnostic test exercises a bare generic interface check against a union whose primary type is that same interface, alongside the existing subtype check.",
+    "provenance": {
+        "workItemId": "pr-9998-9abac15c6e869665",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-60487f2278",
+    "idempotencyKey": "pr-9570-56d7f6f2830c2565|0|POSITIVE|compiler/tests-common-new/testFixtures/org/jetbrains/kotlin/test/klib/CustomKlibCompilerException.kt|b5fe9fe7bbceea1f64bd63691b0dc48f91b12a7c|24:28",
+    "fileRevision": {
+        "path": "compiler/tests-common-new/testFixtures/org/jetbrains/kotlin/test/klib/CustomKlibCompilerException.kt",
+        "revision": "b5fe9fe7bbceea1f64bd63691b0dc48f91b12a7c",
+        "expectedRanges": [
+            {
+                "start": 24,
+                "end": 28
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9570,
+        "title": "[Tests][Native] Log the compiler call for Native.Binary artifact",
+        "discussionMessages": [
+            "Drop this comment",
+            "done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/tests-common-new/testFixtures/org/jetbrains/kotlin/test/klib/CustomKlibCompilerException.kt\n+++ b/compiler/tests-common-new/testFixtures/org/jetbrains/kotlin/test/klib/CustomKlibCompilerException.kt\n@@ -8,7 +8,7 @@\n import org.jetbrains.kotlin.cli.common.ExitCode\n \n /**\n- * Thrown when a compiler call made by a test through the command-line interface fails, to abort further execution of the test.\n+ * A test runs the compiler through its command line, and the compiler fails. This exception stops the test.\n  *\n  * @property compilerOutput The raw output of the compiler. [CustomKlibCompilerFirstStageTestSuppressor] matches it against the expected\n  *   kinds of errors.\n@@ -20,12 +20,5 @@\n     val compilerOutput: String,\n     val compilerCallLog: String? = null,\n ) : Exception(\"Compilation failed with exit code $exitCode\\n${compilerCallLog ?: compilerOutput}\") {\n-    /**\n-     * Returns the same text as [Throwable.toString], not the one that a data class generates. A stack trace starts with this text,\n-     * and with [compilerCallLog] set, the generated one would print the compiler output twice: as [compilerOutput], and as a part\n-     * of [compilerCallLog].\n-     *\n-     * The text is spelled out, because a call of `super.toString()` is reported as deprecated here.\n-     */\n     override fun toString(): String = \"${javaClass.name}: $message\"\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9570#discussion_r4612040027"
+    },
+    "label": "POSITIVE",
+    "description": "The one-line exception string override carries a lengthy KDoc about default rendering, duplicate compiler output, and why it does not call the superclass implementation.",
+    "provenance": {
+        "workItemId": "pr-9570-56d7f6f2830c2565",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

@@ -80,14 +80,6 @@
         "precision": 0.9838709677419355
     },
     {
-        "clusterId": "public-visibility-on-internal-implementation-types",
-        "digest": "adda9fa76d8bc95bd9aa3173cd7a51ccb44f8cc9f7299b82b907af8e7caa5a9b",
-        "path": "inspections/public-visibility-on-internal-implementation-types.inspection.kts",
-        "inspectionName": "Public type with implementation naming",
-        "inspectionDescription": "<html>\n<body>\n    <p>Reports a public top-level Kotlin type whose name or package identifies it as an implementation detail.\n    An <code>Impl</code> type name is an explicit naming convention. An <code>impl</code> or <code>internal</code>\n    package segment is a convention for implementation classes and objects. A package name alone is not used to\n    flag interfaces, abstract or sealed classes, enums, annotation classes, or type aliases.</p>\n    <p>Check whether the type is intended to be public. Consider <code>internal</code> if it is not part of a\n    public contract. The inspection does not determine whether other files use the type.</p>\n</body>\n</html>",
-        "precision": 1.0
-    },
-    {
         "clusterId": "syntax-id-declarations-in-overly-general-package",
         "digest": "b69b5d975f553c5ef4dced362ecdc14cca07490a97f8cdbe408604b8df62e198",
         "path": "inspections/syntax-id-declarations-in-overly-general-package.inspection.kts",
@@ -101,6 +93,14 @@
         "path": "inspections/syntax-id-holder-missing-kotlin-prefix.inspection.kts",
         "inspectionName": "Kotlin syntax token ID holder lacks the full Kotlin prefix",
         "inspectionDescription": "<html>\n<body>\n    Reports objects in the <code>org.jetbrains.kotlin</code> package namespace that store syntax token IDs\n    but whose names do not start with the full <code>Kotlin</code> prefix. The full language name distinguishes shared syntax-model\n    infrastructure from generic platform concepts and from PSI declarations conventionally\n    prefixed with <code>Kt</code>.\n</body>\n</html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "todo-missing-concrete-issue-reference",
+        "digest": "760996a35df8f78725c4a220c0473f38be69cf14a6d0177dfb5d9d9e127ee773",
+        "path": "inspections/todo-missing-concrete-issue-reference.inspection.kts",
+        "inspectionName": "TODO without a concrete issue reference",
+        "inspectionDescription": "<html>\n<body>\nReports Kotlin TODO comments that do not contain a concrete Kotlin issue reference in the form\n<code>KT-&lt;digits&gt;</code>. Keeping the tracking issue in the TODO comment makes the intended follow-up\ntraceable; placeholders and references in separate nearby comments do not provide that link.\n</body>\n</html>",
         "precision": 1.0
     },
     {

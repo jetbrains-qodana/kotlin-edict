@@ -1,0 +1,35 @@
+{
+    "id": "s-18714ca8fc",
+    "idempotencyKey": "pr-9984-59a30ff9fa384a4c|1|NEGATIVE|compiler/frontend.common/src/org/jetbrains/kotlin/resolve/KotlinModifierHelpers.kt|d95618270a1338b12f53c833e2706fcd3dba5be0|28:28,34:34",
+    "fileRevision": {
+        "path": "compiler/frontend.common/src/org/jetbrains/kotlin/resolve/KotlinModifierHelpers.kt",
+        "revision": "d95618270a1338b12f53c833e2706fcd3dba5be0",
+        "expectedRanges": [
+            {
+                "start": 28,
+                "end": 28
+            },
+            {
+                "start": 34,
+                "end": 34
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9984,
+        "title": "Parse tree agnostic modifier checkers",
+        "discussionMessages": [
+            "Please add imports for all specific tokens to keep the diff much smaller.",
+            "Fixed in https://github.com/JetBrains/kotlin/pull/9984/changes/4af37ddaae2ea086773859249437c120fe5155a7 (the previous commit is replaced)"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/psi/psi-frontend-utils/src/org/jetbrains/kotlin/resolve/ModifierCheckerHelpers.kt\n+++ b/compiler/frontend.common/src/org/jetbrains/kotlin/resolve/KotlinModifierHelpers.kt\n@@ -8,11 +8,48 @@\n import org.jetbrains.kotlin.config.LanguageFeature\n import org.jetbrains.kotlin.config.LanguageVersionSettings\n import org.jetbrains.kotlin.descriptors.annotations.KotlinTarget\n-import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.ABSTRACT_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.ACTUAL_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.ANNOTATION_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.COMPANION_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.CONST_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.CROSSINLINE_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.DATA_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.ENUM_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.ERROR_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.EXPECT_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.EXTERNAL_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.FINAL_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.FUN_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.INFIX_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.INLINE_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.INNER_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.INTERNAL_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.IN_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.LATEINIT_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.NOINLINE_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.OBJECT_KEYWORD\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.OPEN_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.OPERATOR_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.OUT_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.OVERRIDE_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.PRIVATE_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.PROTECTED_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.PUBLIC_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.REIFIED_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.SEALED_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.SUSPEND_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.TAILREC_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.VALUE_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.VARARG_MODIFIER\n import org.jetbrains.kotlin.syntax.SyntaxId\n import org.jetbrains.kotlin.syntax.SyntaxIdSet\n import java.util.*\n \n+// `Compatibility` and `TargetAllowedPredicate` are declared here rather than in `psi-frontend-utils`\n+// to be shared by the parse-tree-agnostic `KotlinModifierHelpers` and the PSI-based API in `ModifierCheckerHelpers.kt`.\n+// Their FQNs are kept, so moving them from `psi-frontend-utils` is binary compatible.\n+\n enum class Compatibility {\n     // modifier pair is compatible: ok (default)\n     COMPATIBLE,\n@@ -56,7 +128,0 @@\n-private fun buildCompatibilityMap(): Map<Pair<SyntaxId, SyntaxId>, Compatibility> {\n-    val result = hashMapOf<Pair<SyntaxId, SyntaxId>, Compatibility>()\n-    // Variance: in + out are incompatible\n-    result += incompatibilityRegister(KotlinSyntaxTokenIds.IN_MODIFIER, KotlinSyntaxTokenIds.OUT_MODIFIER)\n-    // Visibilities: incompatible\n-    result += incompatibilityRegister(\n-        KotlinSyntaxTokenIds.PRIVATE_MODIFIER,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9984#discussion_r4626585445"
+    },
+    "label": "NEGATIVE",
+    "description": "The modifier helpers import the individual syntax token constants, allowing the compatibility rules to reference them without repeating the token-container qualifier.",
+    "provenance": {
+        "workItemId": "pr-9984-59a30ff9fa384a4c",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

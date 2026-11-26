@@ -1,0 +1,31 @@
+{
+    "id": "s-4d7661e097",
+    "idempotencyKey": "pr-9280-2764a0a9359c2ed6|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testData/elementFields/types/javaArrayTypes.types.txt|af58415a0ab862f95950382ee55788c21cfae2d5|2:5",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testData/elementFields/types/javaArrayTypes.types.txt",
+        "revision": "af58415a0ab862f95950382ee55788c21cfae2d5",
+        "expectedRanges": [
+            {
+                "start": 2,
+                "end": 5
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9280,
+        "title": "[KDM]  KT-90194 Implement Kotlin documentation model generation ",
+        "discussionMessages": [
+            "Nice!\n\nLast two things to fix, and we are good to go:\n- add missing test data for `types` tests.\n- use assumptions to skip tests that rely on the native stdlib, so they will not fail if `kotlin.native.enabled=true` is not set.",
+            "dangling file - should be removed"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testData/elementFields/types/javaArrayTypes.types.txt\n+++ /dev/null\n@@ -1,115 +0,0 @@\n-fragment main\n-fun varargs(values: Array<String>): Unit [example/JavaTypes/varargs/#java.lang.String.../PointingToDeclaration/].valueParameters[0].type:\n-KdClassLikeType {\n-  annotations = []\n-  classLikeId = \"kotlin/Array///PointingToDeclaration/\"\n-  isEnhancedNullability = false\n-  isMarkedNullable = false\n-  qualifiers = [\n-    KdClassTypeQualifier {\n-      name = \"Array\"\n-      typeArguments = [\n-        Invariant {\n-          type = KdClassLikeType {\n-            annotations = []\n-            classLikeId = \"java.lang/String///PointingToDeclaration/\"\n-            isEnhancedNullability = false\n-            isMarkedNullable = false\n-            qualifiers = [\n-              KdClassTypeQualifier {\n-                name = \"String\"\n-                typeArguments = []\n-              }\n-            ]\n-          }\n-        }\n-      ]\n-    }\n-  ]\n-}\n-fun varargs(values: Array<String>): Unit [example/JavaTypes/varargs/#java.lang.String.../PointingToDeclaration/].returnType:\n-KdClassLikeType {\n-  annotations = []\n-  classLikeId = \"kotlin/Unit///PointingToDeclaration/\"\n-  isEnhancedNullability = false\n-  isMarkedNullable = false\n-  qualifiers = [\n-    KdClassTypeQualifier {\n-      name = \"Unit\"\n-      typeArguments = []\n-    }\n-  ]\n-}\n-\n-var primitiveArray: Array<int> [example/JavaTypes/primitiveArray/#/PointingToDeclaration/].type:\n-KdClassLikeType {\n-  annotations = []\n-  classLikeId = \"kotlin/Array///PointingToDeclaration/\"\n-  isEnhancedNullability = false\n-  isMarkedNullable = false\n-  qualifiers = [\n-    KdClassTypeQualifier {\n-      name = \"Array\"\n-      typeArguments = [\n-        Invariant {\n-          type = KdClassLikeType {\n-            annotations = []\n-            classLikeId = \"kotlin/Int///PointingToDeclaration/\"\n-            isEnhancedNullability = false\n-            isMarkedNullable = false\n-            qualifiers = [\n-              KdClassTypeQualifier {\n-                name = \"int\"\n-                typeArguments = []\n-              }\n-            ]\n-          }\n-        }\n-      ]\n-    }\n-  ]\n-}\n-\n-var referenceArray: Array<Array<String>> [example/JavaTypes/referenceArray/#/PointingToDeclaration/].type:\n-KdClassLikeType {\n-  annotations = []\n-  classLikeId = \"kotlin/Array///PointingToDeclaration/\"\n-  isEnhancedNullability = false\n-  isMarkedNullable = false\n-  qualifiers = [\n-    KdClassTypeQualifier {\n-      name = \"Array\"\n-      typeArguments = [\n-        Invariant {\n-          type = KdClassLikeType {\n-            annotations = []\n-            classLikeId = \"kotlin/Array///PointingToDeclaration/\"\n-            isEnhancedNullability = false\n-            isMarkedNullable = false\n-            qualifiers = [\n-              KdClassTypeQualifier {\n-                name = \"Array\"\n-                typeArguments = [\n-                  Invariant {\n-                    type = KdClassLikeType {\n-                      annotations = []\n-                      classLikeId = \"java.lang/String///PointingToDeclaration/\"\n-                      isEnhancedNullability = false\n-                      isMarkedNullable = false\n-                      qualifiers = [\n-                        KdClassTypeQualifier {\n-                          name = \"String\"\n-                          typeArguments = []\n-                        }\n-                      ]\n-                    }\n-                  }\n-                ]\n-              }\n-            ]\n-          }\n-        }\n-      ]\n-    }\n-  ]\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9280#discussion_r4597964525"
+    },
+    "label": "POSITIVE",
+    "description": "The Java array type test retains a dangling golden-output file with the obsolete .types.txt suffix.",
+    "provenance": {
+        "workItemId": "pr-9280-2764a0a9359c2ed6",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-9a88294352",
+    "idempotencyKey": "pr-10002-8ceacc8231035fcf|0|POSITIVE|compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/SupertypeUtils.kt|1cea0fc2bf7a01d93fa1c785ee9db605742eecad|363:363",
+    "fileRevision": {
+        "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/SupertypeUtils.kt",
+        "revision": "1cea0fc2bf7a01d93fa1c785ee9db605742eecad",
+        "expectedRanges": [
+            {
+                "start": 363,
+                "end": 363
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10002,
+        "title": "[FIR] Adapt type alias expansion for union types",
+        "discussionMessages": [
+            "Might be private?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/SupertypeUtils.kt\n+++ b/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/SupertypeUtils.kt\n@@ -352,15 +352,14 @@\n     }\n }\n \n-fun ConeKotlinType.isBoundedByRichError(session: FirSession, forBounds: Boolean = false): Boolean {\n+fun ConeKotlinType.isBoundedByRichError(session: FirSession): Boolean {\n     if (this is ConeUnionType) return this.primaryType.isNothing\n+    if (isMarkedNullable) return false\n     val symbol = unwrapToSimpleTypeUsingLowerBound().toSymbol(session) ?: return false\n-    // We return false for a type parameter bounded by `RichError?` so that the component is considered the primary type.\n-    // When we substitute the type, it will either stay as `Nothing?` primary component or be moved to the error components.\n-    return !(forBounds && isMarkedNullable) && symbol.isBoundedByRichError(session)\n+    return symbol.isBoundedByRichError(session)\n }\n \n-fun FirClassifierSymbol<*>.isBoundedByRichError(session: FirSession): Boolean {\n+private fun FirClassifierSymbol<*>.isBoundedByRichError(session: FirSession): Boolean {\n     return when (this) {\n         is FirRegularClassSymbol -> isRichError || classId == StandardClassIds.RichError\n         // Typealias should only be encountered during first round of supertype resolution.\n@@ -375,13 +374,15 @@\n             // When the bound is unresolved,\n             // we return true so that we don't produce error types (Non-rich error component must appear first).\n             // Otherwise, the topological sort could be incorrect as we'd miss dependencies in error types.\n-            val coneType = bound.coneTypeOrNull?.let {\n-                // We need to expand typealiases to check for errorness, but using `fullyExpandedType` can lead to stack overlow\n-                // because we call `isBoundedByRichError` in `AbstractConeSubstitutor.substituteUnionType`.\n-                // Because type arguments can't influence error-ness, we just take the default type of the fully expanded symbol.\n-                it.toTypeAliasSymbol(session)?.fullyExpandedClass(session)?.defaultType() ?: it\n-            } ?: return@isBoundedByRichError true\n-            coneType.isBoundedByRichError(session, forBounds = true)\n+            val coneType = bound.coneTypeOrNull\n+                // We need to expand typealiases to check for errorness, but using `fullyExpandedType` as is can lead to stack overlow\n+                // in recursive type parameters (T : TA<T>) because we call `isBoundedByRichError` in\n+                // `AbstractConeSubstitutor.substituteUnionType`.\n+                // Because type arguments can't influence error-ness, we replace all type arguments with star projections.\n+                ?.withArguments { ConeStarProjection }\n+                ?.fullyExpandedType(session)\n+                ?: return@isBoundedByRichError true\n+            coneType.isBoundedByRichError(session)\n         }\n         is FirAnonymousObjectSymbol -> false\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10002#discussion_r4668728252"
+    },
+    "label": "POSITIVE",
+    "description": "The classifier-symbol overload exposes a file-local rich-error boundedness helper at public visibility.",
+    "provenance": {
+        "workItemId": "pr-10002-8ceacc8231035fcf",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-9965b6caa5",
+    "idempotencyKey": "pr-9280-4d1761b53471c4be|1|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractProjectsGoldenTest.kt|b7a39e76909f863b32a36b2cb08c553669e28e1c|12:12",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractProjectsGoldenTest.kt",
+        "revision": "b7a39e76909f863b32a36b2cb08c553669e28e1c",
+        "expectedRanges": [
+            {
+                "start": 12,
+                "end": 12
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9280,
+        "title": "[KDM]  KT-90194 Implement Kotlin documentation model generation ",
+        "discussionMessages": [
+            "Well, there are a lot of different changes, so reviewing the PR is really hard. And the number of comments it has is also huge... Most of them are related to test infrastructure.\n\nI also haven't reviewed the conversion in full detail, but the final test results look good. We will iterate over them as we go.\n\nRegarding other questions in the PR.\n\nAs discussed offline, `refinedElement` completeness and `embeddedElements` are currently out of scope here, as the spec will change here. I think that, for now, it makes sense to drop `embeddedElements` completely and, as a result, `embedSuperTypes` to simplify things and iteration over the model.\n\nAlso, let's not add the collection of typealias declarations. I'm currently revisiting it.\n\nRegarding things missing from the documentable model, e.g., FlexibleType, missed constants type qualifiers: yes, please create a separate issue and implement support for them. It's fine to change the model incompatibly.\n\nFor links in expressions, let's create a specific issue for it, but not implement it right now.\n\nRecords and suspend properties could be out of scope for now. Please create issues about it. For records, even AA doesn't support it. `suspend val coroutineContext` could probably be hardcoded, as it's also hardcoded in the compiler?\n\nRegarding other things:\n\n• `isNonDefaultAccessor` looks ok for now.\n• module-info.java could be supported later on. I think it makes sense to create an issue about support for providing module and package docs.\n\n> After getting rid of the PSI translator, Dokka's ExpectActualMerger could be eliminated as well. Using the Analysis API's ExpectActualMatcher seems much more reliable.\n\nAfter some thought, I think it makes sense to extract this into a separate issue from [KT-89327](https://youtrack.jetbrains.com/issue/KT-89327), and it can be done sooner, independently of any other cleanups. It will both reduce test duration and complexity and simplify implementation.\n",
+            "I see, that most of the tests in the repo uses `ForTestCompileRuntime.transformTestDataPath(path)` for the same things, why we can't do the same?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractProjectsGoldenTest.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractProjectsGoldenTest.kt\n@@ -5,13 +5,13 @@\n \n package org.jetbrains.kotlin.documentation.analyzer\n \n+import org.jetbrains.kotlin.codegen.forTestCompile.ForTestCompileRuntime\n+\n abstract class AbstractProjectsGoldenTest : AbstractKdmGoldenTest() {\n-    @Suppress(\"unused\") // Called by the generated Java tests.\n     fun runTest(testDataFilePath: String) {\n-        val file = testDataFile(testDataFilePath)\n+        val file = ForTestCompileRuntime.transformTestDataPath(testDataFilePath)\n         val bundle = generateDocumentationBundleFromTestData(file)\n         assertMatchesGoldenFile(bundle, file)\n-        assertMatchesGoldenTextFile(bundle.shortTreeView(), file, \".tree.txt\")\n         assertMatchesGoldenTextFile(bundle.declarationSignaturesByFragment(), file, \".signatures.txt\")\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9280#discussion_r4466671269"
+    },
+    "label": "NEGATIVE",
+    "description": "The project golden test resolves its generated fixture path with the shared compiler test-data path transformer instead of local prefix handling.",
+    "provenance": {
+        "workItemId": "pr-9280-4d1761b53471c4be",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

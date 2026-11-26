@@ -1,0 +1,31 @@
+{
+    "id": "s-ff713b738a",
+    "idempotencyKey": "pr-9726-bedac92bafcbf00a|0|POSITIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/overrides/FakeOverrides.kt|315902779859d5f56411d25891eb0e5af6170c6a|85:85",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/overrides/FakeOverrides.kt",
+        "revision": "315902779859d5f56411d25891eb0e5af6170c6a",
+        "expectedRanges": [
+            {
+                "start": 85,
+                "end": 85
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9726,
+        "title": "[F/O] Preparations for fixes in F/O builder in regards to declaration visibility",
+        "discussionMessages": [
+            "Sorry for the long review. Is it possible to add any tests in this PR? It is hard to understand what we are trying to fix.",
+            "Not used anymore"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/overrides/FakeOverrides.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/overrides/FakeOverrides.kt\n@@ -23,7 +23,5 @@\n import org.jetbrains.kotlin.backend.common.serialization.GlobalDeclarationTable\n import org.jetbrains.kotlin.descriptors.Modality\n-import org.jetbrains.kotlin.descriptors.ModuleDescriptor\n-import org.jetbrains.kotlin.ir.IrBuiltIns\n import org.jetbrains.kotlin.ir.declarations.*\n import org.jetbrains.kotlin.ir.irFlag\n import org.jetbrains.kotlin.ir.overrides.FakeOverrideBuilderStrategy\n@@ -64,9 +62,9 @@\n      * Returns a symbol of the property with the file-local [signature] in the scope of the given [file].\n      * If the symbol hasn't been referenced in the [file] yet, it is created.\n      *\n-     * Returns `null`, if [file] isn't known to this provider.\n+     * Throws an error if  [file] isn't known to this provider.\n      */\n-    fun referenceProperty(file: IrFile, signature: IdSignature.FileLocalSignature): IrPropertySymbol?\n+    fun referenceProperty(file: IrFile, signature: IdSignature.FileLocalSignature): IrPropertySymbol\n }\n \n object DefaultFakeOverrideClassFilter : FakeOverrideClassFilter {\n@@ -82,10 +80,8 @@\n private class IrLinkerFakeOverrideBuilderStrategy(\n     val fileLocalSymbolProvider: FileLocalSymbolProvider,\n     val symbolTable: SymbolTable,\n-    private val irBuiltIns: IrBuiltIns,\n     private val partialLinkageSupport: PartialLinkageSupportForLinker,\n     private val fakeOverrideDeclarationTable: DeclarationTable<*>,\n-    private val friendModules: Map<String, Collection<String>>,\n     private val isMultipleInheritedImplementationsAllowed: (IrOverridableDeclaration<*>) -> Boolean,\n ) : FakeOverrideBuilderStrategy() {\n \n@@ -297,7 +285,5 @@\n             IrLinkerFakeOverrideBuilderStrategy(\n                 fileLocalSymbolProvider,\n                 symbolTable,\n-                typeSystem.irBuiltIns,\n                 partialLinkageSupport,\n                 fakeOverrideDeclarationTable,\n-                friendModules,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9726#discussion_r4561470024"
+    },
+    "label": "POSITIVE",
+    "description": "The fake-override builder strategy still accepts and stores an IR built-ins dependency it no longer uses.",
+    "provenance": {
+        "workItemId": "pr-9726-bedac92bafcbf00a",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-f9f2b3384d",
+    "idempotencyKey": "pr-9998-83e4b563aa0d191c|0|POSITIVE|compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/Fir2IrVisitor.kt|a91253645742b56e3ee48c58ed1f39886057c902|1835:1835",
+    "fileRevision": {
+        "path": "compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/Fir2IrVisitor.kt",
+        "revision": "a91253645742b56e3ee48c58ed1f39886057c902",
+        "expectedRanges": [
+            {
+                "start": 1835,
+                "end": 1835
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9998,
+        "title": "Union Types Type Operators",
+        "discussionMessages": [
+            "Minor. Incorrect whitespace."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/Fir2IrVisitor.kt\n+++ b/compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/Fir2IrVisitor.kt\n@@ -1825,31 +1825,38 @@\n \n     override fun visitTypeOperatorCall(typeOperatorCall: FirTypeOperatorCall, data: Any?): IrElement {\n         return typeOperatorCall.convertWithOffsets { startOffset, endOffset ->\n-            // is NonError and !is NonError is translated to !is RichError and is RichError\n+            val irArgumentExpression = convertToIrExpression(typeOperatorCall.argument)\n             val coneType = typeOperatorCall.conversionTypeRef.coneType\n-            val isNonError = coneType.classId == StandardClassIds.NonError\n-            val isUnion = coneType is ConeUnionType\n-            val irArgumentExpression = convertToIrExpression(typeOperatorCall.argument)\n+            typeOperatorCallExpression(startOffset, endOffset, coneType, typeOperatorCall.operation, irArgumentExpression)\n+        }\n+    }\n \n-            when (typeOperatorCall.operation) {\n-                FirOperation.IS, FirOperation.NOT_IS ->  {\n-                    val irTypeOperator = if (typeOperatorCall.operation == FirOperation.IS) {\n+    private fun typeOperatorCallExpression(\n+        startOffset: Int,\n+        endOffset: Int,\n+        coneType: ConeKotlinType,\n+        operation: FirOperation,\n+        irArgumentExpression: IrExpression,\n+    ): IrExpression {\n+        // is NonError and !is NonError is translated to !is RichError and is RichError\n+        val isNonError = coneType.classId == StandardClassIds.NonError\n+        val isUnion = coneType is ConeUnionType\n+\n+        return when (operation) {\n+            IS, NOT_IS -> {\n+                if (isUnion) {\n+                    instanceOfUnionType(startOffset, endOffset, irArgumentExpression, coneType, operation)\n+                } else {\n+                    val irTypeOperator = if (operation == IS) {\n                         if (isNonError) IrTypeOperator.NOT_INSTANCEOF else IrTypeOperator.INSTANCEOF\n                     } else {\n                         if (isNonError) IrTypeOperator.INSTANCEOF else IrTypeOperator.NOT_INSTANCEOF\n                     }\n-\n-                    if (isUnion) {\n-                        instanceOfUnionType(startOffset, endOffset, irArgumentExpression, coneType, irTypeOperator)\n+                    val irTypeOperand = if (isNonError) {\n+                        // We need to invert nullability because `is NonError` <=> `!is RichError?`\n+                        StandardTypes.richError(isMarkedNullable = !coneType.isMarkedNullable).toIrType()\n                     } else {\n-                        val irTypeOperand = if (isNonError) {\n-                            // We need to invert nullability because `is NonError` <=> `!is RichError?`\n-                            StandardTypes.richError(isMarkedNullable = !coneType.isMarkedNullable).toIrType()\n-                        } else {\n-                            coneType.toIrType()\n-                        }\n-                        IrTypeOperatorCallImpl(\n-                            startOffset, endOffset, builtins.booleanType, irTypeOperator, irTypeOperand,\n-                            irArgumentExpression\n-                        )\n+                        coneType.toIrType()\n                     }\n+                    IrTypeOperatorCallImpl(\n+                        startOffset, endOffset, builtins.booleanType, irTypeOperator, irTypeOperand,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9998#discussion_r4631454740"
+    },
+    "label": "POSITIVE",
+    "description": "The type-test when branch has two spaces between the branch arrow and opening brace.",
+    "provenance": {
+        "workItemId": "pr-9998-83e4b563aa0d191c",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

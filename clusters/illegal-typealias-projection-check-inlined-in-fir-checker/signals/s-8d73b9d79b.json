@@ -1,0 +1,32 @@
+{
+    "id": "s-8d73b9d79b",
+    "idempotencyKey": "pr-10002-c01a47d40593e12b|0|POSITIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/type/FirProjectionRelationChecker.kt|2132b5374f7884dac97e85d6b894a92a7b71af0b|30:31",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/type/FirProjectionRelationChecker.kt",
+        "revision": "2132b5374f7884dac97e85d6b894a92a7b71af0b",
+        "expectedRanges": [
+            {
+                "start": 30,
+                "end": 31
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10002,
+        "title": "[FIR] Adapt type alias expansion for union types",
+        "discussionMessages": [
+            "I'd consider having a helper for this block",
+            "Sorry, I mean like reusing this part among the checkers.\nDo you think it would be too much?",
+            "Extracted to helper."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/type/FirProjectionRelationChecker.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/type/FirProjectionRelationChecker.kt\n@@ -6,6 +6,7 @@\n package org.jetbrains.kotlin.fir.analysis.checkers.type\n \n import org.jetbrains.kotlin.KtFakeSourceElementKind\n+import org.jetbrains.kotlin.KtSourceElement\n import org.jetbrains.kotlin.diagnostics.DiagnosticReporter\n import org.jetbrains.kotlin.diagnostics.reportOn\n import org.jetbrains.kotlin.fir.analysis.checkers.MppCheckerKind\n@@ -16,6 +17,7 @@\n import org.jetbrains.kotlin.fir.resolve.diagnostics.ConeIllegalProjectionInExpansion\n import org.jetbrains.kotlin.fir.resolve.fullyExpandedType\n import org.jetbrains.kotlin.fir.types.ConeErrorType\n+import org.jetbrains.kotlin.fir.types.ConeKotlinType\n import org.jetbrains.kotlin.fir.types.FirResolvedTypeRef\n import org.jetbrains.kotlin.fir.types.abbreviatedTypeOrSelf\n import org.jetbrains.kotlin.fir.types.contains\n@@ -27,8 +29,13 @@\n \n         ProjectionRelationCheckerImpl.doCheck(extractArgumentsTypeRefAndSource(typeRef), typeRef.coneType.abbreviatedTypeOrSelf)\n \n-        if (typeRef.coneType.fullyExpandedType().contains { it is ConeErrorType && it.diagnostic is ConeIllegalProjectionInExpansion }) {\n-            reporter.reportOn(typeRef.source, FirErrors.ILLEGAL_PROJECTION_IN_TYPEALIAS_EXPANSION)\n+        checkForIllegalProjection(typeRef.coneType, typeRef.source)\n+    }\n+\n+    context(context: CheckerContext, reporter: DiagnosticReporter)\n+    fun checkForIllegalProjection(type: ConeKotlinType, source: KtSourceElement?) {\n+        if (type.fullyExpandedType().contains { it is ConeErrorType && it.diagnostic is ConeIllegalProjectionInExpansion }) {\n+            reporter.reportOn(source, FirErrors.ILLEGAL_PROJECTION_IN_TYPEALIAS_EXPANSION)\n         }\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10002#discussion_r4632852207"
+    },
+    "label": "POSITIVE",
+    "description": "The resolved-type checker inlines detection and reporting of illegal projections in expanded aliases, tying that logic to this one checker entry point.",
+    "provenance": {
+        "workItemId": "pr-10002-c01a47d40593e12b",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

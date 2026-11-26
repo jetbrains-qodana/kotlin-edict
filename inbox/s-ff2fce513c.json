@@ -1,0 +1,30 @@
+{
+    "id": "s-ff2fce513c",
+    "idempotencyKey": "pr-9373-d40eb935ecd9bfaa|5|NEGATIVE|libraries/tools/kotlin-import-models/build.gradle.kts|d0684d69b4cffdbdf966f84af0df17913a52f5bd|179:179",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-import-models/build.gradle.kts",
+        "revision": "d0684d69b4cffdbdf966f84af0df17913a52f5bd",
+        "expectedRanges": [
+            {
+                "start": 179,
+                "end": 179
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9373,
+        "title": "[Gradle] Add the kotlin-import-models artifact",
+        "discussionMessages": [
+            "no input should be added without normalization (at the very least making them relative and not absolute)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-import-models/build.gradle.kts\n+++ b/libraries/tools/kotlin-import-models/build.gradle.kts\n@@ -105,10 +157,10 @@\n-        filePermissions { unix(\"rwxr-xr-x\") }\n+    val setupProtoc = tasks.register<SetupProtocTask>(\"setupProtoc\") {\n+        protocArtifact.from(protoc)\n+        protocExecutable.set(layout.buildDirectory.file(\"protoc/bin/protoc\"))\n     }\n-    val setupProtobufIncludes = tasks.register<Sync>(\"setupProtobufIncludes\") {\n-        from({ protobufIncludes.map { zipTree(it) } }) {\n-            include(\"google/protobuf/*.proto\")\n-        }\n-        into(protobufIncludeDirectory)\n+    val setupProtobufIncludes = tasks.register<SetupProtobufIncludesTask>(\"setupProtobufIncludes\") {\n+        protobufLibraries.from(protobufIncludes)\n+        includeDirectory.set(layout.buildDirectory.dir(\"protoc/include\"))\n     }\n \n     // Regenerates the checked-in sources\n@@ -119,9 +171,12 @@\n         val javaOutput = file(\"src/generated/java\")\n         val kotlinOutput = file(\"src/generated/kotlin\")\n \n-        inputs.file(proto)\n-        inputs.files(setupProtoc).withPropertyName(\"protocExecutable\")\n-        inputs.files(setupProtobufIncludes).withPropertyName(\"protobufIncludes\")\n+        val protocExecutable = setupProtoc.flatMap { it.protocExecutable }\n+        val protobufIncludeDirectory = setupProtobufIncludes.flatMap { it.includeDirectory }\n+\n+        inputs.file(proto).withPropertyName(\"proto\").withPathSensitivity(PathSensitivity.RELATIVE)\n+        inputs.file(protocExecutable).withPropertyName(\"protocExecutable\").withPathSensitivity(PathSensitivity.NAME_ONLY)\n+        inputs.dir(protobufIncludeDirectory).withPropertyName(\"protobufIncludes\").withPathSensitivity(PathSensitivity.RELATIVE)\n         outputs.dir(javaOutput)\n         outputs.dir(kotlinOutput)\n \n@@ -133,7 +188,7 @@\n         }\n \n         workingDir(project.projectDir)\n-        executable = protocDirectory.get().file(\"protoc\").asFile.absolutePath\n+        executable = protocExecutable.get().asFile.absolutePath\n         argumentProviders.add {\n             listOf(\n                 \"-I=$protoSources\",\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9373#discussion_r4679174270"
+    },
+    "label": "NEGATIVE",
+    "description": "The protoc task registers the extracted protobuf include directory with relative path sensitivity.",
+    "provenance": {
+        "workItemId": "pr-9373-d40eb935ecd9bfaa",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

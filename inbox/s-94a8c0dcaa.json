@@ -1,0 +1,30 @@
+{
+    "id": "s-94a8c0dcaa",
+    "idempotencyKey": "pr-9373-9f45e2a22a5c51d8|1|NEGATIVE|libraries/tools/kotlin-import-models/build.gradle.kts|d0684d69b4cffdbdf966f84af0df17913a52f5bd|14:14",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-import-models/build.gradle.kts",
+        "revision": "d0684d69b4cffdbdf966f84af0df17913a52f5bd",
+        "expectedRanges": [
+            {
+                "start": 14,
+                "end": 14
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9373,
+        "title": "[Gradle] Add the kotlin-import-models artifact",
+        "discussionMessages": [
+            "I think this code could be converted to Gradle lazy API, especially since last Gradle releases there is lazy variant for `extendsFrom` "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-import-models/build.gradle.kts\n+++ b/libraries/tools/kotlin-import-models/build.gradle.kts\n@@ -1,4 +1,5 @@\n import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar\n+import javax.inject.Inject\n import org.jetbrains.kotlin.konan.target.HostManager\n import org.jetbrains.kotlin.konan.target.KonanTarget.*\n \n@@ -10,11 +11,11 @@\n     id(\"test-inputs-check\")\n }\n \n-val embedded = configurations.embedded.get().apply {\n+configurations.embedded {\n     isTransitive = false\n-    configurations.compileOnly.get().extendsFrom(this)\n-    configurations.testImplementation.get().extendsFrom(this)\n }\n+configurations.compileOnly { extendsFrom(configurations.embedded) }\n+configurations.testImplementation { extendsFrom(configurations.embedded) }\n \n dependencies {\n     val coreDepsVersion = libs.versions.kotlin.`for`.gradle.plugins.compilation.get()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9373#discussion_r4422655099"
+    },
+    "label": "NEGATIVE",
+    "description": "A Gradle configuration action sets the embedded configuration's transitivity without calling get() on its provider.",
+    "provenance": {
+        "workItemId": "pr-9373-9f45e2a22a5c51d8",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-e0663521ee",
+    "idempotencyKey": "pr-10002-ab9e8bc3ed2dd68e|1|NEGATIVE|compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/substitution/AbstractConeSubstitutor.kt|d5aede915c532a1752e1d2186012807382f55786|140:140",
+    "fileRevision": {
+        "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/substitution/AbstractConeSubstitutor.kt",
+        "revision": "d5aede915c532a1752e1d2186012807382f55786",
+        "expectedRanges": [
+            {
+                "start": 140,
+                "end": 140
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10002,
+        "title": "[FIR] Adapt type alias expansion for union types",
+        "discussionMessages": [
+            "Incorrect whitespace."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/substitution/AbstractConeSubstitutor.kt\n+++ b/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/substitution/AbstractConeSubstitutor.kt\n@@ -107,7 +107,7 @@\n \n         if (!somethingIsSubstituted) return null\n \n-        // Unbounded type parameters in the first component of a union are treated as primary type.\n+        // Unbounded or bounded by nullable-rich-error type parameters in the first component of a union are treated as primary type.\n         // But if they're substituted with a rich error type, they need to be moved to the error components.\n         // To determine the errorness, we need to expand typealiases.\n         // Doing so using the default fullyExpandedType would cause contract violations in SUPERTYPES phase (when typealiases are expanded).\n@@ -116,23 +116,28 @@\n         val fullyExpandedPrimaryType = fullyExpand(substitutedPrimaryType)\n         return if (fullyExpandedPrimaryType.isBoundedByRichError(typeContext.session)) {\n             val adjustedRichErrorTypes = buildList {\n-                add(substitutedPrimaryType.withNullability(false, typeContext))\n+                add(fullyExpandedPrimaryType.withNullability(false, typeContext))\n                 addAll(substitutedRichErrorTypes)\n             }\n \n-            val nothingPossiblyNullable = if (substitutedPrimaryType.hasFlexibleMarkedNullability) {\n+            val nothingPossiblyNullable = if (fullyExpandedPrimaryType.hasFlexibleMarkedNullability) {\n                 StandardTypes.Nothing.toTrivialFlexibleType(typeContext)\n             } else {\n-                StandardTypes.nothing(fullyExpandedPrimaryType.canBeNull(typeContext.session))\n+                // We can't use `canBeNull` because we might encounter unresolved type parameter bounds\n+                // during the first round of type parameter bound resolution.\n+                // This is fine because we're already looking at the fully expanded type,\n+                // and `isBoundedByRichError` returns false for type parameters with nullable bounds,\n+                // so in this case we wouldn't be in this branch anyway.\n+                StandardTypes.nothing(fullyExpandedPrimaryType.isMarkedNullable)\n             }\n \n             ConeTypeUnifier.unify(nothingPossiblyNullable, adjustedRichErrorTypes, attributes, typeContext)\n         } else {\n-            ConeTypeUnifier.unify(substitutedPrimaryType, substitutedRichErrorTypes, attributes, typeContext)\n+            ConeTypeUnifier.unify(fullyExpandedPrimaryType, substitutedRichErrorTypes, attributes, typeContext)\n         }\n     }\n \n-    protected open fun fullyExpand(type: ConeKotlinType) : ConeKotlinType {\n+    protected open fun fullyExpand(type: ConeKotlinType): ConeKotlinType {\n         return type.fullyExpandedType(typeContext.session)\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10002#discussion_r4632877201"
+    },
+    "label": "NEGATIVE",
+    "description": "The return-type colon follows the closing parenthesis of the function declaration without an intervening space.",
+    "provenance": {
+        "workItemId": "pr-10002-ab9e8bc3ed2dd68e",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

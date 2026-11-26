@@ -1,0 +1,31 @@
+{
+    "id": "s-51d2c44bf7",
+    "idempotencyKey": "pr-9570-fa7e88cf55914ace|8|NEGATIVE|native/native.tests/klib-ir-inliner/testFixtures/org/jetbrains/kotlin/konan/test/blackbox/NativeCompilerSecondStageFacade.kt|b60f2347493eb2c36a6a2a81f9991488f9fda6cd|129:129",
+    "fileRevision": {
+        "path": "native/native.tests/klib-ir-inliner/testFixtures/org/jetbrains/kotlin/konan/test/blackbox/NativeCompilerSecondStageFacade.kt",
+        "revision": "b60f2347493eb2c36a6a2a81f9991488f9fda6cd",
+        "expectedRanges": [
+            {
+                "start": 129,
+                "end": 129
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9570,
+        "title": "[Tests][Native] Log the compiler call for Native.Binary artifact",
+        "discussionMessages": [
+            "Drop all the new comments (and probably a few of existing ones).",
+            "dropped all new comments in this file"
+        ],
+        "diffPositiveToNegative": "--- a/native/native.tests/klib-ir-inliner/testFixtures/org/jetbrains/kotlin/konan/test/blackbox/NativeCompilerSecondStageFacade.kt\n+++ b/native/native.tests/klib-ir-inliner/testFixtures/org/jetbrains/kotlin/konan/test/blackbox/NativeCompilerSecondStageFacade.kt\n@@ -40,10 +40,6 @@\n import kotlin.time.Duration\n import kotlin.time.measureTimedValue\n \n-/**\n- * An executable along with the log of the compiler call that has linked it. The log is printed when a run of the executable fails.\n- * The log of a failed compiler call is not kept here: the [CustomKlibCompilerException] thrown instead carries it.\n- */\n class NativeExecutableWithCompilerCall(\n     executable: File,\n     val loggedCompilerCall: LoggedData.CompilerCall,\n@@ -101,7 +97,6 @@\n             // limit of 260 characters for executable file path. So we use the hash of the module name\n             // instead.\n             val moduleNameHash = someModule.name.hashCode().toHexString()\n-            // Captured before the compiler call, which runs in this JVM and may change its properties.\n             val environment = LoggedData.JVMEnvironment()\n             @OptIn(ExperimentalCompilerArgument::class)\n             val (exitCode, output, executableFile, compilerArgs, duration) = facade.runCli(\n@@ -118,21 +113,20 @@\n             )\n \n             val compilerOutput = output.toString(Charsets.UTF_8.name())\n-            // Printed when either the compiler call itself fails, or a run of the linked executable does.\n             val loggedCompilerCall = LoggedData.CompilationToolCall(\n                 toolName = \"COMPILER\",\n                 input = null,\n                 parameters = LoggedData.CompilerParameters(KotlinNativeHome(facade.nativeHome), compilerArgs.toTypedArray(), environment),\n                 exitCode = exitCode,\n                 toolOutput = compilerOutput,\n-                toolOutputHasErrors = exitCode != ExitCode.OK, // An approximation: the output is not parsed.\n+                toolOutputHasErrors = exitCode != ExitCode.OK,\n                 duration = duration,\n             )\n             if (exitCode == ExitCode.OK) {\n-                // Successfully compiled. Return the artifact along with the log of the compiler call.\n+                // Successfully compiled. Return the artifact.\n                 return NativeExecutableWithCompilerCall(executableFile, loggedCompilerCall)\n             } else {\n-                // Throw an exception to abort further test execution. Its message includes the log of the compiler call.\n+                // Throw an exception to abort further test execution.\n                 throw CustomKlibCompilerException(exitCode, compilerOutput, loggedCompilerCall.toString())\n             }\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9570#discussion_r4612061013"
+    },
+    "label": "NEGATIVE",
+    "description": "The failure-branch comment explains that the exception stops the test without restating the compiler log argument.",
+    "provenance": {
+        "workItemId": "pr-9570-fa7e88cf55914ace",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-e8002fc31c",
+    "idempotencyKey": "pr-9998-c07915b54d8cb9cb|0|NEGATIVE|compiler/testData/diagnostics/tests/richErrors/typeOperators.kt|481fe8047bb5f17a6d9c84289840c0bba037fa7f|8:8",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/richErrors/typeOperators.kt",
+        "revision": "481fe8047bb5f17a6d9c84289840c0bba037fa7f",
+        "expectedRanges": [
+            {
+                "start": 8,
+                "end": 8
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9998,
+        "title": "Union Types Type Operators",
+        "discussionMessages": [
+            "I'd also add cases for `List<*> | E1`"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/tests/richErrors/typeOperators.kt\n+++ b/compiler/testData/diagnostics/tests/richErrors/typeOperators.kt\n@@ -1,55 +1,59 @@\n-// RUN_PIPELINE_TILL: FRONTEND\n+// RUN_PIPELINE_TILL: CODEGEN\n error class E1\n error class E2\n \n fun isChecks(a: Any, s: String, i: Int, u: String | E1) {\n     val _ = a is (String | E1)\n-    val _ = a is <!CANNOT_CHECK_FOR_ERASED!>(List<String> | E1)<!>\n-    val _ = <!USELESS_IS_CHECK!>s is (String | E1)<!>\n-    val _ = <!IMPOSSIBLE_IS_CHECK_ERROR!>i is (String | E1)<!>\n+    val _ = a is (List<String> | E1)\n+    val _ = a is (List<*> | E1)\n+    val _ = s is (String | E1)\n+    val _ = i is (String | E1)\n \n     val _ = a !is (String | E1)\n-    val _ = a !is <!CANNOT_CHECK_FOR_ERASED!>(List<String> | E1)<!>\n-    val _ = <!USELESS_IS_CHECK!>s !is (String | E1)<!>\n-    val _ = <!IMPOSSIBLE_IS_CHECK_ERROR!>i !is (String | E1)<!>\n+    val _ = a !is (List<String> | E1)\n+    val _ = a !is (List<*> | E1)\n+    val _ = s !is (String | E1)\n+    val _ = i !is (String | E1)\n \n     val _ = u !is String\n-    val _ = <!IMPOSSIBLE_IS_CHECK_ERROR!>u !is Int<!>\n+    val _ = u !is Int\n \n     val _ = u is String\n     val _ = u is E1\n-    val _ = <!IMPOSSIBLE_IS_CHECK_ERROR!>u is Int<!>\n+    val _ = u is Int\n     val _ = u is (String | E1)\n     val _ = u is (Int | E1)\n-    val _ = <!IMPOSSIBLE_IS_CHECK_ERROR!>u is (Int | E2)<!>\n+    val _ = u is (Int | E2)\n }\n \n fun cast(a: Any, s: String, i: Int, u: String | E1) {\n     if (true) { val _ = a as (String | E1) }\n-    if (true) { val _ = a <!UNCHECKED_CAST!>as (List<String> | E1)<!> }\n-    if (true) { val _ = s <!USELESS_CAST!>as (String | E1)<!> }\n-    if (true) { val _ = i <!CAST_NEVER_SUCCEEDS!>as<!> (String | E1) }\n+    if (true) { val _ = a as (List<String> | E1) }\n+    if (true) { val _ = a as (List<*> | E1) }\n+    if (true) { val _ = s as (String | E1) }\n+    if (true) { val _ = i as (String | E1) }\n \n     if (true) { val _ = u as String }\n     if (true) { val _ = u as E1 }\n-    if (true) { val _ = u <!CAST_NEVER_SUCCEEDS!>as<!> Int }\n+    if (true) { val _ = u as Int }\n     if (true) { val _ = u as (String | E1) }\n     if (true) { val _ = u as (Int | E1) }\n-    if (true) { val _ = u <!CAST_NEVER_SUCCEEDS!>as<!> (Int | E2) }\n+    if (true) { val _ = u as (Int | E2) }\n }\n \n fun safeCast(a: Any, s: String, i: Int, u: String | E1) {\n     if (true) { val _ = a as? (String | E1) }\n-    if (true) { val _ = a <!UNCHECKED_CAST!>as? (List<String> | E1)<!> }\n-    if (true) { val _ = s <!USELESS_CAST!>as? (String | E1)<!> }\n-    if (true) { val _ = i <!CAST_NEVER_SUCCEEDS!>as?<!> (String | E1) }\n+    if (true) { val _ = a as? (List<String> | E1) }\n+    if (true) { val _ = a as? (List<*> | E1) }\n+    if (true) { val _ = s as? (String | E1) }\n+    if (true) { val _ = i as? (String | E1) }\n \n     if (true) { val _ = u as? String }\n     if (true) { val _ = u as? E1 }\n-    if (true) { val _ = u <!CAST_NEVER_SUCCEEDS!>as?<!> Int }\n+    if (true) { val _ = u as? Int }\n     if (true) { val _ = u as? (String | E1) }\n     if (true) { val _ = u as? (Int | E1) }\n-    if (true) { val _ = u <!CAST_NEVER_SUCCEEDS!>as?<!> (Int | E2) }\n+    if (true) { val _ = u as? (Int | E2) }\n }\n \n interface I<T>\n@@ -63,5 +67,13 @@\n     val _ = u !is J<String>\n }\n \n+fun nullableRichError(e: E1?) {\n+    val _ = e is (String | E1)\n+}\n+\n+fun <T : E1 | E2> typeParameters(t: T) {\n+    val _ = t is (String | E1)\n+}\n+\n /* GENERATED_FIR_TAGS: asExpression, classDeclaration, functionDeclaration, ifExpression, isExpression, localProperty,\n nullableType, propertyDeclaration, unnamedLocalVariable */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9998#discussion_r4630772302"
+    },
+    "label": "NEGATIVE",
+    "description": "The union type-operator test exercises a positive type check against a union whose primary type is a star-projected generic.",
+    "provenance": {
+        "workItemId": "pr-9998-c07915b54d8cb9cb",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-40416a5b54",
+    "idempotencyKey": "pr-10053-e8af46602247869e|1|NEGATIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirCompilerFacility.kt|f437b2efd5bb95beebb24f8260570ac0f36124de|78:78",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirCompilerFacility.kt",
+        "revision": "f437b2efd5bb95beebb24f8260570ac0f36124de",
+        "expectedRanges": [
+            {
+                "start": 78,
+                "end": 78
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10053,
+        "title": "[FIR] Parse tree agnostic positioning strategies (preparation)",
+        "discussionMessages": [
+            "The Analysis API has at least two other usages",
+            "Fixed in https://github.com/JetBrains/kotlin/pull/10053/changes/903a6eda03d6579477c743853afafc7dae316227 . Also, I introduced a `createAnalysisApiConfiguration` helper https://github.com/JetBrains/kotlin/pull/10053/changes/a0c185deb0a5f110ff89466996345b6500f0891a."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirCompilerFacility.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirCompilerFacility.kt\n@@ -23,22 +23,22 @@\n import org.jetbrains.kotlin.analysis.api.projectStructure.KaModule\n import org.jetbrains.kotlin.analysis.api.projectStructure.KaSourceModule\n import org.jetbrains.kotlin.analysis.api.projectStructure.baseContextModuleOrSelf\n+import org.jetbrains.kotlin.analysis.low.level.api.fir.LLFirInternals\n import org.jetbrains.kotlin.analysis.low.level.api.fir.api.DiagnosticCheckerFilter\n import org.jetbrains.kotlin.analysis.low.level.api.fir.api.diagnostics\n import org.jetbrains.kotlin.analysis.low.level.api.fir.api.getModule\n import org.jetbrains.kotlin.analysis.low.level.api.fir.compile.CompilationPeerCollector\n import org.jetbrains.kotlin.analysis.low.level.api.fir.compile.CompilationPeerData\n+import org.jetbrains.kotlin.analysis.low.level.api.fir.util.createForAnalysisApi\n import org.jetbrains.kotlin.backend.common.extensions.IrGenerationExtension\n import org.jetbrains.kotlin.backend.jvm.JvmBackendContext\n import org.jetbrains.kotlin.backend.jvm.JvmEvaluatorData\n-import org.jetbrains.kotlin.cli.create\n import org.jetbrains.kotlin.codegen.state.CompiledCodeProvider\n import org.jetbrains.kotlin.config.CommonConfigurationKeys\n import org.jetbrains.kotlin.config.CompilerConfiguration\n import org.jetbrains.kotlin.diagnostics.*\n import org.jetbrains.kotlin.diagnostics.impl.DiagnosticsCollectorImpl\n-import org.jetbrains.kotlin.fir.FirElement\n-import org.jetbrains.kotlin.fir.FirTargetElement\n+import org.jetbrains.kotlin.fir.*\n import org.jetbrains.kotlin.fir.analysis.diagnostics.FirErrors\n import org.jetbrains.kotlin.fir.backend.Fir2IrCommonMemberStorage\n import org.jetbrains.kotlin.fir.backend.FirMetadataSource\n@@ -49,9 +49,7 @@\n import org.jetbrains.kotlin.fir.expressions.FirAnonymousFunctionExpression\n import org.jetbrains.kotlin.fir.expressions.FirLoop\n import org.jetbrains.kotlin.fir.expressions.FirReturnExpression\n-import org.jetbrains.kotlin.fir.languageVersionSettings\n import org.jetbrains.kotlin.fir.pipeline.IrGenerationExtensionException\n-import org.jetbrains.kotlin.fir.psi\n import org.jetbrains.kotlin.fir.visitors.FirDefaultVisitorVoid\n import org.jetbrains.kotlin.ir.PsiIrFileEntry\n import org.jetbrains.kotlin.ir.declarations.IrClass\n@@ -59,6 +57,7 @@\n import org.jetbrains.kotlin.ir.declarations.IrFunction\n import org.jetbrains.kotlin.psi.KtCodeFragment\n import org.jetbrains.kotlin.psi.KtFile\n+import org.jetbrains.kotlin.syntax.PsiParseTreeKind\n import org.jetbrains.kotlin.utils.addToStdlib.runIf\n import org.jetbrains.kotlin.utils.exceptions.errorWithAttachment\n import org.jetbrains.kotlin.utils.exceptions.rethrowIntellijPlatformExceptionIfNeeded\n@@ -74,9 +73,9 @@\n         }\n     }\n \n+    @OptIn(LLFirInternals::class)\n     override fun createCompilationOptions(init: KaCompilationOptionsBuilder.() -> Unit): KaCompilationOptions = withValidityAssertion {\n-        // The Analysis API always works with PSI\n-        return KaFirCompilationOptionsBuilder(token, CompilerConfiguration.create(parseTreeKind = PsiParseTreeKind)).apply(init).build()\n+        return KaFirCompilationOptionsBuilder(token, CompilerConfiguration.createForAnalysisApi()).apply(init).build()\n     }\n \n     override fun modify(options: KaCompilationOptions, init: KaCompilationOptionsBuilder.() -> Unit): KaCompilationOptions = withValidityAssertion {\n@@ -331,6 +330,7 @@\n         val configuration = options.configuration.copy().apply {\n             put(CommonConfigurationKeys.USE_FIR, true)\n             put(CommonConfigurationKeys.LANGUAGE_VERSION_SETTINGS, session.languageVersionSettings)\n+            putIfAbsent(CommonConfigurationKeys.MODULE_NAME, session.moduleData.name.asStringStripSpecialMarkers())\n         }\n \n         val baseFir2IrExtensions = JvmFir2IrExtensions()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10053#discussion_r4669318199"
+    },
+    "label": "NEGATIVE",
+    "description": "Analysis API compilation options use the shared Analysis API configuration factory rather than selecting PSI locally.",
+    "provenance": {
+        "workItemId": "pr-10053-e8af46602247869e",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-47238621f8",
+    "idempotencyKey": "pr-9280-006da2057c7cd915|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractElementDumpGoldenTest.kt|ba12e5732f827b93777fcaeaecc7b5570e504964|44:44",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractElementDumpGoldenTest.kt",
+        "revision": "ba12e5732f827b93777fcaeaecc7b5570e504964",
+        "expectedRanges": [
+            {
+                "start": 44,
+                "end": 44
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9280,
+        "title": "[KDM]  KT-90194 Implement Kotlin documentation model generation ",
+        "discussionMessages": [
+            "Thanks for splitting the commits!\n\nThough the newly introduced commit with most of the changes (https://github.com/JetBrains/kotlin/pull/9280/changes/0ae174c6868723c9f6ae0df4f2c538578978507f) was really hard to review, TBH, as it agains contains a lot of changes, which ideally could have been several `fixup` commits that could be merged after the review is completed and the PR is merged.\n\nIt feels like we are almost ready, but I still think we need to do a bit of cleanup in the test infrastructure.",
+            "Let's drop it and just use JSON serialization - no real need to maintain multiple different outputs, as well, as it will simplify copy-pasting of it and different AI investigations.\nMaybe we can even have some highlighting in `txt` files for them? Or we can generate `md` files with json code blocks, if we really need this highlighting."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractElementDumpGoldenTest.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractElementDumpGoldenTest.kt\n@@ -41,6 +37,5 @@\n                         val prefix = if (mapName == \"embeddedElements\") \"$mapName: \" else \"\"\n                         for ((path, value) in values) {\n                             appendLine(\"$prefix$signature [${id.value}]$path:\")\n-                            KdDumper.dump(value, this)\n-                            appendLine()\n+                            appendLine(encodeValue(value))\n                         }\n@@ -55,0 +52,18 @@\n+ * Encodes [value] as JSON. Model types are encoded via their own serializers; [KdType]s are encoded polymorphically,\n+ * so their `kind` is visible. Lists are built element-by-element into a [JsonArray].\n+ */\n+private fun encodeValue(value: Any?): String =\n+    json.encodeToString(JsonElement.serializer(), jsonElement(value))\n+\n+private fun jsonElement(value: Any?): JsonElement = when (value) {\n+    null -> JsonNull\n+    is String -> JsonPrimitive(value)\n+    is KdType -> json.encodeToJsonElement(KdType.serializer(), value)\n+    is KdAnnotation -> json.encodeToJsonElement(KdAnnotation.serializer(), value)\n+    is KdDeprecated -> json.encodeToJsonElement(KdDeprecated.serializer(), value)\n+    is KdThrows -> json.encodeToJsonElement(KdThrows.serializer(), value)\n+    is KdElementId -> json.encodeToJsonElement(KdElementId.serializer(), value)\n+    is List<*> -> JsonArray(value.map(::jsonElement))\n+    else -> error(\"Unsupported golden-dump value: $value\")\n+}\n+\n@@ -174,7 +182,0 @@\n- * Model objects are dumped with their public properties, sorted by name, via Kotlin reflection (like `KaDebugSymbolRenderer.renderByPropertyNames`);\n- * empty [KdDocumentation] fields are omitted, since they carry no content yet.\n- */\n-class KdDumper private constructor(private val out: StringBuilder) {\n-    private var indent = \"\"\n-\n-    private fun value(value: Any?) {\n@@ -198,13 +182,0 @@\n-            out.append(value)\n-            return\n-        }\n-        val fields = kClass.members\n-            .asSequence()\n-            .filterIsInstance<KProperty1<Any, *>>()\n-            .filter { it.visibility == KVisibility.PUBLIC && !it.hasAnnotation<Deprecated>() }\n-            .sortedBy { it.name }\n-            .map { it.name to it.get(value) }\n-            .filterNot { it.second is KdDocumentation }\n-            .toList()\n-        val name = kClass.simpleName!!\n-        if (fields.isEmpty()) out.append(name) else fields(name, fields)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9280#discussion_r4562903942"
+    },
+    "label": "POSITIVE",
+    "description": "The golden test renders selected model values with a custom reflective text dumper, maintaining a second output format alongside model JSON.",
+    "provenance": {
+        "workItemId": "pr-9280-006da2057c7cd915",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

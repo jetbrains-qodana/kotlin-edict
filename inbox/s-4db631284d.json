@@ -1,0 +1,31 @@
+{
+    "id": "s-4db631284d",
+    "idempotencyKey": "pr-9280-97e0d98d81d547bf|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts|b2d6e57612e2b7174885d7cea092a8d113d4c27e|26:27",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts",
+        "revision": "b2d6e57612e2b7174885d7cea092a8d113d4c27e",
+        "expectedRanges": [
+            {
+                "start": 26,
+                "end": 27
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9280,
+        "title": "[KDM]  KT-90194 Implement Kotlin documentation model generation ",
+        "discussionMessages": [
+            "Well, there are a lot of different changes, so reviewing the PR is really hard. And the number of comments it has is also huge... Most of them are related to test infrastructure.\n\nI also haven't reviewed the conversion in full detail, but the final test results look good. We will iterate over them as we go.\n\nRegarding other questions in the PR.\n\nAs discussed offline, `refinedElement` completeness and `embeddedElements` are currently out of scope here, as the spec will change here. I think that, for now, it makes sense to drop `embeddedElements` completely and, as a result, `embedSuperTypes` to simplify things and iteration over the model.\n\nAlso, let's not add the collection of typealias declarations. I'm currently revisiting it.\n\nRegarding things missing from the documentable model, e.g., FlexibleType, missed constants type qualifiers: yes, please create a separate issue and implement support for them. It's fine to change the model incompatibly.\n\nFor links in expressions, let's create a specific issue for it, but not implement it right now.\n\nRecords and suspend properties could be out of scope for now. Please create issues about it. For records, even AA doesn't support it. `suspend val coroutineContext` could probably be hardcoded, as it's also hardcoded in the compiler?\n\nRegarding other things:\n\n• `isNonDefaultAccessor` looks ok for now.\n• module-info.java could be supported later on. I think it makes sense to create an issue about support for providing module and package docs.\n\n> After getting rid of the PSI translator, Dokka's ExpectActualMerger could be eliminated as well. Using the Analysis API's ExpectActualMatcher seems much more reliable.\n\nAfter some thought, I think it makes sense to extract this into a separate issue from [KT-89327](https://youtrack.jetbrains.com/issue/KT-89327), and it can be done sooner, independently of any other cleanups. It will both reduce test duration and complexity and simplify implementation.\n",
+            "It seems that we can also drop this configuration if we enable `generateTestsInBuildDirectory = true`, just to simplify things and align with how other tests in the repository are configured."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts\n@@ -10,7 +10,6 @@\n     kotlin(\"jvm\")\n     `java-test-fixtures`\n     id(\"test-inputs-check\")\n-    id(\"test-data-manager\")\n }\n \n kotlin {\n@@ -23,10 +22,6 @@\n     }\n }\n \n-sourceSets.test {\n-    java.srcDir(\"src/tests-gen\")\n-}\n-\n // This module was written against a stable Kotlin release and relies on plain component1()/component2()\n // destructuring semantics. Override the repo-wide \"-Xname-based-destructuring=complete\" (set in\n // common-configuration.gradle.kts) back down to \"only-syntax\" so short-form destructuring by variable\n@@ -114,5 +147,4 @@\n+    testData(project.isolated, \"src/testData\")\n \n-    testGenerator(\"org.jetbrains.kotlin.documentation.analyzer.GenerateDocumentationAnalyzerTestsKt\")\n+    testGenerator(\"org.jetbrains.kotlin.documentation.analyzer.GenerateDocumentationAnalyzerTestsKt\", generateTestsInBuildDirectory = true)\n \n-    testing {\n-        suites {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9280#discussion_r4455463635"
+    },
+    "label": "POSITIVE",
+    "description": "The test source set explicitly adds the source-tree generated runner directory, wiring that is unnecessary when the generator uses build-directory output.",
+    "provenance": {
+        "workItemId": "pr-9280-97e0d98d81d547bf",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

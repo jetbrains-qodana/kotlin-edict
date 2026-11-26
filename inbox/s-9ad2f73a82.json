@@ -1,0 +1,33 @@
+{
+    "id": "s-9ad2f73a82",
+    "idempotencyKey": "pr-9280-3c5fb52eeb29b332|1|NEGATIVE|.idea/kotlinTestDataPluginTestDataPaths.xml|b7a39e76909f863b32a36b2cb08c553669e28e1c|127:127",
+    "fileRevision": {
+        "path": ".idea/kotlinTestDataPluginTestDataPaths.xml",
+        "revision": "b7a39e76909f863b32a36b2cb08c553669e28e1c",
+        "expectedRanges": [
+            {
+                "start": 127,
+                "end": 127
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9280,
+        "title": "[KDM]  KT-90194 Implement Kotlin documentation model generation ",
+        "discussionMessages": [
+            "Well, there are a lot of different changes, so reviewing the PR is really hard. And the number of comments it has is also huge... Most of them are related to test infrastructure.\n\nI also haven't reviewed the conversion in full detail, but the final test results look good. We will iterate over them as we go.\n\nRegarding other questions in the PR.\n\nAs discussed offline, `refinedElement` completeness and `embeddedElements` are currently out of scope here, as the spec will change here. I think that, for now, it makes sense to drop `embeddedElements` completely and, as a result, `embedSuperTypes` to simplify things and iteration over the model.\n\nAlso, let's not add the collection of typealias declarations. I'm currently revisiting it.\n\nRegarding things missing from the documentable model, e.g., FlexibleType, missed constants type qualifiers: yes, please create a separate issue and implement support for them. It's fine to change the model incompatibly.\n\nFor links in expressions, let's create a specific issue for it, but not implement it right now.\n\nRecords and suspend properties could be out of scope for now. Please create issues about it. For records, even AA doesn't support it. `suspend val coroutineContext` could probably be hardcoded, as it's also hardcoded in the compiler?\n\nRegarding other things:\n\n• `isNonDefaultAccessor` looks ok for now.\n• module-info.java could be supported later on. I think it makes sense to create an issue about support for providing module and package docs.\n\n> After getting rid of the PSI translator, Dokka's ExpectActualMerger could be eliminated as well. Using the Analysis API's ExpectActualMatcher seems much more reliable.\n\nAfter some thought, I think it makes sense to extract this into a separate issue from [KT-89327](https://youtrack.jetbrains.com/issue/KT-89327), and it can be done sooner, independently of any other cleanups. It will both reduce test duration and complexity and simplify implementation.\n",
+            "Can we move all those tests into a top-level directory in `src`? E.g., instead of:\n- Instead of `kotlin-documentation-model/analyzer/src/test/resources/testData/analyzer`\n- Put into `kotlin-documentation-model/analyzer/src/testData`\n\nTo align it with how other tests are configured in the Kotlin repo. `.idea/kotlinTestDataPluginTestDataPaths.xml` should also be updated then.",
+            "> kotlin-documentation-model/analyzer/src/testData\r\n> To align it with how other tests are configured in the Kotlin repo.\r\n\r\nDo you mean `kotlin-documentation-model/analyzer/testData`?",
+            "No, I meant `src/testData`, because we don't currently use the \"[projectDefault](https://github.com/JetBrains/kotlin/blob/761e488ac3962a3ee850a7329e0cb7f6e56e072f/repo/gradle-build-conventions/utilities/src/main/kotlin/sourceSets.kt#L32)\" layout, like in a lot of other modules.\n\nWe can migrate to it in a separate PR (please create an issue) to simplify the structure and further align with the Kotlin repo. This will mean just moving all folders from `analyzer/src/*` to `analyzer/*`, including `testData`, and moving `analyzer/src/main/kotlin` to `analyzer/src`.\nThough I see that not all of the modules in Kotlin do this, so it's not a big deal."
+        ],
+        "diffPositiveToNegative": "--- a/.idea/kotlinTestDataPluginTestDataPaths.xml\n+++ b/.idea/kotlinTestDataPluginTestDataPaths.xml\n@@ -23,6 +23,13 @@\n             </array>\n           </value>\n         </entry>\n+        <entry key=\"$PROJECT_DIR$/compiler/testData/codegen/boxWasmJsInterop\">\n+          <value>\n+            <array>\n+              <option value=\"$PROJECT_DIR$/js/js.tests/build/node/{out,out-min,out-per-module,out-per-module-min}/codegen/{boxWasmJsInteropJs,boxWasmJsInteropEs6}/$TEST_DATA_FILE$_v5.js\" />\n+            </array>\n+          </value>\n+        </entry>\n         <entry key=\"$PROJECT_DIR$/compiler/testData/debug/localVariables\">\n           <value>\n             <array>\n@@ -111,13 +118,13 @@\n         <option value=\"$PROJECT_DIR$/analysis/low-level-api-fir/testData\" />\n         <option value=\"$PROJECT_DIR$/analysis/stubs/testData\" />\n         <option value=\"$PROJECT_DIR$/analysis/symbol-light-classes/testData\" />\n-        <option value=\"$PROJECT_DIR$/compiler/fir/analysis-tests/legacy-fir-tests/testData\" />\n+        <option value=\"$PROJECT_DIR$/compiler/fir/analysis-tests/testData\" />\n         <option value=\"$PROJECT_DIR$/compiler/fir/raw-fir/testData\" />\n         <option value=\"$PROJECT_DIR$/compiler/psi/psi-impl/testData\" />\n         <option value=\"$PROJECT_DIR$/compiler/testData\" />\n         <option value=\"$PROJECT_DIR$/compiler/tests-spec/testData\" />\n         <option value=\"$PROJECT_DIR$/js/js.translator/testData\" />\n-        <option value=\"$PROJECT_DIR$/libraries/tools/kotlin-documentation-model/analyzer/src/test/resources/testData\" />\n+        <option value=\"$PROJECT_DIR$/libraries/tools/kotlin-documentation-model/analyzer/src/testData\" />\n         <option value=\"$PROJECT_DIR$/libraries/tools/kotlinp/jvm/testData\" />\n         <option value=\"$PROJECT_DIR$/native/native.tests/cli-tests/testData\" />\n         <option value=\"$PROJECT_DIR$/native/native.tests/testData\" />\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9280#discussion_r4455499170"
+    },
+    "label": "NEGATIVE",
+    "description": "The IDE test-data plugin points at the analyzer's relocated fixtures under its dedicated src/testData directory.",
+    "provenance": {
+        "workItemId": "pr-9280-3c5fb52eeb29b332",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

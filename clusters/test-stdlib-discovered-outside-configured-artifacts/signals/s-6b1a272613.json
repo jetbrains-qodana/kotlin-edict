@@ -1,0 +1,32 @@
+{
+    "id": "s-6b1a272613",
+    "idempotencyKey": "pr-9280-cb401b1e7a712fc8|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/TestSupport.kt|b2d6e57612e2b7174885d7cea092a8d113d4c27e|28:31",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/TestSupport.kt",
+        "revision": "b2d6e57612e2b7174885d7cea092a8d113d4c27e",
+        "expectedRanges": [
+            {
+                "start": 28,
+                "end": 31
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9280,
+        "title": "[KDM]  KT-90194 Implement Kotlin documentation model generation ",
+        "discussionMessages": [
+            "Well, there are a lot of different changes, so reviewing the PR is really hard. And the number of comments it has is also huge... Most of them are related to test infrastructure.\n\nI also haven't reviewed the conversion in full detail, but the final test results look good. We will iterate over them as we go.\n\nRegarding other questions in the PR.\n\nAs discussed offline, `refinedElement` completeness and `embeddedElements` are currently out of scope here, as the spec will change here. I think that, for now, it makes sense to drop `embeddedElements` completely and, as a result, `embedSuperTypes` to simplify things and iteration over the model.\n\nAlso, let's not add the collection of typealias declarations. I'm currently revisiting it.\n\nRegarding things missing from the documentable model, e.g., FlexibleType, missed constants type qualifiers: yes, please create a separate issue and implement support for them. It's fine to change the model incompatibly.\n\nFor links in expressions, let's create a specific issue for it, but not implement it right now.\n\nRecords and suspend properties could be out of scope for now. Please create issues about it. For records, even AA doesn't support it. `suspend val coroutineContext` could probably be hardcoded, as it's also hardcoded in the compiler?\n\nRegarding other things:\n\n• `isNonDefaultAccessor` looks ok for now.\n• module-info.java could be supported later on. I think it makes sense to create an issue about support for providing module and package docs.\n\n> After getting rid of the PSI translator, Dokka's ExpectActualMerger could be eliminated as well. Using the Analysis API's ExpectActualMatcher seems much more reliable.\n\nAfter some thought, I think it makes sense to extract this into a separate issue from [KT-89327](https://youtrack.jetbrains.com/issue/KT-89327), and it can be done sooner, independently of any other cleanups. It will both reduce test duration and complexity and simplify implementation.\n",
+            "That's super hacky approach.\nIs it possible to migrate the the same approach used in Swift Export: https://github.com/JetBrains/kotlin/blob/2d4277846d8845a0816f53227f0892ffd98cec17/native/swift/swift-export-standalone-integration-tests/testFixtures/org/jetbrains/kotlin/swiftexport/standalone/test/AbstractSwiftExportTest.kt#L139\n\nOr, maybe there is already a way for this in other compiler tests. I believe, it's a common thing?\nOr, maybe there is something easier for JS stdlib?",
+            "Oh... another AI leftover\r\nSo I will reuse the BCV approach here.\r\nSwiftExport uses the `kotlin.internal.native.test.nativeHome` property from `nativeTestTask` which is quite heavyweight for our purposes."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/TestSupport.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/TestSupport.kt\n@@ -26,10 +47,8 @@\n+ * Without it, tests that need this klib are skipped via JUnit `Assumptions.assumeTrue` rather than failed.\n  */\n-internal val nativeStdlibKlib: File by lazy {\n-    File(System.getProperty(\"user.home\"), \".konan\")\n-        .listFiles { f -> f.isDirectory && f.name.startsWith(\"kotlin-native-prebuilt-\") }\n-        ?.mapNotNull { dist -> File(dist, \"klib/common/stdlib\").takeIf { it.isDirectory } }\n-        ?.maxByOrNull { it.lastModified() }\n-        ?: error(\n-            \"Could not find a prebuilt Kotlin/Native distribution under \" +\n-                    \"~/.konan/kotlin-native-prebuilt-*/klib/common/stdlib. Run a Kotlin/Native-related Gradle task \" +\n-                    \"once (e.g. anything that provisions the K/N compiler) before running this test.\"\n+internal val nativeStdlibKlib: File\n+    get() {\n+        val path = System.getProperty(NATIVE_STDLIB_KLIB_PATH_PROPERTY)\n+        assumeTrue(\n+            path != null,\n+            \"Kotlin/Native is not enabled: pass `-Pkotlin.native.enabled=true` to Gradle \" +\n@@ -37,0 +57,4 @@\n+        return File(path)\n+    }\n+\n+private const val NATIVE_STDLIB_KLIB_PATH_PROPERTY = \"kotlin.native.stdlib.klib.path\"\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9280#discussion_r4466626022"
+    },
+    "label": "POSITIVE",
+    "description": "The Native test fixture discovers its stdlib by scanning the user's Konan cache and selecting the most recently modified distribution rather than using the artifact set up by the test build.",
+    "provenance": {
+        "workItemId": "pr-9280-cb401b1e7a712fc8",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

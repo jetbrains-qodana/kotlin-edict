@@ -1,0 +1,39 @@
+{
+    "id": "s-5024ed2405",
+    "idempotencyKey": "pr-9280-8aaef173c355a045|1|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/internal/TypeConversion.kt|b7a39e76909f863b32a36b2cb08c553669e28e1c|41:41,59:59,132:132",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/internal/TypeConversion.kt",
+        "revision": "b7a39e76909f863b32a36b2cb08c553669e28e1c",
+        "expectedRanges": [
+            {
+                "start": 41,
+                "end": 41
+            },
+            {
+                "start": 59,
+                "end": 59
+            },
+            {
+                "start": 132,
+                "end": 132
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9280,
+        "title": "[KDM]  KT-90194 Implement Kotlin documentation model generation ",
+        "discussionMessages": [
+            "Thanks for splitting the commits!\n\nThough the newly introduced commit with most of the changes (https://github.com/JetBrains/kotlin/pull/9280/changes/0ae174c6868723c9f6ae0df4f2c538578978507f) was really hard to review, TBH, as it agains contains a lot of changes, which ideally could have been several `fixup` commits that could be merged after the review is completed and the PR is merged.\n\nIt feels like we are almost ready, but I still think we need to do a bit of cleanup in the test infrastructure.",
+            "I think that it would be nice to insert an issue in every TODO like this, regarding when we are going to fix this.\nDo you mind checking all TODOs in this new `analyzer` implementation, link them to coresponding issues, and mention in those issues, \"see also `TODO[KT-XXX]`\"?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/internal/TypeConversion.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/internal/TypeConversion.kt\n@@ -38,7 +38,7 @@\n     is BooleanValue -> Const(KdConstExpression(KdConstValue.Boolean(value), expression = null))\n     is StringValue -> Const(KdConstExpression(KdConstValue.String(value), expression = null))\n     is NullValue -> Const(KdConstExpression(Null, expression = null))\n-    // TODO new annotation const values: [UInt], [Chat], [Byte] and so on\n+    // TODO KT-91717 new annotation const values: [UInt], [Chat], [Byte] and so on\n     is LiteralValue -> Const(KdConstExpression(Null, expression = KdExpression(text(), emptyList())))\n }\n \n@@ -56,7 +56,7 @@\n \n // region Types\n \n-// TODO [FlexibleType] is not present in Documentable model\n+// TODO KT-91717 [FlexibleType] is not present in Documentable model\n internal fun Bound.toKdType(sourceSet: DokkaSourceSet): KdType = when (this) {\n     is Nullable -> inner.toKdType(sourceSet).withNullable(true)\n     is DefinitelyNonNullable -> KdDefinitelyNotNullType(inner.toKdType(sourceSet))\n@@ -129,7 +129,7 @@\n             KdClassTypeQualifier(\n                 simpleName,\n                 projections.map { it.toKdTypeProjection(sourceSet) })\n-        ), // TODO type qualifiers for \"nested\" declarations in Documentable model\n+        ), // TODO KT-91717 type qualifiers for \"nested\" declarations in Documentable model\n         classLikeId = dri.toKdElementId(),\n         isMarkedNullable = false,\n         annotations = annotations,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9280#discussion_r4551401801"
+    },
+    "label": "NEGATIVE",
+    "description": "TODO comments for unsupported documentation model conversions name the issue tracking that work.",
+    "provenance": {
+        "workItemId": "pr-9280-8aaef173c355a045",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

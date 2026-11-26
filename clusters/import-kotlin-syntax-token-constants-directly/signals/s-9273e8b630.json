@@ -1,0 +1,31 @@
+{
+    "id": "s-9273e8b630",
+    "idempotencyKey": "pr-9984-59a30ff9fa384a4c|0|POSITIVE|compiler/psi/psi-frontend-utils/src/org/jetbrains/kotlin/resolve/ModifierCheckerHelpers.kt|b8f815bf4d9ce85000420e675a42d331f6d84d68|59:59",
+    "fileRevision": {
+        "path": "compiler/psi/psi-frontend-utils/src/org/jetbrains/kotlin/resolve/ModifierCheckerHelpers.kt",
+        "revision": "b8f815bf4d9ce85000420e675a42d331f6d84d68",
+        "expectedRanges": [
+            {
+                "start": 59,
+                "end": 59
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9984,
+        "title": "Parse tree agnostic modifier checkers",
+        "discussionMessages": [
+            "Please add imports for all specific tokens to keep the diff much smaller.",
+            "Fixed in https://github.com/JetBrains/kotlin/pull/9984/changes/4af37ddaae2ea086773859249437c120fe5155a7 (the previous commit is replaced)"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/psi/psi-frontend-utils/src/org/jetbrains/kotlin/resolve/ModifierCheckerHelpers.kt\n+++ b/compiler/frontend.common/src/org/jetbrains/kotlin/resolve/KotlinModifierHelpers.kt\n@@ -8,4 +8,6 @@\n import org.jetbrains.kotlin.config.LanguageFeature\n import org.jetbrains.kotlin.config.LanguageVersionSettings\n import org.jetbrains.kotlin.descriptors.annotations.KotlinTarget\n-import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.ABSTRACT_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.ACTUAL_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.ANNOTATION_MODIFIER\n@@ -11,0 +25,13 @@\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.INLINE_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.INNER_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.INTERNAL_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.IN_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.LATEINIT_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.NOINLINE_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.OBJECT_KEYWORD\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.OPEN_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.OPERATOR_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.OUT_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.OVERRIDE_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.PRIVATE_MODIFIER\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds.PROTECTED_MODIFIER\n@@ -56,7 +128,0 @@\n-private fun buildCompatibilityMap(): Map<Pair<SyntaxId, SyntaxId>, Compatibility> {\n-    val result = hashMapOf<Pair<SyntaxId, SyntaxId>, Compatibility>()\n-    // Variance: in + out are incompatible\n-    result += incompatibilityRegister(KotlinSyntaxTokenIds.IN_MODIFIER, KotlinSyntaxTokenIds.OUT_MODIFIER)\n-    // Visibilities: incompatible\n-    result += incompatibilityRegister(\n-        KotlinSyntaxTokenIds.PRIVATE_MODIFIER,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9984#discussion_r4626585445"
+    },
+    "label": "POSITIVE",
+    "description": "Modifier compatibility rules repeat the token-container qualifier at references to individual syntax token constants.",
+    "provenance": {
+        "workItemId": "pr-9984-59a30ff9fa384a4c",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

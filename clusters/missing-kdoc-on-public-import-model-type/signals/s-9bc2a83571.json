@@ -1,0 +1,30 @@
+{
+    "id": "s-9bc2a83571",
+    "idempotencyKey": "pr-9373-bab54a81b9fbc34c|1|NEGATIVE|libraries/tools/kotlin-import-models/src/main/kotlin/org/jetbrains/kotlin/importmodels/ModelRequest.kt|d0684d69b4cffdbdf966f84af0df17913a52f5bd|9:10",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-import-models/src/main/kotlin/org/jetbrains/kotlin/importmodels/ModelRequest.kt",
+        "revision": "d0684d69b4cffdbdf966f84af0df17913a52f5bd",
+        "expectedRanges": [
+            {
+                "start": 9,
+                "end": 10
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9373,
+        "title": "[Gradle] Add the kotlin-import-models artifact",
+        "discussionMessages": [
+            "I think we should also add KDocs to public types"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-import-models/src/main/kotlin/org/jetbrains/kotlin/importmodels/ModelRequest.kt\n+++ b/libraries/tools/kotlin-import-models/src/main/kotlin/org/jetbrains/kotlin/importmodels/ModelRequest.kt\n@@ -5,6 +5,10 @@\n \n package org.jetbrains.kotlin.importmodels\n \n+/**\n+ * Parameter of a Kotlin import model request, which the IDE passes through the Gradle Tooling API.\n+ * [kotlinModelId] is one of [KotlinImportModelIds], and [kotlinModelParameters] holds the model's serialized parameters.\n+ */\n interface ModelRequest {\n     // Nullable because the Tooling API passes the request as a proxy, which returns null for a property the IDE didn't set\n     var kotlinModelId: String?\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9373#discussion_r4422710347"
+    },
+    "label": "NEGATIVE",
+    "description": "The public request interface has KDoc explaining the Gradle Tooling API handoff and the roles of its model ID and serialized parameters.",
+    "provenance": {
+        "workItemId": "pr-9373-bab54a81b9fbc34c",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

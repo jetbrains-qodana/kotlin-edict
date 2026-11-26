@@ -1,0 +1,30 @@
+{
+    "id": "s-6c6caf7bbb",
+    "idempotencyKey": "pr-9373-bab54a81b9fbc34c|0|NEGATIVE|libraries/tools/kotlin-import-models/src/main/kotlin/org/jetbrains/kotlin/importmodels/KotlinGradleModel.kt|d0684d69b4cffdbdf966f84af0df17913a52f5bd|11:12",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-import-models/src/main/kotlin/org/jetbrains/kotlin/importmodels/KotlinGradleModel.kt",
+        "revision": "d0684d69b4cffdbdf966f84af0df17913a52f5bd",
+        "expectedRanges": [
+            {
+                "start": 11,
+                "end": 12
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9373,
+        "title": "[Gradle] Add the kotlin-import-models artifact",
+        "discussionMessages": [
+            "I think we should also add KDocs to public types"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-import-models/src/main/kotlin/org/jetbrains/kotlin/importmodels/KotlinGradleModel.kt\n+++ b/libraries/tools/kotlin-import-models/src/main/kotlin/org/jetbrains/kotlin/importmodels/KotlinGradleModel.kt\n@@ -7,6 +7,10 @@\n \n import java.io.Serializable\n \n+/**\n+ * Model that the Kotlin Gradle Plugin returns to the IDE for a [ModelRequest].\n+ * [kotlinModelResult] holds a serialized [org.jetbrains.kotlin.importmodels.proto.Result].\n+ */\n interface KotlinGradleModel : Serializable {\n     val kotlinModelResult: ByteArray\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9373#discussion_r4422710347"
+    },
+    "label": "NEGATIVE",
+    "description": "The public model interface has KDoc explaining when it is returned and what its serialized result contains.",
+    "provenance": {
+        "workItemId": "pr-9373-bab54a81b9fbc34c",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

@@ -1,7 +1,8 @@
 {
     "id": "kdoc-repeats-implementation-details",
     "language": "Kotlin",
-    "status": "Generated",
+    "status": "Pending",
+    "predecessorId": "kdoc-repeats-implementation-details",
     "processedSignalIds": [
         "s-0508170397",
         "s-30f2670008",

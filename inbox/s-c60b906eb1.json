@@ -1,0 +1,32 @@
+{
+    "id": "s-c60b906eb1",
+    "idempotencyKey": "pr-9373-625cf40bcc660f3a|0|POSITIVE|libraries/tools/kotlin-import-models/src/main/proto/kotlin_import_models.proto|0e8af3bcce83176691149bc7ecdcff3a56a1cf64|54:54",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-import-models/src/main/proto/kotlin_import_models.proto",
+        "revision": "0e8af3bcce83176691149bc7ecdcff3a56a1cf64",
+        "expectedRanges": [
+            {
+                "start": 54,
+                "end": 54
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9373,
+        "title": "[Gradle] Add the kotlin-import-models artifact",
+        "discussionMessages": [
+            "/final",
+            "2?",
+            "Of course, thanks! Copy-pasted from the POC branch :)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-import-models/src/main/proto/kotlin_import_models.proto\n+++ b/libraries/tools/kotlin-import-models/src/main/proto/kotlin_import_models.proto\n@@ -51,5 +51,5 @@\n \n message ProjectModel {\n   string id = 1;\n-  repeated CompilationUnitId compilation_unit_ids = 3;\n+  repeated CompilationUnitId compilation_unit_ids = 2;\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9373#discussion_r4479405061"
+    },
+    "label": "POSITIVE",
+    "description": "The new ProjectModel schema assigns compilation_unit_ids tag 3 immediately after tag 1, leaving the unused tag 2 unassigned.",
+    "provenance": {
+        "workItemId": "pr-9373-625cf40bcc660f3a",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

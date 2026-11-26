@@ -1,0 +1,32 @@
+{
+    "id": "s-b33a286296",
+    "idempotencyKey": "pr-10049-23564c4ea2dedfe5|1|NEGATIVE|libraries/ReadMe.md|80167203414ad23af68d18c56bb68596939dcb7a|72:72",
+    "fileRevision": {
+        "path": "libraries/ReadMe.md",
+        "revision": "80167203414ad23af68d18c56bb68596939dcb7a",
+        "expectedRanges": [
+            {
+                "start": 72,
+                "end": 72
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10049,
+        "title": "Update libraries/ReadMe.md with IDE Maven build setup tips",
+        "discussionMessages": [
+            "The inline comment after `\\` breaks the command: the line no longer continues, find fails with \"paths must precede expression\", the next lines run as a separate command, and nothing is deleted. Could you move the comment to its own line above find? Suggest:\n\n```shell\n# Replace XXXX with the build number from kotlin.bootstrap.version in libraries/pom.xml\nfind ~/.m2/repository/org/jetbrains/kotlin \\\n  -type f \\\n  -path \"*/2.5.20-dev-XXXX/*\" \\\n  \\( -name \"_remote.repositories\" -o -name \"*.lastUpdated\" \\) \\\n  -print -delete\n```",
+            "It would be just easier to copy-paste the command.",
+            "Good point! I simplified this section and removed anything unnecessary from the snippet so it's easier to copy: 91a3206b79cbc8cd9a6845f0661ff8a63de455cc."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/ReadMe.md\n+++ b/libraries/ReadMe.md\n@@ -64,22 +64,18 @@\n Name: JDK_17_0, Value: path-to-jdk-17\n ```\n \n-If you're having issues with unresolved symbols in code, run this command and then \"Reload All Maven Projects\" in the Maven tool window:\n+If you're having issues with unresolved symbols in code, run this command and then \"Reload All Maven Projects\" in the Maven tool window (see KT-85580 for a detailed explanation):\n \n ```shell\n-# Maven caches failed resolution attempts in .lastUpdated files and records which repository an artifact was fetched from in \n-# _remote.repositories. When the initial sync fails (artifact not yet available), these files prevent Maven from retrying — even \n-# after the artifact is installed locally. The _remote.repositories file is particularly important: if it records central as the \n-# source (from the failed attempt), Maven won't look in other repositories like bootstrap. Deleting both files forces Maven to \n-# resolve artifacts from scratch. See KT-85580.\n-\n find ~/.m2/repository/org/jetbrains/kotlin \\\n   -type f \\\n-  -path \"*/2.5.0-dev-*/*\" \\  # replace with current version prefix\n+  -path \"*/2.5.20-dev-XXXX/*\" \\\n   \\( -name \"_remote.repositories\" -o -name \"*.lastUpdated\" \\) \\\n   -delete\n ```\n \n+Replace XXXX with the build number from kotlin.bootstrap.version in libraries/pom.xml, and replace \"2.5.20\" with the current version prefix.\n+\n ### Working with Maven Integration Tests\n \n You can navigate to `libraries/kotlin-maven-plugin-test` and work with Maven integration tests.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10049#discussion_r4645134561"
+    },
+    "label": "NEGATIVE",
+    "description": "The shell snippet ends its path-filter line with a backslash and puts the version-substitution instructions outside the command, so the next line continues the find expression.",
+    "provenance": {
+        "workItemId": "pr-10049-23564c4ea2dedfe5",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

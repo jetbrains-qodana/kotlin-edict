@@ -2,6 +2,24 @@
     "id": "public-visibility-on-internal-implementation-types",
     "language": "Kotlin",
     "status": "Generated",
+    "promotions": [
+        {
+            "id": "p-a5f34615f9f7497baf984fd9",
+            "inspectionDigest": "adda9fa76d8bc95bd9aa3173cd7a51ccb44f8cc9f7299b82b907af8e7caa5a9b",
+            "targetBranch": "main",
+            "targetPath": "inspections/public-visibility-on-internal-implementation-types.inspection.kts",
+            "pullRequest": {
+                "provider": "github",
+                "owner": "jetbrains-qodana",
+                "repository": "kotlin-edict",
+                "id": "1",
+                "url": "https://github.com/jetbrains-qodana/kotlin-edict/pull/1"
+            },
+            "state": "ON_REVIEW",
+            "createdAt": "2026-11-26T16:21:52.679253897Z",
+            "updatedAt": "2026-11-26T16:21:52.679253897Z"
+        }
+    ],
     "processedSignalIds": [
         "s-017e8649a3",
         "s-15de262c98",

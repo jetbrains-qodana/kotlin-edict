@@ -1,0 +1,30 @@
+{
+    "id": "s-c33830e2de",
+    "idempotencyKey": "pr-9984-cdf7528daca1ca9b|1|NEGATIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt|d95618270a1338b12f53c833e2706fcd3dba5be0|502:502",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt",
+        "revision": "d95618270a1338b12f53c833e2706fcd3dba5be0",
+        "expectedRanges": [
+            {
+                "start": 502,
+                "end": 502
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9984,
+        "title": "Parse tree agnostic modifier checkers",
+        "discussionMessages": [
+            "Status check"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt\n@@ -503,15 +496,10 @@\n         }\n     }\n \n-    private fun FirPropertySymbol.isRelatedToParameter(parameter: FirValueParameterSymbol?): Boolean =\n-        name == parameter?.name && source?.kind is KtFakeSourceElementKind\n-\n-    private fun FirValueParameterSymbol.isNotFinalReadOnly(primaryConstructorProperty: FirPropertySymbol?): Boolean {\n+    private fun FirValueParameterSymbol.isNotSimpleValProperty(primaryConstructorProperty: FirPropertySymbol?): Boolean {\n         if (primaryConstructorProperty == null) return true\n \n-        val isOpen = hasModifier(KotlinSyntaxTokenIds.OPEN_MODIFIER)\n-\n-        return isVararg || !primaryConstructorProperty.isVal || isOpen\n+        return isVararg || !primaryConstructorProperty.isVal\n     }\n \n     // Unlike inline value classes, full value classes store their properties as fields, so `Unit` and `Nothing` are fine there.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9984#discussion_r4626662134"
+    },
+    "label": "NEGATIVE",
+    "description": "The simple val-property check uses the FIR vararg and val flags without inferring property modality from the parameter's open token.",
+    "provenance": {
+        "workItemId": "pr-9984-cdf7528daca1ca9b",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

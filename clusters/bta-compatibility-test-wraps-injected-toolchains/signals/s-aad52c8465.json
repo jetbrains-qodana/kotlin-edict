@@ -1,0 +1,34 @@
+{
+    "id": "s-aad52c8465",
+    "idempotencyKey": "pr-9972-f20f23f569f4abd7|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/UnsupportedToolchainTest.kt|aa0aa620759f753e80d7ba873e657f05ffa279de|53:53",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/UnsupportedToolchainTest.kt",
+        "revision": "aa0aa620759f753e80d7ba873e657f05ffa279de",
+        "expectedRanges": [
+            {
+                "start": 53,
+                "end": 53
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9972,
+        "title": "KT-87011 [BTA] Unsupported toolchain reported as generic IllegalStateException",
+        "discussionMessages": [
+            "/final\r\n\r\nCheck my comments before merging.",
+            "nit: I think this would be better addressed by updating our test setup rather than adding this workaround. That said, since V1Adapter is expected to be removed soon, I’m not sure the setup change would be worth the effort.\n\ncc: @wojtek-kalicinski ",
+            "Actually, this might be enough: https://github.com/JetBrains/kotlin/pull/10042",
+            "Thanks! I'll wait till your commit get merged and then rebase",
+            "~~Feel free to merge your changes - my PR is small and easy to change, so I can handle it.~~\r\n\r\nIt's being merged right now."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/UnsupportedToolchainTest.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/UnsupportedToolchainTest.kt\n@@ -14,7 +14,6 @@\n import org.jetbrains.kotlin.buildtools.api.wasm.WasmPlatformToolchain\n import org.jetbrains.kotlin.buildtools.tests.compilation.BaseCompilationTest\n import org.jetbrains.kotlin.buildtools.tests.compilation.model.BtaVersionsOnlyCompilationTest\n-import org.jetbrains.kotlin.buildtools.tests.compilation.util.btaClassloader\n import org.jetbrains.kotlin.tooling.core.KotlinToolingVersion\n import org.junit.jupiter.api.Assertions.assertEquals\n import org.junit.jupiter.api.Assertions.assertNotNull\n@@ -29,8 +28,7 @@\n \n     @DisplayName(\"Platform toolchains are available from the compiler version that introduced them and fail with UnsupportedToolchainException before it\")\n     @BtaVersionsOnlyCompilationTest\n-    fun testPlatformToolchainAvailability(testToolchains: KotlinToolchains) {\n-        val kotlinToolchains = testToolchains.withCompatibilityWrappers()\n+    fun testPlatformToolchainAvailability(kotlinToolchains: KotlinToolchains) {\n         val compilerVersion = KotlinToolingVersion(kotlinToolchains.getCompilerVersion())\n         // JVM is available on every version: the compat adapter provides it before 2.3.0\n         assertNotNull(kotlinToolchains.getToolchain(JvmPlatformToolchain::class.java))\n@@ -51,14 +49,10 @@\n \n     @DisplayName(\"An unknown toolchain type fails with UnsupportedToolchainException\")\n     @BtaVersionsOnlyCompilationTest\n-    fun testUnknownToolchain(testToolchains: KotlinToolchains) {\n-        testToolchains.withCompatibilityWrappers().assertUnsupported(UnknownToolchain::class.java)\n+    fun testUnknownToolchain(kotlinToolchains: KotlinToolchains) {\n+        kotlinToolchains.assertUnsupported(UnknownToolchain::class.java)\n     }\n \n-    // The [v1] toolchain is the bare compat adapter; consumers load it through loadImplementation, which adds the wrappers\n-    private fun KotlinToolchains.withCompatibilityWrappers(): KotlinToolchains =\n-        if (this::class.simpleName == \"KotlinToolchainsV1Adapter\") KotlinToolchains.loadImplementation(btaClassloader) else this\n-\n     private fun KotlinToolchains.assertUnsupported(type: Class<out KotlinToolchains.Toolchain>) {\n         val exception = assertThrows<UnsupportedToolchainException> { getToolchain(type) }\n         assertEquals(type, exception.toolchainType)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9972#discussion_r4643487150"
+    },
+    "label": "NEGATIVE",
+    "description": "The compatibility test uses its injected toolchains fixture directly to assert that an unknown toolchain is unsupported.",
+    "provenance": {
+        "workItemId": "pr-9972-f20f23f569f4abd7",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

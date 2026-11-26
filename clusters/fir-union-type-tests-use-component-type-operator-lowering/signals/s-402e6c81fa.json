@@ -1,0 +1,31 @@
+{
+    "id": "s-402e6c81fa",
+    "idempotencyKey": "pr-9998-b22f5a765d82df0f|1|NEGATIVE|compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/Fir2IrVisitor.kt|481fe8047bb5f17a6d9c84289840c0bba037fa7f|1920:1920",
+    "fileRevision": {
+        "path": "compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/Fir2IrVisitor.kt",
+        "revision": "481fe8047bb5f17a6d9c84289840c0bba037fa7f",
+        "expectedRanges": [
+            {
+                "start": 1920,
+                "end": 1920
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9998,
+        "title": "Union Types Type Operators",
+        "discussionMessages": [
+            "Do I understand correctly that `e is NonError | E1 | E2` is prohibited? ",
+            "It's not prohibitted, but you definitely found a bug 👍 "
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/Fir2IrVisitor.kt\n+++ b/compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/Fir2IrVisitor.kt\n@@ -1828,5 +1828,4 @@\n-            // is NonError and !is NonError is translated to !is RichError and is RichError\n+            val irArgumentExpression = convertToIrExpression(typeOperatorCall.argument)\n             val coneType = typeOperatorCall.conversionTypeRef.coneType\n-            val isNonError = coneType.classId == StandardClassIds.NonError\n-            val isUnion = coneType is ConeUnionType\n-            val irArgumentExpression = convertToIrExpression(typeOperatorCall.argument)\n+            typeOperatorCallExpression(startOffset, endOffset, coneType, typeOperatorCall.operation, irArgumentExpression)\n+        }\n@@ -1833,4 +1833,4 @@\n \n-            when (typeOperatorCall.operation) {\n-                FirOperation.IS, FirOperation.NOT_IS ->  {\n-                    val irTypeOperator = if (typeOperatorCall.operation == FirOperation.IS) {\n+    private fun typeOperatorCallExpression(\n+        startOffset: Int,\n+        endOffset: Int,\n@@ -1836,0 +1839,7 @@\n+        irArgumentExpression: IrExpression,\n+    ): IrExpression {\n+        // is NonError and !is NonError is translated to !is RichError and is RichError\n+        val isNonError = coneType.classId == StandardClassIds.NonError\n+        val isUnion = coneType is ConeUnionType\n+\n+        return when (operation) {\n@@ -1837,14 +1847,12 @@\n+                if (isUnion) {\n+                    instanceOfUnionType(startOffset, endOffset, irArgumentExpression, coneType, operation)\n+                } else {\n+                    val irTypeOperator = if (operation == IS) {\n                         if (isNonError) IrTypeOperator.NOT_INSTANCEOF else IrTypeOperator.INSTANCEOF\n                     } else {\n                         if (isNonError) IrTypeOperator.INSTANCEOF else IrTypeOperator.NOT_INSTANCEOF\n                     }\n-\n-                    if (isUnion) {\n-                        instanceOfUnionType(startOffset, endOffset, irArgumentExpression, coneType, irTypeOperator)\n+                    val irTypeOperand = if (isNonError) {\n+                        // We need to invert nullability because `is NonError` <=> `!is RichError?`\n+                        StandardTypes.richError(isMarkedNullable = !coneType.isMarkedNullable).toIrType()\n                     } else {\n-                        val irTypeOperand = if (isNonError) {\n-                            // We need to invert nullability because `is NonError` <=> `!is RichError?`\n-                            StandardTypes.richError(isMarkedNullable = !coneType.isMarkedNullable).toIrType()\n-                        } else {\n-                            coneType.toIrType()\n-                        }\n@@ -1913,3 +1919,5 @@\n-        }.reduce<IrExpression, IrExpression> { l, r ->\n-            if (irTypeOperator == INSTANCEOF) {\n+            // Delegate back to typeOperatorCallExpression to properly support NonError as union component.\n+            typeOperatorCallExpression(startOffset, endOffset, it, operation, IrGetValueImpl(startOffset, endOffset, variableSymbol))\n+        }.reduce { l, r ->\n+            if (operation == IS) {\n                 logicalOr(startOffset, endOffset, l, r)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9998#discussion_r4630360076"
+    },
+    "label": "NEGATIVE",
+    "description": "Each union type-test component goes through ordinary type-operator lowering, so a NonError component uses the inverted RichError test with complementary nullability.",
+    "provenance": {
+        "workItemId": "pr-9998-b22f5a765d82df0f",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

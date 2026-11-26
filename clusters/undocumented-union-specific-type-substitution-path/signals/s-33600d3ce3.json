@@ -1,0 +1,30 @@
+{
+    "id": "s-33600d3ce3",
+    "idempotencyKey": "pr-10002-9be3473342e2bbed|0|NEGATIVE|compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/TypeExpansionUtils.kt|d5aede915c532a1752e1d2186012807382f55786|242:246",
+    "fileRevision": {
+        "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/TypeExpansionUtils.kt",
+        "revision": "d5aede915c532a1752e1d2186012807382f55786",
+        "expectedRanges": [
+            {
+                "start": 242,
+                "end": 246
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10002,
+        "title": "[FIR] Adapt type alias expansion for union types",
+        "discussionMessages": [
+            "Probably, it's worth commenting that here we can only get from replacing `T` in `T | E1..`, while other regular cases like `A<A<T>>` are handled via `substituteArgument`."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/TypeExpansionUtils.kt\n+++ b/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/TypeExpansionUtils.kt\n@@ -239,7 +239,11 @@\n     expandedConeType: (FirTypeAlias) -> ConeSimpleKotlinType? = FirTypeAlias::expandedConeTypeWithEnsuredPhase,\n ): ConeSubstitutor = object : AbstractConeSubstitutor(useSiteSession.typeContext) {\n     override fun substituteType(type: ConeKotlinType): ConeKotlinType? {\n+        // Regular type arguments are handled by `substituteArgument`,\n+        // so we only land here for components of union types.\n+        // We'd also land here for the original type of a DNN but that's currently bugged,\n+        // see TODO(KT-91521) in `substituteArgument`.\n         if (type !is ConeTypeParameterType) return null\n         val projection = typeAliasMap[type.lookupTag.symbol] ?: return null\n \n         if (projection !is ConeKotlinType) return ConeErrorType(\n@@ -269,7 +273,7 @@\n         val mappedType =\n             mappedProjection.type\n                 .updateNullabilityIfNeeded(type)\n-                .let { mappedType -> mappedType.withAttributes(type.attributes.add(mappedType.attributes)) }\n+                .withCombinedAttributesFrom(type)\n \n         if (mappedProjection.kind == projection.kind || projection.kind == ProjectionKind.INVARIANT) {\n             return wrapProjection(mappedProjection, mappedType)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10002#discussion_r4633338896"
+    },
+    "label": "NEGATIVE",
+    "description": "The direct type-substitution branch documents that it handles union components and that ordinary type arguments go through the argument-substitution path.",
+    "provenance": {
+        "workItemId": "pr-10002-9be3473342e2bbed",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

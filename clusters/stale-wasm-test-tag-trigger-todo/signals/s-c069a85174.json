@@ -1,0 +1,30 @@
+{
+    "id": "s-c069a85174",
+    "idempotencyKey": "pr-9218-ef22e5fd8641c3e1|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/js/WasmNpmToolingDependenciesIT.kt|577b20040f3dd44db6064f877bc78361eadd2b67|47:47",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/js/WasmNpmToolingDependenciesIT.kt",
+        "revision": "577b20040f3dd44db6064f877bc78361eadd2b67",
+        "expectedRanges": [
+            {
+                "start": 47,
+                "end": 47
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9218,
+        "title": "[Gradle] Test Federation: Wasm, ABI validation, MPP DSL ITs",
+        "discussionMessages": [
+            "So should this annotation be removed or not?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/js/WasmNpmToolingDependenciesIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/js/WasmNpmToolingDependenciesIT.kt\n@@ -44,7 +44,7 @@\n     }\n \n     @GradleTest\n-    @WasmJsGradlePluginTests // TODO Should remove `@MustRunOnChangesInWasm`. These tests are unaffected by Wasm compiler.\n+    @WasmJsGradlePluginTests\n     fun `can override versions of Wasm npm tooling dependencies`(\n         gradleVersion: GradleVersion,\n     ) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9218#discussion_r4613770633"
+    },
+    "label": "POSITIVE",
+    "description": "The Wasm JS test tag on the npm tooling-version test has a stale TODO that calls for removing a Wasm compiler change annotation not declared there.",
+    "provenance": {
+        "workItemId": "pr-9218-ef22e5fd8641c3e1",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

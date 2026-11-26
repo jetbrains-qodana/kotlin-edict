@@ -1,0 +1,31 @@
+{
+    "id": "s-9933fc09a3",
+    "idempotencyKey": "pr-9998-00beb3881248cf06|0|NEGATIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/expression/FirCastOperatorsChecker.kt|481fe8047bb5f17a6d9c84289840c0bba037fa7f|41:41",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/expression/FirCastOperatorsChecker.kt",
+        "revision": "481fe8047bb5f17a6d9c84289840c0bba037fa7f",
+        "expectedRanges": [
+            {
+                "start": 41,
+                "end": 41
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9998,
+        "title": "Union Types Type Operators",
+        "discussionMessages": [
+            "/final",
+            "I think we should have TODO with a follow-up here."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/expression/FirCastOperatorsChecker.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/expression/FirCastOperatorsChecker.kt\n@@ -38,6 +38,7 @@\n \n         val rUserType = expression.conversionTypeRef.coneType.finalApproximationOrSelf()\n \n+        // TODO(KT-91989) implement proper checks for union types\n         if (l.originalType is ConeUnionType || r is ConeUnionType) {\n             return\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9998#discussion_r4680392692"
+    },
+    "label": "NEGATIVE",
+    "description": "A tracked TODO records the missing applicability checks next to the temporary early return for union types.",
+    "provenance": {
+        "workItemId": "pr-9998-00beb3881248cf06",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

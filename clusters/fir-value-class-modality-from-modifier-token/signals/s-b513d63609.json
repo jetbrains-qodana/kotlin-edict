@@ -1,0 +1,34 @@
+{
+    "id": "s-b513d63609",
+    "idempotencyKey": "pr-9984-cdf7528daca1ca9b|0|POSITIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt|26aca2c652d76c568fd382660a34916c948eb926|512:512,514:514",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt",
+        "revision": "26aca2c652d76c568fd382660a34916c948eb926",
+        "expectedRanges": [
+            {
+                "start": 512,
+                "end": 512
+            },
+            {
+                "start": 514,
+                "end": 514
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9984,
+        "title": "Parse tree agnostic modifier checkers",
+        "discussionMessages": [
+            "Status check"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt\n@@ -503,15 +496,10 @@\n         }\n     }\n \n-    private fun FirPropertySymbol.isRelatedToParameter(parameter: FirValueParameterSymbol?): Boolean =\n-        name == parameter?.name && source?.kind is KtFakeSourceElementKind\n-\n-    private fun FirValueParameterSymbol.isNotFinalReadOnly(primaryConstructorProperty: FirPropertySymbol?): Boolean {\n+    private fun FirValueParameterSymbol.isNotSimpleValProperty(primaryConstructorProperty: FirPropertySymbol?): Boolean {\n         if (primaryConstructorProperty == null) return true\n \n-        val isOpen = hasModifier(KotlinSyntaxTokenIds.OPEN_MODIFIER)\n-\n-        return isVararg || !primaryConstructorProperty.isVal || isOpen\n+        return isVararg || !primaryConstructorProperty.isVal\n     }\n \n     // Unlike inline value classes, full value classes store their properties as fields, so `Unit` and `Nothing` are fine there.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9984#discussion_r4626662134"
+    },
+    "label": "POSITIVE",
+    "description": "The value-class constructor parameter check uses an explicit open modifier token to decide the modality of its corresponding property.",
+    "provenance": {
+        "workItemId": "pr-9984-cdf7528daca1ca9b",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

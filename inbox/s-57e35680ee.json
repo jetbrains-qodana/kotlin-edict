@@ -1,0 +1,31 @@
+{
+    "id": "s-57e35680ee",
+    "idempotencyKey": "pr-9373-b7ace0d5f373e344|0|POSITIVE|libraries/tools/kotlin-import-models/build.gradle.kts|424778c95bac9aae4b2496972d8e6fcc7abe6621|38:38",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-import-models/build.gradle.kts",
+        "revision": "424778c95bac9aae4b2496972d8e6fcc7abe6621",
+        "expectedRanges": [
+            {
+                "start": 38,
+                "end": 38
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9373,
+        "title": "[Gradle] Add the kotlin-import-models artifact",
+        "discussionMessages": [
+            "Why SBom is disabled? I suppose SBom should still be configured in some way",
+            "It only skips the default SBOM, and the next line adds one that also lists the embedded Protobuf"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-import-models/build.gradle.kts\n+++ b/libraries/tools/kotlin-import-models/build.gradle.kts\n@@ -15,6 +16,6 @@\n-    configurations.compileOnly.get().extendsFrom(this)\n-    configurations.testImplementation.get().extendsFrom(this)\n }\n+configurations.compileOnly { extendsFrom(configurations.embedded) }\n+configurations.testImplementation { extendsFrom(configurations.embedded) }\n \n dependencies {\n     val coreDepsVersion = libs.versions.kotlin.`for`.gradle.plugins.compilation.get()\n@@ -35,7 +36,7 @@\n }\n \n publish(sbom = false)\n-// Libraries packed into the JAR have to be listed in the SBOM as well\n+// Replaces the default SBOM, because libraries packed into the JAR have to be listed as well\n configureSbom(gradleConfigurations = setOf(\"runtimeClasspath\", \"embedded\"))\n javadocJar()\n sourcesJar()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9373#discussion_r4422659411"
+    },
+    "label": "POSITIVE",
+    "description": "The comment about listing bundled dependencies does not explain that the custom SBOM replaces the disabled default SBOM.",
+    "provenance": {
+        "workItemId": "pr-9373-b7ace0d5f373e344",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

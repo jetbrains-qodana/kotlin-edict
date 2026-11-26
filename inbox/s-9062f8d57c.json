@@ -1,0 +1,31 @@
+{
+    "id": "s-9062f8d57c",
+    "idempotencyKey": "pr-9280-a7401cef17fd558e|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts|0ae174c6868723c9f6ae0df4f2c538578978507f|142:142",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts",
+        "revision": "0ae174c6868723c9f6ae0df4f2c538578978507f",
+        "expectedRanges": [
+            {
+                "start": 142,
+                "end": 142
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9280,
+        "title": "[KDM]  KT-90194 Implement Kotlin documentation model generation ",
+        "discussionMessages": [
+            "Thanks for splitting the commits!\n\nThough the newly introduced commit with most of the changes (https://github.com/JetBrains/kotlin/pull/9280/changes/0ae174c6868723c9f6ae0df4f2c538578978507f) was really hard to review, TBH, as it agains contains a lot of changes, which ideally could have been several `fixup` commits that could be merged after the review is completed and the PR is merged.\n\nIt feels like we are almost ready, but I still think we need to do a bit of cleanup in the test infrastructure.",
+            "There is no `nativeStdlibKlib` below. It's above! :)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts\n@@ -92,11 +86,11 @@\n     testImplementation(libs.junit.jupiter.params)\n }\n \n //region Kotlin/Native stdlib klib, needed by tests with `NATIVE`-platform source sets.\n // `:kotlin-native:*` projects only exist with `kotlin.native.enabled=true`; otherwise the property is absent\n-// and such tests fail (see `nativeStdlibKlib` in TestSupport.kt).\n+// and tests that need it are skipped via `Assume` (see `nativeStdlibKlib` in TestSupport.kt).\n if (kotlinBuildProperties.isKotlinNativeEnabled.get()) {\n     val nativeStdlibKlib = configurations.dependencyScope(\"nativeStdlibKlib\")\n     val nativeStdlibKlibClasspath = configurations.resolvable(\"nativeStdlibKlibClasspath\") {\n         extendsFrom(nativeStdlibKlib.get())\n     }\n@@ -121,14 +139,6 @@\n }\n //endregion\n \n-// Dokka chooses Java analysis globally, so run managed test data separately for each mode.\n-tasks.withType<AbstractTestDataModuleTask>().configureEach {\n-    systemProperty(\n-        \"org.jetbrains.dokka.analysis.enableExperimentalSymbolsJavaAnalysis\",\n-        providers.gradleProperty(\"kdm.test.javaSymbols\").getOrElse(\"false\"),\n-    )\n-}\n-\n \n projectTests {\n     // Test code reads these resources directly by file path (not via the classpath), so they must be\n@@ -136,30 +146,10 @@\n     testData(project.isolated, \"src/test/resources\")\n     testData(project.isolated, \"src/testData\")\n \n-    testGenerator(\"org.jetbrains.kotlin.documentation.analyzer.GenerateDocumentationAnalyzerTestsKt\")\n+    testGenerator(\"org.jetbrains.kotlin.documentation.analyzer.GenerateDocumentationAnalyzerTestsKt\", generateTestsInBuildDirectory = true)\n \n     // Built stdlib artifacts per platform, exposed as `kotlin.*.stdlib.path` system properties (see `stdlibFor`).\n-    // The Kotlin/Native stdlib klib is wired separately below (see `nativeStdlibKlib`).\n     withJvmStdlibAndReflect()\n     withStdlibCommon()\n-    withJsRuntime()\n     withWasmRuntime()\n \n-    testing {\n-        suites {\n-            named<JvmTestSuite>(\"test\").configure {\n-\n-                // JUnit tags for Java analysis (PSI vs symbols) are defined with annotations in test classes.\n-                val onlyJavaPsiTags = listOf(\"onlyJavaPsi\")\n-                val onlyJavaSymbolsTags = listOf(\"onlyJavaSymbols\")\n-\n-                // Create a new target for _only_ running test compatible with symbols-analysis (K2).\n-                val testSymbolsTarget = targets.register(\"testSymbols\") {\n-\n-                    testTask(\n-                        taskName = testTask.name,\n-                        javaLauncher = JdkMajorVersion.JDK_1_8,\n-                        maxHeapSize = testMaxHeapSizeLarge,\n-                        skipInLocalBuild = false,\n-                    ) {\n-                        val excludedTags = onlyJavaSymbolsTags\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9280#discussion_r4551417354"
+    },
+    "label": "POSITIVE",
+    "description": "A build-script comment points readers below for the Kotlin/Native stdlib configuration, but its declaration is above the comment.",
+    "provenance": {
+        "workItemId": "pr-9280-a7401cef17fd558e",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

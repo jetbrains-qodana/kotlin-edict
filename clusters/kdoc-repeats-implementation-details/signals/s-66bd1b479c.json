@@ -1,0 +1,36 @@
+{
+    "id": "s-66bd1b479c",
+    "idempotencyKey": "pr-9984-ae730e67d4eb4627|1|NEGATIVE|compiler/fir/tree/src/org/jetbrains/kotlin/fir/syntax/FirSyntaxComponent.kt|d95618270a1338b12f53c833e2706fcd3dba5be0|54:55,57:57",
+    "fileRevision": {
+        "path": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/syntax/FirSyntaxComponent.kt",
+        "revision": "d95618270a1338b12f53c833e2706fcd3dba5be0",
+        "expectedRanges": [
+            {
+                "start": 54,
+                "end": 55
+            },
+            {
+                "start": 57,
+                "end": 57
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9984,
+        "title": "Parse tree agnostic modifier checkers",
+        "discussionMessages": [
+            "Please rewrite this comment in a few simple words.",
+            "It's written manually (with some AI proofreading), and I shrinked the comment as much as possible. Now I think the whole inforamtion is valuable.\n\nAlternatively, I can create an issue about getting rid of the `SyntaxId.name` completely because the name actually should be parse-tree agnostic and replace the last paragraph with that. ",
+            "Fixed in https://github.com/JetBrains/kotlin/pull/9984/changes/b3dc34d86313326ae9173500c18deb5fe1e56f28"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/tree/src/org/jetbrains/kotlin/fir/syntax/FirSyntaxComponent.kt\n+++ b/compiler/fir/tree/src/org/jetbrains/kotlin/fir/syntax/FirSyntaxComponent.kt\n@@ -51,13 +51,10 @@\n     }\n \n     /**\n-     * The name of the syntax element or token identified by this [SyntaxId], e.g., `inner`, `class` or `sealed`.\n+     * The name of the node type or token with this [SyntaxId], e.g., `private` or `class`.\n+     * It's used, for instance, to render modifiers in diagnostics.\n      *\n-     * It is taken from the `debugName` of the parser's element type: `IElementType` for PSI and LightTree, `SyntaxElementType` for KMP.\n-     * Despite the property's name, `debugName` is not only used for debugging: checkers use it to render keywords in diagnostics.\n-     *\n-     * In the future, the names can be defined in `core:language.syntax` next to the syntax identifiers,\n-     * so that they don't depend on a concrete parser and are the same for all concrete syntax element definitions.\n+     * TODO: KT-91973\n      */\n     abstract val SyntaxId.name: String\n \n@@ -106,12 +103,18 @@\n         }\n     }\n \n+    abstract fun KtSourceElement.extractModifierList(): FirModifierList?\n+\n     abstract fun KtSourceElement.findContextParameterListSources(): List<KtSourceElement>\n \n     abstract fun KtSourceElement.findFunctionTypeContextParameterListSource(): KtSourceElement?\n \n     abstract fun KtSourceElement.findDefaultValueSource(): KtSourceElement?\n \n+    /**\n+     * Finds the `val` or `var` keyword among the direct children of the element\n+     * (e.g., of a parameter, a property, a destructuring declaration or its entry).\n+     */\n     abstract fun KtSourceElement.findValOrVarKeywordSource(): KtSourceElement?\n \n     abstract fun KtSourceElement.findExplicitReceiverOfDotQualifiedSource(): KtSourceElement?\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9984#discussion_r4663082191"
+    },
+    "label": "NEGATIVE",
+    "description": "The KDoc for SyntaxId.name states what the name represents and how diagnostics use it, then leaves future work to a tracked issue.",
+    "provenance": {
+        "workItemId": "pr-9984-ae730e67d4eb4627",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

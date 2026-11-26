@@ -1,0 +1,31 @@
+{
+    "id": "s-c30099bc4c",
+    "idempotencyKey": "pr-10101-51a3b9b9f0620c75|0|POSITIVE|kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolIrLinker.kt|5e27a45ce61fe18ebcd709653fb7c1e206b7a4fb|49:49",
+    "fileRevision": {
+        "path": "kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolIrLinker.kt",
+        "revision": "5e27a45ce61fe18ebcd709653fb7c1e206b7a4fb",
+        "expectedRanges": [
+            {
+                "start": 49,
+                "end": 49
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10101,
+        "title": "[IR] Linker: index top-level declarations by signature and kind, mark internal API",
+        "discussionMessages": [
+            "Minor. For something outside serialization module, I would vote for a granular optin",
+            "Fixed"
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolIrLinker.kt\n+++ b/kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolIrLinker.kt\n@@ -46,7 +46,6 @@\n import org.jetbrains.kotlin.resolve.CommonCompilerDeserializationConfiguration\n import org.jetbrains.kotlin.utils.addToStdlib.checkIsInstance\n \n-@OptIn(IrLinkerInternalApi::class)\n internal class KlibToolIrLinker(\n         output: KlibToolOutput,\n         symbolTable: SymbolTable,\n@@ -202,9 +201,10 @@\n             }\n         }\n \n+        @IrLinkerInternalApi\n         override fun collectAllMatchingSignatures(topLevelCallableId: TopLevelCallableIdAndKind, output: MutableCollection<IdSignature>) = error(\"Not supported\")\n     }\n \n     companion object {\n         private val EMULATED_PACKAGE_NAMES = setOf(FqName(\"kotlinx.cinterop\"), FqName(\"kotlin\"))\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10101#discussion_r4682285231"
+    },
+    "label": "POSITIVE",
+    "description": "A class-wide opt-in grants access to internal IR linker APIs across the KLIB tool linker rather than limiting the annotation to the affected override.",
+    "provenance": {
+        "workItemId": "pr-10101-51a3b9b9f0620c75",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-b4a616a4bb",
+    "idempotencyKey": "pr-9218-7ae5534c0035257a|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinWasmGradlePluginIT.kt|dba92a8ba100c9a431065024893c82cfbbf7bb18|48:48",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinWasmGradlePluginIT.kt",
+        "revision": "dba92a8ba100c9a431065024893c82cfbbf7bb18",
+        "expectedRanges": [
+            {
+                "start": 48,
+                "end": 48
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9218,
+        "title": "[Gradle] Test Federation: Wasm, ABI validation, MPP DSL ITs",
+        "discussionMessages": [
+            "Shouldn't it also be annotated for now with `@MustRunOnChangesInWasm`?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinWasmGradlePluginIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinWasmGradlePluginIT.kt\n@@ -33,7 +33,9 @@\n import org.jetbrains.kotlin.gradle.util.replaceText\n import org.jetbrains.kotlin.gradle.utils.normalizedAbsolutePath\n import org.jetbrains.kotlin.test.TestMetadata\n+import org.jetbrains.kotlin.testFederation.MustRunOnChangesInBuildToolsApi\n import org.jetbrains.kotlin.testFederation.MustRunOnChangesInGradle\n+import org.jetbrains.kotlin.testFederation.MustRunOnChangesInWasm\n import org.junit.jupiter.api.DisplayName\n import org.junit.jupiter.api.condition.OS\n import java.io.File\n@@ -43,7 +45,7 @@\n import kotlin.test.assertEquals\n import kotlin.test.assertTrue\n \n-@MustRunOnChangesInGradle\n+@MustRunOnChangesInWasm\n class KotlinWasmGradlePluginIT : AbstractKotlinWasmGradlePluginIT() {\n \n     @TestMetadata(\"new-mpp-wasm-js\")\n@@ -218,6 +220,7 @@\n         }\n     }\n \n+    @MustRunOnChangesInBuildToolsApi\n     @TestMetadata(\"new-mpp-wasm-js\")\n     @DisplayName(\"Check js target with per-module closed world incremental build with rerun tasks\")\n     @GradleTest\n@@ -276,6 +279,7 @@\n     @DisplayName(\"Check wasm target compiles when switch compilation mode with IC enabled\")\n     @GradleTest\n     @WasmJsGradlePluginTests\n+    @MustRunOnChangesInBuildToolsApi\n     fun jsTargetIncrementalMonolithToPerModuleClosedWorld(gradleVersion: GradleVersion) {\n         project(\"new-mpp-wasm-js\", gradleVersion) {\n             buildGradleKts.modify {\n@@ -437,6 +441,7 @@\n     @DisplayName(\"Check that wasm-js optimizer is executed if a dependent .wasm file is changed\")\n     @GradleTest\n     @WasmJsGradlePluginTests\n+    @MustRunOnChangesInGradle\n     fun dependencyChangeTriggersOptimizerWasmJsPerModuleClosedWorld(gradleVersion: GradleVersion) {\n         project(\"wasm-js-per-module-closed-world\", gradleVersion) {\n             build(\":app:wasmJsD8ProductionRun\") {\n@@ -623,13 +628,14 @@\n     @TestMetadata(\"wasm-browser-several-modules\")\n     @DisplayName(\"Change in a dependency should invalidate up-to-date check\")\n     @GradleTest\n+    @MustRunOnChangesInGradle\n     @WasmJsGradlePluginTests\n     fun testMultiModuleWasmDist(gradleVersion: GradleVersion) {\n         testMultiModuleWasmDistDoTest(gradleVersion, \"foo\")\n     }\n }\n \n-@MustRunOnChangesInGradle\n+@MustRunOnChangesInWasm\n class KotlinWasmPerModuleGradlePluginIT : AbstractKotlinWasmGradlePluginIT() {\n     override val defaultBuildOptions: BuildOptions\n         get() = super.defaultBuildOptions.copy(\n@@ -689,6 +695,7 @@\n     @DisplayName(\"Change in a dependency should invalidate up-to-date check\")\n     @GradleTest\n     @WasmJsGradlePluginTests\n+    @MustRunOnChangesInGradle\n     fun testMultiModuleWasmDist(gradleVersion: GradleVersion) {\n         testMultiModuleWasmDistDoTest(gradleVersion, \"bar\")\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9218#discussion_r4613856670"
+    },
+    "label": "NEGATIVE",
+    "description": "The Wasm JS compiler integration test class explicitly declares a Wasm change trigger at class scope.",
+    "provenance": {
+        "workItemId": "pr-9218-7ae5534c0035257a",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-42129d4dd0",
+    "idempotencyKey": "pr-10053-b3413b49d297ab51|0|POSITIVE|plugins/compose/compiler-hosted/integration-tests/tests/androidx/compose/compiler/plugins/kotlin/facade/KotlinCompilerFacade.kt|892f7bec6d247a426f338979760c1c1dc5643f80|129:129",
+    "fileRevision": {
+        "path": "plugins/compose/compiler-hosted/integration-tests/tests/androidx/compose/compiler/plugins/kotlin/facade/KotlinCompilerFacade.kt",
+        "revision": "892f7bec6d247a426f338979760c1c1dc5643f80",
+        "expectedRanges": [
+            {
+                "start": 129,
+                "end": 129
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10053,
+        "title": "[FIR] Parse tree agnostic positioning strategies (preparation)",
+        "discussionMessages": [
+            "The `parseTreeKind = PsiParseTreeKind` can be moved into `CompilerConfiguration.create` since now it takes such a parameter."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/compose/compiler-hosted/integration-tests/tests/androidx/compose/compiler/plugins/kotlin/facade/KotlinCompilerFacade.kt\n+++ b/plugins/compose/compiler-hosted/integration-tests/tests/androidx/compose/compiler/plugins/kotlin/facade/KotlinCompilerFacade.kt\n@@ -32,15 +32,14 @@\n import org.jetbrains.kotlin.cli.common.messages.SyntaxErrorReporter\n import org.jetbrains.kotlin.cli.create\n import org.jetbrains.kotlin.cli.jvm.compiler.KotlinCoreEnvironment\n-import org.jetbrains.kotlin.cli.parseTreeKind\n import org.jetbrains.kotlin.codegen.state.GenerationState\n import org.jetbrains.kotlin.config.*\n import org.jetbrains.kotlin.diagnostics.PsiDiagnosticUtils\n-import org.jetbrains.kotlin.diagnostics.PsiParseTreeKind\n import org.jetbrains.kotlin.idea.KotlinLanguage\n import org.jetbrains.kotlin.ir.declarations.IrModuleFragment\n import org.jetbrains.kotlin.platform.jvm.JvmPlatforms\n import org.jetbrains.kotlin.psi.KtFile\n+import org.jetbrains.kotlin.syntax.PsiParseTreeKind\n import java.nio.charset.StandardCharsets\n \n class SourceFile(\n@@ -116,7 +115,8 @@\n             updateConfiguration: CompilerConfiguration.() -> Unit,\n             registerExtensions: Project.(CompilerConfiguration) -> Unit,\n         ): KotlinCompilerFacade {\n-            val configuration = CompilerConfiguration.create().apply {\n+            // `K2CompilerFacade` currently builds FIR from Kt PSI files (`buildResolveAndCheckFirFromKtFiles`), KT-91411\n+            val configuration = CompilerConfiguration.create(parseTreeKind = PsiParseTreeKind).apply {\n                 put(CommonConfigurationKeys.MODULE_NAME, TEST_MODULE_NAME)\n                 put(CommonConfigurationKeys.VERIFY_IR, IrVerificationMode.ERROR)\n                 this.targetPlatform = JvmPlatforms.unspecifiedJvmPlatform\n@@ -125,8 +125,6 @@\n                 messageCollector = TestMessageCollector\n                 updateConfiguration()\n                 put(CommonConfigurationKeys.USE_FIR, languageVersionSettings.languageVersion.usesK2)\n-                // `K2CompilerFacade` currently builds FIR from Kt PSI files (`buildResolveAndCheckFirFromKtFiles`), KT-91411\n-                parseTreeKind = PsiParseTreeKind\n             }\n \n             @OptIn(CoreEnvironmentDeprecation::class)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10053#discussion_r4652188934"
+    },
+    "label": "POSITIVE",
+    "description": "Compose’s compiler facade assigns the fixed PSI parse-tree kind inside the configuration block instead of supplying it when creating the configuration.",
+    "provenance": {
+        "workItemId": "pr-10053-b3413b49d297ab51",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

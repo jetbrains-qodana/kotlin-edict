@@ -1,0 +1,31 @@
+{
+    "id": "s-ad74f35dfd",
+    "idempotencyKey": "pr-9373-b7ace0d5f373e344|1|NEGATIVE|libraries/tools/kotlin-import-models/build.gradle.kts|d0684d69b4cffdbdf966f84af0df17913a52f5bd|39:39",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-import-models/build.gradle.kts",
+        "revision": "d0684d69b4cffdbdf966f84af0df17913a52f5bd",
+        "expectedRanges": [
+            {
+                "start": 39,
+                "end": 39
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9373,
+        "title": "[Gradle] Add the kotlin-import-models artifact",
+        "discussionMessages": [
+            "Why SBom is disabled? I suppose SBom should still be configured in some way",
+            "It only skips the default SBOM, and the next line adds one that also lists the embedded Protobuf"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-import-models/build.gradle.kts\n+++ b/libraries/tools/kotlin-import-models/build.gradle.kts\n@@ -35,7 +36,7 @@\n }\n \n publish(sbom = false)\n-// Libraries packed into the JAR have to be listed in the SBOM as well\n+// Replaces the default SBOM, because libraries packed into the JAR have to be listed as well\n configureSbom(gradleConfigurations = setOf(\"runtimeClasspath\", \"embedded\"))\n javadocJar()\n sourcesJar()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9373#discussion_r4422659411"
+    },
+    "label": "NEGATIVE",
+    "description": "The comment explains that the custom SBOM replaces the default so it can include bundled dependencies.",
+    "provenance": {
+        "workItemId": "pr-9373-b7ace0d5f373e344",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

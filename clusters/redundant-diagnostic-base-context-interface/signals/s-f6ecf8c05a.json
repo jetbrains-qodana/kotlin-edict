@@ -1,0 +1,35 @@
+{
+    "id": "s-f6ecf8c05a",
+    "idempotencyKey": "pr-10053-9b9e3860efec06ec|1|NEGATIVE|compiler/frontend.common/src/org/jetbrains/kotlin/diagnostics/DiagnosticReporter.kt|f437b2efd5bb95beebb24f8260570ac0f36124de|26:27,30:30",
+    "fileRevision": {
+        "path": "compiler/frontend.common/src/org/jetbrains/kotlin/diagnostics/DiagnosticReporter.kt",
+        "revision": "f437b2efd5bb95beebb24f8260570ac0f36124de",
+        "expectedRanges": [
+            {
+                "start": 26,
+                "end": 27
+            },
+            {
+                "start": 30,
+                "end": 30
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10053,
+        "title": "[FIR] Parse tree agnostic positioning strategies (preparation)",
+        "discussionMessages": [
+            "The fact that `context` is part of diagnostics equality is sus. Could you please create an issue for that?  ",
+            "KT-91957\n\nThe comment actually repeats a comment from `SessionWrapper`. Also, I've realised the the base `DiagnosticBaseContext` can be actually removed (`DiagnosticContext` replaces that and `SessionWrapper` inherit the `DiagnosticContext`). It should simplity the diagnostic context hierarchy.\n\nAnonymously created contexts (there are some of `val context = object : DiagnosticContext` object) can use the `SimpleDiagnosticContext` with needed arguments `languageVersionSettings`, `containingFile` (can be null if not used), `containingFilePath`, `parseTreeKind`)."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/frontend.common/src/org/jetbrains/kotlin/diagnostics/DiagnosticReporter.kt\n+++ b/compiler/frontend.common/src/org/jetbrains/kotlin/diagnostics/DiagnosticReporter.kt\n@@ -9,47 +9,48 @@\n import org.jetbrains.kotlin.KtSourceFile\n import org.jetbrains.kotlin.config.LanguageVersionSettings\n import org.jetbrains.kotlin.config.LanguageVersionSettingsImpl\n-import org.jetbrains.kotlin.utils.addToStdlib.shouldNotBeCalled\n+import org.jetbrains.kotlin.syntax.NoParseTreeKind\n+import org.jetbrains.kotlin.syntax.ParseTreeKind\n \n /**\n- * The diagnostic context is required for creating `KtDiagnostic` instances, and it is used for three purposes:\n+ * The diagnostic context is required for creating and reporting `KtDiagnostic` instances, and it is used for the following purposes:\n  * 1. To compute the proper diagnostic factory based on language features for [KtDiagnosticFactoryForDeprecation].\n  * 2. To be stored inside the diagnostic instances and later accessed by the implementations of the\n  *    [org.jetbrains.kotlin.diagnostics.rendering.RenderingContext.Key]. To be precise, some FIR-specific renderers\n- *    downcast the [DiagnosticBaseContext] to a context from the FIR to access the FIR session.\n+ *    downcast the [DiagnosticContext] to a context from the FIR to access the FIR session.\n  * 3. To provide the [parseTreeKind], whose positioning strategies are used to position the diagnostics on their source elements.\n+ * 4. To provide the [containingFile] and check whether a diagnostic is suppressed ([isDiagnosticSuppressed]) when it's reported\n+ *    by a [DiagnosticReporter]. Contexts that are only used to create diagnostics, or whose diagnostics can't be suppressed,\n+ *    return `false` from [isDiagnosticSuppressed] (see [NonSuppressingDiagnosticContext]).\n  */\n-interface DiagnosticBaseContext {\n+interface DiagnosticContext {\n     val languageVersionSettings: LanguageVersionSettings\n-    val parseTreeKind: ParseTreeKind\n-}\n-\n-interface DiagnosticContext : DiagnosticBaseContext {\n-    override val languageVersionSettings: LanguageVersionSettings\n     val containingFile: KtSourceFile?\n     val containingFilePath: String? get() = containingFile?.path\n+    val parseTreeKind: ParseTreeKind\n \n     fun isDiagnosticSuppressed(diagnostic: KtDiagnostic): Boolean\n \n     object Default : DiagnosticContext {\n         override val languageVersionSettings: LanguageVersionSettings get() = LanguageVersionSettingsImpl.DEFAULT\n         override val containingFile: KtSourceFile? get() = null\n+        override val parseTreeKind: ParseTreeKind = NoParseTreeKind\n+\n         override fun isDiagnosticSuppressed(diagnostic: KtDiagnostic): Boolean = false\n-        override val parseTreeKind: ParseTreeKind\n-            get() = shouldNotBeCalled(\"DiagnosticContext.Default doesn't know the parse tree kind\")\n     }\n }\n \n /**\n- * A context without a containing file and suppressions, which only provides the [parseTreeKind] and the [languageVersionSettings].\n+ * Used to create diagnostics outside of checkers (e.g., syntax errors, CLI and backend sourceless diagnostics)\n+ * and to report diagnostics that can't be suppressed.\n  *\n- * It's a data class to preserve structural equality of the diagnostics created with it.\n+ * It's a data class to preserve structural equality of the diagnostics created with it. TODO: KT-91957\n  */\n-data class SimpleDiagnosticContext(\n+data class NonSuppressingDiagnosticContext(\n+    override val containingFile: KtSourceFile?,\n+    override val languageVersionSettings: LanguageVersionSettings,\n     override val parseTreeKind: ParseTreeKind,\n-    override val languageVersionSettings: LanguageVersionSettings = LanguageVersionSettingsImpl.DEFAULT,\n ) : DiagnosticContext {\n-    override val containingFile: KtSourceFile? get() = null\n     override fun isDiagnosticSuppressed(diagnostic: KtDiagnostic): Boolean = false\n }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10053#discussion_r4663681082"
+    },
+    "label": "NEGATIVE",
+    "description": "One diagnostic context interface declares the language settings and parse-tree kind directly, with no separate base interface or redundant override.",
+    "provenance": {
+        "workItemId": "pr-10053-9b9e3860efec06ec",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

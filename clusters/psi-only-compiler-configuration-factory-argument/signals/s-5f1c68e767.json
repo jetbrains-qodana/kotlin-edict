@@ -1,0 +1,31 @@
+{
+    "id": "s-5f1c68e767",
+    "idempotencyKey": "pr-10053-7c78447d3d2fc391|0|POSITIVE|compiler/multiplatform-parsing/jvm/test/org/jetbrains/kotlin/kmp/infra/PsiTestParser.kt|58e24dd5aad0a0770ad298f952e8caaed175971e|21:21",
+    "fileRevision": {
+        "path": "compiler/multiplatform-parsing/jvm/test/org/jetbrains/kotlin/kmp/infra/PsiTestParser.kt",
+        "revision": "58e24dd5aad0a0770ad298f952e8caaed175971e",
+        "expectedRanges": [
+            {
+                "start": 21,
+                "end": 21
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10053,
+        "title": "[FIR] Parse tree agnostic positioning strategies (preparation)",
+        "discussionMessages": [
+            "`PsiTestParser` for some reason doesn't use the new PSI mode. Probably more other places are missed",
+            "Thanks, that's a real miss, though not important for this test, but there are other important mismatches."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/multiplatform-parsing/jvm/test/org/jetbrains/kotlin/kmp/infra/PsiTestParser.kt\n+++ b/compiler/multiplatform-parsing/jvm/test/org/jetbrains/kotlin/kmp/infra/PsiTestParser.kt\n@@ -14,11 +14,12 @@\n import org.jetbrains.kotlin.config.CompilerConfiguration\n import org.jetbrains.kotlin.psi.KtPsiFactory\n import org.jetbrains.kotlin.psi.psiUtil.startOffset\n+import org.jetbrains.kotlin.syntax.PsiParseTreeKind\n \n class PsiTestParser(disposable: Disposable) : AbstractTestParser<PsiElement>(ParseMode.Full) {\n     @OptIn(CoreEnvironmentDeprecation::class)\n     private val environment: KotlinCoreEnvironment =\n-        KotlinCoreEnvironment.create(disposable, CompilerConfiguration.create())\n+        KotlinCoreEnvironment.create(disposable, CompilerConfiguration.create(parseTreeKind = PsiParseTreeKind))\n     private val ktPsiFactory = KtPsiFactory(environment.project)\n \n     override fun parse(fileName: String, text: String): TestParseNode<out PsiElement> {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10053#discussion_r4669334339"
+    },
+    "label": "POSITIVE",
+    "description": "The PSI test parser initializes its compiler environment with a default configuration instead of selecting the PSI parse-tree kind.",
+    "provenance": {
+        "workItemId": "pr-10053-7c78447d3d2fc391",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-e0d4fb18ae",
+    "idempotencyKey": "pr-9280-74ba3031766cb7aa|1|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/TestSupport.kt|b7a39e76909f863b32a36b2cb08c553669e28e1c|37:37",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/TestSupport.kt",
+        "revision": "b7a39e76909f863b32a36b2cb08c553669e28e1c",
+        "expectedRanges": [
+            {
+                "start": 37,
+                "end": 37
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9280,
+        "title": "[KDM]  KT-90194 Implement Kotlin documentation model generation ",
+        "discussionMessages": [
+            "Thanks for splitting the commits!\n\nThough the newly introduced commit with most of the changes (https://github.com/JetBrains/kotlin/pull/9280/changes/0ae174c6868723c9f6ae0df4f2c538578978507f) was really hard to review, TBH, as it agains contains a lot of changes, which ideally could have been several `fixup` commits that could be merged after the review is completed and the PR is merged.\n\nIt feels like we are almost ready, but I still think we need to do a bit of cleanup in the test infrastructure.",
+            "there is `stdlibWasmJsForTests`, which could be used here"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/TestSupport.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/TestSupport.kt\n@@ -5,10 +5,20 @@\n \n package org.jetbrains.kotlin.documentation.analyzer\n \n+import kotlinx.serialization.ExperimentalSerializationApi\n+import kotlinx.serialization.json.Json\n import org.jetbrains.kotlin.codegen.forTestCompile.ForTestCompileRuntime\n import org.jetbrains.kotlin.codegen.forTestCompile.TestCompilePaths\n+import org.jetbrains.kotlin.documentation.KdJson\n import java.io.File\n import java.nio.file.Files\n+import org.junit.jupiter.api.Assumptions.assumeTrue\n+\n+internal val json = Json(from = KdJson) {\n+    prettyPrint = true\n+    @OptIn(ExperimentalSerializationApi::class)\n+    prettyPrintIndent = \"  \"\n+}\n \n internal fun createTempSourceRoot(): File = Files.createTempDirectory(\"kdm-analyzer-test\").toFile()\n \n@@ -24,7 +34,7 @@\n     KdAnalyzerPlatform.JVM -> ForTestCompileRuntime.runtimeJarForTests()\n     KdAnalyzerPlatform.COMMON -> ForTestCompileRuntime.stdlibCommonForTests()\n     KdAnalyzerPlatform.JS -> ForTestCompileRuntime.stdlibJsForTests()\n-    KdAnalyzerPlatform.WASM_JS -> ForTestCompileRuntime.getFileFromProperty(TestCompilePaths.KOTLIN_WASM_JS_STDLIB_KLIB_PATH)\n+    KdAnalyzerPlatform.WASM_JS -> ForTestCompileRuntime.stdlibWasmJsForTests()\n     KdAnalyzerPlatform.WASM_WASI -> ForTestCompileRuntime.getFileFromProperty(TestCompilePaths.KOTLIN_WASM_WASI_STDLIB_KLIB_PATH)\n     KdAnalyzerPlatform.NATIVE -> nativeStdlibKlib\n }\n@@ -34,15 +44,17 @@\n  *\n  * The build script passes it via the `kotlin.native.stdlib.klib.path` system property only when\n  * `kotlin.native.enabled=true`, since `:kotlin-native:*` projects don't exist otherwise.\n- * Without it, tests that need this klib fail.\n+ * Without it, tests that need this klib are skipped via JUnit `Assumptions.assumeTrue` rather than failed.\n  */\n internal val nativeStdlibKlib: File\n-    get() = File(\n-        System.getProperty(NATIVE_STDLIB_KLIB_PATH_PROPERTY)\n-            ?: error(\n-                \"Missing system property '$NATIVE_STDLIB_KLIB_PATH_PROPERTY': this test requires the Kotlin/Native stdlib. \" +\n-                        \"Pass `-Pkotlin.native.enabled=true` to Gradle (or set it in local.properties).\"\n-            )\n-    )\n+    get() {\n+        val path = System.getProperty(NATIVE_STDLIB_KLIB_PATH_PROPERTY)\n+        assumeTrue(\n+            path != null,\n+            \"Kotlin/Native is not enabled: pass `-Pkotlin.native.enabled=true` to Gradle \" +\n+                    \"(or set it in local.properties) to run this test\",\n+        )\n+        return File(path)\n+    }\n \n private const val NATIVE_STDLIB_KLIB_PATH_PROPERTY = \"kotlin.native.stdlib.klib.path\"\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9280#discussion_r4562331911"
+    },
+    "label": "NEGATIVE",
+    "description": "The Wasm/JS test stdlib branch uses the dedicated runtime test accessor instead of naming the klib path property itself.",
+    "provenance": {
+        "workItemId": "pr-9280-74ba3031766cb7aa",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

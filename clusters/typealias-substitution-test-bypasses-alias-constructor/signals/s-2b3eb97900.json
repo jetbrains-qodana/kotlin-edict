@@ -1,0 +1,30 @@
+{
+    "id": "s-2b3eb97900",
+    "idempotencyKey": "pr-10002-faabf40e45ba0b2e|0|POSITIVE|compiler/testData/diagnostics/tests/richErrors/typeAliasSubstitution.kt|2132b5374f7884dac97e85d6b894a92a7b71af0b|12:21",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/richErrors/typeAliasSubstitution.kt",
+        "revision": "2132b5374f7884dac97e85d6b894a92a7b71af0b",
+        "expectedRanges": [
+            {
+                "start": 12,
+                "end": 21
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10002,
+        "title": "[FIR] Adapt type alias expansion for union types",
+        "discussionMessages": [
+            "WDYT of also testing how `TA(...)` calls work?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/tests/richErrors/typeAliasSubstitution.kt\n+++ b/compiler/testData/diagnostics/tests/richErrors/typeAliasSubstitution.kt\n@@ -9,16 +9,23 @@\n typealias TA2<T> = TA<TA<T>> | E3\n typealias TA<T> = Box<T | E>\n \n-fun test1(): TA<Int> = Box(1)\n-fun test2(): TA<Int> = Box(E())\n-fun test3(): <!ILLEGAL_PROJECTION_IN_TYPEALIAS_EXPANSION!>TA<out Number><!> = Box(E())\n-fun test4(): <!ILLEGAL_PROJECTION_IN_TYPEALIAS_EXPANSION!>TA<in String><!> = Box(E())\n-fun test5(): <!ILLEGAL_PROJECTION_IN_TYPEALIAS_EXPANSION!>TA<*><!> = Box(E())\n-fun test6(): TA<E2> = Box(E())\n-fun test7(): TA<E2?> = Box(E())\n-fun test8(): TA<String | E2> = Box(E())\n-fun test9(): TA<Nothing? | E2> = Box(E())\n-fun test10(): TA<E2 | E3> = Box(E())\n+typealias NE2 = E2?\n+\n+fun test1(): TA<Int> = TA(1)\n+fun test2(): TA<Int> = TA(E())\n+fun test3(): <!ILLEGAL_PROJECTION_IN_TYPEALIAS_EXPANSION!>TA<out Number><!> = TA(E())\n+fun test4(): <!ILLEGAL_PROJECTION_IN_TYPEALIAS_EXPANSION!>TA<in String><!> = TA(E())\n+fun test5(): <!ILLEGAL_PROJECTION_IN_TYPEALIAS_EXPANSION!>TA<*><!> = TA(E())\n+fun test6(): TA<E2> = TA(E())\n+fun test7(): TA<E2?> = TA(E())\n+fun test7_(): TA<E2?> = TA(null)\n+fun test7_2(): TA<NE2> = TA(null)\n+fun test7_3(): TA<NE2> = TA(E2())\n+fun test8(): TA<String | E2> = TA(E())\n+fun test9(): TA<Nothing? | E2> = TA(E())\n+fun test10(): TA<E2 | E3> = TA(E())\n+fun <X : RichError, Y> test11(x: X): TA<<!MULTIPLE_TYPE_PARAMETERS_CAN_HOLD_ERROR!>Y | X<!>> = TA(x)\n+fun <X : RichError, Y> test12(x: X): TA<<!NON_ERROR_COMPONENT_WRONG_POSITION_IN_UNION_TYPE!>X | Y<!>> = TA(x)\n \n fun callableReference() {\n     val _ = TA<Int>::<!UNRESOLVED_REFERENCE!>size<!>\n@@ -30,9 +37,21 @@\n typealias TAError<T> = Box<<!NON_ERROR_COMPONENT_WRONG_POSITION_IN_UNION_TYPE!>String | T<!>>\n typealias TABoth<X, Y> = Box<<!NON_ERROR_COMPONENT_WRONG_POSITION_IN_UNION_TYPE!>X | Y<!>>\n \n-fun <T1 : TA<String>> bounded(\n-    a: T1 | E2\n+fun <T1 : TA<String>, T2 : TA<T2>, T3 : NE2> bounded(\n+    a: T1 | E2,\n+    b: T2 | E2,\n+    c: <!NON_ERROR_COMPONENT_WRONG_POSITION_IN_UNION_TYPE!>E2 | T2<!>,\n+    d: <!NON_ERROR_COMPONENT_WRONG_POSITION_IN_UNION_TYPE!>String | T3<!>,\n ) {}\n \n+fun <A, B : CharSequence?, C : RichError?> nullableBounds(\n+    a: TA<A>,\n+    b: TA<B>,\n+    c: TA<C>,\n+    c2: Box<C | E>\n+) {\n+    val x: Box<C | E> = Box(null)\n+}\n+\n /* GENERATED_FIR_TAGS: classDeclaration, functionDeclaration, integerLiteral, nullableType, typeAliasDeclaration,\n typeAliasDeclarationWithTypeParameter, typeParameter */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10002#discussion_r4632836892"
+    },
+    "label": "POSITIVE",
+    "description": "The type-alias substitution tests declare alias return types but call the underlying class constructor, so they do not exercise calls through the alias.",
+    "provenance": {
+        "workItemId": "pr-10002-faabf40e45ba0b2e",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

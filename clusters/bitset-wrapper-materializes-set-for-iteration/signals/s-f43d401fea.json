@@ -1,0 +1,32 @@
+{
+    "id": "s-f43d401fea",
+    "idempotencyKey": "pr-9984-ab64c0815a8c34fc|1|NEGATIVE|compiler/frontend.common/src/org/jetbrains/kotlin/syntax/SyntaxIdSet.kt|d95618270a1338b12f53c833e2706fcd3dba5be0|39:39",
+    "fileRevision": {
+        "path": "compiler/frontend.common/src/org/jetbrains/kotlin/syntax/SyntaxIdSet.kt",
+        "revision": "d95618270a1338b12f53c833e2706fcd3dba5be0",
+        "expectedRanges": [
+            {
+                "start": 39,
+                "end": 39
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9984,
+        "title": "Parse tree agnostic modifier checkers",
+        "discussionMessages": [
+            "/final",
+            "Maybe it should implement some `Iterable`/`Sequence` instead? Like `java.util.BitSet#stream`.",
+            "`toSet` is removed and `SyntaxIdSet` implements `Iterable`."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/frontend.common/src/org/jetbrains/kotlin/syntax/SyntaxIdSet.kt\n+++ b/compiler/frontend.common/src/org/jetbrains/kotlin/syntax/SyntaxIdSet.kt\n@@ -18,9 +18,12 @@\n  *\n  * [BasicSyntaxElementTypeIds.NO_ID] denotes the absence of an ID rather than a specific element type, so it can't be added\n  * to the set, and [contains] always returns `false` for it.\n+ *\n+ * Iteration is not intended for hot paths: the set is boxed when used as an [Iterable],\n+ * and each ID is boxed by the [Iterator]. Use [contains] for fast checks.\n  */\n @JvmInline\n-value class SyntaxIdSet private constructor(private val bits: BitSet) {\n+value class SyntaxIdSet private constructor(private val bits: BitSet) : Iterable<SyntaxId> {\n     operator fun contains(id: SyntaxId): Boolean =\n         id > BasicSyntaxElementTypeIds.NO_ID && bits.get(id)\n \n@@ -33,13 +36,7 @@\n         return SyntaxIdSet(copy)\n     }\n \n-    fun toSet(): Set<SyntaxId> = buildSet {\n-        var id = bits.nextSetBit(0)\n-        while (id >= 0) {\n-            add(id)\n-            id = bits.nextSetBit(id + 1)\n-        }\n-    }\n+    override fun iterator(): Iterator<SyntaxId> = bits.stream().iterator()\n \n     companion object {\n         fun of(vararg ids: SyntaxId): SyntaxIdSet {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9984#discussion_r4683017638"
+    },
+    "label": "NEGATIVE",
+    "description": "The BitSet-backed syntax ID wrapper implements Iterable and delegates to the bit stream's iterator without materializing a separate Set.",
+    "provenance": {
+        "workItemId": "pr-9984-ab64c0815a8c34fc",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

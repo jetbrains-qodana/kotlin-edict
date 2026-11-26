@@ -1,0 +1,33 @@
+{
+    "id": "s-18b5df716a",
+    "idempotencyKey": "pr-9280-54c0760588912f72|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractElementDumpGoldenTest.kt|c3ab4d0efd187d647a3b6d9de5449e32b54c8f53|62:62",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractElementDumpGoldenTest.kt",
+        "revision": "c3ab4d0efd187d647a3b6d9de5449e32b54c8f53",
+        "expectedRanges": [
+            {
+                "start": 62,
+                "end": 62
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9280,
+        "title": "[KDM]  KT-90194 Implement Kotlin documentation model generation ",
+        "discussionMessages": [
+            "Nice!\n\nLast two things to fix, and we are good to go:\n- add missing test data for `types` tests.\n- use assumptions to skip tests that rely on the native stdlib, so they will not fail if `kotlin.native.enabled=true` is not set.",
+            "Mostly curious: why should we encode defaults here?\n\nBoth options are fine for me, though.",
+            "50/50\r\n",
+            "Let's drop it then? To align the output with the other JSON output in `assertMatchesGoldenFile`.\nWell, it might make sense to have just a single `TestKdJson` in `TestSupport` for use in all tests: \n```kotlin\ninternal val TestKdJson = Json(from = KdJson) {\n    prettyPrint = true\n    @OptIn(ExperimentalSerializationApi::class)\n    prettyPrintIndent = \"  \"\n}\n```\nWDYT?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractElementDumpGoldenTest.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractElementDumpGoldenTest.kt\n@@ -7,8 +7,6 @@\n \n import org.jetbrains.kotlin.codegen.forTestCompile.ForTestCompileRuntime\n import org.jetbrains.kotlin.documentation.*\n-import kotlinx.serialization.ExperimentalSerializationApi\n-import kotlinx.serialization.json.Json\n import kotlinx.serialization.json.JsonElement\n import kotlinx.serialization.json.JsonNull\n import kotlinx.serialization.json.JsonPrimitive\n@@ -35,13 +33,7 @@\n                     for ((id, element) in elements) {\n                         val values = selectValues(element)\n                         if (values.isEmpty()) continue\n-                        val signature = when (element) {\n-                            is KdModule -> \"module ${element.name}\"\n-                            is KdPackage -> \"package ${element.name.ifEmpty { \"<root>\" }}\"\n-                            is KdRefinedElement -> \"KdRefinedElement\"\n-                            is KdInheritedMember -> \"KdInheritedMember\"\n-                            is KdClass, is KdConstructor, is KdFunction, is KdProperty, is KdTypealias -> element.signatureOrNull()\n-                        }\n+                        val signature = element.compactSignature()\n                         val prefix = if (mapName == \"embeddedElements\") \"$mapName: \" else \"\"\n                         for ((path, value) in values) {\n                             appendLine(\"$prefix$signature [${id.value}]$path:\")\n@@ -55,12 +47,6 @@\n         assertMatchesGoldenTextFile(actual, file, extension)\n     }\n }\n-private val json = Json(from = KdJson) {\n-    prettyPrint = true\n-    @OptIn(ExperimentalSerializationApi::class)\n-    prettyPrintIndent = \"  \"\n-    encodeDefaults = true\n-}\n \n /**\n  * Encodes [value] as JSON. Model types are encoded via their own serializers; [KdType]s are encoded polymorphically,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9280#discussion_r4597613137"
+    },
+    "label": "POSITIVE",
+    "description": "The element-dump JSON configuration explicitly encodes defaults, making its output differ from the other golden JSON output.",
+    "provenance": {
+        "workItemId": "pr-9280-54c0760588912f72",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

@@ -1,0 +1,37 @@
+{
+    "id": "s-f1b6750fef",
+    "idempotencyKey": "pr-9984-0dea31890ac8ee59|0|POSITIVE|compiler/psi/psi-frontend-utils/tests/org/jetbrains/kotlin/syntax/PsiKmpSyntaxIdsConsistencyTest.kt|88134eb5ee252faf1ea16c24aaee50776ca06a1b|110:112",
+    "fileRevision": {
+        "path": "compiler/psi/psi-frontend-utils/tests/org/jetbrains/kotlin/syntax/PsiKmpSyntaxIdsConsistencyTest.kt",
+        "revision": "88134eb5ee252faf1ea16c24aaee50776ca06a1b",
+        "expectedRanges": [
+            {
+                "start": 110,
+                "end": 112
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9984,
+        "title": "Parse tree agnostic modifier checkers",
+        "discussionMessages": [
+            "/final",
+            "I'm not sure what the purpose of this test is – just an additional sanity check? It seems to me that this scenario is already covered by something else ",
+            "Yes, they look a bit redundant to me, but they might help in a situation when the `ModifierCheckerHelpers` are changed without changing `KotlinModifierHelpers` or vice versa. So yes, an additional sanity check.\n\nBut OK, I'll remove them.",
+            "It's just 3 random values, so I don't think that they can somehow prevent incorrect changes in `ModifierCheckerHelpers`/`KotlinModifierHelpers`, except for complete removals. Any semantic change is anyway covered by tests, so even in this regard they are quite redundant",
+            "Tests are removed.",
+            "It seems you removed the wrong tests: `ModifierCheckerHelpersConsistencyTest` was useful, while the discussed `PsiKmpSyntaxIdsConsistencyTest#modifierElementTypeNames` from this thread is still in place",
+            "Sorry, I misread it initially and internally I was thinking about `ModifierCheckerHelpersConsistencyTest` that looks redundant to me.",
+            "Now I restored the `ModifierCheckerHelpersConsistencyTest` (last commit) and removed `modifierElementTypeNames` in a `!fixup`, sorry again."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/psi/psi-frontend-utils/tests/org/jetbrains/kotlin/syntax/PsiKmpSyntaxIdsConsistencyTest.kt\n+++ b/compiler/psi/psi-frontend-utils/tests/org/jetbrains/kotlin/syntax/PsiKmpSyntaxIdsConsistencyTest.kt\n@@ -104,11 +104,4 @@\n             }\n         }\n     }\n-\n-    @Test\n-    fun modifierElementTypeNames() {\n-        assertEquals(\"public\", KotlinSyntaxTokenIds.PUBLIC_MODIFIER.elementType().toString())\n-        assertEquals(\"fun\", KotlinSyntaxTokenIds.FUN_MODIFIER.elementType().toString())\n-        assertEquals(\"in\", KotlinSyntaxTokenIds.IN_MODIFIER.elementType().toString())\n-    }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9984#discussion_r4683098762"
+    },
+    "label": "POSITIVE",
+    "description": "A separate modifier-name sanity test spot-checks the string forms of three hand-picked token IDs without exercising modifier-checker behavior.",
+    "provenance": {
+        "workItemId": "pr-9984-0dea31890ac8ee59",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

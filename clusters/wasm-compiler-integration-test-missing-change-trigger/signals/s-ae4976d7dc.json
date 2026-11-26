@@ -1,0 +1,30 @@
+{
+    "id": "s-ae4976d7dc",
+    "idempotencyKey": "pr-9218-155edbcdfc79d6af|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinWasmWasiGradlePluginIT.kt|577b20040f3dd44db6064f877bc78361eadd2b67|34:34",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinWasmWasiGradlePluginIT.kt",
+        "revision": "577b20040f3dd44db6064f877bc78361eadd2b67",
+        "expectedRanges": [
+            {
+                "start": 34,
+                "end": 34
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9218,
+        "title": "[Gradle] Test Federation: Wasm, ABI validation, MPP DSL ITs",
+        "discussionMessages": [
+            "And same here - shouldn't it be for now annotated with `@MustRunOnChangesInWasm`?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinWasmWasiGradlePluginIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinWasmWasiGradlePluginIT.kt\n@@ -16,7 +16,6 @@\n import org.jetbrains.kotlin.gradle.testbase.*\n import org.jetbrains.kotlin.gradle.uklibs.*\n import org.jetbrains.kotlin.test.TestMetadata\n-import org.jetbrains.kotlin.testFederation.MustRunOnChangesInGradle\n import org.junit.jupiter.api.DisplayName\n import org.junit.jupiter.api.io.TempDir\n import java.io.File\n@@ -30,8 +29,10 @@\n import kotlin.test.assertNotNull\n import kotlin.test.assertTrue\n import org.jetbrains.kotlin.gradle.targets.wasm.wasmtime.WasmtimePlugin.Companion.WASMTIME_VERSION\n+import org.jetbrains.kotlin.testFederation.MustRunOnChangesInGradle\n+import org.jetbrains.kotlin.testFederation.MustRunOnChangesInWasm\n \n-@MustRunOnChangesInGradle\n+@MustRunOnChangesInWasm\n @WasmWasiGradlePluginTests\n class KotlinWasmWasiGradlePluginIT : KGPBaseTest() {\n     override val defaultBuildOptions: BuildOptions\n@@ -87,7 +88,7 @@\n                 \"\"\".trimMargin()\n             )\n \n-            build(\":compileProductionExecutableKotlinWasmWasiComponentize\") {\n+            build(\"assemble\") {\n                 assertTasksExecuted(\":compileProductionExecutableKotlinWasmWasiComponentize\")\n                 assertOutputDoesNotContain(\"Downloading WASI preview1 adapter\")\n                 val componentFile =\n@@ -137,7 +138,7 @@\n                 }\n             }\n \n-            build(\":compileProductionExecutableKotlinWasmWasiComponentize\") {\n+            build(\"assemble\") {\n                 assertTasksExecuted(\":compileProductionExecutableKotlinWasmWasiComponentize\")\n                 val downloadUrl = fakeRepoDir.toURI().toString().trimEnd('/') + \"/v${WASMTIME_VERSION}/wasi_snapshot_preview1.reactor.wasm\"\n                 assertOutputContains(\"Downloading WASI preview1 adapter REACTOR for Wasmtime ${WASMTIME_VERSION} from $downloadUrl\")\n@@ -184,7 +185,7 @@\n                 }\n             }\n \n-            build(\":compileProductionExecutableKotlinWasmWasiComponentize\") {\n+            build(\"assemble\") {\n                 assertTasksExecuted(\":compileProductionExecutableKotlinWasmWasiComponentize\")\n                 val downloadUrl = fakeRepoDir.toURI().toString().trimEnd('/') + \"/v${WASMTIME_VERSION}/wasi_snapshot_preview1.command.wasm\"\n                 assertOutputContains(\"Downloading WASI preview1 adapter COMMAND for Wasmtime ${WASMTIME_VERSION} from $downloadUrl\")\n@@ -864,6 +865,7 @@\n     @TestMetadata(\"new-mpp-wasm-wasi-test\")\n     @DisplayName(\"Check wasi target run\")\n     @GradleTest\n+    @MustRunOnChangesInGradle\n     fun wasiRun(gradleVersion: GradleVersion) {\n         project(\"new-mpp-wasm-wasi-test\", gradleVersion) {\n             build(\":wasmWasiNodeDevelopmentRun\") {\n@@ -885,6 +887,7 @@\n             build(\"assemble\") {\n                 assertTasksExecuted(\":compileProductionExecutableKotlinWasmWasi\")\n                 assertTasksExecuted(\":compileProductionExecutableKotlinWasmWasiOptimize\")\n+                assertTasksExecuted(\":compileProductionExecutableKotlinWasmWasiComponentize\")\n \n                 val original =\n                     projectPath.resolve(\"build/compileSync/wasmWasi/main/productionExecutable/kotlin/new-mpp-wasm-wasi-test.wasm\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9218#discussion_r4613874455"
+    },
+    "label": "POSITIVE",
+    "description": "The Wasm WASI compiler integration test class declares a Gradle change trigger but does not explicitly declare a Wasm change trigger at class scope.",
+    "provenance": {
+        "workItemId": "pr-9218-155edbcdfc79d6af",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

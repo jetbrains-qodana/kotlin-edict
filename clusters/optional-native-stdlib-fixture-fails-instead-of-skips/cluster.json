@@ -1,0 +1,5 @@
+{
+    "id": "optional-native-stdlib-fixture-fails-instead-of-skips",
+    "language": "Kotlin",
+    "status": "Pending"
+}

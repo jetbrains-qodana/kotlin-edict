@@ -1,0 +1,30 @@
+{
+    "id": "s-88def07ce5",
+    "idempotencyKey": "pr-9373-5cc8afd01753721c|2|POSITIVE|libraries/tools/kotlin-import-models/build.gradle.kts|b3629bf6d2849b9e858acc5a774fe4a64d55b386|100:100",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-import-models/build.gradle.kts",
+        "revision": "b3629bf6d2849b9e858acc5a774fe4a64d55b386",
+        "expectedRanges": [
+            {
+                "start": 100,
+                "end": 100
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9373,
+        "title": "[Gradle] Add the kotlin-import-models artifact",
+        "discussionMessages": [
+            "Can we move those implementation details to their tasks, and consume the outputs of the tasks instead of the path?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-import-models/build.gradle.kts\n+++ b/libraries/tools/kotlin-import-models/build.gradle.kts\n@@ -65,0 +100,8 @@\n+\n+    @get:InputFiles\n+    @get:PathSensitive(PathSensitivity.NAME_ONLY)\n+    abstract val protobufLibraries: ConfigurableFileCollection\n+\n+    @get:OutputDirectory\n+    abstract val includeDirectory: DirectoryProperty\n+\n@@ -96,19 +154,13 @@\n         implicitDependencies(\"com.google.protobuf:protoc:$protocVersion:windows-x86_64@exe\")\n     }\n \n-    val protocDirectory = layout.buildDirectory.dir(\"protoc/bin\")\n-    val protobufIncludeDirectory = layout.buildDirectory.dir(\"protoc/include\")\n-    val setupProtoc = tasks.register<Sync>(\"setupProtoc\") {\n-        from(protoc)\n-        into(protocDirectory)\n-        rename { \"protoc\" }\n-        filePermissions { unix(\"rwxr-xr-x\") }\n+    val setupProtoc = tasks.register<SetupProtocTask>(\"setupProtoc\") {\n+        protocArtifact.from(protoc)\n+        protocExecutable.set(layout.buildDirectory.file(\"protoc/bin/protoc\"))\n     }\n-    val setupProtobufIncludes = tasks.register<Sync>(\"setupProtobufIncludes\") {\n-        from({ protobufIncludes.map { zipTree(it) } }) {\n-            include(\"google/protobuf/*.proto\")\n-        }\n-        into(protobufIncludeDirectory)\n+    val setupProtobufIncludes = tasks.register<SetupProtobufIncludesTask>(\"setupProtobufIncludes\") {\n+        protobufLibraries.from(protobufIncludes)\n+        includeDirectory.set(layout.buildDirectory.dir(\"protoc/include\"))\n     }\n \n     // Regenerates the checked-in sources\n@@ -121,7 +173,10 @@\n \n-        inputs.file(proto)\n-        inputs.files(setupProtoc).withPropertyName(\"protocExecutable\")\n-        inputs.files(setupProtobufIncludes).withPropertyName(\"protobufIncludes\")\n+        val protocExecutable = setupProtoc.flatMap { it.protocExecutable }\n+        val protobufIncludeDirectory = setupProtobufIncludes.flatMap { it.includeDirectory }\n+\n+        inputs.file(proto).withPropertyName(\"proto\").withPathSensitivity(PathSensitivity.RELATIVE)\n+        inputs.file(protocExecutable).withPropertyName(\"protocExecutable\").withPathSensitivity(PathSensitivity.NAME_ONLY)\n+        inputs.dir(protobufIncludeDirectory).withPropertyName(\"protobufIncludes\").withPathSensitivity(PathSensitivity.RELATIVE)\n         outputs.dir(javaOutput)\n         outputs.dir(kotlinOutput)\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9373#discussion_r4679155106"
+    },
+    "label": "POSITIVE",
+    "description": "The protobuf include directory is shared as a build-script path between the extraction task and its consumer rather than being supplied by the extraction task's output.",
+    "provenance": {
+        "workItemId": "pr-9373-5cc8afd01753721c",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

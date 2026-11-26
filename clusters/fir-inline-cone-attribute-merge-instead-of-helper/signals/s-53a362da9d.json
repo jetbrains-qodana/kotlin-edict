@@ -1,0 +1,30 @@
+{
+    "id": "s-53a362da9d",
+    "idempotencyKey": "pr-10002-fef47c43c41ab70c|0|POSITIVE|compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/TypeExpansionUtils.kt|2132b5374f7884dac97e85d6b894a92a7b71af0b|272:272",
+    "fileRevision": {
+        "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/TypeExpansionUtils.kt",
+        "revision": "2132b5374f7884dac97e85d6b894a92a7b71af0b",
+        "expectedRanges": [
+            {
+                "start": 272,
+                "end": 272
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10002,
+        "title": "[FIR] Adapt type alias expansion for union types",
+        "discussionMessages": [
+            "I'd consider using the same `withCombinedAttributesFrom` in the argument case, too, for the sake of consistency."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/TypeExpansionUtils.kt\n+++ b/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/TypeExpansionUtils.kt\n@@ -239,6 +239,10 @@\n     expandedConeType: (FirTypeAlias) -> ConeSimpleKotlinType? = FirTypeAlias::expandedConeTypeWithEnsuredPhase,\n ): ConeSubstitutor = object : AbstractConeSubstitutor(useSiteSession.typeContext) {\n     override fun substituteType(type: ConeKotlinType): ConeKotlinType? {\n+        // Regular type arguments are handled by `substituteArgument`,\n+        // so we only land here for components of union types.\n+        // We'd also land here for the original type of a DNN but that's currently bugged,\n+        // see TODO(KT-91521) in `substituteArgument`.\n         if (type !is ConeTypeParameterType) return null\n         val projection = typeAliasMap[type.lookupTag.symbol] ?: return null\n \n@@ -269,7 +273,7 @@\n         val mappedType =\n             mappedProjection.type\n                 .updateNullabilityIfNeeded(type)\n-                .let { mappedType -> mappedType.withAttributes(type.attributes.add(mappedType.attributes)) }\n+                .withCombinedAttributesFrom(type)\n \n         if (mappedProjection.kind == projection.kind || projection.kind == ProjectionKind.INVARIANT) {\n             return wrapProjection(mappedProjection, mappedType)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10002#discussion_r4633361166"
+    },
+    "label": "POSITIVE",
+    "description": "Argument substitution combines attributes inline even though direct type substitution already uses a helper for the same operation.",
+    "provenance": {
+        "workItemId": "pr-10002-fef47c43c41ab70c",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

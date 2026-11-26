@@ -1,0 +1,36 @@
+{
+    "id": "s-297582a902",
+    "idempotencyKey": "pr-9280-4617eb0dd05aa33d|1|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts|b7a39e76909f863b32a36b2cb08c553669e28e1c|149:149",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts",
+        "revision": "b7a39e76909f863b32a36b2cb08c553669e28e1c",
+        "expectedRanges": [
+            {
+                "start": 149,
+                "end": 149
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9280,
+        "title": "[KDM]  KT-90194 Implement Kotlin documentation model generation ",
+        "discussionMessages": [
+            "Well, there are a lot of different changes, so reviewing the PR is really hard. And the number of comments it has is also huge... Most of them are related to test infrastructure.\n\nI also haven't reviewed the conversion in full detail, but the final test results look good. We will iterate over them as we go.\n\nRegarding other questions in the PR.\n\nAs discussed offline, `refinedElement` completeness and `embeddedElements` are currently out of scope here, as the spec will change here. I think that, for now, it makes sense to drop `embeddedElements` completely and, as a result, `embedSuperTypes` to simplify things and iteration over the model.\n\nAlso, let's not add the collection of typealias declarations. I'm currently revisiting it.\n\nRegarding things missing from the documentable model, e.g., FlexibleType, missed constants type qualifiers: yes, please create a separate issue and implement support for them. It's fine to change the model incompatibly.\n\nFor links in expressions, let's create a specific issue for it, but not implement it right now.\n\nRecords and suspend properties could be out of scope for now. Please create issues about it. For records, even AA doesn't support it. `suspend val coroutineContext` could probably be hardcoded, as it's also hardcoded in the compiler?\n\nRegarding other things:\n\n• `isNonDefaultAccessor` looks ok for now.\n• module-info.java could be supported later on. I think it makes sense to create an issue about support for providing module and package docs.\n\n> After getting rid of the PSI translator, Dokka's ExpectActualMerger could be eliminated as well. Using the Analysis API's ExpectActualMatcher seems much more reliable.\n\nAfter some thought, I think it makes sense to extract this into a separate issue from [KT-89327](https://youtrack.jetbrains.com/issue/KT-89327), and it can be done sooner, independently of any other cleanups. It will both reduce test duration and complexity and simplify implementation.\n",
+            "```suggestion\n    testGenerator(\"org.jetbrains.kotlin.documentation.analyzer.GenerateDocumentationAnalyzerTestsKt\", generateTestsInBuildDirectory = true)\n```\n\nI believe it should be fine to hide those.",
+            "Also, currently, `ElementFieldsGoldenTestGenerated` is not present in `tests-gen`, but with this change it should work automatically and there could be no problem with missing classes.",
+            "Why should we have generated tests in the build directory?\r\n\r\nPersonally, I like the AA approach more\r\n\r\n>  ElementFieldsGoldenTestGenerated is not present in tests-gen\r\n\r\nIt’s missing because I forgot to stage it, sorry(\r\n\r\n>  this change it should work automatically \r\n\r\nwhat do you mean?",
+            "I mean, if those are in the `build` folder, there will be no issues like \"forgot to stage\" either, since during PR reviews, even if they are collapsed by default, they are still noise.\n\nI'm not insisting here, but I see the pattern that most of the tests in Kotlin are gradually moving to having those generated tests in the `build` directory (like [here](https://github.com/JetBrains/kotlin/pull/8135/changes/627626692105c28baede2570b048884516cbe90f)), so for us (new domain/module), it makes sense to go with the established practice from the beginning.\n\nAlso, here is the main issue with the proposal: [KT-80677](https://youtrack.jetbrains.com/issue/KT-80677) Exclude generated tests from git tracking.",
+            "Also, the current PR lacks even more generated tests. I've run the `generateTests` task locally:\n\n<img width=\"392\" height=\"183\" alt=\"image\" src=\"https://github.com/user-attachments/assets/08d886a2-434a-4800-ac61-d894ae75f7bf\" />\n\nNow, I think that I'm insisting that we put them in the `build` directory.",
+            "> the main issue with the proposal: [KT-80677](https://youtrack.jetbrains.com/issue/KT-80677) Exclude generated tests from git tracking.\r\n\r\nThanks for bringing this up. There are some interesting points, although I don't like that the tests heavily depend on the generator."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts\n@@ -23,8 +22,4 @@\n     }\n }\n \n-sourceSets.test {\n-    java.srcDir(\"src/tests-gen\")\n-}\n-\n // This module was written against a stable Kotlin release and relies on plain component1()/component2()\n@@ -113,6 +146,5 @@\n     testData(project.isolated, \"src/test/resources\")\n+    testData(project.isolated, \"src/testData\")\n \n-    testGenerator(\"org.jetbrains.kotlin.documentation.analyzer.GenerateDocumentationAnalyzerTestsKt\")\n+    testGenerator(\"org.jetbrains.kotlin.documentation.analyzer.GenerateDocumentationAnalyzerTestsKt\", generateTestsInBuildDirectory = true)\n \n-    testing {\n-        suites {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9280#discussion_r4455398860"
+    },
+    "label": "NEGATIVE",
+    "description": "The analyzer test generator puts generated runners in the build directory so they do not have to be staged in the source tree.",
+    "provenance": {
+        "workItemId": "pr-9280-4617eb0dd05aa33d",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

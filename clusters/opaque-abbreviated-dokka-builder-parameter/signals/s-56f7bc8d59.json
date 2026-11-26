@@ -1,0 +1,31 @@
+{
+    "id": "s-56f7bc8d59",
+    "idempotencyKey": "pr-9280-d55ce2864840388a|2|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/internal/ElementBuilders.kt|82bb58d0805732adc21d0a7ae95a9023f7d747f0|143:143",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/internal/ElementBuilders.kt",
+        "revision": "82bb58d0805732adc21d0a7ae95a9023f7d747f0",
+        "expectedRanges": [
+            {
+                "start": 143,
+                "end": 143
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9280,
+        "title": "[KDM]  KT-90194 Implement Kotlin documentation model generation ",
+        "discussionMessages": [
+            "Well, there are a lot of different changes, so reviewing the PR is really hard. And the number of comments it has is also huge... Most of them are related to test infrastructure.\n\nI also haven't reviewed the conversion in full detail, but the final test results look good. We will iterate over them as we go.\n\nRegarding other questions in the PR.\n\nAs discussed offline, `refinedElement` completeness and `embeddedElements` are currently out of scope here, as the spec will change here. I think that, for now, it makes sense to drop `embeddedElements` completely and, as a result, `embedSuperTypes` to simplify things and iteration over the model.\n\nAlso, let's not add the collection of typealias declarations. I'm currently revisiting it.\n\nRegarding things missing from the documentable model, e.g., FlexibleType, missed constants type qualifiers: yes, please create a separate issue and implement support for them. It's fine to change the model incompatibly.\n\nFor links in expressions, let's create a specific issue for it, but not implement it right now.\n\nRecords and suspend properties could be out of scope for now. Please create issues about it. For records, even AA doesn't support it. `suspend val coroutineContext` could probably be hardcoded, as it's also hardcoded in the compiler?\n\nRegarding other things:\n\n• `isNonDefaultAccessor` looks ok for now.\n• module-info.java could be supported later on. I think it makes sense to create an issue about support for providing module and package docs.\n\n> After getting rid of the PSI translator, Dokka's ExpectActualMerger could be eliminated as well. Using the Analysis API's ExpectActualMatcher seems much more reliable.\n\nAfter some thought, I think it makes sense to extract this into a separate issue from [KT-89327](https://youtrack.jetbrains.com/issue/KT-89327), and it can be done sooner, independently of any other cleanups. It will both reduce test duration and complexity and simplify implementation.\n",
+            "minor: those single name parameters read a bit hard, WDYT about using `function`/`property`/etc?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/internal/ElementBuilders.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/internal/ElementBuilders.kt\n@@ -140,5 +140,5 @@\n     )\n }\n \n-internal fun buildConstructorElement(c: DFunction, ss: DokkaConfiguration.DokkaSourceSet): KdConstructor {\n-    val mods = c.extra.extraModifiersIn(ss)\n+internal fun buildConstructorElement(constructor: DFunction, sourceSet: DokkaConfiguration.DokkaSourceSet): KdConstructor {\n+    val mods = constructor.extra.extraModifiersIn(sourceSet)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9280#discussion_r4453470623"
+    },
+    "label": "POSITIVE",
+    "description": "The constructor element builder labels its constructor input c even though its Dokka type is DFunction.",
+    "provenance": {
+        "workItemId": "pr-9280-d55ce2864840388a",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-5d6fe8dc31",
+    "idempotencyKey": "pr-9280-f7d52da40bd9d616|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/internal/DocumentableConverter.kt|b2d6e57612e2b7174885d7cea092a8d113d4c27e|155:155",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/internal/DocumentableConverter.kt",
+        "revision": "b2d6e57612e2b7174885d7cea092a8d113d4c27e",
+        "expectedRanges": [
+            {
+                "start": 155,
+                "end": 155
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9280,
+        "title": "[KDM]  KT-90194 Implement Kotlin documentation model generation ",
+        "discussionMessages": [
+            "Well, there are a lot of different changes, so reviewing the PR is really hard. And the number of comments it has is also huge... Most of them are related to test infrastructure.\n\nI also haven't reviewed the conversion in full detail, but the final test results look good. We will iterate over them as we go.\n\nRegarding other questions in the PR.\n\nAs discussed offline, `refinedElement` completeness and `embeddedElements` are currently out of scope here, as the spec will change here. I think that, for now, it makes sense to drop `embeddedElements` completely and, as a result, `embedSuperTypes` to simplify things and iteration over the model.\n\nAlso, let's not add the collection of typealias declarations. I'm currently revisiting it.\n\nRegarding things missing from the documentable model, e.g., FlexibleType, missed constants type qualifiers: yes, please create a separate issue and implement support for them. It's fine to change the model incompatibly.\n\nFor links in expressions, let's create a specific issue for it, but not implement it right now.\n\nRecords and suspend properties could be out of scope for now. Please create issues about it. For records, even AA doesn't support it. `suspend val coroutineContext` could probably be hardcoded, as it's also hardcoded in the compiler?\n\nRegarding other things:\n\n• `isNonDefaultAccessor` looks ok for now.\n• module-info.java could be supported later on. I think it makes sense to create an issue about support for providing module and package docs.\n\n> After getting rid of the PSI translator, Dokka's ExpectActualMerger could be eliminated as well. Using the Analysis API's ExpectActualMatcher seems much more reliable.\n\nAfter some thought, I think it makes sense to extract this into a separate issue from [KT-89327](https://youtrack.jetbrains.com/issue/KT-89327), and it can be done sooner, independently of any other cleanups. It will both reduce test duration and complexity and simplify implementation.\n",
+            "Could you please describe the issue here in more details?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/internal/DocumentableConverter.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/internal/DocumentableConverter.kt\n@@ -72,7 +72,7 @@\n         }\n \n     fun convert(): KdBundle = KdBundle(\n-        schemaVersion = KotlinVersion.CURRENT.toString(),\n+        schemaVersion = KDM_SCHEMA_VERSION,\n         fragments = fragmentNames.map(::buildFragment),\n         expectActualMappings = collectExpectActualMappings(),\n     )\n@@ -152,7 +152,7 @@\n     }\n \n     fun assumeUniqueDRIinEachSourceSet(documentables: List<Documentable>): Boolean {\n-        /** TODO case\n+        /** TODO KT-91717 case\n          *\n          *```\n          * // coomonMain\n@@ -165,6 +165,7 @@\n          * ```\n          * common A has jvm\n          * intermediate A has jvm\n+         * both A(common) and A(intermediate) have duplicated `actual typealias A` after ExpectActualMerger\n          */\n         val filteredDocumentables = documentables.filter { (it as? DClasslike)?.let { node -> actualTypealias(node) } == null }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9280#discussion_r4467564695"
+    },
+    "label": "POSITIVE",
+    "description": "The TODO above the DRI uniqueness check sketches the source sets but does not explain that the merger duplicates the JVM actual typealias.",
+    "provenance": {
+        "workItemId": "pr-9280-f7d52da40bd9d616",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

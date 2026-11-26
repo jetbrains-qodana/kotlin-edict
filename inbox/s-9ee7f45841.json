@@ -1,0 +1,33 @@
+{
+    "id": "s-9ee7f45841",
+    "idempotencyKey": "pr-10104-9b576a017982beed|0|POSITIVE|libraries/tools/kotlin-prepush-hook/build.gradle.kts|b0a948a70fc7c8adf208513efafedab201332fab|9:9",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-prepush-hook/build.gradle.kts",
+        "revision": "b0a948a70fc7c8adf208513efafedab201332fab",
+        "expectedRanges": [
+            {
+                "start": 9,
+                "end": 9
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10104,
+        "title": "kotlin-prepush-hook: fix gitdir retrieval",
+        "discussionMessages": [
+            "Actually, do we still need this module after all?\n\nIt seems it was first introduced to add a pre-push hook, then it was removed with additional cleanup in [KTI-673](https://youtrack.jetbrains.com/issue/KTI-673).\n\nSince the cleanup happened 4 years ago, we can assume that there are no more hooks to remove. How about  just deleting the whole `kotlin-prepush-hook` module?",
+            "Actually I'd prefer deleting the whole thing yeah. If we're ok to do this.",
+            "Let's delete the whole thing 😉 ",
+            "Done!"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-prepush-hook/build.gradle.kts\n+++ /dev/null\n@@ -1,35 +0,0 @@\n-import org.gradle.api.Project\n-import java.io.File\n-\n-plugins {\n-    id(\"common-configuration\")\n-    id(\"com.autonomousapps.dependency-analysis\")\n-}\n-\n-project.removePrePushHookIfExists()\n-\n-fun Project.removePrePushHookIfExists() {\n-    val prePushHookPath = rootProject.getGitDirectory().toPath()\n-        .resolve(\"hooks\")\n-        .resolve(\"pre-push\")\n-    java.nio.file.Files.deleteIfExists(prePushHookPath)\n-}\n-\n-fun Project.getGitDirectory(): File {\n-    val dotGitFile = File(projectDir, \".git\")\n-\n-    return if (dotGitFile.isFile) {\n-        val workTreeLink = dotGitFile.readLines().single { it.startsWith(\"gitdir: \") }\n-        val gitDirPath = workTreeLink.substringAfter(\"gitdir: \")\n-        val gitDirectory = File(gitDirPath).takeIf { it.isAbsolute } ?: File(projectDir, gitDirPath)\n-\n-        val commonDirFile = File(gitDirectory, \"commondir\")\n-        if (commonDirFile.isFile) {\n-            File(gitDirectory, commonDirFile.readLines().first()).also { require(it.isDirectory) }\n-        } else {\n-            gitDirectory\n-        }\n-    } else {\n-        dotGitFile\n-    }\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10104#discussion_r4678631094"
+    },
+    "label": "POSITIVE",
+    "description": "The retired pre-push hook module still runs obsolete hook-removal code at build configuration time, years after the one-time cleanup.",
+    "provenance": {
+        "workItemId": "pr-10104-9b576a017982beed",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

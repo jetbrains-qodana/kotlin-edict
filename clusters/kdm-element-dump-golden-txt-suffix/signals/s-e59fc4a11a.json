@@ -1,0 +1,31 @@
+{
+    "id": "s-e59fc4a11a",
+    "idempotencyKey": "pr-9280-d0d53d7d2ba340f3|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractElementDumpGoldenTest.kt|ba12e5732f827b93777fcaeaecc7b5570e504964|124:124",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractElementDumpGoldenTest.kt",
+        "revision": "ba12e5732f827b93777fcaeaecc7b5570e504964",
+        "expectedRanges": [
+            {
+                "start": 124,
+                "end": 124
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9280,
+        "title": "[KDM]  KT-90194 Implement Kotlin documentation model generation ",
+        "discussionMessages": [
+            "Thanks for splitting the commits!\n\nThough the newly introduced commit with most of the changes (https://github.com/JetBrains/kotlin/pull/9280/changes/0ae174c6868723c9f6ae0df4f2c538578978507f) was really hard to review, TBH, as it agains contains a lot of changes, which ideally could have been several `fixup` commits that could be merged after the review is completed and the PR is merged.\n\nIt feels like we are almost ready, but I still think we need to do a bit of cleanup in the test infrastructure.",
+            "why different extension?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractElementDumpGoldenTest.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractElementDumpGoldenTest.kt\n@@ -121,7 +135,7 @@\n \n /** Prints every outermost [KdType] of an element with its path; nested types are part of their enclosing type's dump. */\n abstract class AbstractKdmTypesGoldenTest : AbstractElementDumpGoldenTest() {\n-    override val extension: String get() = \".types.txt\"\n+    override val extension: String get() = \".txt\"\n \n     override fun selectValues(element: KdElement): Map<String, Any?> = buildMap {\n         fun typeParameters(typeParameters: List<KdTypeParameter>) = typeParameters.forEachIndexed { i, parameter ->\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9280#discussion_r4562929907"
+    },
+    "label": "POSITIVE",
+    "description": "Type-dump golden tests use a special .types.txt suffix rather than the .txt convention used by the other element-dump tests.",
+    "provenance": {
+        "workItemId": "pr-9280-d0d53d7d2ba340f3",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

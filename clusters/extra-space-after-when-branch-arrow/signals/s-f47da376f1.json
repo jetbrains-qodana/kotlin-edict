@@ -1,0 +1,30 @@
+{
+    "id": "s-f47da376f1",
+    "idempotencyKey": "pr-9998-83e4b563aa0d191c|1|NEGATIVE|compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/Fir2IrVisitor.kt|481fe8047bb5f17a6d9c84289840c0bba037fa7f|1846:1846",
+    "fileRevision": {
+        "path": "compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/Fir2IrVisitor.kt",
+        "revision": "481fe8047bb5f17a6d9c84289840c0bba037fa7f",
+        "expectedRanges": [
+            {
+                "start": 1846,
+                "end": 1846
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9998,
+        "title": "Union Types Type Operators",
+        "discussionMessages": [
+            "Minor. Incorrect whitespace."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/Fir2IrVisitor.kt\n+++ b/compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/Fir2IrVisitor.kt\n@@ -1836,0 +1843,7 @@\n+        val isUnion = coneType is ConeUnionType\n+\n+        return when (operation) {\n+            IS, NOT_IS -> {\n+                if (isUnion) {\n+                    instanceOfUnionType(startOffset, endOffset, irArgumentExpression, coneType, operation)\n+                } else {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9998#discussion_r4631454740"
+    },
+    "label": "NEGATIVE",
+    "description": "The type-test when branch separates the branch arrow and opening brace with one space.",
+    "provenance": {
+        "workItemId": "pr-9998-83e4b563aa0d191c",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

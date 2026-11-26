@@ -1,0 +1,31 @@
+{
+    "id": "s-ec1c09f87a",
+    "idempotencyKey": "pr-9984-9ccae9927331cd4a|0|POSITIVE|compiler/frontend.common/src/org/jetbrains/kotlin/syntax/PsiSyntaxIds.kt|26aca2c652d76c568fd382660a34916c948eb926|36:36",
+    "fileRevision": {
+        "path": "compiler/frontend.common/src/org/jetbrains/kotlin/syntax/PsiSyntaxIds.kt",
+        "revision": "26aca2c652d76c568fd382660a34916c948eb926",
+        "expectedRanges": [
+            {
+                "start": 36,
+                "end": 36
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9984,
+        "title": "Parse tree agnostic modifier checkers",
+        "discussionMessages": [
+            "IMO this comment is absolutely redundant.",
+            "Fixed in a `!fixup`."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/frontend.common/src/org/jetbrains/kotlin/syntax/PsiSyntaxIds.kt\n+++ b/compiler/frontend.common/src/org/jetbrains/kotlin/syntax/PsiSyntaxIds.kt\n@@ -33,8 +33,6 @@\n     }\n \n /**\n- * The inverse of [syntaxId].\n- *\n  * @receiver An ID from `core:language.syntax`.\n  * @return The PSI element type with the given ID, or `null` if there is no such element type (e.g., for [BasicSyntaxElementTypeIds.NO_ID]).\n  * Useful for getting the name of an element (e.g., a modifier keyword for diagnostic messages) by its ID.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9984#discussion_r4626608237"
+    },
+    "label": "POSITIVE",
+    "description": "The KDoc opener redundantly calls the syntax-ID lookup the inverse of the other mapping when the receiver and return documentation already explain the direction.",
+    "provenance": {
+        "workItemId": "pr-9984-9ccae9927331cd4a",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

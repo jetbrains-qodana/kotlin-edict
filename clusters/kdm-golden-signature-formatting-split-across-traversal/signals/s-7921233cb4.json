@@ -1,0 +1,33 @@
+{
+    "id": "s-7921233cb4",
+    "idempotencyKey": "pr-9280-835a88a85cc71f88|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractElementDumpGoldenTest.kt|ba12e5732f827b93777fcaeaecc7b5570e504964|34:39",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractElementDumpGoldenTest.kt",
+        "revision": "ba12e5732f827b93777fcaeaecc7b5570e504964",
+        "expectedRanges": [
+            {
+                "start": 34,
+                "end": 39
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9280,
+        "title": "[KDM]  KT-90194 Implement Kotlin documentation model generation ",
+        "discussionMessages": [
+            "Thanks for splitting the commits!\n\nThough the newly introduced commit with most of the changes (https://github.com/JetBrains/kotlin/pull/9280/changes/0ae174c6868723c9f6ae0df4f2c538578978507f) was really hard to review, TBH, as it agains contains a lot of changes, which ideally could have been several `fixup` commits that could be merged after the review is completed and the PR is merged.\n\nIt feels like we are almost ready, but I still think we need to do a bit of cleanup in the test infrastructure.",
+            "Maybe we can just have single `KdElement.signature` helper function instead of current `signatureOrNull` which will incorporate current logic?",
+            "I think it would be better to have simple signatures here.\r\nI don't want these tests to fail just because of minor changes in signatures.",
+            "We can have a function with a flag, or two nearby functions. It's just that, currently, it feels a bit strange to me that some cases (`Kd*` types) are handled in one place, while others are handled in a nested function here. And so it feels a bit hard to grasp the format of the overall string.\n\nIn any case, that's just a minor thing that helps to better understand the test machinery."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractElementDumpGoldenTest.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractElementDumpGoldenTest.kt\n@@ -12,7 +14,7 @@\n \n /**\n  * Golden tests printing selected parts of every [KdElement] in every fragment, including embedded declarations.\n- * Each entry is printed as `signature [element ID]<path>:` followed by a [KdDumper] dump of the value.\n+ * Each entry is printed as `signature [element ID]<path>:` followed by a JSON dump of the value.\n  * Expected output is stored beside the fixture, with variants where Java analysis modes differ.\n  */\n abstract class AbstractElementDumpGoldenTest : AbstractKdmGoldenTest() {\n@@ -22,7 +24,7 @@\n     protected abstract fun selectValues(element: KdElement): Map<String, Any?>\n \n     fun runTest(testDataFilePath: String) {\n-        val file = testDataFile(testDataFilePath)\n+        val file = ForTestCompileRuntime.transformTestDataPath(testDataFilePath)\n         val bundle = generateDocumentationBundleFromTestData(file)\n         val actual = buildString {\n             for (fragment in bundle.fragments) {\n@@ -31,18 +33,11 @@\n                     for ((id, element) in elements) {\n                         val values = selectValues(element)\n                         if (values.isEmpty()) continue\n-                        val signature = when (element) {\n-                            is KdModule -> \"module ${element.name}\"\n-                            is KdPackage -> \"package ${element.name.ifEmpty { \"<root>\" }}\"\n-                            is KdRefinedElement -> \"KdRefinedElement\"\n-                            is KdInheritedMember -> \"KdInheritedMember\"\n-                            is KdClass, is KdConstructor, is KdFunction, is KdProperty, is KdTypealias -> element.signatureOrNull()\n-                        }\n+                        val signature = element.compactSignature()\n                         val prefix = if (mapName == \"embeddedElements\") \"$mapName: \" else \"\"\n                         for ((path, value) in values) {\n                             appendLine(\"$prefix$signature [${id.value}]$path:\")\n-                            KdDumper.dump(value, this)\n-                            appendLine()\n+                            appendLine(encodeValue(value))\n                         }\n                         appendLine()\n                     }\n@@ -53,6 +48,25 @@\n     }\n }\n \n+/**\n+ * Encodes [value] as JSON. Model types are encoded via their own serializers; [KdType]s are encoded polymorphically,\n+ * so their `kind` is visible. Lists are built element-by-element into a [JsonArray].\n+ */\n+private fun encodeValue(value: Any?): String =\n+    json.encodeToString(JsonElement.serializer(), jsonElement(value))\n+\n+private fun jsonElement(value: Any?): JsonElement = when (value) {\n+    null -> JsonNull\n+    is String -> JsonPrimitive(value)\n+    is KdType -> json.encodeToJsonElement(KdType.serializer(), value)\n+    is KdAnnotation -> json.encodeToJsonElement(KdAnnotation.serializer(), value)\n+    is KdDeprecated -> json.encodeToJsonElement(KdDeprecated.serializer(), value)\n+    is KdThrows -> json.encodeToJsonElement(KdThrows.serializer(), value)\n+    is KdElementId -> json.encodeToJsonElement(KdElementId.serializer(), value)\n+    is List<*> -> JsonArray(value.map(::jsonElement))\n+    else -> error(\"Unsupported golden-dump value: $value\")\n+}\n+\n /** Prints one [KdElement] field; absent fields, null values, and empty lists are omitted. */\n abstract class AbstractElementFieldGoldenTest(\n     private val fieldName: String,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9280#discussion_r4562939964"
+    },
+    "label": "POSITIVE",
+    "description": "The golden test formats some element signatures inside its traversal loop and delegates other element kinds to signatureOrNull, splitting the format across two locations.",
+    "provenance": {
+        "workItemId": "pr-9280-835a88a85cc71f88",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

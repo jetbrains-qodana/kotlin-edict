@@ -1,0 +1,32 @@
+{
+    "id": "s-3abe5da0e4",
+    "idempotencyKey": "pr-9972-e9cb260ae5a2f920|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/UnsupportedToolchainException.kt|aa0aa620759f753e80d7ba873e657f05ffa279de|9:10",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/UnsupportedToolchainException.kt",
+        "revision": "aa0aa620759f753e80d7ba873e657f05ffa279de",
+        "expectedRanges": [
+            {
+                "start": 9,
+                "end": 10
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9972,
+        "title": "KT-87011 [BTA] Unsupported toolchain reported as generic IllegalStateException",
+        "discussionMessages": [
+            "/final\r\n\r\nCheck my comments before merging.",
+            "nit: Is it accurate to say this exception is thrown by KotlinToolchains.getToolchain? Would it be better to describe when the exception is thrown in general? It could be thrown from more places in the future, and the author may not think to check this KDoc.",
+            "Yes, that makes sense"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/UnsupportedToolchainException.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/UnsupportedToolchainException.kt\n@@ -6,8 +6,8 @@\n package org.jetbrains.kotlin.buildtools.api\n \n /**\n- * Thrown by [KotlinToolchains.getToolchain] when the loaded Build Tools API implementation does not provide the requested toolchain,\n- * usually because the Kotlin compiler in use is older than the toolchain. Retrying with the same implementation fails the same way.\n+ * Thrown when the loaded Build Tools API implementation does not provide the requested toolchain, usually because the Kotlin compiler\n+ * in use is older than the toolchain. Retrying with the same implementation fails the same way.\n  *\n  * Implementations before Kotlin 2.5.20 throw a plain [IllegalStateException] in this case, so this exception extends it.\n  *\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9972#discussion_r4643327822"
+    },
+    "label": "NEGATIVE",
+    "description": "The exception class's KDoc states that the loaded implementation does not provide the requested toolchain, without tying that condition to a single method.",
+    "provenance": {
+        "workItemId": "pr-9972-e9cb260ae5a2f920",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

@@ -1,0 +1,5 @@
+{
+    "id": "union-exhaustiveness-after-smart-cast-coverage",
+    "language": "Kotlin",
+    "status": "Pending"
+}

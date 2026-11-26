@@ -1,0 +1,34 @@
+{
+    "id": "s-7750b2c00b",
+    "idempotencyKey": "pr-10002-157855d8bf2d49f0|1|NEGATIVE|compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/SupertypeUtils.kt|d5aede915c532a1752e1d2186012807382f55786|357:357",
+    "fileRevision": {
+        "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/SupertypeUtils.kt",
+        "revision": "d5aede915c532a1752e1d2186012807382f55786",
+        "expectedRanges": [
+            {
+                "start": 357,
+                "end": 357
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10002,
+        "title": "[FIR] Adapt type alias expansion for union types",
+        "discussionMessages": [
+            "TBH, I didn't understand, why rich-error-boundness should work differently for type parameter bounds.\nCan you refer me to the example where it's necessary?",
+            "The following tests fail without it\n\ntypeAliasSubstitution.kt\n<img width=\"1650\" height=\"201\" alt=\"grafik\" src=\"https://github.com/user-attachments/assets/f13c686d-9065-48f5-a0fa-d17b9e71faa9\" />\n\nunionTypesWithTypeParameters.kt\n<img width=\"1480\" height=\"160\" alt=\"grafik\" src=\"https://github.com/user-attachments/assets/07def4e9-8853-4bf5-bc2a-29c783f4554e\" />\n\nType parameters bounded by `RichError?` need to go in the primary slot. During substitution, the logic in `AbstractConeSubstitutor.substituteUnionType` moves the substituted type to the error components if necessary and handles nullability.\n\nAs for why we handle type parameters differently from class like types: because so far we decided not to support `E1? | E2` which we can re-discuss. But as I see it, supporting `E1? | E2` is a nice-to-have while ignoring the nullability for type parameter bounds would just lead to broken behavior/require extra effort to report errors in situations that are currently supported.",
+            "My idea was the opposite: do not count nullable types universally as rich-error-bounded.\nThere are a couple of tests which fail with seemingly reasonable FIR dumps changes.",
+            "We could do that but we'd need to implement additional logic in `ConeTypeUnifier` to convert `E1? | E2` into `Nothing? | E1 | E2`.",
+            "BTW, I feel like it might be rather straight-forward.\r\nOr maybe even resolving `E1?` as `Nothing? | E1` from the beginning.\r\n"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/SupertypeUtils.kt\n+++ b/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/SupertypeUtils.kt\n@@ -352,15 +352,14 @@\n     }\n }\n \n-fun ConeKotlinType.isBoundedByRichError(session: FirSession, forBounds: Boolean = false): Boolean {\n+fun ConeKotlinType.isBoundedByRichError(session: FirSession): Boolean {\n     if (this is ConeUnionType) return this.primaryType.isNothing\n+    if (isMarkedNullable) return false\n     val symbol = unwrapToSimpleTypeUsingLowerBound().toSymbol(session) ?: return false\n-    // We return false for a type parameter bounded by `RichError?` so that the component is considered the primary type.\n-    // When we substitute the type, it will either stay as `Nothing?` primary component or be moved to the error components.\n-    return !(forBounds && isMarkedNullable) && symbol.isBoundedByRichError(session)\n+    return symbol.isBoundedByRichError(session)\n }\n \n-fun FirClassifierSymbol<*>.isBoundedByRichError(session: FirSession): Boolean {\n+private fun FirClassifierSymbol<*>.isBoundedByRichError(session: FirSession): Boolean {\n     return when (this) {\n         is FirRegularClassSymbol -> isRichError || classId == StandardClassIds.RichError\n         // Typealias should only be encountered during first round of supertype resolution.\n@@ -375,13 +374,15 @@\n             // When the bound is unresolved,\n             // we return true so that we don't produce error types (Non-rich error component must appear first).\n             // Otherwise, the topological sort could be incorrect as we'd miss dependencies in error types.\n-            val coneType = bound.coneTypeOrNull?.let {\n-                // We need to expand typealiases to check for errorness, but using `fullyExpandedType` can lead to stack overlow\n-                // because we call `isBoundedByRichError` in `AbstractConeSubstitutor.substituteUnionType`.\n-                // Because type arguments can't influence error-ness, we just take the default type of the fully expanded symbol.\n-                it.toTypeAliasSymbol(session)?.fullyExpandedClass(session)?.defaultType() ?: it\n-            } ?: return@isBoundedByRichError true\n-            coneType.isBoundedByRichError(session, forBounds = true)\n+            val coneType = bound.coneTypeOrNull\n+                // We need to expand typealiases to check for errorness, but using `fullyExpandedType` as is can lead to stack overlow\n+                // in recursive type parameters (T : TA<T>) because we call `isBoundedByRichError` in\n+                // `AbstractConeSubstitutor.substituteUnionType`.\n+                // Because type arguments can't influence error-ness, we replace all type arguments with star projections.\n+                ?.withArguments { ConeStarProjection }\n+                ?.fullyExpandedType(session)\n+                ?: return@isBoundedByRichError true\n+            coneType.isBoundedByRichError(session)\n         }\n         is FirAnonymousObjectSymbol -> false\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10002#discussion_r4668898086"
+    },
+    "label": "NEGATIVE",
+    "description": "The rich-error boundedness check excludes explicitly nullable non-union types before classifier lookup regardless of the call site.",
+    "provenance": {
+        "workItemId": "pr-10002-157855d8bf2d49f0",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}

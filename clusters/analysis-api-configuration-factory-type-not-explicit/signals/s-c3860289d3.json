@@ -1,0 +1,32 @@
+{
+    "id": "s-c3860289d3",
+    "idempotencyKey": "pr-10053-922935e081f765d4|1|NEGATIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/util/utils.kt|f437b2efd5bb95beebb24f8260570ac0f36124de|31:31",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/util/utils.kt",
+        "revision": "f437b2efd5bb95beebb24f8260570ac0f36124de",
+        "expectedRanges": [
+            {
+                "start": 31,
+                "end": 31
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10053,
+        "title": "[FIR] Parse tree agnostic positioning strategies (preparation)",
+        "discussionMessages": [
+            "/final",
+            "Maybe it should have `CompilerConfiguration.Companion` as a receiver? To make its meaning more explicit.\nOr at least the name should be changed to `createAnalysisApiCompilerConfiguration`",
+            "Done: https://github.com/JetBrains/kotlin/pull/10053/changes/85e1bc726ee57b786f3381035a0d44e73ab28114"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/util/utils.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/util/utils.kt\n@@ -11,7 +11,6 @@\n import org.jetbrains.kotlin.cli.common.messages.MessageCollector\n import org.jetbrains.kotlin.cli.create\n import org.jetbrains.kotlin.config.CompilerConfiguration\n-import org.jetbrains.kotlin.diagnostics.PsiParseTreeKind\n import org.jetbrains.kotlin.diagnostics.impl.BaseDiagnosticsCollector\n import org.jetbrains.kotlin.fir.FirElement\n import org.jetbrains.kotlin.fir.declarations.FirDeclaration\n@@ -24,14 +23,15 @@\n import org.jetbrains.kotlin.psi.KtFile\n import org.jetbrains.kotlin.psi.KtObjectLiteralExpression\n import org.jetbrains.kotlin.psi.psiUtil.isObjectLiteral\n+import org.jetbrains.kotlin.syntax.PsiParseTreeKind\n import java.util.concurrent.TimeUnit\n import java.util.concurrent.locks.Lock\n \n @LLFirInternals\n-fun createAnalysisApiConfiguration(\n+fun CompilerConfiguration.Companion.createForAnalysisApi(\n     diagnosticsCollector: BaseDiagnosticsCollector? = null,\n     messageCollector: MessageCollector? = null,\n-): CompilerConfiguration = CompilerConfiguration.create(diagnosticsCollector, messageCollector, parseTreeKind = PsiParseTreeKind)\n+): CompilerConfiguration = create(diagnosticsCollector, messageCollector, parseTreeKind = PsiParseTreeKind)\n \n internal inline fun <T> Lock.lockWithPCECheck(action: () -> T): T {\n     while (true) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10053#discussion_r4682230830"
+    },
+    "label": "NEGATIVE",
+    "description": "The Analysis API factory is an extension on the compiler configuration companion, making the type it creates explicit at call sites.",
+    "provenance": {
+        "workItemId": "pr-10053-922935e081f765d4",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    }
+}
