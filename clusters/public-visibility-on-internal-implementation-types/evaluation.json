@@ -250,14 +250,14 @@
         }
     },
     "projectReview": {
-        "projectRevision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+        "projectRevision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
         "totalFindings": 855,
         "reviewedFindings": 39,
         "truePositiveFindings": [
             {
                 "fileRevision": {
                     "path": "build-common/src/org/jetbrains/kotlin/incremental/ExpectActualTrackerImpl.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 11,
@@ -272,7 +272,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/build-tools/kotlin-build-tools-cri-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/cri/CriDataDeserializerImpl.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 18,
@@ -287,7 +287,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/scopes/impl/FirDeclaredMemberScopeProvider.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 44,
@@ -302,7 +302,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/scopes/impl/FirEnumEntriesSupport.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 16,
@@ -317,7 +317,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/scopes/impl/FirStandardOverrideChecker.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 23,
@@ -332,7 +332,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/declarations/DeprecationsProvider.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 20,
@@ -347,7 +347,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/symbols/impl/FirFunctionSymbol.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 164,
@@ -362,7 +362,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/types/impl/FirImplicitBuiltinTypeRef.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 179,
@@ -377,7 +377,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/types/impl/FirImplicitBuiltinTypeRef.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 68,
@@ -392,7 +392,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/types/impl/FirImplicitBuiltinTypeRef.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 72,
@@ -407,7 +407,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/types/impl/FirImplicitBuiltinTypeRef.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 76,
@@ -422,7 +422,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/java/structure/impl/JavaRecordComponentImpl.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 15,
@@ -437,7 +437,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/java/structure/impl/classFiles/Annotations.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 373,
@@ -452,7 +452,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/frontend.java/src/org/jetbrains/kotlin/resolve/jvm/kotlinSignature/KotlinToJvmSignatureMapperImpl.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 15,
@@ -467,7 +467,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/frontend/src/org/jetbrains/kotlin/resolve/calls/context/ResolutionResultsCache.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 49,
@@ -482,7 +482,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/frontend/src/org/jetbrains/kotlin/resolve/calls/inference/ConstraintSystemBuilderImpl.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 50,
@@ -497,7 +497,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtExpressionImpl.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 19,
@@ -512,7 +512,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtSimpleNameExpressionImpl.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 21,
@@ -527,7 +527,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/stubs/impl/KotlinFunctionStubImpl.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 19,
@@ -542,7 +542,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/stubs/impl/KotlinSecondaryConstructorStubImpl.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 18,
@@ -557,7 +557,7 @@
             {
                 "fileRevision": {
                     "path": "jps/jps-common/src/org/jetbrains/kotlin/platform/impl/CommonIdePlatformKind.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 15,
@@ -572,7 +572,7 @@
             {
                 "fileRevision": {
                     "path": "kotlin-native/runtime/src/main/kotlin/kotlin/native/internal/MemoryUsageInfo.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 8,
@@ -587,7 +587,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/kotlinx-metadata/src/kotlin/metadata/internal/Writers.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 428,
@@ -602,7 +602,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/stdlib/jvm/compileOnly/JDK8PlatformImplementations.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 11,
@@ -617,7 +617,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/stdlib/jvm/runtime/kotlin/jvm/internal/PrimitiveSpreadBuilders.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 118,
@@ -632,7 +632,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/stdlib/jvm/runtime/kotlin/jvm/internal/PrimitiveSpreadBuilders.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 52,
@@ -647,7 +647,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/incremental/ClassAbiExtractor.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 25,
@@ -662,7 +662,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/testing/TCServiceMessagesTestExecutor.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 44,
@@ -677,7 +677,7 @@
             {
                 "fileRevision": {
                     "path": "plugins/kotlin-dataframe/kotlin-dataframe.k2/src/org/jetbrains/kotlinx/dataframe/plugin/impl/api/add.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 50,
@@ -692,7 +692,7 @@
             {
                 "fileRevision": {
                     "path": "plugins/kotlin-dataframe/kotlin-dataframe.k2/src/org/jetbrains/kotlinx/dataframe/plugin/impl/api/cumSum.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 21,
@@ -707,7 +707,7 @@
             {
                 "fileRevision": {
                     "path": "plugins/kotlin-dataframe/kotlin-dataframe.k2/src/org/jetbrains/kotlinx/dataframe/plugin/impl/api/dataFrameOf.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 14,
@@ -722,7 +722,7 @@
             {
                 "fileRevision": {
                     "path": "plugins/kotlin-dataframe/kotlin-dataframe.k2/src/org/jetbrains/kotlinx/dataframe/plugin/impl/api/dataFrameOf.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 141,
@@ -737,7 +737,7 @@
             {
                 "fileRevision": {
                     "path": "plugins/kotlin-dataframe/kotlin-dataframe.k2/src/org/jetbrains/kotlinx/dataframe/plugin/impl/api/groupBy.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 387,
@@ -752,7 +752,7 @@
             {
                 "fileRevision": {
                     "path": "plugins/kotlin-dataframe/kotlin-dataframe.k2/src/org/jetbrains/kotlinx/dataframe/plugin/impl/api/statistics.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 156,
@@ -767,7 +767,7 @@
             {
                 "fileRevision": {
                     "path": "plugins/kotlin-dataframe/kotlin-dataframe.k2/src/org/jetbrains/kotlinx/dataframe/plugin/impl/api/toDataFrame.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 88,
@@ -782,7 +782,7 @@
             {
                 "fileRevision": {
                     "path": "plugins/scripting/scripting-compiler/src/org/jetbrains/kotlin/scripting/compiler/plugin/impl/ScriptJvmK2CompilerImpl.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 50,
@@ -797,7 +797,7 @@
             {
                 "fileRevision": {
                     "path": "plugins/scripting/scripting-compiler/src/org/jetbrains/kotlin/scripting/compiler/plugin/impl/ScriptJvmK2CompilerImpl.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 76,
@@ -812,7 +812,7 @@
             {
                 "fileRevision": {
                     "path": "plugins/scripting/scripting-compiler/src/org/jetbrains/kotlin/scripting/compiler/plugin/impl/errorReporting.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 120,
@@ -827,7 +827,7 @@
             {
                 "fileRevision": {
                     "path": "plugins/scripting/scripting-compiler/src/org/jetbrains/kotlin/scripting/compiler/plugin/services/FirScriptResolutionConfigurationExtensionImpl.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 26,

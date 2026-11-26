@@ -88,14 +88,14 @@
         }
     },
     "projectReview": {
-        "projectRevision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+        "projectRevision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
         "totalFindings": 3,
         "reviewedFindings": 3,
         "truePositiveFindings": [
             {
                 "fileRevision": {
                     "path": "kotlin-native/build-tools/src/main/kotlin/org/jetbrains/kotlin/interop/NativeInteropPlugin.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 50,
@@ -110,7 +110,7 @@
             {
                 "fileRevision": {
                     "path": "kotlin-native/build-tools/src/main/kotlin/org/jetbrains/kotlin/interop/NativeInteropPlugin.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 68,
@@ -125,7 +125,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/scripting/internal/ScriptingGradleSubplugin.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 133,

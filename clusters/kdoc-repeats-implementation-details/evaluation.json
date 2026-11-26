@@ -310,14 +310,14 @@
         }
     },
     "projectReview": {
-        "projectRevision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+        "projectRevision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
         "totalFindings": 68,
         "reviewedFindings": 57,
         "truePositiveFindings": [
             {
                 "fileRevision": {
                     "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/ConeTypeCompatibilityChecker.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 305,
@@ -332,7 +332,7 @@
             {
                 "fileRevision": {
                     "path": "analysis/analysis-api-standalone/src/org/jetbrains/kotlin/analysis/api/standalone/StandaloneAnalysisAPISessionBuilder.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 63,
@@ -347,7 +347,7 @@
             {
                 "fileRevision": {
                     "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/components/KaTypeCreator.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 253,
@@ -362,7 +362,7 @@
             {
                 "fileRevision": {
                     "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/components/KaTypeCreator.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 70,
@@ -377,7 +377,7 @@
             {
                 "fileRevision": {
                     "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/components/KaVisibilityChecker.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 20,
@@ -392,7 +392,7 @@
             {
                 "fileRevision": {
                     "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/rendering/KaRenderer.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 50,
@@ -407,7 +407,7 @@
             {
                 "fileRevision": {
                     "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/rendering/KaRenderer.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 57,
@@ -422,7 +422,7 @@
             {
                 "fileRevision": {
                     "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/rendering/KaRenderer.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 64,
@@ -437,7 +437,7 @@
             {
                 "fileRevision": {
                     "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/rendering/KaRenderer.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 73,
@@ -452,7 +452,7 @@
             {
                 "fileRevision": {
                     "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/resolve/extensions/KaResolveExtensionFile.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 85,
@@ -467,7 +467,7 @@
             {
                 "fileRevision": {
                     "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/visibility/symbolVisiblity.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 20,
@@ -482,7 +482,7 @@
             {
                 "fileRevision": {
                     "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/inBlockModification.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 107,
@@ -497,7 +497,7 @@
             {
                 "fileRevision": {
                     "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/SymbolKotlinAsJavaSupport.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 633,
@@ -512,7 +512,7 @@
             {
                 "fileRevision": {
                     "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/symbolLightClassUtils.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 760,
@@ -527,7 +527,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/CompilerMessageRenderer.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 61,
@@ -542,7 +542,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/FirHelpers.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 260,
@@ -557,7 +557,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/SourceHelpers.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 20,
@@ -572,7 +572,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/fir/raw-fir/light-tree2fir/src/org/jetbrains/kotlin/fir/lightTree/converter/TreeRawFirDeclarationBuilderProxy.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 438,
@@ -587,7 +587,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/TypeUtils.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 13,
@@ -602,7 +602,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/symbols/FirLazyDeclarationResolver.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 145,
@@ -617,7 +617,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/symbols/FirLazyDeclarationResolver.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 179,
@@ -632,7 +632,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/extensions/IrPluginContext.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 148,
@@ -647,7 +647,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/extensions/IrPluginContext.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 153,
@@ -662,7 +662,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/signature/IdSignatureComputer.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 21,
@@ -677,7 +677,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtPsiFactory.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 281,
@@ -692,7 +692,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtPsiFactory.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 539,
@@ -707,7 +707,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtPsiFactory.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 593,
@@ -722,7 +722,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtPsiMutationService.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 187,
@@ -737,7 +737,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtPsiMutationService.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 45,
@@ -752,7 +752,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtPsiMutationService.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 50,
@@ -767,7 +767,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtPsiMutationService.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 55,
@@ -782,7 +782,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtSimpleNameExpression.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 36,
@@ -797,7 +797,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/psiUtil/psiUtils.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 813,
@@ -812,7 +812,7 @@
             {
                 "fileRevision": {
                     "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/stubs/StubInterfaces.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 213,
@@ -827,7 +827,7 @@
             {
                 "fileRevision": {
                     "path": "kotlin-native/build-tools/src/main/kotlin/org/jetbrains/kotlin/konan/target/TargetWithSanitizer.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 74,
@@ -842,7 +842,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/stdlib/js/src/kotlin/collections/AbstractMutableList.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 126,
@@ -857,7 +857,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/stdlib/js/src/kotlin/collections/AbstractMutableSet.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 26,
@@ -872,7 +872,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/stdlib/native-wasm/src/kotlin/collections/AbstractMutableSet.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 32,
@@ -887,7 +887,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/stdlib/native-wasm/src/kotlin/text/regex/Lexer.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 156,
@@ -902,7 +902,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/stdlib/src/kotlin/collections/AbstractSet.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 29,
@@ -917,7 +917,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/stdlib/src/kotlin/collections/MutableCollections.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 113,
@@ -932,7 +932,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/stdlib/src/kotlin/util/Tuples.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 47,
@@ -947,7 +947,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/stdlib/src/kotlin/util/Tuples.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 81,
@@ -962,7 +962,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/stdlib/wasm/src/kotlin/wasm/unsafe/MemoryAllocation.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 176,
@@ -977,7 +977,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/properties/PropertiesBuildService.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 152,
@@ -992,7 +992,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/abi/internal/Utils.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 21,
@@ -1007,7 +1007,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/apple/swiftexport/SwiftExportExtension.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 123,
@@ -1022,7 +1022,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/apple/swiftexport/SwiftExportExtension.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 136,
@@ -1037,7 +1037,7 @@
             {
                 "fileRevision": {
                     "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/export/ExportExtension.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 78,
@@ -1052,7 +1052,7 @@
             {
                 "fileRevision": {
                     "path": "native/cinterop.deserialization/src/main/kotlin/org/jetbrains/kotlin/backend/konan/library/KlibDAG.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 149,
@@ -1067,7 +1067,7 @@
             {
                 "fileRevision": {
                     "path": "plugins/compose/compiler-hosted/src/main/java/androidx/compose/compiler/plugins/kotlin/analysis/Stability.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 430,
@@ -1082,7 +1082,7 @@
             {
                 "fileRevision": {
                     "path": "plugins/compose/compiler-hosted/src/main/java/androidx/compose/compiler/plugins/kotlin/analysis/Stability.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 452,
@@ -1097,7 +1097,7 @@
             {
                 "fileRevision": {
                     "path": "plugins/compose/compiler-hosted/src/main/java/androidx/compose/compiler/plugins/kotlin/analysis/Stability.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 470,
@@ -1112,7 +1112,7 @@
             {
                 "fileRevision": {
                     "path": "plugins/compose/compiler-hosted/src/main/java/androidx/compose/compiler/plugins/kotlin/analysis/Stability.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 591,
@@ -1127,7 +1127,7 @@
             {
                 "fileRevision": {
                     "path": "plugins/compose/compiler-hosted/src/main/java/androidx/compose/compiler/plugins/kotlin/inference/ApplierInferencer.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 111,
@@ -1142,7 +1142,7 @@
             {
                 "fileRevision": {
                     "path": "plugins/compose/compiler-hosted/src/main/java/androidx/compose/compiler/plugins/kotlin/lower/AbstractComposeLowering.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 985,
@@ -1157,7 +1157,7 @@
             {
                 "fileRevision": {
                     "path": "plugins/compose/compiler-hosted/src/main/java/androidx/compose/compiler/plugins/kotlin/lower/ComposableTargetAnnotationsTransformer.kt",
-                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
                     "expectedRanges": [
                         {
                             "start": 634,
