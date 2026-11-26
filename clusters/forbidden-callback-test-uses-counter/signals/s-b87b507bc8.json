@@ -1,0 +1,31 @@
+{
+    "id": "s-b87b507bc8",
+    "idempotencyKey": "pr-8662-5b4408f6e0643edf|1|NEGATIVE|libraries/stdlib/test/collections/SequenceTest.kt|bf057efe8847d1c6e14939f55b296fe134f0711f|68:68",
+    "fileRevision": {
+        "path": "libraries/stdlib/test/collections/SequenceTest.kt",
+        "revision": "bf057efe8847d1c6e14939f55b296fe134f0711f",
+        "expectedRanges": [
+            {
+                "start": 68,
+                "end": 68
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8662,
+        "title": "[stdlib] KT-89925 Optimize Sequence.filterIndexed to eliminate IndexedValue allocations",
+        "discussionMessages": [
+            "@HamidRezaLS, sorry for the long review. It requires a few minor changes, but otherwise it is all good.",
+            "You can simply put `fail` into the predicate to simplify the case a bit."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/stdlib/test/collections/SequenceTest.kt\n+++ b/libraries/stdlib/test/collections/SequenceTest.kt\n@@ -64,23 +64,9 @@\n     @Test fun filterIndexed() {\n         assertEquals(listOf(1, 2, 5, 13, 34), fibonacci().filterIndexed { index, _ -> index % 2 == 1 }.take(5).toList())\n \n-        // Index tracking matches expected sequential index\n-        val indices = mutableListOf<Int>()\n-        val values = sequenceOf(\"a\", \"b\", \"c\", \"d\").filterIndexed { index, value ->\n-            indices.add(index)\n-            index % 2 == 0\n-        }.toList()\n-        assertEquals(listOf(0, 1, 2, 3), indices)\n-        assertEquals(listOf(\"a\", \"c\"), values)\n-\n         // Empty sequence\n-        var predicateCallCount = 0\n-        val emptyResult = emptySequence<String>().filterIndexed { index, _ ->\n-            predicateCallCount++\n-            true\n-        }.toList()\n+        val emptyResult = emptySequence<String>().filterIndexed { _, _ -> fail(\"Predicate should not be called\") }.toList()\n         assertEquals(emptyList(), emptyResult)\n-        assertEquals(0, predicateCallCount)\n \n         // Multiple iterations correctly reset index\n         val indexedSeq = sequenceOf(\"x\", \"y\", \"z\").filterIndexed { index, value -> index == 1 }\n@@ -92,15 +78,6 @@\n             index % 2 == 1 && value == null\n         }.toList()\n         assertEquals(listOf(null, null), withNulls)\n-\n-        // Early termination with take\n-        var evaluatedCount = 0\n-        val earlyTerm = generateSequence(0) { it + 1 }.filterIndexed { index, value ->\n-            evaluatedCount++\n-            value % 2 == 0\n-        }.take(3).toList()\n-        assertEquals(listOf(0, 2, 4), earlyTerm)\n-        assertEquals(5, evaluatedCount)\n     }\n \n     @Test fun filterNullable() {\n@@ -798,7 +775,6 @@\n         assertEquals(listOf(1, 2, 1, 3, 2, 3), sequenceOf(1, 2, 1, 3, 2, 3).toList())\n     }\n \n-    @OptIn(ExperimentalCollectionLiteralsApi::class)\n     @Test fun sequenceOfEmpty() {\n         compare(emptyList<Int>().asSequence(), sequenceOf<Int>()) {\n             sequenceBehavior()\n@@ -809,7 +785,6 @@\n         }\n     }\n \n-    @OptIn(ExperimentalCollectionLiteralsApi::class)\n     @Test fun sequenceOfSingleElement() {\n         compare(listOf(42).asSequence(), sequenceOf(42)) {\n             sequenceBehavior()\n@@ -820,7 +795,6 @@\n         }\n     }\n \n-    @OptIn(ExperimentalCollectionLiteralsApi::class)\n     @Test fun sequenceOfVararg() {\n         compare(listOf(1, 2, 3).asSequence(), sequenceOf(1, 2, 3)) {\n             sequenceBehavior()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8662#discussion_r4542322295"
+    },
+    "label": "NEGATIVE",
+    "description": "The empty-sequence test fails directly if its predicate is invoked.",
+    "provenance": {
+        "workItemId": "pr-8662-5b4408f6e0643edf",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

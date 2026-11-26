@@ -1,0 +1,25 @@
+{
+    "id": "s-c567b20708",
+    "idempotencyKey": "github:JetBrains/kotlin|public-visibility-on-internal-implementation-types|commit-0ed47cacc1d5a25f|1|NEGATIVE|compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/impl/KotlinElementTypeProviderImpl.kt|0ed47cacc1d5a25f9fd189e39573e6152931e560|29:29",
+    "fileRevision": {
+        "path": "compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/impl/KotlinElementTypeProviderImpl.kt",
+        "revision": "0ed47cacc1d5a25f9fd189e39573e6152931e560",
+        "expectedRanges": [
+            {
+                "start": 29,
+                "end": 29
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "0ed47cacc1d5a25f9fd189e39573e6152931e560",
+        "url": "https://github.com/JetBrains/kotlin/commit/0ed47cacc1d5a25f9fd189e39573e6152931e560"
+    },
+    "label": "NEGATIVE",
+    "description": "KotlinElementTypeProviderImpl uses internal visibility for the implementation-only type.",
+    "provenance": {
+        "workItemId": "commit-0ed47cacc1d5a25f"
+    },
+    "syntheticExampleId": "internal-element-type-provider-singleton"
+}

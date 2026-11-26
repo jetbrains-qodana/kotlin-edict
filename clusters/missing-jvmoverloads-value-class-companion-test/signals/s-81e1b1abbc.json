@@ -1,0 +1,31 @@
+{
+    "id": "s-81e1b1abbc",
+    "idempotencyKey": "pr-9368-2a9c48b3d4fb6b50|0|NEGATIVE|analysis/analysis-api/testData/symbols/symbolByPsi/valueClassCompanionBlockMembers.kt|2150605bf5e36a28fe975f6822f8da0b47a7eb50|11:12",
+    "fileRevision": {
+        "path": "analysis/analysis-api/testData/symbols/symbolByPsi/valueClassCompanionBlockMembers.kt",
+        "revision": "2150605bf5e36a28fe975f6822f8da0b47a7eb50",
+        "expectedRanges": [
+            {
+                "start": 11,
+                "end": 12
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9368,
+        "title": "KT-90855 SLC: companion block members of inline value classes are missing from light classes",
+        "discussionMessages": [
+            "/final",
+            "It seems not covered cases:\n   - a `var` in a companion block whose type is a value class (mangled setter)\n   - `@JvmOverloads` on a companion block member of a value class\n   - `javaMethodName` for a value class from a library"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api/testData/symbols/symbolByPsi/valueClassCompanionBlockMembers.kt\n+++ b/analysis/analysis-api/testData/symbols/symbolByPsi/valueClassCompanionBlockMembers.kt\n@@ -8,7 +8,11 @@\n         fun companionBlockFunction() {}\n         fun companionBlockFunctionWithValueClassType(): ValueClass? = null\n \n+        @JvmOverloads\n+        fun companionBlockFunctionWithJvmOverloads(a: Int, b: Int = 0) {}\n+\n         val companionBlockProperty: Int get() = 0\n         var companionBlockVariable: Int = 0\n+        var companionBlockVariableWithValueClassType: ValueClass? = null\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9368#discussion_r4417097997"
+    },
+    "label": "NEGATIVE",
+    "description": "The test covers @JvmOverloads on a companion-block function of an inline value class.",
+    "provenance": {
+        "workItemId": "pr-9368-2a9c48b3d4fb6b50",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

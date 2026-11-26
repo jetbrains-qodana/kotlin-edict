@@ -1,0 +1,10 @@
+{
+    "id": "boolean-accumulation-loop-can-use-any",
+    "language": "Kotlin",
+    "status": "Pending",
+    "predecessorId": "boolean-accumulation-loop-can-use-any",
+    "processedSignalIds": [
+        "s-7b32eb7993",
+        "s-c4f8f4c64d"
+    ]
+}

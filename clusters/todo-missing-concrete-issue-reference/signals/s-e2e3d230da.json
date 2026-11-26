@@ -1,0 +1,25 @@
+{
+    "id": "s-e2e3d230da",
+    "idempotencyKey": "todo-missing-concrete-issue-reference|commit-7eed82a72f70961e|0|NEGATIVE|libraries/scripting/jvm/src/kotlin/script/experimental/jvm/jsr223/base/KotlinJsr223JvmScriptEngineBase.kt|7eed82a72f70961eb61aa203c56a036e7efa762e|122:122",
+    "fileRevision": {
+        "path": "libraries/scripting/jvm/src/kotlin/script/experimental/jvm/jsr223/base/KotlinJsr223JvmScriptEngineBase.kt",
+        "revision": "7eed82a72f70961eb61aa203c56a036e7efa762e",
+        "expectedRanges": [
+            {
+                "start": 122,
+                "end": 122
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "7eed82a72f70961eb61aa203c56a036e7efa762e",
+        "url": "https://github.com/JetBrains/kotlin/commit/7eed82a72f70961eb61aa203c56a036e7efa762e"
+    },
+    "label": "NEGATIVE",
+    "description": "The TODO cites KT-89570 for the missing default ScriptContext engine binding.",
+    "provenance": {
+        "workItemId": "commit-7eed82a72f70961e"
+    },
+    "syntheticExampleId": "todo-with-issue-kt-89570-e2e3d230da"
+}

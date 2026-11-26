@@ -1,0 +1,35 @@
+{
+    "id": "s-81bdbf9ab0",
+    "idempotencyKey": "pr-9073-aba066a06128aa80|0|NEGATIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaMemberOverAst.kt|35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034|35:35",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaMemberOverAst.kt",
+        "revision": "35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034",
+        "expectedRanges": [
+            {
+                "start": 35,
+                "end": 35
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "We might store the set inside the context instead of a thread local.",
+            "It seems we cannot. We need a guard per evaluation. A cycle can go through FIR (`G.A` → Kotlin `const` → `FirJavaField.lazyInitializer` → `initializerValue`), which drops any parameter we pass explicitly. FIR has the same problem and the same solution: `FirExpressionEvaluator.visitedCallables`.",
+            "I thought that we've got a single instance for each Java class, thus a single context instance independently on the paths of how we get it (because we eventually get it through a symbol provider).",
+            "Yes, you're right, so the explanation above is incorrect. In the case of the non-thread-local guard, the problem would occur in a hypothetical now concurrent situation, when one thread evaluates `G.A` directly via AST, while another is accessing it via `FirJavaField.lazyInitializer` -> `initializerValue`. If the latter meets the shared guard, it may cache incorrect `null` as the value.  This is not a tested scenario, though, so it may make sense to create an issue + TODO and verify at some point. See also the answer to the question \"is JavaClassOverAst needed at all\" below.",
+            "Ok, let's add a TODO!",
+            "Added, KT-91443"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaMemberOverAst.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaMemberOverAst.kt\n@@ -17,6 +18,7 @@\n import org.jetbrains.kotlin.java.direct.util.JavaLiteralParser\n import org.jetbrains.kotlin.java.direct.util.computeTypeParameters\n import org.jetbrains.kotlin.java.direct.util.isDeprecatedInJavaDoc\n+import org.jetbrains.kotlin.java.direct.util.referenceNameParts\n import org.jetbrains.kotlin.kmp.tree.LightNode\n import org.jetbrains.kotlin.kmp.tree.LightSyntaxTree\n import org.jetbrains.kotlin.load.java.structure.*\n@@ -24,6 +26,13 @@\n import org.jetbrains.kotlin.name.FqName\n import org.jetbrains.kotlin.name.Name\n \n+/**\n+ * Tracks fields on the current thread's initializer-evaluation stack. Evaluation can re-enter\n+ * through Kotlin `const val`s, but the fields and their resolution contexts are shared across FIR\n+ * resolution threads. A shared marker could mistake another thread's in-progress evaluation for a\n+ * cycle and return `null`; FIR may then cache that result in the field's `lazyInitializer`.\n+ */\n+// TODO KT-91443: Guard against concurrent evaluation through the AST and FIR lazy initializer.\n private val fieldsBeingEvaluated = ThreadLocal.withInitial { mutableSetOf<JavaFieldOverAst>() }\n \n abstract class JavaMemberOverAst(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4404118311"
+    },
+    "label": "NEGATIVE",
+    "description": "The thread-local cycle guard documents and tracks the risk that concurrent AST and FIR evaluation can cache an incorrect null.",
+    "provenance": {
+        "workItemId": "pr-9073-aba066a06128aa80",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

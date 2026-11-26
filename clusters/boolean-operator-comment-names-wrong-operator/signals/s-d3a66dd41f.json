@@ -1,0 +1,32 @@
+{
+    "id": "s-d3a66dd41f",
+    "idempotencyKey": "pr-9451-2a1a91833eab8c72|1|NEGATIVE|libraries/stdlib/samples/test/samples/misc/BooleanSamples.kt|1952a300f7728e99570f903977465aa2c44ba5cd|29:29",
+    "fileRevision": {
+        "path": "libraries/stdlib/samples/test/samples/misc/BooleanSamples.kt",
+        "revision": "1952a300f7728e99570f903977465aa2c44ba5cd",
+        "expectedRanges": [
+            {
+                "start": 29,
+                "end": 29
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9451,
+        "title": "[stdlib] Added samples for boolean logical operators (and, or, xor)",
+        "discussionMessages": [
+            "**Or** checks ... ?",
+            "Yeah, my bad. Fixed in [1b25558](https://github.com/JetBrains/kotlin/pull/9451/commits/1b2555844849bbbce9e09a0dbdb2946a4dce71aa)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/stdlib/samples/test/samples/misc/BooleanSamples.kt\n+++ b/libraries/stdlib/samples/test/samples/misc/BooleanSamples.kt\n@@ -14,36 +14,35 @@\n \n     @Sample\n     fun and() {\n-        assertTrue(true and true)\n+        // `and` checks if both operands are true\n         assertFalse(false and false)\n-\n-        // And checks if both operands are true\n+        assertFalse(false and true)\n         assertFalse(true and false)\n-\n-        // And always evaluates both operands unlike &&\n+        assertTrue(true and true)\n+        // Unlike `&&`, `and` always evaluates both operands\n         assertFailsWith<IllegalStateException> { false and error(\"Right operand evaluated\") }\n         assertFalse(false && error(\"Right operand evaluated\"))\n     }\n \n     @Sample\n     fun or() {\n-        assertTrue(true or true)\n+        // `or` checks if any of the operands is true\n         assertFalse(false or false)\n-\n-        // And checks if any of the operands is true\n+        assertTrue(false or true)\n         assertTrue(true or false)\n-\n-        // And always evaluates both operands unlike &&\n+        assertTrue(true or true)\n+        // Unlike `||`, `or` always evaluates both operands\n         assertFailsWith<IllegalStateException> { true or error(\"Right operand evaluated\") }\n         assertTrue(true || error(\"Right operand evaluated\"))\n     }\n \n     @Sample\n     fun xor() {\n-        // Xor checks if operands are different\n-        assertFalse(true xor true)\n+        // `xor` checks if operands are different\n         assertFalse(false xor false)\n+        assertTrue(false xor true)\n         assertTrue(true xor false)\n+        assertFalse(true xor true)\n     }\n \n     @Sample\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9451#discussion_r4516845973"
+    },
+    "label": "NEGATIVE",
+    "description": "The Boolean or sample correctly attributes the any-operand check to or.",
+    "provenance": {
+        "workItemId": "pr-9451-2a1a91833eab8c72",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    },
+    "syntheticExampleId": "or-truth-comment-correct-name"
+}

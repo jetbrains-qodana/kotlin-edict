@@ -1,0 +1,31 @@
+{
+    "id": "s-d362a200c3",
+    "idempotencyKey": "pr-9159-f0092e9eb98176f4|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/Kapt3KotlinGradleSubplugin.kt|bacc8b7a25f90b8845e21c3e0c9c4791cd635445|479:479",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/Kapt3KotlinGradleSubplugin.kt",
+        "revision": "bacc8b7a25f90b8845e21c3e0c9c4791cd635445",
+        "expectedRanges": [
+            {
+                "start": 479,
+                "end": 479
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9159,
+        "title": "KAPT: Adapt FIR header mode to KAPT",
+        "discussionMessages": [
+            "Nit: useless comment"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/Kapt3KotlinGradleSubplugin.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/Kapt3KotlinGradleSubplugin.kt\n@@ -476,7 +476,6 @@\n     return pluginOptions\n }\n \n-/** Gradle properties are the conventions of the corresponding [KaptExtension] properties; an explicit DSL value wins. */\n internal fun KaptExtension.applyPropertyConventions(project: Project): KaptExtension = apply {\n     headerMode.convention(KaptProperties.isHeaderMode(project))\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9159#discussion_r4402921036"
+    },
+    "label": "POSITIVE",
+    "description": "A redundant KDoc comment merely restates the property-convention behavior expressed by the function.",
+    "provenance": {
+        "workItemId": "pr-9159-f0092e9eb98176f4",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    },
+    "syntheticExampleId": "kapt-header-mode-property-convention"
+}

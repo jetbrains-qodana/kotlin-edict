@@ -1,0 +1,11 @@
+{
+    "id": "nested-key-normalization-immediate-lookup",
+    "fileName": "NestedKeyNormalizationImmediateLookup.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 14,
+            "end": 14
+        }
+    ]
+}

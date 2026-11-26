@@ -1,0 +1,30 @@
+{
+    "id": "s-e997066e6b",
+    "idempotencyKey": "pr-9023-200c346a821f6f76|1|NEGATIVE|build-common/src/org/jetbrains/kotlin/incremental/AbstractIncrementalCache.kt|e5078df86a7a21854c0c9dd1dd672daf9ea20624|353:353",
+    "fileRevision": {
+        "path": "build-common/src/org/jetbrains/kotlin/incremental/AbstractIncrementalCache.kt",
+        "revision": "e5078df86a7a21854c0c9dd1dd672daf9ea20624",
+        "expectedRanges": [
+            {
+                "start": 353,
+                "end": 353
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9023,
+        "title": "Typed Incremental Compilation Events Reporting",
+        "discussionMessages": [
+            "why it does not have dirtyFiles filter like other two?"
+        ],
+        "diffPositiveToNegative": "--- a/build-common/src/org/jetbrains/kotlin/incremental/AbstractIncrementalCache.kt\n+++ b/build-common/src/org/jetbrains/kotlin/incremental/AbstractIncrementalCache.kt\n@@ -335,5 +332,11 @@\n-            ScopeExpansionReason.EXPECT_LENIENT_STUB\n-        )\n+        val dirtyFileSet = dirtyFiles as? Set<File> ?: dirtyFiles.toHashSet()\n+        if (expectOfLenientStubs.keys.isNotEmpty()) {\n+            filesQueue.addAll(expectOfLenientStubs.keys)\n+            icContext.reporter.reportMarkDirty(\n+                expectOfLenientStubs.keys.filterNot { it in dirtyFileSet },\n+                ScopeExpansionReason.EXPECT_LENIENT_STUB\n+            )\n+        }\n \n         val processedClasses = HashSet<FqName>()\n         val processedFiles = HashSet<File>()\n@@ -347,7 +350,7 @@\n             complementaryFilesMap[file]?.forEach {\n                 if (complementaryFiles.add(it) && !processedFiles.contains(it)) {\n                     filesQueue.add(it)\n-                    icContext.reporter.reportMarkDirty(\n+                    if (it !in dirtyFileSet) icContext.reporter.reportMarkDirty(\n                         listOf(it),\n                         ScopeExpansionReason.hasExpectActualCounterpartIn(file.path)\n                     )\n@@ -362,10 +365,12 @@\n                     processedClasses.addAll(it)\n                 }\n                 val files2add = allSubtypes.mapNotNull { classFqNameToSourceMap[it] }.filter { !processedFiles.contains(it) }\n-                filesQueue.addAll(files2add)\n-                icContext.reporter.reportMarkDirty(\n-                    files2add - dirtyFiles.toSet(),\n-                    ScopeExpansionReason.inSealedHierarchyOf(class2recompile.toString())\n-                )\n+                if (files2add.isNotEmpty()) {\n+                    filesQueue.addAll(files2add)\n+                    icContext.reporter.reportMarkDirty(\n+                        files2add.filterNot { it in dirtyFileSet },\n+                        ScopeExpansionReason.inSealedHierarchyOf(class2recompile.toString())\n+                    )\n+                }\n             }\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9023#discussion_r4376485663"
+    },
+    "label": "NEGATIVE",
+    "description": "A complementary expect/actual file is reported dirty only when absent from the initial dirty set.",
+    "provenance": {
+        "workItemId": "pr-9023-200c346a821f6f76",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

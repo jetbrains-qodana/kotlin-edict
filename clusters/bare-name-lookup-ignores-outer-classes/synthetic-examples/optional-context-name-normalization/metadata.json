@@ -1,0 +1,6 @@
+{
+    "id": "optional-context-name-normalization",
+    "fileName": "OptionalContextNameNormalization.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

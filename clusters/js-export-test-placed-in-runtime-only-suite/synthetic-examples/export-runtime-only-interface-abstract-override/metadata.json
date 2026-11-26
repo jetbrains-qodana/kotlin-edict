@@ -1,0 +1,11 @@
+{
+    "id": "export-runtime-only-interface-abstract-override",
+    "fileName": "exportedSuspendInterfaceAbstractOverride.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 1,
+            "end": 2
+        }
+    ]
+}

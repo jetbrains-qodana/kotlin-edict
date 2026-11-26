@@ -1,0 +1,11 @@
+{
+    "id": "public-contract-serialization-visitor",
+    "fileName": "KotlinContractSerializationVisitor.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

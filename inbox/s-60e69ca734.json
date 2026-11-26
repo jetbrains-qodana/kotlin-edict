@@ -1,0 +1,31 @@
+{
+    "id": "s-60e69ca734",
+    "idempotencyKey": "pr-9343-806bdab89e3cdd29|0|POSITIVE|repo/codebase-tests/build.gradle.kts|66c09f34107930fb0c01f5c1bce4af195dc8566c|135:135",
+    "fileRevision": {
+        "path": "repo/codebase-tests/build.gradle.kts",
+        "revision": "66c09f34107930fb0c01f5c1bce4af195dc8566c",
+        "expectedRanges": [
+            {
+                "start": 135,
+                "end": 135
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9343,
+        "title": "Update build performance for updating domains/lifecycleTask dumps",
+        "discussionMessages": [
+            "Let the error message print the task path, not project path:\n\n```suggestion\n                \"Running '$path' requires Kotlin/Native to be enabled (-Pkotlin.native.enabled=true)\"\n```",
+            "Done ✅ "
+        ],
+        "diffPositiveToNegative": "--- a/repo/codebase-tests/build.gradle.kts\n+++ b/repo/codebase-tests/build.gradle.kts\n@@ -110,7 +110,7 @@\n tasks.register<JavaExec>(\"updateTestLifecycleTaskDump\") {\n     doNotTrackState(\"Should always run\")\n     description = \"Updates the 'testLifecycleTask.dump.txt' file\"\n-    classpath = project.files(sourceSets.main.map { it.runtimeClasspath })\n+    classpath = files(sourceSets.main.map { it.runtimeClasspath })\n     workingDir = rootDir\n     mainClass = \"org.jetbrains.kotlin.code.UpdateTestLifecycleTaskDump\"\n }\n@@ -126,13 +126,12 @@\n tasks.configureEach {\n     if (this !is JavaForkOptions) return@configureEach\n \n-    /* The dump includes tests from Kotlin/Native, updating it requires those parts of the build to be enabled */\n+    /* The dump includes tests from Kotlin/Native */\n     if (this is Test) {\n         val isKotlinNativeEnabled = kotlinBuildProperties.isKotlinNativeEnabled\n-        val projectPath = project.path\n         doFirst {\n             if (!isKotlinNativeEnabled.get()) error(\n-                \"Running '$projectPath' requires Kotlin/Native to be enabled (-Pkotlin.native.enabled=true)\"\n+                \"Running '$path' requires Kotlin/Native to be enabled (-Pkotlin.native.enabled=true)\"\n             )\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9343#discussion_r4530681888"
+    },
+    "label": "POSITIVE",
+    "description": "The Kotlin/Native error message identifies the project path instead of the task path being run.",
+    "provenance": {
+        "workItemId": "pr-9343-806bdab89e3cdd29",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

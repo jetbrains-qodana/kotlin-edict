@@ -1,0 +1,31 @@
+{
+    "id": "s-61828eb2d3",
+    "idempotencyKey": "pr-8793-ac7ca30e7a0454e9|0|NEGATIVE|compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalCompilerRunner.kt|5c4f22965f171d2fec480ee137f504175494c9fd|240:241",
+    "fileRevision": {
+        "path": "compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalCompilerRunner.kt",
+        "revision": "5c4f22965f171d2fec480ee137f504175494c9fd",
+        "expectedRanges": [
+            {
+                "start": 240,
+                "end": 241
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8793,
+        "title": "[IC] Avoid upfront initialization cost on full build runs",
+        "discussionMessages": [
+            "There are also some failing tests; please check them out.",
+            "nit: for completeness, there is also ChangedFiles.Unknown."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalCompilerRunner.kt\n+++ b/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalCompilerRunner.kt\n@@ -236,14 +235,18 @@\n      * - [changedFiles] are loosely-defined. It is not guaranteed that they are relative to the last preserved IC state:\n      *      - [ChangedFiles.DeterminableFiles.ToBeComputed] to hint us to compute it here\n      *      - [ChangedFiles.DeterminableFiles.Known] to hint us that it comes from a build tool. It might be unsound,\n-     *          we trust it (e.g. Gradle's fingerprinting]), and it might be the source of various IC bugs.\n+     *          we trust it (e.g. Gradle's fingerprinting), and it might be the source of various IC bugs.\n      *          If a caller crafts [ChangedFiles.DeterminableFiles.Known] manually, its soundness won't be checked at all.\n+ *          - [ChangedFiles.Unknown] a caller cannot decide on the state (e.g. Gradle's `isIncremental == false`), falling back to a full rebuild.\n+     *            - Used when an external entity (not a compiler) tracks source-file changes, and it failed\n      *      - Specific compiler backend implementation still can decide to fall back to a full rebuild (e.g. because it detected some IC-incompatible change)\n      *\n-     * - This function manages the IC state on its own, transactionally:\n+     * - This function manages the IC state on its own:\n      *     - If the compilation is successful, the whole IC state is properly preserved\n      *     - If it's not, the state can be rolled back to pre-compilation state (unless full rebuild is triggered, then it's a full clean)\n-     *         - For Gradle+BTA, it's a recoverable transaction that rolls back on an error\n+     *         - Recoverability depends on the specific mode (Gradle, standalone BTA) and controlled by a separate knob\n+     *         - Without a recovery, a partially updated state on error will be preserved. Later on (on the next invocation)\n+     *              it can be recovered, or, if _too_ incorrect, the full rebuild will be triggered\n      *         - For standalone BTA, it's partially bookkeep'ed, and at this point I am too afraid to ask\n      *\n      * In a rough outline, the implementation goes as following:\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8793#discussion_r4246846785"
+    },
+    "label": "NEGATIVE",
+    "description": "Changed-files invariants document the Unknown variant and its full-rebuild semantics.",
+    "provenance": {
+        "workItemId": "pr-8793-ac7ca30e7a0454e9",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

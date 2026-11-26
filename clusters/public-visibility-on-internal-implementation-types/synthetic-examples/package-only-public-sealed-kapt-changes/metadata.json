@@ -1,0 +1,7 @@
+{
+    "id": "package-only-public-sealed-kapt-changes",
+    "fileName": "KaptIncrementalChanges.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/incremental/ClasspathSnapshot.kt"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "artifact-type-set-in-configuration-extension",
+    "fileName": "ConfigurationExtensionArtifactType.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 18,
+            "end": 18
+        }
+    ]
+}

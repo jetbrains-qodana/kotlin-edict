@@ -1,0 +1,12 @@
+{
+    "id": "artifact-type-configuration-extends-runtime-dependencies",
+    "fileName": "ExtendedResolvableConfiguration.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 20,
+            "end": 30
+        }
+    ],
+    "contextPath": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt"
+}

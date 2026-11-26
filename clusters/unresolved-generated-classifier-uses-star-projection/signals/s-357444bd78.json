@@ -1,0 +1,33 @@
+{
+    "id": "s-357444bd78",
+    "idempotencyKey": "pr-9661-248089bba95faa9a|0|POSITIVE|compiler/fir/fir-jvm/src/org/jetbrains/kotlin/fir/java/enhancement/SignatureEnhancement.kt|5463d23ae95a78aa7d88bfaafd5a8fa4c2a9638f|1172:1172",
+    "fileRevision": {
+        "path": "compiler/fir/fir-jvm/src/org/jetbrains/kotlin/fir/java/enhancement/SignatureEnhancement.kt",
+        "revision": "5463d23ae95a78aa7d88bfaafd5a8fa4c2a9638f",
+        "expectedRanges": [
+            {
+                "start": 1172,
+                "end": 1172
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9661,
+        "title": "Fixes of Java resolve for supertypes from extensions (KT-91173, KT-91174)",
+        "discussionMessages": [
+            "I feel like it would be more correct to create a raw type here.",
+            "Probably you are right, will do.",
+            "In fact, a raw type is not possible here. See comments in fixup [ca8b10a](https://github.com/JetBrains/kotlin/pull/9661/commits/ca8b10a6a0648acdf5e50f91df268d08a6fc4581). I changed the code the same way as it worked if we had a normally resolvable raw type at place, see also `JavaTypeConversion.kt:79`.",
+            "(after discussion in Slack) I rewrote the code to generate a raw type, but take its lower bound in SUPERTYPE mode. In fact, it influences output a little bit thanks to a raw type attribute."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/fir-jvm/src/org/jetbrains/kotlin/fir/java/enhancement/SignatureEnhancement.kt\n+++ b/compiler/fir/fir-jvm/src/org/jetbrains/kotlin/fir/java/enhancement/SignatureEnhancement.kt\n@@ -1166,12 +1166,19 @@\n             // TODO: drop this branch together with old Java facade (KT-70023)\n             val classLikeSymbol = getClassLikeSymbolFromExtensionService() ?: return@runIf null\n             val typeArguments = coneType.typeArguments.takeIf { it.size == classLikeSymbol.typeParameterSymbols.size }\n-            val type = if (typeArguments != null) {\n-                classLikeSymbol.constructType(typeArguments)\n+            // Note: we have to return ConeClassLikeType in SUPERTYPE mode\n+            if (typeArguments != null) {\n+                val classLikeType = classLikeSymbol.constructType(typeArguments)\n+                if (mode == FirJavaTypeConversionMode.SUPERTYPE) classLikeType else classLikeType.toTrivialFlexibleType(session.typeContext)\n             } else {\n-                classLikeSymbol.constructStarProjectedType()\n+                val rawType = ConeRawType.create(\n+                    lowerBound = classLikeSymbol.constructType(\n+                        typeArguments = classLikeSymbol.typeParameterSymbols.getProjectionsForRawType(session, nullabilities = null)\n+                    ),\n+                    upperBound = classLikeSymbol.constructStarProjectedType()\n+                )\n+                if (mode == FirJavaTypeConversionMode.SUPERTYPE) rawType.lowerBound else rawType\n             }\n-            if (mode == FirJavaTypeConversionMode.SUPERTYPE) type else type.toTrivialFlexibleType(session.typeContext)\n         } ?: coneType\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9661#discussion_r4527672004"
+    },
+    "label": "POSITIVE",
+    "description": "A generated classifier with unresolved type arguments is represented only by a star-projected class type.",
+    "provenance": {
+        "workItemId": "pr-9661-248089bba95faa9a",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-7b3774c26e",
+    "idempotencyKey": "pr-9296-de0f6c06548d43c3|0|POSITIVE|compiler/daemon/daemon-common/src/org/jetbrains/kotlin/daemon/common/DaemonConnectionAuth.kt|1002fb13eb8f0a19763f721d2fbb4aa9c0e8da84|207:207",
+    "fileRevision": {
+        "path": "compiler/daemon/daemon-common/src/org/jetbrains/kotlin/daemon/common/DaemonConnectionAuth.kt",
+        "revision": "1002fb13eb8f0a19763f721d2fbb4aa9c0e8da84",
+        "expectedRanges": [
+            {
+                "start": 207,
+                "end": 207
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9296,
+        "title": "[Daemon] Authenticate network connections",
+        "discussionMessages": [
+            "`hexToByteArray`?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/daemon/daemon-common/src/org/jetbrains/kotlin/daemon/common/DaemonConnectionAuth.kt\n+++ b/compiler/daemon/daemon-common/src/org/jetbrains/kotlin/daemon/common/DaemonConnectionAuth.kt\n@@ -195,7 +191,7 @@\n     val tempFile = Files.createTempFile(directory, runFile.name, \".tmp\")\n     try {\n         restrictAccessToOwner(tempFile)\n-        Files.write(tempFile, secret.toHex().toByteArray(Charsets.US_ASCII))\n+        Files.write(tempFile, secret.toHexString().toByteArray(Charsets.US_ASCII))\n         Files.move(tempFile, runFile.toPath(), StandardCopyOption.ATOMIC_MOVE)\n     } finally {\n         Files.deleteIfExists(tempFile)\n@@ -204,9 +200,11 @@\n \n fun readRunFileSecret(runFile: File): ByteArray? =\n     try {\n-        runFile.readText(Charsets.US_ASCII).trim().fromHex()?.takeIf { it.size == DAEMON_AUTH_SECRET_SIZE }\n+        runFile.readText(Charsets.US_ASCII).trim().hexToByteArray().takeIf { it.size == DAEMON_AUTH_SECRET_SIZE }\n     } catch (_: IOException) {\n         null\n+    } catch (_: IllegalArgumentException) {\n+        null\n     }\n \n private fun restrictAccessToOwner(path: Path) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9296#discussion_r4385537722"
+    },
+    "label": "POSITIVE",
+    "description": "Run-file secret decoding uses a hand-written nullable hex parser instead of the standard hex decoding API.",
+    "provenance": {
+        "workItemId": "pr-9296-de0f6c06548d43c3",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

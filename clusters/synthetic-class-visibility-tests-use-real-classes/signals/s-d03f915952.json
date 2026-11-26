@@ -1,0 +1,30 @@
+{
+    "id": "s-d03f915952",
+    "idempotencyKey": "pr-9745-c8c7ec5dc90d4bbe|0|NEGATIVE|libraries/kotlinx-metadata/jvm/test/kotlin/metadata/test/MetadataSmokeTest.kt|1698a8bd4d7965cb9e331368dd219021661abd21|214:216",
+    "fileRevision": {
+        "path": "libraries/kotlinx-metadata/jvm/test/kotlin/metadata/test/MetadataSmokeTest.kt",
+        "revision": "1698a8bd4d7965cb9e331368dd219021661abd21",
+        "expectedRanges": [
+            {
+                "start": 214,
+                "end": 216
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9745,
+        "title": "[Metadata] Provided API for reading SyntheticClass's visibility",
+        "discussionMessages": [
+            "It'd be great if the test checked visibilities of some real synthetic classes produced by the Kotlin compiler instead of (or in addition to) testing internals."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/kotlinx-metadata/jvm/test/kotlin/metadata/test/MetadataSmokeTest.kt\n+++ b/libraries/kotlinx-metadata/jvm/test/kotlin/metadata/test/MetadataSmokeTest.kt\n@@ -210,7 +210,19 @@\n     }\n \n     @Test\n-    fun syntheticClassVisibility() {\n+    fun testSyntheticClassVisibility() {\n+        val anonymousObject = Any()::toString\n+        val metadata = anonymousObject::class.java.readMetadataAsSyntheticClass()\n+        assertEquals(Visibility.LOCAL, metadata.visibility)\n+\n+        val defaultImpls = Class.forName(\"kotlin.ranges.ClosedRange\\$DefaultImpls\")\n+            .readMetadataAsSyntheticClass()\n+        assertNull(defaultImpls.kmLambda)\n+        assertEquals(Visibility.PUBLIC, defaultImpls.visibility)\n+    }\n+\n+    @Test\n+    fun testSyntheticVisibilityExtension() {\n         val visibilityFlag = JvmFlags.SYNTHETIC_CLASS_VISIBILITY\n         val otherFlags = JvmFlags.IS_PUBLIC_ABI.toFlags(true) or\n                 (1 shl (visibilityFlag.offset + visibilityFlag.bitWidth))\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9745#discussion_r4538767686"
+    },
+    "label": "NEGATIVE",
+    "description": "A compiler-produced anonymous-object callable reference is verified as a LOCAL synthetic class.",
+    "provenance": {
+        "workItemId": "pr-9745-c8c7ec5dc90d4bbe",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

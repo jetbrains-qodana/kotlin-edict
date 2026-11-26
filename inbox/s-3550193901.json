@@ -1,0 +1,35 @@
+{
+    "id": "s-3550193901",
+    "idempotencyKey": "pr-9724-6d56c1ca4938875b|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/build.gradle.kts|ac63413053c9f1452e2961820bce96fab96c7ba3|731:731,750:750",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/build.gradle.kts",
+        "revision": "ac63413053c9f1452e2961820bce96fab96c7ba3",
+        "expectedRanges": [
+            {
+                "start": 731,
+                "end": 731
+            },
+            {
+                "start": 750,
+                "end": 750
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9724,
+        "title": "[Gradle] Add ArchUnit test forbidding new `File.getAbsolutePath` usages in integration tests",
+        "discussionMessages": [
+            "I think adding jvm-test-suites is a good idea - perhaps in a separate setup commit?\n\nThen the `tasks.withType<Test>().matching { it.name != \"archTest\" }.configureEach {` config could be moved specifically to the regular `test` suite. ",
+            "Done in 6d23ca663eccb673ee8ea2b36343894db99ed21c, mirrors what the setup currently looks like in `kotlin-gradle-plugin/build.gradle.kts`."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/build.gradle.kts\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/build.gradle.kts\n@@ -720,19 +726,39 @@\n     }\n }\n \n-excludeGradleEmbeddedStdlibFromTestTasksRuntimeClasspath()\n+testing {\n+    suites {\n+        named<JvmTestSuite>(\"test\") {\n+            // Only the default suite's compilation: other suites (e.g. archTest) don't have KGP on their classpath, and\n+            // friendPaths is an @Input filtered by file existence, so applying it there makes the build cache key unstable.\n+            val suiteSourceSet = sources\n+            project.tasks.named(suiteSourceSet.getCompileTaskName(\"kotlin\"), AbstractKotlinCompile::class.java).configure {\n+                friendPaths.from(\n+                    project.configurations.named(suiteSourceSet.compileClasspathConfigurationName).map { configuration ->\n+                        configuration.incoming.artifacts.artifacts.filter { artifact ->\n+                            (artifact.id.componentIdentifier as? ProjectComponentIdentifier)?.projectPath == \":kotlin-gradle-plugin\" ||\n+                                    (artifact.id.componentIdentifier as? ProjectComponentIdentifier)?.projectPath == \":gradle:kotlin-gradle-ecosystem-plugin\"\n+                        }.also { assert(it.isNotEmpty()) }.map { artifact ->\n+                            artifact.file\n+                        }\n+                    }\n+                )\n+            }\n+\n+            targets.configureEach {\n+                testTask.configure {\n+                    applyIntegrationTestConfiguration()\n \n-if (!project.kotlinBuildProperties.hideExtraTestTasksInGradleIntegrationTests.get()) {\n-    registerKgpTestCoverageDataVariant(\n-        configurationName = \"integrationTestCoverageDataElements\",\n-        suiteName = \"integrationTest\",\n-        execFile = layout.buildDirectory.file(\"jacoco/coverage.exec\"),\n-        testTask = tasks.named(\"kgpAllParallelTests\"),\n-    )\n-}\n+                    if (!project.kotlinBuildProperties.hideExtraTestTasksInGradleIntegrationTests.get()) {\n+                        // Disabling test task as it does nothing\n+                        enabled = false\n+                        group = null\n+                        description = \"Disabled - use KGP specific tasks in the '$KGP_TEST_TASKS_GROUP' group instead.\"\n+                    }\n+                }\n+            }\n+        }\n \n-testing {\n-    suites {\n         register<JvmTestSuite>(\"archTest\") {\n             useJUnitJupiter()\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9724#discussion_r4536487079"
+    },
+    "label": "NEGATIVE",
+    "description": "The default JVM test suite explicitly applies integration-test setup to its test task, leaving unrelated suites unselected.",
+    "provenance": {
+        "workItemId": "pr-9724-6d56c1ca4938875b",
+        "analysisBatchId": "afad5cc44355d396149e0f01"
+    }
+}

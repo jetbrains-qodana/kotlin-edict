@@ -1,0 +1,11 @@
+{
+    "id": "subjectless-when-accessor-prefix-positive",
+    "fileName": "SubjectlessWhenAccessorPrefix.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ]
+}

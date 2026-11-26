@@ -1,0 +1,31 @@
+{
+    "id": "s-2ae47d47e9",
+    "idempotencyKey": "pr-9045-a652c4adf9311c49|0|POSITIVE|compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt|9fb069d0cfbbef62373f09cb76971623adf97497|329:329",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt",
+        "revision": "9fb069d0cfbbef62373f09cb76971623adf97497",
+        "expectedRanges": [
+            {
+                "start": 329,
+                "end": 329
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "What if the expected type is non-nullable, e.g., `Boolean`, and it does not exist in the impl?\n\nBefore, the user would get \"Argument ${key.id} is not set and has no default value\".\n\nNow, if I understand correctly, `optionsMap[key.id]` would return `null` - could that result in a `NullPointerException`?",
+            "ah I see, there is a difference in behavior - instead of reading from the map I should keep the check first. I'll add it back"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n@@ -326,4 +315,5 @@\n-\n   @Suppress(\"UNCHECKED_CAST\")\n   @UseFromImplModuleRestricted\n-  override operator fun <V> `get`(key: JvmCompilerArguments.JvmCompilerArgument<V>): V = try { JvmCompilerArgumentValueAdapter.toApi(JvmCompilerArgumentsImpl::class.getPropertyWithSerialNameValue(this, key.id)) } catch (_: IllegalStateException) { optionsMap[key.id] } as V\n+  override operator fun <V> `get`(key: JvmCompilerArguments.JvmCompilerArgument<V>): V = JvmCompilerArgumentValueAdapter.toApi(when (key.id) {\n+    \"X_ABI_STABILITY\" -> abiStability\n+    \"X_ADD_MODULES\" -> additionalJavaModules\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375687405"
+    },
+    "label": "POSITIVE",
+    "description": "The fallback getter can read a missing option as null without preserving the explicit missing-default error.",
+    "provenance": {
+        "workItemId": "pr-9045-a652c4adf9311c49",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

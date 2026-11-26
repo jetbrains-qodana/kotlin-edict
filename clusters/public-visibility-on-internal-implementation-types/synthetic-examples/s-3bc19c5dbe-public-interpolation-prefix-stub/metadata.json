@@ -1,0 +1,11 @@
+{
+    "id": "s-3bc19c5dbe-public-interpolation-prefix-stub",
+    "fileName": "KotlinStringInterpolationPrefixStubImpl.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 15,
+            "end": 15
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-30f2670008",
+    "idempotencyKey": "pr-9241-b068a1869f490150|1|NEGATIVE|analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/methods/SymbolLightMethodForMappedJavaCollectionStubMethod.kt|ab99af9222392460e2993f79cd58dc6cd26f7e86|111:114",
+    "fileRevision": {
+        "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/methods/SymbolLightMethodForMappedJavaCollectionStubMethod.kt",
+        "revision": "ab99af9222392460e2993f79cd58dc6cd26f7e86",
+        "expectedRanges": [
+            {
+                "start": 111,
+                "end": 114
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9241,
+        "title": "KT-90578, KT-90652, KT-90653, KT-90654, KT-90800: [SLC] Fix various small bugs in mapped collections",
+        "discussionMessages": [
+            "Minor: I found the new KDoc is too wordy, mostly repeating the actual implementation. I think something more compact like this would fit more naturally\r\n```\r\n/**\r\n * Computes the type of the stub parameter mirroring [javaParameter], the parameter of [javaMethod] at [index].\r\n\r\n * It is called lazily by [SymbolLightParameterForMappedJavaCollectionStubMethod].\r\n *\r\n * A boxed primitive is unboxed only where the stub stands for a Kotlin parameter of the element, key or value type,\r\n * e.g., `add(int)` and `contains(int)` in `List<Int>`, unless that type is nullable (see [unboxedOrSelf]).\r\n * JDK default methods are an exception: the mutable Kotlin collection inherits them from Java with their Java types,\r\n * so `Map<Int, Int>` gets `replace(Integer, Integer, Integer)`.\r\n */\r\n```",
+            "6dd4930cc574 + 231741611649"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/methods/SymbolLightMethodForMappedJavaCollectionStubMethod.kt\n+++ b/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/methods/SymbolLightMethodForMappedJavaCollectionStubMethod.kt\n@@ -107,19 +108,10 @@\n      *\n      * It is called lazily by [SymbolLightParameterForMappedJavaCollectionStubMethod].\n      *\n-     * The type is taken from [providedSignature] if it is present. Otherwise, it is the type of [javaParameter] substituted with\n-     * [methodSubstitutor], with `Object` replaced by [substituteObjectWith].\n-     *\n-     * A boxed primitive type is then unboxed, e.g., `Integer` becomes `int`, if the parameter mirrors a Kotlin parameter of the element,\n-     * key, or value type:\n-     * - the type comes from [providedSignature], like `K` in the Kotlin variant `get(int)` of `get(Object)` in `Map<Int, V>`;\n-     * - `Object` is replaced by [substituteObjectWith], like in the Kotlin variant `contains(int)` of `contains(Object)` in\n-     *   `Collection<Int>`;\n-     * - the Java type is a type parameter of the collection, like `E` in `add(E)`, which becomes `add(int)` in `List<Int>`.\n-     *   The stubs of JDK default methods, such as `replace(K, V, V)` of `java.util.Map`, are an exception: the mutable Kotlin\n-     *   collection gets these methods from Java along with their Java types, so `Map<Int, Int>` gets `replace(Integer, Integer, Integer)`.\n-     *\n-     * Other types stay as they are, like `Object` in the final bridge `contains(Object)` or `Collection<? extends E>` in `addAll`.\n+     * A boxed primitive is unboxed only where the stub stands for a Kotlin parameter of the element, key or value type,\n+     * e.g., `add(int)` and `contains(int)` in `List<Int>`, unless that type is nullable (see [unboxedUnlessNullable]).\n+     * JDK default methods are an exception: the mutable Kotlin collection inherits them from Java with their Java types,\n+     * so `Map<Int, Int>` gets `replace(Integer, Integer, Integer)`.\n      */\n     internal fun computeParameterType(javaParameter: PsiParameter, index: Int): PsiType {\n         val typeFromJava = javaParameter.type\n@@ -128,12 +120,9 @@\n         val shouldTryToUnbox = providedType != null ||\n                 (typeFromJava.isJavaLangObject() && substituteObjectWith == candidateType) ||\n                 (typeFromJava.isTypeParameter() && !javaMethod.hasModifierProperty(PsiModifier.DEFAULT))\n-        return if (shouldTryToUnbox) candidateType.unboxedOrSelf() else candidateType\n+        return if (shouldTryToUnbox) candidateType.unboxedUnlessNullable() else candidateType\n     }\n \n-    private fun PsiType.unboxedOrSelf(): PsiType =\n-        PsiPrimitiveType.getUnboxedType(this)?.annotate(TypeAnnotationProvider.EMPTY) ?: this\n-\n     /**\n      * [classSubstitutor] extended with the mapping from the type parameters of [javaMethod] to the own type parameters of this method,\n      * so substituted types refer to the type parameters owned by the stub rather than by the Java declaration.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9241#discussion_r4376671755"
+    },
+    "label": "NEGATIVE",
+    "description": "The parameter-type KDoc concisely explains when collection stub parameters are unboxed.",
+    "provenance": {
+        "workItemId": "pr-9241-b068a1869f490150",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    },
+    "syntheticExampleId": "concise-mapped-collection-parameter-type-kdoc"
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-7435065790",
+    "idempotencyKey": "pr-9073-b8cbf0df07a15642|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|d76196bd3939c02ee581c650804aa16e4f8f04e3|80:80",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "d76196bd3939c02ee581c650804aa16e4f8f04e3",
+        "expectedRanges": [
+            {
+                "start": 80,
+                "end": 80
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "Didn't get how it works with star imports.",
+            "It is handled later in the pipeline. Refactored a bit and added comments. Hopefully it is clearer now."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -57,35 +70,36 @@\n-                type == JavaSyntaxTokenType.IDENTIFIER -> parts += getText(child).toString()\n-                type == JavaSyntaxTokenType.DOT ||\n-                        type == JavaSyntaxElementType.REFERENCE_PARAMETER_LIST ||\n-                        type == SyntaxTokenTypes.WHITE_SPACE ||\n-                        type in JavaSyntaxDefinition.comments -> Unit\n-                type == JavaSyntaxElementType.REFERENCE_EXPRESSION ||\n-                        type == JavaSyntaxElementType.JAVA_CODE_REFERENCE -> if (!collect(child)) return false\n-                else -> return false\n+            when (getType(child)) {\n+                JavaSyntaxTokenType.IDENTIFIER -> parts += getText(child).toString()\n+                JavaSyntaxElementType.JAVA_CODE_REFERENCE -> if (!collect(child)) return false\n+                JavaSyntaxElementType.REFERENCE_EXPRESSION -> if (syntax == EXPRESSION && !collect(child)) return false\n+\n+                JavaSyntaxTokenType.DOT,\n+                JavaSyntaxElementType.REFERENCE_PARAMETER_LIST,\n+                SyntaxTokenTypes.WHITE_SPACE,\n+                in JavaSyntaxDefinition.comments\n+                    -> Unit\n+\n+                else -> if (syntax == EXPRESSION) return false\n             }\n         }\n         return true\n     }\n \n-    return parts.takeIf { collect(node) && it.isNotEmpty() }\n+    return parts.takeIf { collect(node) }\n }\n \n+/** Extracts the identifier components of a simple or qualified reference expression. */\n+internal fun LightSyntaxTree.referenceNameParts(node: LightNode): List<String>? =\n+    collectReferenceNameParts(node, ReferenceSyntax.EXPRESSION)?.takeIf { it.isNotEmpty() }\n+\n+/** Extracts type-name segments, skipping syntax outside nested Java code references. */\n+internal fun LightSyntaxTree.typeReferenceNameParts(node: LightNode): List<String> =\n+    collectReferenceNameParts(node, ReferenceSyntax.TYPE).orEmpty()\n+\n /**\n  * A constant or enum-entry reference has the form `Identifier` or `TypeName.Identifier`, so split\n  * only at the final identifier. [resolve] classifies the qualifier left to right.\n  */\n-internal fun resolveStaticMemberReference(referenceParts: List<String>, resolutionContext: JavaResolutionContext): StaticMemberReference? {\n-    if (referenceParts.isEmpty()) return null\n-    if (referenceParts.size == 1) {\n-        val importedMember = getStaticImport(referenceParts.single(), c = resolutionContext) ?: return null\n-        val qualifier = importedMember.parent()\n-        return StaticMemberReference(\n-            qualifier.asString(),\n-            resolveImportedClassName(qualifier, c = resolutionContext),\n-            importedMember.shortName().asString(),\n-        )\n-    }\n-\n+private fun resolveQualifiedMemberReference(referenceParts: List<String>, resolutionContext: JavaResolutionContext): StaticMemberReference {\n     val qualifierParts = referenceParts.dropLast(1)\n     val qualifier = qualifierParts.joinToString(\".\")\n     return StaticMemberReference(\n@@ -95,6 +109,17 @@\n     )\n }\n \n+/** Resolves a bare name through explicit single-static imports; star imports are handled later. */\n+private fun resolveSingleStaticImport(name: String, resolutionContext: JavaResolutionContext): StaticMemberReference? {\n+    val importedMember = getStaticImport(name, c = resolutionContext) ?: return null\n+    val qualifier = importedMember.parent()\n+    return StaticMemberReference(\n+        qualifier.asString(),\n+        resolveImportedClassName(qualifier, c = resolutionContext),\n+        importedMember.shortName().asString(),\n+    )\n+}\n+\n /**\n  * Evaluates the constant expressions of the JLS 15.29 subset: Java field initializers as well as\n  * annotation arguments and annotation-method default values (JLS 9.6.1 / 9.7).\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4427371589"
+    },
+    "label": "POSITIVE",
+    "description": "Single-static-import handling is embedded in a general resolver, obscuring that star imports are handled elsewhere.",
+    "provenance": {
+        "workItemId": "pr-9073-b8cbf0df07a15642",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

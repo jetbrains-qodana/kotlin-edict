@@ -1,0 +1,25 @@
+{
+    "id": "s-170df0c75d",
+    "idempotencyKey": "todo-missing-concrete-issue-reference|commit-bf51df665b458fda|0|NEGATIVE|plugins/kapt/kapt-base/src/org/jetbrains/kotlin/kapt/base/incremental/cache.kt|bf51df665b458fda7c3eaf436c4d88dc119d7ec6|11:11",
+    "fileRevision": {
+        "path": "plugins/kapt/kapt-base/src/org/jetbrains/kotlin/kapt/base/incremental/cache.kt",
+        "revision": "bf51df665b458fda7c3eaf436c4d88dc119d7ec6",
+        "expectedRanges": [
+            {
+                "start": 11,
+                "end": 11
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "bf51df665b458fda7c3eaf436c4d88dc119d7ec6",
+        "url": "https://github.com/JetBrains/kotlin/commit/bf51df665b458fda7c3eaf436c4d88dc119d7ec6"
+    },
+    "label": "NEGATIVE",
+    "description": "The TODO cites KT-86712 for replacing Java serialization.",
+    "provenance": {
+        "workItemId": "commit-bf51df665b458fda"
+    },
+    "syntheticExampleId": "todo-with-kt-86712-java-serialization"
+}

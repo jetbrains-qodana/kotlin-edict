@@ -1,0 +1,31 @@
+{
+    "id": "s-1f1d264858",
+    "idempotencyKey": "pr-9045-2213c8cb3e1a7bcc|2|POSITIVE|compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt|9fb069d0cfbbef62373f09cb76971623adf97497|336:336",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt",
+        "revision": "9fb069d0cfbbef62373f09cb76971623adf97497",
+        "expectedRanges": [
+            {
+                "start": 336,
+                "end": 336
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "And reflection? Are you sure it won't be slow? There are many options out there. \n\nWhat about handling it manually? It'd be a lot of generated code, but less scanning.\n\n```\noverride fun <V> get(key: JvmCompilerArgument<V>): V {\n    when (key.id) {\n       \"X_JSR305\" -> jsr305.toApi()\n       \"X_PROFILE\" -> profile?.toApi()\n        ....\n        else -> // fallback\n```",
+            "yes, that's handled in the next (upcoming) commit\r\nhttps://github.com/JetBrains/kotlin/pull/9181/changes/d4870964841a212ab64aeadcbeca50bfa6ba9d23"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n@@ -334,3 +396,6 @@\n+    if (key.availableSinceVersion > KotlinReleaseVersion(2, 5, 20)) {\n       throw IllegalStateException(\"${key.id} is available only since ${key.availableSinceVersion}\")\n     }\n-    try { JvmCompilerArgumentsImpl::class.setPropertyWithSerialNameValue(this, key.id, JvmCompilerArgumentValueAdapter.toImpl(value)) } catch (_: IllegalStateException) { optionsMap[key.id] = value }\n+    when (key.id) {\n+      \"X_ABI_STABILITY\" -> abiStability = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_ADD_MODULES\" -> additionalJavaModules = JvmCompilerArgumentValueAdapter.toImpl(value)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375715595"
+    },
+    "label": "POSITIVE",
+    "description": "The generated argument setter uses reflective property mutation for every key.",
+    "provenance": {
+        "workItemId": "pr-9045-2213c8cb3e1a7bcc",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

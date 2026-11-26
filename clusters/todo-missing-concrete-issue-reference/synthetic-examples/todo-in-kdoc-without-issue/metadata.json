@@ -1,0 +1,11 @@
+{
+    "id": "todo-in-kdoc-without-issue",
+    "fileName": "TodoInKdocWithoutIssue.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 1,
+            "end": 1
+        }
+    ]
+}

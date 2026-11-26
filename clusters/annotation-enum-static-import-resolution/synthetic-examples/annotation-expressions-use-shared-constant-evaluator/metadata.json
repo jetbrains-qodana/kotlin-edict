@@ -1,0 +1,7 @@
+{
+    "id": "annotation-expressions-use-shared-constant-evaluator",
+    "fileName": "AnnotationExpressionConstantEvaluation.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt"
+}

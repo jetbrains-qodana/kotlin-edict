@@ -1,0 +1,11 @@
+{
+    "id": "annotation-reference-skips-java-static-final-evaluation",
+    "fileName": "AnnotationReferenceEvaluation.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 36,
+            "end": 36
+        }
+    ]
+}

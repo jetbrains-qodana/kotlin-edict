@@ -1,0 +1,11 @@
+{
+    "id": "nested-enum-static-import-forced-top-level",
+    "fileName": "NestedEnumStaticImportForcedTopLevel.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 64,
+            "end": 66
+        }
+    ]
+}

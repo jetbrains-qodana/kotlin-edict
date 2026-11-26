@@ -1,0 +1,6 @@
+{
+    "id": "full-kotlin-prefix-is-accepted",
+    "fileName": "FullKotlinPrefixIsAccepted.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

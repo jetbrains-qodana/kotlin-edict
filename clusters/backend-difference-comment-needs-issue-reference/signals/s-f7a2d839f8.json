@@ -1,0 +1,30 @@
+{
+    "id": "s-f7a2d839f8",
+    "idempotencyKey": "pr-9132-8559b55790889460|0|NEGATIVE|compiler/testData/codegen/box/evaluate/intrinsicConst/intrinsicConstHostTargetJs.kt|7f363a55e080563a75f162edcbe26fba97ed0d8e|3:3",
+    "fileRevision": {
+        "path": "compiler/testData/codegen/box/evaluate/intrinsicConst/intrinsicConstHostTargetJs.kt",
+        "revision": "7f363a55e080563a75f162edcbe26fba97ed0d8e",
+        "expectedRanges": [
+            {
+                "start": 3,
+                "end": 3
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9132,
+        "title": "[Tests] Add test data for KT-80804",
+        "discussionMessages": [
+            "Seems like, https://youtrack.jetbrains.com/projects/KT/issues/KT-21235/Double.toString-produces-a-different-result-on-js-and-jvm-platform. Maybe, worth mentioning issue here (and the test in the issue)"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/codegen/box/evaluate/intrinsicConst/intrinsicConstHostTargetJs.kt\n+++ b/compiler/testData/codegen/box/evaluate/intrinsicConst/intrinsicConstHostTargetJs.kt\n@@ -1,5 +1,6 @@\n // TARGET_BACKEND: JS_IR\n // WITH_STDLIB\n+// KT-21235: compile-time folding uses JVM numeric formatting, which differs from JS runtime.\n \n const val doubleText = 1.0.toString()\n const val floatText = 1.0f.toString()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9132#discussion_r4329699259"
+    },
+    "label": "NEGATIVE",
+    "description": "The JS intrinsic-constant test documents that compile-time folding uses JVM numeric formatting while runtime uses JS formatting, with a KT-21235 reference.",
+    "provenance": {
+        "workItemId": "pr-9132-8559b55790889460",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

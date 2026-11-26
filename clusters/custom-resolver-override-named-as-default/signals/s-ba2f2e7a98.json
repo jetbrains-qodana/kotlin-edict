@@ -1,0 +1,31 @@
+{
+    "id": "s-ba2f2e7a98",
+    "idempotencyKey": "pr-9073-a77f6c8287b08ec3|1|NEGATIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034|136:136",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034",
+        "expectedRanges": [
+            {
+                "start": 136,
+                "end": 136
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "And I'd rename it like `customExternalConstantResolver`",
+            "IMHO, that is already too much, but ok, I did it."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -29,38 +113,47 @@\n+private fun resolveSingleStaticImport(name: String, resolutionContext: JavaResolutionContext): StaticMemberReference? {\n+    val importedMember = getStaticImport(name, c = resolutionContext) ?: return null\n+    val qualifier = importedMember.parent()\n+    return StaticMemberReference(\n+        qualifier.asString(),\n+        resolveImportedClassName(qualifier, c = resolutionContext),\n+        importedMember.shortName().asString(),\n+    )\n+}\n+\n /**\n  * Evaluates the constant expressions of the JLS 15.29 subset: Java field initializers as well as\n  * annotation arguments and annotation-method default values (JLS 9.6.1 / 9.7).\n  *\n  * @param containingClass the class the expression is written in, if any; simple names are looked up\n  *   among its fields first.\n- * @param externalConstantResolver optional override for external constant resolution. Use it when\n- *   the caller has already attempted external lookup and only wants same-file Java constants.\n+ * @param customExternalConstantResolver optional override for external constant resolution,\n+ *   primarily used by tests.\n  */\n class ConstantEvaluator private constructor(\n     private val tree: LightSyntaxTree,\n     private val resolutionContext: JavaResolutionContext,\n     private val containingClass: JavaClassOverAst?,\n-    private val externalConstantResolver: ExternalConstantResolver?,\n+    private val customExternalConstantResolver: ExternalConstantResolver?,\n ) {\n     /**\n      * Override for external constant resolution, primarily used by tests. Calls use one of these\n      * argument shapes:\n-     * - `(null, null, fieldName)` for an unqualified reference;\n      * - `(qualifier, classId, fieldName)` when the qualifier resolves to a class; the text is\n      *   informational and the class ID is authoritative;\n      * - `(qualifier, null, fieldName)` when the qualifier does not resolve to a class, which can\n      *   still name a JVM facade class and must be split at its last dot.\n      *\n-     * A null qualifier is never paired with a class ID. Production resolution is performed\n-     * directly through [resolveExternalFieldValue] when no test hook is supplied.\n+     * Simple names are never resolved externally. Production resolution is performed directly\n+     * through [resolveExternalFieldValue] when no test hook is supplied.\n      */\n     fun interface ExternalConstantResolver {\n-        fun resolve(classQualifier: String?, qualifierClassId: ClassId?, fieldName: String): Any?\n+        fun resolve(classQualifier: String, qualifierClassId: ClassId?, fieldName: String): Any?\n     }\n \n     /** Evaluator for an expression written inside [containingClass], i.e. a field initializer. */\n     constructor(\n         containingClass: JavaClassOverAst,\n-        externalConstantResolver: ExternalConstantResolver? = null,\n-    ) : this(containingClass.tree, containingClass.resolutionContext, containingClass, externalConstantResolver)\n+        customExternalConstantResolver: ExternalConstantResolver? = null,\n+    ) : this(containingClass.tree, containingClass.resolutionContext, containingClass, customExternalConstantResolver)\n \n     /**\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4378993283"
+    },
+    "label": "NEGATIVE",
+    "description": "The caller-supplied override is named `customExternalConstantResolver`, making its replacement role explicit.",
+    "provenance": {
+        "workItemId": "pr-9073-a77f6c8287b08ec3",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

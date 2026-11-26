@@ -1,0 +1,32 @@
+{
+    "id": "s-771b2f5e18",
+    "idempotencyKey": "pr-9683-d1701d17695b6e1b|1|NEGATIVE|libraries/stdlib/native-wasm/src/kotlin/text/regex/sets/AtomicJointSet.kt|89470c2a42fa49d5552c3782cf829b18aa6b81d6|37:37",
+    "fileRevision": {
+        "path": "libraries/stdlib/native-wasm/src/kotlin/text/regex/sets/AtomicJointSet.kt",
+        "revision": "89470c2a42fa49d5552c3782cf829b18aa6b81d6",
+        "expectedRanges": [
+            {
+                "start": 37,
+                "end": 37
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9683,
+        "title": "KT-91400 Avoid data race in native REs",
+        "discussionMessages": [
+            "So `AtomicFSet.index` was an unnecessary piece of mutable state? Can you elaborate please why `fSet.index` would have the same value as `shift` at this point?",
+            "Right, sorry for not being clear here. So, `matches` returns either negative value, or a value corresponding to a position from which the next match call should continue. Unlike regular group's `FSet`, `AtomicFSet` is a no-op terminator that terminates evaluation when a subexpression (an atomic group, in this case) is successfully matched. And its `matches` implementation returns the next index (the same value was previously stored in its `index` property), which is then propagated through a chain of return calls and is assigned to `shift` here.\r\n\r\n> Unlike regular group's `FSet`\r\n\r\nIt continue evaluating the next expression past the group and, in that case, `matches` would return the end of the whole match, not the end of the group.\r\n\r\nThe index property, the now replaced code and the comment in AJS all came from the Apache Harmony as is, not sure why it was implemented this way back then.",
+            "Some explanation about fsets with \"It's always sunny in Philadelphia\"-esqe diagrams: [It's always sunny in KMP Regex](https://docs.google.com/document/d/e/2PACX-1vQl_TPNkgb_A3Ap4_eZ7MIctVSEwfLbvuR3ck0BgVRHd9BF8ipSJw3Ti3hgUhG4oeRUyFb1EfcFDGiZ/pub)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/stdlib/native-wasm/src/kotlin/text/regex/sets/AtomicJointSet.kt\n+++ b/libraries/stdlib/native-wasm/src/kotlin/text/regex/sets/AtomicJointSet.kt\n@@ -34,8 +34,7 @@\n         forEachChildIndexed { _, child ->\n             val shift = child.matches(startIndex, testString, matchResult)\n             if (shift >= 0) {\n-                // AtomicFset always returns true, but saves the index to run this next.match() from;\n-                return next.matches((fSet as AtomicFSet).index, testString, matchResult)\n+                return next.matches(shift, testString, matchResult)\n             }\n         }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9683#discussion_r4538149244"
+    },
+    "label": "NEGATIVE",
+    "description": "Atomic matching continues from the position returned by the child match without reading mutable shared state.",
+    "provenance": {
+        "workItemId": "pr-9683-d1701d17695b6e1b",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

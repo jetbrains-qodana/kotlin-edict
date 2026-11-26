@@ -1,0 +1,37 @@
+{
+    "id": "s-d0c5ce36a7",
+    "idempotencyKey": "pr-9073-95b06c67dd99e83e|2|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt|f932ac68ffde2b87cbb1384662cecaf638c314a0|188:195,198:212",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt",
+        "revision": "f932ac68ffde2b87cbb1384662cecaf638c314a0",
+        "expectedRanges": [
+            {
+                "start": 188,
+                "end": 195
+            },
+            {
+                "start": 198,
+                "end": 212
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "Is it also affected by a star import issue?",
+            "TBH, I feel concerned that this logic of class-name resolution from field reference non-trivially duplicates similar parts in ConstantEvaluator.",
+            "Fixed/deduplicated with the rewrite."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt\n@@ -171,62 +195,9 @@\n \n class JavaEnumValueAnnotationArgumentOverAst(\n     override val name: Name?,\n-    private val refNode: LightNode,\n-    private val tree: LightSyntaxTree,\n-    private val resolutionContext: JavaResolutionContext,\n-) : JavaEnumValueAnnotationArgument {\n-\n-    /**\n-     * For bare identifiers (no dots), tries to resolve via *static* single-imports only\n-     * (`import static example.KotlinDtoMapping.ID;` makes `ID` resolvable as\n-     * `className=\"example.KotlinDtoMapping\"`, `entryName=\"ID\"`). Non-static type imports\n-     * are deliberately *not* consulted here: an `import a.b.X;` of a type cannot bind a\n-     * bare enum-entry reference — only a static-member import can.\n-     *\n-     * Returns a pair of (className, memberName) if the static import is found, null otherwise.\n-     */\n-    private val staticImportResolution: Pair<String, String>? by lazy(LazyThreadSafetyMode.PUBLICATION) {\n-        val text = tree.getText(refNode).toString()\n-        if (text.contains('.')) return@lazy null\n-        val importedFqn = getStaticImport(text, c = resolutionContext) ?: return@lazy null\n-        val fqnStr = importedFqn.asString()\n-        val lastDot = fqnStr.lastIndexOf('.')\n-        if (lastDot < 0) return@lazy null\n-        fqnStr.substring(0, lastDot) to fqnStr.substring(lastDot + 1)\n-    }\n-\n-    private val className: String?\n-        get() {\n-            val text = tree.getText(refNode).toString()\n-            val lastDot = text.lastIndexOf('.')\n-            if (lastDot >= 0) return text.substring(0, lastDot)\n-            return staticImportResolution?.first\n-        }\n-\n-    override val enumClassId: ClassId?\n-        get() {\n-            val className = className ?: return null\n-\n-            // Consult the model's resolver for the full JLS scope walk (local nested-class,\n-            // inherited inner classes, imports, same-package, java.lang, star imports).\n-            resolve(className, c = resolutionContext)?.let { return it }\n-\n-            // A static import that does not resolve gives no class to point at (PSI: `resolve()` is null, no qualifier).\n-            if (!tree.getText(refNode).contains('.')) return null\n-\n-            // Unresolved qualifier: take it as written, like PSI's `JavaEnumValueAnnotationArgumentImpl`.\n-            return ClassId.topLevel(FqName(className))\n-        }\n-\n-    override val entryName: Name\n-        get() {\n-            val text = tree.getText(refNode).toString()\n-            val lastDot = text.lastIndexOf('.')\n-            if (lastDot >= 0) return Name.identifier(text.substring(lastDot + 1))\n-            staticImportResolution?.let { return Name.identifier(it.second) }\n-            return Name.identifier(text)\n-        }\n-}\n+    override val enumClassId: ClassId?,\n+    override val entryName: Name,\n+) : JavaEnumValueAnnotationArgument\n \n class JavaClassObjectAnnotationArgumentOverAst(\n     override val name: Name?,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4402926156"
+    },
+    "label": "POSITIVE",
+    "description": "Annotation arguments duplicated nontrivial member and class-name resolution instead of sharing the constant evaluator's resolution contract.",
+    "provenance": {
+        "workItemId": "pr-9073-95b06c67dd99e83e",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    },
+    "syntheticExampleId": "annotation-enum-argument-duplicates-member-resolution"
+}

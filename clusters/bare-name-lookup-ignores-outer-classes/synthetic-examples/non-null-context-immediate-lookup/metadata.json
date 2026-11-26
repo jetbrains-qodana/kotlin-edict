@@ -1,0 +1,11 @@
+{
+    "id": "non-null-context-immediate-lookup",
+    "fileName": "NonNullContextImmediateLookup.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 10,
+            "end": 10
+        }
+    ]
+}

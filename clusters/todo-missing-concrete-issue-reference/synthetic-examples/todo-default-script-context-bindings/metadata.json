@@ -1,0 +1,11 @@
+{
+    "id": "todo-default-script-context-bindings",
+    "fileName": "TodoDefaultScriptContextBindings.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ]
+}

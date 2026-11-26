@@ -1,0 +1,6 @@
+{
+    "id": "callback-receiver-is-not-class-context",
+    "fileName": "CallbackReceiverIsNotClassContext.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

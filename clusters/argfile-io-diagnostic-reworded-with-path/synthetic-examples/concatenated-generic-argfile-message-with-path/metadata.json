@@ -1,0 +1,11 @@
+{
+    "id": "concatenated-generic-argfile-message-with-path",
+    "fileName": "ConcatenatedGenericArgfileMessageWithPath.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 12,
+            "end": 12
+        }
+    ]
+}

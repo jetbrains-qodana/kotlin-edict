@@ -1,0 +1,32 @@
+{
+    "id": "s-faf7a2f880",
+    "idempotencyKey": "pr-9173-4d0fed3d2423bdeb|1|NEGATIVE|compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/pipeline/JKlibIrOnlyDeclarationDeserializer.kt|0acefbed2693f4d36eecaea77ea08ff951ad5e7a|87:87",
+    "fileRevision": {
+        "path": "compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/pipeline/JKlibIrOnlyDeclarationDeserializer.kt",
+        "revision": "0acefbed2693f4d36eecaea77ea08ff951ad5e7a",
+        "expectedRanges": [
+            {
+                "start": 87,
+                "end": 87
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9173,
+        "title": "[JKlib] Hand the FIR2IR output to the consumer instead of round-tripping it through a KLIB",
+        "discussionMessages": [
+            "It looks like, you haven't added the declaration to list of declarations of class. Probably no-one cares in that specifc case. ",
+            "Yes, looks suspicious. I'd add `enclosingClass.declarations += it` at least.",
+            "yep it's not an issue for this kind of synthetic member but for the sake of completeness I'll add the declaration to the list."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/pipeline/JKlibIrOnlyDeclarationDeserializer.kt\n+++ b/compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/pipeline/JKlibIrOnlyDeclarationDeserializer.kt\n@@ -65,3 +64,9 @@\n+     * A declaration exists only in the IR of a KLIB when the first compilation phase generated it, for example a synthetic accessor\n+     * that lets a non-private inline function call the private members of the same KLIB. A KLIB without inline functions has no such\n+     * declarations, so it is skipped.\n+     *\n+     * All the KLIBs with inline functions are searched, not only the one declaring the function being inlined. If an inline function of\n+     * `a` calls an inline function of `b`, the body of the function of `a` may refer to the synthetic accessors of `b`.\n      */\n     private val librariesWithInlineFunctions: List<KotlinLibrary> by lazy {\n         libraries.filter { it.inlinableFunctionsIr != null }\n@@ -77,7 +82,10 @@\n         val proto = topLevel.file.findMember(topLevel.proto, signature) ?: return null\n         return topLevel.file.declarationDeserializer\n             .deserializeDeclaration(proto, parentStart = null)\n-            .also { it.parent = enclosingClass }\n+            .also {\n+                it.parent = enclosingClass\n+                enclosingClass.declarations += it\n+            }\n     }\n \n     /**\n@@ -95,5 +103,8 @@\n             .deserializeDeclaration(topLevel.proto, parentStart = null)\n             // Like the IR linker does, parent the top-level declarations to their file, from which the file facade they belong\n             // to is computed.\n-            .also { it.parent = topLevel.file.irFile }\n+            .also {\n+                it.parent = topLevel.file.irFile\n+                topLevel.file.irFile.declarations += it\n+            }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9173#discussion_r4409968968"
+    },
+    "label": "NEGATIVE",
+    "description": "The deserialized class member is added to its enclosing class's declaration list after parenting.",
+    "provenance": {
+        "workItemId": "pr-9173-4d0fed3d2423bdeb",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

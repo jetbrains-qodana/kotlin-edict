@@ -1,0 +1,5 @@
+{
+    "id": "redundant-subtype-when-for-shared-interface",
+    "language": "Kotlin",
+    "status": "Pending"
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-834a0132f0",
+    "idempotencyKey": "pr-9376-764768ad06fbb6da|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/types/typeCreation/KaFirTypeCreator.kt|287a289d13b814006396bba73fba920c0c572bee|317:317",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/types/typeCreation/KaFirTypeCreator.kt",
+        "revision": "287a289d13b814006396bba73fba920c0c572bee",
+        "expectedRanges": [
+            {
+                "start": 317,
+                "end": 317
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9376,
+        "title": "KT-90862 [Analysis API] `KaTypeCreator` misconfigures compiler annotations",
+        "discussionMessages": [
+            "Is there a test on typealiases? Maybe we should use `isSomeFunctionType` instead (as in `FirTypeResolverImpl`)?",
+            "Yep, that would be more correct. I've added the test, but now it doesn't have any effect in tests as there is another issue that `KaTypeCreator` doesn't expand types. I'll handle it in a separate PR"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/types/typeCreation/KaFirTypeCreator.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/types/typeCreation/KaFirTypeCreator.kt\n@@ -314,7 +314,7 @@\n \n     private fun ConeKotlinType.withAnnotationAttributes(annotationClassIds: List<ClassId>): ConeKotlinType {\n         // Same as in the compiler: `@ExtensionFunctionType` is only meaningful for function types\n-        val allowExtensionFunctionType = functionTypeKind(rootModuleSession, expandTypeAliases = false) != null\n+        val allowExtensionFunctionType = isSomeFunctionType(rootModuleSession)\n         return this.withAttributes(constructAnnotationAttributes(annotationClassIds, allowExtensionFunctionType))\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9376#discussion_r4412257961"
+    },
+    "label": "POSITIVE",
+    "description": "Checking functionTypeKind without expanding aliases fails to recognize function-type aliases when deciding whether ExtensionFunctionType is allowed.",
+    "provenance": {
+        "workItemId": "pr-9376-764768ad06fbb6da",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "suffixed-accessor-candidates-positive",
+    "fileName": "SuffixedAccessorCandidates.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 11
+        }
+    ]
+}

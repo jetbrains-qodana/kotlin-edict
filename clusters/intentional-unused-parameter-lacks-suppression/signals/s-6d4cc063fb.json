@@ -1,0 +1,31 @@
+{
+    "id": "s-6d4cc063fb",
+    "idempotencyKey": "pr-9045-afb7f6d023aaed08|0|POSITIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/arguments/Jsr305Related.kt|cee1faed971c242cfc9c1ca747fd8ef87c9cf007|23:23",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/arguments/Jsr305Related.kt",
+        "revision": "cee1faed971c242cfc9c1ca747fd8ef87c9cf007",
+        "expectedRanges": [
+            {
+                "start": 23,
+                "end": 23
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "nit: not used.",
+            "these functions are used from the BTA impl options generator, and they always have a signature that follows the same pattern so it can be called from the right place in the generator. So even if in some of them the current value is unused, the generator will still supply it to all of those functions because it doesn't know if they're unused"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/arguments/Jsr305Related.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/arguments/Jsr305Related.kt\n@@ -5,6 +5,7 @@\n \n package org.jetbrains.kotlin.buildtools.internal.arguments\n \n+import kotlinx.serialization.Serializable\n import org.jetbrains.kotlin.buildtools.api.CompilerArgumentsParseException\n import org.jetbrains.kotlin.buildtools.api.arguments.Jsr305\n import org.jetbrains.kotlin.cli.common.arguments.K2JVMCompilerArguments\n@@ -20,7 +21,7 @@\n }\n \n internal fun applyJsr305(\n-    currentValue: List<Jsr305Impl>,\n+    @Suppress(\"unused\") currentValue: List<Jsr305Impl>,\n     compilerArgs: K2JVMCompilerArguments,\n ): List<Jsr305Impl> =\n     compilerArgs.jsr305.mapOrEmpty { fullEntry ->\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375251104"
+    },
+    "label": "POSITIVE",
+    "description": "The generator-required currentValue parameter is intentionally unused but left unannotated.",
+    "provenance": {
+        "workItemId": "pr-9045-afb7f6d023aaed08",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

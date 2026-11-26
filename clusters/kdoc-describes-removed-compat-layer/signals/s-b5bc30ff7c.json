@@ -1,0 +1,30 @@
+{
+    "id": "s-b5bc30ff7c",
+    "idempotencyKey": "pr-9045-63f75ef439533822|0|POSITIVE|compiler/build-tools/kotlin-build-tools-generator/src/org/jetbrains/kotlin/buildtools/generator/BtaImplOptionsGenerator.kt|212587e07dbb14066dd58efada469a2e8eb671e6|33:35",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-generator/src/org/jetbrains/kotlin/buildtools/generator/BtaImplOptionsGenerator.kt",
+        "revision": "212587e07dbb14066dd58efada469a2e8eb671e6",
+        "expectedRanges": [
+            {
+                "start": 33,
+                "end": 35
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "nit: Since we won't generate compat layer anymore, this comment can be updated."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-generator/src/org/jetbrains/kotlin/buildtools/generator/BtaImplOptionsGenerator.kt\n+++ b/compiler/build-tools/kotlin-build-tools-generator/src/org/jetbrains/kotlin/buildtools/generator/BtaImplOptionsGenerator.kt\n@@ -30,9 +30,6 @@\n     private val skipXX: Boolean,\n     /**\n      * The Kotlin version that is used for generating arguments from SSoT.\n-     *\n-     * It's usually the Kotlin version of the currently running build,\n-     * but it will be set to an older version when generating the compat layer.\n      */\n     private val kotlinVersion: KotlinReleaseVersion,\n ) : BtaOptionsGenerator {\n@@ -49,6 +46,22 @@\n         val apiClassName = level.name.capitalizeAsciiOnly()\n         val implClassName = apiClassName + \"Impl\"\n         val mainFileAppendable = createGeneratedFileAppendable()\n+        val arguments = level.transformImplArguments().filter { argument ->\n+            val name = argument.getOptionId()\n+            if (skipXX && name.startsWith(\"XX_\")) return@filter false\n+\n+            // argument is newer than currently generated version, skip it\n+            if (argument.introducedSinceVersion > kotlinVersion) {\n+                return@filter false\n+            }\n+\n+            if (argument.removedSinceVersion != null) {\n+                // argument was removed in or before current version - 3, skip it entirely\n+                return@filter false\n+            }\n+            true\n+        }\n+\n         currentFileCallsApiEnumValues = false\n         val mainFileBuilder = FileSpec.builder(targetPackage, implClassName).apply {\n             addAnnotation(AnnotationSpec.builder(ClassName(\"kotlinx.serialization\", \"UseSerializers\")).apply {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4316706124"
+    },
+    "label": "POSITIVE",
+    "description": "KDoc still says kotlinVersion can be older for compat-layer generation even though compat generation was removed.",
+    "provenance": {
+        "workItemId": "pr-9045-63f75ef439533822",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

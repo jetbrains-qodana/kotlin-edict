@@ -1,0 +1,31 @@
+{
+    "id": "s-543fcd560d",
+    "idempotencyKey": "pr-8818-ba3147d01423d392|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedPackageJsonTask.kt|838379cad149deb5bf350249405d1264311ed317|46:46",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedPackageJsonTask.kt",
+        "revision": "838379cad149deb5bf350249405d1264311ed317",
+        "expectedRanges": [
+            {
+                "start": 46,
+                "end": 46
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "Will aggregating all compilations lead to circular dependency problems?\n\nExample:\n- `:core` jsTest depends on `:test-utils`\n- `:test-utils` main depends on `:core`\n\n- `core:jsSharedPackageJson` needs `test-utils:jsSharedPackageJson`, for the test compilation's transitive inputs.\n- `test-utils:jsSharedPackageJson` needs `core:jsSharedPackageJson`, for `:core`'s main `package.json`.\n\nThis is a 'bug' from the design doc.\n\n\nCan you add an IT to check?\n",
+            "Fixed by one report task per compilation. `core:jsTestNpmDependenciesReport` needs `test-utils:jsNpmDependenciesReport`, which needs `core:jsNpmDependenciesReport`. No cycle. `SharedNpmDependenciesIT.testNoCircularNpmDependenciesReportBetweenTestAndMainCompilations` covers exactly this setup.\r\n"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedPackageJsonTask.kt\n+++ /dev/null\n@@ -23,47 +0,0 @@\n-import org.gradle.api.tasks.PathSensitivity\n-import org.gradle.api.tasks.TaskAction\n-import org.jetbrains.kotlin.gradle.internal.json.KgpJson\n-import org.jetbrains.kotlin.gradle.npm.DefaultKotlinNpmDependency\n-import org.jetbrains.kotlin.gradle.npm.KotlinNpmDependency\n-import org.jetbrains.kotlin.gradle.targets.js.npm.NpmDependencyDeclaration\n-import org.jetbrains.kotlin.gradle.targets.js.npm.NpmDependencyScopeDeprecated\n-import org.jetbrains.kotlin.gradle.targets.js.npm.NpmProject\n-import org.jetbrains.kotlin.gradle.targets.js.npm.PackageJsonDependencies\n-import org.jetbrains.kotlin.gradle.targets.js.npm.isCompatibleArchive\n-import org.jetbrains.kotlin.gradle.targets.js.npm.packageJson\n-import org.jetbrains.kotlin.gradle.targets.js.npm.resolver.disambiguateDependencies\n-import org.jetbrains.kotlin.gradle.targets.web.HasPlatformDisambiguator\n-import java.io.File\n-import java.util.zip.ZipFile\n-\n-/**\n- * Writes one `package.json` per compilation of a JS or WasmJS target into [outputDirectory].\n- */\n-@CacheableTask\n-internal abstract class KotlinSharedPackageJsonTask : DefaultTask() {\n-\n-    @get:Nested\n-    abstract val compilations: ListProperty<CompilationPackageJsonInputs>\n-\n-    @get:OutputDirectory\n-    abstract val outputDirectory: DirectoryProperty\n-\n-    @TaskAction\n-    fun generate() {\n-        val outputDirectory = outputDirectory.get().asFile\n-\n-        compilations.get().forEach { compilation ->\n-            val moduleName = compilation.moduleName.get()\n-            val direct = compilation.directDependencies.get()\n-            val others = compilation.toolDependencies.get() + compilation.transitiveArtifacts.files.flatMap { it.collectNpmDependencies() }\n-\n-            packageJson(\n-                name = moduleName,\n-                version = compilation.packageVersion.get(),\n-                main = compilation.main.get(),\n-                types = compilation.types.orNull,\n-                npmDependencies = disambiguateDependencies(\n-                    direct.map { it.toDeclaration() },\n-                    others.map { it.toDeclaration() },\n-                    logger,\n-                    moduleName,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4400816433"
+    },
+    "label": "POSITIVE",
+    "description": "One task aggregates inputs for every compilation, allowing test and main cross-project dependencies to form a task cycle.",
+    "provenance": {
+        "workItemId": "pr-8818-ba3147d01423d392",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

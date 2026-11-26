@@ -1,0 +1,104 @@
+{
+    "inspectionHash": "aa051d0163681e6965d01afbc829562cb28e51cb54fcb54edd073dee400dc38d",
+    "exampleSetDigest": "a7dd1aab9622a007e4eeeb69f786f4d8444fe23f3c16f6141526cdfcb0066d73",
+    "examples": {
+        "builder-invocation-explanation": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "earlier-parameter-runtime-evaluation-explained": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "earlier-parameter-runtime-evaluation-omitted": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "impossible-compile-time-evaluation-claim": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "kdoc-default-omits-runtime-explanation": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "negated-passive-runtime-builder-capability": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "negated-runtime-builder-capability": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "object-helper-default-omits-runtime-evaluation": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "passive-runtime-builder-explanation": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "split-compile-time-claim": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "top-level-function-runtime-evaluation-explained": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "top-level-function-runtime-evaluation-omitted": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "trailing-builder-default-claim": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "use-site-builder-default-omits-runtime-explanation": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "aeb07db9a61d5bbe29b220a78be9c2894d3b6c1f",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/kwPym/reports/Kg5J4y"
+    },
+    "inspectionName": "Builder default comment omits runtime evaluation",
+    "inspectionDescription": "<html>\n<body>\nReports comments on <code>@Builder.Default</code> constructor parameters that say a\ndefault is not evaluatable at compile time but omit an affirmative explanation that\nthe builder can calculate the value at runtime. Such comments can incorrectly suggest\nthat the default is unsupported even though the builder evaluates it while building.\n</body>\n</html>",
+    "tp": 9,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9,
+    "f1": 0.9473684210526316
+}

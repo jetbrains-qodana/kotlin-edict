@@ -1,0 +1,31 @@
+{
+    "id": "s-07c23af38a",
+    "idempotencyKey": "pr-9724-1a8e0e941c67c9f4|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/archTest/resources/archunit.properties|482a4dccafbd93961d8509bac1ef24a5b7fd5dea|1:4",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/archTest/resources/archunit.properties",
+        "revision": "482a4dccafbd93961d8509bac1ef24a5b7fd5dea",
+        "expectedRanges": [
+            {
+                "start": 1,
+                "end": 4
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9724,
+        "title": "[Gradle] Add ArchUnit test forbidding new `File.getAbsolutePath` usages in integration tests",
+        "discussionMessages": [
+            "I see this file is also in kgp-it project - could (edit: or should) it be deduplicated?",
+            "Good call, looks like moving it into the utils module works just fine: 3b81a1159930bb12660fc8573fe3be1aa01ff0a6"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/archTest/resources/archunit.properties\n+++ /dev/null\n@@ -1,4 +0,0 @@\n-freeze.store=org.jetbrains.kotlin.gradle.test.arch.DeterministicViolationStore\n-# The store path, refreeze and store update flags are passed by the archTest task, see build.gradle.kts.\n-# Fail instead of silently creating an empty store, e.g. if the store path is wrong.\n-freeze.store.default.allowStoreCreation=false\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9724#discussion_r4548677751"
+    },
+    "label": "POSITIVE",
+    "description": "A module-local ArchUnit properties file duplicates configuration intended for the shared ArchUnit utility module.",
+    "provenance": {
+        "workItemId": "pr-9724-1a8e0e941c67c9f4",
+        "analysisBatchId": "afad5cc44355d396149e0f01"
+    }
+}

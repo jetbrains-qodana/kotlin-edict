@@ -1,0 +1,31 @@
+{
+    "id": "s-ae056f4cdd",
+    "idempotencyKey": "pr-8461-7620d5feafb61c93|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/internal/WitExtractionTransform.kt|973202e92a74080534aea5bf6eb54192b4cc790a|59:59",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/internal/WitExtractionTransform.kt",
+        "revision": "973202e92a74080534aea5bf6eb54192b4cc790a",
+        "expectedRanges": [
+            {
+                "start": 59,
+                "end": 59
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8461,
+        "title": "Wasm component model",
+        "discussionMessages": [
+            "this code looks scary for a simple operation :/ \n\nif I read it correctly it is about extraction a subdirectory from zip as if it was regular directory.\n\ni.e. \"cp -r klib/wit otherDestination/otherName\"\nso it copies entire wit dir to just otherDestination/otherName\n\nif so, maybe you can extract this logic to a separate utility as fileOperations extension and ask AI to generate tests to verify it with details as unit test.",
+            "Done, thanks"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/internal/WitExtractionTransform.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/internal/WitExtractionTransform.kt\n@@ -52,23 +52,11 @@\n             return\n         }\n \n-        val witFiles = archiveOperations.zipTree(klib)\n-            .matching { it.include(\"$WIT_DIRECTORY_NAME/**\") }\n+        val klibZipTree = archiveOperations.zipTree(klib)\n \n-        if (witFiles.isEmpty) return\n+        if (klibZipTree.isEmpty) return\n \n-        fileOperations.copy { copy ->\n-            copy.from(witFiles) { wit ->\n-                wit.includeEmptyDirs = false\n-                wit.eachFile { file ->\n-                    file.relativePath = RelativePath(\n-                        true,\n-                        *file.relativePath.segments.drop(1).toTypedArray()\n-                    )\n-                }\n-            }\n-            copy.into(outputs.dir(outputDirectoryName(klib)))\n-        }\n+        fileOperations.copySubDirectoryContent(klibZipTree, subdirectory = WIT_DIRECTORY_NAME, outputs.dir(outputDirectoryName(klib)))\n     }\n \n     private fun outputDirectoryName(klib: File): String =\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8461#discussion_r4385838112"
+    },
+    "label": "NEGATIVE",
+    "description": "Archive subdirectory extraction delegates to the shared file-operations utility.",
+    "provenance": {
+        "workItemId": "pr-8461-7620d5feafb61c93",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

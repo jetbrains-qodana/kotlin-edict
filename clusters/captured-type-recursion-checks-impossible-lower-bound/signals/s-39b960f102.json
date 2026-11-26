@@ -1,0 +1,32 @@
+{
+    "id": "s-39b960f102",
+    "idempotencyKey": "pr-9004-963feab3c5f5708f|0|POSITIVE|core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt|b3350005649af8b54cccfa62fecb15113f317b81|312:312",
+    "fileRevision": {
+        "path": "core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt",
+        "revision": "b3350005649af8b54cccfa62fecb15113f317b81",
+        "expectedRanges": [
+            {
+                "start": 312,
+                "end": 312
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "`lowerType()` cannot be recursive.\nGetting rid of that part would effectively make this function working on `CapturedTypeConstructorMarker`",
+            "FTR: While it's true that `findSubType` doesn't contain logic equivalent to building captured types in `findSuperType`/`getDefaultTypeForSelfType`, in general, it's not a crazy idea to consider lower constraint of the form `In<Tv> <: Tv` and captured types like `CaptutedType(in In<#1>)#1` (or, if we're being technical w.r.t. the compiler code, `CaptutedType(*)#1` with `lowerType = In<#1>`), since we're now taking into account use-site relations, not declared bounds (which can naturally only be upper).\n\nI'll remove the call to `lowerType()` from here, but we'll need to remember to bring it back in case we want to properly account for `In<Tv> <: Tv`.\n\nOn a side note: is there a specific reason you prefer dealing with `CapturedTypeConstructorMarker` instead of `CapturedTypeMarker`? Just curious, I may be lacking some intuition. Do you consider types something like \"use site wrappers\" and their constructors, the true \"identities\"? If I were to write `Map<CapturedType(*)#1, CapturedType(*)#1>`, would you interpret the arguments as being two distinct instances of `ConeCapturedType` sharing the same constructor?  ",
+            "> FTR: While it's true that `findSubType` doesn't contain logic equivalent to building captured types in `findSuperType`/`getDefaultTypeForSelfType`, in general, it's not a crazy idea to consider lower constraint of the form `In<Tv> <: Tv` and captured types like `CaptutedType(in In<#1>)#1` (or, if we're being technical w.r.t. the compiler code, `CaptutedType(*)#1` with `lowerType = In<#1>`), since we're now taking into account use-site relations, not declared bounds (which can naturally only be upper).\r\n\r\n> I'll remove the call to `lowerType()` from here, but we'll need to remember to bring it back in case we want to properly account for `In<Tv> <: Tv`.\r\n\r\nThank you!\r\n\r\nMy point is that to create such a recursive captured type, we had to perform some special extra work (from the previous commit). And I'd bet we won't need it for lower types in the nearest future.\r\n\r\nOtherwise, we would effectively have a part of the condition which would never have any visible effect, because we know that we don't construct such types. \r\n\r\n> On a side note: is there a specific reason you prefer dealing with `CapturedTypeConstructorMarker` instead of `CapturedTypeMarker`? Just curious, I may be lacking some intuition. Do you consider types something like \"use site wrappers\" and their constructors, the true \"identities\"? If I were to write `Map<CapturedType(*)#1, CapturedType(*)#1>`, would you interpret the arguments as being two distinct instances of `ConeCapturedType` sharing the same constructor?  \r\n\r\nMostly, because we actually don't need the type itself. The first thing we would do once have a function on a type is getting the type constructor and then performing the same operations on it.\r\nEven the lower type in K2 can be easily computed via the constructor itself (and I believe for K1 as well after some refactorings).\r\n"
+        ],
+        "diffPositiveToNegative": "--- a/core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt\n+++ b/core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt\n@@ -303,15 +303,6 @@\n      */\n     fun RigidTypeMarker.getUpperBoundForApproximationOfIntersectionType() : KotlinTypeMarker? = null\n \n-    fun CapturedTypeMarker.hasRecursiveBounds(): Boolean {\n-        val ctor = typeConstructor()\n-\n-        fun KotlinTypeMarker.hasThisAsArgument(): Boolean =\n-            getArguments().any { it.getType()?.typeConstructor() == ctor }\n-\n-        return ctor.supertypes().any { it.hasThisAsArgument() } || lowerType()?.hasThisAsArgument() == true\n-    }\n-\n     fun KotlinTypeMarker.isSpecial(): Boolean\n \n     @K2Only\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4413116037"
+    },
+    "label": "POSITIVE",
+    "description": "The captured-type recursion check includes lower types even though lower types cannot be recursive here.",
+    "provenance": {
+        "workItemId": "pr-9004-963feab3c5f5708f",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

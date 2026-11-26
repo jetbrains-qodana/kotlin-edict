@@ -1,0 +1,11 @@
+{
+    "id": "kdoc-restates-generic-get-contract",
+    "fileName": "Lookup.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 2
+        }
+    ]
+}

@@ -1,0 +1,33 @@
+{
+    "id": "s-f5b7e6d5a9",
+    "idempotencyKey": "pr-9224-78b52fa035ed3d40|0|POSITIVE|wasm/wasm.tests/testFixtures/org/jetbrains/kotlin/wasm/test/AbstractWasmCodegenBoxTest.kt|8a8122d79092c77548d3ba81f7375b55d6f2ac46|204:213",
+    "fileRevision": {
+        "path": "wasm/wasm.tests/testFixtures/org/jetbrains/kotlin/wasm/test/AbstractWasmCodegenBoxTest.kt",
+        "revision": "8a8122d79092c77548d3ba81f7375b55d6f2ac46",
+        "expectedRanges": [
+            {
+                "start": 204,
+                "end": 213
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9224,
+        "title": "[Wasm] add stack switching coroutines configuration for WASI to nightly running tests",
+        "discussionMessages": [
+            "Does this work now? I remember we talked about the fact that this makes some problems",
+            "It doesn't. AI says, it's because of `CompilerTestGroupingTestEngine` running every single test and ignoring this. I'm looking into it",
+            "Hah, seems like, my yesterdays comment is lost... I'll have to write it again...\r\n\r\nIn short:\r\nAs I looked through the code (CompilerTestGroupingTestEngine) and java TestEngine, `BeforeAll` is called from the `before()` method in testing pipeline. For some reason, it's not called in our `CompilerTestGroupingTestEngine` => OS assumption gets ignored.\r\n\r\n`@BeforeEach` and current `@ExtendWith` on contrary getting collected into ExtensionRegistry. When test batches are formed by CompilerTestGroupingTestEngine (planBatches -> planTokens), those are checked. So, we can ignore tests with them\r\n\r\n```\r\nprivate fun planTokens(method: TestMethodTestDescriptor, context: JupiterEngineExecutionContext): List<BatchToken>? {\r\n    // If there is no `@TestMetadata` annotation, then this is some utility test (like `testAllFilesPresentIn`) or a\r\n    // sanity test which drives the test runners itself, so it must not be executed here: it runs alone in its batch.\r\n    if (method.testMethod.annotations.none { it is TestMetadata }) return listOf(BatchToken.Isolated)\r\n\r\n    val methodContext = method.prepare(context)\r\n    val skipResult = method.shouldBeSkipped(methodContext)\r\n    if (skipResult.isSkipped) {\r\n        methodContext.executionListener.executionSkipped(method, skipResult.reason.orElse(\"<unknown reason>\"))\r\n        return null\r\n    }\r\n    ...\r\n```\r\n\r\n```\r\n@Override\r\npublic SkipResult shouldBeSkipped(JupiterEngineExecutionContext context) {\r\n\tcontext.getThrowableCollector().assertEmpty();\r\n\tConditionEvaluationResult evaluationResult = conditionEvaluator.evaluate(context.getExtensionRegistry(),\r\n\t\t\tcontext.getConfiguration(), context.getExtensionContext());\r\n\treturn toSkipResult(evaluationResult);\r\n}\r\n```",
+            "I found solution with `ExecutionCondition` a bit more natural than just a generic `@BeforeAll`"
+        ],
+        "diffPositiveToNegative": "--- a/wasm/wasm.tests/testFixtures/org/jetbrains/kotlin/wasm/test/AbstractWasmCodegenBoxTest.kt\n+++ b/wasm/wasm.tests/testFixtures/org/jetbrains/kotlin/wasm/test/AbstractWasmCodegenBoxTest.kt\n@@ -181,36 +189,29 @@\n-        super.configure(this)\n-        commonConfiguration {\n-            defaultDirectives {\n-                +WasmEnvironmentConfigurationDirectives.USE_STACK_SWITCHING_PROPOSAL\n-            }\n-        }\n+    override fun configure(builder: TwoStageTestConfigurationBuilder) {\n+        super.configure(builder)\n+        builder.useStackSwitchingProposal()\n     }\n }\n \n-@WasmFirCompilerExtraTest\n-abstract class AbstractWasmWasiCodegenCoroutinesStackSwitchingTest : AbstractWasmWasiCodegenBoxTest() {\n-    override val wasmCompilationSetsBoxRunner: Constructor<GroupingStageHandler<BinaryArtifacts.Wasm>> =\n-        ::WasmWasiCoroutinesStackSwitchingBoxRunner\n-\n-    override fun configure(builder: TwoStageTestConfigurationBuilder): Unit = with(builder) {\n-        super.configure(this)\n-        commonConfiguration {\n-            defaultDirectives {\n-                +WasmEnvironmentConfigurationDirectives.USE_STACK_SWITCHING_PROPOSAL\n-            }\n+// Wasmtime supports the stack switching proposal only on x86_64 Linux\n+class StackSwitchingSupportedCondition : ExecutionCondition {\n+    override fun evaluateExecutionCondition(context: ExtensionContext): ConditionEvaluationResult {\n+        val isLinux = System.getProperty(\"os.name\").startsWith(\"Linux\", ignoreCase = true)\n+        val isX64 = System.getProperty(\"os.arch\").lowercase() in setOf(\"amd64\", \"x86_64\")\n+        return if (isLinux && isX64) {\n+            ConditionEvaluationResult.enabled(\"Wasmtime stack switching support is enabled on x86_64 Linux\")\n+        } else {\n+            ConditionEvaluationResult.disabled(\"Wasmtime supports the stack switching proposal only on x86_64 Linux\")\n         }\n     }\n+}\n \n-    companion object {\n-        @JvmStatic\n-        @BeforeAll\n-        fun assumeStackSwitchingIsSupported() {\n-            // Wasmtime supports the stack switching proposal only on x86_64 Linux\n-            val isLinux = System.getProperty(\"os.name\").startsWith(\"Linux\", ignoreCase = true)\n-            val isX64 = System.getProperty(\"os.arch\").lowercase() in setOf(\"amd64\", \"x86_64\")\n-            Assumptions.assumeTrue(isLinux && isX64, \"Wasmtime supports the stack switching proposal only on x86_64 Linux\")\n-        }\n+@WasmFirCompilerExtraTest\n+@ExtendWith(StackSwitchingSupportedCondition::class)\n+abstract class AbstractWasmWasiCodegenCoroutinesStackSwitchingTest : AbstractWasmWasiCodegenBoxTest() {\n+    override fun configure(builder: TwoStageTestConfigurationBuilder) {\n+        super.configure(builder)\n+        builder.useStackSwitchingProposal()\n     }\n }\n \n @WasmJsMultiModuleTest\n@@ -230,5 +231,6 @@\n }\n \n abstract class AbstractWasmJsCodegenCoroutinesStackSwitchingMultiModuleTest : AbstractWasmJsCodegenMultiModuleTest() {\n-    override val wasmCompilationSetsBoxRunner: Constructor<GroupingStageHandler<BinaryArtifacts.Wasm>> = ::WasmJsCoroutinesStackSwitchingBoxRunner\n+    override val wasmCompilationSetsBoxRunner: Constructor<GroupingStageHandler<BinaryArtifacts.Wasm>> =\n+        ::WasmJsCoroutinesStackSwitchingBoxRunner\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9224#discussion_r4412368854"
+    },
+    "label": "POSITIVE",
+    "description": "A companion setup hook is used even though the custom grouping test engine does not invoke it.",
+    "provenance": {
+        "workItemId": "pr-9224-78b52fa035ed3d40",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

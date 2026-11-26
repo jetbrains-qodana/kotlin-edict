@@ -1,0 +1,6 @@
+{
+    "id": "internal-constant-kind-enum",
+    "fileName": "KotlinConstantValue.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

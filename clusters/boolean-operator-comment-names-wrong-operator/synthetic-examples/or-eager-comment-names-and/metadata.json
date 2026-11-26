@@ -1,0 +1,12 @@
+{
+    "id": "or-eager-comment-names-and",
+    "fileName": "BooleanOperatorComment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 2
+        }
+    ],
+    "contextPath": "libraries/stdlib/samples/test/samples/misc/BooleanSamples.kt"
+}

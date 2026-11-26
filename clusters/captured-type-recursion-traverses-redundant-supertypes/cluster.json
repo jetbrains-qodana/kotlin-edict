@@ -1,0 +1,5 @@
+{
+    "id": "captured-type-recursion-traverses-redundant-supertypes",
+    "language": "Kotlin",
+    "status": "Pending"
+}

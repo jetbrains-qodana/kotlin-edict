@@ -1,0 +1,31 @@
+{
+    "id": "s-61d4e01c49",
+    "idempotencyKey": "pr-9073-a77f6c8287b08ec3|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|c1605e1537f470a1e66ff591fa47f6ce7877dba2|42:42",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "c1605e1537f470a1e66ff591fa47f6ce7877dba2",
+        "expectedRanges": [
+            {
+                "start": 42,
+                "end": 42
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "And I'd rename it like `customExternalConstantResolver`",
+            "IMHO, that is already too much, but ok, I did it."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -39,6 +133,6 @@\n     private val tree: LightSyntaxTree,\n     private val resolutionContext: JavaResolutionContext,\n     private val containingClass: JavaClassOverAst?,\n-    private val externalConstantResolver: ExternalConstantResolver?,\n+    private val customExternalConstantResolver: ExternalConstantResolver?,\n ) {\n     /**\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4378993283"
+    },
+    "label": "POSITIVE",
+    "description": "A caller-supplied resolver override is named generically, hiding that it is a custom replacement for normal external resolution.",
+    "provenance": {
+        "workItemId": "pr-9073-a77f6c8287b08ec3",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

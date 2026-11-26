@@ -1,0 +1,32 @@
+{
+    "id": "s-da2ab61db5",
+    "idempotencyKey": "pr-9399-705209511df67874|0|POSITIVE|repo/kotlin-build-helpers/src/CompilerModules.kt|c5805cf79212b43ad9168be8fcffeb9a25c81857|106:106",
+    "fileRevision": {
+        "path": "repo/kotlin-build-helpers/src/CompilerModules.kt",
+        "revision": "c5805cf79212b43ad9168be8fcffeb9a25c81857",
+        "expectedRanges": [
+            {
+                "start": 106,
+                "end": 106
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9399,
+        "title": "[Parser, PSI, Raw FIR] Introduce the `core:language.syntax` module with platform-independent syntax IDs",
+        "discussionMessages": [
+            "It should be declared in `firCommonCompilerModules` as this module is supposed to be delivered everywhere. \n`analysis-api-surface.classpath-issues` shows exactly this violation.",
+            "Fixed in first commit.",
+            "Actually the more correct list is `commonCompilerModules`. I'm working on [https://youtrack.jetbrains.com/issue/KT-91323 (it needs some changes in modifiers stuff), fixing IntelliJ things and encountering build errors because of unresolved types.\n\nThe goal stays the same: deliver the module everywhere, and commonCompilerModules does that in more places.\n  * The compiler and the Analysis API artifacts take compilerModules, which holds both lists. For them, the move changes nothing.                                                                                                                                                                                 \n  * For the IDE, kotlin-compiler-fir-for-ide depends on kotlin-compiler-common-for-ide, not the reverse.      \n  * With the module in firCommonCompilerModules, kotlin-compiler-common-for-ide.jar refers to SyntaxId, but the class is only in the fir jar. The IntelliJ Bazel build fails for modules that compile against the common artifact only."
+        ],
+        "diffPositiveToNegative": "--- a/repo/kotlin-build-helpers/src/CompilerModules.kt\n+++ b/repo/kotlin-build-helpers/src/CompilerModules.kt\n@@ -49,6 +49,7 @@\n         \":core:error.handling\",\n         \":core:names\",\n         \":core:language.model\",\n+        \":core:language.syntax\",\n         \":core:language.targets\",\n         \":core:language.targets.jvm\",\n         \":core:language.version-settings\",\n@@ -103,7 +104,6 @@\n         \":compiler:fir:raw-fir:light-tree2fir\",\n         \":compiler:fir:raw-fir:mp-parsing2fir\",\n         \":compiler:multiplatform-parsing\",\n-        \":compiler:syntax.common\",\n     )\n \n     /**\n@@ -113,14 +113,7 @@\n         \":compiler\",\n         \":core:descriptors.runtime\",\n         \":core:descriptors.jvm\",\n-        \":compiler:resolution\",\n-        \":compiler:serialization\",\n-        \":compiler:frontend\",\n-        \":compiler:frontend.java\",\n-        \":compiler:container\",\n         \":core:deserialization\",\n-        \":compiler:frontend:cfg\",\n-        \":compiler:ir.psi2ir\",\n         \":native:frontend.native\",\n         \":wasm:wasm.frontend\",\n     )\n@@ -197,16 +190,28 @@\n         \":compiler:ir.validation\",\n     )\n \n-    val analysisApiSurfaceDependencies = listOf(\n+    val analysisApiSyntaxSurfaceDependencies = listOf(\n         \":core:error.handling\",\n         \":core:names\",\n         \":core:language.model\",\n+        \":core:language.syntax\",\n+    )\n+\n+    val analysisApiSurfaceDependencies = analysisApiSyntaxSurfaceDependencies + listOf(\n         \":core:language.targets\",\n         \":core:language.targets.jvm\",\n         \":core:language.version-settings\",\n+    )\n+\n+    val analysisApiSyntaxSurfaceModules = arrayOf(\n         \":compiler:psi:psi-api\",\n     )\n \n+    val analysisApiSyntaxImplementationModules = arrayOf(\n+        \":compiler:psi:psi-impl\",\n+        \":compiler:psi:parser\",\n+    )\n+\n     val cliCompilerModules = arrayOf(\n         \":compiler:arguments.common\",\n         \":compiler:cli-base\",\n@@ -270,8 +275,10 @@\n     val analysisApiArtifacts = listOf(\n         \":prepare:analysis-api:kotlin-analysis-api\",\n         \":prepare:analysis-api:kotlin-analysis-api-surface\",\n+        \":prepare:analysis-api:kotlin-analysis-api-syntax-surface\",\n         \":prepare:analysis-api:kotlin-analysis-api-platform-interface\",\n         \":prepare:analysis-api:kotlin-analysis-api-implementation\",\n+        \":prepare:analysis-api:kotlin-analysis-api-syntax-implementation\",\n         \":prepare:analysis-api:kotlin-analysis-api-fir-diagnostics\",\n         \":prepare:analysis-api:kotlin-analysis-api-standalone-surface\",\n         \":prepare:analysis-api:kotlin-analysis-api-standalone-implementation\",\n@@ -401,7 +408,6 @@\n     \":core:deserialization.common\",\n     \":core:deserialization.common.jvm\",\n     \":compiler:frontend.common.jvm\",\n-    \":compiler:frontend.java\",\n     \":core:metadata\",\n     \":core:metadata.jvm\",\n     \":kotlin-preloader\",\n@@ -455,7 +461,6 @@\n         \":prepare:ide-plugin-dependencies:kotlin-compiler-tests-for-ide\",\n         \":prepare:ide-plugin-dependencies:low-level-api-fir-for-ide\",\n         \":prepare:ide-plugin-dependencies:analysis-api-for-ide\",\n-        \":prepare:ide-plugin-dependencies:analysis-api-impl-base-for-ide\",\n         \":prepare:ide-plugin-dependencies:analysis-api-k2-for-ide\",\n         \":prepare:ide-plugin-dependencies:analysis-api-platform-interface-for-ide\",\n         \":prepare:ide-plugin-dependencies:symbol-light-classes-for-ide\",\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9399#discussion_r4485790603"
+    },
+    "label": "POSITIVE",
+    "description": "The syntax module was listed only among FIR compiler modules, so it was not delivered everywhere.",
+    "provenance": {
+        "workItemId": "pr-9399-705209511df67874",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

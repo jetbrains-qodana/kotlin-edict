@@ -1,0 +1,12 @@
+{
+    "id": "xor-incomplete-truth-table",
+    "fileName": "BooleanXorIncompleteTruthTable.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 8
+        }
+    ],
+    "contextPath": "libraries/stdlib/samples/test/samples/misc/BooleanSamples.kt"
+}

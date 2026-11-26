@@ -1,0 +1,38 @@
+{
+    "id": "s-8ecbf19799",
+    "idempotencyKey": "pr-9708-e13b067b5cbb58b4|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/BuildToolsApiCompilerVersionIT.kt|c5b0b7a24204a69d0a394fb3401a026589c446df|43:43,59:59",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/BuildToolsApiCompilerVersionIT.kt",
+        "revision": "c5b0b7a24204a69d0a394fb3401a026589c446df",
+        "expectedRanges": [
+            {
+                "start": 43,
+                "end": 43
+            },
+            {
+                "start": 59,
+                "end": 59
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9708,
+        "title": "[KT-82953] Improve error message when custom compilerVersion doesn't exist",
+        "discussionMessages": [
+            "Not sure I understand this assertion, what is it validating?",
+            "It checks that the build fails while Gradle calculates the task graph, even before `:compileKotlin` is scheduled.",
+            "Would it be worth introducing a helper called `assertTaskGraphNotCalculated()` to improve the readability here a bit? IMO it's not super clear what this assertion does.",
+            "`assertTasksAreNotInTaskGraph` already documents well what it checks and I would like to avoid introducing yet other helper function , however I have added a comment at each call site for more explanation.",
+            "FWIW, a helper with a descriptive name and a clarifying comment serve the exact same purpose, but comments tend to go stale without breaking the build, so my preference is to use code to express assumptions whenever possible. But I don't feel strongly here, comments are fine!"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/BuildToolsApiCompilerVersionIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/BuildToolsApiCompilerVersionIT.kt\n@@ -22,10 +22,25 @@\n-    fun compileWithNonExistentCompilerVersion(gradleVersion: GradleVersion) {\n-        project(\"simpleProject\", gradleVersion, compilerVersion = NON_EXISTENT_COMPILER) {\n+    fun compileWithNonExistentCompilerVersion(gradleVersion: GradleVersion) =\n+        testNonExistentCompilerVersion(gradleVersion, defaultBuildOptions)\n+\n+    @GradleTest\n+    @DisplayName(\"Non-existent compiler version reports KotlinCompilerVersionNotFound without configuration cache\")\n+    fun compileWithNonExistentCompilerVersionWithoutConfigurationCache(gradleVersion: GradleVersion) =\n+        testNonExistentCompilerVersion(\n+            gradleVersion,\n+            defaultBuildOptions.copy(\n+                configurationCache = BuildOptions.ConfigurationCacheValue.DISABLED,\n+                isolatedProjects = BuildOptions.IsolatedProjectsMode.DISABLED,\n+            ),\n+        )\n+\n+    private fun testNonExistentCompilerVersion(gradleVersion: GradleVersion, buildOptions: BuildOptions) {\n+        project(\"simpleProject\", gradleVersion, buildOptions = buildOptions, compilerVersion = NON_EXISTENT_COMPILER) {\n             buildAndFail(\"compileKotlin\") {\n                 assertHasDiagnostic(\n                     KotlinToolingDiagnostics.KotlinCompilerVersionNotFound,\n-                    withSubstring = \"Could not find Kotlin compiler version '$NON_EXISTENT_COMPILER'\",\n+                    withSubstring = \"Could not find Kotlin compiler version '$NON_EXISTENT_COMPILER' set via 'kotlin.compilerVersion'\",\n                 )\n+                // Build fails while the task graph is calculated, before :compileKotlin is scheduled.\n                 assertTasksAreNotInTaskGraph(\":compileKotlin\")\n             }\n         }\n@@ -41,16 +56,25 @@\n                     KotlinToolingDiagnostics.KotlinCompilerVersionNotFound,\n                     withSubstring = \"A dependency resolution rule replaced version '${TestVersions.Kotlin.STABLE_RELEASE}'\",\n                 )\n+                // Build fails while the task graph is calculated, before :compileKotlin is scheduled.\n                 assertTasksAreNotInTaskGraph(\":compileKotlin\")\n             }\n         }\n     }\n \n     @GradleTest\n-    @DisplayName(\"Non-existent compiler version from a resolution rule without a pinned version reports KotlinCompilerVersionNotFound\")\n-    fun compileWithNonExistentCompilerVersionFromResolutionRuleWithoutPinnedVersion(gradleVersion: GradleVersion) {\n+    @DisplayName(\"Switching between non-existent and existing compiler versions reports KotlinCompilerVersionNotFound only for the missing one\")\n+    fun compileAfterSwitchingCompilerVersion(gradleVersion: GradleVersion) {\n         project(\"simpleProject\", gradleVersion) {\n-            forceNonExistentCompilerVersion()\n+            chooseCompilerVersion(NON_EXISTENT_COMPILER)\n+            buildAndFail(\"compileKotlin\") {\n+                assertHasDiagnostic(KotlinToolingDiagnostics.KotlinCompilerVersionNotFound)\n+            }\n+\n+            chooseCompilerVersion(TestVersions.Kotlin.STABLE_RELEASE)\n+            build(\"compileKotlin\") {\n+                assertNoDiagnostic(KotlinToolingDiagnostics.KotlinCompilerVersionNotFound)\n+            }\n+\n+            chooseCompilerVersion(NON_EXISTENT_COMPILER)\n             buildAndFail(\"compileKotlin\") {\n-                assertHasDiagnostic(\n-                    KotlinToolingDiagnostics.KotlinCompilerVersionNotFound,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9708#discussion_r4525756173"
+    },
+    "label": "NEGATIVE",
+    "description": "Comments at the assertions explain that the failed build stops during task-graph calculation before compileKotlin is scheduled.",
+    "provenance": {
+        "workItemId": "pr-9708-e13b067b5cbb58b4",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

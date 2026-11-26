@@ -1,0 +1,35 @@
+{
+    "id": "s-207a7c7986",
+    "idempotencyKey": "pr-9399-caa6214d76329737|0|POSITIVE|compiler/psi/psi-api/src/org/jetbrains/kotlin/PsiSyntaxIds.kt|5db25b55e8244ec1355377681ee717a20d9cdffa|41:41",
+    "fileRevision": {
+        "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/PsiSyntaxIds.kt",
+        "revision": "5db25b55e8244ec1355377681ee717a20d9cdffa",
+        "expectedRanges": [
+            {
+                "start": 41,
+                "end": 41
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9399,
+        "title": "[Parser, PSI, Raw FIR] Introduce the `core:language.syntax` module with platform-independent syntax IDs",
+        "discussionMessages": [
+            "Why do you use FQN here?",
+            "Because these tests check alignment between `KtTokens` and `KtNodeTypes` declared in `org.jetbrains.kotlin.lexer` and `org.jetbrains.kotlin.kmp.lexer` (`org.jetbrains.kotlin` and `org.jetbrains.kotlin.kmp.parser`) pacakges. To disambiguate them, the FQN is used.\r\n\r\nAnother option is about using type aliases, but I decided to leave the previous approach intact.",
+            "Having classes with the same name in different packages is quite error-prone. Consider rename them.",
+            "They are not supposed to be used extensively because of the unification of syntax element identifiers. Neither they should interact normally.\r\n\r\nThis is a special case because it's a test that check correspondance between PSI and KMP element types.\r\n\r\nIf you want, I can create an issue for this, but it looks out of the scope of the current PR.",
+            "Well, the comment above is only relevant to `PsiKmpSyntaxIdsConsistencyTest`. The FQN can be removed from this file.",
+            "FQNs were removed from `PsiSyntaxIds.kt` (now they only live in `PsiKmpSyntaxIdsConsistencyTest`)."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/psi/psi-api/src/org/jetbrains/kotlin/PsiSyntaxIds.kt\n+++ /dev/null\n@@ -1,64 +0,0 @@\n-/*\n- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.\n- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n- */\n-\n-package org.jetbrains.kotlin\n-\n-import com.intellij.psi.TokenType\n-import com.intellij.psi.tree.IElementType\n-import org.jetbrains.kotlin.lexer.KtToken\n-import org.jetbrains.kotlin.psi.KtImplementationDetail\n-\n-/**\n- * @receiver A Kotlin element type\n- * @return The ID from `syntax.common` that is consistent across all frontends (PSI/LightTree and KMP).\n- * Only Kotlin tokens ([KtTokenId]), node types declared in [KtNodeTypeId], [org.jetbrains.kotlin.lexer.KtTokens.DOC_COMMENT],\n- * and the basic element types [TokenType.WHITE_SPACE], [TokenType.BAD_CHARACTER] and [TokenType.ERROR_ELEMENT] are mapped.\n- * For other element types (e.g., KDoc element types or non-Kotlin ones), the result is [NO_ID].\n- */\n-@KtImplementationDetail\n-fun IElementType.syntaxId(): SyntaxId =\n-    when {\n-        this is KtToken -> tokenId\n-        index < indexToId.size -> indexToId[index.toInt()]\n-        else -> NO_ID\n-    }\n-\n-private val indexToId: IntArray = run {\n-    val indexToIdMap = mutableMapOf<Short, SyntaxId>()\n-\n-    var maxIndex: Short = 0\n-    var id = KtNodeTypeId.FILE\n-    KtNodeTypes::class.java.declaredFields.forEach {\n-        if (it.isAnnotationPresent(java.lang.Deprecated::class.java)) return@forEach\n-        val index = (it.get(null) as IElementType).index\n-        indexToIdMap[index] = id++\n-        if (index > maxIndex) {\n-            maxIndex = index\n-        }\n-    }\n-    org.jetbrains.kotlin.lexer.KtTokens.DOC_COMMENT.index.let {\n-        indexToIdMap[it] = KtTokenId.DOC_COMMENT\n-        if (it > maxIndex) {\n-            maxIndex = it\n-        }\n-    }\n-    listOf(\n-        TokenType.WHITE_SPACE to BasicElementTypeId.WHITE_SPACE,\n-        TokenType.BAD_CHARACTER to BasicElementTypeId.BAD_CHARACTER,\n-        TokenType.ERROR_ELEMENT to BasicElementTypeId.ERROR_ELEMENT,\n-    ).forEach { [elementType, basicId] ->\n-        val index = elementType.index\n-        indexToIdMap[index] = basicId\n-        if (index > maxIndex) {\n-            maxIndex = index\n-        }\n-    }\n-\n-    IntArray(maxIndex.toInt() + 1).apply {\n-        indexToIdMap.forEach { [index, id] ->\n-            this[index.toInt()] = id\n-        }\n-    }\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9399#discussion_r4465178693"
+    },
+    "label": "POSITIVE",
+    "description": "An unnecessary fully qualified KtTokens reference is used where no disambiguation is needed.",
+    "provenance": {
+        "workItemId": "pr-9399-caa6214d76329737",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

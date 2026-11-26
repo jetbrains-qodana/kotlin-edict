@@ -1,0 +1,68 @@
+{
+    "inspectionHash": "b69b5d975f553c5ef4dced362ecdc14cca07490a97f8cdbe408604b8df62e198",
+    "exampleSetDigest": "7865c38acde89dcad4b58fd72ffba0e6c8599db8a40d367bb63128d46d9364c9",
+    "examples": {
+        "access-token-id-companion-sentinel": {
+            "label": "NEGATIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "inferred-int-node-type-id-holder": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "kdoc-node-type-id-companion-constants": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "kdoc-node-type-id-general-package": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "psi-syntax-id-general-package": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "syntax-specific-kdoc-package": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unrelated-access-token-id-value-type": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unrelated-oauth-token-id-constant-holder": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "cffaf72c6dfae74c55638124ea9ebeaec121b863",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/kwPym/reports/QXEJoD"
+    },
+    "inspectionName": "Syntax identity APIs use an overly general package",
+    "inspectionDescription": "<html>\n<body>\n    Reports Kotlin syntax-identity APIs declared directly in the broad\n    <code>org.jetbrains.kotlin</code> package. Syntax ID functions and\n    node/token type-ID containers should use a syntax-specific package so\n    their ownership is explicit.\n</body>\n</html>",
+    "tp": 3,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75
+}

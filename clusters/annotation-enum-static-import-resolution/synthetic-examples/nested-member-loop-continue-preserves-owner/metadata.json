@@ -1,0 +1,6 @@
+{
+    "id": "nested-member-loop-continue-preserves-owner",
+    "fileName": "NestedMemberLoopContinuePreservesOwner.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

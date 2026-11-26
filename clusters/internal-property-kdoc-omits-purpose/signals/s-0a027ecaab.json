@@ -1,0 +1,31 @@
+{
+    "id": "s-0a027ecaab",
+    "idempotencyKey": "pr-8818-8ff1ce14637979be|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/PropertiesProvider.kt|838379cad149deb5bf350249405d1264311ed317|797:800",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/PropertiesProvider.kt",
+        "revision": "838379cad149deb5bf350249405d1264311ed317",
+        "expectedRanges": [
+            {
+                "start": 797,
+                "end": 800
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "Please add brief description to help understand this property.\n\nI like that it says it's internal and when it will be removed, just a bit of context would be nice.",
+            "I have removed it completely. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/PropertiesProvider.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/PropertiesProvider.kt\n@@ -776,6 +860,8 @@\n+    val wasmToolsToolchainDefaultDownloadUrl: Provider<String>\n+        get() = property(PropertyNames.KOTLIN_WASM_WASM_TOOLS_TOOLCHAIN_DOWNLOAD_URL)\n \n-    val nodeJsToolchainLocalPath: Provider<String>\n-        get() = property(PropertyNames.KOTLIN_JS_NODEJS_TOOLCHAIN_LOCAL_PATH)\n+    val wasmToolsToolchainPreinstalledExecutablePath: Provider<String>\n+        get() = property(PropertyNames.KOTLIN_WASM_WASM_TOOLS_TOOLCHAIN_PREINSTALLED_EXECUTABLE_PATH)\n \n     /**\n      * Connection URL of the debug session hosted by the IDE, set when the browser tests are being debugged.\n@@ -794,11 +880,6 @@\n     val npmSharedDependenciesProjectMode: Provider<String>\n         get() = property(PropertyNames.NPM_SHARED_DEPENDENCIES_PROJECT_MODE)\n \n-    /** Internal. Remove after KT-80311. */\n-    val npmDependencyCollectionMode: Provider<NpmDependencyCollectionMode>\n-        get() = enumProvider<NpmDependencyCollectionMode>(PropertyNames.NPM_DEPENDENCY_COLLECTION_MODE)\n-            .orElse(NpmDependencyCollectionMode.LEGACY)\n-\n     private fun propertyWithDeprecatedVariant(propName: String, deprecatedPropName: String): String? {\n         val deprecatedProperty = get(deprecatedPropName)\n         if (deprecatedProperty != null) {\n@@ -813,7 +894,7 @@\n     private fun booleanProvider(propName: String): Provider<Boolean> =\n         getProvider(propName).map { it.toBoolean() }\n \n-    private inline fun <reified T: Enum<T>> String.toEnumValue(): T =\n+    private inline fun <reified T : Enum<T>> String.toEnumValue(): T =\n         enumValueOf<T>(this.toUpperCaseAsciiOnly())\n \n     private inline fun <reified T : Enum<T>> enumProperty(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4400495672"
+    },
+    "label": "POSITIVE",
+    "description": "This internal property lacks context beyond its planned removal date.",
+    "provenance": {
+        "workItemId": "pr-8818-8ff1ce14637979be",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

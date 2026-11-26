@@ -1,0 +1,5 @@
+{
+    "id": "enum-member-misclassified-as-enum-entry",
+    "language": "Kotlin",
+    "status": "Pending"
+}

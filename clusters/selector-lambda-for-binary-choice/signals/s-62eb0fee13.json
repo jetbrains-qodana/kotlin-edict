@@ -1,0 +1,35 @@
+{
+    "id": "s-62eb0fee13",
+    "idempotencyKey": "pr-9746-b5cd05a26b60fb91|1|NEGATIVE|core/reflection.jvm/src/kotlin/reflect/jvm/internal/fakeOverrides.kt|de9926e41b36429cf158f67417739e7b44808cde|175:175,185:185",
+    "fileRevision": {
+        "path": "core/reflection.jvm/src/kotlin/reflect/jvm/internal/fakeOverrides.kt",
+        "revision": "de9926e41b36429cf158f67417739e7b44808cde",
+        "expectedRanges": [
+            {
+                "start": 175,
+                "end": 175
+            },
+            {
+                "start": 185,
+                "end": 185
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9746,
+        "title": "Reflection: fix enhancement of Java overrides of Kotlin functions + substitute properties in getPropertiesFromSupertypes ",
+        "discussionMessages": [
+            "Since `select` in both call sites always returns first or second argument, maybe `selectFakeOverrideOverOverriden: Boolean` would be better?",
+            "Thanks, I've changed it to `substituted: Boolean`."
+        ],
+        "diffPositiveToNegative": "--- a/core/reflection.jvm/src/kotlin/reflect/jvm/internal/fakeOverrides.kt\n+++ b/core/reflection.jvm/src/kotlin/reflect/jvm/internal/fakeOverrides.kt\n@@ -158,6 +158,7 @@\n         overridden.collectOverriddenDeclarations(result, transitively)\n     }\n }\n+\n internal fun computeOverriddenFunctions(callable: ReflectKFunction): Collection<ReflectKFunction> {\n     if (callable.overriddenStorage.isFakeOverride) {\n         return callable.overriddenStorage.overridden.map { it as ReflectKFunction }\n@@ -165,19 +166,13 @@\n \n     val container = callable.container as? MemberContainer<*> ?: return emptyList()\n     val thisKotlinSignature = callable.toEquatableCallableSignature(EqualityMode.KotlinSignature)\n-    return computeOverriddenFunctions(container, thisKotlinSignature) { overridden, _ -> overridden }\n+    return computeOverriddenFunctions(container, thisKotlinSignature, substituted = false)\n }\n \n-internal fun computeSubstitutedOverriddenFunctions(\n+internal fun computeOverriddenFunctions(\n     container: MemberContainer<*>,\n     signature: EquatableCallableSignature<EqualityMode.KotlinSignature>,\n-): Collection<ReflectKFunction> =\n-    computeOverriddenFunctions(container, signature) { _, fakeOverride -> fakeOverride }\n-\n-private inline fun computeOverriddenFunctions(\n-    container: MemberContainer<*>,\n-    signature: EquatableCallableSignature<EqualityMode.KotlinSignature>,\n-    select: (overridden: ReflectKFunction, fakeOverride: ReflectKFunction) -> ReflectKFunction,\n+    substituted: Boolean,\n ): Collection<ReflectKFunction> {\n     val result = mutableListOf<ReflectKFunction>()\n     for (supertype in container.supertypes) {\n@@ -187,7 +182,7 @@\n             if (supertypeMember !is ReflectKFunction) continue\n             val fakeOverride = supertypeMember.createFakeOverride(container, substitutor) as ReflectKFunction\n             if (signature == fakeOverride.toEquatableCallableSignature(EqualityMode.KotlinSignature)) {\n-                result.add(select(supertypeMember, fakeOverride))\n+                result.add(if (substituted) fakeOverride else supertypeMember)\n             }\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9746#discussion_r4556129961"
+    },
+    "label": "NEGATIVE",
+    "description": "The helper uses a Boolean to choose between the substituted and original override.",
+    "provenance": {
+        "workItemId": "pr-9746-b5cd05a26b60fb91",
+        "analysisBatchId": "afad5cc44355d396149e0f01"
+    }
+}

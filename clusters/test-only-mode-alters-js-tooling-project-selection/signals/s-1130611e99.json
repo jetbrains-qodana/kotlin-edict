@@ -1,0 +1,31 @@
+{
+    "id": "s-1130611e99",
+    "idempotencyKey": "pr-8818-c5d6ec40c1eced0d|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/internal/jsToolingProject.kt|1745daf54ea86c283dc94111570e276fc775a306|25:25",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/internal/jsToolingProject.kt",
+        "revision": "1745daf54ea86c283dc94111570e276fc775a306",
+        "expectedRanges": [
+            {
+                "start": 25,
+                "end": 25
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "is the `jsToolingProject()` change really needed for the new npm dep collector? Or is it only needed for the new IP test?\n\nIf it's only for the test I'd prefer to drop the change here, and either enable the flag in the test or just don't test IP in the test.\n\n`jsToolingProject()` is incredibly fragile and breaks projects, so I'd prefer it if we avoided touching it as much as possible!",
+            "Only for IP test, you're right. Removed it. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/internal/jsToolingProject.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/internal/jsToolingProject.kt\n@@ -7,8 +7,8 @@\n \n import org.gradle.api.Project\n import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider\n-import org.jetbrains.kotlin.gradle.targets.web.npm.NpmDependencyCollectionMode\n import org.jetbrains.kotlin.gradle.utils.isProjectIsolationEnabled\n+import org.jetbrains.kotlin.gradle.utils.isRootProject\n \n /**\n  * Returns the project to use for JS and WasmJS tooling plugins.\n@@ -18,19 +18,18 @@\n  * Only intended for internal use, to prototype Isolated Projects support.\n  */\n internal fun Project.jsToolingProject(): Project {\n-    return if (isIsolatedProjectsNpmDependencyCollection || (npmSharedProjectsPerProject && isProjectIsolationEnabled)) {\n-        this\n-    } else {\n-        rootProject\n+    return when {\n+        // The root project's tooling project is always itself, so skip reading its properties.\n+        // subprojects call this on the root project, and that read would violate Isolated Projects (KT-89532).\n+        project.isRootProject() -> this\n+        npmSharedProjectsPerProject && isProjectIsolationEnabled -> this\n+        else -> rootProject\n     }\n }\n \n private val Project.npmSharedProjectsPerProject: Boolean\n     get() = PropertiesProvider(project).npmSharedDependenciesProjectMode.orNull == \"PER-PROJECT\"\n \n-private val Project.isIsolatedProjectsNpmDependencyCollection: Boolean\n-    get() = PropertiesProvider(this).npmDependencyCollectionMode.get() == NpmDependencyCollectionMode.ISOLATED_PROJECTS\n-\n /**\n  * Check if [project] is the project to use for JS and WasmJS tooling plugins.\n  *\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4401654470"
+    },
+    "label": "NEGATIVE",
+    "description": "Tooling-project selection uses the established per-project mode under isolation without depending on the npm dependency-collection mode.",
+    "provenance": {
+        "workItemId": "pr-8818-c5d6ec40c1eced0d",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-af0f1d04ff",
+    "idempotencyKey": "pr-9004-6d2d90f183345a96|0|POSITIVE|core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt|cb817c9e9838ff8c14b966befa92867708233a8a|120:120",
+    "fileRevision": {
+        "path": "core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt",
+        "revision": "cb817c9e9838ff8c14b966befa92867708233a8a",
+        "expectedRanges": [
+            {
+                "start": 120,
+                "end": 120
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "Do we still need it?",
+            "Nope. Thanks!\r\n"
+        ],
+        "diffPositiveToNegative": "--- a/core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt\n+++ b/core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt\n@@ -117,8 +117,6 @@\n     fun createTypeArgument(type: KotlinTypeMarker, variance: TypeVariance): TypeArgumentMarker\n     fun createStarProjection(typeParameter: TypeParameterMarker): TypeArgumentMarker\n \n-    fun createTypeParameterType(typeParameter: TypeParameterMarker): SimpleTypeMarker\n-\n     fun createErrorType(debugName: String, delegatedType: RigidTypeMarker?): SimpleTypeMarker\n     fun createUninferredType(constructor: TypeConstructorMarker): KotlinTypeMarker\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4386131720"
+    },
+    "label": "POSITIVE",
+    "description": "The type-system context retains an unnecessary createTypeParameterType API after its use was removed.",
+    "provenance": {
+        "workItemId": "pr-9004-6d2d90f183345a96",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

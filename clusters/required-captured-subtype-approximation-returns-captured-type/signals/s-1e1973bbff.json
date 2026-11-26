@@ -1,0 +1,31 @@
+{
+    "id": "s-1e1973bbff",
+    "idempotencyKey": "pr-9004-5738b4c212953917|0|POSITIVE|compiler/resolution.common/src/org/jetbrains/kotlin/types/AbstractTypeApproximator.kt|43eeeef5d08ac3a0a8b488e61089a58d75a6b2ea|554:554",
+    "fileRevision": {
+        "path": "compiler/resolution.common/src/org/jetbrains/kotlin/types/AbstractTypeApproximator.kt",
+        "revision": "43eeeef5d08ac3a0a8b488e61089a58d75a6b2ea",
+        "expectedRanges": [
+            {
+                "start": 554,
+                "end": 554
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "I don't think it's correct, when `conf.shouldApproximateCapturedType(capturedType)` this function should not return the captured type itself.",
+            "Yeah, that part is a bit inconsistent. I wasn't sure how I'd like to scope the change to just the type arguments, so I may have not addressed all the necessary places\r\n"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/resolution.common/src/org/jetbrains/kotlin/types/AbstractTypeApproximator.kt\n+++ b/compiler/resolution.common/src/org/jetbrains/kotlin/types/AbstractTypeApproximator.kt\n@@ -549,10 +549,7 @@\n                 return null\n             }\n         }\n-        val baseResult = when {\n-            toSuper -> approximatedSuperType ?: baseSuperType\n-            else -> approximatedSubType ?: baseSubType ?: capturedType\n-        }\n+        val baseResult = if (toSuper) approximatedSuperType ?: baseSuperType else approximatedSubType ?: baseSubType\n \n         // C = in Int, Int <: C => Int? <: C?\n         // C = out Number, C <: Number => C? <: Number?\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4284341297"
+    },
+    "label": "POSITIVE",
+    "description": "Captured subtype approximation can fall back to returning the captured type itself even when approximation is required.",
+    "provenance": {
+        "workItemId": "pr-9004-5738b4c212953917",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

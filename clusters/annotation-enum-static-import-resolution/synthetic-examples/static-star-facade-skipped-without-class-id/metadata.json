@@ -1,0 +1,12 @@
+{
+    "id": "static-star-facade-skipped-without-class-id",
+    "fileName": "StaticStarFacadeSkippedWithoutClassId.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 37,
+            "end": 39
+        }
+    ],
+    "contextPath": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt"
+}

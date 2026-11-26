@@ -1,0 +1,35 @@
+{
+    "id": "s-b5b9b2b921",
+    "idempotencyKey": "pr-8818-19d9f994a4c9f8db|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt|838379cad149deb5bf350249405d1264311ed317|72:72,76:77",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt",
+        "revision": "838379cad149deb5bf350249405d1264311ed317",
+        "expectedRanges": [
+            {
+                "start": 72,
+                "end": 72
+            },
+            {
+                "start": 76,
+                "end": 77
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "Any reason for setting default values with `set()` instead of `convention()`?",
+            "Switched to convention()."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt\n@@ -69,10 +75,3 @@\n     platform: HasPlatformDisambiguator,\n-): CompilationPackageJsonInputs = objects.newInstance(CompilationPackageJsonInputs::class.java).apply {\n-    val npmProject = compilation.npmProject\n-    moduleName.set(compilation.outputModuleName)\n-    packageVersion.set(version.toString())\n-    main.set(npmProject.main)\n-    types.set(npmProject.typesFilePath)\n-    directDependencies.set(provider { collectDirectDeclaredNpmDependencies(compilation) })\n-    toolDependencies.set(provider { collectDevNpmDependencies(compilation) })\n-    transitiveArtifacts.from(sharedPackageJsonArtifacts(packageJsonsFromDependencies, platform))\n+) {\n+    moduleName.convention(compilation.outputModuleName)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4401968726"
+    },
+    "label": "POSITIVE",
+    "description": "Configurable dependency inputs are assigned with set, making values intended as defaults non-overridable.",
+    "provenance": {
+        "workItemId": "pr-8818-19d9f994a4c9f8db",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-c4f8f4c64d",
+    "idempotencyKey": "pr-9296-b5672337695a098b|0|POSITIVE|compiler/daemon/daemon-common/src/org/jetbrains/kotlin/daemon/common/DaemonConnectionAuth.kt|1002fb13eb8f0a19763f721d2fbb4aa9c0e8da84|86:90",
+    "fileRevision": {
+        "path": "compiler/daemon/daemon-common/src/org/jetbrains/kotlin/daemon/common/DaemonConnectionAuth.kt",
+        "revision": "1002fb13eb8f0a19763f721d2fbb4aa9c0e8da84",
+        "expectedRanges": [
+            {
+                "start": 86,
+                "end": 90
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9296,
+        "title": "[Daemon] Authenticate network connections",
+        "discussionMessages": [
+            "this could be less verbose _and_ return early, like so: `return daemonSecretsByPort.values.any {MessageDigest.isEqual(it, secret) }`"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/daemon/daemon-common/src/org/jetbrains/kotlin/daemon/common/DaemonConnectionAuth.kt\n+++ b/compiler/daemon/daemon-common/src/org/jetbrains/kotlin/daemon/common/DaemonConnectionAuth.kt\n@@ -83,11 +83,7 @@\n \n     private fun isAccepted(secret: ByteArray): Boolean {\n         ownSecret?.let { return MessageDigest.isEqual(it, secret) }\n-        var accepted = false\n-        for (known in daemonSecretsByPort.values) {\n-            if (MessageDigest.isEqual(known, secret)) accepted = true\n-        }\n-        return accepted\n+        return daemonSecretsByPort.values.any { MessageDigest.isEqual(it, secret) }\n     }\n \n     internal fun writeHandshake(out: OutputStream, secret: ByteArray) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9296#discussion_r4398685356"
+    },
+    "label": "POSITIVE",
+    "description": "Secret matching scans every known secret while accumulating a mutable acceptance flag.",
+    "provenance": {
+        "workItemId": "pr-9296-b5672337695a098b",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    },
+    "syntheticExampleId": "secret-match-accumulates-boolean"
+}

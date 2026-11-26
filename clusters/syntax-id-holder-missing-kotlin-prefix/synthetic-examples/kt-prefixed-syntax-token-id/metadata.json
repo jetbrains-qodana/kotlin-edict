@@ -1,0 +1,11 @@
+{
+    "id": "kt-prefixed-syntax-token-id",
+    "fileName": "KtPrefixedSyntaxTokenId.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ]
+}

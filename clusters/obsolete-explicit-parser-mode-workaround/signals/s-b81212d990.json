@@ -1,0 +1,33 @@
+{
+    "id": "s-b81212d990",
+    "idempotencyKey": "pr-9639-6c10e82b7ba4da6b|0|POSITIVE|compiler/android-tests/tests/org/jetbrains/kotlin/android/tests/CodegenTestsOnAndroidGenerator.kt|a2322e007547191045b420a9546e6b9ccac65b91|285:285",
+    "fileRevision": {
+        "path": "compiler/android-tests/tests/org/jetbrains/kotlin/android/tests/CodegenTestsOnAndroidGenerator.kt",
+        "revision": "a2322e007547191045b420a9546e6b9ccac65b91",
+        "expectedRanges": [
+            {
+                "start": 285,
+                "end": 285
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9639,
+        "title": "Introduce `FirSyntaxComponent` + light-tree parser mode by default",
+        "discussionMessages": [
+            "Generally LGTM",
+            "I don't understand this comment.",
+            "Currently the default `ParserMode` is still `Psi`. This generator explicitly set it to `LightTree`, so `Psi` isn't allowed here. The `parserMode.treeBased` returns `true` for `LightTree` and `Kmp`. So, this is a check to make sure the `Psi` mode can't be used here but the generator must support `LightTree` eventually once it's implemented.",
+            "I've decided to completely drop with line (https://github.com/JetBrains/kotlin/pull/9639/changes/45c66145ff81d5c7070ba4d1b8d09250fbbcf9b1)\r\n\r\nThe `Default` (`LightTree`) will be used in this generator. Once we switch `Default` to `Kmp`, we'll encoutner tests failures anyway, so it shouldn't be a problem."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/android-tests/tests/org/jetbrains/kotlin/android/tests/CodegenTestsOnAndroidGenerator.kt\n+++ b/compiler/android-tests/tests/org/jetbrains/kotlin/android/tests/CodegenTestsOnAndroidGenerator.kt\n@@ -282,7 +282,6 @@\n                 listOf(ModuleBuilder(name = test.moduleName, outputDir = outputDir.path, type = \"android-test-module\"))\n             )\n             addKotlinSourceRoots(writePatchedSources(test).map { it.path })\n-            parserMode = ParserMode.LightTree // TODO: replace with `require(parserMode.treeBased)` once KT-86283 is fixed.\n             // Compile files in the order in which they are declared in the test data.\n             dontSortSourceFiles = true\n             this.messageCollector = messageCollector\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9639#discussion_r4512653154"
+    },
+    "label": "POSITIVE",
+    "description": "The Android test generator overrides the shared default parser mode with an unnecessary explicit mode and stale TODO.",
+    "provenance": {
+        "workItemId": "pr-9639-6c10e82b7ba4da6b",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "id": "condition-call-must-process-all-elements",
+    "fileName": "ConditionCallMustProcessAllElements.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "libraries/stdlib/src/kotlin/collections/MutableCollections.kt"
+}

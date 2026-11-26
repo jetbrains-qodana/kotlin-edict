@@ -1,0 +1,11 @@
+{
+    "id": "inline-accessor-prefix-condition-positive",
+    "fileName": "InlineAccessorPrefixCondition.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 10,
+            "end": 10
+        }
+    ]
+}

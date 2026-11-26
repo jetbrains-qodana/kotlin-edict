@@ -1,0 +1,30 @@
+{
+    "id": "s-6bbf091e9f",
+    "idempotencyKey": "pr-9004-60bcf20b48f0ad90|0|POSITIVE|core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt|e7cea184f8c897583d120150e12c6e25ca36a0bc|386:386",
+    "fileRevision": {
+        "path": "core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt",
+        "revision": "e7cea184f8c897583d120150e12c6e25ca36a0bc",
+        "expectedRanges": [
+            {
+                "start": 386,
+                "end": 386
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "I'd move it to as it's only used in ResultTypeResolver"
+        ],
+        "diffPositiveToNegative": "--- a/core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt\n+++ b/core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt\n@@ -382,23 +382,6 @@\n     val lexicographicVariableReadinessCalculation: Boolean get() = false\n }\n \n-context(c: TypeSystemInferenceExtensionContext)\n-inline fun prepareSupertypeForCaptured(\n-    typeVariable: TypeVariableTypeConstructorMarker,\n-    typesForRecursiveTypeParameters: List<KotlinTypeMarker>,\n-    crossinline mapTypeVariable: (TypeArgumentMarker) -> TypeArgumentMarker,\n-): KotlinTypeMarker = c.intersectTypes(\n-    typesForRecursiveTypeParameters.map { type ->\n-        type.replaceArgumentsDeeply {\n-            when (val typeConstructor = it.getType()?.typeConstructor()) {\n-                typeVariable -> mapTypeVariable(it)\n-                is TypeVariableTypeConstructorMarker -> c.createTypeArgument(c.createUninferredType(typeConstructor), it.getVariance())\n-                else -> it\n-            }\n-        }\n-    }\n-)\n-\n class ArgumentList(initialSize: Int) : ArrayList<TypeArgumentMarker>(initialSize), TypeArgumentListMarker\n \n /**\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4390806983"
+    },
+    "label": "POSITIVE",
+    "description": "A helper used only by ResultTypeResolver should be located in that resolver.",
+    "provenance": {
+        "workItemId": "pr-9004-60bcf20b48f0ad90",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

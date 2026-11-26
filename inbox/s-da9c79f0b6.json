@@ -1,0 +1,31 @@
+{
+    "id": "s-da9c79f0b6",
+    "idempotencyKey": "pr-9724-6d56c1ca4938875b|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/build.gradle.kts|f0c07fd0740eb9711336334e9c4c67f7ba8597d3|541:541",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/build.gradle.kts",
+        "revision": "f0c07fd0740eb9711336334e9c4c67f7ba8597d3",
+        "expectedRanges": [
+            {
+                "start": 541,
+                "end": 541
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9724,
+        "title": "[Gradle] Add ArchUnit test forbidding new `File.getAbsolutePath` usages in integration tests",
+        "discussionMessages": [
+            "I think adding jvm-test-suites is a good idea - perhaps in a separate setup commit?\n\nThen the `tasks.withType<Test>().matching { it.name != \"archTest\" }.configureEach {` config could be moved specifically to the regular `test` suite. ",
+            "Done in 6d23ca663eccb673ee8ea2b36343894db99ed21c, mirrors what the setup currently looks like in `kotlin-gradle-plugin/build.gradle.kts`."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/build.gradle.kts\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/build.gradle.kts\n@@ -520,6 +505,8 @@\n                 includeTags(junitTask.junitTag.name)\n                 excludeTags(junitTask.junitTag.excludedTags)\n             }\n+\n+            applyIntegrationTestConfiguration()\n         }\n     }\n \n@@ -529,6 +516,17 @@\n     }\n }\n \n+excludeGradleEmbeddedStdlibFromTestTasksRuntimeClasspath()\n+\n+if (!project.kotlinBuildProperties.hideExtraTestTasksInGradleIntegrationTests.get()) {\n+    registerKgpTestCoverageDataVariant(\n+        configurationName = \"integrationTestCoverageDataElements\",\n+        suiteName = \"integrationTest\",\n+        execFile = layout.buildDirectory.file(\"jacoco/coverage.exec\"),\n+        testTask = tasks.named(\"kgpAllParallelTests\"),\n+    )\n+}\n+\n val kgpTestingUtilities = configurations.detachedConfiguration(\n     dependencies.create(dependencies.testFixtures(dependencies.project(\":kotlin-gradle-plugin\")))\n ).also {\n@@ -536,9 +534,17 @@\n     it.isTransitive = false\n }\n \n-// The 'archTest' suite is not an integration test suite: exclude its task from the integration test machinery\n-// configured below (the IT runtime classpath, dependencies on the KGP installations, and so on)\n-tasks.withType<Test>().matching { it.name != \"archTest\" }.configureEach {\n+/**\n+ * Configures this test task to run the KGP integration tests of the default 'test' suite: the IT runtime\n+ * classpath, the dependencies on the KGP installations, the system properties expected by the tests, and\n+ * so on.\n+ *\n+ * Used by the 'test' task of the default suite (see the `testing` block below) and by the other tasks\n+ * that run the same tests: `kgpAllParallelTests`, the per-tag `kgp*Tests` tasks, and the TeamCity\n+ * tasks. Test tasks of other suites, such as 'archTest', are not integration test tasks and must not\n+ * be configured this way.\n+ */\n+fun Test.applyIntegrationTestConfiguration() {\n     shardTestsByMethod(kotlinBuildProperties.booleanProperty(\"kotlin.test.gradle.it.shardByMethod\", false).get())\n \n     // Disable KONAN_DATA_DIR env variable for all integration tests\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9724#discussion_r4536487079"
+    },
+    "label": "POSITIVE",
+    "description": "Integration-test setup is blanket-applied to every Test task except one task selected by name.",
+    "provenance": {
+        "workItemId": "pr-9724-6d56c1ca4938875b",
+        "analysisBatchId": "afad5cc44355d396149e0f01"
+    }
+}

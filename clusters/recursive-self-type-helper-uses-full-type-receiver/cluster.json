@@ -1,0 +1,5 @@
+{
+    "id": "recursive-self-type-helper-uses-full-type-receiver",
+    "language": "Kotlin",
+    "status": "Pending"
+}

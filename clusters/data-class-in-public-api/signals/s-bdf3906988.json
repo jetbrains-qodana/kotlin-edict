@@ -1,0 +1,36 @@
+{
+    "id": "s-bdf3906988",
+    "idempotencyKey": "pr-8461-1bf726759f6f3cd6|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin-api/src/common/kotlin/org/jetbrains/kotlin/gradle/dsl/toolchain/wasmtools/WasmToolsToolchainService.kt|973202e92a74080534aea5bf6eb54192b4cc790a|127:127,144:144",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-api/src/common/kotlin/org/jetbrains/kotlin/gradle/dsl/toolchain/wasmtools/WasmToolsToolchainService.kt",
+        "revision": "973202e92a74080534aea5bf6eb54192b4cc790a",
+        "expectedRanges": [
+            {
+                "start": 127,
+                "end": 127
+            },
+            {
+                "start": 144,
+                "end": 144
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8461,
+        "title": "Wasm component model",
+        "discussionMessages": [
+            "Don't use data classes in public api please.\n\nhttps://kotlinlang.org/docs/api-guidelines-backward-compatibility.html#avoid-using-data-classes-in-your-api",
+            "Agree, fixed, thanks!\r\nInitially I copied provisioning of `Node.JS`",
+            "Thanks, yes the existing impl should be updated too cc @nav-nav "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-api/src/common/kotlin/org/jetbrains/kotlin/gradle/dsl/toolchain/wasmtools/WasmToolsToolchainService.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-api/src/common/kotlin/org/jetbrains/kotlin/gradle/dsl/toolchain/wasmtools/WasmToolsToolchainService.kt\n@@ -124,7 +124,7 @@\n  * @param version the version string. Must not be blank.\n  */\n @ExperimentalWasmDsl\n-data class WasmToolsVersion(\n+class WasmToolsVersion(\n     @get:Input\n     val version: String,\n ) : Serializable {\n@@ -141,7 +141,7 @@\n  * @property arch the CPU architecture, for example `x64` or `arm64`.\n  */\n @ExperimentalWasmDsl\n-data class WasmToolsBuildPlatform(\n+class WasmToolsBuildPlatform(\n     @get:Input\n     val os: String,\n     @get:Input\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8461#discussion_r4284632898"
+    },
+    "label": "NEGATIVE",
+    "description": "Public wasm-tools value types are regular classes without generated data-class API surface.",
+    "provenance": {
+        "workItemId": "pr-8461-1bf726759f6f3cd6",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

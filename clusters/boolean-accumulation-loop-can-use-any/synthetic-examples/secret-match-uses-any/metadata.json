@@ -1,0 +1,6 @@
+{
+    "id": "secret-match-uses-any",
+    "fileName": "SecretMatchUsesAny.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

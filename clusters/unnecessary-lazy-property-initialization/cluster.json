@@ -1,0 +1,5 @@
+{
+    "id": "unnecessary-lazy-property-initialization",
+    "language": "Kotlin",
+    "status": "Pending"
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-3589bb9680",
+    "idempotencyKey": "pr-9613-fd49e0b1cf8ebb7d|0|POSITIVE|native/objcexport-header-generator/impl/k1/testFixtures/org/jetbrains/kotlin/backend/konan/testUtils/InlineSourceTestEnvironment.kt|08e55a9a86b4e2d1cbd256ae4d467566daec6445|23:23",
+    "fileRevision": {
+        "path": "native/objcexport-header-generator/impl/k1/testFixtures/org/jetbrains/kotlin/backend/konan/testUtils/InlineSourceTestEnvironment.kt",
+        "revision": "08e55a9a86b4e2d1cbd256ae4d467566daec6445",
+        "expectedRanges": [
+            {
+                "start": 23,
+                "end": 23
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9613,
+        "title": "demiurg906/k1-dependencies-removal-4-objc-export-tests",
+        "discussionMessages": [
+            "/final",
+            "Outdated comment"
+        ],
+        "diffPositiveToNegative": "--- a/native/objcexport-header-generator/impl/k1/testFixtures/org/jetbrains/kotlin/backend/konan/testUtils/InlineSourceTestEnvironment.kt\n+++ b/native/objcexport-header-generator/impl/k1/testFixtures/org/jetbrains/kotlin/backend/konan/testUtils/InlineSourceTestEnvironment.kt\n@@ -10,41 +10,6 @@\n import org.jetbrains.kotlin.descriptors.ModuleDescriptor\n import java.io.File\n \n-/**\n- * Test Environment that enables quick 'inline' creation of [ModuleDescriptor] instances.\n- *\n- * # Examples\n- * ## Test operating on a single Kotlin Source file:\n- *\n- * ```kotlin\n- * class MyTest : InlineSourceTestEnvironment {\n- *     @Test\n- *     fun `test - my unit`() {\n- *         val moduleDescriptor = createModuleDescriptor(\"\"\"\n- *             package com.example\n- *             class MyClassUnderTest\n- *         \"\"\".trimIndent()\n- *         )\n- *\n- *         // my test!\n- *     }\n- * }\n- * ```\n- *\n- * ## Test that requires several source files (e.g. multiple packages are involved)\n- * ```kotlin\n- * @Test\n- * fun `test - my unit`() {\n- *     val moduleDescriptor = createModuleDescriptor {\n- *         source(\"class Foo\")\n- *         source(\"\"\"\n- *             package com.example\n- *             class Foo\n- *         \"\"\")\n- *     }\n- * }\n- * ```\n- */\n interface InlineSourceTestEnvironment {\n     val testDisposable: Disposable\n     val testTempDir: File\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9613#discussion_r4494836814"
+    },
+    "label": "POSITIVE",
+    "description": "The example documentation calls createModuleDescriptor even though that API is no longer available.",
+    "provenance": {
+        "workItemId": "pr-9613-fd49e0b1cf8ebb7d",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "id": "commented-out-or-expression",
+    "fileName": "CommentedOutBooleanExpression.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/resolution.common/src/org/jetbrains/kotlin/types/AbstractTypeApproximator.kt"
+}

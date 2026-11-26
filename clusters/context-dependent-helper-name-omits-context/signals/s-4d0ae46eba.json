@@ -1,0 +1,31 @@
+{
+    "id": "s-4d0ae46eba",
+    "idempotencyKey": "pr-9590-f2334b60c0821342|1|NEGATIVE|compiler/backend/src/org/jetbrains/kotlin/codegen/inline/typeOf.kt|c01b62971dcd8ad8d4e24ed43461c7c221c14d3e|187:187",
+    "fileRevision": {
+        "path": "compiler/backend/src/org/jetbrains/kotlin/codegen/inline/typeOf.kt",
+        "revision": "c01b62971dcd8ad8d4e24ed43461c7c221c14d3e",
+        "expectedRanges": [
+            {
+                "start": 187,
+                "end": 187
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9590,
+        "title": "JVM: remove some leftovers of old & new JVM backends commonization",
+        "discussionMessages": [
+            "Minor: maybe rename to `isMarkedNullableWithContext` for clarity? ",
+            "Good idea. I don't like this name though, but it's better to have a different name anyway. :)"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/backend/src/org/jetbrains/kotlin/codegen/inline/typeOf.kt\n+++ b/compiler/backend/src/org/jetbrains/kotlin/codegen/inline/typeOf.kt\n@@ -15,7 +15,6 @@\n import org.jetbrains.kotlin.ir.util.arguments\n import org.jetbrains.kotlin.ir.util.isSuspendFunction\n import org.jetbrains.kotlin.resolve.jvm.AsmTypes.*\n-import org.jetbrains.kotlin.types.TypeSystemCommonBackendContext\n import org.jetbrains.kotlin.types.Variance\n import org.jetbrains.org.objectweb.asm.Type\n import org.jetbrains.org.objectweb.asm.commons.InstructionAdapter\n@@ -42,7 +41,7 @@\n /**\n  * Returns the number of local slots used by the emitted bytecode.\n  */\n-fun TypeSystemCommonBackendContext.generateTypeOf(\n+fun IrTypeSystemContext.generateTypeOf(\n     v: InstructionAdapter,\n     type: IrType,\n     intrinsicsSupport: ReifiedTypeInliner.IntrinsicsSupport,\n@@ -60,7 +59,7 @@\n     val repeatedNonReifiedTypeParameters: List<IrTypeParameter>,\n     val localsOffset: Int,\n     val intrinsicsSupport: ReifiedTypeInliner.IntrinsicsSupport,\n-    val typeSystemContext: TypeSystemCommonBackendContext,\n+    val typeSystemContext: IrTypeSystemContext,\n ) {\n     fun generateRepeatedNonReifiedTypeParameters() {\n         for ([i, typeParameter] in repeatedNonReifiedTypeParameters.withIndex()) {\n@@ -86,7 +85,7 @@\n             }\n             arrayOf(JAVA_CLASS_TYPE, *arguments)\n         } else if (!isTypeParameterBound && typeParameter.isReified) {\n-            val argument = ReificationArgument(typeParameter.name.asString(), type.isMarkedNullable(), 0)\n+            val argument = ReificationArgument(typeParameter.name.asString(), type.isMarkedNullableWithContext(), 0)\n             ReifiedTypeInliner.putReifiedOperationMarker(ReifiedTypeInliner.OperationKind.TYPE_OF, argument, v)\n             v.aconst(null)\n             return\n@@ -105,7 +104,7 @@\n             arrayOf(K_CLASSIFIER_TYPE)\n         }\n \n-        val methodName = if (type.isMarkedNullable()) \"nullableTypeOf\" else \"typeOf\"\n+        val methodName = if (type.isMarkedNullableWithContext()) \"nullableTypeOf\" else \"typeOf\"\n         val signature = Type.getMethodDescriptor(K_TYPE, *methodArguments)\n         v.invokestatic(REFLECTION, methodName, signature, false)\n \n@@ -185,9 +184,9 @@\n         generateSetUpperBounds(typeParameter)\n     }\n \n-    private fun IrType.isMarkedNullable(): Boolean = with(typeSystemContext) {\n+    private fun IrType.isMarkedNullableWithContext(): Boolean = with(typeSystemContext) {\n         // JvmIrTypeSystemContext.isMarkedNullable also handles flexible types.\n-        this@isMarkedNullable.isMarkedNullable()\n+        this@isMarkedNullableWithContext.isMarkedNullable()\n     }\n }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9590#discussion_r4496025389"
+    },
+    "label": "NEGATIVE",
+    "description": "The helper name isMarkedNullableWithContext makes its context-dependent nullability semantics explicit.",
+    "provenance": {
+        "workItemId": "pr-9590-f2334b60c0821342",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

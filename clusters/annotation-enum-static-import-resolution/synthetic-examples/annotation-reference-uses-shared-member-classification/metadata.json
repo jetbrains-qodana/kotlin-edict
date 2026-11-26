@@ -1,0 +1,6 @@
+{
+    "id": "annotation-reference-uses-shared-member-classification",
+    "fileName": "SharedReferenceClassification.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

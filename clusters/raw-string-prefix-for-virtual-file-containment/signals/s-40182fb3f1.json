@@ -1,0 +1,35 @@
+{
+    "id": "s-40182fb3f1",
+    "idempotencyKey": "pr-9284-f3f2616e62f7897e|0|POSITIVE|compiler/frontend.common.jvm/src/org/jetbrains/kotlin/jvm/environment/JvmClasspathRootId.kt|8652cc326d6479650eeaa307d465eca8f0972c75|38:39",
+    "fileRevision": {
+        "path": "compiler/frontend.common.jvm/src/org/jetbrains/kotlin/jvm/environment/JvmClasspathRootId.kt",
+        "revision": "8652cc326d6479650eeaa307d465eca8f0972c75",
+        "expectedRanges": [
+            {
+                "start": 38,
+                "end": 39
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9284,
+        "title": "Removing (most of) usages of GlobalSearchScope",
+        "discussionMessages": [
+            "Two questions:\n1. Is there a guarantee that `path` is an absolute, so `startsWith` would work correctly? E.g. I could imagine a situation like this:\n```\nroot: /a/b/\npath: /a/c/../b/some.txt\n```\n2. How reliably it would work with symlinks? They are usually getting forgotten, which leads to bug reports from users here and there. Probably it could be addressed in a separate PR, but it's something which we should care about (and probably test with involvement of QA).",
+            "I see there are some unit tests for symlinks, but I think we also need more integration tests with them.",
+            "There are no guarantees; this part of the code neither normalizes paths nor follows the symlink, and the search scopes was ignorant of both as well. So the new code changes nothing here.\r\nWe can dig into this direction at some point. I think it should be done at the \"entrance\", when we're creating VirtualFiles (to be replaced with Paths/Files).",
+            "IIRC previously the same check was performed using `VirtualFile` backed by `java.io.File`, so such situations were supported. The `String.startsWith` approach doesn't support it.",
+            "Could you at least create `File/Path` over `root` and `path` here and operate with them instead of strings?",
+            "No, the File implementation neither normalizes nor follows the symlinks automatically. So functionality is not changed.\nCreating File/Path in the same framework is too expensive with per-file filtering. So I come up (with junie, of course) with different filtering scheme. Please see the last commit. In addition, junie found some contrived scenario in which the old filtering may fail. See the \"CLI: Add regression coverage for shadowed HMPP dependencies\" commit with the repro. The new filtering fixes it."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/frontend.common.jvm/src/org/jetbrains/kotlin/jvm/environment/JvmClasspathRootId.kt\n+++ b/compiler/frontend.common.jvm/src/org/jetbrains/kotlin/jvm/environment/JvmClasspathRootId.kt\n@@ -27,28 +27,6 @@\n     }\n }\n \n+/** The [VirtualFile] must itself be a classpath root, not a file or directory nested under one. */\n fun VirtualFile.asJvmClasspathRootId(): JvmClasspathRootId =\n     JvmClasspathRootId(path.removeSuffix(JAR_SEPARATOR).trimEnd('/'))\n-\n-fun VirtualFile.isUnder(classpathRoot: JvmClasspathRootId): Boolean {\n-    val root = classpathRoot.id\n-    val path = path\n-    val archiveSeparator = path.indexOf(JAR_SEPARATOR)\n-    return when {\n-        archiveSeparator >= 0 -> archiveSeparator == root.length && path.startsWith(root)\n-        else -> path.length > root.length && path[root.length] == '/' && path.startsWith(root)\n-    }\n-}\n-\n-fun VirtualFile.isClasspathRootAtOrUnder(classpathRoot: JvmClasspathRootId): Boolean =\n-    asJvmClasspathRootId() == classpathRoot || isUnder(classpathRoot)\n-\n-fun JvmClasspath.containsFile(file: VirtualFile): Boolean = when (this) {\n-    is JvmClasspath.Roots -> roots.any(file::isUnder)\n-    is JvmClasspath.ProjectLibraries -> excludedRoots.none(file::isUnder)\n-}\n-\n-fun JvmClasspath.containsRoot(root: VirtualFile): Boolean = when (this) {\n-    is JvmClasspath.Roots -> roots.any(root::isClasspathRootAtOrUnder)\n-    is JvmClasspath.ProjectLibraries -> excludedRoots.none(root::isClasspathRootAtOrUnder)\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9284#discussion_r4490278641"
+    },
+    "label": "POSITIVE",
+    "description": "Classpath membership is filtered per file with raw string-prefix comparisons of virtual-file paths.",
+    "provenance": {
+        "workItemId": "pr-9284-f3f2616e62f7897e",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

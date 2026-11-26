@@ -1,0 +1,31 @@
+{
+    "id": "s-4db55666c3",
+    "idempotencyKey": "pr-9284-e230854184185d5c|0|POSITIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/CliVirtualFileFinderFactory.kt|95024dd59176401e50b6c73bf5e246eaafe45109|28:28",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/CliVirtualFileFinderFactory.kt",
+        "revision": "95024dd59176401e50b6c73bf5e246eaafe45109",
+        "expectedRanges": [
+            {
+                "start": 28,
+                "end": 28
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9284,
+        "title": "Removing (most of) usages of GlobalSearchScope",
+        "discussionMessages": [
+            "Please add link to KT-90203 to TODO in the header of this class.",
+            "added"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/CliVirtualFileFinderFactory.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/CliVirtualFileFinderFactory.kt\n@@ -25,7 +25,7 @@\n import org.jetbrains.kotlin.load.kotlin.VirtualFileFinderFactory\n import org.jetbrains.kotlin.util.PerformanceManager\n \n-// TODO: create different JvmDependenciesIndex instances for different sets of source roots to improve performance\n+// TODO(KT-90203): create different JvmDependenciesIndex instances for different sets of source roots to improve performance\n class CliVirtualFileFinderFactory(\n     val index: JvmDependenciesIndex,\n     val enableSearchInCtSym: Boolean,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9284#discussion_r4490399718"
+    },
+    "label": "POSITIVE",
+    "description": "The TODO does not link the tracked issue for splitting dependency indexes by source roots.",
+    "provenance": {
+        "workItemId": "pr-9284-e230854184185d5c",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

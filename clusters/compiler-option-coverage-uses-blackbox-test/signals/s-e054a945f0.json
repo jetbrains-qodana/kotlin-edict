@@ -1,0 +1,30 @@
+{
+    "id": "s-e054a945f0",
+    "idempotencyKey": "pr-9264-aec9ba4314742f17|0|POSITIVE|native/native.tests/tests/org/jetbrains/kotlin/konan/test/blackbox/CompilerOutputTest.kt|57aa2d7a8acd1e9c5c2addfe1c46282b359e0bb5|38:40",
+    "fileRevision": {
+        "path": "native/native.tests/tests/org/jetbrains/kotlin/konan/test/blackbox/CompilerOutputTest.kt",
+        "revision": "57aa2d7a8acd1e9c5c2addfe1c46282b359e0bb5",
+        "expectedRanges": [
+            {
+                "start": 38,
+                "end": 40
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9264,
+        "title": "[K/N] Fix inverted CMS escape analysis option warning",
+        "discussionMessages": [
+            "Could we make it a CLI test instead like https://github.com/JetBrains/kotlin/blob/master/native/native.tests/cli-tests/testData/cli/threadSanitizerPagedAllocator.args WDYT?"
+        ],
+        "diffPositiveToNegative": "--- a/native/native.tests/tests/org/jetbrains/kotlin/konan/test/blackbox/CompilerOutputTest.kt\n+++ b/native/native.tests/tests/org/jetbrains/kotlin/konan/test/blackbox/CompilerOutputTest.kt\n@@ -21,8 +20,6 @@\n import org.jetbrains.kotlin.konan.test.blackbox.support.compilation.TestCompilationResult.Companion.assertSuccess\n import org.jetbrains.kotlin.konan.test.blackbox.support.runner.TestRunChecks\n import org.jetbrains.kotlin.konan.test.blackbox.support.settings.CacheMode\n-import org.jetbrains.kotlin.konan.test.blackbox.support.settings.GCType\n-import org.jetbrains.kotlin.konan.test.blackbox.support.settings.OptimizationMode\n import org.jetbrains.kotlin.konan.test.blackbox.support.settings.Timeouts\n import org.jetbrains.kotlin.konan.test.klib.KlibCrossCompilationOutputTest.Companion.DEPRECATED_K1_LANGUAGE_VERSIONS_DIAGNOSTIC_REGEX\n import org.jetbrains.kotlin.test.TestDataAssertions\n@@ -34,30 +31,3 @@\n import kotlin.test.assertIs\n \n abstract class CompilerOutputTestBase : AbstractNativeSimpleTest() {\n-    // KT-90711\n-    @Test\n-    fun testEscapeAnalysisPropagateExiledToHeapObjectsTrueWithCms() =\n-        doTestEscapeAnalysisPropagateExiledToHeapObjectsWithCms(value = true, goldenFileName = \"empty.txt\")\n-\n-    // KT-90711\n-    @Test\n-    fun testEscapeAnalysisPropagateExiledToHeapObjectsFalseWithCms() =\n-        doTestEscapeAnalysisPropagateExiledToHeapObjectsWithCms(value = false, goldenFileName = \"cms_requires_propagation.txt\")\n-\n-    private fun doTestEscapeAnalysisPropagateExiledToHeapObjectsWithCms(value: Boolean, goldenFileName: String) {\n-        // Escape analysis reads this option only in optimized compilations.\n-        Assumptions.assumeTrue(testRunSettings.get<OptimizationMode>() == OptimizationMode.OPT)\n-        Assumptions.assumeTrue(testRunSettings.get<GCType>().gc == GC.CONCURRENT_MARK_AND_SWEEP)\n-        val rootDir = ForTestCompileRuntime.transformTestDataPath(\n-            \"native/native.tests/testData/compilerOutput/escapeAnalysisPropagateExiledToHeapObjects\"\n-        )\n-        val testCase = generateTestCaseWithSingleFile(\n-            rootDir.resolve(\"main.kt\"),\n-            freeCompilerArgs = TestCompilerArgs(\"-Xbinary=escapeAnalysisPropagateExiledToHeapObjects=$value\"),\n-            extras = TestCase.NoTestRunnerExtras(\"main\"),\n-            testKind = TestKind.STANDALONE_NO_TR,\n-        )\n-        val compilation = ExecutableCompilation(\n-            testRunSettings,\n-            freeCompilerArgs = testCase.freeCompilerArgs,\n-            sourceModules = testCase.modules,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9264#discussion_r4376349349"
+    },
+    "label": "POSITIVE",
+    "description": "Compiler-option coverage is implemented as a CompilerOutputTest JUnit method instead of CLI test data.",
+    "provenance": {
+        "workItemId": "pr-9264-aec9ba4314742f17",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

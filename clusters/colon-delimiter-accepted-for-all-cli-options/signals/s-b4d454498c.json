@@ -1,0 +1,31 @@
+{
+    "id": "s-b4d454498c",
+    "idempotencyKey": "pr-8297-5a8c3dad1c258f28|1|NEGATIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/parseCommandLineArguments.kt|f7655c91606b5b5ad50603f6e5a29d60fb9d3b75|269:273",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/parseCommandLineArguments.kt",
+        "revision": "f7655c91606b5b5ad50603f6e5a29d60fb9d3b75",
+        "expectedRanges": [
+            {
+                "start": 269,
+                "end": 273
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8297,
+        "title": "[CLI] Report argument parsing problems as CLI diagnostics",
+        "discussionMessages": [
+            "The ':' as a delimiter is supported only for `-XXLanguage` argument now. Why are you enabling it for all arguments?",
+            "Restored in https://github.com/JetBrains/kotlin/pull/8297/changes/42b4b65cf5837cbd973e7ebece4c98d9c8fbec8c"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/parseCommandLineArguments.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/parseCommandLineArguments.kt\n@@ -300,7 +266,11 @@\n         }\n \n         // TODO(KT-80348): should be replaced with just '=' when `-XXLanguage` would be removed\n-        val delimiterIndex = arg.indexOfFirst { it == ':' || it == '=' }\n+        val delimiter = when {\n+            arg.startsWith(\"-XXLanguage\") -> ':'\n+            else -> '='\n+        }\n+        val delimiterIndex = arg.indexOf(delimiter)\n \n         val key: String\n         val value: String? // `null` means no delimiter; empty means a delimiter with empty string afterwords\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8297#discussion_r4070626415"
+    },
+    "label": "NEGATIVE",
+    "description": "Command-line parsing accepts a colon delimiter only for -XXLanguage and uses an equals delimiter for other arguments.",
+    "provenance": {
+        "workItemId": "pr-8297-5a8c3dad1c258f28",
+        "analysisBatchId": "9c346bb514d39617c36909f0"
+    }
+}

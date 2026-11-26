@@ -1,0 +1,11 @@
+{
+    "id": "s-566e3b475d-public-import-directive-stub",
+    "fileName": "KotlinImportDirectiveStubImpl.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 16,
+            "end": 16
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "id": "static-star-foreach-skips-facade",
+    "fileName": "StaticStarForEachSkipsFacade.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 22,
+            "end": 22
+        }
+    ]
+}

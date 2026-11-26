@@ -1,0 +1,31 @@
+{
+    "id": "s-6c2b9c017a",
+    "idempotencyKey": "pr-9073-eb492cbef25c22c2|1|NEGATIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034|393:393",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034",
+        "expectedRanges": [
+            {
+                "start": 393,
+                "end": 393
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "Passing qualifier as null only makes sense for tests.\nMaybe we should call the callback explicitly here and make `resolveExternalReference` accepting not-nulls?",
+            "done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -250,3 +346,4 @@\n-            fieldName,\n-            resolutionContext.packageFqName,\n-        )\n+    private fun resolveExternalReference(classQualifier: String, qualifierClassId: ClassId?, fieldName: String): MemberResolutionResult? {\n+        val resolver = customExternalConstantResolver\n+        return if (resolver != null) {\n+            resolver.resolve(classQualifier, qualifierClassId, fieldName)?.let(MemberResolutionResult::Constant)\n@@ -272,5 +390,6 @@\n+            }\n+            resolveExternalReference(className.asString(), null, name)?.let { return it }\n         }\n-        return resolveExternalReference(null, null, fieldName)?.let(::FieldValue)\n+        return MemberResolutionResult.Unresolved(unresolvedImport)\n     }\n \n-    private fun findImportedFieldValue(className: FqName, fieldName: String): FieldValue? {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4403617616"
+    },
+    "label": "NEGATIVE",
+    "description": "Bare-name lookup returns an unresolved result after scopes and imports instead of calling the external resolver without a qualifier.",
+    "provenance": {
+        "workItemId": "pr-9073-eb492cbef25c22c2",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

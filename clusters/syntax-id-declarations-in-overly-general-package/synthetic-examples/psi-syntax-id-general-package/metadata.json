@@ -1,0 +1,11 @@
+{
+    "id": "psi-syntax-id-general-package",
+    "fileName": "PsiSyntaxIds.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 1,
+            "end": 1
+        }
+    ]
+}

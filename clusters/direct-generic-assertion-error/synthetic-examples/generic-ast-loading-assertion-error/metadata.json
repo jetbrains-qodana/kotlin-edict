@@ -1,0 +1,11 @@
+{
+    "id": "generic-ast-loading-assertion-error",
+    "fileName": "AstLoadingAssertion.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 9
+        }
+    ]
+}

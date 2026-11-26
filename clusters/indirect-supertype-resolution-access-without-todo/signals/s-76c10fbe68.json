@@ -1,0 +1,32 @@
+{
+    "id": "s-76c10fbe68",
+    "idempotencyKey": "pr-9370-e4e1ba433b078ece|0|NEGATIVE|plugins/plugin-sandbox/src/org/jetbrains/kotlin/plugin/sandbox/fir/generators/AdditionalMembersGenerator.kt|51b55f0fa093ebf140187db24ed125339a772b25|104:104",
+    "fileRevision": {
+        "path": "plugins/plugin-sandbox/src/org/jetbrains/kotlin/plugin/sandbox/fir/generators/AdditionalMembersGenerator.kt",
+        "revision": "51b55f0fa093ebf140187db24ed125339a772b25",
+        "expectedRanges": [
+            {
+                "start": 104,
+                "end": 104
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9370,
+        "title": "[FIR] Used classifier scope instead of member scope",
+        "discussionMessages": [
+            "/final",
+            "I think it would be more explicit to have something like `calculateSuperTypes()`, similar to what we have with `FirCallableSymbol#calculateReturnType`",
+            "What I really wanted to do was call `classSymbol.lazyResolveToPhase(FirResolvePhase.SUPER_TYPES)` directly but that wasn't failing in the test. We should be injecting a test-specific lazy resolver to validate this call, but that doesn't seem to be the case here. I'm still investigating. I'll write up a ticket and link it here at least."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/plugin-sandbox/src/org/jetbrains/kotlin/plugin/sandbox/fir/generators/AdditionalMembersGenerator.kt\n+++ b/plugins/plugin-sandbox/src/org/jetbrains/kotlin/plugin/sandbox/fir/generators/AdditionalMembersGenerator.kt\n@@ -101,6 +101,7 @@\n \n     override fun getCallableNamesForClass(classSymbol: FirClassSymbol<*>, context: MemberGenerationContext): Set<Name> {\n         // Validate 'getCallableNamesForClass()' is always called after SUPER_TYPES phase. (KT-84928)\n+        // TODO(KT-91019): call classSymbol.lazyResolveToPhase(FirResolvePhase.SUPER_TYPES) directly\n         classSymbol.resolvedSuperTypes\n \n         return when {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9370#discussion_r4418966163"
+    },
+    "label": "NEGATIVE",
+    "description": "The indirect supertype-resolution access is annotated with the intended direct lazy-resolution replacement.",
+    "provenance": {
+        "workItemId": "pr-9370-e4e1ba433b078ece",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

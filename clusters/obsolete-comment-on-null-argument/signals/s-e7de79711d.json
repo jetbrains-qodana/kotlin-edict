@@ -1,0 +1,30 @@
+{
+    "id": "s-e7de79711d",
+    "idempotencyKey": "pr-9023-7c13df683eda4b8a|0|POSITIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/CompilationServiceImpl.kt|123a74b707ab876cb64fbe749297a0044924c30d|318:318",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/CompilationServiceImpl.kt",
+        "revision": "123a74b707ab876cb64fbe749297a0044924c30d",
+        "expectedRanges": [
+            {
+                "start": 318,
+                "end": 318
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9023,
+        "title": "Typed Incremental Compilation Events Reporting",
+        "discussionMessages": [
+            "remove commit"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/CompilationServiceImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/CompilationServiceImpl.kt\n@@ -315,7 +315,7 @@\n                 loggerAdapter.kotlinLogger,\n                 compilationConfiguration.aggregatedIcConfiguration?.options?.rootProjectDir,\n                 DoNothingBuildMetricsReporter,\n-                null,   // It seems that this pipeline is deprecated (non-BTA), so reporting logic shouldn't be needed here\n+                null,\n             )\n         ).get()\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9023#discussion_r4376657937"
+    },
+    "label": "POSITIVE",
+    "description": "Attaches an obsolete explanatory comment to the null event-reporting argument.",
+    "provenance": {
+        "workItemId": "pr-9023-7c13df683eda4b8a",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

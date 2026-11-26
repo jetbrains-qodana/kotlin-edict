@@ -1,0 +1,11 @@
+{
+    "id": "incomplete-truth-table-with-qualified-assertions",
+    "fileName": "FullyQualifiedBooleanAssertions.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 5
+        }
+    ]
+}

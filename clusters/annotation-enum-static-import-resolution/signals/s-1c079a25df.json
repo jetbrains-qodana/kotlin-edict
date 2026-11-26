@@ -1,0 +1,25 @@
+{
+    "id": "s-1c079a25df",
+    "idempotencyKey": "annotation-enum-static-import-resolution|commit-4dc9a6c20e910975|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/resolution/JavaExternalConstResolver.kt|1aab13e754d768667d9920ca6dbcc5c88a47f042|47:47",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/resolution/JavaExternalConstResolver.kt",
+        "revision": "1aab13e754d768667d9920ca6dbcc5c88a47f042",
+        "expectedRanges": [
+            {
+                "start": 47,
+                "end": 47
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "4dc9a6c20e910975eda53cd70da69e0e59b3f351",
+        "url": "https://github.com/JetBrains/kotlin/commit/4dc9a6c20e910975eda53cd70da69e0e59b3f351"
+    },
+    "label": "POSITIVE",
+    "description": "Qualified external constant lookup accepted any top-level property with the same package and name, ignoring the requested facade class.",
+    "provenance": {
+        "workItemId": "commit-4dc9a6c20e910975"
+    },
+    "syntheticExampleId": "top-level-constant-lookup-ignores-facade"
+}

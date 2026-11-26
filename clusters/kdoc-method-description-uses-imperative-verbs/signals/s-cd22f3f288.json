@@ -1,0 +1,30 @@
+{
+    "id": "s-cd22f3f288",
+    "idempotencyKey": "pr-5268-74e68c877280b5ad|1|NEGATIVE|libraries/stdlib/src/kotlin/collections/SlidingWindow.kt|06e5feaae72b0d66837e039ad66b6642ad2b584a|168:168",
+    "fileRevision": {
+        "path": "libraries/stdlib/src/kotlin/collections/SlidingWindow.kt",
+        "revision": "06e5feaae72b0d66837e039ad66b6642ad2b584a",
+        "expectedRanges": [
+            {
+                "start": 168,
+                "end": 168
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 5268,
+        "title": "[stdlib] Fix grammatical errors in documentation in SlidingWindow.kt",
+        "discussionMessages": [
+            "Should it be \"Add**s** .. or fail**s** ..\"?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/stdlib/src/kotlin/collections/SlidingWindow.kt\n+++ b/libraries/stdlib/src/kotlin/collections/SlidingWindow.kt\n@@ -165,7 +165,7 @@\n     }\n \n     /**\n-     * Add [element] to the buffer or fail with [IllegalStateException] if no free space is available in the buffer.\n+     * Adds [element] to the buffer or fails with [IllegalStateException] if no free space is available in the buffer.\n      */\n     fun add(element: T) {\n         if (isFull()) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/5268#discussion_r1904728239"
+    },
+    "label": "NEGATIVE",
+    "description": "The add method's KDoc uses third-person singular verbs consistently.",
+    "provenance": {
+        "workItemId": "pr-5268-74e68c877280b5ad",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "id": "non-assertion-boolean-calls",
+    "fileName": "BooleanHelperCallsNotAssertions.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

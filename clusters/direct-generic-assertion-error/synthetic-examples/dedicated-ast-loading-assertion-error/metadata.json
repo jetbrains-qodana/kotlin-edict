@@ -1,0 +1,6 @@
+{
+    "id": "dedicated-ast-loading-assertion-error",
+    "fileName": "AstLoadingAssertion.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

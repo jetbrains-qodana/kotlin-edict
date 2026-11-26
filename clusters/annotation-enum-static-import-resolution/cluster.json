@@ -1,0 +1,31 @@
+{
+    "id": "annotation-enum-static-import-resolution",
+    "language": "Kotlin",
+    "status": "Generated",
+    "processedSignalIds": [
+        "s-01c982ea97",
+        "s-0ace2d4b1a",
+        "s-18b726e92d",
+        "s-1c079a25df",
+        "s-1f3e2b40f8",
+        "s-3d1fee494b",
+        "s-488922fa4d",
+        "s-4a38d84fca",
+        "s-67b7006084",
+        "s-73c961f763",
+        "s-7b44faaf70",
+        "s-86645857a0",
+        "s-9f2e7a6b45",
+        "s-a109fa714a",
+        "s-a4d2d3aa5e",
+        "s-aab0642f16",
+        "s-ccecb83d3d",
+        "s-d0c5ce36a7",
+        "s-d2a98bcfad",
+        "s-d71ec198aa",
+        "s-d774f18d36",
+        "s-dbc60b95f2",
+        "s-e3b45a4f73",
+        "s-eaba1cc11d"
+    ]
+}

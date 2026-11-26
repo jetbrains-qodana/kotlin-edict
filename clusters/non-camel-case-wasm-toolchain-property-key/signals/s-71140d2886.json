@@ -1,0 +1,33 @@
+{
+    "id": "s-71140d2886",
+    "idempotencyKey": "pr-8461-78620a4e11a799e7|2|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/PropertiesProvider.kt|841e0d51b4ed61e4ad0905fb4951c406658a4a12|915:915",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/PropertiesProvider.kt",
+        "revision": "841e0d51b4ed61e4ad0905fb4951c406658a4a12",
+        "expectedRanges": [
+            {
+                "start": 915,
+                "end": 915
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8461,
+        "title": "Wasm component model",
+        "discussionMessages": [
+            "Did these changes go through the design process? Please update the issue with the design doc. ",
+            "Using dot separated instead of camel-casing is unusual.\n\nSince `kotlin.js.nodeJsToolchainPreinstalledExecutablePath` already exists can the new properties also be camel cased?",
+            "Oh, it is recent changes :( (https://github.com/JetBrains/kotlin/commit/82e6c0849b4d6714c6bd22472fe732bd9ac75d51)\r\nI implemented property names before. I will adopt my names according to this rule",
+            "Done, thanks"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/PropertiesProvider.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/PropertiesProvider.kt\n@@ -911,15 +935,15 @@\n         val KOTLIN_JS_NODEJS_TOOLCHAIN_INSTALLATION_DIR = property(\"kotlin.js.nodeJsToolchainInstallationDir\")\n         val KOTLIN_JS_NODEJS_TOOLCHAIN_DOWNLOAD_URL = property(\"kotlin.js.nodeJsToolchainDownloadUrl\")\n         val KOTLIN_JS_NODEJS_TOOLCHAIN_PREINSTALLED_EXECUTABLE_PATH = property(\"kotlin.js.nodeJsToolchainPreinstalledExecutablePath\")\n-        val KOTLIN_WASM_WASIADAPTER_TOOLCHAIN = property(\"kotlin.wasm.wasiadapter.toolchain\")\n-        val KOTLIN_WASM_WASIADAPTER_TOOLCHAIN_DEFAULT_INSTALL_PATH = property(\"kotlin.wasm.wasiadapter.toolchain.default.install.path\")\n-        val KOTLIN_WASM_WASIADAPTER_TOOLCHAIN_DEFAULT_DOWNLOAD_URL = property(\"kotlin.wasm.wasiadapter.toolchain.default.download.url\")\n-        val KOTLIN_WASM_WASIADAPTER_TOOLCHAIN_LOCAL_PATH = property(\"kotlin.wasm.wasiadapter.toolchain.local.path\")\n-\n-        val KOTLIN_WASM_WASMTOOLS_TOOLCHAIN = property(\"kotlin.wasm.wasmtools.toolchain\")\n-        val KOTLIN_WASM_WASMTOOLS_TOOLCHAIN_DEFAULT_INSTALL_PATH = property(\"kotlin.wasm.wasmtools.toolchain.default.install.path\")\n-        val KOTLIN_WASM_WASMTOOLS_TOOLCHAIN_DEFAULT_DOWNLOAD_URL = property(\"kotlin.wasm.wasmtools.toolchain.default.download.url\")\n-        val KOTLIN_WASM_WASMTOOLS_TOOLCHAIN_LOCAL_PATH = property(\"kotlin.wasm.wasmtools.toolchain.local.path\")\n+        val KOTLIN_WASM_WASI_ADAPTER_TOOLCHAIN_MODE = property(\"kotlin.wasm.wasiAdapterToolchainMode\")\n+        val KOTLIN_WASM_WASI_ADAPTER_TOOLCHAIN_INSTALLATION_DIR = property(\"kotlin.wasm.wasiAdapterToolchainInstallationDir\")\n+        val KOTLIN_WASM_WASI_ADAPTER_TOOLCHAIN_DOWNLOAD_URL = property(\"kotlin.wasm.wasiAdapterToolchainDownloadUrl\")\n+        val KOTLIN_WASM_WASI_ADAPTER_TOOLCHAIN_PREINSTALLED_EXECUTABLE_PATH = property(\"kotlin.wasm.wasiAdapterToolchainPreinstalledExecutablePath\")\n+\n+        val KOTLIN_WASM_WASM_TOOLS_TOOLCHAIN_MODE = property(\"kotlin.wasm.wasmToolsToolchainMode\")\n+        val KOTLIN_WASM_WASM_TOOLS_TOOLCHAIN_INSTALLATION_DIR = property(\"kotlin.wasm.wasmToolsToolchainInstallationDir\")\n+        val KOTLIN_WASM_WASM_TOOLS_TOOLCHAIN_DOWNLOAD_URL = property(\"kotlin.wasm.wasmToolsToolchainDownloadUrl\")\n+        val KOTLIN_WASM_WASM_TOOLS_TOOLCHAIN_PREINSTALLED_EXECUTABLE_PATH = property(\"kotlin.wasm.wasmToolsToolchainPreinstalledExecutablePath\")\n         val KOTLIN_JS_IDE_DEBUG_SESSION_URL = property(\"kotlin.internal.js.ideDebugSessionUrl\")\n         val KOTLIN_BUILD_REPORT_SINGLE_FILE = property(\"kotlin.build.report.single_file\")\n         val KOTLIN_BUILD_REPORT_HTTP_URL = property(\"kotlin.build.report.http.url\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8461#discussion_r4405870822"
+    },
+    "label": "POSITIVE",
+    "description": "The WASI adapter installation directory uses a segmented default-install-path property name.",
+    "provenance": {
+        "workItemId": "pr-8461-78620a4e11a799e7",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

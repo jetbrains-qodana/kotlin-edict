@@ -1,0 +1,25 @@
+{
+    "id": "s-b3dbfec15c",
+    "idempotencyKey": "github:JetBrains/kotlin|public-visibility-on-internal-implementation-types|commit-8e9792a37346b2e|18|POSITIVE|compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/stubs/impl/Utils.kt|e168babbe1e3b98a3c93320a426d8e18cd09421e|16:16",
+    "fileRevision": {
+        "path": "compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/stubs/impl/Utils.kt",
+        "revision": "e168babbe1e3b98a3c93320a426d8e18cd09421e",
+        "expectedRanges": [
+            {
+                "start": 16,
+                "end": 16
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "8e9792a37346b2e18fe2eeb09904976048e2d3c0",
+        "url": "https://github.com/JetBrains/kotlin/commit/8e9792a37346b2e18fe2eeb09904976048e2d3c0"
+    },
+    "label": "POSITIVE",
+    "description": "Utils is publicly visible despite being a helper confined to the PSI stub implementation.",
+    "provenance": {
+        "workItemId": "commit-8e9792a37346b2e"
+    },
+    "syntheticExampleId": "public-psi-stub-utils"
+}

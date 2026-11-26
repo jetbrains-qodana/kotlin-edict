@@ -1,0 +1,32 @@
+{
+    "id": "s-06028e3db3",
+    "idempotencyKey": "pr-9045-2ad1b39cb9ec331d|0|POSITIVE|compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt|9fb069d0cfbbef62373f09cb76971623adf97497|343:343",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt",
+        "revision": "9fb069d0cfbbef62373f09cb76971623adf97497",
+        "expectedRanges": [
+            {
+                "start": 343,
+                "end": 343
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "What about compatibility? From what I understand, `optionsMap` does not hold all the options now.",
+            "contains has been deprecated and is not supposed to be used, it's actually not visible in the API at all for classes other than JVM arguments, and will be removed from that as well. All arguments that can be used for a given version have defaults",
+            "but... I can actually switch it to key.id in propertyAccessMap which makes more sense"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n@@ -340,6 +476,6 @@\n     message = \"This method is no longer useful when compiling with Kotlin compiler 2.3.20 and above, as the arguments instance now contains default values for all arguments.\",\n     level = DeprecationLevel.ERROR,\n   )\n-  override operator fun contains(key: JvmCompilerArguments.JvmCompilerArgument<*>): Boolean = key.id in optionsMap\n+  override operator fun contains(key: JvmCompilerArguments.JvmCompilerArgument<*>): Boolean = key.id in knownOptionIds\n \n   override fun deepCopy(): JvmCompilerArgumentsImpl = JvmCompilerArgumentsImpl(argumentValidationErrors = argumentValidationErrors.toSet(), restrictedArgViolations = restrictedArgViolations.toList(), argumentParseDiagnostics = argumentParseDiagnostics.copy()).also { newArgs -> newArgs.applyCompilerArguments(toCompilerArguments()) }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375577893"
+    },
+    "label": "POSITIVE",
+    "description": "The contains operator checks only explicitly stored options, omitting known options that have defaults.",
+    "provenance": {
+        "workItemId": "pr-9045-2ad1b39cb9ec331d",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

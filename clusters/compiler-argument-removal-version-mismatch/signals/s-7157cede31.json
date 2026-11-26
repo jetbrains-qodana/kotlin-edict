@@ -1,0 +1,31 @@
+{
+    "id": "s-7157cede31",
+    "idempotencyKey": "pr-8359-ba1353fc8f32e275|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-compat/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/compat/arguments/CommonCompilerArgumentsImpl.kt|7fb64889dba498c6134ad7a2fd2becf3dfa433ae|244:244",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-compat/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/compat/arguments/CommonCompilerArgumentsImpl.kt",
+        "revision": "7fb64889dba498c6134ad7a2fd2becf3dfa433ae",
+        "expectedRanges": [
+            {
+                "start": 244,
+                "end": 244
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8359,
+        "title": "Compiler: drop -Xuse-fir-lt compiler argument (KT-86283)",
+        "discussionMessages": [
+            "The problem with missing functionality in the `CollectAdditionalScriptSourcesExtension` is quite important imho, although your PR did not create it, of course. So we may decide that we need a followup instead.",
+            "The removed version is incorrect here"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-compat/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/compat/arguments/CommonCompilerArgumentsImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-compat/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/compat/arguments/CommonCompilerArgumentsImpl.kt\n@@ -241,7 +241,7 @@\n     try { if (X_UNRESTRICTED_BUILDER_INFERENCE in this) { arguments.setUsingReflection(\"unrestrictedBuilderInference\", get(X_UNRESTRICTED_BUILDER_INFERENCE))} } catch (e: NoSuchMethodError) { throw IllegalStateException(\"\"\"Compiler parameter not recognized: X_UNRESTRICTED_BUILDER_INFERENCE. Current compiler version is: $KC_VERSION, but the argument was removed in 2.5.0\"\"\").initCause(e) }\n     try { if (X_USE_FIR_EXPERIMENTAL_CHECKERS in this) { arguments.setUsingReflection(\"useFirExperimentalCheckers\", get(X_USE_FIR_EXPERIMENTAL_CHECKERS))} } catch (e: NoSuchMethodError) { throw IllegalStateException(\"\"\"Compiler parameter not recognized: X_USE_FIR_EXPERIMENTAL_CHECKERS. Current compiler version is: $KC_VERSION, but the argument was introduced in 2.1.0 and removed in 2.5.0\"\"\").initCause(e) }\n     if (X_USE_FIR_IC in this) { arguments.useFirIC = get(X_USE_FIR_IC)}\n-    try { if (X_USE_FIR_LT in this) { arguments.setUsingReflection(\"useFirLT\", get(X_USE_FIR_LT))} } catch (e: NoSuchMethodError) { throw IllegalStateException(\"\"\"Compiler parameter not recognized: X_USE_FIR_LT. Current compiler version is: $KC_VERSION, but the argument was removed in 2.5.0\"\"\").initCause(e) }\n+    try { if (X_USE_FIR_LT in this) { arguments.setUsingReflection(\"useFirLT\", get(X_USE_FIR_LT))} } catch (e: NoSuchMethodError) { throw IllegalStateException(\"\"\"Compiler parameter not recognized: X_USE_FIR_LT. Current compiler version is: $KC_VERSION, but the argument was removed in 2.5.20\"\"\").initCause(e) }\n     try { if (X_USE_K2 in this) { arguments.setUsingReflection(\"useK2\", get(X_USE_K2))} } catch (e: NoSuchMethodError) { throw IllegalStateException(\"\"\"Compiler parameter not recognized: X_USE_K2. Current compiler version is: $KC_VERSION, but the argument was removed in 2.2.0\"\"\").initCause(e) }\n     if (X_VERBOSE_PHASES in this) { arguments.verbosePhases = get(X_VERBOSE_PHASES).toTypedArray()}\n     try { if (X_VERIFY_IR in this) { arguments.verifyIr = get(X_VERIFY_IR)?.stringValue} } catch (e: NoSuchMethodError) { throw IllegalStateException(\"\"\"Compiler parameter not recognized: X_VERIFY_IR. Current compiler version is: $KC_VERSION, but the argument was introduced in 2.0.20\"\"\").initCause(e) }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8359#discussion_r4492772745"
+    },
+    "label": "NEGATIVE",
+    "description": "The compatibility error reports the argument's correct removal version, 2.5.20.",
+    "provenance": {
+        "workItemId": "pr-8359-ba1353fc8f32e275",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

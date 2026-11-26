@@ -1,0 +1,33 @@
+{
+    "id": "s-5f02ef3493",
+    "idempotencyKey": "pr-8945-7f06b81590244af6|0|POSITIVE|compiler/testData/ir/irText/fakeOverrides/charsequence/javaCharSequenceOverride.kt|e1cc171f803ac8c1e919ca1491061a95b9ad1329|89:91",
+    "fileRevision": {
+        "path": "compiler/testData/ir/irText/fakeOverrides/charsequence/javaCharSequenceOverride.kt",
+        "revision": "e1cc171f803ac8c1e919ca1491061a95b9ad1329",
+        "expectedRanges": [
+            {
+                "start": 89,
+                "end": 91
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8945,
+        "title": "Update all remaining tests that were running on JDK < 17",
+        "discussionMessages": [
+            "/final",
+            "Why did you have to add these methods? Please explain in the commit message. Also, doesn't `isEmpty` have a default implementation in `java.lang.CharSequence`?",
+            "> `MANY_INTERFACES_MEMBER_NOT_IMPLEMENTED: Class 'L' must override 'isEmpty' because it inherits multiple interface methods for it.`\r\n\r\nOne of them was not needed though. Is it really necessary to mention in commit message?",
+            "OK, probably it's fine now, thanks."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/ir/irText/fakeOverrides/charsequence/javaCharSequenceOverride.kt\n+++ b/compiler/testData/ir/irText/fakeOverrides/charsequence/javaCharSequenceOverride.kt\n@@ -86,9 +86,6 @@\n     override operator fun get(index: Number): Char {\n         return 'a'\n     }\n-    override fun isEmpty(): Boolean {\n-        return null!!\n-    }\n }\n \n class G : Java1(), KotlinInterface {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8945#discussion_r4269218539"
+    },
+    "label": "POSITIVE",
+    "description": "The class redundantly overrides isEmpty even though its inherited CharSequence default is sufficient.",
+    "provenance": {
+        "workItemId": "pr-8945-7f06b81590244af6",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

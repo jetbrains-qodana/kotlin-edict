@@ -1,0 +1,31 @@
+{
+    "id": "s-ccf9f1b490",
+    "idempotencyKey": "pr-9639-bd8ba0d8ad242d49|0|POSITIVE|plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/FirKaptAnalysisHandlerExtension.kt|96859fe88d7aecf12ca086c32c4259113ad5b1f1|81:81",
+    "fileRevision": {
+        "path": "plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/FirKaptAnalysisHandlerExtension.kt",
+        "revision": "96859fe88d7aecf12ca086c32c4259113ad5b1f1",
+        "expectedRanges": [
+            {
+                "start": 81,
+                "end": 81
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9639,
+        "title": "Introduce `FirSyntaxComponent` + light-tree parser mode by default",
+        "discussionMessages": [
+            "Add a YT issue for that",
+            "I've removed this line, see https://github.com/JetBrains/kotlin/pull/9639#discussion_r4516517649"
+        ],
+        "diffPositiveToNegative": "--- a/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/FirKaptAnalysisHandlerExtension.kt\n+++ b/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/FirKaptAnalysisHandlerExtension.kt\n@@ -78,7 +78,6 @@\n         if (options.mode.generateStubs) {\n             val updatedConfiguration = configuration.copy().apply {\n                 skipBodies = true\n-                parserMode = ParserMode.LightTree // TODO: replace with `require(parserMode.treeBased)` once KT-86283 is fixed.\n \n                 /*\n                  * Later the KAPT pipeline registers extensions once again, so the extensions storage\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9639#discussion_r4513352539"
+    },
+    "label": "POSITIVE",
+    "description": "Explicitly forcing LightTree mode leaves an unnecessary temporary parser-mode workaround in the KAPT stub-generation configuration.",
+    "provenance": {
+        "workItemId": "pr-9639-bd8ba0d8ad242d49",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

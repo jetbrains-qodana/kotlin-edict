@@ -1,0 +1,31 @@
+{
+    "id": "s-9df784ff8c",
+    "idempotencyKey": "pr-9783-89cdc049014dc748|0|POSITIVE|compiler/psi/psi-impl/testData/psi/const.kt|6f38ce3eda34c43411e176c6107eafa535bff225|6:9",
+    "fileRevision": {
+        "path": "compiler/psi/psi-impl/testData/psi/const.kt",
+        "revision": "6f38ce3eda34c43411e176c6107eafa535bff225",
+        "expectedRanges": [
+            {
+                "start": 6,
+                "end": 9
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9783,
+        "title": "KT-91241: [decompiler] Restore Boolean, Char, Byte and Short consts from fields",
+        "discussionMessages": [
+            "/final",
+            "`stubbedExpressions/propertyInitializers.kt` already declares `boolean`, `byte`, `short` and `char` consts, and its JVM golden files recorded `1` and `99` before the fix (the second commit updates them). The new declarations here go through the same `visitField` path; an object instead of a file facade makes no difference. I'd drop them and the regenerated `const.*` files (`.txt`, `.stubs.txt`, `.compiled.stubs.txt`, `.knm.compiled.stubs.txt`, `.decompiledText.txt`).\n\nThat also makes the test commit message's first sentence untrue: tests did read such constants, they just recorded the wrong value. The message could be:\n\n```\n[Tests] Cover Boolean, Char, Byte and Short consts from binaries\n\nThe stub-based FIR of a library `const val` of these types has an `Int`\ninitializer, so const expressions over Boolean and Char ones in a\ndependent module are reported as `CONST_VAL_WITH_NON_CONST_INITIALIZER`.\n```\n\nAlso note that only the stub-based mode reports them: `.standalone.fir.txt` has no diagnostics, since Standalone reads the class files directly."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/psi/psi-impl/testData/psi/const.kt\n+++ b/compiler/psi/psi-impl/testData/psi/const.kt\n@@ -2,9 +2,4 @@\n \n object Const {\n     const private val inObject = 1\n-\n-    const val boolean: Boolean = true\n-    const val char: Char = 'c'\n-    const val byte: Byte = -1\n-    const val short: Short = 2\n }\n\\ No newline at end of file\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9783#discussion_r4553603680"
+    },
+    "label": "POSITIVE",
+    "description": "These constant declarations duplicate existing Boolean, Char, Byte, and Short binary-field coverage without exercising a distinct decompiler path.",
+    "provenance": {
+        "workItemId": "pr-9783-89cdc049014dc748",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

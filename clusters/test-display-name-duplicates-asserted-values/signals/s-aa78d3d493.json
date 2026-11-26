@@ -1,0 +1,32 @@
+{
+    "id": "s-aa78d3d493",
+    "idempotencyKey": "pr-9597-0e86ecfe6c86fb98|4|POSITIVE|compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt|e1c7770a809a4c0c6e942b6ace44e76969723917|330:330",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt",
+        "revision": "e1c7770a809a4c0c6e942b6ace44e76969723917",
+        "expectedRanges": [
+            {
+                "start": 330,
+                "end": 330
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9597,
+        "title": "[BTA] Cover JsDtsGenerationOperation options and restructure tests",
+        "discussionMessages": [
+            "I think there's no need for such verbose commit message which just mostly rephrases what is done in the commit itself",
+            "Isn't it too verbose and duplicative?\n```suggestion\n    @DisplayName(\"configureFrom with typed arguments derives COMPILE_LONG_AS_BIG_INT from TARGET\")\n```\nI mean the actual value expectations may change, and there's no need to have them both in DisplayName and the assertions. Please consider this change and maybe apply to other display names too",
+            "Applied, and removed the expected values from the other display names as well: \"ES\", \"UMD\", \"ES2015 or newer\", \"on for ES2020, off for older\". Where a name described the default, it now says \"uses the default ...\"."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt\n@@ -307,6 +305,6 @@\n     }\n \n-    @DisplayName(\"configureFrom with typed arguments derives ES MODULE_KIND from TARGET ES2015 or newer\")\n+    @DisplayName(\"configureFrom with typed arguments derives MODULE_KIND from TARGET\")\n     @BtaVersionsOnlyCompilationTest\n     fun configureFromTypedArgumentsDerivesModuleKindFromTarget(kotlinToolchain: KotlinToolchains) {\n         kotlinToolchain.assumeJsDtsGenerationIsSupported()\n@@ -318,7 +316,7 @@\n         assertEquals(JsModuleKind.ES, fromEs2020Target[JsDtsGenerationOperation.MODULE_KIND])\n     }\n \n-    @DisplayName(\"configureFrom with typed arguments falls back to UMD MODULE_KIND when neither MODULE_KIND nor TARGET is set\")\n+    @DisplayName(\"configureFrom with typed arguments uses the default MODULE_KIND when neither MODULE_KIND nor TARGET is set\")\n     @BtaVersionsOnlyCompilationTest\n     fun configureFromTypedArgumentsFallsBackToUmdModuleKind(kotlinToolchain: KotlinToolchains) {\n         kotlinToolchain.assumeJsDtsGenerationIsSupported()\n@@ -327,7 +325,7 @@\n         assertEquals(JsModuleKind.UMD, fromNeither[JsDtsGenerationOperation.MODULE_KIND])\n     }\n \n-    @DisplayName(\"configureFrom with command-line arguments takes MODULE_KIND from -module-kind, otherwise derives ES from -target es2015 or newer, otherwise UMD\")\n+    @DisplayName(\"configureFrom with command-line arguments takes MODULE_KIND from -module-kind, otherwise derives it from -target\")\n     @BtaVersionsOnlyCompilationTest\n     fun configureFromCommandLineResolvesModuleKind(kotlinToolchain: KotlinToolchains) {\n         kotlinToolchain.assumeJsDtsGenerationIsSupported()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9597#discussion_r4524326398"
+    },
+    "label": "POSITIVE",
+    "description": "The command-line test display name duplicated exact module-kind outcomes already asserted by the test.",
+    "provenance": {
+        "workItemId": "pr-9597-0e86ecfe6c86fb98",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

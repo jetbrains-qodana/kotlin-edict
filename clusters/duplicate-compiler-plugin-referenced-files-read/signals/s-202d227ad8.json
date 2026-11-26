@@ -1,0 +1,30 @@
+{
+    "id": "s-202d227ad8",
+    "idempotencyKey": "pr-9023-8fa28e770eabde62|0|POSITIVE|compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalCompilerRunner.kt|123a74b707ab876cb64fbe749297a0044924c30d|557:561",
+    "fileRevision": {
+        "path": "compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalCompilerRunner.kt",
+        "revision": "123a74b707ab876cb64fbe749297a0044924c30d",
+        "expectedRanges": [
+            {
+                "start": 557,
+                "end": 561
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9023,
+        "title": "Typed Incremental Compilation Events Reporting",
+        "discussionMessages": [
+            "duplicate of getSourceFilesReferencedByPlugins call"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalCompilerRunner.kt\n+++ b/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalCompilerRunner.kt\n@@ -554,11 +562,12 @@\n         while (dirtySources.any() || runWithNoDirtyKotlinSources(caches)) {\n             val complementaryFiles = caches.platformCache.getComplementaryFilesRecursive(dirtySources)\n             dirtySources.addAll(complementaryFiles)\n+            val sourceFilesPreviouslyReferencedByPlugins = caches.compilerPluginFilesCache.getSourceFilesReferencedByPlugins()\n             reporter.reportMarkDirty(\n-                caches.compilerPluginFilesCache.getSourceFilesReferencedByPlugins(),\n+                sourceFilesPreviouslyReferencedByPlugins,\n                 ScopeExpansionReason.REFERENCED_BY_COMPILER_PLUGIN\n             )\n-            dirtySources.addAll(caches.compilerPluginFilesCache.getSourceFilesReferencedByPlugins())\n+            dirtySources.addAll(sourceFilesPreviouslyReferencedByPlugins)\n             val sourceFilesPreviouslyGeneratedByPlugins = caches.compilerPluginFilesCache.getSourceFilesGeneratedByPlugins()\n             reporter.reportMarkDirty(\n                 sourceFilesPreviouslyGeneratedByPlugins,\n@@ -568,6 +577,7 @@\n             caches.platformCache.markDirty(dirtySources)\n             caches.inputsCache.removeOutputForSourceFiles(dirtySources)\n             caches.compilerPluginFilesCache.removeOutputsGeneratedByPlugins()\n+            transaction.deleteEmptyOutputDirectories()\n \n             val lookupTracker = LookupTrackerImpl(lookupTrackerDelegate)\n             val expectActualTracker = ExpectActualTrackerImpl()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9023#discussion_r4376573546"
+    },
+    "label": "POSITIVE",
+    "description": "Fetches compiler-plugin-referenced source files twice in the same compilation iteration.",
+    "provenance": {
+        "workItemId": "pr-9023-8fa28e770eabde62",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

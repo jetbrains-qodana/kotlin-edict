@@ -1,0 +1,6 @@
+{
+    "id": "parser-mode-assignment-without-deprecation-suppression",
+    "fileName": "ParserModeAssignmentWithoutSuppression.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

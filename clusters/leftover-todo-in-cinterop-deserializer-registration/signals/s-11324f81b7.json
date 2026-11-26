@@ -1,0 +1,31 @@
+{
+    "id": "s-11324f81b7",
+    "idempotencyKey": "pr-9204-78ea8ad09df3c825|0|POSITIVE|kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolCommands.kt|ab12e3d42fe0843cf3da5dbc8c3098aef2f44eaf|190:190",
+    "fileRevision": {
+        "path": "kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolCommands.kt",
+        "revision": "ab12e3d42fe0843cf3da5dbc8c3098aef2f44eaf",
+        "expectedRanges": [
+            {
+                "start": 190,
+                "end": 190
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9204,
+        "title": "[KLIB Tool] Dump all IR declarations of C-interop libs in `dump-ir` command",
+        "discussionMessages": [
+            "Left over TODO",
+            "Thanks. Fixed"
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolCommands.kt\n+++ b/kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolCommands.kt\n@@ -184,14 +184,15 @@\n         }\n \n         val linker = KlibToolIrLinker(output, SymbolTable(KonanIdSignaturer(KonanManglerDesc), IrFactoryImpl))\n-        val irFragment = linker.deserializeFullModule(createFakeModuleDescriptor(args.library), args.library)\n+        val irFragment = linker.createAndRegisterModuleDeserializer(createFakeModuleDescriptor(args.library), args.library, DeserializationStrategy.ALL).moduleFragment\n \n         if (args.library.isCInteropLibrary()) {\n-            // TODO: add an explanation\n+            // Add an artificial module deserializer that emulates the part of the Kotlin standard library which is referenced\n+            // from annotations in C-interop libraries. For more details, see KlibToolIrLinker.EmulatedStandardLibraryModuleDeserializer.\n             linker.createAndRegisterModuleDeserializer(\n                     moduleDescriptor = createEmulatedStandardLibraryModuleDescriptor(),\n                     kotlinLibrary = null,\n-                    deserializationStrategy = { DeserializationStrategy.ON_DEMAND },\n+                    strategyResolver = DeserializationStrategy.ONLY_REFERENCED,\n             )\n         }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9204#discussion_r4350007432"
+    },
+    "label": "POSITIVE",
+    "description": "The C-interop deserializer registration contains a leftover TODO instead of explaining why the emulated standard-library module is needed.",
+    "provenance": {
+        "workItemId": "pr-9204-78ea8ad09df3c825",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

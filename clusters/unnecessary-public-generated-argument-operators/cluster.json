@@ -1,0 +1,5 @@
+{
+    "id": "unnecessary-public-generated-argument-operators",
+    "language": "Kotlin",
+    "status": "Pending"
+}

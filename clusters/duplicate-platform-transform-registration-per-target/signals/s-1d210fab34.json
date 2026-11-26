@@ -1,0 +1,31 @@
+{
+    "id": "s-1d210fab34",
+    "idempotencyKey": "pr-8818-298dbd5f596bdcc1|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt|397beb3e84d6df8fe5fadc507c82495fe7959581|106:107",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt",
+        "revision": "397beb3e84d6df8fe5fadc507c82495fe7959581",
+        "expectedRanges": [
+            {
+                "start": 106,
+                "end": 107
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "`registerKlibToNpmDependencyReportTransform` runs once per target, but the `from`/`to` attributes depend only on the platform.\n\n`js(\"browser\")` and `js(\"node\")` register two identical transforms.\n\nCan the transform be registered once per project and platform?\n",
+            "Done. It's registered once per project and platform now, the same way `registerOnceDiscoverScriptExtensionsTransform` does. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n@@ -103,8 +106,2 @@\n }\n \n-/** Covers Maven and `files(...)` klibs, which come without a report. */\n-internal fun Project.registerKlibToNpmDependencyReportTransform(target: KotlinJsIrTarget, platform: HasPlatformDisambiguator) {\n-    dependencies.registerTransform(KlibToNpmDependencyReportTransform::class.java) { transform ->\n-        transform.from.attribute(ARTIFACT_TYPE_ATTRIBUTE, KLIB_TYPE)\n-        transform.from.attribute(Usage.USAGE_ATTRIBUTE, KotlinUsages.consumerRuntimeUsage(target))\n-        transform.to.attribute(ARTIFACT_TYPE_ATTRIBUTE, NPM_DEPENDENCY_REPORT_ARTIFACT_TYPE)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4473448713"
+    },
+    "label": "POSITIVE",
+    "description": "Each target call directly registers the platform-level transform, so multiple JS targets install duplicates.",
+    "provenance": {
+        "workItemId": "pr-8818-298dbd5f596bdcc1",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "use-site-builder-default-omits-runtime-explanation",
+    "fileName": "UseSiteBuilderDefault.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 11
+        }
+    ]
+}

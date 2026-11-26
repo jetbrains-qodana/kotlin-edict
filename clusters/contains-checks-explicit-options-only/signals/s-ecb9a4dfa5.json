@@ -1,0 +1,32 @@
+{
+    "id": "s-ecb9a4dfa5",
+    "idempotencyKey": "pr-9045-2ad1b39cb9ec331d|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt|dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36|479:479",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt",
+        "revision": "dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36",
+        "expectedRanges": [
+            {
+                "start": 479,
+                "end": 479
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "What about compatibility? From what I understand, `optionsMap` does not hold all the options now.",
+            "contains has been deprecated and is not supposed to be used, it's actually not visible in the API at all for classes other than JVM arguments, and will be removed from that as well. All arguments that can be used for a given version have defaults",
+            "but... I can actually switch it to key.id in propertyAccessMap which makes more sense"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n@@ -337,10 +456,27 @@\n+      \"INCLUDE_RUNTIME\" -> includeRuntime = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"JAVA_PARAMETERS\" -> javaParameters = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"JDK_HOME\" -> jdkHome = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"JVM_DEFAULT\" -> jvmDefaultStable = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"JVM_TARGET\" -> jvmTarget = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"MODULE_NAME\" -> moduleName = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"NO_JDK\" -> noJdk = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"NO_REFLECT\" -> noReflect = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"NO_STDLIB\" -> noStdlib = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"SCRIPT_TEMPLATES\" -> scriptTemplates = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_PROFILE\" -> profile = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_NULLABILITY_ANNOTATIONS\" -> nullabilityAnnotations = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_JSR305\" -> jsr305 = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      else -> {\n+              optionsMap[key.id] = JvmCompilerArgumentValueAdapter.toImpl(value)\n+          }\n+    }\n   }\n \n   @Deprecated(\n     message = \"This method is no longer useful when compiling with Kotlin compiler 2.3.20 and above, as the arguments instance now contains default values for all arguments.\",\n     level = DeprecationLevel.ERROR,\n   )\n-  override operator fun contains(key: JvmCompilerArguments.JvmCompilerArgument<*>): Boolean = key.id in optionsMap\n+  override operator fun contains(key: JvmCompilerArguments.JvmCompilerArgument<*>): Boolean = key.id in knownOptionIds\n \n   override fun deepCopy(): JvmCompilerArgumentsImpl = JvmCompilerArgumentsImpl(argumentValidationErrors = argumentValidationErrors.toSet(), restrictedArgViolations = restrictedArgViolations.toList(), argumentParseDiagnostics = argumentParseDiagnostics.copy()).also { newArgs -> newArgs.applyCompilerArguments(toCompilerArguments()) }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375577893"
+    },
+    "label": "NEGATIVE",
+    "description": "The contains operator checks the complete known option IDs rather than only explicitly stored values.",
+    "provenance": {
+        "workItemId": "pr-9045-2ad1b39cb9ec331d",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

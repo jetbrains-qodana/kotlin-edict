@@ -1,0 +1,6 @@
+{
+    "id": "internal-contract-stub-serialization-visitor",
+    "fileName": "KotlinContractEffectType.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

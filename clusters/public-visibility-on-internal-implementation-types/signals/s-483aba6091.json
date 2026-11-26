@@ -1,0 +1,31 @@
+{
+    "id": "s-483aba6091",
+    "idempotencyKey": "pr-9045-d5b29f17bedd45a8|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/arguments/NullabilityAnnotationsRelated.kt|dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36|35:35",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/arguments/NullabilityAnnotationsRelated.kt",
+        "revision": "dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36",
+        "expectedRanges": [
+            {
+                "start": 35,
+                "end": 35
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "internal?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/arguments/NullabilityAnnotationsRelated.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/arguments/NullabilityAnnotationsRelated.kt\n@@ -30,12 +31,13 @@\n         NullabilityAnnotationImpl(parts[0].removePrefix(\"@\"), mode)\n     }\n \n-public class NullabilityAnnotationImpl(\n-    public val fqName: String,\n-    public val mode: Mode,\n+@Serializable\n+internal class NullabilityAnnotationImpl(\n+    val fqName: String,\n+    val mode: Mode,\n ) {\n \n-    public val annotationFqName: String = \"@$fqName\"\n+    val annotationFqName: String = \"@$fqName\"\n \n     override fun equals(other: Any?): Boolean {\n         if (this === other) return true\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375372379"
+    },
+    "label": "NEGATIVE",
+    "description": "NullabilityAnnotationImpl uses internal visibility for the implementation-only type.",
+    "provenance": {
+        "workItemId": "pr-9045-d5b29f17bedd45a8",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    },
+    "syntheticExampleId": "internal-nullability-annotation-impl"
+}

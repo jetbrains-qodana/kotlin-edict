@@ -1,0 +1,30 @@
+{
+    "id": "s-6f46ed323e",
+    "idempotencyKey": "pr-9004-30e7eb6abae679ac|1|NEGATIVE|compiler/testData/diagnostics/tests/typeParameters/implicitNothingInReturnPosition.kt|49720f30761d7fae37aa5d6860433534e5798ab9|51:51",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/typeParameters/implicitNothingInReturnPosition.kt",
+        "revision": "49720f30761d7fae37aa5d6860433534e5798ab9",
+        "expectedRanges": [
+            {
+                "start": 51,
+                "end": 51
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "NB: a regression here. Previously `decodeIn()` would return `Nothing`, leaving the subsequent code unreachable, but now it's likely some captured type"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/tests/typeParameters/implicitNothingInReturnPosition.kt\n+++ b/compiler/testData/diagnostics/tests/typeParameters/implicitNothingInReturnPosition.kt\n@@ -48,11 +48,11 @@\n \n fun <T> Any.decodeOut3(typeFrom: Context<out T>): T {\n     val x = this.decodeIn(typeFrom)\n-<!NO_RETURN_IN_FUNCTION_WITH_BLOCK_BODY!>}<!>\n+}\n \n fun <T> Any.decodeOut4(typeFrom: Context<out T>): T {\n     val x: Any = this.decodeIn(typeFrom)\n-<!NO_RETURN_IN_FUNCTION_WITH_BLOCK_BODY!>}<!>\n+}\n \n class TrieNode<out E> {\n     companion object {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4281870197"
+    },
+    "label": "NEGATIVE",
+    "description": "The block needs no return after decodeIn is inferred as Nothing and makes the following path unreachable.",
+    "provenance": {
+        "workItemId": "pr-9004-30e7eb6abae679ac",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

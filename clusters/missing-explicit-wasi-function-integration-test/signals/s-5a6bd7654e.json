@@ -1,0 +1,34 @@
+{
+    "id": "s-5a6bd7654e",
+    "idempotencyKey": "pr-8461-abf334e9527accfd|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinWasmWasiGradlePluginIT.kt|973202e92a74080534aea5bf6eb54192b4cc790a|634:638",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinWasmWasiGradlePluginIT.kt",
+        "revision": "973202e92a74080534aea5bf6eb54192b4cc790a",
+        "expectedRanges": [
+            {
+                "start": 634,
+                "end": 638
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8461,
+        "title": "Wasm component model",
+        "discussionMessages": [
+            "LGTM modulo nits/follow-ups, I'll test it locally as well and will approve afterwards :)",
+            "I think it would be good to have a test that explicitly imports a single WASI 0.2 function, to see that that also works correctly. If we want that, we should pick a function with few or simple parameters/return values, so that we don't have to do much canonical ABI translation stuff by hand.\n\nI wouldn't say this is blocker for this though, maybe just a follow-up issue.",
+            "[KT-89745](https://youtrack.jetbrains.com/issue/KT-89745)",
+            "Done thanks!",
+            "Perfect, thank you!"
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinWasmWasiGradlePluginIT.kt\n@@ -0,0 +611,51 @@\n+    fun wasiWasmtimeWithExplicitlyImportedWasiFunction(gradleVersion: GradleVersion) {\n+        project(\"wasm-wasmtime-test\", gradleVersion) {\n+            val appWit = projectPath.resolve(\"wit\")\n+            appWit.createDirectories()\n+            appWit.resolve(\"app.wit\").writeText(\n+                \"\"\"\n+                package my:app;\n+\n+                world app-world {\n+                    import wasi:clocks/monotonic-clock@$WASI_PACKAGES_VERSION;\n+                }\n+                \"\"\".trimIndent()\n+            )\n+            appWit.addMonotonicClockWitDependency()\n+\n+            projectPath.resolve(\"src/wasmWasiMain/kotlin/foo.kt\").writeText(\n+                \"\"\"\n+                package my.pack.name\n+\n+                import kotlin.wasm.ExperimentalWasmInterop\n+                import kotlin.wasm.WasmImport\n+\n+                @OptIn(ExperimentalWasmInterop::class)\n+                @WasmImport(\"wasi:clocks/monotonic-clock@$WASI_PACKAGES_VERSION\", \"now\")\n+                private external fun monotonicNow(): Long\n+\n+                fun main() {\n+                    println(\"Monotonic clock is \" + if (monotonicNow() <= monotonicNow()) \"monotonic\" else \"broken\")\n+                }\n+                \"\"\".trimIndent()\n+            )\n+\n+            build(\":wasmWasiWasmtimeProductionRun\") {\n+                assertTasksExecuted(\n+                    \":compileProductionExecutableKotlinWasmWasiComponentize\",\n+                    \":wasmWasiWasmtimeProductionRun\"\n+                )\n+                assertOutputContains(\"Monotonic clock is monotonic\")\n+\n+                val componentFile = \"build/compileSync/wasmWasi/main/productionExecutable/component/wasm-wasmtime-test.wasm\"\n+                assertFileInProjectExists(componentFile)\n+\n+                val embeddedModule = assertComponentEmbed(\n+                    witProject = appWit,\n+                    inputModule = projectPath\n+                        .resolve(\"build/compileSync/wasmWasi/main/productionExecutable/optimized/wasm-wasmtime-test.wasm\")\n+                        .loggedPathString()\n+                )\n+\n+                assertComponentNew(\n+                    inputModule = embeddedModule,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8461#discussion_r4121443160"
+    },
+    "label": "NEGATIVE",
+    "description": "The integration test explicitly imports and invokes a simple WASI 0.2 clock function under Wasmtime.",
+    "provenance": {
+        "workItemId": "pr-8461-abf334e9527accfd",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

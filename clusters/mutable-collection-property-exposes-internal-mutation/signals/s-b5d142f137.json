@@ -1,0 +1,30 @@
+{
+    "id": "s-b5d142f137",
+    "idempotencyKey": "pr-9694-b81f299ca6eb736f|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/shortening/ElementsToShortenCollector.kt|0af51913590f6729df6f3208499b07dd66efd5ee|65:66",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/shortening/ElementsToShortenCollector.kt",
+        "revision": "0af51913590f6729df6f3208499b07dd66efd5ee",
+        "expectedRanges": [
+            {
+                "start": 65,
+                "end": 66
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9694,
+        "title": "[Analysis API] KTIJ-33945 Reference shortener computes the range of each collected qualifier once",
+        "discussionMessages": [
+            "Not directly related to your changes, but the explicit backing field feature can be used on mutable collections to hide the mutable part from the outside\n```kotlin\nval qualifiersToShorten: Set<ShortenQualifier>\n        field = LinkedHashSet()\n```"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/shortening/ElementsToShortenCollector.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/shortening/ElementsToShortenCollector.kt\n@@ -62,8 +62,10 @@\n     private val callableShortenStrategy: (FirCallableSymbol<*>) -> ShortenStrategy,\n     private val resolutionFacade: LLResolutionFacade,\n ) {\n-    val typesToShorten: MutableSet<ShortenType> = LinkedHashSet()\n-    val qualifiersToShorten: MutableSet<ShortenQualifier> = LinkedHashSet()\n+    val typesToShorten: Set<ShortenType>\n+        field = LinkedHashSet<ShortenType>()\n+    val qualifiersToShorten: Set<ShortenQualifier>\n+        field = LinkedHashSet<ShortenQualifier>()\n     val labelsToShorten: MutableList<ShortenThisLabel> = mutableListOf()\n \n     private val contextSensitiveResolutionIsEnabled: Boolean\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9694#discussion_r4549732476"
+    },
+    "label": "POSITIVE",
+    "description": "Public collection properties expose MutableSet and allow callers to mutate the collector's internal sets.",
+    "provenance": {
+        "workItemId": "pr-9694-b81f299ca6eb736f",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

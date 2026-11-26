@@ -1,0 +1,12 @@
+{
+    "id": "shared-package-json-nested-fingerprint",
+    "fileName": "KotlinSharedPackageJsonTask.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 17,
+            "end": 17
+        }
+    ],
+    "contextPath": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSetupSharedNpmProjectTask.kt"
+}

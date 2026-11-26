@@ -1,0 +1,6 @@
+{
+    "id": "local-function-body-not-executed",
+    "fileName": "LocalFunctionBodyNotExecuted.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

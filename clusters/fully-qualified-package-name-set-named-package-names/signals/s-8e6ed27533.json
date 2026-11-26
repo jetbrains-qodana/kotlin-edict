@@ -1,0 +1,30 @@
+{
+    "id": "s-8e6ed27533",
+    "idempotencyKey": "pr-7989-bf0a848c1ad87bb8|0|POSITIVE|libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt|6b98aec740c88939a1ce707b19fbb319437f99a9|102:102",
+    "fileRevision": {
+        "path": "libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt",
+        "revision": "6b98aec740c88939a1ce707b19fbb319437f99a9",
+        "expectedRanges": [
+            {
+                "start": 102,
+                "end": 102
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 7989,
+        "title": "[Klib] Deprecate reading `KlibModuleMetadata.name`",
+        "discussionMessages": [
+            "I would better name it `packageFqNames` to reduce the level of disambiguation."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt\n+++ b/libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt\n@@ -88,7 +88,7 @@\n      * Serialized representation of module metadata.\n      */\n     class SerializedKlibMetadata(\n-        val header: ByteArray,\n+        val header: ByteArray?,\n         val fragments: List<List<ByteArray>>,\n         val fragmentNames: List<String>,\n         val metadataVersion: KlibMetadataVersion,\n@@ -98,8 +98,8 @@\n      * Specifies access to library's metadata.\n      */\n     interface MetadataLibraryProvider {\n-        val moduleHeaderData: ByteArray\n-        val packageNames: Set<String>\n+        val moduleHeaderData: ByteArray?\n+        val packageFqNames: Set<String>\n         val metadataVersion: KlibMetadataVersion\n         fun packageMetadataParts(fqName: String): Set<String>\n         fun packageMetadata(fqName: String, partName: String): ByteArray\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/7989#discussion_r4388297517"
+    },
+    "label": "POSITIVE",
+    "description": "The metadata provider names its set of fully qualified package names ambiguously as packageNames.",
+    "provenance": {
+        "workItemId": "pr-7989-bf0a848c1ad87bb8",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

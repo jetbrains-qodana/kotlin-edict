@@ -1,0 +1,11 @@
+{
+    "id": "internal-index-operator-used-in-file",
+    "fileName": "InternalIndexOperatorUsedInFile.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-7f0c484f11",
+    "idempotencyKey": "pr-9286-0649e268db491c50|0|NEGATIVE|compiler/testData/diagnostics/tests/extraCheckers/CanBeVal/localPropertyWithinLambda.kt|9183a283124430022d5ed92c5bb66cc1c54670c3|119:124",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/extraCheckers/CanBeVal/localPropertyWithinLambda.kt",
+        "revision": "9183a283124430022d5ed92c5bb66cc1c54670c3",
+        "expectedRanges": [
+            {
+                "start": 119,
+                "end": 124
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9286,
+        "title": "[FIR] Make sure elements are actual subgraphs when collecting properties",
+        "discussionMessages": [
+            "Is it also reproducible with companion block property? I'd add a test, probably",
+            "Yes, also reproduced for companion block properties. Test added."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/tests/extraCheckers/CanBeVal/localPropertyWithinLambda.kt\n+++ b/compiler/testData/diagnostics/tests/extraCheckers/CanBeVal/localPropertyWithinLambda.kt\n@@ -95,7 +96,7 @@\n \n         init {\n             invokeLater {\n-                <!CAN_BE_VAL!>var<!> x = 0\n+                var x = 0\n                 ++x\n             }\n         }\n@@ -103,17 +104,24 @@\n \n     companion object {\n         val lambda = {\n-            <!CAN_BE_VAL_DELAYED_INITIALIZATION!>var<!> x = 0\n+            var x = 0\n             ++x\n         }\n \n         init {\n             invokeLater {\n-                <!CAN_BE_VAL_DELAYED_INITIALIZATION!>var<!> x = 0\n+                var x = 0\n                 ++x\n             }\n         }\n     }\n+\n+    companion {\n+        val lambda2 = {\n+            var x = 0\n+            ++x\n+        }\n+    }\n }\n \n /* GENERATED_FIR_TAGS: assignment, classDeclaration, functionDeclaration, incrementDecrementExpression, integerLiteral,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9286#discussion_r4410117716"
+    },
+    "label": "NEGATIVE",
+    "description": "Companion-block properties should be covered when testing captured locals that must remain mutable.",
+    "provenance": {
+        "workItemId": "pr-9286-0649e268db491c50",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

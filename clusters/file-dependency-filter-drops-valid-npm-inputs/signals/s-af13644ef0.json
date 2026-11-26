@@ -1,0 +1,31 @@
+{
+    "id": "s-af13644ef0",
+    "idempotencyKey": "pr-8818-d79d3e32b05acc6b|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt|1745daf54ea86c283dc94111570e276fc775a306|122:122",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt",
+        "revision": "1745daf54ea86c283dc94111570e276fc775a306",
+        "expectedRanges": [
+            {
+                "start": 122,
+                "end": 122
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "Please add a test `implementation(files(\"foo-js.klib\"))` is not dropped. Maybe it's possible with a functional test?",
+            "Good catch, filter dropped `files(...)` klibs too. Now it drops only file dependencies that are not all klibs."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n@@ -94,8 +99,43 @@\n+    report: Provider<RegularFile>,\n+) {\n+    val runtimeElements = configurations.getByName(target.runtimeElementsConfigurationName)\n+    runtimeElements.outgoing.variants.create(target.npmRuntimeDependenciesVariantName) { variant ->\n+        variant.attributes.attribute(Usage.USAGE_ATTRIBUTE, usageByName(platform.npmRuntimeDependenciesUsageName))\n+        variant.registerArtifact(report, type = NPM_DEPENDENCY_REPORT_ARTIFACT_TYPE)\n+    }\n+}\n+\n+internal fun Project.registerOncePackageJsonToNpmDependencyReportTransform(target: KotlinJsIrTarget, platform: HasPlatformDisambiguator) {\n+    val registeredKey = \"PackageJsonToNpmDependencyReportTransform.${platform.platformName}\"\n+    if (!extensions.extraProperties.has(registeredKey)) {\n+        registerPackageJsonToNpmDependencyReportTransform(target, platform)\n+        extensions.extraProperties[registeredKey] = true\n+    }\n+}\n+\n+/** Covers Maven klibs and `files(...)` klibs, unpacked klibs and `package.json` files, which come without a report. */\n+private fun Project.registerPackageJsonToNpmDependencyReportTransform(target: KotlinJsIrTarget, platform: HasPlatformDisambiguator) {\n+    val fileDependencyUsage = usageByName(FILE_DEPENDENCY_USAGE)\n+    // KMP root variants have no artifactType, so they would match all three transforms.\n+    // Fake usage keeps them off the file transforms: `files(...)` deps have no usage, so still match.\n+    val sources = listOf(\n+        KLIB_TYPE to KotlinUsages.consumerRuntimeUsage(target),\n+        DIRECTORY_TYPE to fileDependencyUsage,\n+        JSON_TYPE to fileDependencyUsage,\n+    )\n+    for ((fromArtifactType, fromUsage) in sources) {\n+        dependencies.registerTransform(PackageJsonToNpmDependencyReportTransform::class.java) { transform ->\n+            transform.from.attribute(ARTIFACT_TYPE_ATTRIBUTE, fromArtifactType)\n+            transform.from.attribute(Usage.USAGE_ATTRIBUTE, fromUsage)\n+            transform.to.attribute(ARTIFACT_TYPE_ATTRIBUTE, NPM_DEPENDENCY_REPORT_ARTIFACT_TYPE)\n+            transform.to.attribute(Usage.USAGE_ATTRIBUTE, usageByName(platform.npmRuntimeDependenciesUsageName))\n+            transform.parameters.target.set(platform.platformName)\n+        }\n     }\n+}\n \n-internal fun Project.createPackageJsonsFromDependenciesResolver(compilation: KotlinJsIrCompilation): Configuration {\n-    val runtimeDependencies = declaredRuntimeDependencies(compilation)\n-    return configurations.createResolvable(compilation.npmSharedPackageJsonFromDependenciesResolverConfigurationName) {\n+internal fun Project.createNpmRuntimeDependenciesResolver(compilation: KotlinJsIrCompilation): Configuration =\n+    configurations.createResolvable(compilation.npmRuntimeDependenciesResolverConfigurationName) {\n         setInvisibleIfSupported()\n         description = \"Resolves the runtime dependencies of $compilation to collect their npm dependencies.\"\n         usesPlatformOf(compilation.target)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4400895581"
+    },
+    "label": "NEGATIVE",
+    "description": "KLIB artifacts are registered as report-transform sources, preserving files(...) KLIB dependencies.",
+    "provenance": {
+        "workItemId": "pr-8818-d79d3e32b05acc6b",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

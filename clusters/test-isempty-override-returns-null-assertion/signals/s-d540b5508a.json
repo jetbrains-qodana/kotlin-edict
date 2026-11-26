@@ -1,0 +1,37 @@
+{
+    "id": "s-d540b5508a",
+    "idempotencyKey": "pr-8945-58f801ae68f13b4c|2|NEGATIVE|compiler/testData/ir/irText/fakeOverrides/charsequence/javaCharSequenceOverride.kt|9c5a0d953f67e9ad649b8697a22ac615007ecf57|141:141,153:153",
+    "fileRevision": {
+        "path": "compiler/testData/ir/irText/fakeOverrides/charsequence/javaCharSequenceOverride.kt",
+        "revision": "9c5a0d953f67e9ad649b8697a22ac615007ecf57",
+        "expectedRanges": [
+            {
+                "start": 141,
+                "end": 141
+            },
+            {
+                "start": 153,
+                "end": 153
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8945,
+        "title": "Update all remaining tests that were running on JDK < 17",
+        "discussionMessages": [
+            "/final",
+            "Nit: honestly I'd prefer `return false` as the default implementation of this function among all FIR2IR tests.",
+            "(in case it's needed at all. See https://github.com/JetBrains/kotlin/pull/8945#discussion_r4269218539)",
+            "Done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/ir/irText/fakeOverrides/charsequence/javaCharSequenceOverride.kt\n+++ b/compiler/testData/ir/irText/fakeOverrides/charsequence/javaCharSequenceOverride.kt\n@@ -141,7 +138,7 @@\n         return null!!\n     }\n     override fun isEmpty(): Boolean {\n-        return null!!\n+        return false\n     }\n }\n \n@@ -153,7 +150,7 @@\n         return null!!\n     }\n     override fun isEmpty(): Boolean {\n-        return null!!\n+        return false\n     }\n }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8945#discussion_r4269460050"
+    },
+    "label": "NEGATIVE",
+    "description": "Required isEmpty test overrides use false as their concrete default result.",
+    "provenance": {
+        "workItemId": "pr-8945-58f801ae68f13b4c",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

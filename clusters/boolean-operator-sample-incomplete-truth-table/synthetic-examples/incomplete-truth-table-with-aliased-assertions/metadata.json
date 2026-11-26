@@ -1,0 +1,11 @@
+{
+    "id": "incomplete-truth-table-with-aliased-assertions",
+    "fileName": "AliasedBooleanAssertions.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 8
+        }
+    ]
+}

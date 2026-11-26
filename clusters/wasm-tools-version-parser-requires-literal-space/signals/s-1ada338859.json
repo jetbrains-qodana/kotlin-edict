@@ -1,0 +1,32 @@
+{
+    "id": "s-1ada338859",
+    "idempotencyKey": "pr-9546-f112c078f92ce19e|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/wasmtools/toolchain/PreInstalledWasmToolsToolchainServiceImpl.kt|35eac2cd31090d208780b29d70d7c116be100d6c|132:132",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/wasmtools/toolchain/PreInstalledWasmToolsToolchainServiceImpl.kt",
+        "revision": "35eac2cd31090d208780b29d70d7c116be100d6c",
+        "expectedRanges": [
+            {
+                "start": 132,
+                "end": 132
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9546,
+        "title": "[Wasm] Make WasmToolsVersion and WasmToolsBuildPlatform sealed interfaces with value semantics",
+        "discussionMessages": [
+            "I do not know if they would be values that might be returned by `wasm-tools `but following assertions fail: \n\n```kotlin\nassertEquals(\n            WasmToolsVersion(\"1.259.0\"),\n            parseWasmToolsVersion(\"wasm-tools\\t1.259.0\")\n)\n\nassertEquals(\n            WasmToolsVersion(\"1.259.0\"),\n            parseWasmToolsVersion(\"wasm-tools  1.259.0\")\n)\n\nassertEquals(\n            WasmToolsVersion(\"1.259.0\"),\n            parseWasmToolsVersion(\"wasm-tools\\r\\n1.259.0\")\n)\n```\n\n`versionOutput.trim().split(Regex(\"\\\\s+\"))` might be more robust, if needed. ",
+            "➕ ",
+            "Done, thanks"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/wasmtools/toolchain/PreInstalledWasmToolsToolchainServiceImpl.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/wasmtools/toolchain/PreInstalledWasmToolsToolchainServiceImpl.kt\n@@ -129,7 +129,7 @@\n \n @OptIn(ExperimentalWasmDsl::class)\n internal fun parseWasmToolsVersion(versionOutput: String): WasmToolsVersion? {\n-    val version = versionOutput.trim().split(' ').let {\n+    val version = versionOutput.trim().split(Regex(\"\\\\s+\")).let {\n         it.takeIf { it.size == 1 }?.single() ?: it.getOrNull(1)\n     }\n     return if (version != null && version.matches(WASM_TOOLS_VERSION_PATTERN)) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9546#discussion_r4495214106"
+    },
+    "label": "POSITIVE",
+    "description": "The wasm-tools version parser splits only on a literal space, so tabs, repeated spaces, and line breaks can prevent version recognition.",
+    "provenance": {
+        "workItemId": "pr-9546-f112c078f92ce19e",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

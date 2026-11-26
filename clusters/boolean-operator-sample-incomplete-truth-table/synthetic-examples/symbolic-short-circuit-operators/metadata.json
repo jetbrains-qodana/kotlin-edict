@@ -1,0 +1,6 @@
+{
+    "id": "symbolic-short-circuit-operators",
+    "fileName": "SymbolicShortCircuitOperators.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

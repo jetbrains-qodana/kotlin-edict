@@ -1,0 +1,6 @@
+{
+    "id": "internal-serializable-profile-compiler-command",
+    "fileName": "ProfileCompilerCommandExample.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

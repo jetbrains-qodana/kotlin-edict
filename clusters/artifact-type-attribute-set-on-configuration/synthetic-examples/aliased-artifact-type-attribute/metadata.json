@@ -1,0 +1,11 @@
+{
+    "id": "aliased-artifact-type-attribute",
+    "fileName": "AliasedArtifactTypeAttribute.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 20,
+            "end": 20
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+{
+    "id": "kdoc-documents-malformed-surrogate-contract",
+    "fileName": "Utf8Encoding.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

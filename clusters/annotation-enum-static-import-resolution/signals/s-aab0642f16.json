@@ -1,0 +1,33 @@
+{
+    "id": "s-aab0642f16",
+    "idempotencyKey": "pr-9073-a98d25e53f2f92c8|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|c1605e1537f470a1e66ff591fa47f6ce7877dba2|242:242",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "c1605e1537f470a1e66ff591fa47f6ce7877dba2",
+        "expectedRanges": [
+            {
+                "start": 242,
+                "end": 242
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "Doesn't `!isStaticImport` implies `classId == null`?",
+            "Wouldn't the call below `resolve(className, c = resolutionContext)` already include the class' scope results, too?",
+            "Yes, removed."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -239,7 +308,0 @@\n-            classId = null\n-        }\n-\n-        val targetClass = if (classId == null && !isStaticImport && '.' !in className) findClassInScope(className) else null\n-        if (targetClass != null) {\n-            return resolveFieldValue(targetClass, fieldName)\n-        }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4379660403"
+    },
+    "label": "POSITIVE",
+    "description": "Reference resolution performed a redundant early class-scope lookup that the subsequent general resolver already covered.",
+    "provenance": {
+        "workItemId": "pr-9073-a98d25e53f2f92c8",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    },
+    "syntheticExampleId": "redundant-early-class-scope-lookup-before-resolve"
+}

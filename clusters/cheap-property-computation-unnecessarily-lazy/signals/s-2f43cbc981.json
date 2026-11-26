@@ -1,0 +1,33 @@
+{
+    "id": "s-2f43cbc981",
+    "idempotencyKey": "pr-9671-5d9d35bb49132f58|0|POSITIVE|core/reflection.jvm/src/kotlin/reflect/jvm/internal/KotlinKNamedFunction.kt|6628a8cd833eb61f0b98a84cd9af7d76dbc0543c|34:36",
+    "fileRevision": {
+        "path": "core/reflection.jvm/src/kotlin/reflect/jvm/internal/KotlinKNamedFunction.kt",
+        "revision": "6628a8cd833eb61f0b98a84cd9af7d76dbc0543c",
+        "expectedRanges": [
+            {
+                "start": 34,
+                "end": 36
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9671,
+        "title": "Reflection: map function signatures correctly in new implementation",
+        "discussionMessages": [
+            "Is splitting the string on '(' worth a lazy variable?",
+            "Could you clarify? This is already under `lazy(PUBLICATION) { ... }`. :)",
+            "I mean maybe the computation is cheap enough to be simply ` = parseSignature(signature)` :)",
+            "Ah, indeed."
+        ],
+        "diffPositiveToNegative": "--- a/core/reflection.jvm/src/kotlin/reflect/jvm/internal/KotlinKNamedFunction.kt\n+++ b/core/reflection.jvm/src/kotlin/reflect/jvm/internal/KotlinKNamedFunction.kt\n@@ -31,9 +31,7 @@\n     override val valueParameters: List<KmValueParameter> get() = kmFunction.valueParameters\n     override val typeParameterTable: TypeParameterTable get() = _typeParameterTable.value\n \n-    override val jvmSignature: JvmMethodSignature by lazy(PUBLICATION) {\n-        parseSignature(signature)\n-    }\n+    override val jvmSignature: JvmMethodSignature get() = parseSignature(signature)\n     override val metadataAnnotations: List<KmAnnotation> get() = kmFunction.annotations\n     override val hasAnnotationsInBytecode: Boolean get() = kmFunction.hasAnnotationsInBytecode\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9671#discussion_r4518296418"
+    },
+    "label": "POSITIVE",
+    "description": "A cheap signature parse is unnecessarily wrapped in a lazy property delegate.",
+    "provenance": {
+        "workItemId": "pr-9671-5d9d35bb49132f58",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

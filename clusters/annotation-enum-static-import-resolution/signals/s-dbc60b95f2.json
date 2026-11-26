@@ -1,0 +1,32 @@
+{
+    "id": "s-dbc60b95f2",
+    "idempotencyKey": "pr-9073-5c6c36e057b8e03a|1|NEGATIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034|324:326",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034",
+        "expectedRanges": [
+            {
+                "start": 324,
+                "end": 326
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "Why should we only allow same-file-case here?",
+            "It was an unnecessary attempt to optimize. Dropped."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -254,1 +322,8 @@\n-        val resolvedClassId = classId ?: resolve(className, c = resolutionContext)\n+        val resolvedClassId = reference.qualifierClassId\n+        if (resolvedClassId != null) {\n+            val javaClass = classifierAdapterFor(resolvedClassId, c = resolutionContext)\n+            if (javaClass != null) {\n+                return findMember(javaClass, reference.memberName, mutableSetOf())\n+                    ?: MemberResolutionResult.Unresolved(reference)\n+            }\n+        }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4379757937"
+    },
+    "label": "NEGATIVE",
+    "description": "Qualified member lookup uses the class adapter for any resolved class rather than restricting lookup to the current file.",
+    "provenance": {
+        "workItemId": "pr-9073-5c6c36e057b8e03a",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    },
+    "syntheticExampleId": "qualified-member-type-before-search"
+}

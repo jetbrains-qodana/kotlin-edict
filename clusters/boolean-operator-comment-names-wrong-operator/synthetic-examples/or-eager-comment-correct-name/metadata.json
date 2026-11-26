@@ -1,0 +1,6 @@
+{
+    "id": "or-eager-comment-correct-name",
+    "fileName": "BooleanSamples.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

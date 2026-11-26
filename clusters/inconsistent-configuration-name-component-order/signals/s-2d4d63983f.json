@@ -1,0 +1,31 @@
+{
+    "id": "s-2d4d63983f",
+    "idempotencyKey": "pr-9784-551ccf2c598698f9|2|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt|bdd7a29b73840e3bda8a154da464fb84ea03d726|40:40",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt",
+        "revision": "bdd7a29b73840e3bda8a154da464fb84ea03d726",
+        "expectedRanges": [
+            {
+                "start": 40,
+                "end": 40
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9784,
+        "title": "[Gradle] Create KotlinWebPlatform for shared npm, and use wasmJs in names",
+        "discussionMessages": [
+            "nit: This wasn't introduced in this PR, but it caught my attention. Can we use a consistent ordering for configuration names?\n\nHere, it's `\"kotlin\" + $platformName + \"npmSharedDependencies\"`, whereas for `npmDependenciesReportConfigurationName`, it's `\"kotlin\" + \"npmDependenciesReport\" + $platformName`.",
+            "I like it, will do."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n@@ -27,17 +27,17 @@\n import org.jetbrains.kotlin.gradle.targets.js.ir.KLIB_TYPE\n import org.jetbrains.kotlin.gradle.targets.js.ir.KotlinJsIrCompilation\n import org.jetbrains.kotlin.gradle.targets.js.ir.KotlinJsIrTarget\n-import org.jetbrains.kotlin.gradle.targets.web.KotlinWebPlatform\n+import org.jetbrains.kotlin.gradle.targets.web.KotlinWebPlatformType\n import org.jetbrains.kotlin.gradle.utils.*\n \n-internal val KotlinWebPlatform.npmDependenciesReportConfigurationName: String\n+internal val KotlinWebPlatformType.npmDependenciesReportConfigurationName: String\n     get() = lowerCamelCaseName(\"kotlin\", \"npmDependenciesReport\", platformName)\n \n-internal val KotlinWebPlatform.npmSharedDependenciesConfigurationName: String\n-    get() = lowerCamelCaseName(\"kotlin\", platformName, \"npmSharedDependencies\")\n+internal val KotlinWebPlatformType.npmSharedDependenciesConfigurationName: String\n+    get() = lowerCamelCaseName(\"kotlin\", \"npmSharedDependencies\", platformName)\n \n-internal val KotlinWebPlatform.npmDependenciesReportResolverConfigurationName: String\n-    get() = lowerCamelCaseName(\"kotlin\", \"npmDependenciesReport\", platformName, \"resolver\")\n+internal val KotlinWebPlatformType.npmDependenciesReportResolverConfigurationName: String\n+    get() = lowerCamelCaseName(npmDependenciesReportConfigurationName, \"resolver\")\n \n internal val KotlinJsIrTarget.npmRuntimeDependenciesVariantName: String\n     get() = lowerCamelCaseName(\"kotlin\", \"npmRuntimeDependencies\", disambiguationClassifier)\n@@ -50,10 +50,10 @@\n private const val NPM_RUNTIME_DEPENDENCIES_USAGE = \"kotlinNpmRuntimeDependencies\"\n \n /** Sets the attributes that tell the JS and the WasmJS npm dependency reports apart. */\n-private fun AttributeContainer.platformAttributes(platform: KotlinWebPlatform) {\n+private fun AttributeContainer.platformAttributes(platform: KotlinWebPlatformType) {\n     when (platform) {\n-        KotlinWebPlatform.JS -> attribute(KotlinPlatformType.attribute, KotlinPlatformType.js)\n-        KotlinWebPlatform.WasmJS -> {\n+        KotlinWebPlatformType.JS -> attribute(KotlinPlatformType.attribute, KotlinPlatformType.js)\n+        KotlinWebPlatformType.WasmJS -> {\n             attribute(KotlinPlatformType.attribute, KotlinPlatformType.wasm)\n             attribute(KotlinWasmTargetAttribute.wasmTargetAttribute, KotlinWasmTargetAttribute.js)\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9784#discussion_r4550504139"
+    },
+    "label": "POSITIVE",
+    "description": "The npm dependency report resolver repeats the report name components instead of extending the base configuration name.",
+    "provenance": {
+        "workItemId": "pr-9784-551ccf2c598698f9",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "id": "todo-with-kt-91604-plugin-resolver-abstraction",
+    "fileName": "PluginTypeResolverFactory.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

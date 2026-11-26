@@ -1,0 +1,31 @@
+{
+    "id": "s-a5ae9bdbde",
+    "idempotencyKey": "pr-9045-adf87378b9e06d8c|2|POSITIVE|compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt|9fb069d0cfbbef62373f09cb76971623adf97497|325:325",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt",
+        "revision": "9fb069d0cfbbef62373f09cb76971623adf97497",
+        "expectedRanges": [
+            {
+                "start": 325,
+                "end": 325
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "Should those be at least internal?",
+            "it's removed entirely now "
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n@@ -322,7 +315,2 @@\n-    JvmCompilerArgumentsImpl::class.setPropertyWithSerialNameValue(this, key.id, value)\n-  }\n-\n-  public operator fun contains(key: JvmCompilerArgument<*>): Boolean = true\n-\n   @Suppress(\"UNCHECKED_CAST\")\n   @UseFromImplModuleRestricted\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375574608"
+    },
+    "label": "POSITIVE",
+    "description": "A generated implementation exposes a redundant public contains operator.",
+    "provenance": {
+        "workItemId": "pr-9045-adf87378b9e06d8c",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-d84406169a",
+    "idempotencyKey": "pr-9263-b972bae7fdb2d45d|1|NEGATIVE|repo/gradle-build-conventions/project-tests-convention/src/main/kotlin/configureTestSharding.kt|1a8ebf9dfceb368eb096529b2b6355048e172efe|15:15",
+    "fileRevision": {
+        "path": "repo/gradle-build-conventions/project-tests-convention/src/main/kotlin/configureTestSharding.kt",
+        "revision": "1a8ebf9dfceb368eb096529b2b6355048e172efe",
+        "expectedRanges": [
+            {
+                "start": 15,
+                "end": 15
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9263,
+        "title": "Balance test shards by timings",
+        "discussionMessages": [
+            "Why so complicated and not just setting it straight away `testShardingArguments.shardTask.set(path)`? ",
+            "It is to not add path to inputs when there is no timings file provided. Now I see too that it looks overengineered.  ",
+            "Simplified"
+        ],
+        "diffPositiveToNegative": "--- a/repo/gradle-build-conventions/project-tests-convention/src/main/kotlin/configureTestSharding.kt\n+++ b/repo/gradle-build-conventions/project-tests-convention/src/main/kotlin/configureTestSharding.kt\n@@ -12,8 +12,7 @@\n internal fun Project.configureTestSharding() {\n     tasks.withType<Test>().configureEach {\n         val testShardingArguments = project.testShardingArguments\n-        val taskPath = path\n-        testShardingArguments.shardTask.set(testShardingArguments.shardTimings.map { taskPath })\n+        testShardingArguments.shardTask.set(path)\n         jvmArgumentProviders.add(testShardingArguments)\n         val shardTimingsPath = project.providers.gradleProperty(TEST_SHARD_TIMINGS_KEY).map { \"$TEST_SHARD_TIMINGS_DIRECTORY/$it.tsv\" }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9263#discussion_r4378200870"
+    },
+    "label": "NEGATIVE",
+    "description": "The shard task path is assigned directly to the sharding argument provider.",
+    "provenance": {
+        "workItemId": "pr-9263-b972bae7fdb2d45d",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

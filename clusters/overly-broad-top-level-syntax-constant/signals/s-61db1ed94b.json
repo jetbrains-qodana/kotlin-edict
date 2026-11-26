@@ -1,0 +1,31 @@
+{
+    "id": "s-61db1ed94b",
+    "idempotencyKey": "pr-9399-e9a387842067cc97|0|POSITIVE|core/language.syntax/common/src/org/jetbrains/kotlin/syntax/utils.kt|cd11cfe478087ce223a61ef987986d2e25c5a96d|8:8",
+    "fileRevision": {
+        "path": "core/language.syntax/common/src/org/jetbrains/kotlin/syntax/utils.kt",
+        "revision": "cd11cfe478087ce223a61ef987986d2e25c5a96d",
+        "expectedRanges": [
+            {
+                "start": 8,
+                "end": 8
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9399,
+        "title": "[Parser, PSI, Raw FIR] Introduce the `core:language.syntax` module with platform-independent syntax IDs",
+        "discussionMessages": [
+            "Wouldn't it be better to move it inside `BasicSyntaxElementTypeIds`? The constant looks too general to be at the top level",
+            "Fixed by https://github.com/JetBrains/kotlin/pull/9399/changes/f75452f17d8025b68c20ed40a5e9c0321451a052"
+        ],
+        "diffPositiveToNegative": "--- a/core/language.syntax/common/src/org/jetbrains/kotlin/syntax/utils.kt\n+++ /dev/null\n@@ -1,8 +0,0 @@\n-/*\n- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.\n- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n- */\n-\n-package org.jetbrains.kotlin.syntax\n-\n-public const val NO_ID: Int = 0\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9399#discussion_r4549605381"
+    },
+    "label": "POSITIVE",
+    "description": "NO_ID is exposed as an overly general top-level constant instead of belonging to BasicSyntaxElementTypeIds.",
+    "provenance": {
+        "workItemId": "pr-9399-e9a387842067cc97",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

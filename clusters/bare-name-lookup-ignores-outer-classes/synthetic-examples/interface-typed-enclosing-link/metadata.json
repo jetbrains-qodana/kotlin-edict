@@ -1,0 +1,11 @@
+{
+    "id": "interface-typed-enclosing-link",
+    "fileName": "InterfaceTypedEnclosingLink.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 15,
+            "end": 15
+        }
+    ]
+}

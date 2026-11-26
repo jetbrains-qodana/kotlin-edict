@@ -1,0 +1,31 @@
+{
+    "id": "s-9c8af54ba6",
+    "idempotencyKey": "pr-9073-bde9be6399ac6815|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt|f932ac68ffde2b87cbb1384662cecaf638c314a0|123:129",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt",
+        "revision": "f932ac68ffde2b87cbb1384662cecaf638c314a0",
+        "expectedRanges": [
+            {
+                "start": 123,
+                "end": 129
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "The contract on `resolveConstFieldValue` looks misleading.\nIt always returns null for enum class without companion object, even if we'd try to access an actual static final field.",
+            "This function is gone with the rewrite."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt\n@@ -113,21 +113,17 @@\n             JavaArrayAnnotationArgumentOverAst(name, valueNode, tree, resolutionContext)\n         }\n         JavaSyntaxElementType.REFERENCE_EXPRESSION -> {\n-            // Could be an enum entry reference (e.g. `RetentionPolicy.RUNTIME`) or a const-val\n-            // reference (e.g. `KotlinClass.FOO_INT`). These are disambiguated here through\n-            // `JavaResolutionContext.resolveConstFieldValue` (session-backed): if the reference\n-            // does not resolve to a const value (or the session has no symbol provider —\n-            // parsing-level unit fixtures), fall back to the enum-entry shape.\n-            val enumArg = JavaEnumValueAnnotationArgumentOverAst(name, valueNode, tree, resolutionContext)\n-            val classId = enumArg.enumClassId\n-            val constValue = if (classId != null) {\n-                resolveConstFieldValue(classId, enumArg.entryName, c = resolutionContext)\n-            } else null\n-            // Not a `const val`: the reference may still name a Java static-final field or a\n-            // Kotlin constant exposed through a Java qualifier.\n-            val isEnumEntry = classId != null && isEnumClass(classId, c = resolutionContext)\n-            val value = constValue ?: if (isEnumEntry) null else ConstantEvaluator(tree, resolutionContext).evaluate(valueNode)\n-            if (value != null) JavaLiteralAnnotationArgumentOverAst(name, value) else enumArg\n+            // An enum entry or a constant field; an enum class can declare both.\n+            when (val resolution = ConstantEvaluator(tree, resolutionContext).resolveReference(valueNode)) {\n+                is MemberResolutionResult.EnumEntry ->\n+                    JavaEnumValueAnnotationArgumentOverAst(name, resolution.enumClassId, resolution.entryName)\n+                is MemberResolutionResult.Constant -> JavaLiteralAnnotationArgumentOverAst(name, resolution.value)\n+                MemberResolutionResult.NonConstantField -> JavaUnknownAnnotationArgumentOverAst(name)\n+                is MemberResolutionResult.Unresolved ->\n+                    createUnresolvedReferenceArgument(\n+                        name, tree.referenceNameParts(valueNode), resolution.reference, resolutionContext,\n+                    )\n+            }\n         }\n         JavaSyntaxElementType.CLASS_OBJECT_ACCESS_EXPRESSION -> {\n             JavaClassObjectAnnotationArgumentOverAst(name, valueNode, tree, resolutionContext)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4403054600"
+    },
+    "label": "POSITIVE",
+    "description": "Enum-class static final fields could be misclassified because the const lookup returned null and the evaluator was skipped for enum classes.",
+    "provenance": {
+        "workItemId": "pr-9073-bde9be6399ac6815",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

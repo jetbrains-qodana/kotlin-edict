@@ -1,0 +1,56 @@
+{
+    "inspectionHash": "3b1b5e6e200d4e3e3e398020cc83a27e5da66be35a3d4a64e696160da06b1ba1",
+    "exampleSetDigest": "9c2c302105574b29d726ff3e03882f30004d50212cd0ac7485cbcb7e0fd1bf55",
+    "examples": {
+        "and-comment-before-truth-table": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "and-comment-inside-assertions": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "assertions-with-message-argument": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "non-assertion-boolean-calls": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "or-comment-before-truth-table": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "or-comment-inside-assertions": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "aeb07db9a61d5bbe29b220a78be9c2894d3b6c1f",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/kwPym/reports/0ZXag5"
+    },
+    "inspectionName": "Boolean truth-table comment interrupts assertions",
+    "inspectionDescription": "<html>\n<body>\n    Reports comments placed between assertions that exercise the same Boolean operator with\n    literal operands. A comment that introduces a Boolean truth table belongs before the\n    assertion sequence so that it does not interrupt the table.\n</body>\n</html>",
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

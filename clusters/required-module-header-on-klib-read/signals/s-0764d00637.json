@@ -1,0 +1,36 @@
+{
+    "id": "s-0764d00637",
+    "idempotencyKey": "pr-7989-1a3dd3106b9a1944|4|POSITIVE|libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt|ac248e55a7980b16279daa3fb63a0299b61518e0|142:142,157:157",
+    "fileRevision": {
+        "path": "libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt",
+        "revision": "ac248e55a7980b16279daa3fb63a0299b61518e0",
+        "expectedRanges": [
+            {
+                "start": 142,
+                "end": 142
+            },
+            {
+                "start": 157,
+                "end": 157
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 7989,
+        "title": "[Klib] Deprecate reading `KlibModuleMetadata.name`",
+        "discussionMessages": [
+            "We should be ready to read KLIBs with the new MV - w/o the header file. So, `name` should be made nullable. And `KlibModuleMetadata.readLenient()` should not fail when there is no header file.\r\n\r\nAlso, `KlibModuleMetadata.write()` should fail if `name == null` because we don't yet support writing the metadata w/o the header file.",
+            "This will require making `moduleHeaderData` in `KlibModuleMetadata.MetadataLibraryProvider` also nullable.\r\n",
+            "> We should be ready to read KLIBs with the new MV - w/o the header file. \r\n\r\nPlease add a test on this."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt\n+++ b/libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt\n@@ -139,7 +151,7 @@\n             checkMetadataVersionForRead(library.metadataVersion, lenient)\n \n             val moduleHeader = parseModuleHeader(library.moduleHeaderData)\n-            val moduleFragments = moduleHeader.packageFragmentNameList.flatMap { packageFqName ->\n+            val moduleFragments = library.packageFqNames.flatMap { packageFqName ->\n                 library.packageMetadataParts(packageFqName).map { part ->\n                     val packageFragment = parsePackageFragment(library.packageMetadata(packageFqName, part))\n                     val nameResolver = NameResolverImpl(packageFragment.strings, packageFragment.qualifiedNames)\n@@ -153,8 +165,7 @@\n                 }.let(readStrategy::processModuleParts)\n             }\n             return KlibModuleMetadata(\n-                // TODO(KT-87197): Stop reading the module name once the metadata header is dropped.\n-                moduleHeader.moduleName,\n+                moduleHeader?.moduleName,\n                 moduleFragments,\n                 library.metadataVersion,\n                 isAllowedToWrite = !lenient,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/7989#discussion_r3965973476"
+    },
+    "label": "POSITIVE",
+    "description": "Metadata reading enumerates packages through the required header and dereferences its module name, so headerless KLIBs cannot be read.",
+    "provenance": {
+        "workItemId": "pr-7989-1a3dd3106b9a1944",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

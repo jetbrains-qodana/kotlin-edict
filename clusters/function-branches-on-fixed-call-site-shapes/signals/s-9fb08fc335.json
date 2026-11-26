@@ -1,0 +1,35 @@
+{
+    "id": "s-9fb08fc335",
+    "idempotencyKey": "pr-9073-9b0a6d734c55d06a|1|NEGATIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034|102:102,113:113",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034",
+        "expectedRanges": [
+            {
+                "start": 102,
+                "end": 102
+            },
+            {
+                "start": 113,
+                "end": 113
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "This function has two call-sites:\n- one of them pass exactly single part\n- another one never passes single part\n  \nMaybe it's worth having two different functions?",
+            "splitted into `resolveSingleStaticImport` and `resolveQualifiedMemberReference`"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -67,25 +84,22 @@\n         return true\n     }\n \n-    return parts.takeIf { collect(node) && it.isNotEmpty() }\n+    return parts.takeIf { collect(node) }\n }\n \n+/** Extracts the identifier components of a simple or qualified reference expression. */\n+internal fun LightSyntaxTree.referenceNameParts(node: LightNode): List<String>? =\n+    collectReferenceNameParts(node, ReferenceSyntax.EXPRESSION)?.takeIf { it.isNotEmpty() }\n+\n+/** Extracts type-name segments, skipping syntax outside nested Java code references. */\n+internal fun LightSyntaxTree.typeReferenceNameParts(node: LightNode): List<String> =\n+    collectReferenceNameParts(node, ReferenceSyntax.TYPE).orEmpty()\n+\n /**\n  * A constant or enum-entry reference has the form `Identifier` or `TypeName.Identifier`, so split\n  * only at the final identifier. [resolve] classifies the qualifier left to right.\n  */\n-internal fun resolveStaticMemberReference(referenceParts: List<String>, resolutionContext: JavaResolutionContext): StaticMemberReference? {\n-    if (referenceParts.isEmpty()) return null\n-    if (referenceParts.size == 1) {\n-        val importedMember = getStaticImport(referenceParts.single(), c = resolutionContext) ?: return null\n-        val qualifier = importedMember.parent()\n-        return StaticMemberReference(\n-            qualifier.asString(),\n-            resolveImportedClassName(qualifier, c = resolutionContext),\n-            importedMember.shortName().asString(),\n-        )\n-    }\n-\n+private fun resolveQualifiedMemberReference(referenceParts: List<String>, resolutionContext: JavaResolutionContext): StaticMemberReference {\n     val qualifierParts = referenceParts.dropLast(1)\n     val qualifier = qualifierParts.joinToString(\".\")\n     return StaticMemberReference(\n@@ -95,6 +109,17 @@\n     )\n }\n \n+/** Resolves a bare name through explicit single-static imports; star imports are handled later. */\n+private fun resolveSingleStaticImport(name: String, resolutionContext: JavaResolutionContext): StaticMemberReference? {\n+    val importedMember = getStaticImport(name, c = resolutionContext) ?: return null\n+    val qualifier = importedMember.parent()\n+    return StaticMemberReference(\n+        qualifier.asString(),\n+        resolveImportedClassName(qualifier, c = resolutionContext),\n+        importedMember.shortName().asString(),\n+    )\n+}\n+\n /**\n  * Evaluates the constant expressions of the JLS 15.29 subset: Java field initializers as well as\n  * annotation arguments and annotation-method default values (JLS 9.6.1 / 9.7).\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4427433526"
+    },
+    "label": "NEGATIVE",
+    "description": "Dedicated helpers separately resolve qualified member references and single static imports.",
+    "provenance": {
+        "workItemId": "pr-9073-9b0a6d734c55d06a",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "annotation-enum-argument-duplicates-member-resolution",
+    "fileName": "JavaAnnotationOverAst.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 35,
+            "end": 53
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+{
+    "id": "kdoc-documents-in-place-reversal",
+    "fileName": "MutableListReverse.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

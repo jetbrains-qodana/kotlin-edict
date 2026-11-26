@@ -1,0 +1,6 @@
+{
+    "id": "if-guard-preserves-aliased-annotations",
+    "fileName": "IfGuardPreservesAliasedAnnotations.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

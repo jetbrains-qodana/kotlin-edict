@@ -1,0 +1,6 @@
+{
+    "id": "annotation-reference-falls-back-to-constant-evaluator",
+    "fileName": "AnnotationConstantFallback.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

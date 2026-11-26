@@ -1,0 +1,25 @@
+{
+    "id": "s-73c961f763",
+    "idempotencyKey": "annotation-enum-static-import-resolution|commit-bd89a179f07702f2|1|NEGATIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt|bd89a179f07702f28c3d37914eb045b0fcde13eb|128:129",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt",
+        "revision": "bd89a179f07702f28c3d37914eb045b0fcde13eb",
+        "expectedRanges": [
+            {
+                "start": 128,
+                "end": 129
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "bd89a179f07702f28c3d37914eb045b0fcde13eb",
+        "url": "https://github.com/JetBrains/kotlin/commit/bd89a179f07702f28c3d37914eb045b0fcde13eb"
+    },
+    "label": "NEGATIVE",
+    "description": "Annotation reference arguments use the shared constant evaluator when direct const-val lookup does not resolve the member.",
+    "provenance": {
+        "workItemId": "commit-bd89a179f07702f2"
+    },
+    "syntheticExampleId": "annotation-reference-falls-back-to-constant-evaluator"
+}

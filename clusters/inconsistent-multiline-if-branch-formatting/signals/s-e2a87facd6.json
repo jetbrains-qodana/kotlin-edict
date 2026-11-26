@@ -1,0 +1,31 @@
+{
+    "id": "s-e2a87facd6",
+    "idempotencyKey": "pr-9224-f35210c03924e19c|0|POSITIVE|wasm/wasm.tests/testFixtures/org/jetbrains/kotlin/wasm/test/AbstractWasmCodegenBoxTest.kt|9caa0d1f05e2b7946fde966667d090f64a68edf3|200:202",
+    "fileRevision": {
+        "path": "wasm/wasm.tests/testFixtures/org/jetbrains/kotlin/wasm/test/AbstractWasmCodegenBoxTest.kt",
+        "revision": "9caa0d1f05e2b7946fde966667d090f64a68edf3",
+        "expectedRanges": [
+            {
+                "start": 200,
+                "end": 202
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9224,
+        "title": "[Wasm] add stack switching coroutines configuration for WASI to nightly running tests",
+        "discussionMessages": [
+            "LGTM modulo nits; I'm happy to leave those to you\n\n/final",
+            "super nit: to me the indent looks a bit strange, with the `if` clause on a new line, and the `else` clause on the same line. I'd prefer choosing one or the other for both clauses."
+        ],
+        "diffPositiveToNegative": "--- a/wasm/wasm.tests/testFixtures/org/jetbrains/kotlin/wasm/test/AbstractWasmCodegenBoxTest.kt\n+++ b/wasm/wasm.tests/testFixtures/org/jetbrains/kotlin/wasm/test/AbstractWasmCodegenBoxTest.kt\n@@ -197,9 +197,11 @@\n     override fun evaluateExecutionCondition(context: ExtensionContext): ConditionEvaluationResult {\n         val isLinux = System.getProperty(\"os.name\").startsWith(\"Linux\", ignoreCase = true)\n         val isX64 = System.getProperty(\"os.arch\").lowercase() in setOf(\"amd64\", \"x86_64\")\n-        return if (isLinux && isX64)\n+        return if (isLinux && isX64) {\n             ConditionEvaluationResult.enabled(\"Wasmtime stack switching support is enabled on x86_64 Linux\")\n-        else ConditionEvaluationResult.disabled(\"Wasmtime supports the stack switching proposal only on x86_64 Linux\")\n+        } else {\n+            ConditionEvaluationResult.disabled(\"Wasmtime supports the stack switching proposal only on x86_64 Linux\")\n+        }\n     }\n }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9224#discussion_r4422316315"
+    },
+    "label": "POSITIVE",
+    "description": "The two branches of a multiline conditional use inconsistent brace and line-break formatting.",
+    "provenance": {
+        "workItemId": "pr-9224-f35210c03924e19c",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

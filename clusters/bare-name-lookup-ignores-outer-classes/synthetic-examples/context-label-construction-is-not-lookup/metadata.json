@@ -1,0 +1,6 @@
+{
+    "id": "context-label-construction-is-not-lookup",
+    "fileName": "ContextLabelConstructionIsNotLookup.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,11 @@
+{
+    "id": "static-star-explicit-null-continue",
+    "fileName": "StaticStarExplicitNullContinue.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 24,
+            "end": 24
+        }
+    ]
+}

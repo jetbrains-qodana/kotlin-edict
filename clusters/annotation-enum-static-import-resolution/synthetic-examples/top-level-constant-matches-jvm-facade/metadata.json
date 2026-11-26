@@ -1,0 +1,7 @@
+{
+    "id": "top-level-constant-matches-jvm-facade",
+    "fileName": "TopLevelConstantFacadeLookup.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/resolution/JavaExternalConstResolver.kt"
+}

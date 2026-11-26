@@ -1,0 +1,31 @@
+{
+    "id": "s-fe0f282c3e",
+    "idempotencyKey": "pr-9783-0c4e8f9b5fc28b97|0|POSITIVE|analysis/decompiled/decompiler/src/org/jetbrains/kotlin/analysis/decompiler/stub/file/KotlinClsStubBuilder.kt|6f38ce3eda34c43411e176c6107eafa535bff225|367:368",
+    "fileRevision": {
+        "path": "analysis/decompiled/decompiler/src/org/jetbrains/kotlin/analysis/decompiler/stub/file/KotlinClsStubBuilder.kt",
+        "revision": "6f38ce3eda34c43411e176c6107eafa535bff225",
+        "expectedRanges": [
+            {
+                "start": 367,
+                "end": 368
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9783,
+        "title": "KT-91241: [decompiler] Restore Boolean, Char, Byte and Short consts from fields",
+        "discussionMessages": [
+            "/final",
+            "Nit: \"[desc] restores the declared type\" reads as if the descriptor does the conversion. Maybe: \"Returns [initializer] converted to the type of the field with the [desc] descriptor, as a class file stores the `ConstantValue` of a `boolean`, `char`, `byte` or `short` field as an `int`.\""
+        ],
+        "diffPositiveToNegative": "--- a/analysis/decompiled/decompiler/src/org/jetbrains/kotlin/analysis/decompiler/stub/file/KotlinClsStubBuilder.kt\n+++ b/analysis/decompiled/decompiler/src/org/jetbrains/kotlin/analysis/decompiler/stub/file/KotlinClsStubBuilder.kt\n@@ -364,8 +364,8 @@\n }\n \n /**\n- * A class file stores the `ConstantValue` of a `boolean`, `char`, `byte` or `short` field as an `int`.\n- * [desc] restores the declared type of the constant.\n+ * Returns [initializer] converted to the type of the field with the [desc] descriptor,\n+ * as a class file stores the `ConstantValue` of a `boolean`, `char`, `byte` or `short` field as an `int`.\n  */\n private fun normalizeFieldInitializer(desc: String, initializer: Any): Any {\n     val intValue = initializer as? Int ?: return initializer\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9783#discussion_r4553603711"
+    },
+    "label": "POSITIVE",
+    "description": "The KDoc misleadingly says that the descriptor itself restores the constant's declared type.",
+    "provenance": {
+        "workItemId": "pr-9783-0c4e8f9b5fc28b97",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

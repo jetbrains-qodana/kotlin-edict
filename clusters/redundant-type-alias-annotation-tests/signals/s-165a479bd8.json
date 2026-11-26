@@ -1,0 +1,40 @@
+{
+    "id": "s-165a479bd8",
+    "idempotencyKey": "pr-9369-17423f02345315c8|7|POSITIVE|analysis/low-level-api-fir/tests/org/jetbrains/kotlin/analysis/low/level/api/fir/LLGenericAnalysisTest.kt|ce13c59cc92a7055b0ca2c2d5d33ff7882b165ad|147:153,157:163,167:173",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/tests/org/jetbrains/kotlin/analysis/low/level/api/fir/LLGenericAnalysisTest.kt",
+        "revision": "ce13c59cc92a7055b0ca2c2d5d33ff7882b165ad",
+        "expectedRanges": [
+            {
+                "start": 147,
+                "end": 153
+            },
+            {
+                "start": 157,
+                "end": 163
+            },
+            {
+                "start": 167,
+                "end": 173
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9369,
+        "title": "KT-75685: [LL] Don't match plugin annotations used through a type alias",
+        "discussionMessages": [
+            "Claude analysis:\n\n### 1. Regression: local classes now diverge from the compiler\n\nThe compiler only uses its CRA index for non-local declarations. For a local class, `matchWith` (`FirPredicateBasedProviderImpl.kt:163`) calls `matchNonIndexedDeclaration`, which uses `FirAnnotation.fqName`. That goes through `toRegularClassSymbol` on the expanded type, so it sees through the alias. Local classes also always reach TYPES before STATUS (`LocalClassesResolution.kt:21`). So the compiler **does** match `@MyAlias` on a local class.\n\nI checked this with a temporary sandbox test (`AllOpen2` uses a plain `annotated()` predicate), run with the compiler and the LL runners on the PR head and on the commit before the fix:\n\n```kotlin\ntypealias MyTypeAlias = org.jetbrains.kotlin.plugin.sandbox.AllOpen2\n\n@MyTypeAlias class TopLevel\nclass TopLevelSub : TopLevel()\n\nfun test() {\n    @MyTypeAlias class Local\n    class LocalSub : Local()\n}\n```\n\n| | `TopLevel` | `Local` |\n|---|---|---|\n| Compiler | final (`FINAL_SUPERTYPE`) | **open** |\n| LL before the fix | open ❌ | open ✅ |\n| LL after the fix | final ✅ | final ❌ |\n\nSo the PR swaps one divergence for another. A suggested fix is to skip the filter for local classes, the same split as in `matchWith`, and add this file as a sandbox test.\n\n### 2. The \"never matches\" wording is too strong\n\nThe comment at `LLFirIdePredicateBasedProvider.kt:187`, the one at `KotlinStandaloneAnnotationsResolver.kt:120`, and the commit message all say the compiler *never* matches an aliased plugin annotation. Besides local classes, `metaAnnotated(…, includeItself = true)` is also evaluated lazily, in both implementations. After TYPES it sees through the alias. That's why `class A` is `open` in the compiler's own `aliasedAnnotation.fir.txt` while `foo` stays final. Better wording would be something like: \"`annotated` predicates on non-local declarations don't match…\".\n\n### 3. A remaining edge case, which existed before (not a blocker)\n\nTake a same-package `typealias AllOpen2 = …sandbox.AllOpen2` that shadows a star import of `org.jetbrains.kotlin.plugin.sandbox.*`. The compiler keeps the class final. LL still makes it open: the filter empties the resolved set, the code falls back to the PSI resolver (line 194), and that resolver knows nothing about type aliases, so it picks the star import. This also diverged before the PR. I'd mention it rather than block on it, but KT-75685's title is the general \"providers behave differently\", so marking it `Fixed` is a bit generous.\n\n### 4. Nit: tests left with nothing to test\n\n`redeclaredAnnotationTypeAlias`, `qualifiedAnnotationTypeAlias` and `cyclicAnnotationTypeAlias` (`LLGenericAnalysisTest.kt:152` onwards) now just assert an empty set. Their KDoc still says \"A regression test for KT-88945\", but the code they covered is gone. I'd drop them or merge them into one \"type aliases aren't expanded\" test.",
+            "https://github.com/JetBrains/kotlin/commit/d1a991392c9cd5aa52fa5b773a8290a2546e731f",
+            "KT-91050"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/tests/org/jetbrains/kotlin/analysis/low/level/api/fir/LLGenericAnalysisTest.kt\n+++ b/analysis/low-level-api-fir/tests/org/jetbrains/kotlin/analysis/low/level/api/fir/LLGenericAnalysisTest.kt\n@@ -144,33 +144,12 @@\n     }\n \n     /**\n-     * A regression test for KT-88945.\n-     *\n-     * @see redeclaredPluginAnnotation\n-     */\n-    @Test\n-    fun redeclaredAnnotationTypeAlias(ktFile: KtFile, testServices: TestServices) {\n-        assertAnnotationsOnMyClass(ktFile, testServices)\n-    }\n-\n-    /**\n-     * A regression test for KT-88945.\n-     *\n-     * @see redeclaredPluginAnnotation\n-     */\n-    @Test\n-    fun qualifiedAnnotationTypeAlias(ktFile: KtFile, testServices: TestServices) {\n-        assertAnnotationsOnMyClass(ktFile, testServices)\n-    }\n-\n-    /**\n-     * A regression test for KT-88945.\n-     *\n-     * @see redeclaredPluginAnnotation\n+     * [KotlinAnnotationsResolver] doesn't expand type aliases: the compiler doesn't match `annotated` predicates on non-local\n+     * declarations through a type alias (KT-75685).\n      */\n     @Test\n-    fun cyclicAnnotationTypeAlias(ktFile: KtFile, testServices: TestServices) {\n+    fun annotationTypeAlias(ktFile: KtFile, testServices: TestServices) {\n         assertAnnotationsOnMyClass(ktFile, testServices)\n     }\n \n     private fun assertAnnotationsOnMyClass(ktFile: KtFile, testServices: TestServices, vararg expected: String) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9369#discussion_r4422938959"
+    },
+    "label": "POSITIVE",
+    "description": "Three type-alias annotation tests redundantly assert the same empty result while claiming unrelated regression coverage.",
+    "provenance": {
+        "workItemId": "pr-9369-17423f02345315c8",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

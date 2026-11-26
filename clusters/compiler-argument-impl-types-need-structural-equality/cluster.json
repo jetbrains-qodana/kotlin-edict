@@ -1,0 +1,5 @@
+{
+    "id": "compiler-argument-impl-types-need-structural-equality",
+    "language": "Kotlin",
+    "status": "Pending"
+}

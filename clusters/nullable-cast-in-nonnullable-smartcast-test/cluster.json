@@ -1,0 +1,5 @@
+{
+    "id": "nullable-cast-in-nonnullable-smartcast-test",
+    "language": "Kotlin",
+    "status": "Pending"
+}

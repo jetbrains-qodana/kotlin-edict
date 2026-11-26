@@ -1,0 +1,32 @@
+{
+    "id": "s-a617a2852d",
+    "idempotencyKey": "pr-9073-687b8f355cd1c7d1|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|eebee55a7889eb2ec333877ac8a638f5fce8c88d|234:234",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "eebee55a7889eb2ec333877ac8a638f5fce8c88d",
+        "expectedRanges": [
+            {
+                "start": 234,
+                "end": 234
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "I'm sorry for telling it each time, but I think we should try to avoid multiplying new IDE warnings, and the simplest way I see so far for that case is either having an extension on the context or passing it as a named parameter",
+            "(this applies to many other `with` calls).",
+            "Changed the calls touched by this branch, in the appropriate commits.\r\nAdded minor commit that updates the remaining misused in the `java-direct`"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -231,4 +319,6 @@\n         // top-level class — neither of which exists. A qualified name like `p.X.Y` is classified left\n         // to right (JLS 6.5.4.2): it is the nested class `p.X.Y` if `p.X` is a class, never a class `Y`\n         // of a package `p.X`, which splitting the string at its last dot would suggest.\n-        val resolvedClassId = classId ?: with(resolutionContext) { resolve(className) }\n+        val resolvedClassId = reference.qualifierClassId\n+        if (resolvedClassId != null) {\n+            val javaClass = classifierAdapterFor(resolvedClassId, c = resolutionContext)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4350541322"
+    },
+    "label": "POSITIVE",
+    "description": "A context-sensitive resolver call is wrapped in `with`, triggering avoidable IDE warnings instead of passing the context explicitly.",
+    "provenance": {
+        "workItemId": "pr-9073-687b8f355cd1c7d1",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

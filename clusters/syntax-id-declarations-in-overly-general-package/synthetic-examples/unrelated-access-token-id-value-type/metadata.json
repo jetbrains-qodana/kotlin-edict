@@ -1,0 +1,6 @@
+{
+    "id": "unrelated-access-token-id-value-type",
+    "fileName": "AccessTokenId.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

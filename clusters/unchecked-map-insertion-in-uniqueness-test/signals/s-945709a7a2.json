@@ -1,0 +1,31 @@
+{
+    "id": "s-945709a7a2",
+    "idempotencyKey": "pr-9399-1b0c42dc085d521b|0|POSITIVE|core/language.syntax/jvm/test/org/jetbrains/kotlin/syntax/SyntaxIdsTest.kt|cd11cfe478087ce223a61ef987986d2e25c5a96d|30:30",
+    "fileRevision": {
+        "path": "core/language.syntax/jvm/test/org/jetbrains/kotlin/syntax/SyntaxIdsTest.kt",
+        "revision": "cd11cfe478087ce223a61ef987986d2e25c5a96d",
+        "expectedRanges": [
+            {
+                "start": 30,
+                "end": 30
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9399,
+        "title": "[Parser, PSI, Raw FIR] Introduce the `core:language.syntax` module with platform-independent syntax IDs",
+        "discussionMessages": [
+            "Minor: it would be nice to also check that no previous value was in the map",
+            "All names are unique, otherwise the the code isn't compilable at all because of `REDECLARATION`:\n\n```kt\nobject O {\n    const val A = 1 // REDECLARATION\n    ...\n    const val A = 2 // REDECLARATION\n}\n```\n\nBut I added such a check in a fixup https://github.com/JetBrains/kotlin/pull/9399/changes/85d48116a053110e25d5a9a2a1f087243eb98381"
+        ],
+        "diffPositiveToNegative": "--- a/core/language.syntax/jvm/test/org/jetbrains/kotlin/syntax/SyntaxIdsTest.kt\n+++ b/core/language.syntax/jvm/test/org/jetbrains/kotlin/syntax/SyntaxIdsTest.kt\n@@ -8,15 +8,15 @@\n import org.junit.jupiter.api.Test\n import kotlin.reflect.full.declaredMemberProperties\n import kotlin.test.assertEquals\n+import kotlin.test.assertNull\n import kotlin.test.assertTrue\n \n class SyntaxIdsTest {\n     @Test\n     fun testIdsAreUniqueAndContiguous() {\n         val ids = buildMap {\n-            assertConst(::NO_ID.isConst, \"NO_ID\")\n-            put(\"NO_ID\", NO_ID)\n             for (holder in listOf(\n+                BasicSyntaxElementTypeIds::class,\n                 KotlinSyntaxTokenIds::class,\n                 KotlinSyntaxNodeTypeIds::class,\n                 KDocSyntaxTokenIds::class,\n@@ -27,7 +27,7 @@\n                 for (property in properties) {\n                     val name = \"${holder.simpleName}.${property.name}\"\n                     assertConst(property.isConst, name)\n-                    put(name, property.getter.call() as Int)\n+                    assertNull(put(name, property.getter.call() as SyntaxId), \"Duplicate name $name\")\n                 }\n             }\n         }\n@@ -36,7 +36,7 @@\n         assertTrue(duplicates.isEmpty(), \"Duplicate IDs: $duplicates\")\n \n         val sortedIds = ids.values.sorted()\n-        assertEquals((NO_ID..sortedIds.last()).toList(), sortedIds, \"IDs must form a contiguous range starting from NO_ID\")\n+        assertEquals((BasicSyntaxElementTypeIds.NO_ID..sortedIds.last()).toList(), sortedIds, \"IDs must form a contiguous range starting from NO_ID\")\n     }\n \n     /**\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9399#discussion_r4549500600"
+    },
+    "label": "POSITIVE",
+    "description": "Collecting syntax IDs with a plain map insertion silently overwrites a previous entry with the same generated name.",
+    "provenance": {
+        "workItemId": "pr-9399-1b0c42dc085d521b",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

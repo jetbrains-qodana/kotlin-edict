@@ -1,0 +1,40 @@
+{
+    "id": "s-9460b4da90",
+    "idempotencyKey": "pr-9333-1b0d1ed3a4d4a408|0|POSITIVE|analysis/low-level-api-fir/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/AbstractContextCollectorTest.kt|4c9450389c06a59fb436eb39bc61085eca4c36c6|44:45,49:50,72:73",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/AbstractContextCollectorTest.kt",
+        "revision": "4c9450389c06a59fb436eb39bc61085eca4c36c6",
+        "expectedRanges": [
+            {
+                "start": 44,
+                "end": 45
+            },
+            {
+                "start": 49,
+                "end": 50
+            },
+            {
+                "start": 72,
+                "end": 73
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9333,
+        "title": "KT-90840 Analysis API FIR: Flaky ContextCollector and pre-resolve lazy resolve tests: FIR is collected between test steps",
+        "discussionMessages": [
+            "/final",
+            "Minor: both `resolutionFacade` and `originalFirFile` can be passed to the test now to avoid redundant calls",
+            "https://github.com/JetBrains/kotlin/pull/9333/commits/9ebbc3a6ab0d8906aa42680ae56c164aaa689e06"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/AbstractContextCollectorTest.kt\n+++ b/analysis/low-level-api-fir/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/AbstractContextCollectorTest.kt\n@@ -41,13 +43,22 @@\n         val resolutionFacade = mainModule.ktModule.getResolutionFacade(mainFile.project)\n         val originalFirFile = mainFile.getOrBuildFirFile(resolutionFacade)\n \n-        performTestByMainFile(mainFile, mainModule, testServices, testPrefixes = emptyList(), useBodyElement = false)\n-        performTestByMainFile(mainFile, mainModule, testServices, testPrefixes = listOf(\"body\"), useBodyElement = true)\n+        performTestByMainFile(\n+            mainFile, originalFirFile, resolutionFacade, testServices, testPrefixes = emptyList(), useBodyElement = false,\n+        )\n+        performTestByMainFile(\n+            mainFile, originalFirFile, resolutionFacade, testServices, testPrefixes = listOf(\"body\"), useBodyElement = true,\n+        )\n \n         val fakeFile = createFileCopy(mainFile)\n+        val fakeFirFile = fakeFile.getOrBuildFirFile(resolutionFacade)\n \n-        performTestByMainFile(fakeFile, mainModule, testServices, testPrefixes = listOf(\"copy\"), useBodyElement = false)\n-        performTestByMainFile(fakeFile, mainModule, testServices, testPrefixes = listOf(\"copy\", \"body.copy\"), useBodyElement = true)\n+        performTestByMainFile(\n+            fakeFile, fakeFirFile, resolutionFacade, testServices, testPrefixes = listOf(\"copy\"), useBodyElement = false,\n+        )\n+        performTestByMainFile(\n+            fakeFile, fakeFirFile, resolutionFacade, testServices, testPrefixes = listOf(\"copy\", \"body.copy\"), useBodyElement = true,\n+        )\n \n         check(mainFile.getOrBuildFirFile(resolutionFacade) === originalFirFile) { \"The original FIR file must not be rebuilt\" }\n     }\n@@ -64,13 +75,12 @@\n \n     private fun performTestByMainFile(\n         mainFile: KtFile,\n-        mainModule: KtTestModule,\n+        firFile: FirFile,\n+        resolutionFacade: LLResolutionFacade,\n         testServices: TestServices,\n         testPrefixes: List<String>,\n         useBodyElement: Boolean\n     ) {\n-        val resolutionFacade = mainModule.ktModule.getResolutionFacade(mainFile.project)\n-        val firFile = mainFile.getOrBuildFirFile(resolutionFacade)\n         val targetElement = testServices.expressionMarkerProvider\n             .getBottommostSelectedElementOfType(mainFile, KtElement::class)\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9333#discussion_r4404210176"
+    },
+    "label": "POSITIVE",
+    "description": "Each test pass recomputes the resolution facade and FIR file inside performTestByMainFile.",
+    "provenance": {
+        "workItemId": "pr-9333-1b0d1ed3a4d4a408",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

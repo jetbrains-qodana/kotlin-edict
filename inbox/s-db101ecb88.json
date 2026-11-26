@@ -1,0 +1,31 @@
+{
+    "id": "s-db101ecb88",
+    "idempotencyKey": "pr-8297-c3dc1ea66ab20e14|0|POSITIVE|compiler/testData/cli/jvm/XsupressWarnings/warningSuppression.args|5770f5dbdd29e183a9817837880313ed34fc2cb4|8:8",
+    "fileRevision": {
+        "path": "compiler/testData/cli/jvm/XsupressWarnings/warningSuppression.args",
+        "revision": "5770f5dbdd29e183a9817837880313ed34fc2cb4",
+        "expectedRanges": [
+            {
+                "start": 8,
+                "end": 8
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8297,
+        "title": "[CLI] Report argument parsing problems as CLI diagnostics",
+        "discussionMessages": [
+            "you probably don't need the empty line here",
+            "Fixed in https://github.com/JetBrains/kotlin/pull/8297/changes/c8ca427135077c3e7cd4f6d4f25bb3441c5f9502"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/cli/jvm/XsupressWarnings/warningSuppression.args\n+++ b/compiler/testData/cli/jvm/XsupressWarnings/warningSuppression.args\n@@ -5,6 +5,5 @@\n -Xwarning-level=UNCHECKED_CAST\\:disabled\n -Xwarning-level=REDUNDANT_PROJECTION\\:disabled\n -Xwarning-level=REDUNDANT_SPREAD_OPERATOR_IN_NAMED_FORM_IN_ANNOTATION\\:disabled\n-\n -Xprogressive\n -Xwarning-level=CLI_ARGUMENT_WITH_DEPRECATED_NAME\\:disabled\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8297#discussion_r4072916226"
+    },
+    "label": "POSITIVE",
+    "description": "An unnecessary empty line split the contiguous command-line options in the test argument file.",
+    "provenance": {
+        "workItemId": "pr-8297-c3dc1ea66ab20e14",
+        "analysisBatchId": "9c346bb514d39617c36909f0"
+    }
+}

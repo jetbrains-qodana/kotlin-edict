@@ -1,0 +1,31 @@
+{
+    "id": "s-7f0b5c2c27",
+    "idempotencyKey": "pr-9073-184b0ff936ba5c69|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/resolution/JavaExternalConstResolver.kt|f932ac68ffde2b87cbb1384662cecaf638c314a0|66:73",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/resolution/JavaExternalConstResolver.kt",
+        "revision": "f932ac68ffde2b87cbb1384662cecaf638c314a0",
+        "expectedRanges": [
+            {
+                "start": 66,
+                "end": 73
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "`qualifierClassId == null` always means that we didn't manage to find the class, anyway. \nSo for that case, we can only hope to find something at top-level.",
+            "fixed with rewrite"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/resolution/JavaExternalConstResolver.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/resolution/JavaExternalConstResolver.kt\n@@ -43,34 +46,27 @@\n  * class, [classQualifier] can still name a JVM facade class, which is split at its last dot.\n  */\n internal fun FirSession.resolveExternalFieldValue(\n-    classQualifier: String?,\n+    classQualifier: String,\n     qualifierClassId: ClassId?,\n     fieldName: String,\n     currentPackage: FqName,\n-): Any? {\n-    if (classQualifier == null) return null\n+): MemberResolutionResult? {\n+    if (nullableSymbolProvider == null) return null\n     val propertyName = Name.identifier(fieldName)\n-    val lastDotIndex = classQualifier.lastIndexOf('.')\n-\n-    // A facade class is top-level, so a nested qualifier class cannot be one.\n-    if (qualifierClassId == null || !qualifierClassId.isNestedClass) {\n-        val qualifierPackage = when {\n-            qualifierClassId != null -> qualifierClassId.packageFqName\n-            lastDotIndex == -1 -> currentPackage\n-            else -> FqName(classQualifier.substring(0, lastDotIndex))\n-        }\n-        val qualifierClassName = qualifierClassId?.shortClassName?.asString() ?: classQualifier.substring(lastDotIndex + 1)\n-        tryResolveAsTopLevelPropertyValue(qualifierPackage, qualifierClassName, propertyName)?.let { return it }\n+    if (qualifierClassId == null) {\n+        val lastDotIndex = classQualifier.lastIndexOf('.')\n+        val qualifierPackage = if (lastDotIndex == -1) currentPackage else FqName(classQualifier.substring(0, lastDotIndex))\n+        val qualifierClassName = classQualifier.substring(lastDotIndex + 1)\n+        return tryResolveAsTopLevelPropertyValue(qualifierPackage, qualifierClassName, propertyName)\n+            ?.let(MemberResolutionResult::Constant)\n     }\n \n-    val classIds = when {\n-        qualifierClassId != null -> listOf(qualifierClassId)\n-        lastDotIndex == -1 -> listOf(ClassId(currentPackage, Name.identifier(classQualifier)), ClassId.topLevel(FqName(classQualifier)))\n-        else -> return null\n+    tryResolveAsClassMember(qualifierClassId, propertyName)?.let { return MemberResolutionResult.Constant(it) }\n+    tryResolveAsCompanionMember(qualifierClassId, propertyName)?.let { return MemberResolutionResult.Constant(it) }\n+    if (getClassDeclaredPropertySymbols(qualifierClassId, propertyName).any()) {\n+        return MemberResolutionResult.NonConstantField\n     }\n-\n-    return tryResolveAsClassMember(classIds, propertyName)\n-        ?: tryResolveAsCompanionMember(classIds, propertyName)\n+    return null\n }\n \n /**\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4403776346"
+    },
+    "label": "POSITIVE",
+    "description": "When no qualifier class resolved, the resolver fabricated candidate class IDs and attempted class-member lookup.",
+    "provenance": {
+        "workItemId": "pr-9073-184b0ff936ba5c69",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "qualified-class-context-type",
+    "fileName": "QualifiedClassContextType.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 12,
+            "end": 12
+        }
+    ]
+}

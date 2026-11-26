@@ -1,0 +1,31 @@
+{
+    "id": "s-ccf7294132",
+    "idempotencyKey": "pr-8359-9d6cb6cf818e47a2|1|NEGATIVE|plugins/scripting/scripting-tests/testData/cli/arguments/kmp/scriptInCommonFragment.out|7fb64889dba498c6134ad7a2fd2becf3dfa433ae|10:13",
+    "fileRevision": {
+        "path": "plugins/scripting/scripting-tests/testData/cli/arguments/kmp/scriptInCommonFragment.out",
+        "revision": "7fb64889dba498c6134ad7a2fd2becf3dfa433ae",
+        "expectedRanges": [
+            {
+                "start": 10,
+                "end": 13
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8359,
+        "title": "Compiler: drop -Xuse-fir-lt compiler argument (KT-86283)",
+        "discussionMessages": [
+            "The problem with missing functionality in the `CollectAdditionalScriptSourcesExtension` is quite important imho, although your PR did not create it, of course. So we may decide that we need a followup instead.",
+            "This is also incorrect. The error should still be reported, and the result should be COMPILATION_ERROR\nThis is also a missing LT compilation code path.\nWe need LT-compatible version of `JvmFrontendPipelinePhase.checkIfScriptsInCommonSources` and change the use site accordingly."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/scripting/scripting-tests/testData/cli/arguments/kmp/scriptInCommonFragment.out\n+++ b/plugins/scripting/scripting-tests/testData/cli/arguments/kmp/scriptInCommonFragment.out\n@@ -7,16 +7,7 @@\n as no stability/compatibility guarantees are given on\n compiler or generated code. Use it at your own risk!\n \n-plugins/scripting/scripting-tests/testData/cli/arguments/kmp/src/a.kt:1:1: warning: 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573\n-expect class A {\n-^^^^^^\n-plugins/scripting/scripting-tests/testData/cli/arguments/kmp/src/a.kt:5:1: warning: 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573\n-expect class B {\n-^^^^^^\n-plugins/scripting/scripting-tests/testData/cli/arguments/kmp/src/b.kt:1:1: warning: 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573\n-actual class A {\n-^^^^^^\n-plugins/scripting/scripting-tests/testData/cli/arguments/kmp/src/c.kt:1:1: warning: 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573\n-actual class B {\n-^^^^^^\n-OK\n+error: script files in common source roots are not supported. Misplaced files:\n+    $TESTDATA_DIR$/src/s1.kts\n+    $TESTDATA_DIR$/src/s2.kts\n+COMPILATION_ERROR\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8359#discussion_r4492454191"
+    },
+    "label": "NEGATIVE",
+    "description": "The expected result reports unsupported scripts in common source roots and a compilation failure.",
+    "provenance": {
+        "workItemId": "pr-8359-9d6cb6cf818e47a2",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

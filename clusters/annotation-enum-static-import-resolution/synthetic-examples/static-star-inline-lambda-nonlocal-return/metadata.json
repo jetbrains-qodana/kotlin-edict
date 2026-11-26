@@ -1,0 +1,11 @@
+{
+    "id": "static-star-inline-lambda-nonlocal-return",
+    "fileName": "StaticStarInlineLambdaNonlocalReturn.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 24,
+            "end": 24
+        }
+    ]
+}

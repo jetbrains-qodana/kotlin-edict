@@ -1,0 +1,25 @@
+{
+    "id": "s-0ace2d4b1a",
+    "idempotencyKey": "annotation-enum-static-import-resolution|commit-d76925afa91ac5b|1|NEGATIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt|d76925afa91ac5bfb5f961efaa7e7516bf2bebcb|223:228",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt",
+        "revision": "d76925afa91ac5bfb5f961efaa7e7516bf2bebcb",
+        "expectedRanges": [
+            {
+                "start": 223,
+                "end": 228
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "d76925afa91ac5bfb5f961efaa7e7516bf2bebcb",
+        "url": "https://github.com/JetBrains/kotlin/commit/d76925afa91ac5bfb5f961efaa7e7516bf2bebcb"
+    },
+    "label": "NEGATIVE",
+    "description": "Annotation enum qualifiers are resolved through the scope resolver, preserving nested class identity for qualified and static-imported values.",
+    "provenance": {
+        "workItemId": "commit-d76925afa91ac5b"
+    },
+    "syntheticExampleId": "annotation-enum-qualifier-uses-scope-resolver"
+}

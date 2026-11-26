@@ -1,0 +1,31 @@
+{
+    "id": "s-b2c59d2110",
+    "idempotencyKey": "pr-9045-9d343d2103dc8677|4|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/src/test/kotlin/SerializationTest.kt|dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36|117:124",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/test/kotlin/SerializationTest.kt",
+        "revision": "dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36",
+        "expectedRanges": [
+            {
+                "start": 117,
+                "end": 124
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "I'd say you should add more tests (custom types, lists...).",
+            "keeping this open for now and will generate some more tests"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/test/kotlin/SerializationTest.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/test/kotlin/SerializationTest.kt\n@@ -50,0 +94,54 @@\n+\n+    @Test\n+    @DisplayName(\"Compiler plugin options and ordering are serialized correctly\")\n+    fun compilerPluginsSerialization() {\n+        val plugin = CompilerPluginImpl(\n+            pluginId = \"org.jetbrains.kotlin.allopen\",\n+            classpath = listOf(Path(\"/plugins/allopen.jar\")),\n+            rawArguments = listOf(CompilerPluginOptionImpl(\"annotation\", \"org.example.Open\")),\n+            orderingRequirements = setOf(\n+                CompilerPluginPartialOrderImpl(CompilerPluginPartialOrderRelationImpl.BEFORE, \"org.jetbrains.kotlin.noarg\")\n+            )\n+        )\n+        val deserialized = serializer.serializeAndDeserialize(plugin)\n+        assertEquals(plugin.pluginId, deserialized.pluginId)\n+        assertEquals(plugin.classpath, deserialized.classpath)\n+        assertEquals(plugin.rawArguments.first().key, deserialized.rawArguments.first().key)\n+        assertEquals(plugin.rawArguments.first().value, deserialized.rawArguments.first().value)\n+        assertEquals(plugin.orderingRequirements.first().otherPluginId, deserialized.orderingRequirements.first().otherPluginId)\n+        assertEquals(plugin.orderingRequirements.first().relation, deserialized.orderingRequirements.first().relation)\n+    }\n+\n+    @Test\n+    @DisplayName(\"Jsr305 sealed hierarchy serialization\")\n+    fun jsr305Serialization() {\n+        val global = Jsr305Impl.Global(Jsr305Impl.Mode.STRICT)\n+        val migration = Jsr305Impl.UnderMigration(Jsr305Impl.Mode.WARN)\n+        val specific = Jsr305Impl.SpecificAnnotation(\"javax.annotation.Nonnull\", Jsr305Impl.Mode.IGNORE)\n+\n+        assertEquals(global, serializer.serializeAndDeserialize<Jsr305Impl.Global>(global))\n+        assertEquals(migration, serializer.serializeAndDeserialize<Jsr305Impl.UnderMigration>(migration))\n+        assertEquals(specific, serializer.serializeAndDeserialize<Jsr305Impl.SpecificAnnotation>(specific))\n+    }\n+\n+    @Test\n+    @DisplayName(\"WarningLevel and NullabilityAnnotation serialization\")\n+    fun warningLevelsAndNullabilitySerialization() {\n+        val warningLevel = WarningLevelImpl(\"UNUSED_VARIABLE\", WarningLevelImpl.Severity.ERROR)\n+        val deserializedWarning = serializer.serializeAndDeserialize(warningLevel)\n+        assertEquals(warningLevel, deserializedWarning)\n+\n+        val nullability = NullabilityAnnotationImpl(\"org.jspecify.nullness.Nullable\", NullabilityAnnotationImpl.Mode.STRICT)\n+        val deserializedNullability = serializer.serializeAndDeserialize(nullability)\n+        assertEquals(nullability, deserializedNullability)\n+    }\n+\n+    @Test\n+    @DisplayName(\"ProfileCompilerCommand and RestrictedArgViolation serialization\")\n+    fun profileCompilerCommandAndRestrictedArgViolationSerialization() {\n+        val profileCmd = ProfileCompilerCommandImpl(Path(\"/path/to/profiler\"), \"start\", Path(\"/path/to/out\"))\n+        val deserializedCmd = serializer.serializeAndDeserialize(profileCmd)\n+        assertEquals(profileCmd, deserializedCmd)\n+\n+        val warning = RestrictedArgViolation.Warning(\"warning message\")\n+        val deserializedWarning = serializer.serializeAndDeserialize<RestrictedArgViolation.Warning>(warning)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375629207"
+    },
+    "label": "NEGATIVE",
+    "description": "Serialization coverage includes each JSR-305 sealed hierarchy variant.",
+    "provenance": {
+        "workItemId": "pr-9045-9d343d2103dc8677",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "build-tools-public-nullability-annotation-implementation",
+    "fileName": "NullabilityAnnotationsRelated.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 10,
+            "end": 10
+        }
+    ]
+}

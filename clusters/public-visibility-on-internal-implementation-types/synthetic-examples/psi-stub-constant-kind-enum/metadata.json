@@ -1,0 +1,11 @@
+{
+    "id": "psi-stub-constant-kind-enum",
+    "fileName": "KotlinConstantValue.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 6
+        }
+    ]
+}

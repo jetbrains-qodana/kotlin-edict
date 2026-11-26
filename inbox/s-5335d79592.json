@@ -1,0 +1,30 @@
+{
+    "id": "s-5335d79592",
+    "idempotencyKey": "pr-9613-25d467e64c4624a9|0|POSITIVE|kotlin-native/backend.native/compiler/ir/backend.native/build.gradle.kts|fd247fb49c21d470bdf436e14fabe2639083be1e|23:23",
+    "fileRevision": {
+        "path": "kotlin-native/backend.native/compiler/ir/backend.native/build.gradle.kts",
+        "revision": "fd247fb49c21d470bdf436e14fabe2639083be1e",
+        "expectedRanges": [
+            {
+                "start": 23,
+                "end": 23
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9613,
+        "title": "demiurg906/k1-dependencies-removal-4-objc-export-tests",
+        "discussionMessages": [
+            "`\":core:deserialization\"` is mentioned twice"
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/backend.native/compiler/ir/backend.native/build.gradle.kts\n+++ b/kotlin-native/backend.native/compiler/ir/backend.native/build.gradle.kts\n@@ -20,7 +20,6 @@\n     implementation(intellijJDom())\n     implementation(intellijCore())\n     implementation(project(\":compiler:cli\"))\n-    implementation(project(\":core:deserialization\"))\n     implementation(project(\":compiler:psi:psi-frontend-utils\"))\n     implementation(project(\":compiler:fir:fir-serialization\"))\n     implementation(project(\":compiler:fir:fir-native\"))\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9613#discussion_r4546089632"
+    },
+    "label": "POSITIVE",
+    "description": "The core deserialization project dependency is declared twice in the same dependency block.",
+    "provenance": {
+        "workItemId": "pr-9613-25d467e64c4624a9",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

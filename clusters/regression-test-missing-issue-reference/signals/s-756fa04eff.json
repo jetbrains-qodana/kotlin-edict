@@ -1,0 +1,32 @@
+{
+    "id": "s-756fa04eff",
+    "idempotencyKey": "pr-9772-7f9cb2c2dad54cde|0|NEGATIVE|plugins/parcelize/parcelize-compiler/testData/diagnostics/properties.kt|7ddfccf98c301d825f96c9ea133f203538a58b4f|3:3",
+    "fileRevision": {
+        "path": "plugins/parcelize/parcelize-compiler/testData/diagnostics/properties.kt",
+        "revision": "7ddfccf98c301d825f96c9ea133f203538a58b4f",
+        "expectedRanges": [
+            {
+                "start": 3,
+                "end": 3
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9772,
+        "title": "KT-89663, KT-91411…: Migrate diagnostic tests to phased runner and remove obsolete PSI-based tests across platforms",
+        "discussionMessages": [
+            "/final",
+            "Interesting, this actually revealed a bug in parcelize. Could you add a comment referring to the issue? Or I can I do it after this is merged, as you prefer.\n\nhttps://issuetracker.google.com/585078316",
+            "Added link to ticket into test comment."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/parcelize/parcelize-compiler/testData/diagnostics/properties.kt\n+++ b/plugins/parcelize/parcelize-compiler/testData/diagnostics/properties.kt\n@@ -1,5 +1,6 @@\n // RUN_PIPELINE_TILL: FRONTEND\n // WITH_STDLIB\n+// ISSUE: https://issuetracker.google.com/585078316\n package test\n \n import kotlinx.parcelize.*\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9772#discussion_r4550980428"
+    },
+    "label": "NEGATIVE",
+    "description": "The Parcelize diagnostic test links the issue tracking the revealed serialization bug.",
+    "provenance": {
+        "workItemId": "pr-9772-7f9cb2c2dad54cde",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

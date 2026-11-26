@@ -1,0 +1,32 @@
+{
+    "id": "s-5fe392a725",
+    "idempotencyKey": "pr-9045-cff5bf5ca75d63c3|0|POSITIVE|compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt|8e832bbee510cd398442990c8a5ce3b274a3bdf0|638:640",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt",
+        "revision": "8e832bbee510cd398442990c8a5ce3b274a3bdf0",
+        "expectedRanges": [
+            {
+                "start": 638,
+                "end": 640
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "This is better than the previous design, but it still uses reflection. What about the `when`? Any reason why it can't be used? \n\nI've always been under the impression that reflection is slow. Builds should be fast, so are you sure we are not losing something here? Can you measure? Just a simple \"print at the start of the method\"/\"print at the end of the method\" could give us a picture.",
+            "we can use `when`, I guess the only reason now that I can think of is that we'd have to write it twice - in getter and setter, and they're only generated for argument classes, not for other objects. So it'll be more annoying to maintain. \r\nBut yeah, we could change it. I just don't see the few calls made by the user to configure options as something that is on the hot path in terms of build speed",
+            "done for arguments"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n@@ -635,29 +776,3 @@\n   public fun toCompilationInputs(): List<String> = toCompilerArgumentsAffectingOutcome().compilerToArgumentStrings(allowArgFileInValues = false).sorted()\n \n   public companion object {\n-    private val propertyAccessMap: Map<String, KMutableProperty1<*, *>> = buildMap {\n-      put(\"X_ABI_STABILITY\", JvmCompilerArgumentsImpl::abiStability)\n-      put(\"X_ADD_MODULES\", JvmCompilerArgumentsImpl::additionalJavaModules)\n-      put(\"X_ALLOW_NO_SOURCE_FILES\", JvmCompilerArgumentsImpl::allowNoSourceFiles)\n-      put(\"X_ALLOW_UNSTABLE_DEPENDENCIES\", JvmCompilerArgumentsImpl::allowUnstableDependencies)\n-      put(\"X_ANNOTATIONS_IN_METADATA\", JvmCompilerArgumentsImpl::annotationsInMetadata)\n-      put(\"X_ASSERTIONS\", JvmCompilerArgumentsImpl::assertionsMode)\n-      put(\"X_BACKEND_THREADS\", JvmCompilerArgumentsImpl::backendThreads)\n-      put(\"X_BUILD_FILE\", JvmCompilerArgumentsImpl::buildFile)\n-      put(\"X_DEBUG\", JvmCompilerArgumentsImpl::enableDebugMode)\n-      put(\"X_DEFAULT_SCRIPT_EXTENSION\", JvmCompilerArgumentsImpl::defaultScriptExtension)\n-      put(\"X_DIRECT_JAVA_ACTUALIZATION\", JvmCompilerArgumentsImpl::directJavaActualization)\n-      put(\"X_DISABLE_STANDARD_SCRIPT\", JvmCompilerArgumentsImpl::disableStandardScript)\n-      put(\"X_EMIT_JVM_TYPE_ANNOTATIONS\", JvmCompilerArgumentsImpl::emitJvmTypeAnnotations)\n-      put(\"X_ENHANCED_COROUTINES_DEBUGGING\", JvmCompilerArgumentsImpl::enhancedCoroutinesDebugging)\n-      put(\"X_FRIEND_PATHS\", JvmCompilerArgumentsImpl::friendPaths)\n-      put(\"X_GENERATE_STRICT_METADATA_VERSION\", JvmCompilerArgumentsImpl::strictMetadataVersionSemantics)\n-      put(\"X_IGNORED_ANNOTATIONS_FOR_BRIDGES\", JvmCompilerArgumentsImpl::ignoredAnnotationsForBridges)\n-      put(\"X_INDY_ALLOW_ANNOTATED_LAMBDAS\", JvmCompilerArgumentsImpl::indyAllowAnnotatedLambdas)\n-      put(\"X_JAVA_DIRECT\", JvmCompilerArgumentsImpl::javaDirect)\n-      put(\"X_JAVA_PACKAGE_PREFIX\", JvmCompilerArgumentsImpl::javaPackagePrefix)\n-      put(\"X_JAVA_SOURCE_ROOTS\", JvmCompilerArgumentsImpl::javaSourceRoots)\n-      put(\"X_JDK_RELEASE\", JvmCompilerArgumentsImpl::jdkRelease)\n-      put(\"X_JSPECIFY_ANNOTATIONS\", JvmCompilerArgumentsImpl::jspecifyAnnotations)\n-      put(\"X_JVM_DEFAULT\", JvmCompilerArgumentsImpl::jvmDefault)\n-      put(\"X_JVM_ENABLE_PREVIEW\", JvmCompilerArgumentsImpl::enableJvmPreview)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4386166019"
+    },
+    "label": "POSITIVE",
+    "description": "Generated argument access retains a map of reflective mutable-property references.",
+    "provenance": {
+        "workItemId": "pr-9045-cff5bf5ca75d63c3",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

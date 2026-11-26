@@ -1,0 +1,6 @@
+{
+    "id": "internal-string-interpolation-prefix-stub",
+    "fileName": "KotlinStringInterpolationPrefixStubImpl.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

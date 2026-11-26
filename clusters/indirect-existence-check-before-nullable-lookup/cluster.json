@@ -1,0 +1,5 @@
+{
+    "id": "indirect-existence-check-before-nullable-lookup",
+    "language": "Kotlin",
+    "status": "Pending"
+}

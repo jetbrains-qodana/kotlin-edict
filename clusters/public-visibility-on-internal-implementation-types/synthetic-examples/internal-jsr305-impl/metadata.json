@@ -1,0 +1,6 @@
+{
+    "id": "internal-jsr305-impl",
+    "fileName": "Jsr305Related.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

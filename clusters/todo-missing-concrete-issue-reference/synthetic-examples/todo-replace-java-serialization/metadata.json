@@ -1,0 +1,11 @@
+{
+    "id": "todo-replace-java-serialization",
+    "fileName": "TodoReplaceJavaSerialization.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 6
+        }
+    ]
+}

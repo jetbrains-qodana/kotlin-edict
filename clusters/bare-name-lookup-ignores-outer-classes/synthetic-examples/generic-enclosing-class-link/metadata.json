@@ -1,0 +1,11 @@
+{
+    "id": "generic-enclosing-class-link",
+    "fileName": "GenericEnclosingClassLink.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 10,
+            "end": 10
+        }
+    ]
+}

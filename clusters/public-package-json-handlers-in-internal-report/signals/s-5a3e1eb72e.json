@@ -1,0 +1,33 @@
+{
+    "id": "s-5a3e1eb72e",
+    "idempotencyKey": "pr-8818-f5620af2e63d81b3|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedPackageJsonTask.kt|ab2e8cc34802afadc69ffd43fcc6ffff5edff828|73:73",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedPackageJsonTask.kt",
+        "revision": "ab2e8cc34802afadc69ffd43fcc6ffff5edff828",
+        "expectedRanges": [
+            {
+                "start": 73,
+                "end": 73
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "Please, make sure this doesn't contain AI slop. \n",
+            "not sure what is this? it seems to be something from the legacy",
+            "yes, it is used both in `KotlinPackageJsonTask` and in `PublicPackageJsonTask` the same way. There is not specific comment covering the use, but it used to invalidate `PackageJsonTask`s when `compilation.packageJson { }` is changed. This pattern/tweak was introduced in `a5893d4b`. I have followed the same so to say.  Removed, after decided we won't need it for now. ",
+            "Good that it's removed. `packageJsonHandlers` are only intended to modify the public, published package.json and should not be used for the internal npm dependency report."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedPackageJsonTask.kt\n+++ /dev/null\n@@ -50,47 +0,0 @@\n-\n-    /** One entry per compilation; `@Nested` fingerprints each entry's own annotated properties. */\n-    @get:Nested\n-    abstract val compilationsDependencies: ListProperty<CompilationNpmDependencies>\n-\n-    @get:OutputDirectory\n-    abstract val outputDirectory: DirectoryProperty\n-\n-    @TaskAction\n-    fun generate() {\n-        val outputDirectory = outputDirectory.get().asFile\n-\n-        compilationsDependencies.get().forEach { compilation ->\n-            val moduleName = compilation.moduleName.get()\n-            val direct = compilation.directDependencies.get()\n-            val others = compilation.toolDependencies.get() + compilation.transitiveArtifacts.files.flatMap { it.npmDependencies() }\n-\n-            packageJson(\n-                name = moduleName,\n-                version = compilation.packageVersion.get(),\n-                main = compilation.main.get(),\n-                types = compilation.types.orNull,\n-                npmDependencies = disambiguateDependencies(moduleName, direct, others, logger).map { it.toDeclaration() },\n-                packageJsonHandlers = compilation.packageJsonHandlers.get(),\n-            ).saveTo(outputDirectory.resolve(moduleName).resolve(NpmProject.PACKAGE_JSON))\n-        }\n-    }\n-\n-    /** Either another project's `package.json`, or a Maven library's klib with its `package.json` inside. */\n-    private fun File.npmDependencies(): Collection<KotlinNpmDependency> {\n-        val packageJson = when {\n-            name == NpmProject.PACKAGE_JSON -> fromSrcPackageJson(this)\n-            isCompatibleArchive -> ZipFile(this).use { zip ->\n-                zip.getEntry(NpmProject.PACKAGE_JSON)\n-                    ?.let { zip.getInputStream(it).reader().use { reader -> Gson().fromJson(reader, PackageJson::class.java) } }\n-            }\n-            else -> null\n-        } ?: return emptyList()\n-\n-        return packageJson.npmDependencies()\n-    }\n-}\n-\n-/** The npm dependency inputs of one compilation, filled in `setupSharedNpmSubproject.kt`. */\n-internal abstract class CompilationNpmDependencies {\n-\n-    /** `lib-b` for the main compilation, `lib-b-test` for the test one; also the output folder name. */\n@@ -120,19 +0,0 @@\n-    @get:PathSensitive(PathSensitivity.NONE)\n-    abstract val transitiveArtifacts: ConfigurableFileCollection\n-\n-    /** Lambdas cannot be fingerprinted; [packageJsonInputHandlers] carries the up-to-date check instead. */\n-    @get:Internal\n-    abstract val packageJsonHandlers: ListProperty<Action<PackageJson>>\n-\n-    /** Runs the handlers against a dummy [PackageJson] so a change inside one re-runs the task. */\n-    @Suppress(\"unused\")\n-    @get:Input\n-    val packageJsonInputHandlers: Provider<PackageJson>\n-        get() = packageJsonHandlers.map { handlers ->\n-            PackageJson(fakePackageJsonValue, fakePackageJsonValue).apply {\n-                handlers.forEach { it.execute(this) }\n-            }\n-        }\n-}\n-\n-/**\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4263117529"
+    },
+    "label": "POSITIVE",
+    "description": "The internal npm dependency report applies handlers intended only for the public published package.json.",
+    "provenance": {
+        "workItemId": "pr-8818-f5620af2e63d81b3",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

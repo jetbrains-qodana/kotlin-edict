@@ -1,0 +1,35 @@
+{
+    "id": "s-1cb4a06a60",
+    "idempotencyKey": "pr-8818-a43bb48578beec79|2|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt|838379cad149deb5bf350249405d1264311ed317|121:121,125:125",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt",
+        "revision": "838379cad149deb5bf350249405d1264311ed317",
+        "expectedRanges": [
+            {
+                "start": 121,
+                "end": 121
+            },
+            {
+                "start": 125,
+                "end": 125
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "I'm a bit concerned about the 'low level' filtering. Can't we just fetch all files and them handle them later? We expect to only see `.klibs` and the dependency-report json, right?\n\n`view.lenient(true)` is best avoided because if dependencies can't be resolved for good reasons then those errors are ignored.",
+            "Reworked. Main report is now secondary variant of `<target>RuntimeElements`, with own `Usage` and `artifactType`."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n@@ -101,35 +141,17 @@\n         usesPlatformOf(compilation.target)\n         attributes.attribute(Usage.USAGE_ATTRIBUTE, KotlinUsages.consumerRuntimeUsage(compilation.target))\n         attributes.attribute(Category.CATEGORY_ATTRIBUTE, categoryByName(Category.LIBRARY))\n-        dependencies.addAllLater(runtimeDependencies)\n+        listOf(API_SCOPE, IMPLEMENTATION_SCOPE, RUNTIME_ONLY_SCOPE).forEach { scope ->\n+            // TODO(KT-91337): for associated compilations, this holds main output and triggers main compile.\n+            extendsFrom(compilationDependencyConfigurationByScope(compilation, scope))\n+        }\n     }\n-}\n \n-private fun Project.declaredRuntimeDependencies(compilation: KotlinJsIrCompilation): Provider<List<Dependency>> = provider {\n-    listOf(API_SCOPE, IMPLEMENTATION_SCOPE, RUNTIME_ONLY_SCOPE)\n-        .flatMap { scope -> compilationDependencyConfigurationByScope(compilation, scope).allDependencies }\n-        .filter { it !is FileCollectionDependency }\n-}\n-\n-internal fun Project.sharedPackageJsonArtifacts(resolver: Configuration, platform: HasPlatformDisambiguator): FileCollection {\n-    val projectView = resolver.incoming.artifactView { view ->\n-        view.withVariantReselection()\n-        view.componentFilter { it is ProjectComponentIdentifier }\n+/** Projects offer their report; other dependencies are turned into one by [PackageJsonToNpmDependencyReportTransform]. */\n+internal fun Project.npmRuntimeDependenciesReports(resolver: Configuration, platform: HasPlatformDisambiguator): FileCollection =\n+    resolver.incoming.artifactView { view ->\n         view.attributes { attributes ->\n-            sharedPackageJsonAttributes(attributes, platform.npmSharedPackageJsonForDependentsUsageName)\n+            attributes.attribute(Usage.USAGE_ATTRIBUTE, usageByName(platform.npmRuntimeDependenciesUsageName))\n+            attributes.attribute(ARTIFACT_TYPE_ATTRIBUTE, NPM_DEPENDENCY_REPORT_ARTIFACT_TYPE)\n         }\n-        view.lenient(true)\n-    }\n-    val moduleView = resolver.incoming.artifactView { view ->\n-        view.componentFilter { it is ModuleComponentIdentifier }\n-        view.lenient(true)\n-    }\n-    return files(\n-        projectView.npmSharedPackageJsonForDependentsFiles(platform.npmSharedPackageJsonForDependentsUsageName),\n-        moduleView.files,\n-    )\n-}\n-\n-/** Reselection also matches variants that declare no Usage at all, so drop everything that is not ours: KT-85517. */\n-private fun ArtifactView.npmSharedPackageJsonForDependentsFiles(usageName: String) = artifacts.resolvedArtifacts\n-    .map { artifacts -> artifacts.filter { it.variant.attributes.getAttributeSafely(Usage.USAGE_ATTRIBUTE) == usageName }.map { it.file } }\n+    }.files\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4401100378"
+    },
+    "label": "POSITIVE",
+    "description": "Both artifact views are lenient, so genuine dependency-resolution failures are ignored.",
+    "provenance": {
+        "workItemId": "pr-8818-a43bb48578beec79",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

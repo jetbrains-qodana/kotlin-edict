@@ -1,0 +1,36 @@
+{
+    "id": "s-047b6353c7",
+    "idempotencyKey": "pr-9734-94079a7f65525ec3|0|NEGATIVE|compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation.kt|7f3735565b4a3148a155150cb6c3456d37b78309|171:173,186:187",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation.kt",
+        "revision": "7f3735565b4a3148a155150cb6c3456d37b78309",
+        "expectedRanges": [
+            {
+                "start": 171,
+                "end": 173
+            },
+            {
+                "start": 186,
+                "end": 187
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9734,
+        "title": "Cover JsDtsGenerationOperation OUTPUT_NAME and MAIN_MODULE_NAME",
+        "discussionMessages": [
+            "It's out of the scope here, but \n1. It's worth clarifying what the main KLIB is\n2. It's probably worth unifying the spelling. Is it KLIB, Klib, or klib.",
+            "Went with KLIB, since that's what the rest of the file already uses (the class KDoc and the klibs property description). I changed the lowercase occurrences from the suggestions to match.",
+            "As for the main KLIB definition, that's exactly KT-90598: the API doesn't say which KLIB is the main one, and the impl silently takes the last one in the list. It's in progress, so I'd rather leave the clarification to that fix than add a sentence here that may become outdated."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation.kt\n@@ -164,18 +164,27 @@\n             Option(\"USE_UNKNOWN_INSTEAD_ANY\", KotlinReleaseVersion(2, 5, 0))\n \n         /**\n-         * The name of the generated declaration file.\n+         * The base name of the generated declaration file, without the extension.\n          * Must match the JS linking `-ir-output-name`.\n-         * If `null`, the name is taken from the main KLIB manifest.\n+         * The name is resolved in the following order; the first value that is not `null` is used:\n+         * 1. The value of this option.\n+         * 2. [org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmCompilerKlibArguments.X_IR_PER_MODULE_OUTPUT_NAME] the main KLIB was compiled with.\n+         * 3. [org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmArguments.X_IR_MODULE_NAME] the main KLIB was compiled with.\n+         * 4. [org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmArguments.IR_OUTPUT_NAME] the main KLIB was compiled with.\n          */\n         @JvmField\n         public val OUTPUT_NAME: Option<String?> =\n             Option(\"OUTPUT_NAME\", KotlinReleaseVersion(2, 5, 0))\n \n         /**\n-         * The name of the main module: the global namespace for the `umd` and `plain` module kinds.\n+         * The name of the main module. For the `umd` and `plain` module kinds, it is the name of the global namespace\n+         * in the declarations, converted to a valid identifier; other module kinds do not use it.\n          * Must match the JS linking `-Xir-module-name`.\n-         * If `null`, [OUTPUT_NAME] is used, then the name of the main KLIB.\n+         * The name is resolved in the following order; the first value that is not `null` is used:\n+         * 1. The value of this option.\n+         * 2. The value of [OUTPUT_NAME].\n+         * 3. [org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmArguments.X_IR_MODULE_NAME] the main KLIB was compiled with.\n+         * 4. [org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmArguments.IR_OUTPUT_NAME] the main KLIB was compiled with.\n          */\n         @JvmField\n         public val MAIN_MODULE_NAME: Option<String?> =\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9734#discussion_r4543869833"
+    },
+    "label": "NEGATIVE",
+    "description": "The added option-resolution documentation consistently uses the established uppercase KLIB spelling.",
+    "provenance": {
+        "workItemId": "pr-9734-94079a7f65525ec3",
+        "analysisBatchId": "afad5cc44355d396149e0f01"
+    }
+}

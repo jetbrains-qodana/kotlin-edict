@@ -1,0 +1,7 @@
+{
+    "id": "qualified-member-type-before-search",
+    "fileName": "AnnotationEnumQualifiedMemberResolution.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt"
+}

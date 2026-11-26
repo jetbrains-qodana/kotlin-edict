@@ -1,0 +1,34 @@
+{
+    "id": "s-052564e670",
+    "idempotencyKey": "pr-8818-42a70c9746cd4374|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt|397beb3e84d6df8fe5fadc507c82495fe7959581|132:135",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt",
+        "revision": "397beb3e84d6df8fe5fadc507c82495fe7959581",
+        "expectedRanges": [
+            {
+                "start": 132,
+                "end": 135
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "I'm not sure filtering by extension is correct or necessary.\n\nThe configuration should just get klibs, or unpacked klibs.\n",
+            "discussed. \r\n\r\nWill keep the filtering for now to avoid trigger compilation tasks. The compilation tasks are triggered unnecessarily by the associator.\r\n\r\n@rbbozkurt will file an issue to remove the filter and update the associator",
+            "@rbbozkurt Did you remove the filter in this commit?\nhttps://github.com/JetBrains/kotlin/pull/8818/changes/6142404fa54fb47567698fd46d12663b58be48a6#diff-2768be485e680567eec94ceffef4f4caf5c4ace82159afdd830f046124edc92bL229-L243",
+            "Yes, I removed it. The filter silently dropped unpacked klibs and `package.json` files declared with `files(...)`. Main's output is also a directory, so no filter could keep klibs and unpacked klibs while dropping main's output. So we decided to accept the extra main compilation for test compilations and filed KT-91337 to fix the associator. It is referenced as a TODO in `createNpmRuntimeDependenciesResolver`.",
+            "got it, thanks"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n@@ -129,10 +149,1 @@\n \n-// Drops file deps that are not all klibs: only a klib can carry package.json.\n-// Tests get main output as one; Gradle would compile main just to resolve it.\n-private fun Project.declaredRuntimeDependencies(compilation: KotlinJsIrCompilation): Provider<List<Dependency>> = provider {\n-    listOf(API_SCOPE, IMPLEMENTATION_SCOPE, RUNTIME_ONLY_SCOPE)\n-        .flatMap { scope -> compilationDependencyConfigurationByScope(compilation, scope).allDependencies }\n-        .filter { it !is FileCollectionDependency || it.files.all { file -> file.extension == KLIB_TYPE } }\n-}\n-\n-/** Projects offer their report; klibs are turned into one by [KlibToNpmDependencyReportTransform]. */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4473537748"
+    },
+    "label": "POSITIVE",
+    "description": "Runtime dependency collection filters file dependencies by .klib extension, dropping unpacked klibs and package.json files.",
+    "provenance": {
+        "workItemId": "pr-8818-42a70c9746cd4374",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

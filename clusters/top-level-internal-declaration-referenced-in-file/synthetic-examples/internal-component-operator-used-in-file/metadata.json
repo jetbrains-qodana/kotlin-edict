@@ -1,0 +1,11 @@
+{
+    "id": "internal-component-operator-used-in-file",
+    "fileName": "InternalComponentOperatorUsedInFile.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

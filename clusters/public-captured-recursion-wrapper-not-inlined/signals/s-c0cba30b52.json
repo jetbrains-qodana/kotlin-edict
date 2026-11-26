@@ -1,0 +1,30 @@
+{
+    "id": "s-c0cba30b52",
+    "idempotencyKey": "pr-9004-1a2d32996f80b3f1|0|POSITIVE|compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/InferenceUtils.kt|b3350005649af8b54cccfa62fecb15113f317b81|77:77",
+    "fileRevision": {
+        "path": "compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/InferenceUtils.kt",
+        "revision": "b3350005649af8b54cccfa62fecb15113f317b81",
+        "expectedRanges": [
+            {
+                "start": 77,
+                "end": 77
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "Seems like might be private.\nAlso, I'd inline the impl from the interface to avoid scope pollution."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/InferenceUtils.kt\n+++ b/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/InferenceUtils.kt\n@@ -54,31 +52,26 @@\n-    if (languageVersionSettings.supportsFeature(LanguageFeature.ConsiderUseSiteRecursiveBoundsOnCapturedTypes)) {\n-        hasRecursionInTypeParametersOrCapturedTypes()\n-    } else {\n-        @OptIn(OnlyForDefaultLanguageFeatureDisabled::class)\n-        typeConstructor().hasRecursiveTypeParametersWithGivenSelfType()\n+fun TypeConstructorMarker.hasRecursionCapturedTypes(): Boolean {\n+    fun TypeConstructorMarker.hasRecursiveSupertypes() =\n+        supertypes().any { it.typeConstructor().hasRecursionCapturedTypes() }\n+\n+    return when {\n+        isIntersection() -> hasRecursiveSupertypes()\n+        this is CapturedTypeConstructorMarker -> hasRecursiveBounds()\n+        else -> false\n     }\n+}\n \n context(c: TypeSystemInferenceExtensionContext)\n-private fun KotlinTypeMarker.hasRecursionInTypeParametersOrCapturedTypes(): Boolean {\n-    if (typeConstructor().getParameters().any { it.hasRecursiveBounds(typeConstructor()) }) return true\n-    if (!c.isK2) return false\n-\n-    val simpleType = unwrapToSimpleTypeUsingLowerBound()\n-\n-    if (simpleType is CapturedTypeMarker || simpleType.typeConstructor().isIntersection()) {\n-        return simpleType.typeConstructor().supertypes().any { it.hasRecursionInTypeParametersOrCapturedTypes() }\n-                || simpleType is CapturedTypeMarker && simpleType.hasRecursiveBounds()\n-    }\n-\n-    return false\n-}\n+private fun CapturedTypeConstructorMarker.hasRecursiveBounds(): Boolean =\n+    supertypes().any { it.hasAsArgument(this) }\n \n context(c: TypeSystemInferenceExtensionContext)\n-fun CapturedTypeMarker.hasRecursiveBounds(): Boolean = with(c) { hasRecursiveBounds() }\n+private fun KotlinTypeMarker.hasAsArgument(constructor: TypeConstructorMarker): Boolean = when {\n+    typeConstructor().isIntersection() -> typeConstructor().supertypes().any { it.hasAsArgument(constructor) }\n+    else -> getArguments().any { it.getType()?.typeConstructor() == constructor }\n+}\n \n-@OnlyForDefaultLanguageFeatureDisabled(LanguageFeature.ConsiderUseSiteRecursiveBoundsOnCapturedTypes)\n context(c: TypeSystemInferenceExtensionContext)\n-private fun TypeConstructorMarker.hasRecursiveTypeParametersWithGivenSelfType(): Boolean {\n+fun TypeConstructorMarker.hasRecursiveTypeParametersWithGivenSelfType(): Boolean {\n     if (getParameters().any { it.hasRecursiveBounds(this) }) return true\n     if (!c.isK2) return false\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4413017194"
+    },
+    "label": "POSITIVE",
+    "description": "A public captured-type extension only delegates to an interface implementation of the recursion check.",
+    "provenance": {
+        "workItemId": "pr-9004-1a2d32996f80b3f1",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

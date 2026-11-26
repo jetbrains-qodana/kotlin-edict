@@ -1,0 +1,32 @@
+{
+    "id": "s-3b3b6e10b3",
+    "idempotencyKey": "pr-9204-3ef97d5fe25d2feb|1|NEGATIVE|kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolIrLinker.kt|3f9e9f9815aa033428a9b94fb1f632de749b3b3c|170:172",
+    "fileRevision": {
+        "path": "kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolIrLinker.kt",
+        "revision": "3f9e9f9815aa033428a9b94fb1f632de749b3b3c",
+        "expectedRanges": [
+            {
+                "start": 170,
+                "end": 172
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9204,
+        "title": "[KLIB Tool] Dump all IR declarations of C-interop libs in `dump-ir` command",
+        "discussionMessages": [
+            "This is confusing: aren't they all going to end up in the same `<ROOT>` package?",
+            "Good catch! Thanks! All stubs are in odd packages in IR text dumps now.",
+            "Fixed"
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolIrLinker.kt\n+++ b/kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolIrLinker.kt\n@@ -148,36 +152,44 @@\n         override fun deserializeReachableDeclarations() = Unit\n \n         @OptIn(UnsafeDuringIrConstructionAPI::class)\n-        private fun generateStubClass(symbol: IrClassSymbol): IrClass = with(symbolTable.irFactory) {\n-            return createClass(\n-                    startOffset = UNDEFINED_OFFSET,\n-                    endOffset = UNDEFINED_OFFSET,\n-                    origin = PartiallyLinkedDeclarationOrigin.MISSING_DECLARATION,\n-                    name = Name.identifier((symbol.signature as IdSignature.CommonSignature).shortName),\n-                    visibility = DescriptorVisibilities.DEFAULT_VISIBILITY,\n-                    symbol = symbol,\n-                    kind = ClassKind.CLASS,\n-                    modality = Modality.OPEN,\n-            ).apply {\n-                parent = syntheticPackageFragment\n-                createThisReceiverParameter()\n-            }.also { clazz ->\n-                // Generate private default constructor.\n-                createConstructor(\n+        private fun generateStubClass(symbol: IrClassSymbol, outerClass: IrClass?): IrClass {\n+            val signature = symbol.signature as IdSignature.CommonSignature\n+            val packageFqName = FqName(signature.packageFqName)\n+\n+            return with(symbolTable.irFactory) {\n+                createClass(\n                         startOffset = UNDEFINED_OFFSET,\n                         endOffset = UNDEFINED_OFFSET,\n                         origin = PartiallyLinkedDeclarationOrigin.MISSING_DECLARATION,\n-                        name = SpecialNames.INIT,\n-                        visibility = DescriptorVisibilities.PRIVATE,\n-                        isInline = false,\n-                        isExpect = false,\n-                        returnType = emulatedNothingClass.defaultType,\n-                        symbol = IrConstructorSymbolImpl(),\n-                        isPrimary = true,\n-                        isExternal = false,\n+                        name = Name.identifier(signature.shortName),\n+                        visibility = DescriptorVisibilities.DEFAULT_VISIBILITY,\n+                        symbol = symbol,\n+                        kind = ClassKind.CLASS,\n+                        modality = Modality.OPEN,\n                 ).apply {\n-                    parent = clazz\n-                    clazz.declarations += this\n+                    parent = outerClass ?: syntheticPackageFragments.getOrPut(packageFqName) {\n+                        createEmptyExternalPackageFragment(this@EmulatedStandardLibraryModuleDeserializer.moduleFragment, packageFqName)\n+                    }\n+                    (parent as IrDeclarationContainer).declarations += this\n+                    createThisReceiverParameter()\n+                }.also { clazz ->\n+                    // Generate private default constructor.\n+                    createConstructor(\n+                            startOffset = UNDEFINED_OFFSET,\n+                            endOffset = UNDEFINED_OFFSET,\n+                            origin = PartiallyLinkedDeclarationOrigin.MISSING_DECLARATION,\n+                            name = SpecialNames.INIT,\n+                            visibility = DescriptorVisibilities.PRIVATE,\n+                            isInline = false,\n+                            isExpect = false,\n+                            returnType = emulatedNothingClass.defaultType,\n+                            symbol = IrConstructorSymbolImpl(),\n+                            isPrimary = true,\n+                            isExternal = false,\n+                    ).apply {\n+                        parent = clazz\n+                        clazz.declarations += this\n+                    }\n                 }\n             }\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9204#discussion_r4410238393"
+    },
+    "label": "NEGATIVE",
+    "description": "Generated standard-library stubs are attached to their signature package or enclosing class.",
+    "provenance": {
+        "workItemId": "pr-9204-3ef97d5fe25d2feb",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

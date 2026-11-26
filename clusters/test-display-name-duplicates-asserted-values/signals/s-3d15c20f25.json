@@ -1,0 +1,32 @@
+{
+    "id": "s-3d15c20f25",
+    "idempotencyKey": "pr-9597-0e86ecfe6c86fb98|15|NEGATIVE|compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt|1137ca58d06736fa5cd7dc621e4cb06140e904de|464:464",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt",
+        "revision": "1137ca58d06736fa5cd7dc621e4cb06140e904de",
+        "expectedRanges": [
+            {
+                "start": 464,
+                "end": 464
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9597,
+        "title": "[BTA] Cover JsDtsGenerationOperation options and restructure tests",
+        "discussionMessages": [
+            "I think there's no need for such verbose commit message which just mostly rephrases what is done in the commit itself",
+            "Isn't it too verbose and duplicative?\n```suggestion\n    @DisplayName(\"configureFrom with typed arguments derives COMPILE_LONG_AS_BIG_INT from TARGET\")\n```\nI mean the actual value expectations may change, and there's no need to have them both in DisplayName and the assertions. Please consider this change and maybe apply to other display names too",
+            "Applied, and removed the expected values from the other display names as well: \"ES\", \"UMD\", \"ES2015 or newer\", \"on for ES2020, off for older\". Where a name described the default, it now says \"uses the default ...\"."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt\n@@ -463,7 +461,7 @@\n         assertEquals(true, es2015[JsDtsGenerationOperation.COMPILE_SUSPEND_AS_JS_GENERATOR])\n     }\n \n-    @DisplayName(\"configureFrom with command-line arguments takes COMPILE_SUSPEND_AS_JS_GENERATOR from -Xes-generators, otherwise derives it from -target es2015 or newer\")\n+    @DisplayName(\"configureFrom with command-line arguments takes COMPILE_SUSPEND_AS_JS_GENERATOR from -Xes-generators, otherwise derives it from -target\")\n     @BtaVersionsOnlyCompilationTest\n     fun configureFromCommandLineResolvesSuspendAsJsGenerator(kotlinToolchain: KotlinToolchains) {\n         kotlinToolchain.assumeJsDtsGenerationIsSupported()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9597#discussion_r4524326398"
+    },
+    "label": "NEGATIVE",
+    "description": "The command-line display name describes suspend-generator derivation from target without duplicating its threshold.",
+    "provenance": {
+        "workItemId": "pr-9597-0e86ecfe6c86fb98",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

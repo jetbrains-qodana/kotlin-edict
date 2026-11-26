@@ -1,0 +1,11 @@
+{
+    "id": "s-5761b7e7b5-public-import-alias-stub",
+    "fileName": "KotlinImportAliasStubImpl.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 15,
+            "end": 15
+        }
+    ]
+}

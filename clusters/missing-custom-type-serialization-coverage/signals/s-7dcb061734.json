@@ -1,0 +1,31 @@
+{
+    "id": "s-7dcb061734",
+    "idempotencyKey": "pr-9045-9d343d2103dc8677|0|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/src/test/kotlin/SerializationTest.kt|dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36|56:66",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/test/kotlin/SerializationTest.kt",
+        "revision": "dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36",
+        "expectedRanges": [
+            {
+                "start": 56,
+                "end": 66
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "I'd say you should add more tests (custom types, lists...).",
+            "keeping this open for now and will generate some more tests"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/test/kotlin/SerializationTest.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/test/kotlin/SerializationTest.kt\n@@ -41,10 +43,47 @@\n     @DisplayName(\"Argument classes are serialized correctly\")\n     fun argumentClasses() {\n         val jvmArguments = JvmCompilerArgumentsImpl()\n-        jvmArguments.`jdk-home` = Path(\"/someBuildFile.xml\")\n-        jvmArguments.`jvm-default` = JvmDefaultMode.NO_COMPATIBILITY\n+        jvmArguments.jdkHome = Path(\"/someBuildFile.xml\")\n+        jvmArguments.jvmDefault = JvmDefaultMode.NO_COMPATIBILITY.stringValue\n         val jvmArguments2 = serializer.serializeAndDeserialize<JvmCompilerArgumentsImpl>(jvmArguments)\n-        assertEquals(jvmArguments.`jdk-home`, jvmArguments2.`jdk-home`)\n-        assertEquals(jvmArguments.`jvm-default`, jvmArguments2.`jvm-default`)\n+        assertEquals(jvmArguments.jdkHome, jvmArguments2.jdkHome)\n+        assertEquals(jvmArguments.jvmDefault, jvmArguments2.jvmDefault)\n         assertEquals(jvmArguments.toArgumentStrings(), jvmArguments2.toArgumentStrings())\n     }\n+\n+    @Test\n+    @DisplayName(\"JS compiler arguments are serialized correctly\")\n+    fun jsArgumentsSerialization() {\n+        val jsArgs = JsArgumentsImpl().apply {\n+            sourceMap = true\n+            moduleKind = JsModuleKind.ES\n+            friendModules = listOf(Path(\"/path/to/friend.klib\"))\n+        }\n+        val deserialized = serializer.serializeAndDeserialize(jsArgs)\n+        assertEquals(jsArgs.sourceMap, deserialized.sourceMap)\n+        assertEquals(jsArgs.moduleKind, deserialized.moduleKind)\n+        assertEquals(jsArgs.friendModules, deserialized.friendModules)\n+        assertEquals(jsArgs.toArgumentStrings(), deserialized.toArgumentStrings())\n+    }\n+\n+    @Test\n+    @DisplayName(\"Wasm compiler arguments are serialized correctly\")\n+    fun wasmArgumentsSerialization() {\n+        val wasmArgs = WasmArgumentsImpl().apply {\n+            wasmTarget = WasmTarget.WASM_JS\n+            wasmEnableArrayRangeChecks = true\n+        }\n+        val deserialized = serializer.serializeAndDeserialize(wasmArgs)\n+        assertEquals(wasmArgs.wasmTarget, deserialized.wasmTarget)\n+        assertEquals(wasmArgs.wasmEnableArrayRangeChecks, deserialized.wasmEnableArrayRangeChecks)\n+        assertEquals(wasmArgs.toArgumentStrings(), deserialized.toArgumentStrings())\n+    }\n+\n+    @Test\n+    @DisplayName(\"Metadata compiler arguments are serialized correctly\")\n+    fun metadataArgumentsSerialization() {\n+        val metadataArgs = MetadataArgumentsImpl().apply {\n+            destination = \"/path/to/output\"\n+            classpath = listOf(Path(\"/path/to/lib.jar\"))\n+        }\n+        val deserialized = serializer.serializeAndDeserialize(metadataArgs)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375629207"
+    },
+    "label": "NEGATIVE",
+    "description": "Serialization coverage includes JS arguments with enum and list-valued fields.",
+    "provenance": {
+        "workItemId": "pr-9045-9d343d2103dc8677",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

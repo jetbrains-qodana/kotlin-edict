@@ -1,0 +1,32 @@
+{
+    "id": "s-eaba1cc11d",
+    "idempotencyKey": "pr-9073-99e2f718fd23da5a|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|ad6cc9741ad2f01f1bc8e68e0913acd6cbf51e84|376:378",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "ad6cc9741ad2f01f1bc8e68e0913acd6cbf51e84",
+        "expectedRanges": [
+            {
+                "start": 376,
+                "end": 378
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "Probably star imports from facades don't work\n```kotlin\n// FILE: p/Main.kt\npackage p\n\nconst val FOO = 42\n\n// FILE: q/JavaUsesFacade.java\npackage q;\n\nimport static p.MainKt.*;\n\npublic interface JavaUsesFacade {\n    int X = FOO;\n}\n\n// FILE: test.kt\npackage q\n\nconst val K = <!CONST_VAL_WITH_NON_CONST_INITIALIZER!>JavaUsesFacade.X<!>\n```",
+            "Added a new commit with fix and tests, including an adjanced case."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -17,6 +17,7 @@\n import org.jetbrains.kotlin.java.direct.model.JavaPrimitiveTypeOverAst\n import org.jetbrains.kotlin.java.direct.resolution.JavaResolutionContext\n import org.jetbrains.kotlin.java.direct.resolution.classifierAdapterFor\n+import org.jetbrains.kotlin.java.direct.resolution.getSimpleImport\n import org.jetbrains.kotlin.java.direct.resolution.getStaticImport\n import org.jetbrains.kotlin.java.direct.resolution.hasEnumEntry\n import org.jetbrains.kotlin.java.direct.resolution.resolve\n@@ -326,10 +327,20 @@\n                     ?: MemberResolutionResult.Unresolved(reference)\n             }\n         }\n-        // No class adapter: the qualifier is not a class (a JVM facade, or a class FIR serves as a\n-        // builtin), or the session has no symbol provider (unit tests with the custom resolver hook).\n-        return resolveExternalReference(reference.qualifier, resolvedClassId, reference.memberName)\n-            ?: MemberResolutionResult.Unresolved(reference)\n+        // No class adapter. If `resolvedClassId` is null, the qualifier is not a class java-direct\n+        // resolves (a JVM facade, or a class FIR serves as a builtin). Otherwise the session has no\n+        // symbol provider, which happens only in unit tests with the custom resolver hook.\n+        resolveExternalReference(reference.qualifier, resolvedClassId, reference.memberName)?.let { return it }\n+\n+        // A Kotlin file facade is a JVM class, but it does not have a class symbol of its own.\n+        // If a single-type import supplied the qualifier, use its fully qualified name for facade lookup.\n+        if (nameParts.size == 2) {\n+            val importedClassName = getSimpleImport(nameParts.first(), c = resolutionContext)\n+            if (importedClassName != null) {\n+                resolveExternalReference(importedClassName.asString(), null, reference.memberName)?.let { return it }\n+            }\n+        }\n+        return MemberResolutionResult.Unresolved(reference)\n     }\n \n     private fun resolveExternalReference(classQualifier: String, qualifierClassId: ClassId?, fieldName: String): MemberResolutionResult? {\n@@ -365,17 +376,19 @@\n             val javaClass = imported.qualifierClassId?.let { classifierAdapterFor(it, c = resolutionContext) }\n             if (javaClass != null) {\n                 findMember(javaClass, imported.memberName, mutableSetOf())?.let { return it }\n-                unresolvedImport = imported\n             } else {\n                 resolveExternalReference(imported.qualifier, imported.qualifierClassId, imported.memberName)?.let { return it }\n-                unresolvedImport = imported\n             }\n+            unresolvedImport = imported\n         }\n \n         for (className in resolutionContext.fileContext.imports.staticStarImports) {\n-            val classId = resolveImportedClassName(className, c = resolutionContext) ?: continue\n-            val javaClass = classifierAdapterFor(classId, c = resolutionContext) ?: continue\n-            findMember(javaClass, name, mutableSetOf())?.let { return it }\n+            val classId = resolveImportedClassName(className, c = resolutionContext)\n+            val javaClass = classId?.let { classifierAdapterFor(it, c = resolutionContext) }\n+            if (javaClass != null) {\n+                findMember(javaClass, name, mutableSetOf())?.let { return it }\n+            }\n+            resolveExternalReference(className.asString(), null, name)?.let { return it }\n         }\n         return MemberResolutionResult.Unresolved(unresolvedImport)\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4483520070"
+    },
+    "label": "POSITIVE",
+    "description": "Static-star import lookup skips the import when no class ID or class adapter exists, preventing constants from Kotlin JVM facades from resolving.",
+    "provenance": {
+        "workItemId": "pr-9073-99e2f718fd23da5a",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    },
+    "syntheticExampleId": "static-star-facade-skipped-without-class-id"
+}

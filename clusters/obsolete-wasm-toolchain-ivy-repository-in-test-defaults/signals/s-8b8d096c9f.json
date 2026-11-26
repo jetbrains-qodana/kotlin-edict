@@ -1,0 +1,31 @@
+{
+    "id": "s-8b8d096c9f",
+    "idempotencyKey": "pr-8461-20f3fb727efd507a|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/projectSetupDefaults.kt|3e6022545ae480671b1a9c25a6a78d1cacc26b1f|173:184",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/projectSetupDefaults.kt",
+        "revision": "3e6022545ae480671b1a9c25a6a78d1cacc26b1f",
+        "expectedRanges": [
+            {
+                "start": 173,
+                "end": 184
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8461,
+        "title": "Wasm component model",
+        "discussionMessages": [
+            "is it still needed?",
+            "Removed, thanks"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/projectSetupDefaults.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/projectSetupDefaults.kt\n@@ -170,30 +170,6 @@\n     |                includeModule(\"bytecodealliance.wasmtime\", \"wasmtime\") \n     |            }\n     |        }\n-    |        ivy {\n-    |            url = uri(\"https://github.com/bytecodealliance/wasmtime/releases/download\")\n-    |            patternLayout {\n-    |                artifact(\"v[revision]/[artifact].[ext]\")\n-    |            }\n-    |            metadataSources { \n-    |                artifact() \n-    |            }\n-    |            content { \n-    |                includeModule(\"bytecodealliance.wasmtime\", \"wasi_snapshot_preview1.command\") \n-    |            }\n-    |        }\n-    |        ivy {\n-    |            url = uri(\"https://github.com/bytecodealliance/wasm-tools/releases/download\")\n-    |            patternLayout {\n-    |                artifact(\"v[revision]/[artifact]-[revision]-[classifier].[ext]\")\n-    |            }\n-    |            metadataSources { \n-    |                artifact() \n-    |            }\n-    |            content { \n-    |                includeModule(\"bytecodealliance.wasm-tools\", \"wasm-tools\") \n-    |            }\n-    |        }\n     |        maven {\n     |            url = \"https://packages.jetbrains.team/maven/p/ij/intellij-dependencies/\"\n     |        }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8461#discussion_r4385924432"
+    },
+    "label": "POSITIVE",
+    "description": "Declares an unnecessary dedicated Ivy repository for the WASI preview1 adapter in integration-test defaults.",
+    "provenance": {
+        "workItemId": "pr-8461-20f3fb727efd507a",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-28920d493e",
+    "idempotencyKey": "pr-9173-d6f21b79885bf7ff|0|NEGATIVE|compiler/cli/cli-jklib/build.gradle.kts|0acefbed2693f4d36eecaea77ea08ff951ad5e7a|15:15",
+    "fileRevision": {
+        "path": "compiler/cli/cli-jklib/build.gradle.kts",
+        "revision": "0acefbed2693f4d36eecaea77ea08ff951ad5e7a",
+        "expectedRanges": [
+            {
+                "start": 15,
+                "end": 15
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9173,
+        "title": "[JKlib] Hand the FIR2IR output to the consumer instead of round-tripping it through a KLIB",
+        "discussionMessages": [
+            "Please add a comment that the only class you need from this module is `org.jetbrains.kotlin.ir.backend.jvm.serialization.JvmIrMangler`. There is a likehood that we'll drop all the usages of `JvmIrMangler` in our codebase, and then you'll be able to move it to JKlib and drop this dependency.",
+            "Done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-jklib/build.gradle.kts\n+++ b/compiler/cli/cli-jklib/build.gradle.kts\n@@ -12,6 +12,7 @@\n     implementation(project(\":kotlin-util-klib-metadata\"))\n     implementation(project(\":compiler:cli\"))\n     implementation(project(\":compiler:ir.serialization.jklib\"))\n+    // Only for `org.jetbrains.kotlin.ir.backend.jvm.serialization.JvmIrMangler`.\n     implementation(project(\":compiler:ir.serialization.jvm\"))\n     implementation(project(\":compiler:ir.inline\"))\n     implementation(project(\":compiler:backend.jvm.entrypoint\"))\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9173#discussion_r4410662404"
+    },
+    "label": "NEGATIVE",
+    "description": "The dependency is documented as existing only for JvmIrMangler, making its narrow purpose and future removal visible.",
+    "provenance": {
+        "workItemId": "pr-9173-d6f21b79885bf7ff",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

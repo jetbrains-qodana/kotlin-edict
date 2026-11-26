@@ -1,0 +1,11 @@
+{
+    "id": "public-block-string-template-stub",
+    "fileName": "BlockStringTemplateEntryStubExample.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 14,
+            "end": 14
+        }
+    ]
+}

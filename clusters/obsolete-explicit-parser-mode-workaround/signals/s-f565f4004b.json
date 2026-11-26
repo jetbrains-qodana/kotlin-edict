@@ -1,0 +1,34 @@
+{
+    "id": "s-f565f4004b",
+    "idempotencyKey": "pr-9639-a3c460351b419027|0|POSITIVE|plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/FirKaptAnalysisHandlerExtension.kt|a2322e007547191045b420a9546e6b9ccac65b91|81:81",
+    "fileRevision": {
+        "path": "plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/FirKaptAnalysisHandlerExtension.kt",
+        "revision": "a2322e007547191045b420a9546e6b9ccac65b91",
+        "expectedRanges": [
+            {
+                "start": 81,
+                "end": 81
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9639,
+        "title": "Introduce `FirSyntaxComponent` + light-tree parser mode by default",
+        "discussionMessages": [
+            "Generally LGTM",
+            "Same comment.\nAlso, it would make more sense to set `ParserMode.Default` here.",
+            "See https://github.com/JetBrains/kotlin/pull/9639#discussion_r4515182217. The using of `LightTree` here is a bit safer because switching from `LightTree` to `Kmp` in future will not break the Kapt.",
+            "If use `ParserMode.Default` this line is not needed at all because the `parserMode` is initialized with `Default` by default.",
+            "I've removed this line, see https://github.com/JetBrains/kotlin/pull/9639#discussion_r4516517649"
+        ],
+        "diffPositiveToNegative": "--- a/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/FirKaptAnalysisHandlerExtension.kt\n+++ b/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/FirKaptAnalysisHandlerExtension.kt\n@@ -78,7 +78,6 @@\n         if (options.mode.generateStubs) {\n             val updatedConfiguration = configuration.copy().apply {\n                 skipBodies = true\n-                parserMode = ParserMode.LightTree // TODO: replace with `require(parserMode.treeBased)` once KT-86283 is fixed.\n \n                 /*\n                  * Later the KAPT pipeline registers extensions once again, so the extensions storage\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9639#discussion_r4512668552"
+    },
+    "label": "POSITIVE",
+    "description": "Kapt stub generation redundantly overrides the parser mode instead of inheriting the configuration default.",
+    "provenance": {
+        "workItemId": "pr-9639-a3c460351b419027",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

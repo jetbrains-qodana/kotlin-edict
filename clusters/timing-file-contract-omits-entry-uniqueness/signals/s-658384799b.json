@@ -1,0 +1,32 @@
+{
+    "id": "s-658384799b",
+    "idempotencyKey": "pr-9263-cd9154d2339fecdf|1|NEGATIVE|repo/test-runtime/src/main/kotlin/org/jetbrains/kotlin/test/sharding/TimedTestSharding.kt|1a8ebf9dfceb368eb096529b2b6355048e172efe|13:14",
+    "fileRevision": {
+        "path": "repo/test-runtime/src/main/kotlin/org/jetbrains/kotlin/test/sharding/TimedTestSharding.kt",
+        "revision": "1a8ebf9dfceb368eb096529b2b6355048e172efe",
+        "expectedRanges": [
+            {
+                "start": 13,
+                "end": 14
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9263,
+        "title": "Balance test shards by timings",
+        "discussionMessages": [
+            "Adding to the previous comment: I think this code should first check if the className was already added to the 'classShards' and if the task path matches and then add the shardTimes and assign the shard",
+            "(get or put)\n",
+            "> Some builds can execute multiple tasks and we need to know all other tasks when balancing. That's why the files contain task names in the first place and grouped by build config id.\r\n\r\nSo knowing this we need to balance tests from all the tasks in an execution between shards. That is why time addition goes first. And then we assign shards for the tests in the current tasks. Otherwise multiple tasks in one execution won't be balanced properly."
+        ],
+        "diffPositiveToNegative": "--- a/repo/test-runtime/src/main/kotlin/org/jetbrains/kotlin/test/sharding/TimedTestSharding.kt\n+++ b/repo/test-runtime/src/main/kotlin/org/jetbrains/kotlin/test/sharding/TimedTestSharding.kt\n@@ -10,8 +10,8 @@\n /**\n  * Assigns test classes to shards by their recorded times, so that the shards take equally long.\n  *\n- * The [timings] list the test classes of all test tasks of a build, one `<task path>\\t<class name>\\t<milliseconds>` per line\n- * (as written by the `test-inventory` tool of kotlin-infrastructure).\n+ * The [timings] list the test classes of all test tasks of a build, one `<task path>\\t<class name>\\t<milliseconds>` line\n+ * per class and task (as written by the `test-inventory` tool of kotlin-infrastructure).\n  * The classes go to shards longest first, each to the shard with the least time so far (the lowest one on a tie).\n  * Classes of all tasks are assigned together, because a shard runs all of its tasks.\n  * Every shard computes the same assignment from the same timings.\n@@ -26,6 +26,7 @@\n     private val classShards = HashMap<String, Int>()\n \n     init {\n+        val listedClasses = HashSet<Pair<String, String>>()\n         val classTimes = timings.withIndex().filter { it.value.isNotBlank() }.map { (index, line) ->\n             val fields = line.split('\\t')\n             val time = fields.getOrNull(2)?.toLongOrNull()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9263#discussion_r4378287909"
+    },
+    "label": "NEGATIVE",
+    "description": "Timing-file documentation specifies one record per task and class pair.",
+    "provenance": {
+        "workItemId": "pr-9263-cd9154d2339fecdf",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

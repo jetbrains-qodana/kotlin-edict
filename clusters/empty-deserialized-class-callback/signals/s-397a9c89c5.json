@@ -1,0 +1,31 @@
+{
+    "id": "s-397a9c89c5",
+    "idempotencyKey": "pr-9173-82aa7f5d091b4184|0|POSITIVE|compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/pipeline/JKlibIrOnlyDeclarationDeserializer.kt|03cb5a509caa53c5ca43f7ddabadb25d550e77e6|155:155",
+    "fileRevision": {
+        "path": "compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/pipeline/JKlibIrOnlyDeclarationDeserializer.kt",
+        "revision": "03cb5a509caa53c5ca43f7ddabadb25d550e77e6",
+        "expectedRanges": [
+            {
+                "start": 155,
+                "end": 155
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9173,
+        "title": "[JKlib] Hand the FIR2IR output to the consumer instead of round-tripping it through a KLIB",
+        "discussionMessages": [
+            "We use this callback to memoize the (local) class that we need to build FOs for. If you are not going to support local classes in JKlib, please add an explicit comment to the empty lambda. This will make it more transparent and easier to maintain the code in the future.",
+            "Only function headers of synthetic accessors are deserialized here. Their bodies are skipped since those functions are never inline, and I don;t think their return type can't leak a local type. \n\nSo no class is ever deserialized and there are no fake overrides to build. I changed the callback to throw, so this assumption gets checked."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/pipeline/JKlibIrOnlyDeclarationDeserializer.kt\n+++ b/compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/pipeline/JKlibIrOnlyDeclarationDeserializer.kt\n@@ -152,7 +163,11 @@\n                     nullableAnyAsAnnotationConstructorCallType = irBuiltIns.anyNType,\n                 ),\n                 symbolDeserializer = symbolDeserializer,\n-                onDeserializedClass = { _, _ -> },\n+                onDeserializedClass = { _, signature ->\n+                    // The fake overrides of a deserialized class would have to be built, but only function headers are ever\n+                    // deserialized: their bodies are skipped, and their signatures can't contain local types.\n+                    error(\"Unexpected deserialization of class $signature\")\n+                },\n                 needToDeserializeFakeOverrides = { false },\n                 specialProcessingForMismatchedSymbolKind = null,\n                 irInterner = irInterner,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9173#discussion_r4410764341"
+    },
+    "label": "POSITIVE",
+    "description": "An empty deserialized-class callback silently ignores an unsupported class deserialization that would require fake overrides.",
+    "provenance": {
+        "workItemId": "pr-9173-82aa7f5d091b4184",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

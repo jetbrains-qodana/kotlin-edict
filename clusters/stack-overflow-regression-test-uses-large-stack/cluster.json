@@ -1,0 +1,5 @@
+{
+    "id": "stack-overflow-regression-test-uses-large-stack",
+    "language": "Kotlin",
+    "status": "Pending"
+}

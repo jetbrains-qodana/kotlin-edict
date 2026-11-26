@@ -1,0 +1,11 @@
+{
+    "id": "public-impl-suffix-outside-implementation-package",
+    "fileName": "FrameDecoderImpl.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

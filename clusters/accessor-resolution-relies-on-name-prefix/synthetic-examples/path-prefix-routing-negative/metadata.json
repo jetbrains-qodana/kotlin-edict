@@ -1,0 +1,6 @@
+{
+    "id": "path-prefix-routing-negative",
+    "fileName": "PathPrefixRouting.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

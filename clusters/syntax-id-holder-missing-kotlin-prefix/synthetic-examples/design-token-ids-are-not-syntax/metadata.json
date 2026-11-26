@@ -1,0 +1,6 @@
+{
+    "id": "design-token-ids-are-not-syntax",
+    "fileName": "DesignTokenIdsAreNotSyntax.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

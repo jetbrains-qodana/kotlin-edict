@@ -1,0 +1,7 @@
+{
+    "id": "same-named-class-factory-function",
+    "fileName": "SameNamedClassFactoryFunction.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/abi/internal/AbiFiltersSpecImpl.kt"
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-a0b1b9b9e8",
+    "idempotencyKey": "pr-9343-3b43a8174e7d00e0|1|NEGATIVE|repo/codebase-tests/build.gradle.kts|04c53cc77eed3165113979cc6340cf12a166f707|129:129",
+    "fileRevision": {
+        "path": "repo/codebase-tests/build.gradle.kts",
+        "revision": "04c53cc77eed3165113979cc6340cf12a166f707",
+        "expectedRanges": [
+            {
+                "start": 129,
+                "end": 129
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9343,
+        "title": "Update build performance for updating domains/lifecycleTask dumps",
+        "discussionMessages": [
+            "I think this comment is stale as _updating_ the dump no longer requires K/N",
+            "Done"
+        ],
+        "diffPositiveToNegative": "--- a/repo/codebase-tests/build.gradle.kts\n+++ b/repo/codebase-tests/build.gradle.kts\n@@ -110,7 +110,7 @@\n tasks.register<JavaExec>(\"updateTestLifecycleTaskDump\") {\n     doNotTrackState(\"Should always run\")\n     description = \"Updates the 'testLifecycleTask.dump.txt' file\"\n-    classpath = project.files(sourceSets.main.map { it.runtimeClasspath })\n+    classpath = files(sourceSets.main.map { it.runtimeClasspath })\n     workingDir = rootDir\n     mainClass = \"org.jetbrains.kotlin.code.UpdateTestLifecycleTaskDump\"\n }\n@@ -126,13 +126,12 @@\n tasks.configureEach {\n     if (this !is JavaForkOptions) return@configureEach\n \n-    /* The dump includes tests from Kotlin/Native, updating it requires those parts of the build to be enabled */\n+    /* The dump includes tests from Kotlin/Native */\n     if (this is Test) {\n         val isKotlinNativeEnabled = kotlinBuildProperties.isKotlinNativeEnabled\n-        val projectPath = project.path\n         doFirst {\n             if (!isKotlinNativeEnabled.get()) error(\n-                \"Running '$projectPath' requires Kotlin/Native to be enabled (-Pkotlin.native.enabled=true)\"\n+                \"Running '$path' requires Kotlin/Native to be enabled (-Pkotlin.native.enabled=true)\"\n             )\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9343#discussion_r4530646467"
+    },
+    "label": "NEGATIVE",
+    "description": "The comment states only that the dump includes Kotlin/Native tests, without the stale update requirement.",
+    "provenance": {
+        "workItemId": "pr-9343-3b43a8174e7d00e0",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

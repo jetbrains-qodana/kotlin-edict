@@ -1,0 +1,34 @@
+{
+    "id": "s-1ab3361db5",
+    "idempotencyKey": "pr-9354-53c6d211478d8b7c|0|POSITIVE|native/native.tests/tests/org/jetbrains/kotlin/konan/test/blackbox/CInteropKlibDependenciesTest.kt|9ec1e28f5595f6717e9edb0c0f07f88ac27f4fc4|64:64,67:67",
+    "fileRevision": {
+        "path": "native/native.tests/tests/org/jetbrains/kotlin/konan/test/blackbox/CInteropKlibDependenciesTest.kt",
+        "revision": "9ec1e28f5595f6717e9edb0c0f07f88ac27f4fc4",
+        "expectedRanges": [
+            {
+                "start": 64,
+                "end": 64
+            },
+            {
+                "start": 67,
+                "end": 67
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9354,
+        "title": "[K/N] Allow hermetic cinterop builds, introduce `-nostdlib` option for C-interop tool",
+        "discussionMessages": [
+            "```kotlin\nval target = targets.testTarget\n```\nand dead imports to be removed"
+        ],
+        "diffPositiveToNegative": "--- a/native/native.tests/tests/org/jetbrains/kotlin/konan/test/blackbox/CInteropKlibDependenciesTest.kt\n+++ b/native/native.tests/tests/org/jetbrains/kotlin/konan/test/blackbox/CInteropKlibDependenciesTest.kt\n@@ -60,11 +59,10 @@\n     // KT-90839: hermetic builds pass the stdlib with -l and have no klib/ in konan.home.\n     @Test\n     fun testStdlibFromCliWithoutDistributionKlibs() {\n-        val nativeHome = testRunSettings.get<KotlinNativeHome>()\n-        val target = testRunSettings.get<KotlinNativeTargets>().testTarget\n+        val librariesDir = testRunSettings.get<KotlinNativeHome>().librariesDir\n \n-        val stdlibPath = nativeHome.librariesDir.resolve(\"common/stdlib\").assertExists().path\n-        val posixPath = nativeHome.librariesDir.resolve(\"platform/$target/org.jetbrains.kotlin.native.platform.posix\").assertExists().path\n+        val stdlibPath = librariesDir.resolve(\"common/stdlib\").assertExists().path\n+        val posixPath = librariesDir.resolve(\"platform/${targets.testTarget}/org.jetbrains.kotlin.native.platform.posix\").assertExists().path\n \n         fun doTest(vararg args: String) {\n             val klib = cinterop(\n@@ -82,8 +80,9 @@\n         doTest(\"-l\", stdlibPath)\n         doTest(\"-l\", stdlibPath, \"-l\", posixPath)\n \n-        assertThrows<CompilationToolException> {\n-            doTest(\"-nostdlib\")\n+        with(assertThrows<CompilationToolException> { doTest(\"-nostdlib\") }) {\n+            assertTrue(\"Failed to load libraries:\" in reason)\n+            assertTrue(\"stdlib is not found:\" in reason)\n         }\n         doTest(\"-nostdlib\", \"-l\", stdlibPath)\n         doTest(\"-nostdlib\", \"-l\", stdlibPath, \"-l\", posixPath)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9354#discussion_r4403315168"
+    },
+    "label": "POSITIVE",
+    "description": "The test retrieves KotlinNativeTargets separately from test settings and threads a local target into the platform-library path.",
+    "provenance": {
+        "workItemId": "pr-9354-53c6d211478d8b7c",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

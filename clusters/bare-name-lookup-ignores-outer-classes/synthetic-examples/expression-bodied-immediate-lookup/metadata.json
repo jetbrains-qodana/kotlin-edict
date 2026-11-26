@@ -1,0 +1,11 @@
+{
+    "id": "expression-bodied-immediate-lookup",
+    "fileName": "ExpressionBodiedImmediateLookup.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 10
+        }
+    ]
+}

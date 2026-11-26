@@ -1,0 +1,30 @@
+{
+    "id": "s-808332a047",
+    "idempotencyKey": "pr-9132-cb8ba7d27614b52a|0|POSITIVE|js/js.translator/testData/incremental/invalidation/intrinsicConstEnumName/project.info|65527323f5f3996a2c5bbe9f64605929e8dccbe5|6:6",
+    "fileRevision": {
+        "path": "js/js.translator/testData/incremental/invalidation/intrinsicConstEnumName/project.info",
+        "revision": "65527323f5f3996a2c5bbe9f64605929e8dccbe5",
+        "expectedRanges": [
+            {
+                "start": 6,
+                "end": 6
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9132,
+        "title": "[Tests] Add test data for KT-80804",
+        "discussionMessages": [
+            "In the test you can also test callable references names or other expressions evaluated as constants?"
+        ],
+        "diffPositiveToNegative": "--- a/js/js.translator/testData/incremental/invalidation/intrinsicConstEnumName/project.info\n+++ b/js/js.translator/testData/incremental/invalidation/intrinsicConstEnumName/project.info\n@@ -3,7 +3,7 @@\n STEP 0:\n     libs: lib1, lib2, main\n     dirty js modules: lib1, lib2, main\n-    dirty js files: lib1/l1, lib2/l2, main/m, main/m.export, main\n+    dirty js files: lib1/l1, lib1/stable, lib2/l2, lib2/stable, main/m, main/stable, main/m.export, main\n STEP 1:\n     libs: lib1, lib2, main\n     dirty js modules: lib1, lib2, main\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9132#discussion_r4329816131"
+    },
+    "label": "POSITIVE",
+    "description": "The initial incremental-build manifest listed only the original source files, without the added stable coverage files.",
+    "provenance": {
+        "workItemId": "pr-9132-cb8ba7d27614b52a",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

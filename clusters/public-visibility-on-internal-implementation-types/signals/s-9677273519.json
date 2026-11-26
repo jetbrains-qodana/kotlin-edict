@@ -1,0 +1,32 @@
+{
+    "id": "s-9677273519",
+    "idempotencyKey": "pr-9273-7248dcdb0cf2f8a7|1|NEGATIVE|compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/impl/KtCompanionBlockImpl.kt|e30388bfe2a4da7754cb6caddf484ab747ed71a1|17:17",
+    "fileRevision": {
+        "path": "compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/impl/KtCompanionBlockImpl.kt",
+        "revision": "e30388bfe2a4da7754cb6caddf484ab747ed71a1",
+        "expectedRanges": [
+            {
+                "start": 17,
+                "end": 17
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9273,
+        "title": "Add Analysis API syntax artifacts",
+        "discussionMessages": [
+            "Maybe we can create a new service for stub-based PSI creation? \nI was so happy that we were able to mark implementation classes as real `internal` 🥲 ",
+            "I introduced the service in https://github.com/JetBrains/kotlin/pull/9273/changes/60be0613888e42c5968ec230914b39417ee74688.\r\nAs it's impossible to use the service in the class initializer, I used the `lazy(PUBLICATION)` for `elementFactory`. This introduces a volatile field read – it's possible to eliminate it by using a simpler cache in:\r\n\r\n```\r\nprivate val elementFactory: KotlinElementFactory\r\n    get() = cachedElementFactory ?: service<KotlinElementFactory>().also { cachedElementFactory = it }\r\n```\r\n\r\nBut it looks like the IJ platform itself does volatile work on PSI creation, so the difference will be negligible."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/impl/KtCompanionBlockImpl.kt\n+++ b/compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/impl/KtCompanionBlockImpl.kt\n@@ -11,17 +11,12 @@\n import org.jetbrains.kotlin.psi.KtCompanionBlock\n import org.jetbrains.kotlin.psi.KtDeclaration\n import org.jetbrains.kotlin.psi.KtElementImplStub\n-import org.jetbrains.kotlin.psi.KtImplementationDetail\n import org.jetbrains.kotlin.psi.KtVisitor\n import org.jetbrains.kotlin.psi.stubs.KotlinPlaceHolderStub\n \n-/**\n- * The PSI implementation of [KtCompanionBlock].\n- */\n-@KtImplementationDetail\n-class KtCompanionBlockImpl : KtElementImplStub<KotlinPlaceHolderStub<KtCompanionBlockImpl>>, KtCompanionBlock {\n+internal class KtCompanionBlockImpl : KtElementImplStub<KotlinPlaceHolderStub<KtCompanionBlock>>, KtCompanionBlock {\n     constructor(node: ASTNode) : super(node)\n-    constructor(stub: KotlinPlaceHolderStub<KtCompanionBlockImpl>) : super(stub, KtNodeTypes.COMPANION_BLOCK)\n+    constructor(stub: KotlinPlaceHolderStub<KtCompanionBlock>) : super(stub, KtNodeTypes.COMPANION_BLOCK)\n \n     override val body: KtClassBody\n         get() = getRequiredStubOrPsiChild(KtNodeTypes.CLASS_BODY, KtClassBody::class.java)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9273#discussion_r4390810883"
+    },
+    "label": "NEGATIVE",
+    "description": "The stub-based PSI implementation is internal and its stub constructor uses the public PSI interface.",
+    "provenance": {
+        "workItemId": "pr-9273-7248dcdb0cf2f8a7",
+        "analysisBatchId": "afad5cc44355d396149e0f01"
+    },
+    "syntheticExampleId": "internal-companion-block-with-public-stub-type"
+}

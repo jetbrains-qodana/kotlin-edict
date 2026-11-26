@@ -1,0 +1,32 @@
+{
+    "id": "s-5b630bbfd5",
+    "idempotencyKey": "pr-9004-ad46099283d0ae43|0|POSITIVE|core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt|43eeeef5d08ac3a0a8b488e61089a58d75a6b2ea|385:385",
+    "fileRevision": {
+        "path": "core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt",
+        "revision": "43eeeef5d08ac3a0a8b488e61089a58d75a6b2ea",
+        "expectedRanges": [
+            {
+                "start": 385,
+                "end": 385
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "Can't we just leave `it` here and then substitute all its entries in the supertypes?\n",
+            "`substitutorByMap()` expects a `substitution: Map<FirTypeParameterSymbol, ConeKotlinType>` 😔",
+            "you can try `typeSubstitutorByTypeConstructor`"
+        ],
+        "diffPositiveToNegative": "--- a/core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt\n+++ b/core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt\n@@ -372,26 +370,6 @@\n     @K2Only\n     fun createSubstitutionFromSubtypingStubTypesToTypeVariables(): TypeSubstitutorMarker\n \n-    fun createCapturedStarProjectionForSelfType(\n-        typeVariable: TypeVariableTypeConstructorMarker,\n-        typesForRecursiveTypeParameters: List<KotlinTypeMarker>,\n-    ): SimpleTypeMarker? {\n-        val typeParameter = typeVariable.typeParameter ?: return null\n-        val superType = intersectTypes(\n-            typesForRecursiveTypeParameters.map { type ->\n-                type.replaceArgumentsDeeply {\n-                    when (val typeConstructor = it.getType()?.typeConstructor()) {\n-                        // A substitutor will later replace the parameter type with the captured type itself.\n-                        typeVariable -> it.replaceType(createTypeParameterType(typeParameter))\n-                        is TypeVariableTypeConstructorMarker -> createTypeArgument(createUninferredType(typeConstructor), it.getVariance())\n-                        else -> it\n-                    }\n-                }\n-            }\n-        )\n-        return createCapturedTypeForSelReferentialfSupertypes(typeParameter, CaptureStatus.FROM_EXPRESSION, listOf(superType))\n-    }\n-\n     fun createSubstitutorForSuperTypes(baseType: KotlinTypeMarker): TypeSubstitutorMarker?\n \n     fun computeEmptyIntersectionTypeKind(types: Collection<KotlinTypeMarker>): EmptyIntersectionTypeInfo? =\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4284233671"
+    },
+    "label": "POSITIVE",
+    "description": "Manual recursive argument rewriting special-cases the current type variable instead of substituting all mapped type constructors.",
+    "provenance": {
+        "workItemId": "pr-9004-ad46099283d0ae43",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

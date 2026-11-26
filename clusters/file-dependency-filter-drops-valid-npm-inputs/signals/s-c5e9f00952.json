@@ -1,0 +1,31 @@
+{
+    "id": "s-c5e9f00952",
+    "idempotencyKey": "pr-8818-d79d3e32b05acc6b|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt|838379cad149deb5bf350249405d1264311ed317|111:111",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt",
+        "revision": "838379cad149deb5bf350249405d1264311ed317",
+        "expectedRanges": [
+            {
+                "start": 111,
+                "end": 111
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "Please add a test `implementation(files(\"foo-js.klib\"))` is not dropped. Maybe it's possible with a functional test?",
+            "Good catch, filter dropped `files(...)` klibs too. Now it drops only file dependencies that are not all klibs."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n@@ -108,7 +149,0 @@\n-private fun Project.declaredRuntimeDependencies(compilation: KotlinJsIrCompilation): Provider<List<Dependency>> = provider {\n-    listOf(API_SCOPE, IMPLEMENTATION_SCOPE, RUNTIME_ONLY_SCOPE)\n-        .flatMap { scope -> compilationDependencyConfigurationByScope(compilation, scope).allDependencies }\n-        .filter { it !is FileCollectionDependency }\n-}\n-\n-internal fun Project.sharedPackageJsonArtifacts(resolver: Configuration, platform: HasPlatformDisambiguator): FileCollection {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4400895581"
+    },
+    "label": "POSITIVE",
+    "description": "The dependency filter excludes every FileCollectionDependency, so files(...) KLIB dependencies are dropped.",
+    "provenance": {
+        "workItemId": "pr-8818-d79d3e32b05acc6b",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

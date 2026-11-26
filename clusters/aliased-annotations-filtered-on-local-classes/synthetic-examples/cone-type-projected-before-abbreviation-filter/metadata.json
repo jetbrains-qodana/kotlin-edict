@@ -1,0 +1,11 @@
+{
+    "id": "cone-type-projected-before-abbreviation-filter",
+    "fileName": "ConeTypeProjectedBeforeAbbreviationFilter.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 17,
+            "end": 17
+        }
+    ]
+}

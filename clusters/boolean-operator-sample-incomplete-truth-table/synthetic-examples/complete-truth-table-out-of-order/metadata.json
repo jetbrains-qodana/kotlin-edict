@@ -1,0 +1,11 @@
+{
+    "id": "complete-truth-table-out-of-order",
+    "fileName": "CompleteTruthTableOutOfOrder.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 9
+        }
+    ]
+}

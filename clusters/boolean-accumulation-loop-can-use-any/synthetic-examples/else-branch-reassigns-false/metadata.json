@@ -1,0 +1,6 @@
+{
+    "id": "else-branch-reassigns-false",
+    "fileName": "ElseBranchReassignsFalse.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

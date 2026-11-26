@@ -1,0 +1,6 @@
+{
+    "id": "kdoc-documents-direct-subpackages",
+    "fileName": "PackageScope.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

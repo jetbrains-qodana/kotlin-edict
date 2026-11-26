@@ -1,0 +1,30 @@
+{
+    "id": "s-7aaab599c9",
+    "idempotencyKey": "pr-9132-3186c46af3af7106|3|NEGATIVE|js/js.translator/testData/incremental/invalidation/intrinsicConstCallableName/main/m.kt|7f363a55e080563a75f162edcbe26fba97ed0d8e|5:6",
+    "fileRevision": {
+        "path": "js/js.translator/testData/incremental/invalidation/intrinsicConstCallableName/main/m.kt",
+        "revision": "7f363a55e080563a75f162edcbe26fba97ed0d8e",
+        "expectedRanges": [
+            {
+                "start": 5,
+                "end": 6
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9132,
+        "title": "[Tests] Add test data for KT-80804",
+        "discussionMessages": [
+            "nit: `actual` is a keyword, it's strange to me to name variable this way. Maybe, `expectedName`, `actualName` then?"
+        ],
+        "diffPositiveToNegative": "--- a/js/js.translator/testData/incremental/invalidation/intrinsicConstCallableName/main/m.kt\n+++ b/js/js.translator/testData/incremental/invalidation/intrinsicConstCallableName/main/m.kt\n@@ -1,9 +1,9 @@\n fun box(stepId: Int, isWasm: Boolean): String {\n-    val expected = if (stepId == 0) \"before\" else \"after\"\n-    if (CALLABLE_NAME != expected) return \"Fail direct callable: $CALLABLE_NAME\"\n-    if (COPIED_CALLABLE_NAME != expected) return \"Fail copied callable: $COPIED_CALLABLE_NAME\"\n-    val actual = callableNameFromLibrary()\n-    if (actual != expected) return \"Fail indirect callable: $actual\"\n+    val expectedName = if (stepId == 0) \"before\" else \"after\"\n+    if (CALLABLE_NAME != expectedName) return \"Fail direct callable: $CALLABLE_NAME\"\n+    if (COPIED_CALLABLE_NAME != expectedName) return \"Fail copied callable: $COPIED_CALLABLE_NAME\"\n+    val actualName = callableNameFromLibrary()\n+    if (actualName != expectedName) return \"Fail indirect callable: $actualName\"\n     val stableMain = stableFromMain()\n     if (stableMain != \"STABLE\") return \"Fail stable main: $stableMain\"\n     val stableLibrary = stableFromLibrary()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9132#discussion_r4424418244"
+    },
+    "label": "NEGATIVE",
+    "description": "The callable name returned from the library uses actualName, avoiding the keyword-like generic name and clarifying the value.",
+    "provenance": {
+        "workItemId": "pr-9132-3186c46af3af7106",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

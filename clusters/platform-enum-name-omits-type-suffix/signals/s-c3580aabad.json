@@ -1,0 +1,31 @@
+{
+    "id": "s-c3580aabad",
+    "idempotencyKey": "pr-9784-607372161245c0d3|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/KotlinWebPlatform.kt|bdd7a29b73840e3bda8a154da464fb84ea03d726|9:9",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/KotlinWebPlatform.kt",
+        "revision": "bdd7a29b73840e3bda8a154da464fb84ea03d726",
+        "expectedRanges": [
+            {
+                "start": 9,
+                "end": 9
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9784,
+        "title": "[Gradle] Create KotlinWebPlatform for shared npm, and use wasmJs in names",
+        "discussionMessages": [
+            "nit : To match `KotlinPlatformType`, maybe it can be called `KotlinWebPlatformType`. ",
+            "makes sense, done"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/KotlinWebPlatform.kt\n+++ /dev/null\n@@ -1,15 +0,0 @@\n-/*\n- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.\n- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n- */\n-\n-package org.jetbrains.kotlin.gradle.targets.web\n-\n-/** A platform that runs in a JavaScript host, a browser or Node.js, and shares its tooling, such as npm. */\n-internal enum class KotlinWebPlatform(\n-    /** Used in the names of tasks, configurations and directories. */\n-    val platformName: String,\n-) {\n-    JS(\"js\"),\n-    WasmJS(\"wasmJs\"),\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9784#discussion_r4550526050"
+    },
+    "label": "POSITIVE",
+    "description": "The web platform enum name omits the Type suffix used by the corresponding platform type abstraction.",
+    "provenance": {
+        "workItemId": "pr-9784-607372161245c0d3",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "id": "s-36ba1c2b0e",
+    "idempotencyKey": "pr-9671-5d9d35bb49132f58|1|NEGATIVE|core/reflection.jvm/src/kotlin/reflect/jvm/internal/KotlinKNamedFunction.kt|27800c4a9fca11eca927a17891799e2701fb5cf1|34:34",
+    "fileRevision": {
+        "path": "core/reflection.jvm/src/kotlin/reflect/jvm/internal/KotlinKNamedFunction.kt",
+        "revision": "27800c4a9fca11eca927a17891799e2701fb5cf1",
+        "expectedRanges": [
+            {
+                "start": 34,
+                "end": 34
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9671,
+        "title": "Reflection: map function signatures correctly in new implementation",
+        "discussionMessages": [
+            "Is splitting the string on '(' worth a lazy variable?",
+            "Could you clarify? This is already under `lazy(PUBLICATION) { ... }`. :)",
+            "I mean maybe the computation is cheap enough to be simply ` = parseSignature(signature)` :)",
+            "Ah, indeed."
+        ],
+        "diffPositiveToNegative": "--- a/core/reflection.jvm/src/kotlin/reflect/jvm/internal/KotlinKNamedFunction.kt\n+++ b/core/reflection.jvm/src/kotlin/reflect/jvm/internal/KotlinKNamedFunction.kt\n@@ -31,9 +31,7 @@\n     override val valueParameters: List<KmValueParameter> get() = kmFunction.valueParameters\n     override val typeParameterTable: TypeParameterTable get() = _typeParameterTable.value\n \n-    override val jvmSignature: JvmMethodSignature by lazy(PUBLICATION) {\n-        parseSignature(signature)\n-    }\n+    override val jvmSignature: JvmMethodSignature get() = parseSignature(signature)\n     override val metadataAnnotations: List<KmAnnotation> get() = kmFunction.annotations\n     override val hasAnnotationsInBytecode: Boolean get() = kmFunction.hasAnnotationsInBytecode\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9671#discussion_r4518296418"
+    },
+    "label": "NEGATIVE",
+    "description": "The cheap signature parse is exposed directly through the property getter.",
+    "provenance": {
+        "workItemId": "pr-9671-5d9d35bb49132f58",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

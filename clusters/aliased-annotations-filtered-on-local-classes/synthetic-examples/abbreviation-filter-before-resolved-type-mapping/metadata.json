@@ -1,0 +1,11 @@
+{
+    "id": "abbreviation-filter-before-resolved-type-mapping",
+    "fileName": "AbbreviationFilterBeforeResolvedTypeMapping.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 16,
+            "end": 16
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-b5d0e34f61",
+    "idempotencyKey": "pr-9804-521b9538c1b0ffdf|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/nodejs/NodeJsPluginApplier.kt|e12dc36e784c4c65886009eb622504b3db65b699|75:75",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/nodejs/NodeJsPluginApplier.kt",
+        "revision": "e12dc36e784c4c65886009eb622504b3db65b699",
+        "expectedRanges": [
+            {
+                "start": 75,
+                "end": 75
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9804,
+        "title": "kotlinNodeJsSetup task should not run when Node.js toolchain is enabled",
+        "discussionMessages": [
+            ":chefskiss: nice fix"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/nodejs/NodeJsPluginApplier.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/nodejs/NodeJsPluginApplier.kt\n@@ -8,10 +8,13 @@\n import org.gradle.api.Project\n import org.jetbrains.kotlin.gradle.ExperimentalNodeJsToolchainDsl\n import org.jetbrains.kotlin.gradle.dsl.toolchain.nodejs.NodeJsVersion\n+import org.jetbrains.kotlin.gradle.internal.unameExecResult\n import org.jetbrains.kotlin.gradle.logging.kotlinInfo\n import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider.Companion.kotlinPropertiesProvider\n import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsRootPlugin\n import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsSetupTask\n+import org.jetbrains.kotlin.gradle.targets.web.nodejs.toolchain.isNodeJsToolchainDisabled\n+import org.jetbrains.kotlin.gradle.targets.web.nodejs.toolchain.registerNodeJsToolchainServiceIfAbsent\n import org.jetbrains.kotlin.gradle.targets.js.nodejs.parsePlatform\n import org.jetbrains.kotlin.gradle.targets.web.HasPlatformDisambiguator\n import org.jetbrains.kotlin.gradle.targets.web.ObsoleteJsAndWasmToolingProvisioning\n@@ -72,7 +75,12 @@\n                     }\n                 )\n             )\n+            // When a Node.js toolchain service provisions Node.js, the old setup must not download anything:\n+            // it would add a project repository, which is forbidden by `RepositoriesMode.FAIL_ON_PROJECT_REPOS` (KT-55620).\n+            download.convention(\n+                @OptIn(ExperimentalNodeJsToolchainDsl::class)\n+                registerNodeJsToolchainServiceIfAbsent(this@createNodeJsEnvSpec).map { it.isNodeJsToolchainDisabled() }\n+            )\n-            download.convention(true)\n             // set instead of convention because it is possible to have null value https://github.com/gradle/gradle/issues/14768\n             downloadBaseUrl.set(\"https://nodejs.org/dist\")\n             allowInsecureProtocol.convention(false)\n@@ -87,12 +95,15 @@\n     }\n \n     private fun addPlatform(project: Project, extension: BaseNodeJsEnvSpec) {\n+        val uname = project.providers\n+            .unameExecResult\n+\n         extension.platform.value(\n             project.providers.currentHostOs()\n                 .zip(\n                     project.providers.systemProperty(\"os.arch\")\n                 ) { osType, arch ->\n-                    parsePlatform(osType, arch)\n+                    parsePlatform(osType, arch, uname)\n                 }\n         ).disallowChanges()\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9804#discussion_r4553912184"
+    },
+    "label": "POSITIVE",
+    "description": "Node.js setup always enables downloads, allowing legacy provisioning to add a project repository even when the toolchain service is enabled.",
+    "provenance": {
+        "workItemId": "pr-9804-521b9538c1b0ffdf",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

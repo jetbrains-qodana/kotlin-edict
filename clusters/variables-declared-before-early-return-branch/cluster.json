@@ -1,0 +1,5 @@
+{
+    "id": "variables-declared-before-early-return-branch",
+    "language": "Kotlin",
+    "status": "Pending"
+}

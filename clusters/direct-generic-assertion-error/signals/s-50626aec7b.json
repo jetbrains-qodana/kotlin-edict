@@ -1,0 +1,36 @@
+{
+    "id": "s-50626aec7b",
+    "idempotencyKey": "pr-9432-4e7b538e0a0cf690|1|NEGATIVE|analysis/analysis-test-framework/testFixtures/org/jetbrains/kotlin/analysis/test/framework/base/AbstractAnalysisApiBasedTest.kt|1e1b305ab3e5295ac8924c74d506b184c8a9effd|232:232,249:251",
+    "fileRevision": {
+        "path": "analysis/analysis-test-framework/testFixtures/org/jetbrains/kotlin/analysis/test/framework/base/AbstractAnalysisApiBasedTest.kt",
+        "revision": "1e1b305ab3e5295ac8924c74d506b184c8a9effd",
+        "expectedRanges": [
+            {
+                "start": 232,
+                "end": 232
+            },
+            {
+                "start": 249,
+                "end": 251
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9432,
+        "title": "KT-81560 [Analysis API] Don't log AST loading errors in stub-based tests",
+        "discussionMessages": [
+            "So, now we don't have to match the exception just by its text\n```kotlin\nprotected class AstLoadingAssertionError(file: VirtualFile) : AssertionError(\n    \"AST loading is not allowed for '${file.presentableUrl}' in the stub-based part of the test\"\n)\n```",
+            "https://github.com/JetBrains/kotlin/pull/9432/changes/ce3001bb86e63f7e2fac1ce60270fe0bb9ced0e9"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-test-framework/testFixtures/org/jetbrains/kotlin/analysis/test/framework/base/AbstractAnalysisApiBasedTest.kt\n+++ b/analysis/analysis-test-framework/testFixtures/org/jetbrains/kotlin/analysis/test/framework/base/AbstractAnalysisApiBasedTest.kt\n@@ -216,10 +217,9 @@\n     /**\n      * Runs the given [action] with an assertion that fails the test on any attempt to load the AST of [file].\n      *\n-     * The assertion throws the [AssertionError] itself rather than letting [com.intellij.psi.impl.source.PsiFileImpl] report the access\n-     * via `Logger.error`. The logger dumps each error with its stack trace to stderr, even when the test expects the error and catches it\n-     * (see `AbstractLLStubBasedTest.computeAstLoadingAware`), which floods the test log. The message follows the platform's message,\n-     * whose prefix such tests use to recognize the error.\n+     * The assertion throws [AstLoadingAssertionError] itself rather than letting [com.intellij.psi.impl.source.PsiFileImpl] report the\n+     * access via `Logger.error`. The logger dumps each error with its stack trace to stderr, even when the test expects the error and\n+     * catches it (see `AbstractLLStubBasedTest.computeAstLoadingAware`), which floods the test log.\n      *\n      * @see com.intellij.psi.impl.source.PsiFileImpl.loadTreeElement\n      * @see com.intellij.psi.impl.PsiManagerEx.isAssertOnFileLoading\n@@ -229,12 +229,7 @@\n         val disposable = Disposer.newDisposable(\"AST loading assertion\")\n         val filter = VirtualFileFilter {\n             if (it == virtualFile) {\n-                throw AssertionError(\n-                    \"\"\"\n-                        Access to tree elements not allowed for '${it.presentableUrl}'.\n-                        Try using stub-based PSI API to avoid expensive AST loading for files that aren't already opened in the editor.\n-                    \"\"\".trimIndent()\n-                )\n+                throw AstLoadingAssertionError(it)\n             }\n \n             false\n@@ -248,6 +243,13 @@\n         }\n     }\n \n+    /**\n+     * Thrown by [withAstLoadingAssertion] on an attempt to load the AST of [file].\n+     */\n+    protected class AstLoadingAssertionError(file: VirtualFile) : AssertionError(\n+        \"AST loading is not allowed for '${file.presentableUrl}' in the stub-based part of the test\"\n+    )\n+\n     /**\n      * Computes [KtClassOrObject.isLocal] for every class stub of the stub-based [file] without loading its AST.\n      * The result is supposed to be checked by [assertClassLocalityMatchesAst] once the AST is loaded.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9432#discussion_r4425478864"
+    },
+    "label": "NEGATIVE",
+    "description": "AST-loading assertion throws a dedicated error type, allowing consumers to recognize the expected failure by type.",
+    "provenance": {
+        "workItemId": "pr-9432-4e7b538e0a0cf690",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    },
+    "syntheticExampleId": "dedicated-ast-loading-assertion-error"
+}

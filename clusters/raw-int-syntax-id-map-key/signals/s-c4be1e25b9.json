@@ -1,0 +1,31 @@
+{
+    "id": "s-c4be1e25b9",
+    "idempotencyKey": "pr-9399-388a3238cf013f72|0|POSITIVE|compiler/fir/raw-fir/light-tree2fir/src/org/jetbrains/kotlin/fir/lightTree/fir/modifier/ModifierFlag.kt|5db25b55e8244ec1355377681ee717a20d9cdffa|52:52",
+    "fileRevision": {
+        "path": "compiler/fir/raw-fir/light-tree2fir/src/org/jetbrains/kotlin/fir/lightTree/fir/modifier/ModifierFlag.kt",
+        "revision": "5db25b55e8244ec1355377681ee717a20d9cdffa",
+        "expectedRanges": [
+            {
+                "start": 52,
+                "end": 52
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9399,
+        "title": "[Parser, PSI, Raw FIR] Introduce the `core:language.syntax` module with platform-independent syntax IDs",
+        "discussionMessages": [
+            "`Int` ->`SyntaxId`",
+            "Fixed + fixed in another similar site."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/raw-fir/light-tree2fir/src/org/jetbrains/kotlin/fir/lightTree/fir/modifier/ModifierFlag.kt\n+++ b/compiler/fir/raw-fir/light-tree2fir/src/org/jetbrains/kotlin/fir/lightTree/fir/modifier/ModifierFlag.kt\n@@ -49,25 +50,24 @@\n     ;\n \n     companion object {\n-        val ElementTypeToModifierFlagMap: Map<Int, ModifierFlag> = hashMapOf(\n+        val ElementTypeToModifierFlagMap: Map<SyntaxId, ModifierFlag> = hashMapOf(\n             // Class\n-            KtTokenId.ENUM_MODIFIER to CLASS_ENUM,\n-            KtTokenId.ANNOTATION_MODIFIER to CLASS_ANNOTATION,\n-            KtTokenId.DATA_MODIFIER to CLASS_DATA,\n-            KtTokenId.INNER_MODIFIER to CLASS_INNER,\n-            KtTokenId.COMPANION_MODIFIER to CLASS_COMPANION,\n-            KtTokenId.FUN_MODIFIER to CLASS_FUN,\n-            KtTokenId.ERROR_MODIFIER to CLASS_ERROR,\n+            KotlinSyntaxTokenIds.ENUM_MODIFIER to CLASS_ENUM,\n+            KotlinSyntaxTokenIds.ANNOTATION_MODIFIER to CLASS_ANNOTATION,\n+            KotlinSyntaxTokenIds.DATA_MODIFIER to CLASS_DATA,\n+            KotlinSyntaxTokenIds.INNER_MODIFIER to CLASS_INNER,\n+            KotlinSyntaxTokenIds.COMPANION_MODIFIER to CLASS_COMPANION,\n+            KotlinSyntaxTokenIds.FUN_MODIFIER to CLASS_FUN,\n+            KotlinSyntaxTokenIds.ERROR_MODIFIER to CLASS_ERROR,\n \n             // Member\n-            KtTokenId.OVERRIDE_MODIFIER to MEMBER_OVERRIDE,\n-            KtTokenId.LATEINIT_MODIFIER to MEMBER_LATEINIT,\n+            KotlinSyntaxTokenIds.OVERRIDE_MODIFIER to MEMBER_OVERRIDE,\n+            KotlinSyntaxTokenIds.LATEINIT_MODIFIER to MEMBER_LATEINIT,\n \n             // Visibility\n-            KtTokenId.PUBLIC_MODIFIER to VISIBILITY_PUBLIC,\n-            KtTokenId.PRIVATE_MODIFIER to VISIBILITY_PRIVATE,\n-            KtTokenId.INTERNAL_MODIFIER to VISIBILITY_INTERNAL,\n-            KtTokenId.PROTECTED_MODIFIER to VISIBILITY_PROTECTED,\n+            KotlinSyntaxTokenIds.PUBLIC_MODIFIER to VISIBILITY_PUBLIC,\n+            KotlinSyntaxTokenIds.PRIVATE_MODIFIER to VISIBILITY_PRIVATE,\n+            KotlinSyntaxTokenIds.INTERNAL_MODIFIER to VISIBILITY_INTERNAL,\n+            KotlinSyntaxTokenIds.PROTECTED_MODIFIER to VISIBILITY_PROTECTED,\n \n             // Function\n-            KtTokenId.TAILREC_MODIFIER to FUNCTION_TAILREC,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9399#discussion_r4465249730"
+    },
+    "label": "POSITIVE",
+    "description": "Modifier flag lookup used raw Int keys rather than the syntax ID type.",
+    "provenance": {
+        "workItemId": "pr-9399-388a3238cf013f72",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

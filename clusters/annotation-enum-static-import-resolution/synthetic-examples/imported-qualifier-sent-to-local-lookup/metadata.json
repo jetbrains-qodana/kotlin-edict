@@ -1,0 +1,11 @@
+{
+    "id": "imported-qualifier-sent-to-local-lookup",
+    "fileName": "ImportedQualifierSentToLocalLookup.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 50,
+            "end": 50
+        }
+    ]
+}

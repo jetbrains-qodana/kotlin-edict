@@ -1,0 +1,11 @@
+{
+    "id": "redundant-early-class-scope-lookup-before-resolve",
+    "fileName": "ConstantEvaluator.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 34,
+            "end": 34
+        }
+    ]
+}

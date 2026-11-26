@@ -1,0 +1,32 @@
+{
+    "id": "s-f79d3384cc",
+    "idempotencyKey": "pr-9698-a2b1caea80d0d99e|0|POSITIVE|analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/diagnostics/KaDiagnosticCheckerKind.kt|298cb47a89197bcfa8ce5b2a895edc976277dd3b|8:8",
+    "fileRevision": {
+        "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/diagnostics/KaDiagnosticCheckerKind.kt",
+        "revision": "298cb47a89197bcfa8ce5b2a895edc976277dd3b",
+        "expectedRanges": [
+            {
+                "start": 8,
+                "end": 8
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9698,
+        "title": "KT-88649: [Analysis API] Stabilize the KaDiagnostics query API",
+        "discussionMessages": [
+            "Requesting changes mainly for the shape of `directOnly`/`includeSuppressed` and whether the suppression part is ready to become stable. The other comments are smaller KDoc points and nits.",
+            "Nit: removing the import left two blank lines.\n\n```suggestion\n```",
+            "https://github.com/JetBrains/kotlin/commit/74e1d3501d50c2360a5524a92f1e61e17583cbe8"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/diagnostics/KaDiagnosticCheckerKind.kt\n+++ b/analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/diagnostics/KaDiagnosticCheckerKind.kt\n@@ -5,7 +5,6 @@\n \n package org.jetbrains.kotlin.analysis.api.diagnostics\n \n-\n /**\n  * A kind of compiler checkers which report [diagnostics][KaDiagnostic].\n  *\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9698#discussion_r4536655930"
+    },
+    "label": "POSITIVE",
+    "description": "A redundant second blank line separates the package declaration from the following declaration KDoc.",
+    "provenance": {
+        "workItemId": "pr-9698-a2b1caea80d0d99e",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

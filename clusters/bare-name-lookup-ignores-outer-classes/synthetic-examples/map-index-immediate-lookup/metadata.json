@@ -1,0 +1,11 @@
+{
+    "id": "map-index-immediate-lookup",
+    "fileName": "MapIndexImmediateLookup.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 8,
+            "end": 8
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+{
+    "id": "plural-todos-is-not-marker",
+    "fileName": "PluralTodosIsNotMarker.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-6f1f29d7b8",
+    "idempotencyKey": "pr-9073-468a82c01589c1c9|1|NEGATIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034|348:349",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034",
+        "expectedRanges": [
+            {
+                "start": 348,
+                "end": 349
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "This might be unnecessary if `resolveExternalReference` returned MemberResolutionResult",
+            "Ok, changed its return type and refactored use sites accordingly."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -303,14 +327,26 @@\n                     ?: MemberResolutionResult.Unresolved(reference)\n             }\n         }\n+        // No class adapter. If `resolvedClassId` is null, the qualifier is not a class java-direct\n+        // resolves (a JVM facade, or a class FIR serves as a builtin). Otherwise the session has no\n+        // symbol provider, which happens only in unit tests with the custom resolver hook.\n+        resolveExternalReference(reference.qualifier, resolvedClassId, reference.memberName)?.let { return it }\n+\n+        // A Kotlin file facade is a JVM class, but it does not have a class symbol of its own.\n+        // If a single-type import supplied the qualifier, use its fully qualified name for facade lookup.\n+        if (nameParts.size == 2) {\n+            val importedClassName = getSimpleImport(nameParts.first(), c = resolutionContext)\n+            if (importedClassName != null) {\n+                resolveExternalReference(importedClassName.asString(), null, reference.memberName)?.let { return it }\n+            }\n+        }\n-        return resolveExternalReference(reference.qualifier, resolvedClassId, reference.memberName)\n-            ?: MemberResolutionResult.Unresolved(reference)\n+        return MemberResolutionResult.Unresolved(reference)\n     }\n \n     private fun resolveExternalReference(classQualifier: String, qualifierClassId: ClassId?, fieldName: String): MemberResolutionResult? {\n         val resolver = customExternalConstantResolver\n-        val value = if (resolver != null) {\n-            resolver.resolve(classQualifier, qualifierClassId, fieldName)\n+        return if (resolver != null) {\n+            resolver.resolve(classQualifier, qualifierClassId, fieldName)?.let(MemberResolutionResult::Constant)\n         } else {\n             resolutionContext.fileContext.session.resolveExternalFieldValue(\n                 classQualifier,\n@@ -319,10 +355,15 @@\n                 resolutionContext.packageFqName,\n             )\n         }\n-        return value?.let(MemberResolutionResult::Constant)\n     }\n \n-    private fun resolveSimpleName(name: String): MemberResolutionResult? {\n+    /**\n+     * Resolves a bare name through lexical scopes, single-static imports, then static star\n+     * imports. A missing member in one scope is `null` so lookup can continue; `Unresolved` is the\n+     * final result when no scope supplies a member, optionally retaining an explicit import for\n+     * annotation-argument fallback.\n+     */\n+    private fun resolveSimpleName(name: String): MemberResolutionResult {\n         val visited = mutableSetOf<ClassId>()\n         var currentClass: JavaClass? = containingClass\n         while (currentClass != null) {\n@@ -368,9 +411,6 @@\n                 return MemberResolutionResult.EnumEntry(classId, Name.identifier(memberName))\n             }\n             resolveExternalReference(classId.asSingleFqName().asString(), classId, memberName)?.let { return it }\n-            if (session.getClassDeclaredPropertySymbols(classId, Name.identifier(memberName)).any()) {\n-                return MemberResolutionResult.NonConstantField\n-            }\n         }\n \n         for (supertype in javaClass.supertypes) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4440934604"
+    },
+    "label": "NEGATIVE",
+    "description": "External resolution preserves provider results while wrapping only raw custom-resolver values as constants.",
+    "provenance": {
+        "workItemId": "pr-9073-468a82c01589c1c9",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

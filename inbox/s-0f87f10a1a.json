@@ -1,0 +1,31 @@
+{
+    "id": "s-0f87f10a1a",
+    "idempotencyKey": "pr-8359-f4380f968685e101|1|NEGATIVE|plugins/scripting/scripting-tests/testData/cli/arguments/kmp/multiplatformCompilationWithCommonScript.out|7fb64889dba498c6134ad7a2fd2becf3dfa433ae|10:12",
+    "fileRevision": {
+        "path": "plugins/scripting/scripting-tests/testData/cli/arguments/kmp/multiplatformCompilationWithCommonScript.out",
+        "revision": "7fb64889dba498c6134ad7a2fd2becf3dfa433ae",
+        "expectedRanges": [
+            {
+                "start": 10,
+                "end": 12
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8359,
+        "title": "Compiler: drop -Xuse-fir-lt compiler argument (KT-86283)",
+        "discussionMessages": [
+            "The problem with missing functionality in the `CollectAdditionalScriptSourcesExtension` is quite important imho, although your PR did not create it, of course. So we may decide that we need a followup instead.",
+            "And this one should remain error too."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/scripting/scripting-tests/testData/cli/arguments/kmp/multiplatformCompilationWithCommonScript.out\n+++ b/plugins/scripting/scripting-tests/testData/cli/arguments/kmp/multiplatformCompilationWithCommonScript.out\n@@ -7,10 +7,6 @@\n as no stability/compatibility guarantees are given on\n compiler or generated code. Use it at your own risk!\n \n-plugins/scripting/scripting-tests/testData/cli/arguments/kmp/src/common.kt:1:1: warning: 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573\n-expect interface A {\n-^^^^^^\n-plugins/scripting/scripting-tests/testData/cli/arguments/kmp/src/jvm.kt:1:1: warning: 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573\n-actual interface A {\n-^^^^^^\n-OK\n+error: script files in common source roots are not supported. Misplaced files:\n+    $TESTDATA_DIR$/src/s1.kts\n+COMPILATION_ERROR\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8359#discussion_r4492489999"
+    },
+    "label": "NEGATIVE",
+    "description": "The test expects a common script in source roots to report an unsupported-file compilation error.",
+    "provenance": {
+        "workItemId": "pr-8359-f4380f968685e101",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

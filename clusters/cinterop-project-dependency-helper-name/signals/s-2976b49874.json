@@ -1,0 +1,35 @@
+{
+    "id": "s-2976b49874",
+    "idempotencyKey": "pr-9372-b4b9b2bbb28bec0d|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/internal/CInteropCommonizerConfigurations.kt|edf052c9f255681a5c23337b9a18824f45f4b0b9|108:108,137:137",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/internal/CInteropCommonizerConfigurations.kt",
+        "revision": "edf052c9f255681a5c23337b9a18824f45f4b0b9",
+        "expectedRanges": [
+            {
+                "start": 108,
+                "end": 108
+            },
+            {
+                "start": 137,
+                "end": 137
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9372,
+        "title": "[Gradle] Fix commonized cinterops are also searched in external dependencies",
+        "discussionMessages": [
+            "lets rename it to `commonizedCInteropsFromProjectDependencies`  \nso it is more clear what is happening.",
+            "Done"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/internal/CInteropCommonizerConfigurations.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/internal/CInteropCommonizerConfigurations.kt\n@@ -105,7 +107,7 @@\n     val configuration = configurations.createResolvable(configurationName).also { configuration ->\n         configuration.setInvisibleIfSupported()\n         configuration.isTransitive = false\n-        configuration.dependencies.addAllLater(listProvider { commonizedCInteropProducerDependencies(sourceSet) })\n+        configuration.dependencies.addAllLater(listProvider { commonizedCInteropFromProjectDependencies(sourceSet) })\n         setupBasicCommonizedCInteropConfigurationAttributes(configuration, commonizerTarget)\n \n         /**\n@@ -132,25 +134,39 @@\n  * to be traversed.\n  *\n  * @return dependencies on all project components (of the current or included builds) found in the metadata dependency graph\n- * of the given [sourceSet]. Included build projects are declared using their module coordinates to be substituted by Gradle.\n+ * of the given [sourceSet]. Projects of included builds can't be referenced directly, so they are declared using module coordinates\n+ * to be substituted by Gradle. The coordinates are taken from the module requested in the graph, as this is what the substitution\n+ * is matched against (e.g. when included build uses explicit `dependencySubstitution`). If a project was requested by another project\n+ * of the included build, then the coordinates of the project itself are used.\n  */\n-private fun Project.commonizedCInteropProducerDependencies(sourceSet: KotlinSourceSet): List<Dependency> {\n+private fun Project.commonizedCInteropFromProjectDependencies(sourceSet: KotlinSourceSet): List<Dependency> {\n     val resolutionResult = sourceSet.internal.resolvableMetadataConfiguration.incoming.resolutionResult\n     val root = resolutionResult.root\n \n-    return resolutionResult.allComponents\n-        .filter { it != root }\n-        .mapNotNull { component ->\n-            val id = component.id as? ProjectComponentIdentifier ?: return@mapNotNull null\n+    return resolutionResult.allDependencies\n+        .filterIsInstance<ResolvedDependencyResult>()\n+        .filter { it.selected != root }\n+        .mapNotNull { dependency ->\n+            val id = dependency.selected.id as? ProjectComponentIdentifier ?: return@mapNotNull null\n \n             if (id in currentBuild) {\n-                dependencies.project(mapOf(\"path\" to id.projectPath))\n+                \"project\" to id.projectPath\n             } else {\n                 // Dependency is coming from included build\n-                val moduleVersion = component.moduleVersion ?: return@mapNotNull null\n-                dependencies.create(\"${moduleVersion.group}:${moduleVersion.name}:${moduleVersion.version}\")\n+                val requested = dependency.requested as? ModuleComponentSelector\n+                val coordinates = if (requested != null) {\n+                    \"${requested.group}:${requested.module}:${requested.version}\"\n+                } else {\n+                    val moduleVersion = dependency.selected.moduleVersion ?: return@mapNotNull null\n+                    \"${moduleVersion.group}:${moduleVersion.name}:${moduleVersion.version}\"\n+                }\n+                \"module\" to coordinates\n             }\n         }\n+        .distinct()\n+        .map { (kind, notation) ->\n+            if (kind == \"project\") dependencies.project(mapOf(\"path\" to notation)) else dependencies.create(notation)\n+        }\n }\n \n private fun Project.setupBasicCommonizedCInteropConfigurationAttributes(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9372#discussion_r4410764158"
+    },
+    "label": "POSITIVE",
+    "description": "The producer-oriented helper name does not state that commonized C-interop dependencies are derived only from project dependencies.",
+    "provenance": {
+        "workItemId": "pr-9372-b4b9b2bbb28bec0d",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "aliased-annotation-comment-irrelevant-scope-contrast",
+    "fileName": "ContrastedAliasedAnnotationComment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 4
+        }
+    ]
+}

@@ -1,0 +1,34 @@
+{
+    "id": "s-bfec05487e",
+    "idempotencyKey": "pr-9073-1711fb48235276ad|1|NEGATIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt|35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034|117:121",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt",
+        "revision": "35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034",
+        "expectedRanges": [
+            {
+                "start": 117,
+                "end": 121
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "even if it's an enum class, it doesn't mean it is access to enum entry.",
+            "I'd find it much more straightforward to explicitly check if the class does have an enum entry (and return it), and after that we may just run evaluator. ",
+            "Also, I find a little bit strange that we check `isEnumClass` on a value returned from `enumClassId` property :)",
+            "This is quite embarrassing to circle around the same place again and again. But I have to agree.\r\nI tried to make some generic reimplementation, namely to merge annotation reference resolution. \r\nI hope it fixes most of the issues you pointed out, and also one more remaining KT-90786 case (static fields of enums) and some syntactic aspects, like comment handling.",
+            "I'm sorry, it was just a part I reviewed really quickly that time (when it was merged).\r\nAnd now while we fix something around, I feel like it's important to have clear contracts also for other components which are used in the fix."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt\n@@ -113,21 +113,17 @@\n             JavaArrayAnnotationArgumentOverAst(name, valueNode, tree, resolutionContext)\n         }\n         JavaSyntaxElementType.REFERENCE_EXPRESSION -> {\n-            // Could be an enum entry reference (e.g. `RetentionPolicy.RUNTIME`) or a const-val\n-            // reference (e.g. `KotlinClass.FOO_INT`). These are disambiguated here through\n-            // `JavaResolutionContext.resolveConstFieldValue` (session-backed): if the reference\n-            // does not resolve to a const value (or the session has no symbol provider —\n-            // parsing-level unit fixtures), fall back to the enum-entry shape.\n-            val enumArg = JavaEnumValueAnnotationArgumentOverAst(name, valueNode, tree, resolutionContext)\n-            val classId = enumArg.enumClassId\n-            val constValue = if (classId != null) {\n-                resolveConstFieldValue(classId, enumArg.entryName, c = resolutionContext)\n-            } else null\n-            // Not a `const val`: the reference may still name a Java static-final field or a\n-            // Kotlin constant exposed through a Java qualifier.\n-            val isEnumEntry = classId != null && isEnumClass(classId, c = resolutionContext)\n-            val value = constValue ?: if (isEnumEntry) null else ConstantEvaluator(tree, resolutionContext).evaluate(valueNode)\n-            if (value != null) JavaLiteralAnnotationArgumentOverAst(name, value) else enumArg\n+            // An enum entry or a constant field; an enum class can declare both.\n+            when (val resolution = ConstantEvaluator(tree, resolutionContext).resolveReference(valueNode)) {\n+                is MemberResolutionResult.EnumEntry ->\n+                    JavaEnumValueAnnotationArgumentOverAst(name, resolution.enumClassId, resolution.entryName)\n+                is MemberResolutionResult.Constant -> JavaLiteralAnnotationArgumentOverAst(name, resolution.value)\n+                MemberResolutionResult.NonConstantField -> JavaUnknownAnnotationArgumentOverAst(name)\n+                is MemberResolutionResult.Unresolved ->\n+                    createUnresolvedReferenceArgument(\n+                        name, tree.referenceNameParts(valueNode), resolution.reference, resolutionContext,\n+                    )\n+            }\n         }\n         JavaSyntaxElementType.CLASS_OBJECT_ACCESS_EXPRESSION -> {\n             JavaClassObjectAnnotationArgumentOverAst(name, valueNode, tree, resolutionContext)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4403075017"
+    },
+    "label": "NEGATIVE",
+    "description": "Member resolution checks whether the referenced member is actually an enum entry before classifying it as one.",
+    "provenance": {
+        "workItemId": "pr-9073-1711fb48235276ad",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

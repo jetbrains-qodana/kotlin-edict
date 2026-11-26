@@ -1,0 +1,31 @@
+{
+    "id": "s-0b46385652",
+    "idempotencyKey": "pr-9783-e88c402bdde7a731|1|NEGATIVE|analysis/low-level-api-fir/testData/getOrBuildFirBinary/primitiveConsts.kt|14f1207da3e6b5c6a160e35d569274185e08360a|11:11",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/testData/getOrBuildFirBinary/primitiveConsts.kt",
+        "revision": "14f1207da3e6b5c6a160e35d569274185e08360a",
+        "expectedRanges": [
+            {
+                "start": 11,
+                "end": 11
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9783,
+        "title": "KT-91241: [decompiler] Restore Boolean, Char, Byte and Short consts from fields",
+        "discussionMessages": [
+            "/final",
+            "`UByte` and `UShort` consts also have the `B`/`S` descriptors, so their stubs now hold a `ByteValue`/`ShortValue` instead of an `IntValue`. `StubBasedAnnotationDeserializer.resolveConstant` converts through `Number`, so the FIR should stay the same. But no binary test has a `UByte` or `UShort` const (`unsignedAnnotationArgumentsCompiled.kt` only has a `UInt` one). Could you add `UByte.MAX_VALUE` and `UShort.MAX_VALUE` consts to `getOrBuildFirBinary/primitiveConsts.kt`? Their signed values are negative, which is the tricky case."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/testData/getOrBuildFirBinary/primitiveConsts.kt\n+++ b/analysis/low-level-api-fir/testData/getOrBuildFirBinary/primitiveConsts.kt\n@@ -7,4 +7,6 @@\n     const val char: Char = 'c'\n     const val byte: Byte = -1\n     const val short: Short = 2\n+    const val uByte: UByte = UByte.MAX_VALUE\n+    const val uShort: UShort = UShort.MAX_VALUE\n }\n\\ No newline at end of file\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9783#discussion_r4553603699"
+    },
+    "label": "NEGATIVE",
+    "description": "The binary primitive-constant fixture covers UShort.MAX_VALUE, whose signed field value exercises short descriptor conversion.",
+    "provenance": {
+        "workItemId": "pr-9783-e88c402bdde7a731",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

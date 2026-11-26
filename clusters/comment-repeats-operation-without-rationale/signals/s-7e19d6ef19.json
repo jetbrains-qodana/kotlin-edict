@@ -1,0 +1,31 @@
+{
+    "id": "s-7e19d6ef19",
+    "idempotencyKey": "pr-8818-f9fd72b3118884e7|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/KotlinSharedNpmProjectPlugin.kt|1745daf54ea86c283dc94111570e276fc775a306|29:29",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/KotlinSharedNpmProjectPlugin.kt",
+        "revision": "1745daf54ea86c283dc94111570e276fc775a306",
+        "expectedRanges": [
+            {
+                "start": 29,
+                "end": 29
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "It's not immediately obvious why this is added here, the clean task isn't used in this class. Is it needed?",
+            "Working on a sample repo and running `./gradlew clean` did not delete generated json files. So this is added to be able to delete those. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/KotlinSharedNpmProjectPlugin.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/KotlinSharedNpmProjectPlugin.kt\n@@ -26,7 +26,7 @@\n             \"${this::class.simpleName} can only be applied to the root project of a build, but was applied to '${project.path}'.\"\n         }\n \n-        // `clean` task.\n+        // Root may have no other plugin; adds clean for build/<platform>/shared-npm-project.\n         project.plugins.apply(BasePlugin::class.java)\n \n         setupSharedNpmProject(project, JsPlatformDisambiguator, rootDirectoryName = JsPlatformDisambiguator.jsPlatform)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4401117090"
+    },
+    "label": "NEGATIVE",
+    "description": "The comment explains that the root may lack another plugin and BasePlugin supplies clean for the generated shared npm directory.",
+    "provenance": {
+        "workItemId": "pr-8818-f9fd72b3118884e7",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

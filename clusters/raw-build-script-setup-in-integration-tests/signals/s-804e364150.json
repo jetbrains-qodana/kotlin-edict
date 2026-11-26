@@ -1,0 +1,31 @@
+{
+    "id": "s-804e364150",
+    "idempotencyKey": "pr-8461-646932db3c07d936|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinWasmWasiGradlePluginIT.kt|4a9083a1085ae1ead630ce9be1f7cbb00b034599|395:417",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinWasmWasiGradlePluginIT.kt",
+        "revision": "4a9083a1085ae1ead630ce9be1f7cbb00b034599",
+        "expectedRanges": [
+            {
+                "start": 395,
+                "end": 417
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8461,
+        "title": "Wasm component model",
+        "discussionMessages": [
+            "/final",
+            "please use buildScript injections like in this example:\n\nfun `partially resolved kmp dependencies checker - platform specific dependencies produce diagnostic`(gradleVersion: GradleVersion) {"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinWasmWasiGradlePluginIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinWasmWasiGradlePluginIT.kt\n@@ -392,48 +376,34 @@\n     @DisplayName(\"Check wasi target with wasmtime and wit declarations extracted from klib\")\n     @GradleTest\n     fun wasiWasmtimeWithKlibWitDeclarations(gradleVersion: GradleVersion) {\n-        project(\"wasm-wasmtime-test\", gradleVersion) {\n-            val libDir = projectPath.resolve(\"lib\").createDirectories()\n-            libDir.resolve(\"build.gradle.kts\").writeText(\n-                \"\"\"\n-                plugins {\n-                    kotlin(\"multiplatform\")\n-                    `maven-publish`\n-                }\n+        val lib = project(\"empty\", gradleVersion) {\n+            addKgpToBuildScriptCompilationClasspath()\n \n-                group = \"com.example.wasmlib\"\n-                version = \"0.0.1\"\n+            plugins {\n+                kotlin(\"multiplatform\")\n+            }\n \n-                kotlin {\n+            buildScriptInjection {\n+                @OptIn(ExperimentalWasmDsl::class)\n+                project.applyMultiplatform {\n                     wasmWasi()\n-                }\n \n-                publishing {\n-                    repositories {\n-                        maven(rootDir.resolve(\"repo\"))\n-                    }\n+                    sourceSets.wasmWasiMain.get().compileSource(\n+                        \"\"\"\n+                            package com.example.wasmlib\n+        \n+                            fun getGreeting(): String = \"Hello from Lib\"\n+                        \"\"\".trimIndent()\n+                    )\n                 }\n-                \"\"\".trimIndent()\n-            )\n-\n-            libDir.resolve(\"src/wasmWasiMain/kotlin/Lib.kt\").apply {\n-                parent.createDirectories()\n-                writeText(\n-                    \"\"\"\n-                    package com.example.wasmlib\n-\n-                    fun getGreeting(): String = \"Hello from Lib\"\n-                    \"\"\".trimIndent()\n-                )\n             }\n+        }\n \n-            val settingsGradleText = settingsGradleKts.readText()\n-            settingsGradleKts.append(\"include(\\\":lib\\\")\")\n-\n-            build(\":lib:publish\") {\n-                assertTasksExecuted(\":lib:compileKotlinWasmWasi\")\n-            }\n+        val libPublished = lib.publish(\n+            publisherConfiguration = PublisherConfiguration(\n+                group = \"wasmlib\",\n+                version = \"0.0.1\",\n+            )\n+        )\n \n-            val publishedKlib = projectPath\n-                .resolve(\"repo/com/example/wasmlib/lib-wasm-wasi/0.0.1/lib-wasm-wasi-0.0.1.klib\")\n-            assertFileExists(publishedKlib)\n+        val klibFile = libPublished.wasmWasiComponent.klib\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8461#discussion_r4401833562"
+    },
+    "label": "POSITIVE",
+    "description": "Sets up the published-library integration test by writing Gradle scripts and source files directly.",
+    "provenance": {
+        "workItemId": "pr-8461-646932db3c07d936",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-7ae47d0c15",
+    "idempotencyKey": "pr-9023-b0b334d0b9300cf2|0|POSITIVE|compiler/build-tools/kotlin-build-tools-api-tests/src/testIcEvents/kotlin/IcEventCollectorTest.kt|684cf3d6d1d08dfc565f0b07d8ab7020202a66b7|12:15",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api-tests/src/testIcEvents/kotlin/IcEventCollectorTest.kt",
+        "revision": "684cf3d6d1d08dfc565f0b07d8ab7020202a66b7",
+        "expectedRanges": [
+            {
+                "start": 12,
+                "end": 15
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9023,
+        "title": "Typed Incremental Compilation Events Reporting",
+        "discussionMessages": [
+            "move this block on top, also better to add package"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api-tests/src/testIcEvents/kotlin/IcEventCollectorTest.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api-tests/src/testIcEvents/kotlin/IcEventCollectorTest.kt\n@@ -10,8 +22,5 @@\n+import java.nio.file.Files\n import java.nio.file.Paths\n-\n-/*\n- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.\n- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n- */\n+import java.nio.file.StandardCopyOption\n \n class IcEventCollectorTest : BaseCompilationTest() {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9023#discussion_r4323964477"
+    },
+    "label": "POSITIVE",
+    "description": "The copyright header appears below the imports instead of at the top of the file.",
+    "provenance": {
+        "workItemId": "pr-9023-b0b334d0b9300cf2",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

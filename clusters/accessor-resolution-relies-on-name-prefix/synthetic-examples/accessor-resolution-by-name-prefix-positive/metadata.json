@@ -1,0 +1,11 @@
+{
+    "id": "accessor-resolution-by-name-prefix-positive",
+    "fileName": "AccessorResolutionByNamePrefix.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 21,
+            "end": 22
+        }
+    ]
+}

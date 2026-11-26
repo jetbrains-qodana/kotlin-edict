@@ -1,0 +1,31 @@
+{
+    "id": "s-1074d4316c",
+    "idempotencyKey": "pr-9367-c5c32e10a18905da|1|NEGATIVE|js/js.tests/klib-compatibility/testFixtures/org/jetbrains/kotlin/js/test/klib/CustomJsCompilerSecondStageEnvironmentConfigurator.kt|9d7bee024436917e6a0011eff4f31b015953512f|29:29",
+    "fileRevision": {
+        "path": "js/js.tests/klib-compatibility/testFixtures/org/jetbrains/kotlin/js/test/klib/CustomJsCompilerSecondStageEnvironmentConfigurator.kt",
+        "revision": "9d7bee024436917e6a0011eff4f31b015953512f",
+        "expectedRanges": [
+            {
+                "start": 29,
+                "end": 29
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9367,
+        "title": "[Tests] Run PL silently in KLIB backward-compatibility tests",
+        "discussionMessages": [
+            "`PartialLinkageLogLevel.DEFAULT` would be more correct"
+        ],
+        "diffPositiveToNegative": "--- a/js/js.tests/klib-compatibility/testFixtures/org/jetbrains/kotlin/js/test/klib/CustomJsCompilerSecondStageEnvironmentConfigurator.kt\n+++ b/js/js.tests/klib-compatibility/testFixtures/org/jetbrains/kotlin/js/test/klib/CustomJsCompilerSecondStageEnvironmentConfigurator.kt\n@@ -26,6 +26,6 @@\n     override fun configureCompilerConfiguration(configuration: CompilerConfiguration, module: TestModule) {\n         super.configureCompilerConfiguration(configuration, module)\n         configuration.verifyIr = IrVerificationMode.NONE\n-        configuration.setupPartialLinkageConfig(PartialLinkageConfig(PartialLinkageLogLevel.SILENT))\n+        configuration.setupPartialLinkageConfig(PartialLinkageConfig(PartialLinkageLogLevel.DEFAULT))\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9367#discussion_r4409550278"
+    },
+    "label": "NEGATIVE",
+    "description": "Using DEFAULT selects the production-default partial-linkage log level.",
+    "provenance": {
+        "workItemId": "pr-9367-c5c32e10a18905da",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    },
+    "syntheticExampleId": "default-partial-linkage-log-level"
+}

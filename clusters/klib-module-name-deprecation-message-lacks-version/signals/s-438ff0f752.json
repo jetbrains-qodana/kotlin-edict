@@ -1,0 +1,30 @@
+{
+    "id": "s-438ff0f752",
+    "idempotencyKey": "pr-7989-3464adcb7575222e|1|NEGATIVE|libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt|f8ab3be9c9782817f587173c4a3eac17d2f9a8c3|78:78",
+    "fileRevision": {
+        "path": "libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt",
+        "revision": "f8ab3be9c9782817f587173c4a3eac17d2f9a8c3",
+        "expectedRanges": [
+            {
+                "start": 78,
+                "end": 78
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 7989,
+        "title": "[Klib] Deprecate reading `KlibModuleMetadata.name`",
+        "discussionMessages": [
+            "```\r\n\"The module name is going to be dropped in MV=2.6.0 (see https://youtrack.jetbrains.com/issue/KT-87197). \" +\r\n                \"Use the `unique_name` property from the KLIB manifest instead.\",\r\n```"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt\n+++ b/libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt\n@@ -74,7 +75,7 @@\n  */\n class KlibModuleMetadata(\n     @Deprecated(\n-        \"The module name is going to be dropped from KLIB metadata (KT-87197). \" +\n+        \"The module name is going to be dropped in MV=2.6.0 (see https://youtrack.jetbrains.com/issue/KT-87197). \" +\n                 \"Use the `unique_name` property from the KLIB manifest instead.\",\n         level = DeprecationLevel.WARNING,\n     )\n@@ -87,7 +88,7 @@\n      * Serialized representation of module metadata.\n      */\n     class SerializedKlibMetadata(\n-        val header: ByteArray,\n+        val header: ByteArray?,\n         val fragments: List<List<ByteArray>>,\n         val fragmentNames: List<String>,\n         val metadataVersion: KlibMetadataVersion,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/7989#discussion_r4388260689"
+    },
+    "label": "NEGATIVE",
+    "description": "The deprecation message states that the module name is dropped in metadata version 2.6.0 and links the tracking issue.",
+    "provenance": {
+        "workItemId": "pr-7989-3464adcb7575222e",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

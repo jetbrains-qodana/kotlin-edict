@@ -1,0 +1,31 @@
+{
+    "id": "s-c9de66ceac",
+    "idempotencyKey": "pr-9693-299119053fe24f2e|1|NEGATIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/lazy/resolve/RawFirNonLocalDeclarationBuilder.kt|bdf9c864f1c98b6fbb6f51e75d41304a19355518|290:294",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/lazy/resolve/RawFirNonLocalDeclarationBuilder.kt",
+        "revision": "bdf9c864f1c98b6fbb6f51e75d41304a19355518",
+        "expectedRanges": [
+            {
+                "start": 290,
+                "end": 294
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9693,
+        "title": "KT-91441 [LL] Build lazy bodies of companion block members as static",
+        "discussionMessages": [
+            "That seems rather like a hack. I'd expect to see a real `withCompanionBlock` call somewhere inside `moveNext` or a reason why it can be done this way",
+            "de00c98b553bac923ab77bf1f8a154235c2d9b2a, 03d5df4e9863a591a4d38887bea7023d8cb74db6"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/lazy/resolve/RawFirNonLocalDeclarationBuilder.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/lazy/resolve/RawFirNonLocalDeclarationBuilder.kt\n@@ -290,44 +279,19 @@\n         }\n     }\n \n+    /**\n+     * Restores the context of the containing declarations from the rest of the designation path, and then builds [declarationToBuild].\n+     *\n+     * A companion block isn't a declaration, so the path doesn't have it. If [originalDeclaration] is a member of a companion block,\n+     * the builder enters the block right before building [declarationToBuild], as [PsiRawFirBuilder] does when it builds the file.\n+     */\n     private fun moveNext(iterator: Iterator<FirDeclaration>, containingDeclaration: FirDeclaration?): FirDeclaration {\n         if (!iterator.hasNext()) {\n-            val containingClass = containingDeclaration as? FirRegularClass\n-            val visitor = VisitorWithReplacement(containingClass)\n-            return when (declarationToBuild) {\n-                is KtProperty -> {\n-                    val ownerSymbol = containingClass?.symbol\n-                    visitor.convertProperty(declarationToBuild, ownerSymbol)\n-                }\n-                is KtConstructor<*> -> {\n-                    if (containingClass == null) {\n-                        // Constructor outside of class, syntax error, we should not do anything\n-                        originalDeclaration\n-                    } else {\n-                        visitor.convertElement(declarationToBuild, originalDeclaration)\n-                    }\n-                }\n-                is KtClassOrObject -> {\n-                    when {\n-                        originalDeclaration is FirConstructor -> visitor.processPrimaryConstructor(declarationToBuild, null)\n-                        originalDeclaration is FirField -> visitor.processField(declarationToBuild, originalDeclaration)\n-                        else -> visitor.convertElement(declarationToBuild, originalDeclaration)\n-                    }\n-                }\n-                is KtDestructuringDeclaration -> visitor.convertDestructuringDeclaration(declarationToBuild, containingDeclaration)\n-                is KtDestructuringDeclarationEntry -> visitor.convertDestructuringDeclarationEntry(declarationToBuild)\n-                is KtCodeFragment -> {\n-                    val firFile = visitor.convertElement(declarationToBuild, originalDeclaration) as FirFile\n-                    firFile.codeFragment\n-                }\n-                is KtAnonymousInitializer -> {\n-                    requireWithAttachment(containingDeclaration != null, { \"Containing declaration is null\" }) {\n-                        withPsiEntry(\"elementToBuild.txt\", declarationToBuild)\n-                    }\n-                    visitor.convertAnonymousInitializer(declarationToBuild, containingDeclaration)\n-                }\n-                else -> visitor.convertElement(declarationToBuild, originalDeclaration)\n-            } as FirDeclaration\n+            return if ((originalDeclaration as? FirCallableDeclaration)?.isCompanionBlockMember == true) {\n+                context.withCompanionBlock { buildDeclaration(containingDeclaration) }\n+            } else {\n+                buildDeclaration(containingDeclaration)\n+            }\n         }\n \n         val parent = iterator.next()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9693#discussion_r4524784860"
+    },
+    "label": "NEGATIVE",
+    "description": "The builder enters withCompanionBlock when the original callable is a companion-block member.",
+    "provenance": {
+        "workItemId": "pr-9693-299119053fe24f2e",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

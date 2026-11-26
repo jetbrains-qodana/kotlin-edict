@@ -1,0 +1,853 @@
+{
+    "inspectionHash": "adda9fa76d8bc95bd9aa3173cd7a51ccb44f8cc9f7299b82b907af8e7caa5a9b",
+    "exampleSetDigest": "de30e8f48a768ae94ff056692d801779538a9a415752474bf690585361894fe0",
+    "examples": {
+        "build-tools-public-nullability-annotation-implementation": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "file-private-implementation-class": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-block-string-template-entry-stub": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-companion-block-with-public-stub-type": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-constant-kind-enum": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-contract-stub-serialization-visitor": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-element-type-provider-singleton": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-import-alias-stub": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-import-directive-stub": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-jsr305-impl": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-kt-file-element-object": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-nullability-annotation-impl": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-psi-stub-utils": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-serializable-compiler-plugin-option": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-serializable-profile-compiler-command": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-string-interpolation-prefix-stub": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-stub-utils-object": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "local-implementation-class": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "nested-implementation-class": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "package-only-public-annotation-class": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "package-only-public-sealed-kapt-changes": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "psi-internal-enum-entry-reference-stub": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "psi-kotlin-file-element-type-object": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "psi-public-companion-block-implementation": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 3,
+            "weight": 3
+        },
+        "psi-stub-constant-kind-enum": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "public-backing-field-stub": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 2,
+            "weight": 2
+        },
+        "public-block-string-template-stub": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "public-compiler-plugin-option-impl": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "public-contract-serialization-visitor": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 25,
+            "weight": 25
+        },
+        "public-enum-entry-reference-stub": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "public-impl-suffix-outside-implementation-package": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 4,
+            "weight": 4
+        },
+        "public-jsr305-implementation-hierarchy": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 2,
+            "weight": 2
+        },
+        "public-profile-compiler-command-impl": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "public-psi-stub-utils": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 2,
+            "weight": 2
+        },
+        "public-stub-utils-used-by-type-alias-factory": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "public-top-level-typealias-impl": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "reflectively-loaded-public-element-type-provider": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "s-3bc19c5dbe-public-interpolation-prefix-stub": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "s-56368fe177-internal-backing-field-stub": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "s-566e3b475d-public-import-directive-stub": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "s-5761b7e7b5-public-import-alias-stub": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+        "totalFindings": 855,
+        "reviewedFindings": 39,
+        "truePositiveFindings": [
+            {
+                "fileRevision": {
+                    "path": "build-common/src/org/jetbrains/kotlin/incremental/ExpectActualTrackerImpl.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 11,
+                            "end": 11
+                        }
+                    ]
+                },
+                "message": "Public type with an 'Impl' name suffix; check whether it should be internal",
+                "contextSnippet": "ExpectActualTrackerImpl",
+                "contextStartLine": 11
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/build-tools/kotlin-build-tools-cri-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/cri/CriDataDeserializerImpl.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 18,
+                            "end": 18
+                        }
+                    ]
+                },
+                "message": "Public type with an 'Impl' name suffix; check whether it should be internal",
+                "contextSnippet": "CriDataDeserializerImpl",
+                "contextStartLine": 18
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/scopes/impl/FirDeclaredMemberScopeProvider.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 44,
+                            "end": 44
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "FirDeclaredMemberScopeProvider",
+                "contextStartLine": 44
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/scopes/impl/FirEnumEntriesSupport.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 16,
+                            "end": 16
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "FirEnumEntriesSupport",
+                "contextStartLine": 16
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/scopes/impl/FirStandardOverrideChecker.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 23,
+                            "end": 23
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "FirStandardOverrideChecker",
+                "contextStartLine": 23
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/declarations/DeprecationsProvider.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 20,
+                            "end": 20
+                        }
+                    ]
+                },
+                "message": "Public type with an 'Impl' name suffix; check whether it should be internal",
+                "contextSnippet": "DeprecationsProviderImpl",
+                "contextStartLine": 20
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/symbols/impl/FirFunctionSymbol.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 164,
+                            "end": 164
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "FirSyntheticPropertyAccessorSymbol",
+                "contextStartLine": 164
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/types/impl/FirImplicitBuiltinTypeRef.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 179,
+                            "end": 179
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "FirImplicitKProperty1TypeRef",
+                "contextStartLine": 179
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/types/impl/FirImplicitBuiltinTypeRef.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 68,
+                            "end": 68
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "FirImplicitAnyTypeRef",
+                "contextStartLine": 68
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/types/impl/FirImplicitBuiltinTypeRef.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 72,
+                            "end": 72
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "FirImplicitNullableAnyTypeRef",
+                "contextStartLine": 72
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/types/impl/FirImplicitBuiltinTypeRef.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 76,
+                            "end": 76
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "FirImplicitRichErrorTypeRef",
+                "contextStartLine": 76
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/java/structure/impl/JavaRecordComponentImpl.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 15,
+                            "end": 15
+                        }
+                    ]
+                },
+                "message": "Public type with an 'Impl' name suffix; check whether it should be internal",
+                "contextSnippet": "JavaRecordComponentImpl",
+                "contextStartLine": 15
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/java/structure/impl/classFiles/Annotations.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 373,
+                            "end": 373
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "PlainJavaArrayAnnotationArgument",
+                "contextStartLine": 373
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/frontend.java/src/org/jetbrains/kotlin/resolve/jvm/kotlinSignature/KotlinToJvmSignatureMapperImpl.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 15,
+                            "end": 15
+                        }
+                    ]
+                },
+                "message": "Public type with an 'Impl' name suffix; check whether it should be internal",
+                "contextSnippet": "KotlinToJvmSignatureMapperImpl",
+                "contextStartLine": 15
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/frontend/src/org/jetbrains/kotlin/resolve/calls/context/ResolutionResultsCache.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 49,
+                            "end": 49
+                        }
+                    ]
+                },
+                "message": "Public type with an 'Impl' name suffix; check whether it should be internal",
+                "contextSnippet": "ResolutionResultsCacheImpl",
+                "contextStartLine": 49
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/frontend/src/org/jetbrains/kotlin/resolve/calls/inference/ConstraintSystemBuilderImpl.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 50,
+                            "end": 50
+                        }
+                    ]
+                },
+                "message": "Public type with an 'Impl' name suffix; check whether it should be internal",
+                "contextSnippet": "ConstraintSystemBuilderImpl",
+                "contextStartLine": 50
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtExpressionImpl.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 19,
+                            "end": 19
+                        }
+                    ]
+                },
+                "message": "Public type with an 'Impl' name suffix; check whether it should be internal",
+                "contextSnippet": "KtExpressionImpl",
+                "contextStartLine": 19
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtSimpleNameExpressionImpl.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 21,
+                            "end": 21
+                        }
+                    ]
+                },
+                "message": "Public type with an 'Impl' name suffix; check whether it should be internal",
+                "contextSnippet": "KtSimpleNameExpressionImpl",
+                "contextStartLine": 21
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/stubs/impl/KotlinFunctionStubImpl.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 19,
+                            "end": 19
+                        }
+                    ]
+                },
+                "message": "Public type with an 'Impl' name suffix; check whether it should be internal",
+                "contextSnippet": "KotlinFunctionStubImpl",
+                "contextStartLine": 19
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/stubs/impl/KotlinSecondaryConstructorStubImpl.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 18,
+                            "end": 18
+                        }
+                    ]
+                },
+                "message": "Public type with an 'Impl' name suffix; check whether it should be internal",
+                "contextSnippet": "KotlinSecondaryConstructorStubImpl",
+                "contextStartLine": 18
+            },
+            {
+                "fileRevision": {
+                    "path": "jps/jps-common/src/org/jetbrains/kotlin/platform/impl/CommonIdePlatformKind.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 15,
+                            "end": 15
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "CommonIdePlatformKind",
+                "contextStartLine": 15
+            },
+            {
+                "fileRevision": {
+                    "path": "kotlin-native/runtime/src/main/kotlin/kotlin/native/internal/MemoryUsageInfo.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 8,
+                            "end": 8
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "MemoryUsageInfo",
+                "contextStartLine": 8
+            },
+            {
+                "fileRevision": {
+                    "path": "libraries/kotlinx-metadata/src/kotlin/metadata/internal/Writers.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 428,
+                            "end": 428
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "ModuleFragmentWriter",
+                "contextStartLine": 428
+            },
+            {
+                "fileRevision": {
+                    "path": "libraries/stdlib/jvm/compileOnly/JDK8PlatformImplementations.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 11,
+                            "end": 11
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "JDK8PlatformImplementations",
+                "contextStartLine": 11
+            },
+            {
+                "fileRevision": {
+                    "path": "libraries/stdlib/jvm/runtime/kotlin/jvm/internal/PrimitiveSpreadBuilders.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 118,
+                            "end": 118
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "ShortSpreadBuilder",
+                "contextStartLine": 118
+            },
+            {
+                "fileRevision": {
+                    "path": "libraries/stdlib/jvm/runtime/kotlin/jvm/internal/PrimitiveSpreadBuilders.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 52,
+                            "end": 52
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "ByteSpreadBuilder",
+                "contextStartLine": 52
+            },
+            {
+                "fileRevision": {
+                    "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/incremental/ClassAbiExtractor.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 25,
+                            "end": 25
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "ClassAbiExtractor",
+                "contextStartLine": 25
+            },
+            {
+                "fileRevision": {
+                    "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/testing/TCServiceMessagesTestExecutor.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 44,
+                            "end": 44
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "TCServiceMessagesTestExecutor",
+                "contextStartLine": 44
+            },
+            {
+                "fileRevision": {
+                    "path": "plugins/kotlin-dataframe/kotlin-dataframe.k2/src/org/jetbrains/kotlinx/dataframe/plugin/impl/api/add.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 50,
+                            "end": 50
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "AddWithDsl",
+                "contextStartLine": 50
+            },
+            {
+                "fileRevision": {
+                    "path": "plugins/kotlin-dataframe/kotlin-dataframe.k2/src/org/jetbrains/kotlinx/dataframe/plugin/impl/api/cumSum.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 21,
+                            "end": 21
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "DataFrameCumSum",
+                "contextStartLine": 21
+            },
+            {
+                "fileRevision": {
+                    "path": "plugins/kotlin-dataframe/kotlin-dataframe.k2/src/org/jetbrains/kotlinx/dataframe/plugin/impl/api/dataFrameOf.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 14,
+                            "end": 14
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "DataFrameOf0",
+                "contextStartLine": 14
+            },
+            {
+                "fileRevision": {
+                    "path": "plugins/kotlin-dataframe/kotlin-dataframe.k2/src/org/jetbrains/kotlinx/dataframe/plugin/impl/api/dataFrameOf.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 141,
+                            "end": 141
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "DataFrameBuilderFillValue",
+                "contextStartLine": 141
+            },
+            {
+                "fileRevision": {
+                    "path": "plugins/kotlin-dataframe/kotlin-dataframe.k2/src/org/jetbrains/kotlinx/dataframe/plugin/impl/api/groupBy.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 387,
+                            "end": 387
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "GroupByPercentile0",
+                "contextStartLine": 387
+            },
+            {
+                "fileRevision": {
+                    "path": "plugins/kotlin-dataframe/kotlin-dataframe.k2/src/org/jetbrains/kotlinx/dataframe/plugin/impl/api/statistics.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 156,
+                            "end": 156
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "Std0",
+                "contextStartLine": 156
+            },
+            {
+                "fileRevision": {
+                    "path": "plugins/kotlin-dataframe/kotlin-dataframe.k2/src/org/jetbrains/kotlinx/dataframe/plugin/impl/api/toDataFrame.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 88,
+                            "end": 88
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "ToDataFrameColumn",
+                "contextStartLine": 88
+            },
+            {
+                "fileRevision": {
+                    "path": "plugins/scripting/scripting-compiler/src/org/jetbrains/kotlin/scripting/compiler/plugin/impl/ScriptJvmK2CompilerImpl.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 50,
+                            "end": 50
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "ScriptJvmK2CompilerIsolated",
+                "contextStartLine": 50
+            },
+            {
+                "fileRevision": {
+                    "path": "plugins/scripting/scripting-compiler/src/org/jetbrains/kotlin/scripting/compiler/plugin/impl/ScriptJvmK2CompilerImpl.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 76,
+                            "end": 76
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "ScriptJvmK2CompilerFromEnvironment",
+                "contextStartLine": 76
+            },
+            {
+                "fileRevision": {
+                    "path": "plugins/scripting/scripting-compiler/src/org/jetbrains/kotlin/scripting/compiler/plugin/impl/errorReporting.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 120,
+                            "end": 120
+                        }
+                    ]
+                },
+                "message": "Public type with an implementation package; check whether it should be internal",
+                "contextSnippet": "IgnoredOptionsReportingState",
+                "contextStartLine": 120
+            },
+            {
+                "fileRevision": {
+                    "path": "plugins/scripting/scripting-compiler/src/org/jetbrains/kotlin/scripting/compiler/plugin/services/FirScriptResolutionConfigurationExtensionImpl.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 26,
+                            "end": 26
+                        }
+                    ]
+                },
+                "message": "Public type with an 'Impl' name suffix; check whether it should be internal",
+                "contextSnippet": "FirScriptResolutionConfigurationExtensionImpl",
+                "contextStartLine": 26
+            }
+        ],
+        "reportUrl": "https://qodana.cloud/projects/kwPym/reports/DgMLdx"
+    },
+    "inspectionName": "Public type with implementation naming",
+    "inspectionDescription": "<html>\n<body>\n    <p>Reports a public top-level Kotlin type whose name or package identifies it as an implementation detail.\n    An <code>Impl</code> type name is an explicit naming convention. An <code>impl</code> or <code>internal</code>\n    package segment is a convention for implementation classes and objects. A package name alone is not used to\n    flag interfaces, abstract or sealed classes, enums, annotation classes, or type aliases.</p>\n    <p>Check whether the type is intended to be public. Consider <code>internal</code> if it is not part of a\n    public contract. The inspection does not determine whether other files use the type.</p>\n</body>\n</html>",
+    "tp": 48,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.9411764705882353,
+    "f1": 0.9696969696969697
+}

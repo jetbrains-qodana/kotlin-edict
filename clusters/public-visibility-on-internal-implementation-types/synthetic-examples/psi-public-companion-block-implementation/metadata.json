@@ -1,0 +1,11 @@
+{
+    "id": "psi-public-companion-block-implementation",
+    "fileName": "KtCompanionBlockImpl.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 14,
+            "end": 14
+        }
+    ]
+}

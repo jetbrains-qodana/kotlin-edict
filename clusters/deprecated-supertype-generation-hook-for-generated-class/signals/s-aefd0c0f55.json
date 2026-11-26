@@ -1,0 +1,32 @@
+{
+    "id": "s-aefd0c0f55",
+    "idempotencyKey": "pr-9727-48da937f0de9bc1f|1|NEGATIVE|plugins/plugin-sandbox/src/org/jetbrains/kotlin/plugin/sandbox/fir/generators/NestedClassGeneratorWithSupertypesDependantOnAnnotationArgument.kt|3ceb186668161586883f7398fbb89a9e26300a0e|61:63",
+    "fileRevision": {
+        "path": "plugins/plugin-sandbox/src/org/jetbrains/kotlin/plugin/sandbox/fir/generators/NestedClassGeneratorWithSupertypesDependantOnAnnotationArgument.kt",
+        "revision": "3ceb186668161586883f7398fbb89a9e26300a0e",
+        "expectedRanges": [
+            {
+                "start": 61,
+                "end": 63
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9727,
+        "title": "[Plugins] Introduce PluginTypeResolver to declaration generation",
+        "discussionMessages": [
+            "/final",
+            "Do we understand how to adopt `PluginTypeResolver` here? ",
+            "Yes, it's in the next `fixup!` commit."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/plugin-sandbox/src/org/jetbrains/kotlin/plugin/sandbox/fir/generators/NestedClassGeneratorWithSupertypesDependantOnAnnotationArgument.kt\n+++ b/plugins/plugin-sandbox/src/org/jetbrains/kotlin/plugin/sandbox/fir/generators/NestedClassGeneratorWithSupertypesDependantOnAnnotationArgument.kt\n@@ -62,6 +58,9 @@\n                     owner, GENERATED, NestedClassGeneratorWithSupertypesDependantOnAnnotationArgumentGeneratorKey, ClassKind.INTERFACE,\n                 ) {\n                     modality = Modality.ABSTRACT\n+                    for (type in computeAdditionalSupertypes(owner, context.typeResolver)) {\n+                        superType(type)\n+                    }\n                 }.symbol\n             }\n             else -> null\n@@ -73,13 +72,12 @@\n     }\n \n     data object NestedClassGeneratorWithSupertypesDependantOnAnnotationArgumentGeneratorKey : GeneratedDeclarationKey()\n-}\n \n-class NestedClassSupertypesDependantOnAnnotationArgumentAdder(session: FirSession) : FirSupertypeGenerationExtension(session) {\n-    companion object {\n-        private val B = Name.identifier(\"B\")\n-    }\n+    private fun computeAdditionalSupertypes(\n+        container: FirClassSymbol<*>,\n+        typeResolver: PluginTypeResolver?,\n+    ): List<ConeKotlinType> {\n+        val annotation = container.resolvedCompilerAnnotationsWithClassIds\n+            .getAnnotationByClassId(ANNOTATION_ID, session) as? FirAnnotationCall ?: return emptyList()\n+        val getClassCall = annotation.arguments.singleOrNull() as? FirGetClassCall ?: return emptyList()\n \n-    override fun needTransformSupertypes(declaration: FirClassLikeDeclaration): Boolean {\n-        return declaration.origin.key == NestedClassGeneratorWithSupertypesDependantOnAnnotationArgumentGeneratorKey\n-    }\n@@ -89,23 +84,14 @@\n-        resolvedSupertypes: List<FirResolvedTypeRef>,\n-        typeResolver: PluginTypeResolver,\n-    ): List<ConeKotlinType> = emptyList()\n+        // Type might already be resolved.\n+        if (getClassCall.hasResolvedType) return listOfNotNull(getClassCall.getTargetType())\n \n-    @Suppress(\"DEPRECATION\", \"OVERRIDE_DEPRECATION\")\n-    @ExperimentalSupertypesGenerationApi\n-    override fun computeAdditionalSupertypesForGeneratedNestedClass(\n-        klass: FirRegularClass,\n-        typeResolver: TypeResolveService,\n-    ): List<ConeKotlinType> {\n-        require(klass.origin.key == NestedClassGeneratorWithSupertypesDependantOnAnnotationArgumentGeneratorKey)\n-        val container = klass.getContainingDeclaration(session) ?: return emptyList()\n-        val annotation = container.annotations.getAnnotationByClassId(ANNOTATION_ID, session) as? FirAnnotationCall ?: return emptyList()\n-        val getClassCall = annotation.arguments.singleOrNull() as? FirGetClassCall ?: return emptyList()\n+        // Attempt to resolve the type based on argument.\n+        if (typeResolver == null) return emptyList()\n         val qualifierParts = createQualifier(getClassCall.argument) ?: return emptyList()\n         return listOf(\n             typeFromQualifierParts(\n                 isMarkedNullable = false,\n-                source = klass.source!!,\n+                source = container.source!!,\n                 typeResolver = typeResolver\n             ) {\n                 for (name in qualifierParts) {\n                     part(name)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9727#discussion_r4560892080"
+    },
+    "label": "NEGATIVE",
+    "description": "Nested-class generation passes its PluginTypeResolver directly when computing and adding generated supertypes.",
+    "provenance": {
+        "workItemId": "pr-9727-48da937f0de9bc1f",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "filter-not-disjunction-still-discards-aliases",
+    "fileName": "FilterNotDisjunctionStillDiscardsAliases.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 18,
+            "end": 18
+        }
+    ]
+}

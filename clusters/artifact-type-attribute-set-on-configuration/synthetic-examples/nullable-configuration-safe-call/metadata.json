@@ -1,0 +1,11 @@
+{
+    "id": "nullable-configuration-safe-call",
+    "fileName": "NullableConfigurationSafeCall.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 18,
+            "end": 18
+        }
+    ]
+}

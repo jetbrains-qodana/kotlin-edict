@@ -1,0 +1,6 @@
+{
+    "id": "walks-containing-and-outer-classes",
+    "fileName": "WalksContainingAndOuterClasses.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,33 @@
+{
+    "id": "s-460a6225f0",
+    "idempotencyKey": "pr-8461-e300f6d2b9584eb0|2|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/internal/WitPreparationSetupAction.kt|973202e92a74080534aea5bf6eb54192b4cc790a|27:33",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/internal/WitPreparationSetupAction.kt",
+        "revision": "973202e92a74080534aea5bf6eb54192b4cc790a",
+        "expectedRanges": [
+            {
+                "start": 27,
+                "end": 33
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8461,
+        "title": "Wasm component model",
+        "discussionMessages": [
+            "I'd add it as secondary variant to the consumable configuration.\n\nPlease check CreateNonPackedKlibVariantsSideEffect it does similar things.\nAlso with setupProjectStructureMetadataOutgoingArtifacts\n",
+            "What is an advantage of using secondary variant instead of new configuration?",
+            "It bound companion artifacts to the main klib one.\r\nbut tehcnically speaking there are not much of a difference from the usage perspective.\r\n\r\nFew things that come into my mind:\r\n1. adding secondary vairant doesn't require you to do \"extendsFrom\". \r\n2. also extendingFrom resolvable configuration doesn't seem right to me from gradle model perspective\r\n3. so using artifactView with \"artifact reselection\" to secondary variants also guarantees that all dependencies from main configuration will be considered as well. Having two separate configurations makes it somewhat independent.\r\n\r\nPlus in KGP we use secondary variants already so it is more consistent. ",
+            "Yes, adopted the approach with secondary variant"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/internal/WitPreparationSetupAction.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/internal/WitPreparationSetupAction.kt\n@@ -49,17 +25,11 @@\n-    val target = compilation.target\n     val project = target.project\n \n-    val witConfiguration = compilation.project.configurations.maybeCreateResolvable(compilation.witConfigurationName) {\n-        description = \"Resolves WIT declarations.\"\n-        setInvisibleIfSupported()\n-        KotlinUsages.configureProducerRuntimeUsage(this, target)\n-        attributes.attribute(Category.CATEGORY_ATTRIBUTE, project.categoryByName(Category.LIBRARY))\n-        attributes.attribute(ArtifactTypeDefinition.ARTIFACT_TYPE_ATTRIBUTE, KOTLIN_WASM_WIT_ARTIFACT_TYPE)\n-\n-        usesPlatformOf(target)\n-    }\n-\n-    witConfiguration.extendsFrom(runtimeDependencyConfiguration)\n+    project.configurations.getByName(target.runtimeElementsConfigurationName)\n+        .outgoing\n+        .variants\n+        .maybeCreate(WIT_SECONDARY_VARIANT_NAME)\n+        .artifact(project.layout.projectDirectory.dir(WIT_DIRECTORY_NAME)) {\n+            it.type = KOTLIN_WASM_WIT_ARTIFACT_TYPE\n+        }\n }\n \n-private fun createWitOutputConsumableConfiguration(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8461#discussion_r4385888141"
+    },
+    "label": "NEGATIVE",
+    "description": "Exposes WIT declarations as a secondary variant of the target's runtime elements.",
+    "provenance": {
+        "workItemId": "pr-8461-e300f6d2b9584eb0",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "id": "s-c374e81842",
+    "idempotencyKey": "pr-9073-60773768a46384ab|0|NEGATIVE|compiler/testData/diagnostics/tests/j+k/javaKotlinConstantCycle.kt|35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034|10:10,17:17",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/j+k/javaKotlinConstantCycle.kt",
+        "revision": "35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034",
+        "expectedRanges": [
+            {
+                "start": 10,
+                "end": 10
+            },
+            {
+                "start": 17,
+                "end": 17
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "I'd also add a test for cycles with Java-Kotlin mix.",
+            "Added in the amend commit."
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/compiler/testData/diagnostics/tests/j+k/javaKotlinConstantCycle.kt\n@@ -0,0 +1,20 @@\n+// RUN_PIPELINE_TILL: FRONTEND\n+// USE_PSI_JAVA_FACADE: false\n+// ISSUE: KT-90790\n+// MUTE_LL_FIR: KT-90993 StackOverflowError: symbol light class constant evaluation recurses through the PSI Java constant evaluator\n+\n+// FILE: p/Greeter.java\n+package p;\n+\n+public interface Greeter {\n+    int A = Constants.B + 1;\n+}\n+\n+// FILE: test.kt\n+package p\n+\n+object Constants {\n+    const val B = <!CONST_VAL_WITH_NON_CONST_INITIALIZER!>Greeter.A<!> + 1\n+}\n+\n+/* GENERATED_FIR_TAGS: additiveExpression, const, integerLiteral, javaProperty, objectDeclaration, propertyDeclaration */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4404032512"
+    },
+    "label": "NEGATIVE",
+    "description": "A regression test covers a Java field and Kotlin constant value that recursively reference each other.",
+    "provenance": {
+        "workItemId": "pr-9073-60773768a46384ab",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-140e44b68e",
+    "idempotencyKey": "pr-9073-e643d37c49988b4c|1|NEGATIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034|65:96",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034",
+        "expectedRanges": [
+            {
+                "start": 65,
+                "end": 96
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "WDYT of unification with `extractReferenceNameParts`?\nIt mostly does the same thing.",
+            "Unified with a flag passing. It may be too \"wordy\" for the case, but I hope it is clear enough."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -49,26 +64,36 @@\n-/** Extracts the identifier components of a simple or qualified reference expression. */\n-internal fun LightSyntaxTree.referenceNameParts(node: LightNode): List<String>? {\n+/** Extracts identifier components of a [syntax] reference; `null` if it is not a name. */\n+private fun LightSyntaxTree.collectReferenceNameParts(node: LightNode, syntax: ReferenceSyntax): List<String>? {\n     val parts = mutableListOf<String>()\n \n     fun collect(current: LightNode): Boolean {\n         for (child in getChildren(current)) {\n-            val type = getType(child)\n-            when {\n-                type == JavaSyntaxTokenType.IDENTIFIER -> parts += getText(child).toString()\n-                type == JavaSyntaxTokenType.DOT ||\n-                        type == JavaSyntaxElementType.REFERENCE_PARAMETER_LIST ||\n-                        type == SyntaxTokenTypes.WHITE_SPACE ||\n-                        type in JavaSyntaxDefinition.comments -> Unit\n-                type == JavaSyntaxElementType.REFERENCE_EXPRESSION ||\n-                        type == JavaSyntaxElementType.JAVA_CODE_REFERENCE -> if (!collect(child)) return false\n-                else -> return false\n+            when (getType(child)) {\n+                JavaSyntaxTokenType.IDENTIFIER -> parts += getText(child).toString()\n+                JavaSyntaxElementType.JAVA_CODE_REFERENCE -> if (!collect(child)) return false\n+                JavaSyntaxElementType.REFERENCE_EXPRESSION -> if (syntax == EXPRESSION && !collect(child)) return false\n+\n+                JavaSyntaxTokenType.DOT,\n+                JavaSyntaxElementType.REFERENCE_PARAMETER_LIST,\n+                SyntaxTokenTypes.WHITE_SPACE,\n+                in JavaSyntaxDefinition.comments\n+                    -> Unit\n+\n+                else -> if (syntax == EXPRESSION) return false\n             }\n         }\n         return true\n     }\n \n-    return parts.takeIf { collect(node) && it.isNotEmpty() }\n+    return parts.takeIf { collect(node) }\n }\n \n+/** Extracts the identifier components of a simple or qualified reference expression. */\n+internal fun LightSyntaxTree.referenceNameParts(node: LightNode): List<String>? =\n+    collectReferenceNameParts(node, ReferenceSyntax.EXPRESSION)?.takeIf { it.isNotEmpty() }\n+\n+/** Extracts type-name segments, skipping syntax outside nested Java code references. */\n+internal fun LightSyntaxTree.typeReferenceNameParts(node: LightNode): List<String> =\n+    collectReferenceNameParts(node, ReferenceSyntax.TYPE).orEmpty()\n+\n /**\n  * A constant or enum-entry reference has the form `Identifier` or `TypeName.Identifier`, so split\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4427344779"
+    },
+    "label": "NEGATIVE",
+    "description": "A shared syntax-aware collector serves both reference-expression and type-reference name extraction.",
+    "provenance": {
+        "workItemId": "pr-9073-e643d37c49988b4c",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

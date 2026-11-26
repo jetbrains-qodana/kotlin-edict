@@ -1,0 +1,31 @@
+{
+    "id": "s-a7ca3e96bc",
+    "idempotencyKey": "pr-8461-6d0f9ae09190aaa3|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/WasmtimeEnvironmentConfigurator.kt|4a9083a1085ae1ead630ce9be1f7cbb00b034599|39:39",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/WasmtimeEnvironmentConfigurator.kt",
+        "revision": "4a9083a1085ae1ead630ce9be1f7cbb00b034599",
+        "expectedRanges": [
+            {
+                "start": 39,
+                "end": 39
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8461,
+        "title": "Wasm component model",
+        "discussionMessages": [
+            "/final",
+            "please check if it is still needed "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/WasmtimeEnvironmentConfigurator.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/WasmtimeEnvironmentConfigurator.kt\n@@ -34,21 +32,11 @@\n         return WasmtimeExec.register(compilation, binaryRunName) {\n             group = subTarget.taskGroupName\n \n-            val inputWasmFile = when (binary) {\n-                is ExecutableWasmWasi -> {\n-                    dependsOn(binary.componentTask)\n-                    binary.mainWasmFile\n-                }\n-                is ExecutableWasm -> {\n-                    binary.mainWasmFile\n-                }\n-                is LibraryWasm -> {\n-                    binary.mainWasmFile\n-                }\n-                else -> error(\"Binary for wasm can be either ExecutableWasm or LibraryWasm\")\n+            if (binary !is WasmBinary) {\n+                error(\"Binary for wasm can be either ExecutableWasm or LibraryWasm\")\n             }\n \n-            inputFileProperty.value(inputWasmFile)\n+            inputFileProperty.value(binary.mainWasmFile)\n \n             wasmtimeArgs.set(wasmtimeSubTarget.wasmtimeRunArgs)\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8461#discussion_r4401748931"
+    },
+    "label": "POSITIVE",
+    "description": "Adds an explicit component-task dependency while selecting the WASI executable input module.",
+    "provenance": {
+        "workItemId": "pr-8461-6d0f9ae09190aaa3",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

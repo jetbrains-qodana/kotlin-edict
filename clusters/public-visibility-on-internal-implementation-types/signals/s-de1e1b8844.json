@@ -1,0 +1,25 @@
+{
+    "id": "s-de1e1b8844",
+    "idempotencyKey": "github:JetBrains/kotlin|public-visibility-on-internal-implementation-types|commit-8e9792a37346b2e|7|NEGATIVE|compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/stubs/impl/KotlinConstantValue.kt|8e9792a37346b2e18fe2eeb09904976048e2d3c0|19:19",
+    "fileRevision": {
+        "path": "compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/stubs/impl/KotlinConstantValue.kt",
+        "revision": "8e9792a37346b2e18fe2eeb09904976048e2d3c0",
+        "expectedRanges": [
+            {
+                "start": 19,
+                "end": 19
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "8e9792a37346b2e18fe2eeb09904976048e2d3c0",
+        "url": "https://github.com/JetBrains/kotlin/commit/8e9792a37346b2e18fe2eeb09904976048e2d3c0"
+    },
+    "label": "NEGATIVE",
+    "description": "KotlinConstantValueKind uses internal visibility because it is only a PSI stub serialization detail.",
+    "provenance": {
+        "workItemId": "commit-8e9792a37346b2e"
+    },
+    "syntheticExampleId": "internal-constant-kind-enum"
+}

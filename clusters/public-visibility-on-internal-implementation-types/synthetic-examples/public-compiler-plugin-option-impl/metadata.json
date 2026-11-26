@@ -1,0 +1,11 @@
+{
+    "id": "public-compiler-plugin-option-impl",
+    "fileName": "CompilerPluginOptionImpl.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ]
+}

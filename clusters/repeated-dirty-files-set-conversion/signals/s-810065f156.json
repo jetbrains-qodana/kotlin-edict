@@ -1,0 +1,34 @@
+{
+    "id": "s-810065f156",
+    "idempotencyKey": "pr-9023-987c997fd66c1504|0|POSITIVE|build-common/src/org/jetbrains/kotlin/incremental/AbstractIncrementalCache.kt|684cf3d6d1d08dfc565f0b07d8ab7020202a66b7|332:332,365:365",
+    "fileRevision": {
+        "path": "build-common/src/org/jetbrains/kotlin/incremental/AbstractIncrementalCache.kt",
+        "revision": "684cf3d6d1d08dfc565f0b07d8ab7020202a66b7",
+        "expectedRanges": [
+            {
+                "start": 332,
+                "end": 332
+            },
+            {
+                "start": 365,
+                "end": 365
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9023,
+        "title": "Typed Incremental Compilation Events Reporting",
+        "discussionMessages": [
+            "let's optimize this part -- toSet+subtraction on each file in queue even if files2add is empty looks like noticeable overhead. you can check if files2add is not empty, also evaluate toSet only once outside the loop or even store files with reasons map and filter them only one time whn doing `complementaryFiles.addAll(processedFiles)`"
+        ],
+        "diffPositiveToNegative": "--- a/build-common/src/org/jetbrains/kotlin/incremental/AbstractIncrementalCache.kt\n+++ b/build-common/src/org/jetbrains/kotlin/incremental/AbstractIncrementalCache.kt\n@@ -327,11 +329,14 @@\n     override fun getComplementaryFilesRecursive(dirtyFiles: Collection<File>): Collection<File> {\n         val complementaryFiles = HashSet<File>()\n         val filesQueue = ArrayDeque(dirtyFiles)\n-        filesQueue.addAll(expectOfLenientStubs.keys)\n-        icContext.reporter.reportMarkDirty(\n-            expectOfLenientStubs.keys - dirtyFiles.toSet(),\n-            \"Declares expect without actual; Recompiled in case actual is added\"\n-        )\n+        val dirtyFileSet = dirtyFiles as? Set<File> ?: dirtyFiles.toHashSet()\n+        if (expectOfLenientStubs.keys.isNotEmpty()) {\n+            filesQueue.addAll(expectOfLenientStubs.keys)\n+            icContext.reporter.reportMarkDirty(\n+                expectOfLenientStubs.keys.filterNot { it in dirtyFileSet },\n+                ScopeExpansionReason.EXPECT_LENIENT_STUB\n+            )\n+        }\n \n         val processedClasses = HashSet<FqName>()\n         val processedFiles = HashSet<File>()\n@@ -345,9 +350,9 @@\n             complementaryFilesMap[file]?.forEach {\n                 if (complementaryFiles.add(it) && !processedFiles.contains(it)) {\n                     filesQueue.add(it)\n-                    icContext.reporter.reportMarkDirty(\n+                    if (it !in dirtyFileSet) icContext.reporter.reportMarkDirty(\n                         listOf(it),\n-                        \"Contains expect/actual counterpart of a changed declaration in ${file.path}\"\n+                        ScopeExpansionReason.hasExpectActualCounterpartIn(file.path)\n                     )\n                 }\n             }\n@@ -360,11 +365,13 @@\n                     processedClasses.addAll(it)\n                 }\n                 val files2add = allSubtypes.mapNotNull { classFqNameToSourceMap[it] }.filter { !processedFiles.contains(it) }\n-                filesQueue.addAll(files2add)\n-                icContext.reporter.reportMarkDirty(\n-                    files2add - dirtyFiles.toSet(),\n-                    \"Declares class in a sealed hierarchy, to which the recompiled $class2recompile belongs\"\n-                )\n+                if (files2add.isNotEmpty()) {\n+                    filesQueue.addAll(files2add)\n+                    icContext.reporter.reportMarkDirty(\n+                        files2add.filterNot { it in dirtyFileSet },\n+                        ScopeExpansionReason.inSealedHierarchyOf(class2recompile.toString())\n+                    )\n+                }\n             }\n         }\n         complementaryFiles.addAll(processedFiles)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9023#discussion_r4323894912"
+    },
+    "label": "POSITIVE",
+    "description": "Dirty files are converted to a set at each reporting site, including inside the processing loop.",
+    "provenance": {
+        "workItemId": "pr-9023-987c997fd66c1504",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

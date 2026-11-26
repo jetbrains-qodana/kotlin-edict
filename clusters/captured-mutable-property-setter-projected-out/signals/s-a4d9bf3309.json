@@ -1,0 +1,30 @@
+{
+    "id": "s-a4d9bf3309",
+    "idempotencyKey": "pr-9004-46f020c092971ef5|0|POSITIVE|compiler/testData/diagnostics/tests/references/mutablePropertyWithCapturedType.kt|43eeeef5d08ac3a0a8b488e61089a58d75a6b2ea|9:9",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/references/mutablePropertyWithCapturedType.kt",
+        "revision": "43eeeef5d08ac3a0a8b488e61089a58d75a6b2ea",
+        "expectedRanges": [
+            {
+                "start": 9,
+                "end": 9
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "NB: a breaking change here. The good thing is that we've had `MUTABLE_PROPERTY_WITH_CAPTURED_TYPE` for a while now, and it warns exactly about such `set` calls, so no separate deprecation cycle is likely necessary"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/tests/references/mutablePropertyWithCapturedType.kt\n+++ b/compiler/testData/diagnostics/tests/references/mutablePropertyWithCapturedType.kt\n@@ -1,4 +1,4 @@\n-// RUN_PIPELINE_TILL: FRONTEND\n+// RUN_PIPELINE_TILL: CODEGEN\n class Generic<T>\n class Klass<T> {\n     var mutableProperty: Generic<T> = Generic()\n@@ -6,7 +6,7 @@\n \n fun test() {\n     val mutableProperty = Klass<*>::<!MUTABLE_PROPERTY_WITH_CAPTURED_TYPE!>mutableProperty<!>\n-    mutableProperty.set(Klass<Int>(), <!MEMBER_PROJECTED_OUT!>Generic<String>()<!>)\n+    mutableProperty.set(Klass<Int>(), Generic<String>())\n }\n \n /* GENERATED_FIR_TAGS: callableReference, classDeclaration, functionDeclaration, localProperty, nullableType,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4281830626"
+    },
+    "label": "POSITIVE",
+    "description": "A setter call through a captured mutable-property reference is rejected as MEMBER_PROJECTED_OUT.",
+    "provenance": {
+        "workItemId": "pr-9004-46f020c092971ef5",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

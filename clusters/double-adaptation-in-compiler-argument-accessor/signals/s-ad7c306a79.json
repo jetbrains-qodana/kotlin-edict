@@ -1,0 +1,31 @@
+{
+    "id": "s-ad7c306a79",
+    "idempotencyKey": "pr-9045-b8a89209ed388aa5|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt|dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36|317:317",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt",
+        "revision": "dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36",
+        "expectedRanges": [
+            {
+                "start": 317,
+                "end": 317
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "I think that now the conversion happens twice - once here and then in private `get`, `set`, which is redundant. The private one could now be removed.",
+            "this is superseded by the new commit that refactors getting/setting options"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n@@ -167,7 +294,47 @@\n+\n+  @SerialName(\"X_NULLABILITY_ANNOTATIONS\")\n+  internal var nullabilityAnnotations: List<NullabilityAnnotationImpl> =\n+      @Suppress(\"UNCHECKED_CAST\") applyNullabilityAnnotations(JvmCompilerArgumentValueAdapter.toImpl(emptyList<NullabilityAnnotationImpl>()) as List<NullabilityAnnotationImpl>, defaultArguments)\n+\n+  @SerialName(\"X_JSR305\")\n+  internal var jsr305: List<Jsr305Impl> =\n+      @Suppress(\"UNCHECKED_CAST\") applyJsr305(JvmCompilerArgumentValueAdapter.toImpl(emptyList<Jsr305Impl>()) as List<Jsr305Impl>, defaultArguments)\n+\n+  public constructor(\n+    argumentValidationErrors: Set<String> = emptySet(),\n+    restrictedArgViolations: List<RestrictedArgViolation> = emptyList(),\n+    argumentParseDiagnostics: ArgumentParseDiagnostics = ArgumentParseDiagnostics(),\n+  ) : this() {\n+    _argumentValidationErrors += argumentValidationErrors\n+    _restrictedArgViolations += restrictedArgViolations\n+    this.argumentParseDiagnostics += argumentParseDiagnostics\n   }\n \n+  override fun createDefaultArguments(): K2JVMCompilerArguments = K2JVMCompilerArguments()\n+\n   @Suppress(\"UNCHECKED_CAST\")\n   @UseFromImplModuleRestricted\n-  override operator fun <V> `get`(key: JvmCompilerArguments.JvmCompilerArgument<V>): V {\n-    check(key.id in optionsMap) { \"Argument ${key.id} is not set and has no default value\" }\n-    return JvmCompilerArgumentValueAdapter.toApi(this[key.id]) as V\n+  override operator fun <V> `get`(key: JvmCompilerArguments.JvmCompilerArgument<V>): V = JvmCompilerArgumentValueAdapter.toApi(when (key.id) {\n+    \"X_ABI_STABILITY\" -> abiStability\n+    \"X_ADD_MODULES\" -> additionalJavaModules\n+    \"X_ALLOW_NO_SOURCE_FILES\" -> allowNoSourceFiles\n+    \"X_ALLOW_UNSTABLE_DEPENDENCIES\" -> allowUnstableDependencies\n+    \"X_ANNOTATIONS_IN_METADATA\" -> annotationsInMetadata\n+    \"X_ASSERTIONS\" -> assertionsMode\n+    \"X_BACKEND_THREADS\" -> backendThreads\n+    \"X_BUILD_FILE\" -> buildFile\n+    \"X_DEBUG\" -> enableDebugMode\n+    \"X_DEFAULT_SCRIPT_EXTENSION\" -> defaultScriptExtension\n+    \"X_DIRECT_JAVA_ACTUALIZATION\" -> directJavaActualization\n+    \"X_DISABLE_STANDARD_SCRIPT\" -> disableStandardScript\n+    \"X_EMIT_JVM_TYPE_ANNOTATIONS\" -> emitJvmTypeAnnotations\n+    \"X_ENHANCED_COROUTINES_DEBUGGING\" -> enhancedCoroutinesDebugging\n+    \"X_FRIEND_PATHS\" -> friendPaths\n+    \"X_GENERATE_STRICT_METADATA_VERSION\" -> strictMetadataVersionSemantics\n+    \"X_IGNORED_ANNOTATIONS_FOR_BRIDGES\" -> ignoredAnnotationsForBridges\n+    \"X_INDY_ALLOW_ANNOTATED_LAMBDAS\" -> indyAllowAnnotatedLambdas\n+    \"X_JAVA_DIRECT\" -> javaDirect\n+    \"X_JAVA_PACKAGE_PREFIX\" -> javaPackagePrefix\n+    \"X_JAVA_SOURCE_ROOTS\" -> javaSourceRoots\n+    \"X_JDK_RELEASE\" -> jdkRelease\n+    \"X_JSPECIFY_ANNOTATIONS\" -> jspecifyAnnotations\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375362113"
+    },
+    "label": "NEGATIVE",
+    "description": "The getter applies toApi once around raw values selected directly by argument ID.",
+    "provenance": {
+        "workItemId": "pr-9045-b8a89209ed388aa5",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "id": "todo-call-is-not-comment",
+    "fileName": "TodoCallIsNotComment.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

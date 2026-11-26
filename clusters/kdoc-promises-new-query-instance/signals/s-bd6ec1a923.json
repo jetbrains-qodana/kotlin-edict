@@ -1,0 +1,32 @@
+{
+    "id": "s-bd6ec1a923",
+    "idempotencyKey": "pr-9698-7a0e69420b56a1b3|0|POSITIVE|analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/diagnostics/KaDiagnostics.kt|298cb47a89197bcfa8ce5b2a895edc976277dd3b|46:46",
+    "fileRevision": {
+        "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/diagnostics/KaDiagnostics.kt",
+        "revision": "298cb47a89197bcfa8ce5b2a895edc976277dd3b",
+        "expectedRanges": [
+            {
+                "start": 46,
+                "end": 46
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9698,
+        "title": "KT-88649: [Analysis API] Stabilize the KaDiagnostics query API",
+        "discussionMessages": [
+            "Requesting changes mainly for the shape of `directOnly`/`includeSuppressed` and whether the suppression part is ready to become stable. The other comments are smaller KDoc points and nits.",
+            "The implementation returns the receiver when nothing changes (e.g., `diagnostics().withCheckers(KaDiagnosticCheckerKind.COMMON)`), so a stable KDoc shouldn't promise a new query:\n\n```suggestion\n * Every modifier returns a query and never changes its receiver, so a query can be stored and adjusted in different ways:\n```\n\nAlso, the lifetime sentence on line 53 isn't about immutability; it may fit better outside this section.",
+            "https://github.com/JetBrains/kotlin/commit/5c09e14a8999b8ae7377f1cd101f946a334cb6a4"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/diagnostics/KaDiagnostics.kt\n+++ b/analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/diagnostics/KaDiagnostics.kt\n@@ -27,7 +27,7 @@\n  * ```kotlin\n  * element.diagnostics()\n  *     .withCheckers(KaDiagnosticCheckerKind.COMMON, KaDiagnosticCheckerKind.EXTENDED)\n- *     .includeSuppressed(true)\n+ *     .includingSuppressed(true)\n  *     .directOnly(true)\n  *     .forEach { handle(it) }\n  * ```\n@@ -40,10 +40,11 @@\n  * - Diagnostics are computed on-demand as the sequence is iterated over, so a short-circuiting operation such as [Sequence.any]\n  *   may stop before the whole scope is analyzed.\n  * - You can iterate over the same sequence multiple times.\n+ * - The diagnostics order is unspecified.\n  *\n  * #### Immutability\n  *\n- * Every modifier returns a new query and leaves its receiver unchanged, so a query can be stored and adjusted in different ways:\n+ * The query is immutable, so it can be stored and adjusted in different ways:\n  *\n  * ```kotlin\n  * val diagnostics = element.diagnostics()\n@@ -88,7 +89,7 @@\n      *\n      * The default behavior is `false`.\n      */\n-    public fun includeSuppressed(include: Boolean): KaDiagnostics\n+    public fun includingSuppressed(include: Boolean): KaDiagnostics\n \n     /**\n      * Returns a [KaDiagnostics] which yields only the diagnostics reported on the [KtElement] itself if [direct] is `true`, or the\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9698#discussion_r4536655907"
+    },
+    "label": "POSITIVE",
+    "description": "The KDoc incorrectly promises that every modifier returns a new query even when an unchanged modifier may return its receiver.",
+    "provenance": {
+        "workItemId": "pr-9698-7a0e69420b56a1b3",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

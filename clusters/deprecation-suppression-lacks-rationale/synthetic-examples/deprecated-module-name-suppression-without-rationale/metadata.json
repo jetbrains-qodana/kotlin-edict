@@ -1,0 +1,11 @@
+{
+    "id": "deprecated-module-name-suppression-without-rationale",
+    "fileName": "DeprecatedModuleNameSuppressionWithoutRationale.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

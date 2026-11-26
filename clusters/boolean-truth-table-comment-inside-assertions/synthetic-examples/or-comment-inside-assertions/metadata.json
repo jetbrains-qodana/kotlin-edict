@@ -1,0 +1,11 @@
+{
+    "id": "or-comment-inside-assertions",
+    "fileName": "BooleanOrCommentInsideAssertions.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 11
+        }
+    ]
+}

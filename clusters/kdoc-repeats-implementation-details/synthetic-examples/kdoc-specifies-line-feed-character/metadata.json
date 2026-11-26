@@ -1,0 +1,6 @@
+{
+    "id": "kdoc-specifies-line-feed-character",
+    "fileName": "StringBuilderLine.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

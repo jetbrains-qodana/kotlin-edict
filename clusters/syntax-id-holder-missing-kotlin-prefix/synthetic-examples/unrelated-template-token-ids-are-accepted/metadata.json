@@ -1,0 +1,6 @@
+{
+    "id": "unrelated-template-token-ids-are-accepted",
+    "fileName": "UnrelatedTemplateTokenIdsAreAccepted.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

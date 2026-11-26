@@ -1,0 +1,31 @@
+{
+    "id": "s-4cad8df8c3",
+    "idempotencyKey": "pr-9613-be72b7ef4cfe8556|0|POSITIVE|native/objcexport-header-generator/impl/k1/testFixtures/org/jetbrains/kotlin/backend/konan/testUtils/Fe10ObjCExportHeaderGenerator.kt|08e55a9a86b4e2d1cbd256ae4d467566daec6445|47:47",
+    "fileRevision": {
+        "path": "native/objcexport-header-generator/impl/k1/testFixtures/org/jetbrains/kotlin/backend/konan/testUtils/Fe10ObjCExportHeaderGenerator.kt",
+        "revision": "08e55a9a86b4e2d1cbd256ae4d467566daec6445",
+        "expectedRanges": [
+            {
+                "start": 47,
+                "end": 47
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9613,
+        "title": "demiurg906/k1-dependencies-removal-4-objc-export-tests",
+        "discussionMessages": [
+            "/final",
+            "`disposable` is unused now"
+        ],
+        "diffPositiveToNegative": "--- a/native/objcexport-header-generator/impl/k1/testFixtures/org/jetbrains/kotlin/backend/konan/testUtils/Fe10ObjCExportHeaderGenerator.kt\n+++ b/native/objcexport-header-generator/impl/k1/testFixtures/org/jetbrains/kotlin/backend/konan/testUtils/Fe10ObjCExportHeaderGenerator.kt\n@@ -35,7 +35,7 @@\n     override fun resolveParameter(parameterContext: ParameterContext, extensionContext: ExtensionContext): Any {\n         val disposable = Disposer.newDisposable()\n         extensionContext.getStore(namespace).put(disposableKey, disposable)\n-        return Fe10HeaderGeneratorImpl(disposable)\n+        return Fe10HeaderGeneratorImpl()\n     }\n \n     override fun afterEach(context: ExtensionContext) {\n@@ -44,9 +44,9 @@\n     }\n }\n \n-class Fe10HeaderGeneratorImpl(private val disposable: Disposable) : HeaderGenerator {\n+class Fe10HeaderGeneratorImpl : HeaderGenerator {\n     override fun generateHeaders(root: File, configuration: HeaderGenerator.Configuration): ObjCHeader {\n-        val headerGenerator = createObjCExportHeaderGenerator(disposable, root, configuration)\n+        val headerGenerator = createObjCExportHeaderGenerator(root, configuration)\n \n         if (configuration.withObjCBaseDeclarationStubs) {\n             headerGenerator.translateBaseDeclarations()\n@@ -61,7 +61,7 @@\n     }\n \n     private fun createObjCExportHeaderGenerator(\n-        disposable: Disposable, root: File, configuration: HeaderGenerator.Configuration,\n+        root: File, configuration: HeaderGenerator.Configuration,\n     ): ObjCExportHeaderGenerator {\n         val kotlinFiles = root.walkTopDown().filter { it.isFile }.filter { it.extension == \"kt\" }.toList()\n         val dependencyKlibs = configuration.dependencies.flatMap { it.klibs }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9613#discussion_r4493906059"
+    },
+    "label": "POSITIVE",
+    "description": "Fe10HeaderGeneratorImpl accepts and stores a Disposable that it no longer uses.",
+    "provenance": {
+        "workItemId": "pr-9613-be72b7ef4cfe8556",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

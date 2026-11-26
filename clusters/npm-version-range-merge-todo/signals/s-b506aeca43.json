@@ -1,0 +1,31 @@
+{
+    "id": "s-b506aeca43",
+    "idempotencyKey": "pr-8818-a73b57ea3502dfdc|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinNpmDependencyReportTask.kt|1745daf54ea86c283dc94111570e276fc775a306|82:82",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinNpmDependencyReportTask.kt",
+        "revision": "1745daf54ea86c283dc94111570e276fc775a306",
+        "expectedRanges": [
+            {
+                "start": 82,
+                "end": 82
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "My mate AI found a few really niche problems with concating versions.\n\n> joining versions with a space is fine, but `||` ranges change meaning without an error. `1.x || 2.x` joined with `^3` gives `1.x || 2.x ^3`, which npm reads as `1.x || (2.x ^3)`, so a conflict is accepted.\n\nSimilar problem for ranges ` - `.\n\nIt's really unlikely this will crop up, but it's fairly simple just to handle it.\n\nI'll update KT-87942 - can you add a TODO in here?\n\n\n```suggestion\nprivate fun Collection<KotlinNpmDependency>.toNpmDependencyReport(target: String, compilation: String): NpmDependencyReport {\n    // TODO KT-87942 improve version merging\n    fun scope(scope: KotlinNpmDependency.Scope) = filter { it.scope == scope }\n        .groupBy({ it.name }, { it.version })\n        .mapValues { (_, versions) -> versions.distinct().sorted().joinToString(\" \") }\n        .toSortedMap()\n```",
+            "Sharp catch, thanks! I added a TODO for KT-87942 again. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinNpmDependencyReportTask.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinNpmDependencyReportTask.kt\n@@ -38,8 +38,8 @@\n \n     @TaskAction\n     fun generate() {\n-        val dependencies = compilation.directDependencies.get() +\n-                compilation.toolDependencies.get() +\n+        val dependencies = compilation.directUserDependencies.get() +\n+                compilation.npmToolingDependencies.get() +\n                 compilation.dependencyReports.files.flatMap { readNpmDependencyReport(it).npmDependencies() }\n \n         dependencies.toNpmDependencyReport(target.get(), compilation.moduleName.get())\n@@ -55,11 +55,11 @@\n \n     /** Declared by the user with `npm`, `npmDev`, `npmOptional` and `npmPeer`. */\n     @get:Input\n-    abstract val directDependencies: SetProperty<DefaultKotlinNpmDependency>\n+    abstract val directUserDependencies: SetProperty<DefaultKotlinNpmDependency>\n \n     /** Required by this compilation's tasks, test framework, webpack, etc. */\n     @get:Input\n-    abstract val toolDependencies: SetProperty<DefaultKotlinNpmDependency>\n+    abstract val npmToolingDependencies: SetProperty<DefaultKotlinNpmDependency>\n \n     /** Reports of runtime dependencies, built from klibs where a dependency has none. */\n     @get:InputFiles\n@@ -79,6 +79,7 @@\n \n /** Versions of one package are joined into one npm range, so npm validates them: KT-87942. */\n private fun Collection<KotlinNpmDependency>.toNpmDependencyReport(target: String, compilation: String): NpmDependencyReport {\n+    // TODO(KT-87942): improve version merging logic, eg. handle `||` and hyphen ranges, which change meaning when joined with a space.\n     fun scope(scope: KotlinNpmDependency.Scope) = filter { it.scope == scope }\n         .groupBy({ it.name }, { it.version })\n         .mapValues { (_, versions) -> versions.distinct().sorted().joinToString(\" \") }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4473409653"
+    },
+    "label": "NEGATIVE",
+    "description": "A TODO records that space-joining npm versions mishandles OR and hyphen ranges.",
+    "provenance": {
+        "workItemId": "pr-8818-a73b57ea3502dfdc",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

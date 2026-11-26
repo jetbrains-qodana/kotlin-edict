@@ -1,0 +1,6 @@
+{
+    "id": "local-class-aliased-annotations-retained",
+    "fileName": "LocalClassAliasedAnnotationsRetained.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

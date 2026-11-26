@@ -1,0 +1,33 @@
+{
+    "id": "s-aa3e51d402",
+    "idempotencyKey": "pr-9639-6d7f378da5e24388|0|NEGATIVE|compiler/config/src/org/jetbrains/kotlin/config/ParserMode.kt|0bd8f1b0640ba032475e90fdb6033fe6debf52ca|13:15",
+    "fileRevision": {
+        "path": "compiler/config/src/org/jetbrains/kotlin/config/ParserMode.kt",
+        "revision": "0bd8f1b0640ba032475e90fdb6033fe6debf52ca",
+        "expectedRanges": [
+            {
+                "start": 13,
+                "end": 15
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9639,
+        "title": "Introduce `FirSyntaxComponent` + light-tree parser mode by default",
+        "discussionMessages": [
+            "Generally LGTM",
+            "Why did you delete it instead of changing the `Default` to `LightTree`?\nEventually we would change it to `KmpTree`, so without `val Default` all places should be changed once again.",
+            "I suppose it's not a problem to change `LightTree` to `Kmp` in `CommonConfigurationKeys` when the last one becomes default. And it's only the single place where the `Default` is used.\r\n\r\nBut if you want I can change the only `Default` without touching `CommonConfigurationKeys`.",
+            "Restored in https://github.com/JetBrains/kotlin/pull/9639/changes/45c66145ff81d5c7070ba4d1b8d09250fbbcf9b1"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/config/src/org/jetbrains/kotlin/config/ParserMode.kt\n+++ b/compiler/config/src/org/jetbrains/kotlin/config/ParserMode.kt\n@@ -9,4 +9,8 @@\n     Psi(treeBased = false),\n     LightTree(treeBased = true),\n     KmpTree(treeBased = true);\n+\n+    companion object {\n+        val Default = LightTree\n+    }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9639#discussion_r4512658954"
+    },
+    "label": "NEGATIVE",
+    "description": "The parser mode exposes a central default so future default changes do not require updating every call site.",
+    "provenance": {
+        "workItemId": "pr-9639-6d7f378da5e24388",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

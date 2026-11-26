@@ -1,0 +1,11 @@
+{
+    "id": "qualified-and-comment-before-or-symbol",
+    "fileName": "QualifiedBooleanOperatorComment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 2
+        }
+    ]
+}

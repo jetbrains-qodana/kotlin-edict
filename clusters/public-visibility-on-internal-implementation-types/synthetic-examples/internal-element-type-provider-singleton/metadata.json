@@ -1,0 +1,6 @@
+{
+    "id": "internal-element-type-provider-singleton",
+    "fileName": "KotlinElementTypeProviderImpl.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

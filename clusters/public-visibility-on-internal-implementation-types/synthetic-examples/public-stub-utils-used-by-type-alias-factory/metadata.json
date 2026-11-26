@@ -1,0 +1,11 @@
+{
+    "id": "public-stub-utils-used-by-type-alias-factory",
+    "fileName": "StubUtils.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 19,
+            "end": 19
+        }
+    ]
+}

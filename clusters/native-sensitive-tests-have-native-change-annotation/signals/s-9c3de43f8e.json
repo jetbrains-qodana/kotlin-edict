@@ -1,0 +1,33 @@
+{
+    "id": "s-9c3de43f8e",
+    "idempotencyKey": "pr-9078-2169efd090bdc44b|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/CommonizerIT.kt|6bd4bf377d52df0ef71aa611b369e29b1ad60312|66:66",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/CommonizerIT.kt",
+        "revision": "6bd4bf377d52df0ef71aa611b369e29b1ad60312",
+        "expectedRanges": [
+            {
+                "start": 66,
+                "end": 66
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9078,
+        "title": "[KT-87614] Annotate IT tests with Test Federation annotations",
+        "discussionMessages": [
+            "Same here - these tests should run on changes in commonizer",
+            "Same here as well, I don't think this belongs to KNative domain. \nYes, we call K/native tools but we don't test them here.  We don't do that for K/JVM. ",
+            "I guess distribution related and UP-TO-Date test could be marked as Gradle only, but others look like affected by K/N domain.\n\nI also suggest to be a little bit greedy in this case and rediscuss these tests once commonizer support will appear in BTA",
+            "pushed fix"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/CommonizerIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/CommonizerIT.kt\n@@ -43,6 +45,7 @@\n import org.jetbrains.kotlin.konan.target.KonanTarget.*\n import org.jetbrains.kotlin.test.TestMetadata\n import org.jetbrains.kotlin.testFederation.MustRunOnChangesInGradle\n+import org.jetbrains.kotlin.testFederation.MustRunOnChangesInNative\n import org.junit.jupiter.api.DisplayName\n import org.junit.jupiter.api.condition.OS\n import org.junit.jupiter.api.io.TempDir\n@@ -55,10 +58,12 @@\n \n @OsCondition(\n     supportedOn = [OS.LINUX, OS.MAC, OS.WINDOWS],\n-    enabledOnCI = [OS.LINUX, OS.MAC, OS.WINDOWS])\n+    enabledOnCI = [OS.LINUX, OS.MAC, OS.WINDOWS]\n+)\n @DisplayName(\"K/N tests for commonizer\")\n @NativeGradlePluginTests\n @MustRunOnChangesInGradle\n+@MustRunOnChangesInNative\n open class CommonizerIT : KGPBaseTest() {\n     companion object {\n         private const val commonizerOutput = \"Preparing commonized Kotlin/Native libraries\"\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9078#discussion_r4327435126"
+    },
+    "label": "NEGATIVE",
+    "description": "The commonizer test suite is marked to run when Kotlin/Native changes.",
+    "provenance": {
+        "workItemId": "pr-9078-2169efd090bdc44b",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

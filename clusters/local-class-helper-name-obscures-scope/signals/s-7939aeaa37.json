@@ -1,0 +1,31 @@
+{
+    "id": "s-7939aeaa37",
+    "idempotencyKey": "pr-9073-79ef1e2b892c49e0|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|eebee55a7889eb2ec333877ac8a638f5fce8c88d|239:239",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "eebee55a7889eb2ec333877ac8a638f5fce8c88d",
+        "expectedRanges": [
+            {
+                "start": 239,
+                "end": 239
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "Minor. Please consider renaming it, too, at some point.",
+            "Renamed to `findClassInScope`"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -237,5 +357,29 @@\n+        }\n     }\n \n+    /**\n+     * Resolves a bare name through lexical scopes, single-static imports, then static star\n+     * imports. A missing member in one scope is `null` so lookup can continue; `Unresolved` is the\n+     * final result when no scope supplies a member, optionally retaining an explicit import for\n+     * annotation-argument fallback.\n+     */\n+    private fun resolveSimpleName(name: String): MemberResolutionResult {\n+        val visited = mutableSetOf<ClassId>()\n+        var currentClass: JavaClass? = containingClass\n+        while (currentClass != null) {\n+            findMember(currentClass, name, visited)?.let { return it }\n+            currentClass = currentClass.outerClass\n+        }\n+\n+        var unresolvedImport: StaticMemberReference? = null\n+        resolveSingleStaticImport(name, resolutionContext)?.let { imported ->\n+            val javaClass = imported.qualifierClassId?.let { classifierAdapterFor(it, c = resolutionContext) }\n+            if (javaClass != null) {\n+                findMember(javaClass, imported.memberName, mutableSetOf())?.let { return it }\n+            } else {\n+                resolveExternalReference(imported.qualifier, imported.qualifierClassId, imported.memberName)?.let { return it }\n+            }\n+            unresolvedImport = imported\n+        }\n+\n-    private fun findLocalClass(name: String): JavaClassOverAst? {\n-        if (containingClass != null && containingClass.name.asString() == name) {\n-            return containingClass\n+        for (className in resolutionContext.fileContext.imports.staticStarImports) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4350556823"
+    },
+    "label": "POSITIVE",
+    "description": "The helper name `findLocalClass` suggests a narrower lookup than the current-scope resolution it performs.",
+    "provenance": {
+        "workItemId": "pr-9073-79ef1e2b892c49e0",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-3e90a7f4d6",
+    "idempotencyKey": "pr-8818-298dbd5f596bdcc1|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt|1745daf54ea86c283dc94111570e276fc775a306|108:114",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt",
+        "revision": "1745daf54ea86c283dc94111570e276fc775a306",
+        "expectedRanges": [
+            {
+                "start": 108,
+                "end": 114
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "`registerKlibToNpmDependencyReportTransform` runs once per target, but the `from`/`to` attributes depend only on the platform.\n\n`js(\"browser\")` and `js(\"node\")` register two identical transforms.\n\nCan the transform be registered once per project and platform?\n",
+            "Done. It's registered once per project and platform now, the same way `registerOnceDiscoverScriptExtensionsTransform` does. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n@@ -89,6 +88,10 @@\n \n internal const val NPM_DEPENDENCY_REPORT_ARTIFACT_TYPE = \"kotlin-npm-dependency-report\"\n \n+private const val JSON_TYPE = \"json\"\n+\n+private const val FILE_DEPENDENCY_USAGE = \"kotlinNpmFileDependency\"\n+\n /** Offers the main compilation's report to projects that depend on this one, next to its klib. */\n internal fun Project.createNpmRuntimeDependenciesVariant(\n     target: KotlinJsIrTarget,\n@@ -102,14 +105,32 @@\n     }\n }\n \n-/** Covers Maven and `files(...)` klibs, which come without a report. */\n-internal fun Project.registerKlibToNpmDependencyReportTransform(target: KotlinJsIrTarget, platform: HasPlatformDisambiguator) {\n-    dependencies.registerTransform(KlibToNpmDependencyReportTransform::class.java) { transform ->\n-        transform.from.attribute(ARTIFACT_TYPE_ATTRIBUTE, KLIB_TYPE)\n-        transform.from.attribute(Usage.USAGE_ATTRIBUTE, KotlinUsages.consumerRuntimeUsage(target))\n-        transform.to.attribute(ARTIFACT_TYPE_ATTRIBUTE, NPM_DEPENDENCY_REPORT_ARTIFACT_TYPE)\n-        transform.to.attribute(Usage.USAGE_ATTRIBUTE, usageByName(platform.npmRuntimeDependenciesUsageName))\n-        transform.parameters.target.set(platform.platformName)\n+internal fun Project.registerOncePackageJsonToNpmDependencyReportTransform(target: KotlinJsIrTarget, platform: HasPlatformDisambiguator) {\n+    val registeredKey = \"PackageJsonToNpmDependencyReportTransform.${platform.platformName}\"\n+    if (!extensions.extraProperties.has(registeredKey)) {\n+        registerPackageJsonToNpmDependencyReportTransform(target, platform)\n+        extensions.extraProperties[registeredKey] = true\n+    }\n+}\n+\n+/** Covers Maven klibs and `files(...)` klibs, unpacked klibs and `package.json` files, which come without a report. */\n+private fun Project.registerPackageJsonToNpmDependencyReportTransform(target: KotlinJsIrTarget, platform: HasPlatformDisambiguator) {\n+    val fileDependencyUsage = usageByName(FILE_DEPENDENCY_USAGE)\n+    // KMP root variants have no artifactType, so they would match all three transforms.\n+    // Fake usage keeps them off the file transforms: `files(...)` deps have no usage, so still match.\n+    val sources = listOf(\n+        KLIB_TYPE to KotlinUsages.consumerRuntimeUsage(target),\n+        DIRECTORY_TYPE to fileDependencyUsage,\n+        JSON_TYPE to fileDependencyUsage,\n+    )\n+    for ((fromArtifactType, fromUsage) in sources) {\n+        dependencies.registerTransform(PackageJsonToNpmDependencyReportTransform::class.java) { transform ->\n+            transform.from.attribute(ARTIFACT_TYPE_ATTRIBUTE, fromArtifactType)\n+            transform.from.attribute(Usage.USAGE_ATTRIBUTE, fromUsage)\n+            transform.to.attribute(ARTIFACT_TYPE_ATTRIBUTE, NPM_DEPENDENCY_REPORT_ARTIFACT_TYPE)\n+            transform.to.attribute(Usage.USAGE_ATTRIBUTE, usageByName(platform.npmRuntimeDependenciesUsageName))\n+            transform.parameters.target.set(platform.platformName)\n+        }\n     }\n }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4473448713"
+    },
+    "label": "NEGATIVE",
+    "description": "An extra-property guard registers the transform only once per project and platform.",
+    "provenance": {
+        "workItemId": "pr-8818-298dbd5f596bdcc1",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-8c3e72c289",
+    "idempotencyKey": "pr-9132-b39ab28a6ecf50bc|0|NEGATIVE|compiler/testData/codegen/boxWasmJsInterop/intrinsicConstInterop.kt|7f363a55e080563a75f162edcbe26fba97ed0d8e|1:1",
+    "fileRevision": {
+        "path": "compiler/testData/codegen/boxWasmJsInterop/intrinsicConstInterop.kt",
+        "revision": "7f363a55e080563a75f162edcbe26fba97ed0d8e",
+        "expectedRanges": [
+            {
+                "start": 1,
+                "end": 1
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9132,
+        "title": "[Tests] Add test data for KT-80804",
+        "discussionMessages": [
+            "probably, we will need to mute it for JS, because this scheme of testing does not work there"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/codegen/boxWasmJsInterop/intrinsicConstInterop.kt\n+++ b/compiler/testData/codegen/boxWasmJsInterop/intrinsicConstInterop.kt\n@@ -1,3 +1,5 @@\n+// TARGET_BACKEND: WASM\n+\n // MODULE: lib\n // FILE: lib.kt\n package constants\n@@ -12,6 +14,8 @@\n     return \"OK\";\n }\n \n+export const api = { answer: () => 42 };\n+\n // FILE: imports.kt\n @file:JsModule(\" ./intrinsic-constants.mjs \".trim())\n \n@@ -20,6 +24,14 @@\n @JsName(\" checkConstants \".trim())\n external fun callWithConstants(text: String, number: Int): String\n \n+// FILE: qualified.kt\n+@file:JsModule(\" ./intrinsic-constants.mjs \".trim())\n+@file:JsQualifier(\" api \".trim())\n+\n+package qualified\n+\n+external fun answer(): Int\n+\n // FILE: main.kt\n import constants.text\n import constants.number\n@@ -32,7 +44,11 @@\n @JsExport\n fun readConstantNumber(): Int = number\n \n-fun box(): String = imports.callWithConstants(text, number)\n+fun box(): String {\n+    val actual = qualified.answer()\n+    if (actual != 42) return \"Fail JsQualifier: $actual\"\n+    return imports.callWithConstants(text, number)\n+}\n \n // FILE: entry.mjs\n import \"./test.mjs\";\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9132#discussion_r4329612595"
+    },
+    "label": "NEGATIVE",
+    "description": "The interop test is restricted to the Wasm backend because its testing scheme does not work for JS.",
+    "provenance": {
+        "workItemId": "pr-9132-b39ab28a6ecf50bc",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

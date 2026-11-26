@@ -1,0 +1,33 @@
+{
+    "id": "s-21ff382e8c",
+    "idempotencyKey": "pr-9399-d6e6f68408e1e70e|0|NEGATIVE|compiler/psi/psi-api/src/org/jetbrains/kotlin/lexer/KtTokens.java|f7836093931c07bac0083cf9fbdb3c940631df5b|20:20",
+    "fileRevision": {
+        "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/lexer/KtTokens.java",
+        "revision": "f7836093931c07bac0083cf9fbdb3c940631df5b",
+        "expectedRanges": [
+            {
+                "start": 20,
+                "end": 20
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9399,
+        "title": "[Parser, PSI, Raw FIR] Introduce the `core:language.syntax` module with platform-independent syntax IDs",
+        "discussionMessages": [
+            "This is an API breaking change for kotlin PSI. Please restore all these fields, but change their initializers so they point to `KtTokenId`.",
+            "@dimonchik0036 is it really important? The values of identifiers are being changed in this PR and they were changed previously as well. It's very unstable API anyway.",
+            "It's a public API, so its shape should be preserved (you even updated the ABI dump)",
+            "I restored these identifiers, removed `compileOnly(project(\":compiler:syntax.common\"))` from `compiler/psi/parser` since it's no more needed."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/psi/psi-api/src/org/jetbrains/kotlin/lexer/KtTokens.java\n+++ b/compiler/psi/psi-api/src/org/jetbrains/kotlin/lexer/KtTokens.java\n@@ -8,12 +8,36 @@\n import com.intellij.psi.TokenType;\n import com.intellij.psi.tree.IElementType;\n import com.intellij.psi.tree.TokenSet;\n-import org.jetbrains.kotlin.KtTokenId;\n import org.jetbrains.kotlin.kdoc.lexer.KDocTokens;\n import org.jetbrains.kotlin.psi.KtPsiUtil;\n import org.jetbrains.annotations.NotNull;\n+import org.jetbrains.kotlin.syntax.BasicSyntaxElementTypeIds;\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds;\n \n import static org.jetbrains.kotlin.KtNodeTypes.*;\n \n public interface KtTokens {\n-    @NotNull KtToken EOF   = new KtToken(\"EOF\", KtTokenId.EOF);\n+    int INVALID_Id = BasicSyntaxElementTypeIds.NO_ID;\n+    int EOF_Id = KotlinSyntaxTokenIds.EOF;\n+    int RESERVED_Id = KotlinSyntaxTokenIds.RESERVED;\n+    int BLOCK_COMMENT_Id = KotlinSyntaxTokenIds.BLOCK_COMMENT;\n+    int EOL_COMMENT_Id = KotlinSyntaxTokenIds.EOL_COMMENT;\n+    int SHEBANG_COMMENT_Id = KotlinSyntaxTokenIds.SHEBANG_COMMENT;\n+    int INTEGER_LITERAL_Id = KotlinSyntaxTokenIds.INTEGER_LITERAL;\n+    int FLOAT_LITERAL_Id = KotlinSyntaxTokenIds.FLOAT_LITERAL;\n+    int CHARACTER_LITERAL_Id = KotlinSyntaxTokenIds.CHARACTER_LITERAL;\n+    int CLOSING_QUOTE_Id = KotlinSyntaxTokenIds.CLOSING_QUOTE;\n+    int OPEN_QUOTE_Id = KotlinSyntaxTokenIds.OPEN_QUOTE;\n+    int REGULAR_STRING_PART_Id = KotlinSyntaxTokenIds.REGULAR_STRING_PART;\n+    int ESCAPE_SEQUENCE_Id = KotlinSyntaxTokenIds.ESCAPE_SEQUENCE;\n+    int SHORT_TEMPLATE_ENTRY_START_Id = KotlinSyntaxTokenIds.SHORT_TEMPLATE_ENTRY_START;\n+    int LONG_TEMPLATE_ENTRY_START_Id = KotlinSyntaxTokenIds.LONG_TEMPLATE_ENTRY_START;\n+    int LONG_TEMPLATE_ENTRY_END_Id = KotlinSyntaxTokenIds.LONG_TEMPLATE_ENTRY_END;\n+    int DANGLING_NEWLINE_Id = KotlinSyntaxTokenIds.DANGLING_NEWLINE;\n+    int PACKAGE_KEYWORD_Id = KotlinSyntaxTokenIds.PACKAGE_KEYWORD;\n+    int AS_KEYWORD_Id = KotlinSyntaxTokenIds.AS_KEYWORD;\n+    int TYPE_ALIAS_KEYWORD_Id = KotlinSyntaxTokenIds.TYPE_ALIAS_KEYWORD;\n+    int CLASS_KEYWORD_Id = KotlinSyntaxTokenIds.CLASS_KEYWORD;\n+    int THIS_KEYWORD_Id = KotlinSyntaxTokenIds.THIS_KEYWORD;\n+    int SUPER_KEYWORD_Id = KotlinSyntaxTokenIds.SUPER_KEYWORD;\n+    int VAL_KEYWORD_Id = KotlinSyntaxTokenIds.VAL_KEYWORD;\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9399#discussion_r4456321711"
+    },
+    "label": "NEGATIVE",
+    "description": "The public EOF_Id field is preserved as an alias to the new platform-independent token ID.",
+    "provenance": {
+        "workItemId": "pr-9399-d6e6f68408e1e70e",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

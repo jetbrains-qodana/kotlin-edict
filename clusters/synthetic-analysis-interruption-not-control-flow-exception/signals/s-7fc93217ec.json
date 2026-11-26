@@ -1,0 +1,30 @@
+{
+    "id": "s-7fc93217ec",
+    "idempotencyKey": "pr-9432-2694458d47694ff8|1|NEGATIVE|analysis/low-level-api-fir/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/services/ErrorResistanceServiceRegistrar.kt|1e1b305ab3e5295ac8924c74d506b184c8a9effd|60:60",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/services/ErrorResistanceServiceRegistrar.kt",
+        "revision": "1e1b305ab3e5295ac8924c74d506b184c8a9effd",
+        "expectedRanges": [
+            {
+                "start": 60,
+                "end": 60
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9432,
+        "title": "KT-81560 [Analysis API] Don't log AST loading errors in stub-based tests",
+        "discussionMessages": [
+            "I also noticed a similar problem in a different test: https://github.com/JetBrains/kotlin/pull/9432/commits/fb7ddcbc25fc7ed4de8bc76951889f7e58654cff"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/services/ErrorResistanceServiceRegistrar.kt\n+++ b/analysis/low-level-api-fir/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/services/ErrorResistanceServiceRegistrar.kt\n@@ -49,7 +50,14 @@\n     }\n }\n \n-internal class AnalysisInterruptedException : RuntimeException()\n+/**\n+ * Interrupts the analysis on purpose, see [ErrorResistanceServiceRegistrar.handleInterruption].\n+ *\n+ * The exception is a [ControlFlowException], like [ProcessCanceledException][com.intellij.openapi.progress.ProcessCanceledException], so\n+ * the analysis rethrows it instead of reporting it via `Logger.error` (e.g., in `LLFirDiagnosticVisitor.suppressAndLogExceptions`). In\n+ * tests, the logger dumps each error with its stack trace to stderr, even though the test expects the interruption and catches it.\n+ */\n+internal class AnalysisInterruptedException : RuntimeException(), ControlFlowException\n \n private val ENABLE_INTERRUPTION: ThreadLocal<Boolean> = ThreadLocal.withInitial { false }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9432#discussion_r4427312738"
+    },
+    "label": "NEGATIVE",
+    "description": "The synthetic analysis interruption implements ControlFlowException so analysis rethrows it without error logging.",
+    "provenance": {
+        "workItemId": "pr-9432-2694458d47694ff8",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

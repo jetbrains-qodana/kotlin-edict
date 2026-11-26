@@ -1,0 +1,32 @@
+{
+    "id": "s-b3b162f07b",
+    "idempotencyKey": "pr-8818-4f9f9a72c59a3c7b|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt|1745daf54ea86c283dc94111570e276fc775a306|33:33",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt",
+        "revision": "1745daf54ea86c283dc94111570e276fc775a306",
+        "expectedRanges": [
+            {
+                "start": 33,
+                "end": 33
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "Let's avoid 'PackageJson' terminology. suggestion: `SetupNpmDependencyReportSideEffect` instead.",
+            "Other renames:\n\n- `KotlinSharedPackageJsonTask` -> `KotlinNpmDependencyReportTask`\n- task `jsSharedPackageJson` -> `kotlinJsNpmDependenciesReport`\n- `npmSharedPackageJsonFilesForRoot` -> `kotlinNpmDependenciesReportJs`\n- `npmSharedPackageJsonForDependents` -> `kotlinNpmRuntimeDependenciesJs`\n- `npmSharedPackageJsonFromDependenciesResolver` -> `<compilation>NpmRuntimeDependenciesResolver`\n- `CompilationPackageJsonInputs` -> `CompilationNpmDependencies`\n- `SetupSharedPackageJsonSideEffect` -> `SetupNpmDependencyReportSideEffect`\n\n\n`PackageJsonDependencies` can stay, since it does parse `package.json`.",
+            "Renamed all as listed."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt\n@@ -29,6 +30,7 @@\n+import org.jetbrains.kotlin.gradle.tasks.registerTask\n import org.jetbrains.kotlin.gradle.utils.withType\n \n-internal val SetupSharedPackageJsonSideEffect = KotlinTargetSideEffect { target ->\n+internal val SetupNpmDependencyReportSideEffect = KotlinTargetSideEffect { target ->\n     if (target !is KotlinJsIrTarget) return@KotlinTargetSideEffect\n     if (target.wasmTargetType == KotlinWasmTargetType.WASI) return@KotlinTargetSideEffect\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4401707294"
+    },
+    "label": "NEGATIVE",
+    "description": "The target side effect name identifies npm dependency-report setup.",
+    "provenance": {
+        "workItemId": "pr-8818-4f9f9a72c59a3c7b",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

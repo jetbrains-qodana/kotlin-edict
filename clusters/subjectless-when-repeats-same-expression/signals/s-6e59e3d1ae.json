@@ -1,0 +1,31 @@
+{
+    "id": "s-6e59e3d1ae",
+    "idempotencyKey": "pr-9073-ac677dde88188931|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|d76196bd3939c02ee581c650804aa16e4f8f04e3|55:64",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "d76196bd3939c02ee581c650804aa16e4f8f04e3",
+        "expectedRanges": [
+            {
+                "start": 55,
+                "end": 64
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "Minor. Inspection: Introduce 'type' as subject of 'when' ",
+            "fixed"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -52,13 +67,6 @@\n \n     fun collect(current: LightNode): Boolean {\n         for (child in getChildren(current)) {\n-            val type = getType(child)\n-            when {\n-                type == JavaSyntaxTokenType.IDENTIFIER -> parts += getText(child).toString()\n-                type == JavaSyntaxTokenType.DOT ||\n-                        type == JavaSyntaxElementType.REFERENCE_PARAMETER_LIST ||\n-                        type == SyntaxTokenTypes.WHITE_SPACE ||\n-                        type in JavaSyntaxDefinition.comments -> Unit\n-                type == JavaSyntaxElementType.REFERENCE_EXPRESSION ||\n-                        type == JavaSyntaxElementType.JAVA_CODE_REFERENCE -> if (!collect(child)) return false\n-                else -> return false\n+            when (getType(child)) {\n+                JavaSyntaxTokenType.IDENTIFIER -> parts += getText(child).toString()\n+                JavaSyntaxElementType.JAVA_CODE_REFERENCE -> if (!collect(child)) return false\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4427305766"
+    },
+    "label": "POSITIVE",
+    "description": "Reference parsing used a subjectless when with repeated comparisons against a temporary syntax type.",
+    "provenance": {
+        "workItemId": "pr-9073-ac677dde88188931",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

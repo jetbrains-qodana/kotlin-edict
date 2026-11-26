@@ -1,0 +1,11 @@
+{
+    "id": "filter-not-nonnull-abbreviation",
+    "fileName": "FilterNotNonnullAbbreviation.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 14,
+            "end": 14
+        }
+    ]
+}

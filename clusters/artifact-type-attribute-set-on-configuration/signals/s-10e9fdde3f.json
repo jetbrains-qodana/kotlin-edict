@@ -1,0 +1,32 @@
+{
+    "id": "s-10e9fdde3f",
+    "idempotencyKey": "pr-8461-eb7085c034dfa345|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/WasmComponentizeTask.kt|973202e92a74080534aea5bf6eb54192b4cc790a|218:223",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/WasmComponentizeTask.kt",
+        "revision": "973202e92a74080534aea5bf6eb54192b4cc790a",
+        "expectedRanges": [
+            {
+                "start": 218,
+                "end": 223
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8461,
+        "title": "Wasm component model",
+        "discussionMessages": [
+            "in gradle we shouldn't add ARTIFACT_TYPE_ATTRIBUTE directly to configuration.\n\ninstead, other attributes should be used.\n\nand in your case it feels like you need to have artifact view on  runtimeDependencyConfiguration where you can request custom artifactType",
+            "Did it with `artifactView`"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/WasmComponentizeTask.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/WasmComponentizeTask.kt\n@@ -213,7 +215,12 @@\n             configuration: WasmComponentizeTask.() -> Unit = {},\n         ): TaskProvider<WasmComponentizeTask> {\n             val project = compilation.target.project\n-            val witDirectories = project.configurations.named(compilation.witConfigurationName)\n+            val witDirectories = project.configurations.findByName(compilation.runtimeDependencyConfigurationName).incoming\n+                .artifactView {\n+                    it.attributes {\n+                        it.attribute(ArtifactTypeDefinition.ARTIFACT_TYPE_ATTRIBUTE, KOTLIN_WASM_WIT_ARTIFACT_TYPE)\n+                    }\n+                }.files\n             return project.registerTask(\n                 name,\n             ) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8461#discussion_r4385861458"
+    },
+    "label": "NEGATIVE",
+    "description": "WIT artifacts are selected from the runtime dependency configuration through an artifact view.",
+    "provenance": {
+        "workItemId": "pr-8461-eb7085c034dfa345",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    },
+    "syntheticExampleId": "artifact-type-requested-on-artifact-view"
+}

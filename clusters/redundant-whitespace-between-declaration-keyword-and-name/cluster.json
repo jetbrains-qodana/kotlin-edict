@@ -1,0 +1,5 @@
+{
+    "id": "redundant-whitespace-between-declaration-keyword-and-name",
+    "language": "Kotlin",
+    "status": "Pending"
+}

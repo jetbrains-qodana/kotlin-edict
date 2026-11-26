@@ -1,0 +1,35 @@
+{
+    "id": "s-4d5a2374d2",
+    "idempotencyKey": "pr-8461-670c009e44c24503|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/WasmComponentizeTask.kt|0ccdd29f01c9ff06ad0da0bec0fb1bed053d1ba1|60:64,71:78",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/WasmComponentizeTask.kt",
+        "revision": "0ccdd29f01c9ff06ad0da0bec0fb1bed053d1ba1",
+        "expectedRanges": [
+            {
+                "start": 60,
+                "end": 64
+            },
+            {
+                "start": 71,
+                "end": 78
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8461,
+        "title": "Wasm component model",
+        "discussionMessages": [
+            "Could you please migrate to Toolchain Buildservices for downloading wasm toolchains. ",
+            "why provider of configuration,  can't it be just a file collection?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/WasmComponentizeTask.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/WasmComponentizeTask.kt\n@@ -50,32 +52,27 @@\n @ExperimentalWasmDsl\n @DisableCachingByDefault\n abstract class WasmComponentizeTask\n-internal constructor() : DefaultTask() {\n+internal constructor() :\n+    DefaultTask(),\n+    UsesWasmToolsToolchainService,\n+    UsesWasiAdapterToolchainService {\n     @get:Inject\n     internal abstract val execOperations: ExecOperations\n \n     @get:Inject\n     internal abstract val fs: FileSystemOperations\n \n-    @get:Input\n-    abstract val executable: Property<String>\n-\n-    @get:Internal\n-    internal abstract val env: Property<WasmtimeEnv>\n-\n-    @get:Input\n-    internal val allowInsecureProtocol: Provider<Boolean> = env.map {\n-        it.allowInsecureProtocol\n-    }\n-\n-    @get:Input\n-    @get:Optional\n-    internal val downloadBaseUrlProvider: Provider<String> = env.mapOrNull(project.providers) {\n-        it.downloadBaseUrl\n-    }\n+    /**\n+     * The `wasm-tools` distribution requested from the wasm-tools toolchain service.\n+     */\n+    @get:Nested\n+    abstract val wasmToolsRequest: Property<WasmToolsRequest>\n \n-    @get:Input\n-    internal val ivyDependencyProvider: Provider<String> = env.map { it.ivyDependency }\n+    /**\n+     * The WASI preview1 adapter requested from the WASI adapter toolchain service.\n+     */\n+    @get:Nested\n+    abstract val wasiAdapterRequest: Property<WasiAdapterRequest>\n \n     /**\n      * Core Wasm module to be turned into a component.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8461#discussion_r4204175451"
+    },
+    "label": "POSITIVE",
+    "description": "The task exposes wasm-tools executable and download settings directly instead of requesting the distribution through the shared toolchain service.",
+    "provenance": {
+        "workItemId": "pr-8461-670c009e44c24503",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

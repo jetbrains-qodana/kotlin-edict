@@ -1,0 +1,36 @@
+{
+    "id": "s-37964f1a94",
+    "idempotencyKey": "pr-9344-78a8b5c15ca5b3b4|0|POSITIVE|compiler/testData/diagnostics/tests/richErrors/smartCasts.kt|c73e31190d79cb27ee6408728b5f0316498a756e|25:25,60:60",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/richErrors/smartCasts.kt",
+        "revision": "c73e31190d79cb27ee6408728b5f0316498a756e",
+        "expectedRanges": [
+            {
+                "start": 25,
+                "end": 25
+            },
+            {
+                "start": 60,
+                "end": 60
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9344,
+        "title": "Rich Errors DFA & Exhaustive When",
+        "discussionMessages": [
+            "Nice work! Didn't turn out to be too many changes on the DFA side of things. Adding a new entry to `Operation` seems to have been the way to go! 👍 ",
+            "These are the same? Was the intention to have `testSimpleAs2` be `x as NonError` without the nullable type?",
+            "Probably yes"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/tests/richErrors/smartCasts.kt\n+++ b/compiler/testData/diagnostics/tests/richErrors/smartCasts.kt\n@@ -9,6 +9,7 @@\n     if (x !is RichError?) x.length\n     if (x !is Foo) x<!UNSAFE_CALL!>.<!>length\n     if (x !is NonError?) { val y: RichError = x }\n+    if (x !is NonError?) { val y: Foo = <!INITIALIZER_TYPE_MISMATCH!>x<!> }\n }\n \n fun testSimpleAs1(x: String | Foo) {\n@@ -22,7 +23,7 @@\n }\n \n fun testSimpleAs3(x: String | Foo) {\n-    x as NonError?\n+    x as NonError\n     x.length\n }\n \n@@ -57,7 +58,7 @@\n }\n \n fun <T : CharSequence | Foo> testTypeParameterAs3(x: T) {\n-    x as NonError?\n+    x as NonError\n     x.length\n }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9344#discussion_r4402246058"
+    },
+    "label": "POSITIVE",
+    "description": "Non-nullable cast tests duplicate nullable NonError cast coverage.",
+    "provenance": {
+        "workItemId": "pr-9344-78a8b5c15ca5b3b4",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

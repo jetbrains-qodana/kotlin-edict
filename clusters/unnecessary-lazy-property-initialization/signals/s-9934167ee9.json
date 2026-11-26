@@ -1,0 +1,30 @@
+{
+    "id": "s-9934167ee9",
+    "idempotencyKey": "pr-9842-8f9c24af0e790bc6|1|NEGATIVE|compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/transformers/irToJs/IrModuleToJsTransformer.kt|9c46a50fcbf9010f3c1549e3ed2d9001f017c3fa|175:175",
+    "fileRevision": {
+        "path": "compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/transformers/irToJs/IrModuleToJsTransformer.kt",
+        "revision": "9c46a50fcbf9010f3c1549e3ed2d9001f017c3fa",
+        "expectedRanges": [
+            {
+                "start": 175,
+                "end": 175
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9842,
+        "title": "[JS] Build export model per declaration instead of per file",
+        "discussionMessages": [
+            "Why does it have to be lazy?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/transformers/irToJs/IrModuleToJsTransformer.kt\n+++ b/compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/transformers/irToJs/IrModuleToJsTransformer.kt\n@@ -172,9 +172,7 @@\n \n     private val moduleFragmentToNameMapper = ModuleFragmentToExternalName(moduleToName)\n \n-    private val jsExportModelGenerator by lazy {\n-        JsExportModelGenerator(backendContext, generateNamespacesForPackages = !isEsModules)\n-    }\n+    private val jsExportModelGenerator = JsExportModelGenerator(backendContext, generateNamespacesForPackages = !isEsModules)\n \n     private class IrFileExports(\n         val file: IrFile,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9842#discussion_r4587847061"
+    },
+    "label": "NEGATIVE",
+    "description": "The export-model generator is initialized directly without an unnecessary lazy delegate.",
+    "provenance": {
+        "workItemId": "pr-9842-8f9c24af0e790bc6",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

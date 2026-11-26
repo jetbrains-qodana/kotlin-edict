@@ -1,0 +1,20 @@
+{
+    "id": "todo-missing-concrete-issue-reference",
+    "language": "Kotlin",
+    "status": "Pending",
+    "predecessorId": "todo-missing-concrete-issue-reference",
+    "processedSignalIds": [
+        "s-0e67f62115",
+        "s-170df0c75d",
+        "s-1991cd4470",
+        "s-227eebcb24",
+        "s-24d3b40e2a",
+        "s-53f804098a",
+        "s-7252ed9260",
+        "s-854070e5ac",
+        "s-a40e65c99c",
+        "s-b4e6a2e951",
+        "s-d0c4ef25e2",
+        "s-e2e3d230da"
+    ]
+}

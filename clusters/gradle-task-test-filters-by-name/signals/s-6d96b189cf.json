@@ -1,0 +1,31 @@
+{
+    "id": "s-6d96b189cf",
+    "idempotencyKey": "pr-8818-2f1334f440b0d5c3|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/SharedNpmSubprojectTest.kt|838379cad149deb5bf350249405d1264311ed317|94:94",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/SharedNpmSubprojectTest.kt",
+        "revision": "838379cad149deb5bf350249405d1264311ed317",
+        "expectedRanges": [
+            {
+                "start": 94,
+                "end": 94
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "Can you filter by type, not name? And instead of comparing against an empty list compare against the expected task names?",
+            "Addressed. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/SharedNpmSubprojectTest.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/SharedNpmSubprojectTest.kt\n@@ -72,18 +75,20 @@\n+            project.npmDependenciesReportsForRootProject(\"kotlinNpmDependenciesReportWasm\"),\n         )\n         assertEquals(\n-            listOf(\"kotlinSharedPackageJson\", \"kotlinWasmSharedPackageJson\"),\n-            project.tasks.names.filter { it.endsWith(\"SharedPackageJson\") }.sorted(),\n+            listOf(\"kotlinNpmDependenciesReportJs\", \"kotlinNpmDependenciesReportWasm\"),\n+            project.configurations.names.filter { it.startsWith(\"kotlinNpmDependenciesReport\") }.sorted(),\n         )\n         assertEquals(\n-            listOf(\"test\", \"test-test\"),\n-            project.sharedPackageJsonTask(\"kotlinSharedPackageJson\").compilations.get().map { it.moduleName.get() }.sorted(),\n+            listOf(\"jsNpmDependenciesReport\", \"jsTestNpmDependenciesReport\", \"wasmJsNpmDependenciesReport\", \"wasmJsTestNpmDependenciesReport\"),\n+            project.npmDependenciesReportTaskNames(),\n         )\n     }\n \n     @Test\n-    fun `WasmWASI only project registers no shared package json task`() {\n+    fun `WasmWASI target registers no npm dependency report task`() {\n         val project = buildProjectWithMPP {\n             kotlin {\n+                js { nodejs() }\n                 wasmWasi {\n                     wasmtime()\n                 }\n@@ -91,12 +96,17 @@\n         }\n         project.evaluate()\n \n-        assertEquals(emptyList(), project.tasks.names.filter { it.endsWith(\"SharedPackageJson\") })\n-        assertEquals(emptyList(), project.configurations.names.filter { it.contains(\"SharedPackageJson\") })\n+        assertEquals(listOf(\"jsNpmDependenciesReport\", \"jsTestNpmDependenciesReport\"), project.npmDependenciesReportTaskNames())\n+        assertEquals(\n+            listOf(\"kotlinNpmDependenciesReportJs\"),\n+            project.configurations.names.filter { it.startsWith(\"kotlinNpmDependenciesReport\") },\n+        )\n+        val wasmWasiRuntimeElements = project.configurations.getByName(project.multiplatformExtension.wasmWasi().runtimeElementsConfigurationName)\n+        assertNull(wasmWasiRuntimeElements.outgoing.variants.findByName(\"kotlinNpmRuntimeDependenciesWasmWasi\"))\n     }\n \n     @Test\n-    fun `dependent projects are offered the package json of the main compilation only`() {\n+    fun `dependent projects are offered the npm dependency report of the main compilation only`() {\n         val project = buildProjectWithMPP {\n             kotlin {\n                 js { nodejs() }\n@@ -106,9 +116,9 @@\n         project.evaluate()\n \n         val expected = listOf(\n-            Triple(project.jsTarget(), \"jsNpmSharedPackageJsonForDependents\", \"kotlinNpmSharedPackageJsonForDependents\"),\n-            Triple(project.wasmJsTarget(), \"wasmJsNpmSharedPackageJsonForDependents\", \"kotlinWasmNpmSharedPackageJsonForDependents\"),\n+            Triple(project.jsTarget(), \"kotlinNpmRuntimeDependenciesJs\", \"kotlinNpmRuntimeDependenciesJs\"),\n+            Triple(project.wasmJsTarget(), \"kotlinNpmRuntimeDependenciesWasmJs\", \"kotlinNpmRuntimeDependenciesWasm\"),\n         )\n-        for ((target, configurationName, usageName) in expected) {\n-            val configuration = project.configurations.getByName(configurationName)\n-            assertEquals(usageName, configuration.attributes.getAttribute(Usage.USAGE_ATTRIBUTE)?.name)\n+        for ((target, variantName, usageName) in expected) {\n+            val variant = project.configurations.getByName(target.runtimeElementsConfigurationName).outgoing.variants.getByName(variantName)\n+            assertEquals(usageName, variant.attributes.getAttribute(Usage.USAGE_ATTRIBUTE)?.name)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4401138475"
+    },
+    "label": "POSITIVE",
+    "description": "The test discovers report tasks by filtering task names and only checks for an empty result, rather than verifying the expected task type and names.",
+    "provenance": {
+        "workItemId": "pr-8818-2f1334f440b0d5c3",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

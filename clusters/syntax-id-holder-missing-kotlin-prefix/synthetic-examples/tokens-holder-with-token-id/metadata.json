@@ -1,0 +1,11 @@
+{
+    "id": "tokens-holder-with-token-id",
+    "fileName": "TokensHolderWithTokenId.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

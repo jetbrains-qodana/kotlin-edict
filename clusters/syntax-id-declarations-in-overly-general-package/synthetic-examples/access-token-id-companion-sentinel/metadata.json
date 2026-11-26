@@ -1,0 +1,6 @@
+{
+    "id": "access-token-id-companion-sentinel",
+    "fileName": "AccessTokenId.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

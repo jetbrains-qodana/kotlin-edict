@@ -1,0 +1,33 @@
+{
+    "id": "s-0f888dac2e",
+    "idempotencyKey": "pr-9078-baa14d9c63852dce|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/CommonizerHierarchicalIT.kt|6bd4bf377d52df0ef71aa611b369e29b1ad60312|23:23",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/CommonizerHierarchicalIT.kt",
+        "revision": "6bd4bf377d52df0ef71aa611b369e29b1ad60312",
+        "expectedRanges": [
+            {
+                "start": 23,
+                "end": 23
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9078,
+        "title": "[KT-87614] Annotate IT tests with Test Federation annotations",
+        "discussionMessages": [
+            "I think these test should run on changes in commonized (Kotlin/Native compiler)",
+            "I'm not sure its needed.\n\nThis test verifies mostly KGP's internal logic on how  commonizer is configured per source set. \n\nExcept these two tests:\n* @DisplayName(\"KT-51332 - optimistic commonization\")\n* @DisplayName(\"KT-52050 - DIR retains CPointed supertype\")\n\nI can annotate them for KNative domain. \n\nThe rest, I'd keep only for KGP and even smaller domains when we have them.",
+            "I am not sure on this - for it looks like every test in a way depends on K/N. I would suggest to add annotation on test suite and rediscuss this test once commonizer and K/N support will appear in BTA",
+            "pushed fix"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/CommonizerHierarchicalIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/CommonizerHierarchicalIT.kt\n@@ -10,6 +10,7 @@\n import org.jetbrains.kotlin.gradle.testbase.*\n import org.jetbrains.kotlin.konan.target.HostManager\n import org.jetbrains.kotlin.testFederation.MustRunOnChangesInGradle\n+import org.jetbrains.kotlin.testFederation.MustRunOnChangesInNative\n import org.junit.jupiter.api.DisplayName\n import org.junit.jupiter.api.condition.OS\n \n@@ -19,6 +20,7 @@\n @DisplayName(\"K/N tests for hierarchical commonizer\")\n @NativeGradlePluginTests\n @MustRunOnChangesInGradle\n+@MustRunOnChangesInNative\n open class CommonizerHierarchicalIT : KGPBaseTest() {\n \n     @DisplayName(\"Commonize hierarchically metadata compilations\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9078#discussion_r4327429347"
+    },
+    "label": "NEGATIVE",
+    "description": "The hierarchical commonizer test suite is marked to run when Kotlin/Native changes.",
+    "provenance": {
+        "workItemId": "pr-9078-baa14d9c63852dce",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

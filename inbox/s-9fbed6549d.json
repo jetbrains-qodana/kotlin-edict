@@ -1,0 +1,31 @@
+{
+    "id": "s-9fbed6549d",
+    "idempotencyKey": "pr-9552-12e59357720814d3|0|POSITIVE|libraries/stdlib/jklib-for-test/build.gradle.kts|fa058b56e91160a0805a8c8a65c07cfe0cd2ec81|144:146",
+    "fileRevision": {
+        "path": "libraries/stdlib/jklib-for-test/build.gradle.kts",
+        "revision": "fa058b56e91160a0805a8c8a65c07cfe0cd2ec81",
+        "expectedRanges": [
+            {
+                "start": 144,
+                "end": 146
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9552,
+        "title": "[JKlib] Build the test stdlib from the full stdlib sources",
+        "discussionMessages": [
+            "Are up-to-date guaranties still held by going through this argfile?",
+            "I moved the `argfile` generation to a separate `writeStdlibCompilerArguments` task whose inputs are the sources, the output path and the compiler flags, and declared the generated `argfile` as an input of `compileStdlib`. A second build is up-to-date, and changing the `argfile` makes `compileStdlib` re-run (\"Input property 'compilerArguments' … has changed\")."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/stdlib/jklib-for-test/build.gradle.kts\n+++ b/libraries/stdlib/jklib-for-test/build.gradle.kts\n@@ -103,48 +103,40 @@\n         include(\"**/*.kt\")\n     }\n     inputs.files(sourceTree)\n+        .withPathSensitivity(PathSensitivity.RELATIVE)\n+        .withPropertyName(\"sources\")\n     inputs.files(jklibCompilerClasspath)\n         .withNormalizer(ClasspathNormalizer::class)\n         .withPropertyName(\"jklibCompilerClasspath\")\n     outputs.file(klibOutput)\n \n-    doFirst {\n-        val allFiles = sourceTree.files\n+    // Pass the source directories rather than every source file, which would exceed the Windows command line limit. The paths\n+    // are relative to the working directory, so that the arguments don't depend on the location of the project.\n+    workingDir = projectDir\n+    val sourceRoot = sourceTask.get().destinationDir.resolve(\"src\")\n+    val commonSourceRoot = sourceRoot.resolve(\"common\").relativeTo(projectDir).path\n+    val jvmSourceRoot = sourceRoot.resolve(\"jvm\").relativeTo(projectDir).path\n \n-        val commonPathSegment = \"${File.separator}common${File.separator}\"\n-        val (commonSourceFiles, jvmSourceFiles) = allFiles\n-            .map { it.absolutePath }\n-            .partition { it.contains(commonPathSegment) }\n-\n-        logger.lifecycle(\"Compiling ${jvmSourceFiles.size} JVM files and ${commonSourceFiles.size} Common files, total ${allFiles.size}\")\n-        logger.lifecycle(\"Running K2JKlibCompiler with Java version: ${System.getProperty(\"java.version\")}\")\n-\n-        val outputPath = outputs.files.singleFile.absolutePath\n-\n-        val compilerArguments = listOf(\n-            \"-no-stdlib\",\n-            \"-Xallow-kotlin-package\",\n-            \"-Xexpect-actual-classes\",\n-            \"-module-name\", \"kotlin-stdlib\",\n-            \"-Xstdlib-compilation\",\n-            \"-d\", outputPath,\n-            \"-Xmulti-platform\",\n-            \"-opt-in=kotlin.contracts.ExperimentalContracts\",\n-            \"-opt-in=kotlin.ExperimentalMultiplatform\",\n-            \"-opt-in=kotlin.contracts.ExperimentalExtendedContracts\",\n-            \"-opt-in=kotlin.ExperimentalStdlibApi\",\n-            \"-Xmultifile-parts-inherit\",\n-            *dogfoodedExperimentalFeatures.toTypedArray(),\n-            \"-Xreturn-value-checker=full\",\n-            \"-Xcompanion-blocks\",\n-            \"-Xcommon-sources=${(commonSourceFiles).joinToString(\",\")}\",\n-        ) + jvmSourceFiles + commonSourceFiles\n-\n-        // Pass the arguments through an argfile: with all the stdlib sources, the command line exceeds the Windows limit.\n-        val argFile = temporaryDir.resolve(\"compiler-arguments.txt\")\n-        argFile.writeText(compilerArguments.joinToString(\"\\n\") { \"\\\"\" + it.replace(\"\\\\\", \"\\\\\\\\\").replace(\"\\\"\", \"\\\\\\\"\") + \"\\\"\" })\n-        args(\"@${argFile.absolutePath}\")\n-    }\n+    args(\n+        \"-no-stdlib\",\n+        \"-Xallow-kotlin-package\",\n+        \"-Xexpect-actual-classes\",\n+        \"-module-name\", \"kotlin-stdlib\",\n+        \"-Xstdlib-compilation\",\n+        \"-d\", klibOutput.get().asFile.relativeTo(projectDir).path,\n+        \"-Xmulti-platform\",\n+        \"-opt-in=kotlin.contracts.ExperimentalContracts\",\n+        \"-opt-in=kotlin.ExperimentalMultiplatform\",\n+        \"-opt-in=kotlin.contracts.ExperimentalExtendedContracts\",\n+        \"-opt-in=kotlin.ExperimentalStdlibApi\",\n+        \"-Xmultifile-parts-inherit\",\n+        *dogfoodedExperimentalFeatures.toTypedArray(),\n+        \"-Xreturn-value-checker=full\",\n+        \"-Xcompanion-blocks\",\n+        \"-Xcommon-sources=$commonSourceRoot\",\n+        jvmSourceRoot,\n+        commonSourceRoot,\n+    )\n }\n \n val compileStdlib = tasks.register(\"compileStdlib\", JavaExec::class) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9552#discussion_r4529063317"
+    },
+    "label": "POSITIVE",
+    "description": "The compiler invocation creates and forwards a temporary argument file by absolute path instead of exposing stable compiler arguments in task configuration.",
+    "provenance": {
+        "workItemId": "pr-9552-12e59357720814d3",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

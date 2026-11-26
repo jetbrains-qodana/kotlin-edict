@@ -1,0 +1,31 @@
+{
+    "id": "s-b35e7f5b09",
+    "idempotencyKey": "pr-9045-a652c4adf9311c49|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt|dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36|387:389",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt",
+        "revision": "dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36",
+        "expectedRanges": [
+            {
+                "start": 387,
+                "end": 389
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "What if the expected type is non-nullable, e.g., `Boolean`, and it does not exist in the impl?\n\nBefore, the user would get \"Argument ${key.id} is not set and has no default value\".\n\nNow, if I understand correctly, `optionsMap[key.id]` would return `null` - could that result in a `NullPointerException`?",
+            "ah I see, there is a difference in behavior - instead of reading from the map I should keep the check first. I'll add it back"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n@@ -330,7 +364,49 @@\n+    \"X_USE_INLINE_SCOPES_NUMBERS\" -> useInlineScopesNumbers\n+    \"X_USE_METADATA_ON_INCREMENTAL_CLASSPATH\" -> useMetadataOnIncrementalClasspath\n+    \"X_USE_OLD_CLASS_FILES_READING\" -> useOldClassFilesReading\n+    \"X_USE_TYPE_TABLE\" -> useTypeTable\n+    \"X_VALHALLA_VALUE_CLASSES\" -> valhallaValueClasses\n+    \"X_VALIDATE_BYTECODE\" -> validateBytecode\n+    \"X_WHEN_EXPRESSIONS\" -> whenExpressionsGeneration\n+    \"CLASSPATH\" -> classpath\n+    \"D\" -> destination\n+    \"EXPRESSION\" -> expression\n+    \"INCLUDE_RUNTIME\" -> includeRuntime\n+    \"JAVA_PARAMETERS\" -> javaParameters\n+    \"JDK_HOME\" -> jdkHome\n+    \"JVM_DEFAULT\" -> jvmDefaultStable\n+    \"JVM_TARGET\" -> jvmTarget\n+    \"MODULE_NAME\" -> moduleName\n+    \"NO_JDK\" -> noJdk\n+    \"NO_REFLECT\" -> noReflect\n+    \"NO_STDLIB\" -> noStdlib\n+    \"SCRIPT_TEMPLATES\" -> scriptTemplates\n+    \"X_PROFILE\" -> profile\n+    \"X_NULLABILITY_ANNOTATIONS\" -> nullabilityAnnotations\n+    \"X_JSR305\" -> jsr305\n+    else -> {\n+            check(key.id in optionsMap) { \"Argument ${key.id} is not set and has no default value\" }\n+            optionsMap[key.id]\n+        }\n+  }\n+  )\n \n   @UseFromImplModuleRestricted\n   override operator fun <V> `set`(key: JvmCompilerArguments.JvmCompilerArgument<V>, `value`: V) {\n-    if (key.availableSinceVersion > KotlinReleaseVersion(2, 5, 0)) {\n+    if (key.availableSinceVersion > KotlinReleaseVersion(2, 5, 20)) {\n       throw IllegalStateException(\"${key.id} is available only since ${key.availableSinceVersion}\")\n     }\n-    try { JvmCompilerArgumentsImpl::class.setPropertyWithSerialNameValue(this, key.id, JvmCompilerArgumentValueAdapter.toImpl(value)) } catch (_: IllegalStateException) { optionsMap[key.id] = value }\n+    when (key.id) {\n+      \"X_ABI_STABILITY\" -> abiStability = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_ADD_MODULES\" -> additionalJavaModules = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_ALLOW_NO_SOURCE_FILES\" -> allowNoSourceFiles = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_ALLOW_UNSTABLE_DEPENDENCIES\" -> allowUnstableDependencies = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_ANNOTATIONS_IN_METADATA\" -> annotationsInMetadata = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_ASSERTIONS\" -> assertionsMode = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_BACKEND_THREADS\" -> backendThreads = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_BUILD_FILE\" -> buildFile = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_DEBUG\" -> enableDebugMode = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_DEFAULT_SCRIPT_EXTENSION\" -> defaultScriptExtension = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_DIRECT_JAVA_ACTUALIZATION\" -> directJavaActualization = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_DISABLE_STANDARD_SCRIPT\" -> disableStandardScript = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_EMIT_JVM_TYPE_ANNOTATIONS\" -> emitJvmTypeAnnotations = JvmCompilerArgumentValueAdapter.toImpl(value)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375687405"
+    },
+    "label": "NEGATIVE",
+    "description": "The fallback getter verifies that an unknown option is present before reading it.",
+    "provenance": {
+        "workItemId": "pr-9045-a652c4adf9311c49",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "when-accessor-prefix-selection-positive",
+    "fileName": "WhenAccessorPrefixSelection.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 8,
+            "end": 8
+        }
+    ]
+}

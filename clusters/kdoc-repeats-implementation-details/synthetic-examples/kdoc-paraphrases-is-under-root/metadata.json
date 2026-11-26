@@ -1,0 +1,11 @@
+{
+    "id": "kdoc-paraphrases-is-under-root",
+    "fileName": "BinaryClassFileHandle.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 4,
+            "end": 6
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "id": "single-static-import-only-for-enum-entry",
+    "fileName": "StaticImportResolution.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 16,
+            "end": 24
+        }
+    ]
+}

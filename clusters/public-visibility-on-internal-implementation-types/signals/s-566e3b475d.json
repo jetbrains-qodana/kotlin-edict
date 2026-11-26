@@ -1,0 +1,25 @@
+{
+    "id": "s-566e3b475d",
+    "idempotencyKey": "github:JetBrains/kotlin|public-visibility-on-internal-implementation-types|commit-8e9792a37346b2e|14|POSITIVE|compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/stubs/impl/KotlinImportDirectiveStubImpl.kt|e168babbe1e3b98a3c93320a426d8e18cd09421e|18:18",
+    "fileRevision": {
+        "path": "compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/stubs/impl/KotlinImportDirectiveStubImpl.kt",
+        "revision": "e168babbe1e3b98a3c93320a426d8e18cd09421e",
+        "expectedRanges": [
+            {
+                "start": 18,
+                "end": 18
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "8e9792a37346b2e18fe2eeb09904976048e2d3c0",
+        "url": "https://github.com/JetBrains/kotlin/commit/8e9792a37346b2e18fe2eeb09904976048e2d3c0"
+    },
+    "label": "POSITIVE",
+    "description": "KotlinImportDirectiveStubImpl is publicly visible despite being instantiated only inside psi-impl.",
+    "provenance": {
+        "workItemId": "commit-8e9792a37346b2e"
+    },
+    "syntheticExampleId": "s-566e3b475d-public-import-directive-stub"
+}

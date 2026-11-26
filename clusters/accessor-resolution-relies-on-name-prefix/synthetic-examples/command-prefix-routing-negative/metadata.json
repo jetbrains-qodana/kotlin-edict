@@ -1,0 +1,6 @@
+{
+    "id": "command-prefix-routing-negative",
+    "fileName": "CommandPrefixRouting.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

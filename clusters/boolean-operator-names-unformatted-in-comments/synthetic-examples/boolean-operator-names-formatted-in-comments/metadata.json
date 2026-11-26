@@ -1,0 +1,6 @@
+{
+    "id": "boolean-operator-names-formatted-in-comments",
+    "fileName": "BooleanSamples.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

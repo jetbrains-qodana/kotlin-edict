@@ -1,0 +1,36 @@
+{
+    "id": "s-d5b423d90d",
+    "idempotencyKey": "pr-9023-e5a22e1a5ef3f083|0|POSITIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/jvm/operations/JvmCompilationOperationImpl.kt|799073319cc568370d45122955c09e8271f6e584|333:333,343:351",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/jvm/operations/JvmCompilationOperationImpl.kt",
+        "revision": "799073319cc568370d45122955c09e8271f6e584",
+        "expectedRanges": [
+            {
+                "start": 333,
+                "end": 333
+            },
+            {
+                "start": 343,
+                "end": 351
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9023,
+        "title": "Typed Incremental Compilation Events Reporting",
+        "discussionMessages": [
+            "/final",
+            "```suggestion\n        val compilationResult = try {\n            incrementalCompiler.compile(\n                kotlinSources,\n                arguments,\n                loggerAdapter,\n                snapshotBasedIcOptionsAccessor.sourcesChanges.asChangedFiles,\n                fileLocations,\n                configurationInputs,\n            )\n        } finally {\n            runCatching {\n                eventReporter?.let { reporter ->\n                    icEventCollector?.collectEvents(reporter.events.toIcEvents())\n                }\n            }.onFailure { collectionError ->\n                loggerAdapter.kotlinLogger.warn(\n                    \"Failed to collect incremental compilation events:\\n${collectionError.stackTraceToString()}\"\n                )\n            }\n        }.asCompilationResult\n```",
+            "Made the changes locally so I can push it as a fixup!"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/jvm/operations/JvmCompilationOperationImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/jvm/operations/JvmCompilationOperationImpl.kt\n@@ -330,7 +337,6 @@\n         } else null\n         val configurationInputs =\n             makeConfigurationInputs(snapshotBasedIcOptionsAccessor, verifiedPreciseJavaTracking)\n-        var compilationError: Throwable? = null\n         val compilationResult = try {\n             incrementalCompiler.compile(\n                 kotlinSources,\n@@ -340,15 +346,16 @@\n                 fileLocations,\n                 configurationInputs,\n             )\n-        } catch (e: Throwable) {\n-            compilationError = e\n-            throw e\n         } finally {\n-            try {\n-                eventReporter?.let { icEventCollector?.collectEvents(it.events.toIcEvents()) }\n-            } catch (e: Throwable) {\n-                if (compilationError != null) compilationError.addSuppressed(e) else throw e\n+            runCatching {\n+                eventReporter?.let { reporter ->\n+                    icEventCollector?.collectEvents(reporter.events.toIcEvents())\n+                }\n+            }.onFailure { collectionError ->\n+                loggerAdapter.kotlinLogger.warn(\n+                    \"Failed to collect incremental compilation events:\\n${collectionError.stackTraceToString()}\"\n+                )\n             }\n         }.asCompilationResult\n \n         metricsReporter.endMeasureGc()\n@@ -357,6 +364,21 @@\n         return compilationResult\n     }\n \n+    private fun addKaptCompilerPluginOptions(workingDirectory: Path? = null) {\n+        get(KAPT_CONFIGURATION)?.let { kaptConfiguration ->\n+            val compilerPlugins = compilerArguments.compilerPlugins.toMutableList()\n+            val kaptBuilder = kaptConfiguration.deepCopy()\n+            workingDirectory?.let { path ->\n+                kaptBuilder[KaptConfigurationImpl.INCREMENTAL_DATA_OUTPUT_DIR] = path\n+            }\n+            if (kaptBuilder[SOURCE_OUTPUT_DIR] == null) {\n+                kaptBuilder[SOURCE_OUTPUT_DIR] = destinationDirectory // not used but must be provided\n+            }\n+            compilerPlugins += kaptBuilder.toCompilerPlugin()\n+            compilerArguments.compilerPlugins = compilerPlugins\n+        }\n+    }\n+\n     override fun Services.Builder.registerPlatformServices(logger: KotlinLogger) {\n         val icConfiguration = get(INCREMENTAL_COMPILATION)\n         if (icConfiguration !is JvmClientManagedIncrementalCompilationConfiguration) return\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9023#discussion_r4442234720"
+    },
+    "label": "POSITIVE",
+    "description": "Manually tracks compilation exceptions and conditionally rethrows event-collection failures from finally.",
+    "provenance": {
+        "workItemId": "pr-9023-e5a22e1a5ef3f083",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

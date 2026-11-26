@@ -1,0 +1,30 @@
+{
+    "id": "s-b0eb6cee7a",
+    "idempotencyKey": "pr-9023-feb6ad8b1ecfe506|1|NEGATIVE|build-common/src/org/jetbrains/kotlin/build/report/events/EventICReporter.kt|e5078df86a7a21854c0c9dd1dd672daf9ea20624|47:49",
+    "fileRevision": {
+        "path": "build-common/src/org/jetbrains/kotlin/build/report/events/EventICReporter.kt",
+        "revision": "e5078df86a7a21854c0c9dd1dd672daf9ea20624",
+        "expectedRanges": [
+            {
+                "start": 47,
+                "end": 49
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9023,
+        "title": "Typed Incremental Compilation Events Reporting",
+        "discussionMessages": [
+            "what if symbolReasons does not have pair fot (scope,name) for some reason? file will be skipped?"
+        ],
+        "diffPositiveToNegative": "--- a/build-common/src/org/jetbrains/kotlin/build/report/events/EventICReporter.kt\n+++ b/build-common/src/org/jetbrains/kotlin/build/report/events/EventICReporter.kt\n@@ -37,18 +37,16 @@\n     }\n \n     override fun reportMarkDirtyClass(affectedFiles: Iterable<File>, classFqName: String) {\n+        val reasons = fqNameReasons[classFqName] ?: return\n         for (file in affectedFiles) {\n-            fqNameReasons.getOrPut(classFqName) { mutableSetOf() }.forEach {\n-                fileReasons.getOrPut(file.path) { linkedSetOf() }.add(it)\n-            }\n+            fileReasons.getOrPut(file.path) { linkedSetOf() }.addAll(reasons)\n         }\n     }\n \n     override fun reportMarkDirtyMember(affectedFiles: Iterable<File>, scope: String, name: String) {\n+        val reasons = symbolReasons[scope to name] ?: return\n         for (file in affectedFiles) {\n-            symbolReasons.getOrPut(Pair(scope, name)) { mutableSetOf() }.forEach {\n-                fileReasons.getOrPut(file.path) { linkedSetOf() }.add(it)\n-            }\n+            fileReasons.getOrPut(file.path) { linkedSetOf() }.addAll(reasons)\n         }\n     }\n \n@@ -57,10 +55,10 @@\n         dirtyClasses: Iterable<String>,\n         dirtySealed: Iterable<String>\n     ) {\n-        dirtySymbols.forEach {\n-            symbolReasons.getOrPut(it) { mutableSetOf() }.add(\n-                if (it.second == SAM_LOOKUP_NAME.asString()) ScopeExpansionReason.usesInSamConversion(it.first)\n-                else ScopeExpansionReason.usesAffectedSymbol(it.first, it.second)\n+        for ([scope, name] in dirtySymbols) {\n+            symbolReasons.getOrPut(scope to name) { mutableSetOf() }.add(\n+                if (name == SAM_LOOKUP_NAME.asString()) ScopeExpansionReason.usesInSamConversion(scope)\n+                else ScopeExpansionReason.usesAffectedSymbol(scope, name)\n             )\n         }\n         dirtyClasses.forEach {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9023#discussion_r4376738233"
+    },
+    "label": "NEGATIVE",
+    "description": "Looks up symbol reasons without mutation and returns immediately when no reason exists.",
+    "provenance": {
+        "workItemId": "pr-9023-feb6ad8b1ecfe506",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

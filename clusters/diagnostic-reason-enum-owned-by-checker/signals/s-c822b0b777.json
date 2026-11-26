@@ -1,0 +1,30 @@
+{
+    "id": "s-c822b0b777",
+    "idempotencyKey": "pr-9420-c93257426bbc5c78|0|POSITIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/LombokDiagnostics.kt|9c26080765c4270882d5f6dec8d19a7c98d94307|71:71",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/LombokDiagnostics.kt",
+        "revision": "9c26080765c4270882d5f6dec8d19a7c98d94307",
+        "expectedRanges": [
+            {
+                "start": 71,
+                "end": 71
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9420,
+        "title": "Introduce diagnostics around Lombok.Builder applied to body properties (KT-90508, KT-90590, KT-90879)",
+        "discussionMessages": [
+            "nit: I find it a code small that we're using a nested enum class from a checker object as a parameter to a diagnostic. I think the \"owner\" of this enum is actually the diagnostic and not the checker. The diagnostic defines the reportable reasons something is not included, and the checker is only picking the entry to report.\n\nLet's move the enum as a nested class here? Then the reason messages must be code reviewed like the diagnostic messages. Clearer ownership and better reviewability; win-win!"
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/LombokDiagnostics.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/LombokDiagnostics.kt\n@@ -59,6 +60,7 @@\n import org.jetbrains.kotlin.lombok.LombokFirDiagnostics.BUILDER_DEFAULT_AND_SINGULAR_MIXED\n import org.jetbrains.kotlin.lombok.LombokFirDiagnostics.BUILDER_FIELD_ANNOTATION_ON_BODY_PROPERTY\n import org.jetbrains.kotlin.lombok.LombokFirDiagnostics.BUILDER_PROPERTY_NOT_INCLUDED\n+import org.jetbrains.kotlin.lombok.LombokFirDiagnostics.BUILDER_PROPERTY_NOT_INCLUDED_ERROR\n import org.jetbrains.kotlin.lombok.LombokFirDiagnostics.BUILDER_REQUIRES_EXPLICIT_RETURN_TYPE\n import org.jetbrains.kotlin.lombok.LombokFirDiagnostics.BUILDER_REQUIRES_PRIMARY_CONSTRUCTOR\n import org.jetbrains.kotlin.lombok.LombokFirDiagnostics.BUILDER_WITH_RECEIVER_OR_CONTEXT_PARAMETERS\n@@ -66,9 +68,9 @@\n import org.jetbrains.kotlin.lombok.LombokFirDiagnostics.SINGULAR_REQUIRES_EXPLICIT_NAME\n import org.jetbrains.kotlin.lombok.LombokFirDiagnostics.CANNOT_SINGULARIZE_NAME\n import org.jetbrains.kotlin.lombok.LombokFirDiagnostics.COMPANION_OBJECT_SERIALIZABLE_CONFLICT\n+import org.jetbrains.kotlin.lombok.LombokFirDiagnostics.NOT_INCLUDED_REASON\n import org.jetbrains.kotlin.lombok.LombokFirDiagnostics.UNSUPPORTED_SINGULAR_TYPE\n import org.jetbrains.kotlin.lombok.LombokFirDiagnostics.SINGULAR_REQUIRES_GUAVA\n-import org.jetbrains.kotlin.lombok.checkers.FirLombokBuilderChecker.NotIncludedReason\n import org.jetbrains.kotlin.name.FqName\n import org.jetbrains.kotlin.name.Name\n import org.jetbrains.kotlin.psi.KtAnnotationEntry\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9420#discussion_r4424211362"
+    },
+    "label": "POSITIVE",
+    "description": "Diagnostic declarations import their reportable reason enum from a checker, giving the checker ownership of diagnostic messages.",
+    "provenance": {
+        "workItemId": "pr-9420-c93257426bbc5c78",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-c3c9361466",
+    "idempotencyKey": "pr-9241-0f1a23f20140bb18|1|NEGATIVE|analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt|ab99af9222392460e2993f79cd58dc6cd26f7e86|146:146",
+    "fileRevision": {
+        "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt",
+        "revision": "ab99af9222392460e2993f79cd58dc6cd26f7e86",
+        "expectedRanges": [
+            {
+                "start": 146,
+                "end": 146
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9241,
+        "title": "KT-90578, KT-90652, KT-90653, KT-90654, KT-90800: [SLC] Fix various small bugs in mapped collections",
+        "discussionMessages": [
+            "It says a parameter with a type parameter type \"gets erased as well\", meaning to `Object`. That's wrong for a bounded type parameter. `SuperTypeWithBoundKotlinCollection` still diverges for this reason, both before and after the PR: for `K : RegularInterface` the backend emits `abstract V get(K)` plus a `final get(Object)`, and the light class has neither",
+            "5532f6b624ae, then the fix in 89306c20d61d"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt\n+++ b/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt\n@@ -134,12 +137,13 @@\n  *    - The original Kotlin method should be generated normally\n  *\n  * 2. **Special signature case** (returns `true`):\n- *    - The method has special generic types (e.g., `remove(K)` where K is String)\n+ *    - The method has special generic types (e.g., `remove(K)` where K is String,\n+ *      or `contains(element: E)` with `E : CharSequence`, which erases to `contains(CharSequence)`)\n  *    - Generates a final bridge method with the special Java signature\n  *    - The original Kotlin method SHOULD still be generated with its Kotlin signature\n  *\n  * 3. **Erased signature case** (returns `false`):\n- *    - Each parameter erased to `Object` in Java has a type parameter type, which gets erased as well\n+ *    - The Java method has `Object` parameters, and each of them has a type parameter type that erases to `Object` in Kotlin\n  *      (e.g., `contains(element: E)` for `contains(Object)`, or `getOrDefault(key: K, defaultValue: String)` for `getOrDefault(Object, V)`)\n  *    - Generates a single non-final bridge method with the erased Java signature\n  *    - The original Kotlin method should NOT be generated separately\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9241#discussion_r4376734351"
+    },
+    "label": "NEGATIVE",
+    "description": "The KDoc limits the erased-signature case to Kotlin type parameters whose JVM erasure is Object.",
+    "provenance": {
+        "workItemId": "pr-9241-0f1a23f20140bb18",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-c20864a180",
+    "idempotencyKey": "pr-9004-3cc539515c6142dd|1|NEGATIVE|compiler/testData/diagnostics/tests/upperBoundViolatedImplicitTypeArgumentsWithBuilders.fixation.txt|49720f30761d7fae37aa5d6860433534e5798ab9|437:437",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/upperBoundViolatedImplicitTypeArgumentsWithBuilders.fixation.txt",
+        "revision": "49720f30761d7fae37aa5d6860433534e5798ab9",
+        "expectedRanges": [
+            {
+                "start": 437,
+                "end": 437
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "/final",
+            "Minor. I'd avoid semantically-empty changes."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/tests/upperBoundViolatedImplicitTypeArgumentsWithBuilders.fixation.txt\n+++ b/compiler/testData/diagnostics/tests/upperBoundViolatedImplicitTypeArgumentsWithBuilders.fixation.txt\n@@ -434,4 +434,4 @@\n      <: AbstractShapeBuilder<*, *>\n      <: AbstractShapeBuilder<TypeVariable(B), SimpleShape>\n     FIXED TO: AbstractShapeBuilder<*, SimpleShape>\n-********************************\n+********************************\n\\ No newline at end of file\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4445019961"
+    },
+    "label": "NEGATIVE",
+    "description": "The expected fixation output preserves the prior no-trailing-newline form and avoids semantically empty churn.",
+    "provenance": {
+        "workItemId": "pr-9004-3cc539515c6142dd",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

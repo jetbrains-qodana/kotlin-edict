@@ -1,0 +1,32 @@
+{
+    "id": "s-e9421f7800",
+    "idempotencyKey": "pr-9402-a002706cac000ea3|0|NEGATIVE|kotlin-native/tools/degrade/degrade.init.gradle.kts|cde8ea4309a1aa8e2a3ae664c5bcfd8a1d513679|13:19",
+    "fileRevision": {
+        "path": "kotlin-native/tools/degrade/degrade.init.gradle.kts",
+        "revision": "cde8ea4309a1aa8e2a3ae664c5bcfd8a1d513679",
+        "expectedRanges": [
+            {
+                "start": 13,
+                "end": 19
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9402,
+        "title": "[K/N] Fix `degrade` compatibility with Gradle 6.8.3 and stop using deprecated Gradle APIs",
+        "discussionMessages": [
+            "/final",
+            "According to [the docs](https://docs.gradle.org/current/javadoc/org/gradle/api/execution/TaskExecutionGraph.html#whenReady(groovy.lang.Closure))\n>When the configuration cache is enabled, this callback only fires during the configuration phase (a cache miss). On a cache hit, the task graph is loaded from the cache and this callback is not invoked.\n\nLet's leave a comment, that this relies on `--no-configuration-cache`?",
+            "True. Done."
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/tools/degrade/degrade.init.gradle.kts\n+++ b/kotlin-native/tools/degrade/degrade.init.gradle.kts\n@@ -6,19 +6,36 @@\n     override fun apply(target: Project) {\n         if (target != target.rootProject) return\n \n-        Degrade(target).register()\n+        val service = target.gradle.sharedServices.registerIfAbsent(\"degrade\", DegradeService::class.java) {\n+            parameters.scriptDir.set(target.file(\"degrade\"))\n+        }\n+\n+        /*\n+        Note: `whenReady` below relies on `--no-configuration-cache` (passed from `./degrade`).\n+        See the documentation:\n+        https://docs.gradle.org/current/kotlin-dsl/gradle/org.gradle.api.execution/-task-execution-graph/when-ready.html\n+        > When the configuration cache is enabled, this callback only fires during the configuration phase (a cache miss).\n+        > On a cache hit, the task graph is loaded from the cache and this callback is not invoked.\n+        */\n+        target.gradle.taskGraph.whenReady {\n+            service.get().setupTaskLogs(allTasks)\n+        }\n     }\n }\n \n-private class Degrade(val rootProject: Project) {\n-    private val scriptDir = rootProject.file(\"degrade\")\n+abstract class DegradeService : BuildService<DegradeService.Parameters>, AutoCloseable {\n+    interface Parameters : BuildServiceParameters {\n+        val scriptDir: DirectoryProperty\n+    }\n \n-    private class TaskLog {\n+    private class TaskLog(val konanHome: String) {\n         val stdout = StringBuilder()\n     }\n \n     private fun setupTaskLog(task: Task): TaskLog {\n-        val log = TaskLog()\n+        val project = task.project\n+        val konanHome = project.findProperty(\"konanHome\") ?: project.findProperty(\"kotlinNativeDist\")\n+        val log = TaskLog(konanHome.toString())\n         task.logging.addStandardOutputListener { log.stdout.append(it) }\n         return log\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9402#discussion_r4564073132"
+    },
+    "label": "NEGATIVE",
+    "description": "A comment documents that taskGraph.whenReady relies on --no-configuration-cache because cache hits skip the callback.",
+    "provenance": {
+        "workItemId": "pr-9402-a002706cac000ea3",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

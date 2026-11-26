@@ -1,0 +1,11 @@
+{
+    "id": "builder-default-comment-omits-runtime-evaluation",
+    "language": "Kotlin",
+    "status": "Generated",
+    "processedSignalIds": [
+        "s-1766f6ccd2",
+        "s-b98ec862d0",
+        "s-e545fc126e",
+        "s-f6e21764bd"
+    ]
+}

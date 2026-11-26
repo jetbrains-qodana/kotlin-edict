@@ -1,0 +1,11 @@
+{
+    "id": "kdoc-narrates-plain-identifiers",
+    "fileName": "Formatting.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 1,
+            "end": 7
+        }
+    ]
+}

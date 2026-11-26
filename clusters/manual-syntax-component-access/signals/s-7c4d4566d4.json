@@ -1,0 +1,33 @@
+{
+    "id": "s-7c4d4566d4",
+    "idempotencyKey": "pr-9639-28d350b816be58a1|1|NEGATIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirContextParametersDeclarationChecker.kt|0bd8f1b0640ba032475e90fdb6033fe6debf52ca|31:35",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirContextParametersDeclarationChecker.kt",
+        "revision": "0bd8f1b0640ba032475e90fdb6033fe6debf52ca",
+        "expectedRanges": [
+            {
+                "start": 31,
+                "end": 35
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9639,
+        "title": "Introduce `FirSyntaxComponent` + light-tree parser mode by default",
+        "discussionMessages": [
+            "Generally LGTM",
+            "It would be convenient to have such utility to be used in checkers:\n```kotlin\ncontext(context: CheckerContext)\ninline fun <T> accessSyntax(block: context(FirSyntaxComponent) () -> T) {\n    return context(context.session.syntaxComponent) {\n        block()\n    }\n}\n\n// usage\naccessSyntax { it.findContextParameterListSources() }\n```\nNot sure about its name though.",
+            "What about `withSyntax`? It mirrors the `with(context.session.syntaxComponent) { … }` it replaces and we already have other `with*` helper functions: `withSession`, `withNavigator`, ...",
+            "The `withSyntax` indeed looks a bit nicer. It's introduced in https://github.com/JetBrains/kotlin/pull/9639/changes/8cf5722ceae87fb1a9bb020222fc5a87de5b1868"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirContextParametersDeclarationChecker.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirContextParametersDeclarationChecker.kt\n@@ -19,7 +19,7 @@\n import org.jetbrains.kotlin.fir.declarations.utils.nameOrSpecialName\n import org.jetbrains.kotlin.fir.isEnabled\n import org.jetbrains.kotlin.fir.symbols.impl.FirLocalPropertySymbol\n-import org.jetbrains.kotlin.fir.syntax.syntaxComponent\n+import org.jetbrains.kotlin.fir.syntax.withSyntax\n import org.jetbrains.kotlin.resolve.allowedInContextParameters\n import org.jetbrains.kotlin.util.OperatorNameConventions\n \n@@ -28,13 +28,11 @@\n     override fun check(declaration: FirDeclaration) {\n         if (declaration.source?.kind is KtFakeSourceElementKind) return\n \n-        val contextListSources = when (declaration) {\n-            is FirFile -> declaration.packageDirective.source\n-            else -> declaration.source\n-        }?.let {\n-            with(context.session.syntaxComponent) {\n-                it.findContextParameterListSources()\n-            }\n+        val contextListSources = withSyntax {\n+            when (declaration) {\n+                is FirFile -> declaration.packageDirective.source\n+                else -> declaration.source\n+            }?.findContextParameterListSources()\n         }.orEmpty().ifEmpty { return }\n \n         val source = contextListSources.first()\n@@ -115,4 +113,3 @@\n         }\n     }\n }\n-\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9639#discussion_r4512618872"
+    },
+    "label": "NEGATIVE",
+    "description": "The checker uses the shared syntax-access helper to scope component operations.",
+    "provenance": {
+        "workItemId": "pr-9639-28d350b816be58a1",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

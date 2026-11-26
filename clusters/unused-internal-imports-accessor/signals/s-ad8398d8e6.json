@@ -1,0 +1,31 @@
+{
+    "id": "s-ad8398d8e6",
+    "idempotencyKey": "pr-9073-4cb7b50d83a29120|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/resolution/JavaTypeResolver.kt|ad6cc9741ad2f01f1bc8e68e0913acd6cbf51e84|590:590",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/resolution/JavaTypeResolver.kt",
+        "revision": "ad6cc9741ad2f01f1bc8e68e0913acd6cbf51e84",
+        "expectedRanges": [
+            {
+                "start": 590,
+                "end": 590
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "Minor. Unused",
+            "Removed in a separate minor commit."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/resolution/JavaTypeResolver.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/resolution/JavaTypeResolver.kt\n@@ -585,10 +585,6 @@\n context(c: JavaResolutionContext)\n internal fun resolveImportedClassName(fqName: FqName): ClassId? = resolveAsClassId(fqName, fullResolution = true)\n \n-/** Parsed imports of this context's file, exposed to avoid re-extracting them from the AST. */\n-context(c: JavaResolutionContext)\n-internal fun getImports(): JavaImports = c.fileContext.imports\n-\n /**\n  * Returns the first star import package that could contain a class with the given simple name.\n  * Used for best-effort classId resolution when we can't call the symbol provider.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4483703539"
+    },
+    "label": "POSITIVE",
+    "description": "An unused imports accessor remains as dead internal API.",
+    "provenance": {
+        "workItemId": "pr-9073-4cb7b50d83a29120",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

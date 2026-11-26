@@ -1,0 +1,31 @@
+{
+    "id": "s-1f4fb0b4cf",
+    "idempotencyKey": "pr-9399-5c2b82955e5d8fa4|0|POSITIVE|core/language.syntax/build.gradle.kts|cd11cfe478087ce223a61ef987986d2e25c5a96d|57:58",
+    "fileRevision": {
+        "path": "core/language.syntax/build.gradle.kts",
+        "revision": "cd11cfe478087ce223a61ef987986d2e25c5a96d",
+        "expectedRanges": [
+            {
+                "start": 57,
+                "end": 58
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9399,
+        "title": "[Parser, PSI, Raw FIR] Introduce the `core:language.syntax` module with platform-independent syntax IDs",
+        "discussionMessages": [
+            "Shouldn't `projectTests` be used instead?",
+            "Thanks! Fixed in https://github.com/JetBrains/kotlin/pull/9399/changes/85d48116a053110e25d5a9a2a1f087243eb98381"
+        ],
+        "diffPositiveToNegative": "--- a/core/language.syntax/build.gradle.kts\n+++ b/core/language.syntax/build.gradle.kts\n@@ -54,8 +54,8 @@\n     }\n }\n \n-tasks.withType<Test> {\n-    useJUnitPlatform()\n+projectTests {\n+    testTask(taskName = \"jvmTest\", skipInLocalBuild = false)\n }\n \n registerForeignClassUsageTasks {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9399#discussion_r4549568647"
+    },
+    "label": "POSITIVE",
+    "description": "The JVM tests are configured directly with tasks.withType<Test> instead of the project's standardized test registration.",
+    "provenance": {
+        "workItemId": "pr-9399-5c2b82955e5d8fa4",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

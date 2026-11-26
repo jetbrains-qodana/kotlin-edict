@@ -1,0 +1,31 @@
+{
+    "id": "s-443a0f4337",
+    "idempotencyKey": "pr-9399-534587207daaa40d|0|POSITIVE|compiler/psi/psi-api/src/org/jetbrains/kotlin/lexer/KtTokens.java|c5805cf79212b43ad9168be8fcffeb9a25c81857|19:19",
+    "fileRevision": {
+        "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/lexer/KtTokens.java",
+        "revision": "c5805cf79212b43ad9168be8fcffeb9a25c81857",
+        "expectedRanges": [
+            {
+                "start": 19,
+                "end": 19
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9399,
+        "title": "[Parser, PSI, Raw FIR] Introduce the `core:language.syntax` module with platform-independent syntax IDs",
+        "discussionMessages": [
+            "It should be updated as well",
+            "Changed to `int Invalid_Id = NO_ID`"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/psi/psi-api/src/org/jetbrains/kotlin/lexer/KtTokens.java\n+++ b/compiler/psi/psi-api/src/org/jetbrains/kotlin/lexer/KtTokens.java\n@@ -11,32 +11,9 @@\n import org.jetbrains.kotlin.kdoc.lexer.KDocTokens;\n import org.jetbrains.kotlin.psi.KtPsiUtil;\n import org.jetbrains.annotations.NotNull;\n-import org.jetbrains.kotlin.syntax.SyntaxTokenIds;\n+import org.jetbrains.kotlin.syntax.BasicSyntaxElementTypeIds;\n+import org.jetbrains.kotlin.syntax.KotlinSyntaxTokenIds;\n \n import static org.jetbrains.kotlin.KtNodeTypes.*;\n \n public interface KtTokens {\n-    int INVALID_Id = 0;\n-    int EOF_Id = SyntaxTokenIds.EOF;\n-    int RESERVED_Id = SyntaxTokenIds.RESERVED;\n-    int BLOCK_COMMENT_Id = SyntaxTokenIds.BLOCK_COMMENT;\n-    int EOL_COMMENT_Id = SyntaxTokenIds.EOL_COMMENT;\n-    int SHEBANG_COMMENT_Id = SyntaxTokenIds.SHEBANG_COMMENT;\n-    int INTEGER_LITERAL_Id = SyntaxTokenIds.INTEGER_LITERAL;\n-    int FLOAT_LITERAL_Id = SyntaxTokenIds.FLOAT_LITERAL;\n-    int CHARACTER_LITERAL_Id = SyntaxTokenIds.CHARACTER_LITERAL;\n-    int CLOSING_QUOTE_Id = SyntaxTokenIds.CLOSING_QUOTE;\n-    int OPEN_QUOTE_Id = SyntaxTokenIds.OPEN_QUOTE;\n-    int REGULAR_STRING_PART_Id = SyntaxTokenIds.REGULAR_STRING_PART;\n-    int ESCAPE_SEQUENCE_Id = SyntaxTokenIds.ESCAPE_SEQUENCE;\n-    int SHORT_TEMPLATE_ENTRY_START_Id = SyntaxTokenIds.SHORT_TEMPLATE_ENTRY_START;\n-    int LONG_TEMPLATE_ENTRY_START_Id = SyntaxTokenIds.LONG_TEMPLATE_ENTRY_START;\n-    int LONG_TEMPLATE_ENTRY_END_Id = SyntaxTokenIds.LONG_TEMPLATE_ENTRY_END;\n-    int DANGLING_NEWLINE_Id = SyntaxTokenIds.DANGLING_NEWLINE;\n-    int PACKAGE_KEYWORD_Id = SyntaxTokenIds.PACKAGE_KEYWORD;\n-    int AS_KEYWORD_Id = SyntaxTokenIds.AS_KEYWORD;\n-    int TYPE_ALIAS_KEYWORD_Id = SyntaxTokenIds.TYPE_ALIAS_KEYWORD;\n-    int CLASS_KEYWORD_Id = SyntaxTokenIds.CLASS_KEYWORD;\n-    int THIS_KEYWORD_Id = SyntaxTokenIds.THIS_KEYWORD;\n-    int SUPER_KEYWORD_Id = SyntaxTokenIds.SUPER_KEYWORD;\n-    int VAL_KEYWORD_Id = SyntaxTokenIds.VAL_KEYWORD;\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9399#discussion_r4485840774"
+    },
+    "label": "POSITIVE",
+    "description": "The invalid token ID used a raw zero literal instead of the shared no-ID constant.",
+    "provenance": {
+        "workItemId": "pr-9399-534587207daaa40d",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "id": "io-diagnostic-preserves-established-wording",
+    "fileName": "ArgfileIoDiagnosticPreservesEstablishedWording.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

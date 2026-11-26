@@ -1,0 +1,32 @@
+{
+    "id": "s-c349ddc269",
+    "idempotencyKey": "pr-9399-32fd28a5fdeb2a35|0|POSITIVE|compiler/psi/psi-api/src/org/jetbrains/kotlin/PsiSyntaxIds.kt|85cf0f042151c35780f04c111d87b1c344729f07|6:6",
+    "fileRevision": {
+        "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/PsiSyntaxIds.kt",
+        "revision": "85cf0f042151c35780f04c111d87b1c344729f07",
+        "expectedRanges": [
+            {
+                "start": 6,
+                "end": 6
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9399,
+        "title": "[Parser, PSI, Raw FIR] Introduce the `core:language.syntax` module with platform-independent syntax IDs",
+        "discussionMessages": [
+            "Same, too general package.",
+            "Changed to `org.jetbrains.kotlin.syntax` in a `!fixup` commit."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/psi/psi-api/src/org/jetbrains/kotlin/PsiSyntaxIds.kt\n+++ /dev/null\n@@ -1,58 +0,0 @@\n-/*\n- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.\n- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n- */\n-\n-package org.jetbrains.kotlin\n-\n-import com.intellij.psi.tree.IElementType\n-import org.jetbrains.kotlin.lexer.KtToken\n-import org.jetbrains.kotlin.psi.KtImplementationDetail\n-\n-/**\n- * @receiver A Kotlin element type\n- * @return The ID from `syntax.common` that is consistent across all frontends (PSI/LightTree and KMP).\n- * Only Kotlin tokens ([KtTokenId]), node types declared in [KtNodeTypeId], [org.jetbrains.kotlin.lexer.KtTokens.DOC_COMMENT]\n- * and [org.jetbrains.kotlin.lexer.KtTokens.WHITE_SPACE] are mapped.\n- * For other element types (e.g., KDoc element types or non-Kotlin ones), the result is [NO_ID].\n- */\n-@KtImplementationDetail\n-fun IElementType.syntaxId(): Int =\n-    when {\n-        this is KtToken -> tokenId\n-        index < indexToId.size -> indexToId[index.toInt()]\n-        else -> NO_ID\n-    }\n-\n-private val indexToId: IntArray = run {\n-    val indexToIdMap = mutableMapOf<Short, Int>()\n-\n-    var maxIndex: Short = 0\n-    var id = KtNodeTypeId.FILE\n-    KtNodeTypes::class.java.declaredFields.forEach {\n-        if (it.isAnnotationPresent(java.lang.Deprecated::class.java)) return@forEach\n-        val index = (it.get(null) as IElementType).index\n-        indexToIdMap[index] = id++\n-        if (index > maxIndex) {\n-            maxIndex = index\n-        }\n-    }\n-    org.jetbrains.kotlin.lexer.KtTokens.DOC_COMMENT.index.let {\n-        indexToIdMap[it] = KtTokenId.DOC_COMMENT\n-        if (it > maxIndex) {\n-            maxIndex = it\n-        }\n-    }\n-    org.jetbrains.kotlin.lexer.KtTokens.WHITE_SPACE.index.let {\n-        indexToIdMap[it] = KtTokenId.WHITE_SPACE\n-        if (it > maxIndex) {\n-            maxIndex = it\n-        }\n-    }\n-\n-    IntArray(maxIndex.toInt() + 1).apply {\n-        indexToIdMap.forEach { [index, id] ->\n-            this[index.toInt()] = id\n-        }\n-    }\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9399#discussion_r4456477505"
+    },
+    "label": "POSITIVE",
+    "description": "The PSI syntax ID declarations use the overly general org.jetbrains.kotlin package instead of a syntax-specific package.",
+    "provenance": {
+        "workItemId": "pr-9399-32fd28a5fdeb2a35",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    },
+    "syntheticExampleId": "psi-syntax-id-general-package"
+}

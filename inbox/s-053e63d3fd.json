@@ -1,0 +1,32 @@
+{
+    "id": "s-053e63d3fd",
+    "idempotencyKey": "pr-7989-2aaeea945d64fd1c|0|NEGATIVE|libraries/kotlinx-metadata/klib/Migration.md|f8ab3be9c9782817f587173c4a3eac17d2f9a8c3|23:53",
+    "fileRevision": {
+        "path": "libraries/kotlinx-metadata/klib/Migration.md",
+        "revision": "f8ab3be9c9782817f587173c4a3eac17d2f9a8c3",
+        "expectedRanges": [
+            {
+                "start": 23,
+                "end": 53
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 7989,
+        "title": "[Klib] Deprecate reading `KlibModuleMetadata.name`",
+        "discussionMessages": [
+            "Adding a new function to an interface or changing a type's nullability are all source incompatible changes, and both can result in runtime errors if an app or a library was compiled against the previous version of the library.\n\n`kotlinx-metadata-klib` is experimental, and we have some freedom when it comes to breaking things. But there are at least a few projects that implement this particular interface and might be affected.  \n\nWith that said, I don't think it's worth fighting for source or behavioral compatible, but it's definitely worth provide some migration guide with the next kotlinx-metadata-klib release.",
+            "@fzhinkin We've added a migration guide (see `libraries/kotlinx-metadata/klib/Migration.md`). Would this be what you are looking for?",
+            "It is what I was looking for, thanks!"
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/libraries/kotlinx-metadata/klib/Migration.md\n@@ -0,0 +1,54 @@\n+# kotlinx-metadata-klib migration guide\n+\n+## Kotlin 2.5.20: preparing for KLIBs without the metadata header file\n+\n+### What is changing in KLIBs\n+\n+Every KLIB currently contains a metadata header file, `default/linkdata/module`. It is a serialized\n+`KlibMetadataProtoBuf.Header` with three pieces of information:\n+\n+- `moduleName` — the module name, which, as established in KT-87573, is always the KLIB's `unique_name` manifest\n+  property wrapped in angle brackets (for example, `<foo.bar.my-lib>` for `unique_name = foo.bar.my-lib`);\n+- `packageFragmentName` — the list of packages whose fragments the KLIB contains;\n+- `emptyPackage` — the list of packages that have no declarations.\n+\n+All of it is derivable from other parts of the KLIB: the name from the manifest, the package list from the directory\n+names under `default/linkdata/`. Therefore, starting with Kotlin 2.6.0, the compiler is going to stop writing the\n+header file ([KT-87197](https://youtrack.jetbrains.com/issue/KT-87197)). KLIBs produced by that compiler will have no\n+`default/linkdata/module`, and `kotlinx-metadata-klib` has to be able to read them.\n+\n+### What is changing in kotlinx-metadata-klib\n+\n+Starting with the release built from Kotlin 2.5.20, `kotlinx-metadata-klib` is prepared for header-less KLIBs\n+([KT-87573](https://youtrack.jetbrains.com/issue/KT-87573)):\n+\n+- `KlibModuleMetadata.MetadataLibraryProvider.moduleHeaderData` is now `ByteArray?`. An implementation returns `null`\n+  when the KLIB has no header file.\n+- `KlibModuleMetadata.MetadataLibraryProvider` has a new abstract member `packageFqNames: Set<String>`, the fully-qualified\n+  names of the packages whose fragments the KLIB contains, with `\"\"` standing for the root package. It replaces the\n+  package list that used to be read from the header.\n+- `KlibModuleMetadata.readStrict()` and `KlibModuleMetadata.readLenient()` no longer fail when the header is absent.\n+- `KlibModuleMetadata.name` is deprecated and is now `String?`. It is `null` when the metadata was read from a KLIB\n+  without a header file.\n+- `KlibModuleMetadata.SerializedKlibMetadata.header` is now `ByteArray?`.\n+- `KlibModuleMetadata.write()` still writes the header and throws `IllegalStateException` when `name` is `null`.\n+\n+These changes are neither source- nor binary-compatible for code that implements `MetadataLibraryProvider`\n+or reads `KlibModuleMetadata.name` as a non-null `String`.\n+\n+### How to migrate\n+\n+#### Implementations of `MetadataLibraryProvider`\n+\n+Implement `packageFqNames` by listing `default/linkdata/`: `root_package` is the root package (`\"\"`), `package_<fqName>`\n+is the package `<fqName>`. Return `null` from `moduleHeaderData` when `default/linkdata/module` is absent.\n+\n+#### Readers of `KlibModuleMetadata.name`\n+\n+Read the `unique_name` property from the `default/manifest` file (`java.util.Properties` format) instead. Unlike the\n+header value, it is not wrapped in angle brackets.\n+\n+#### Writers of `KlibModuleMetadata`\n+\n+`write()` still needs a non-null `name`. For metadata read without a header, construct a new `KlibModuleMetadata`\n+with the name from the manifest and the fragments of the read instance.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/7989#discussion_r4148102343"
+    },
+    "label": "NEGATIVE",
+    "description": "Source- and binary-incompatible metadata API changes are documented together with migration steps for providers, name readers, and writers.",
+    "provenance": {
+        "workItemId": "pr-7989-2aaeea945d64fd1c",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

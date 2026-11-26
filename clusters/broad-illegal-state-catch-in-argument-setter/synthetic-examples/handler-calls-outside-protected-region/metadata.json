@@ -1,0 +1,6 @@
+{
+    "id": "handler-calls-outside-protected-region",
+    "fileName": "HandlerCallsOutsideProtectedRegion.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

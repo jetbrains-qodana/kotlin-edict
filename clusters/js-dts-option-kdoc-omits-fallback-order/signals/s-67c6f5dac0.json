@@ -1,0 +1,31 @@
+{
+    "id": "s-67c6f5dac0",
+    "idempotencyKey": "pr-9734-2ffcc06880d2256b|0|POSITIVE|compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation.kt|8bd2d5cd91d436c808699f64821c89b42b412230|176:176",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation.kt",
+        "revision": "8bd2d5cd91d436c808699f64821c89b42b412230",
+        "expectedRanges": [
+            {
+                "start": 176,
+                "end": 176
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9734,
+        "title": "Cover JsDtsGenerationOperation OUTPUT_NAME and MAIN_MODULE_NAME",
+        "discussionMessages": [
+            "```suggestion\n          * The name of the main module. For the `umd` and `plain` module kinds, it is the name of the global namespace\n          * in the declarations, converted to a valid identifier; other module kinds do not use it.\n```",
+            "Added, see the fixup commit"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation.kt\n@@ -164,18 +164,27 @@\n             Option(\"USE_UNKNOWN_INSTEAD_ANY\", KotlinReleaseVersion(2, 5, 0))\n \n         /**\n-         * The name of the generated declaration file.\n+         * The base name of the generated declaration file, without the extension.\n          * Must match the JS linking `-ir-output-name`.\n-         * If `null`, the name is taken from the main KLIB manifest.\n+         * The name is resolved in the following order; the first value that is not `null` is used:\n+         * 1. The value of this option.\n+         * 2. [org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmCompilerKlibArguments.X_IR_PER_MODULE_OUTPUT_NAME] the main KLIB was compiled with.\n+         * 3. [org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmArguments.X_IR_MODULE_NAME] the main KLIB was compiled with.\n+         * 4. [org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmArguments.IR_OUTPUT_NAME] the main KLIB was compiled with.\n          */\n         @JvmField\n         public val OUTPUT_NAME: Option<String?> =\n             Option(\"OUTPUT_NAME\", KotlinReleaseVersion(2, 5, 0))\n \n         /**\n-         * The name of the main module: the global namespace for the `umd` and `plain` module kinds.\n+         * The name of the main module. For the `umd` and `plain` module kinds, it is the name of the global namespace\n+         * in the declarations, converted to a valid identifier; other module kinds do not use it.\n          * Must match the JS linking `-Xir-module-name`.\n-         * If `null`, [OUTPUT_NAME] is used, then the name of the main KLIB.\n+         * The name is resolved in the following order; the first value that is not `null` is used:\n+         * 1. The value of this option.\n+         * 2. The value of [OUTPUT_NAME].\n+         * 3. [org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmArguments.X_IR_MODULE_NAME] the main KLIB was compiled with.\n+         * 4. [org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmArguments.IR_OUTPUT_NAME] the main KLIB was compiled with.\n          */\n         @JvmField\n         public val MAIN_MODULE_NAME: Option<String?> =\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9734#discussion_r4543810958"
+    },
+    "label": "POSITIVE",
+    "description": "MAIN_MODULE_NAME documentation describes it as the global namespace for UMD and plain modules without covering identifier conversion or other module kinds.",
+    "provenance": {
+        "workItemId": "pr-9734-2ffcc06880d2256b",
+        "analysisBatchId": "afad5cc44355d396149e0f01"
+    }
+}

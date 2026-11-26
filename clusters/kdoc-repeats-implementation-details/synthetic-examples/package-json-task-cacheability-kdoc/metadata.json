@@ -1,0 +1,12 @@
+{
+    "id": "package-json-task-cacheability-kdoc",
+    "fileName": "KotlinSharedPackageJsonTask.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 38,
+            "end": 39
+        }
+    ],
+    "contextPath": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/tasks/KotlinPackageJsonTask.kt"
+}

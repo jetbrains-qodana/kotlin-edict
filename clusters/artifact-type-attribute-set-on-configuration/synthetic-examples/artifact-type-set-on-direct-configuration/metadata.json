@@ -1,0 +1,12 @@
+{
+    "id": "artifact-type-set-on-direct-configuration",
+    "fileName": "DirectConfigurationAttribute.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ],
+    "contextPath": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt"
+}

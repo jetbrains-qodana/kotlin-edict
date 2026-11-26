@@ -1,0 +1,11 @@
+{
+    "id": "tokens-named-holder-needs-kotlin-prefix",
+    "fileName": "TokensNamedHolderNeedsKotlinPrefix.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

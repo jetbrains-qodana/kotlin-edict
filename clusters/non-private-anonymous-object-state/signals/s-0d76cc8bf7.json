@@ -1,0 +1,31 @@
+{
+    "id": "s-0d76cc8bf7",
+    "idempotencyKey": "pr-8662-f5d653ba2291f79a|0|POSITIVE|libraries/stdlib/src/kotlin/collections/Sequences.kt|7e999be1bcfbb4bdd18f97b839fc12510b2a80ac|288:291",
+    "fileRevision": {
+        "path": "libraries/stdlib/src/kotlin/collections/Sequences.kt",
+        "revision": "7e999be1bcfbb4bdd18f97b839fc12510b2a80ac",
+        "expectedRanges": [
+            {
+                "start": 288,
+                "end": 291
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8662,
+        "title": "[stdlib] KT-89925 Optimize Sequence.filterIndexed to eliminate IndexedValue allocations",
+        "discussionMessages": [
+            "By the way, I noticed these public fields will generate public getters and setters in bytecode which are useless (and making the size of stdlib bigger). Other existing internal Sequence impls also have this issue.\n@fzhinkin How about to make them private?",
+            "Here, let's fix it for this object only and we will investigate other properties and functions separately."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/stdlib/src/kotlin/collections/Sequences.kt\n+++ b/libraries/stdlib/src/kotlin/collections/Sequences.kt\n@@ -274,38 +274,36 @@\n }\n \n /**\n- * A sequence that returns the values from the underlying [sequence] that either match or do not match\n- * the specified [predicate], where the predicate function takes the index of the value in the underlying\n- * sequence along with the value itself.\n+ * A sequence that returns the values from the underlying [sequence] that match the specified [predicate],\n+ * where the predicate function takes the index of the value in the underlying sequence along with the value itself.\n  */\n internal class FilteringIndexedSequence<T>(\n     private val sequence: Sequence<T>,\n-    private val sendWhen: Boolean = true,\n     private val predicate: (index: Int, T) -> Boolean\n ) : Sequence<T> {\n \n     override fun iterator(): Iterator<T> = object : Iterator<T> {\n-        val iterator = sequence.iterator()\n-        var index = 0\n-        var nextState: Int = -1 // -1 for unknown, 0 for done, 1 for continue\n-        var nextItem: T? = null\n+        private val iterator = sequence.iterator()\n+        private var index = 0\n+        private var nextState: Int = SequenceIteratorState.UNDEFINED\n+        private var nextItem: T? = null\n \n         private fun calcNext() {\n             while (iterator.hasNext()) {\n                 val item = iterator.next()\n-                if (predicate(checkIndexOverflow(index++), item) == sendWhen) {\n+                if (predicate(checkIndexOverflow(index++), item)) {\n                     nextItem = item\n-                    nextState = 1\n+                    nextState = SequenceIteratorState.READY\n                     return\n                 }\n             }\n-            nextState = 0\n+            nextState = SequenceIteratorState.DONE\n         }\n \n         override fun next(): T {\n-            if (nextState == -1)\n+            if (nextState == SequenceIteratorState.UNDEFINED)\n                 calcNext()\n-            if (nextState == 0)\n+            if (nextState == SequenceIteratorState.DONE)\n                 throw NoSuchElementException()\n             val result = nextItem\n             nextItem = null\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8662#discussion_r4280870533"
+    },
+    "label": "POSITIVE",
+    "description": "The filtering iterator state properties are non-private, generating unnecessary accessors.",
+    "provenance": {
+        "workItemId": "pr-8662-f5d653ba2291f79a",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

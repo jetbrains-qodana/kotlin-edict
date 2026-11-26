@@ -1,0 +1,12 @@
+{
+    "id": "annotation-external-constant-null-resolver",
+    "fileName": "AnnotationExternalConstantNullResolver.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 27,
+            "end": 28
+        }
+    ],
+    "contextPath": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt"
+}

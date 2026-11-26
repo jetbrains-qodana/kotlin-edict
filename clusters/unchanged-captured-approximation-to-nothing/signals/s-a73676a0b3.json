@@ -1,0 +1,31 @@
+{
+    "id": "s-a73676a0b3",
+    "idempotencyKey": "pr-9004-ae00bb14d35bea58|0|POSITIVE|compiler/resolution.common/src/org/jetbrains/kotlin/types/AbstractTypeApproximator.kt|43eeeef5d08ac3a0a8b488e61089a58d75a6b2ea|841:841",
+    "fileRevision": {
+        "path": "compiler/resolution.common/src/org/jetbrains/kotlin/types/AbstractTypeApproximator.kt",
+        "revision": "43eeeef5d08ac3a0a8b488e61089a58d75a6b2ea",
+        "expectedRanges": [
+            {
+                "start": 841,
+                "end": 841
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "That looks suspicious because `approximateToSubType` should return null if approximation is not necessary.",
+            "I'd say it does even in the current edition, and it's more of an artifact of this `if` block. This `if` is trying to approximate the argument from a captured type to a projection, and it's supplying the `IN` variance unconditionally, so it needs the correct type to go there. If the `approximateToSubType(argumentType, depth)` doesn't suggest the appropriate type, then it plugins in the universal placeholder, `nothingType()`"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/resolution.common/src/org/jetbrains/kotlin/types/AbstractTypeApproximator.kt\n+++ b/compiler/resolution.common/src/org/jetbrains/kotlin/types/AbstractTypeApproximator.kt\n@@ -835,10 +832,8 @@\n                     // like if Inv would be declared as `interface Inv<T : CharSequence>` (see test approximationLeavesNonTrivialLowerBound.kt)\n                     //\n                     // In that case the next condition after that doesn't help because in case of both non-trivial bounds, it chooses the upper one\n-                    val typeConstructor = argumentType.typeConstructor()\n-                    if (typeConstructor is CapturedTypeConstructorMarker) {\n-                        val approximated = approximateToSubType(argumentType, depth) ?: continue@loop\n-                        val subType = approximated.takeIf { it != argumentType } ?: nothingType()\n+                    if (argumentType.typeConstructor().isCapturedTypeConstructor()) {\n+                        val subType = approximateToSubType(argumentType, depth) ?: continue@loop\n                         if (shouldUseSubTypeForCapturedArgument(subType, argumentType, depth)) {\n                             newArguments[index] = createTypeArgument(subType, TypeVariance.IN)\n                             continue@loop\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4284400278"
+    },
+    "label": "POSITIVE",
+    "description": "An unchanged captured argument approximation is replaced with Nothing even though the approximator already uses null when no change is needed.",
+    "provenance": {
+        "workItemId": "pr-9004-ae00bb14d35bea58",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

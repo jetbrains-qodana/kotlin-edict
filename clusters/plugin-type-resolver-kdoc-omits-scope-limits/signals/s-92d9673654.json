@@ -1,0 +1,33 @@
+{
+    "id": "s-92d9673654",
+    "idempotencyKey": "pr-9727-7e67b4c898b7c567|0|NEGATIVE|compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/extensions/PluginTypeResolver.kt|3ceb186668161586883f7398fbb89a9e26300a0e|15:49",
+    "fileRevision": {
+        "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/extensions/PluginTypeResolver.kt",
+        "revision": "3ceb186668161586883f7398fbb89a9e26300a0e",
+        "expectedRanges": [
+            {
+                "start": 15,
+                "end": 49
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9727,
+        "title": "[Plugins] Introduce PluginTypeResolver to declaration generation",
+        "discussionMessages": [
+            "Generally LGTM.",
+            "I think the documentation should be more detailed, with examples of what could be resolved and which calls should be avoided.",
+            "I'm all for more detailed documentation, but I wonder if this is the best place for it? While the scope of resolution is currently the same for supertypes and declaration generation, I could see the guidance changing in the future or maybe a third extension being added. Do you think it would be better to colocate the documentation here on `PluginTypeResolver` or split it between where the resolver is provided to the extensions?",
+            "I think the main documentation should be on `PluginTypeResolver`, and places which somehow expose it should just refer to it in the KDoc."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/extensions/PluginTypeResolver.kt\n+++ b/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/extensions/PluginTypeResolver.kt\n@@ -12,6 +12,41 @@\n  * Allows compiler plugins to resolve types in yet to be resolved code.\n  * For example, this can be used to resolve annotation arguments or type parameter bounds\n  * to aid in generating declarations with the appropriate types.\n+ * Types are resolved within a particular scope based on the extension being used.\n+ *\n+ * # Declaration Generation\n+ *\n+ * For [FirDeclarationGenerationExtension], this is relative to the **outer scope** of the\n+ * [context owner][DeclarationGenerationContext.owner].\n+ *\n+ * ```kotlin\n+ * import org.example.*\n+ *\n+ * @Ann(Bar::class)\n+ * class Foo<T> {\n+ *     interface Nested\n+ *     inner class Inner\n+ * }\n+ * ```\n+ *\n+ * - When generating declarations within `Foo`, the scope of resolution will be the file\n+ * and include imports and all top-level classifiers.\n+ * Attempts to resolve `Foo.Nested` or `T` will result in an [error type][org.jetbrains.kotlin.fir.types.FirErrorTypeRef].\n+ *\n+ * - When generating declarations within `Foo.Nested`, the scope of resolution will be the static-level `Foo` class\n+ * and include imports, all top-level classifiers, and all nested classifiers within `Foo`.\n+ * Attempts to resolve `T` will result in an [error type][org.jetbrains.kotlin.fir.types.FirErrorTypeRef].\n+ *\n+ * - When generating declarations within `Foo.Inner`, the scope of resolution will be the instance-level `Foo` class\n+ * and include imports, all top-level classifiers, all nested classifiers within `Foo`, and type parameters of `Foo`.\n+ *\n+ * This means that depending on what type is being resolved, and from what scope,\n+ * it is possible to resolve to an error type even if the used type is valid.\n+ *\n+ * # Supertype Generation\n+ *\n+ * For [FirSupertypeGenerationExtension], this is relative to the **outer scope** of the specified class.\n+ * This means all the same examples as above for declaration generation hold when adding additional supertypes.\n  *\n  * @see typeFromQualifierParts\n  */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9727#discussion_r4561750452"
+    },
+    "label": "NEGATIVE",
+    "description": "PluginTypeResolver documentation specifies declaration- and supertype-generation scopes with examples of resolvable and erroneous calls.",
+    "provenance": {
+        "workItemId": "pr-9727-7e67b4c898b7c567",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-ddc0b9cd5e",
+    "idempotencyKey": "pr-9073-257c8a9f16746cca|1|NEGATIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034|397:397",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034",
+        "expectedRanges": [
+            {
+                "start": 397,
+                "end": 397
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "Just adding a safe call on a line below make this one redundant.",
+            "done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -268,30 +374,43 @@\n+        var unresolvedImport: StaticMemberReference? = null\n+        resolveSingleStaticImport(name, resolutionContext)?.let { imported ->\n+            val javaClass = imported.qualifierClassId?.let { classifierAdapterFor(it, c = resolutionContext) }\n+            if (javaClass != null) {\n+                findMember(javaClass, imported.memberName, mutableSetOf())?.let { return it }\n+            } else {\n+                resolveExternalReference(imported.qualifier, imported.qualifierClassId, imported.memberName)?.let { return it }\n+            }\n+            unresolvedImport = imported\n         }\n \n         for (className in resolutionContext.fileContext.imports.staticStarImports) {\n-            findImportedFieldValue(className, fieldName)?.let { return it }\n+            val classId = resolveImportedClassName(className, c = resolutionContext)\n+            val javaClass = classId?.let { classifierAdapterFor(it, c = resolutionContext) }\n+            if (javaClass != null) {\n+                findMember(javaClass, name, mutableSetOf())?.let { return it }\n+            }\n+            resolveExternalReference(className.asString(), null, name)?.let { return it }\n         }\n-        return resolveExternalReference(null, null, fieldName)?.let(::FieldValue)\n+        return MemberResolutionResult.Unresolved(unresolvedImport)\n     }\n \n-    private fun findImportedFieldValue(className: FqName, fieldName: String): FieldValue? {\n-        val classId = resolveImportedClassName(className, c = resolutionContext) ?: return null\n-        val javaClass = classifierAdapterFor(classId, c = resolutionContext) ?: return null\n-        return findFieldValue(javaClass, fieldName, mutableSetOf())\n-    }\n-\n-    private fun findFieldValue(javaClass: JavaClass?, fieldName: String, visited: MutableSet<ClassId>): FieldValue? {\n-        javaClass ?: return null\n+    /** Looks [memberName] up among the fields of [javaClass] and then of its supertypes (JLS 8.3). */\n+    private fun findMember(javaClass: JavaClass, memberName: String, visited: MutableSet<ClassId>): MemberResolutionResult? {\n         val classId = javaClass.classId ?: return null\n         if (!visited.add(classId)) return null\n \n         if (javaClass is JavaClassOverAst) {\n-            val field = javaClass.fields.firstOrNull { it.name.asString() == fieldName }\n-            if (field != null) return FieldValue(field.initializerValue)\n+            val field = javaClass.fields.firstOrNull { it.name.asString() == memberName }\n+            if (field != null) {\n+                if (field.isEnumEntry) return MemberResolutionResult.EnumEntry(classId, field.name)\n+                return field.initializerValue?.let(MemberResolutionResult::Constant)\n+                    ?: MemberResolutionResult.NonConstantField\n+            }\n         } else {\n-            val value = resolveExternalReference(classId.asSingleFqName().asString(), classId, fieldName)\n-            if (value != null) return FieldValue(value)\n-            val declaredField = resolutionContext.fileContext.session.getClassDeclaredPropertySymbols(classId, Name.identifier(fieldName)).any()\n-            if (declaredField) return FieldValue(null)\n+            val session = resolutionContext.fileContext.session\n+            if (session.hasEnumEntry(classId, memberName)) {\n+                return MemberResolutionResult.EnumEntry(classId, Name.identifier(memberName))\n+            }\n+            resolveExternalReference(classId.asSingleFqName().asString(), classId, memberName)?.let { return it }\n         }\n \n         for (supertype in javaClass.supertypes) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4403506979"
+    },
+    "label": "NEGATIVE",
+    "description": "The member-search helper now requires a non-null class and no longer needs a redundant null guard.",
+    "provenance": {
+        "workItemId": "pr-9073-257c8a9f16746cca",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-e18705363b",
+    "idempotencyKey": "pr-9399-cbe2ed8c4a53cfa1|1|NEGATIVE|core/language.syntax/common/src/org/jetbrains/kotlin/syntax/KDocSyntaxTokenIds.kt|f7836093931c07bac0083cf9fbdb3c940631df5b|8:8",
+    "fileRevision": {
+        "path": "core/language.syntax/common/src/org/jetbrains/kotlin/syntax/KDocSyntaxTokenIds.kt",
+        "revision": "f7836093931c07bac0083cf9fbdb3c940631df5b",
+        "expectedRanges": [
+            {
+                "start": 8,
+                "end": 8
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9399,
+        "title": "[Parser, PSI, Raw FIR] Introduce the `core:language.syntax` module with platform-independent syntax IDs",
+        "discussionMessages": [
+            "Redundant whitespaces",
+            "Fixed by https://github.com/JetBrains/kotlin/pull/9399/changes/a643eda0a7a270be146702edd7f0f3a998d58f23"
+        ],
+        "diffPositiveToNegative": "--- a/core/language.syntax/common/src/org/jetbrains/kotlin/syntax/KDocSyntaxTokenIds.kt\n+++ b/core/language.syntax/common/src/org/jetbrains/kotlin/syntax/KDocSyntaxTokenIds.kt\n@@ -5,7 +5,7 @@\n \n package org.jetbrains.kotlin.syntax\n \n-public object   KDocSyntaxTokenIds {\n+public object KDocSyntaxTokenIds {\n     public const val START: SyntaxId = KotlinSyntaxNodeTypeIds.BLOCK_CODE_FRAGMENT + 1\n     public const val END: SyntaxId = START + 1\n     public const val LEADING_ASTERISK: SyntaxId = END + 1\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9399#discussion_r4549668239"
+    },
+    "label": "NEGATIVE",
+    "description": "The KDocSyntaxTokenIds object declaration uses a single space between the object keyword and its name.",
+    "provenance": {
+        "workItemId": "pr-9399-cbe2ed8c4a53cfa1",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

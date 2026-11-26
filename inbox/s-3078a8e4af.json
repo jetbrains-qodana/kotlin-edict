@@ -1,0 +1,31 @@
+{
+    "id": "s-3078a8e4af",
+    "idempotencyKey": "pr-9273-b9773c64b318e341|0|POSITIVE|repo/domains.dump.txt|3176be1cc7e7b76fa68821ad7119d28c6af3349b|171:171",
+    "fileRevision": {
+        "path": "repo/domains.dump.txt",
+        "revision": "3176be1cc7e7b76fa68821ad7119d28c6af3349b",
+        "expectedRanges": [
+            {
+                "start": 171,
+                "end": 171
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9273,
+        "title": "Add Analysis API syntax artifacts",
+        "discussionMessages": [
+            "The name seems outdated here",
+            "Updated dump files in https://github.com/JetBrains/kotlin/pull/9273/changes/87bbc88212ed78c775b293b4f4c862fb3bbcbbed."
+        ],
+        "diffPositiveToNegative": "--- a/repo/domains.dump.txt\n+++ b/repo/domains.dump.txt\n@@ -96,6 +96,7 @@\n  - compiler/backend.common.jvm\n  - compiler/ir/backend.jvm\n  - compiler/ir/serialization.jvm\n+ - compiler/jvm.tests\n  - compiler/tests-different-jdk\n \n Wasm:\n@@ -105,9 +106,7 @@\n Js:\n  - compiler/ir/backend.js\n  - compiler/ir/serialization.js\n- - js/ReadMe.md\n  - js/js.ast\n- - js/js.config/ReadMe.md\n  - js/js.config/build.gradle.kts\n  - js/js.config/gen\n  - js/js.config/src/org/jetbrains/kotlin/incremental\n@@ -115,13 +114,11 @@\n  - js/js.config/src/org/jetbrains/kotlin/platform\n  - js/js.config/src/org/jetbrains/kotlin/utils\n  - js/js.parser\n- - js/js.tests/ReadMe.md\n  - js/js.tests/build.gradle.kts\n  - js/js.tests/klib-compatibility\n  - js/js.tests/testFixtures/com\n  - js/js.tests/testFixturesResources\n  - js/js.tests/tests\n- - js/js.translator/ReadMe.md\n  - js/js.translator/build.gradle.kts\n  - js/js.translator/src\n  - js/npm\n@@ -168,13 +165,11 @@\n  - compiler/psi/psi-frontend-utils\n  - compiler/psi/psi-impl\n  - compiler/psi/psi-utils\n- - compiler/psi/stubs\n  - prepare/analysis-api\n \n BuildToolsApi:\n  - compiler/build-tools/AGENTS.md\n  - compiler/build-tools/CLAUDE.md\n- - compiler/build-tools/README.md\n  - compiler/build-tools/kotlin-build-tools-api\n  - compiler/build-tools/kotlin-build-tools-api-backports\n  - compiler/build-tools/kotlin-build-tools-api-forward-tests\n@@ -192,6 +187,9 @@\n  - compiler/daemon\n  - compiler/incremental-compilation-impl\n \n+BuildToolsLibraries:\n+ - build-tools/libraries\n+\n SwiftExport:\n  - native/swift\n \n@@ -265,29 +263,19 @@\n  - settings.gradle.kts\n \n Unknown:\n- - .ai\n- - .claude\n  - .editorconfig\n  - .gitattributes\n  - .github\n  - .gitignore\n- - .junie\n- - AGENTS.md\n- - CLAUDE.md\n- - CODE_OF_CONDUCT.md\n  - ChangeLog.md\n- - ReadMe.md\n- - SECURITY.md\n  - annotations\n  - benchmarks\n  - code-rules.md\n  - compiler/AGENTS.md\n  - compiler/CLAUDE.md\n- - compiler/ir/ReadMe.md\n  - compiler/ir/code-rules.md\n  - compiler/test-coverage\n  - dependencies\n- - docs\n  - generators\n  - gradlew\n  - gradlew.bat\n@@ -297,7 +285,6 @@\n  - kotlin-js-store\n  - libraries/.gitignore\n  - libraries/.mvn\n- - libraries/ReadMe.md\n  - libraries/examples\n  - libraries/kotlin-dom-api-compat\n  - libraries/lib\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9273#discussion_r4390847301"
+    },
+    "label": "POSITIVE",
+    "description": "The Analysis API domain dump still lists the outdated compiler/psi/stubs module path.",
+    "provenance": {
+        "workItemId": "pr-9273-b9773c64b318e341",
+        "analysisBatchId": "afad5cc44355d396149e0f01"
+    }
+}

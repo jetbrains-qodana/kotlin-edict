@@ -1,0 +1,11 @@
+{
+    "id": "negated-passive-runtime-builder-capability",
+    "fileName": "NegatedPassiveRuntimeBuilderCapability.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ]
+}

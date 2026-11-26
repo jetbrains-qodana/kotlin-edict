@@ -1,0 +1,31 @@
+{
+    "id": "s-fe3010c628",
+    "idempotencyKey": "pr-9045-2213c8cb3e1a7bcc|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt|dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36|317:320",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt",
+        "revision": "dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36",
+        "expectedRanges": [
+            {
+                "start": 317,
+                "end": 320
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "And reflection? Are you sure it won't be slow? There are many options out there. \n\nWhat about handling it manually? It'd be a lot of generated code, but less scanning.\n\n```\noverride fun <V> get(key: JvmCompilerArgument<V>): V {\n    when (key.id) {\n       \"X_JSR305\" -> jsr305.toApi()\n       \"X_PROFILE\" -> profile?.toApi()\n        ....\n        else -> // fallback\n```",
+            "yes, that's handled in the next (upcoming) commit\r\nhttps://github.com/JetBrains/kotlin/pull/9181/changes/d4870964841a212ab64aeadcbeca50bfa6ba9d23"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n@@ -315,15 +312,32 @@\n \n   override fun createDefaultArguments(): K2JVMCompilerArguments = K2JVMCompilerArguments()\n \n-  @Suppress(\"UNCHECKED_CAST\")\n-  public operator fun <V> `get`(key: JvmCompilerArgument<V>): V = JvmCompilerArgumentsImpl::class.getPropertyWithSerialNameValue(this, key.id)\n-\n-  public operator fun <V> `set`(key: JvmCompilerArgument<V>, `value`: V) {\n-    JvmCompilerArgumentsImpl::class.setPropertyWithSerialNameValue(this, key.id, value)\n-  }\n-\n-  public operator fun contains(key: JvmCompilerArgument<*>): Boolean = true\n-\n   @Suppress(\"UNCHECKED_CAST\")\n   @UseFromImplModuleRestricted\n-  override operator fun <V> `get`(key: JvmCompilerArguments.JvmCompilerArgument<V>): V = try { JvmCompilerArgumentValueAdapter.toApi(JvmCompilerArgumentsImpl::class.getPropertyWithSerialNameValue(this, key.id)) } catch (_: IllegalStateException) { optionsMap[key.id] } as V\n+  override operator fun <V> `get`(key: JvmCompilerArguments.JvmCompilerArgument<V>): V = JvmCompilerArgumentValueAdapter.toApi(when (key.id) {\n+    \"X_ABI_STABILITY\" -> abiStability\n+    \"X_ADD_MODULES\" -> additionalJavaModules\n+    \"X_ALLOW_NO_SOURCE_FILES\" -> allowNoSourceFiles\n+    \"X_ALLOW_UNSTABLE_DEPENDENCIES\" -> allowUnstableDependencies\n+    \"X_ANNOTATIONS_IN_METADATA\" -> annotationsInMetadata\n+    \"X_ASSERTIONS\" -> assertionsMode\n+    \"X_BACKEND_THREADS\" -> backendThreads\n+    \"X_BUILD_FILE\" -> buildFile\n+    \"X_DEBUG\" -> enableDebugMode\n+    \"X_DEFAULT_SCRIPT_EXTENSION\" -> defaultScriptExtension\n+    \"X_DIRECT_JAVA_ACTUALIZATION\" -> directJavaActualization\n+    \"X_DISABLE_STANDARD_SCRIPT\" -> disableStandardScript\n+    \"X_EMIT_JVM_TYPE_ANNOTATIONS\" -> emitJvmTypeAnnotations\n+    \"X_ENHANCED_COROUTINES_DEBUGGING\" -> enhancedCoroutinesDebugging\n+    \"X_FRIEND_PATHS\" -> friendPaths\n+    \"X_GENERATE_STRICT_METADATA_VERSION\" -> strictMetadataVersionSemantics\n+    \"X_IGNORED_ANNOTATIONS_FOR_BRIDGES\" -> ignoredAnnotationsForBridges\n+    \"X_INDY_ALLOW_ANNOTATED_LAMBDAS\" -> indyAllowAnnotatedLambdas\n+    \"X_JAVA_DIRECT\" -> javaDirect\n+    \"X_JAVA_PACKAGE_PREFIX\" -> javaPackagePrefix\n+    \"X_JAVA_SOURCE_ROOTS\" -> javaSourceRoots\n+    \"X_JDK_RELEASE\" -> jdkRelease\n+    \"X_JSPECIFY_ANNOTATIONS\" -> jspecifyAnnotations\n+    \"X_JVM_DEFAULT\" -> jvmDefault\n+    \"X_JVM_ENABLE_PREVIEW\" -> enableJvmPreview\n+    \"X_JVM_EXPOSE_BOXED\" -> jvmExposeBoxed\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375715595"
+    },
+    "label": "NEGATIVE",
+    "description": "The generated argument getter dispatches directly by key ID without reflective property lookup.",
+    "provenance": {
+        "workItemId": "pr-9045-2213c8cb3e1a7bcc",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

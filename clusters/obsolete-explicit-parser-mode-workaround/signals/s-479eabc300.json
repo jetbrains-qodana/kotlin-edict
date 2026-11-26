@@ -1,0 +1,32 @@
+{
+    "id": "s-479eabc300",
+    "idempotencyKey": "pr-9639-01f11438ba13ce9e|0|POSITIVE|native/commonizer/tests/org/jetbrains/kotlin/commonizer/utils/metadataCompilation.kt|a2322e007547191045b420a9546e6b9ccac65b91|157:157",
+    "fileRevision": {
+        "path": "native/commonizer/tests/org/jetbrains/kotlin/commonizer/utils/metadataCompilation.kt",
+        "revision": "a2322e007547191045b420a9546e6b9ccac65b91",
+        "expectedRanges": [
+            {
+                "start": 157,
+                "end": 157
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9639,
+        "title": "Introduce `FirSyntaxComponent` + light-tree parser mode by default",
+        "discussionMessages": [
+            "Generally LGTM",
+            "You could fix `TestPatchingFirVisitor` itself. It seems that  it's enough to replace `namedFunction.source.psi?.text?....` with `namedFunction.source.text?....`.",
+            "It's indeed a simple fix that can be applied right away. Fixed by a new commit https://github.com/JetBrains/kotlin/pull/9639/changes/1e8b3023b3acbb3f03d82970e64934c790ae2f27"
+        ],
+        "diffPositiveToNegative": "--- a/native/commonizer/tests/org/jetbrains/kotlin/commonizer/utils/metadataCompilation.kt\n+++ b/native/commonizer/tests/org/jetbrains/kotlin/commonizer/utils/metadataCompilation.kt\n@@ -154,7 +154,6 @@\n     val configuration = KotlinTestUtils.newConfiguration()\n     configuration.put(CommonConfigurationKeys.MODULE_NAME, moduleName)\n     configuration.allowKotlinPackage = true\n-    configuration.parserMode = ParserMode.Psi // `TestPatchingFirVisitor` reads test directives from the PSI text of functions, KT-91411\n \n     configuration.languageVersionSettings = LanguageVersionSettingsImpl(\n         LanguageVersion.LATEST_STABLE, ApiVersion.LATEST_STABLE,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9639#discussion_r4512687699"
+    },
+    "label": "POSITIVE",
+    "description": "Forcing PSI parser mode is an unnecessary workaround once the test visitor reads FIR source text without PSI.",
+    "provenance": {
+        "workItemId": "pr-9639-01f11438ba13ce9e",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

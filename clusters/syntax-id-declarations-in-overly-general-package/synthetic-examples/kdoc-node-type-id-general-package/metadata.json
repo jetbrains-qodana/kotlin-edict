@@ -1,0 +1,11 @@
+{
+    "id": "kdoc-node-type-id-general-package",
+    "fileName": "KDocNodeTypeId.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 1,
+            "end": 1
+        }
+    ]
+}

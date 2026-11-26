@@ -1,0 +1,33 @@
+{
+    "id": "s-fa4096dd01",
+    "idempotencyKey": "pr-9757-b7d9731c26018cce|0|POSITIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/SuperBuilderGenerator.kt|219d4f1fd5bbdd68686de5cb15db5f12f7e0bf08|178:179",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/SuperBuilderGenerator.kt",
+        "revision": "219d4f1fd5bbdd68686de5cb15db5f12f7e0bf08",
+        "expectedRanges": [
+            {
+                "start": 178,
+                "end": 179
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9757,
+        "title": "Lombok: various fixes around SuperBuilder (KT-91488, KT-91508, ...)",
+        "discussionMessages": [
+            "/final",
+            "Would it be better to call `existingBuilder()` and check the result for non-null as the condition for this `if`-block rather than the call to `existingNestedClassifierNames()`?",
+            "Probably this is really more accurate, will try to rewrite this way, thank you!",
+            "✔️ "
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/SuperBuilderGenerator.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/SuperBuilderGenerator.kt\n@@ -175,14 +175,15 @@\n             }\n \n             val builderKey = BuilderKey(superTypeSymbol, builderName)\n-            if (builderName in superTypeSymbol.existingNestedClassifierNames()) {\n-                superTypeSymbol.existingBuilder(builderName)?.constructType(\n+            val existingBuilder = superTypeSymbol.existingBuilder(builderName)\n+            if (existingBuilder != null) {\n+                existingBuilder.constructType(\n                     typeArguments = arrayOf(\n                         *superTypeRef.coneType.typeArguments,\n                         classTypeParameterSymbol.defaultType,\n                         builderTypeParameterSymbol.defaultType,\n                     )\n-                )?.toFirResolvedTypeRef()\n+                ).toFirResolvedTypeRef()\n             } else {\n                 val superBuilder = builderClassesCache.getValue(builderKey) ?: return@firstNotNullOfOrNull null\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9757#discussion_r4555488320"
+    },
+    "label": "POSITIVE",
+    "description": "The branch checks only for a nested classifier name, then performs a second nullable builder lookup.",
+    "provenance": {
+        "workItemId": "pr-9757-b7d9731c26018cce",
+        "analysisBatchId": "afad5cc44355d396149e0f01"
+    }
+}

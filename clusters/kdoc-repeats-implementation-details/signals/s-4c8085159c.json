@@ -1,0 +1,32 @@
+{
+    "id": "s-4c8085159c",
+    "idempotencyKey": "pr-8818-a32923559762ff46|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedPackageJsonTask.kt|ab2e8cc34802afadc69ffd43fcc6ffff5edff828|51:51",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedPackageJsonTask.kt",
+        "revision": "ab2e8cc34802afadc69ffd43fcc6ffff5edff828",
+        "expectedRanges": [
+            {
+                "start": 51,
+                "end": 51
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "Please, make sure this doesn't contain AI slop. \n",
+            "AI slop comment. either remove it or make human comment. i.e. npm dependencies of each js & wasmjs compilation"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedPackageJsonTask.kt\n+++ /dev/null\n@@ -28,47 +0,0 @@\n-import org.gradle.api.tasks.PathSensitivity\n-import org.gradle.api.tasks.TaskAction\n-import org.jetbrains.kotlin.gradle.npm.DefaultKotlinNpmDependency\n-import org.jetbrains.kotlin.gradle.npm.KotlinNpmDependency\n-import org.jetbrains.kotlin.gradle.targets.js.npm.NpmDependencyDeclaration\n-import org.jetbrains.kotlin.gradle.targets.js.npm.NpmDependencyScopeDeprecated\n-import org.jetbrains.kotlin.gradle.targets.js.npm.NpmProject\n-import org.jetbrains.kotlin.gradle.targets.js.npm.PackageJson\n-import org.jetbrains.kotlin.gradle.targets.js.npm.SemVer\n-import org.jetbrains.kotlin.gradle.targets.js.npm.fakePackageJsonValue\n-import org.jetbrains.kotlin.gradle.targets.js.npm.fromSrcPackageJson\n-import org.jetbrains.kotlin.gradle.targets.js.npm.isCompatibleArchive\n-import org.jetbrains.kotlin.gradle.targets.js.npm.packageJson\n-import java.io.File\n-import java.util.zip.ZipFile\n-\n-/**\n- * Writes one `package.json` per compilation of a JS or WasmJS target into [outputDirectory]. Cacheable because every\n- * input is a value or a file: no project model, no build service.\n- */\n-@CacheableTask\n-internal abstract class KotlinSharedPackageJsonTask : DefaultTask() {\n-\n-    /** One entry per compilation; `@Nested` fingerprints each entry's own annotated properties. */\n-    @get:Nested\n-    abstract val compilationsDependencies: ListProperty<CompilationNpmDependencies>\n-\n-    @get:OutputDirectory\n-    abstract val outputDirectory: DirectoryProperty\n-\n-    @TaskAction\n-    fun generate() {\n-        val outputDirectory = outputDirectory.get().asFile\n-\n-        compilationsDependencies.get().forEach { compilation ->\n-            val moduleName = compilation.moduleName.get()\n-            val direct = compilation.directDependencies.get()\n-            val others = compilation.toolDependencies.get() + compilation.transitiveArtifacts.files.flatMap { it.npmDependencies() }\n-\n-            packageJson(\n-                name = moduleName,\n-                version = compilation.packageVersion.get(),\n-                main = compilation.main.get(),\n-                types = compilation.types.orNull,\n-                npmDependencies = disambiguateDependencies(moduleName, direct, others, logger).map { it.toDeclaration() },\n-                packageJsonHandlers = compilation.packageJsonHandlers.get(),\n-            ).saveTo(outputDirectory.resolve(moduleName).resolve(NpmProject.PACKAGE_JSON))\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4263081650"
+    },
+    "label": "POSITIVE",
+    "description": "This property comment explains fingerprint mechanics instead of the npm dependencies represented by the property.",
+    "provenance": {
+        "workItemId": "pr-8818-a32923559762ff46",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    },
+    "syntheticExampleId": "shared-package-json-nested-fingerprint"
+}

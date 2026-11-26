@@ -1,0 +1,6 @@
+{
+    "id": "loop-has-additional-side-effect",
+    "fileName": "LoopHasAdditionalSideEffect.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

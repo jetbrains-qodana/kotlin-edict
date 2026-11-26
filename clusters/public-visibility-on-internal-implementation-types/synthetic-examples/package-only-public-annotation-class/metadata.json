@@ -1,0 +1,6 @@
+{
+    "id": "package-only-public-annotation-class",
+    "fileName": "GeneratedAdapter.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

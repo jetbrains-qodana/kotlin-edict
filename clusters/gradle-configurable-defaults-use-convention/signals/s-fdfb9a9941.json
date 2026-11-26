@@ -1,0 +1,31 @@
+{
+    "id": "s-fdfb9a9941",
+    "idempotencyKey": "pr-8818-19d9f994a4c9f8db|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt|1745daf54ea86c283dc94111570e276fc775a306|77:79",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt",
+        "revision": "1745daf54ea86c283dc94111570e276fc775a306",
+        "expectedRanges": [
+            {
+                "start": 77,
+                "end": 79
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "Any reason for setting default values with `set()` instead of `convention()`?",
+            "Switched to convention()."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt\n@@ -54,36 +54,44 @@\n+                project.layout.buildDirectory.file(\n+                    compilation.outputModuleName.map { \"kotlin-npm/$platformDirectoryName/npm-dep-reports/$it/$NPM_DEPENDENCY_REPORT_FILE_NAME\" }\n+                )\n+            )\n         }\n \n-        val packageJsonFile = sharedPackageJsonTask.flatMap { task ->\n-            task.outputDirectory.file(compilation.outputModuleName.map { \"$it/${NpmProject.PACKAGE_JSON}\" })\n-        }\n-        project.artifacts.add(packageJsonsForRoot.name, packageJsonFile)\n+        val reportFile = reportTask.flatMap { it.outputFile }\n+        npmDependenciesReport.outgoing.artifact(reportFile)\n         if (compilation.isMain()) {\n-            project.artifacts.add(packageJsonForDependents.name, packageJsonFile)\n+            project.createNpmRuntimeDependenciesVariant(target, platform, reportFile)\n         }\n     }\n }\n \n-private fun Project.compilationPackageJsonInputs(\n+private val KotlinJsIrCompilation.npmDependenciesReportTaskName: String\n+    get() = disambiguateName(\"npmDependenciesReport\")\n+\n+private fun CompilationNpmDependencies.configure(\n+    project: Project,\n     compilation: KotlinJsIrCompilation,\n-    packageJsonsFromDependencies: Configuration,\n+    npmRuntimeDependenciesResolver: Configuration,\n     platform: HasPlatformDisambiguator,\n-): CompilationPackageJsonInputs = objects.newInstance(CompilationPackageJsonInputs::class.java).apply {\n-    val npmProject = compilation.npmProject\n-    moduleName.set(compilation.outputModuleName)\n-    packageVersion.set(version.toString())\n-    main.set(npmProject.main)\n-    types.set(npmProject.typesFilePath)\n-    directDependencies.set(provider { collectDirectDeclaredNpmDependencies(compilation) })\n-    toolDependencies.set(provider { collectDevNpmDependencies(compilation) })\n-    transitiveArtifacts.from(sharedPackageJsonArtifacts(packageJsonsFromDependencies, platform))\n+) {\n+    moduleName.convention(compilation.outputModuleName)\n+    directUserDependencies.convention(project.provider { collectDirectDeclaredNpmDependencies(compilation, npmRuntimeDependenciesResolver) })\n+    npmToolingDependencies.convention(project.provider { project.collectDevNpmDependencies(compilation) })\n+    dependencyReports.from(project.npmRuntimeDependenciesReports(npmRuntimeDependenciesResolver, platform))\n }\n \n-private fun collectDirectDeclaredNpmDependencies(compilation: KotlinJsIrCompilation): Set<DefaultKotlinNpmDependency> =\n-    (compilation.allAssociatedCompilations + compilation)\n+private fun collectDirectDeclaredNpmDependencies(\n+    compilation: KotlinJsIrCompilation,\n+    npmRuntimeDependenciesResolver: Configuration,\n+): Set<DefaultKotlinNpmDependency> {\n+    val fromCollectors = (compilation.allAssociatedCompilations + compilation)\n         .flatMap { it.allKotlinSourceSets }\n-        .flatMapTo(mutableSetOf()) { sourceSet ->\n-            sourceSet.npmDependenciesCollector.npmDependencies.get()\n-        }\n+        .flatMap { sourceSet -> sourceSet.npmDependenciesCollector.npmDependencies.get() }\n+    val fromConfigurations = npmRuntimeDependenciesResolver.allDependencies\n+        .withType(NpmDependencyDeprecated::class.java)\n+        .map { it.toKotlinNpmDependency() }\n+    return (fromCollectors + fromConfigurations).toSet()\n+}\n \n private fun Project.collectDevNpmDependencies(compilation: KotlinJsIrCompilation): Set<DefaultKotlinNpmDependency> =\n     tasks.withType<RequiresNpmDependenciesTask>()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4401968726"
+    },
+    "label": "NEGATIVE",
+    "description": "Configurable dependency inputs use conventions so their default values remain overrideable.",
+    "provenance": {
+        "workItemId": "pr-8818-19d9f994a4c9f8db",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "immediate-containing-class-only",
+    "fileName": "ImmediateContainingClassOnly.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 12
+        }
+    ]
+}

@@ -1,0 +1,7 @@
+{
+    "id": "kdoc-explains-terminal-type-qualifier",
+    "fileName": "FirReferenceResolveHelper.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/references/FirReferenceResolveHelper.kt"
+}

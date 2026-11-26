@@ -1,0 +1,12 @@
+{
+    "id": "fir-syntax-component-api-boundary",
+    "fileName": "FirSyntaxComponent.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 18,
+            "end": 19
+        }
+    ],
+    "contextPath": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/FirSessionComponent.kt"
+}

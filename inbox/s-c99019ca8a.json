@@ -1,0 +1,32 @@
+{
+    "id": "s-c99019ca8a",
+    "idempotencyKey": "pr-9045-0dbe0f2e7b39626d|0|NEGATIVE|compiler/build-tools/kotlin-build-tools-cri-impl/build.gradle.kts|dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36|14:14",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-cri-impl/build.gradle.kts",
+        "revision": "dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36",
+        "expectedRanges": [
+            {
+                "start": 14,
+                "end": 14
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "My AI helper is flagging this change, can you double check if it's an actual issue?\n\n> Moving the `embedded` kotlinx-serialization dependencies out of `kotlin-build-tools-cri-impl` breaks `incremental-compilation-impl`: it consumes cri-impl directly (not via `kotlin-build-tools-impl`), and since serialization is now only `compileOnly` on cri-impl, its runtime classpath has no kotlinx-serialization at all — so `IncrementalJvmCompilerRunnerBase.generateCompilerRefIndexIfNeeded()` will throw `NoClassDefFoundError`. Adding `runtimeOnly(libs.kotlinx.serialization.protobuf)` to `incremental-compilation-impl` (or keeping the embedding in cri-impl) should fix it.\n\n",
+            "that might be right! I'll just move the embedded dependency back to `cri-impl` while I investigate if there's a better way to structure this, we can still use it from `build-tools-impl` anyway, so it doesn't make a big difference for me ",
+            "done (rebase to resolve conflicts + fixup commit with the build.gradle changes)"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-cri-impl/build.gradle.kts\n+++ b/compiler/build-tools/kotlin-build-tools-cri-impl/build.gradle.kts\n@@ -11,6 +11,8 @@\n     compileOnly(project(\":core:compiler.common\"))\n \n     compileOnly(libs.kotlinx.serialization.protobuf)\n+    embedded(libs.kotlinx.serialization.protobuf) { isTransitive = false }\n+    embedded(libs.kotlinx.serialization.core) { isTransitive = false }\n \n     testImplementation(platform(libs.junit.bom))\n     testImplementation(libs.junit.jupiter.api)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4412846111"
+    },
+    "label": "NEGATIVE",
+    "description": "The build embeds the protobuf serialization runtime in the CRI implementation so direct consumers retain the required runtime classes.",
+    "provenance": {
+        "workItemId": "pr-9045-0dbe0f2e7b39626d",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

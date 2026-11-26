@@ -1,0 +1,43 @@
+{
+    "id": "s-d235ac66e6",
+    "idempotencyKey": "pr-9420-4a61621142c60aee|0|POSITIVE|plugins/lombok/testData/diagnostics/builders/builderForClassWithRegularPropertiesInapplicable.kt|8b736f6815956c3d922e37e7aadd0c41927b6405|10:10,18:18,38:38,39:39",
+    "fileRevision": {
+        "path": "plugins/lombok/testData/diagnostics/builders/builderForClassWithRegularPropertiesInapplicable.kt",
+        "revision": "8b736f6815956c3d922e37e7aadd0c41927b6405",
+        "expectedRanges": [
+            {
+                "start": 10,
+                "end": 10
+            },
+            {
+                "start": 18,
+                "end": 18
+            },
+            {
+                "start": 38,
+                "end": 38
+            },
+            {
+                "start": 39,
+                "end": 39
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9420,
+        "title": "Introduce diagnostics around Lombok.Builder applied to body properties (KT-90508, KT-90590, KT-90879)",
+        "discussionMessages": [
+            "I prefer the use of `RENDER_DIAGNOSTICS_FULL_TEXT` (or similar) instead of only rendering the parameters. Helps find problems with argument formatting and the like.",
+            "Migrated some tests to this variant (and fixed a noticed problem with double ')"
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/testData/diagnostics/builders/builderForClassWithRegularPropertiesInapplicable.kt\n+++ b/plugins/lombok/testData/diagnostics/builders/builderForClassWithRegularPropertiesInapplicable.kt\n@@ -1,5 +1,6 @@\n // ISSUE: KT-90879\n // WITH_STDLIB\n+// RENDER_DIAGNOSTICS_FULL_TEXT\n \n import lombok.Builder\n import lombok.Singular\n@@ -7,7 +8,7 @@\n @Builder\n class WithoutConstructor {\n     var varWithoutDefault: Int = 0\n-    val <!BUILDER_PROPERTY_NOT_INCLUDED(\"valWithoutDefault; builder fields are generated from the mutable properties if there are no primary constructor parameters. To make the property a builder field, declare it in the primary constructor or change it to be a mutable property\")!>valWithoutDefault<!>: Int = 0\n+    val <!BUILDER_PROPERTY_NOT_INCLUDED!>valWithoutDefault<!>: Int = 0\n     @Builder.Default\n     var varWithDefault: Int = 0\n     <!BUILDER_FIELD_ANNOTATION_ON_BODY_PROPERTY!>@Builder.Default<!>\n@@ -15,7 +16,7 @@\n     @Singular\n     var singularVars: List<String> = emptyList()\n     <!BUILDER_FIELD_ANNOTATION_ON_BODY_PROPERTY!>@Singular<!>\n-    val <!BUILDER_PROPERTY_NOT_INCLUDED(\"singularVals; builder fields are generated from the mutable properties if there are no primary constructor parameters. To make the property a builder field, declare it in the primary constructor or change it to be a mutable property\")!>singularVals<!>: List<String> = emptyList()\n+    val <!BUILDER_PROPERTY_NOT_INCLUDED!>singularVals<!>: List<String> = emptyList()\n \n     val valWithoutField: Int\n         get() = valWithoutDefault\n@@ -35,8 +36,8 @@\n \n @Builder\n class WithConstructor(var constructorProperty: Int) {\n-    var <!BUILDER_PROPERTY_NOT_INCLUDED(\"varWithoutDefault; builder fields are generated from the primary constructor''s value parameters. To make the property a builder field, declare it in the primary constructor. You may also move @Builder annotation from the class to its constructor to avoid this warning\")!>varWithoutDefault<!>: Int = 0\n-    val <!BUILDER_PROPERTY_NOT_INCLUDED(\"valWithoutDefault; builder fields are generated from the primary constructor''s value parameters. To make the property a builder field, declare it in the primary constructor. You may also move @Builder annotation from the class to its constructor to avoid this warning\")!>valWithoutDefault<!>: Int = 0\n+    var <!BUILDER_PROPERTY_NOT_INCLUDED!>varWithoutDefault<!>: Int = 0\n+    val <!BUILDER_PROPERTY_NOT_INCLUDED!>valWithoutDefault<!>: Int = 0\n     @Builder.Default\n     var <!BUILDER_PROPERTY_NOT_INCLUDED!>varWithDefault<!>: Int = 0\n     <!BUILDER_FIELD_ANNOTATION_ON_BODY_PROPERTY!>@Builder.Default<!>\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9420#discussion_r4444663962"
+    },
+    "label": "POSITIVE",
+    "description": "Test embeds expected diagnostic arguments inline instead of rendering full diagnostic text.",
+    "provenance": {
+        "workItemId": "pr-9420-4a61621142c60aee",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

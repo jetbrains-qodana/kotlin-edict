@@ -1,0 +1,31 @@
+{
+    "id": "s-70e186471d",
+    "idempotencyKey": "pr-8359-4719d39f765c5761|2|POSITIVE|plugins/scripting/scripting-compiler/src/org/jetbrains/kotlin/scripting/compiler/plugin/fir/CollectAdditionalScriptSourcesExtension.kt|dff7a5b02b321a19cd748586f04f62d8fa6892bd|119:119",
+    "fileRevision": {
+        "path": "plugins/scripting/scripting-compiler/src/org/jetbrains/kotlin/scripting/compiler/plugin/fir/CollectAdditionalScriptSourcesExtension.kt",
+        "revision": "dff7a5b02b321a19cd748586f04f62d8fa6892bd",
+        "expectedRanges": [
+            {
+                "start": 119,
+                "end": 119
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8359,
+        "title": "Compiler: drop -Xuse-fir-lt compiler argument (KT-86283)",
+        "discussionMessages": [
+            "Sorry, there are a couple more issues.",
+            "joinToString should be probably with the `separator = \"\\n\"` instead of `postfix`. And additional `\\n` before the reports. Sorry, it was my fault again."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/scripting/scripting-compiler/src/org/jetbrains/kotlin/scripting/compiler/plugin/fir/CollectAdditionalScriptSourcesExtension.kt\n+++ b/plugins/scripting/scripting-compiler/src/org/jetbrains/kotlin/scripting/compiler/plugin/fir/CollectAdditionalScriptSourcesExtension.kt\n@@ -112,12 +112,14 @@\n                 }\n             else null  // TODO: support non-file sources (KT-83973)\n \n-        val acceptStandalone = configuration.allowAnyScriptsInSourceRoots\n+        val acceptsAnyValid = configuration.allowAnyScriptsInSourceRoots\n \n         fun SourceCode.isAcceptedOrReport(): Boolean {\n             val scriptDefinition = definitionProvider.findBaseCompilationConfiguration(this)?.valueOr { failure ->\n-                val reportsDescription = failure.reports.joinToString(postfix = \"\\n\") { report -> report.render(withSeverity = false) }\n-                if (acceptStandalone) {\n+                if (acceptsAnyValid) {\n+                    val reportsDescription = failure.reports.joinToString(prefix = \"\\n\",separator = \"\\n\") { report ->\n+                        report.render(withSeverity = false)\n+                    }\n                     configuration.report(\n                         CliDiagnostics.SCRIPTING_WARNING,\n                         \"Unable to find script definition for ${locationId ?: \"script\"}: $reportsDescription\"\n@@ -125,7 +127,7 @@\n                 }\n                 return false\n             } ?: run {\n-                if (acceptStandalone) {\n+                if (acceptsAnyValid) {\n                     configuration.report(\n                         CliDiagnostics.SCRIPTING_WARNING,\n                         \"Unable to find script definition for ${locationId ?: \"script\"}\"\n@@ -133,14 +135,9 @@\n                 }\n                 return false\n             }\n-            if (acceptStandalone) return true\n-            return when (scriptDefinition[ScriptCompilationConfiguration.isStandalone]) {\n-                false -> true\n-                // standalone scripts are silently ignored per KT-52525\n-                true -> false\n-                // by default isStandalone flag is true\n-                null -> false\n-            }\n+            // We ignore 'isStandalone' scripts silently (this flag is true by default)\n+            // See KT-52525\n+            return acceptsAnyValid || scriptDefinition[ScriptCompilationConfiguration.isStandalone] == false\n         }\n \n         val sourcesToFiles = sources\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8359#discussion_r4515382995"
+    },
+    "label": "POSITIVE",
+    "description": "Rendered failure reports are appended directly to the message text without an initial newline.",
+    "provenance": {
+        "workItemId": "pr-8359-4719d39f765c5761",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

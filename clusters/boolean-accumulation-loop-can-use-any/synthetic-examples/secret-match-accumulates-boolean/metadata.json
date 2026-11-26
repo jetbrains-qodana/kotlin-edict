@@ -1,0 +1,11 @@
+{
+    "id": "secret-match-accumulates-boolean",
+    "fileName": "SecretMatchAccumulatesBoolean.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 9
+        }
+    ]
+}

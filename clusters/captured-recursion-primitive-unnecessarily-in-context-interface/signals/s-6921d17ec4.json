@@ -1,0 +1,32 @@
+{
+    "id": "s-6921d17ec4",
+    "idempotencyKey": "pr-9004-4aaeac64bebadee4|0|POSITIVE|core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt|39816085da6f61504796559dee4f568f12b2109d|506:506",
+    "fileRevision": {
+        "path": "core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt",
+        "revision": "39816085da6f61504796559dee4f568f12b2109d",
+        "expectedRanges": [
+            {
+                "start": 506,
+                "end": 506
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "Also, probably there should be some RCA?",
+            "I'd consider putting it to TypeSystemInferenceExtensionContext, so we wouldn't need to have IR implementation.\nIf it's not possible, I'd prefer a throwing implementation.",
+            "Also, it feels like this can be implemented using other TypeSystemContext primitives."
+        ],
+        "diffPositiveToNegative": "--- a/core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt\n+++ b/core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt\n@@ -503,8 +503,6 @@\n     fun TypeParameterMarker.getTypeConstructor(): TypeConstructorMarker\n     fun TypeParameterMarker.hasRecursiveBounds(selfConstructor: TypeConstructorMarker? = null): Boolean\n \n-    fun CapturedTypeMarker.hasRecursiveBounds(): Boolean\n-\n     fun areEqualTypeConstructors(c1: TypeConstructorMarker, c2: TypeConstructorMarker): Boolean\n \n     fun TypeConstructorMarker.isDenotable(): Boolean\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4391802612"
+    },
+    "label": "POSITIVE",
+    "description": "Captured-type recursion logic should not require every type-system context, including IR, to implement a dedicated primitive.",
+    "provenance": {
+        "workItemId": "pr-9004-4aaeac64bebadee4",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

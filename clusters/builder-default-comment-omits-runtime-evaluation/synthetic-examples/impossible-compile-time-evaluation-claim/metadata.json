@@ -1,0 +1,11 @@
+{
+    "id": "impossible-compile-time-evaluation-claim",
+    "fileName": "ImpossibleCompileTimeEvaluation.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ]
+}

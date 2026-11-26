@@ -1,0 +1,31 @@
+{
+    "id": "s-8b792293df",
+    "idempotencyKey": "pr-9693-cc99c71bf4239214|1|NEGATIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/lazy/resolve/RawFirNonLocalDeclarationBuilder.kt|bdf9c864f1c98b6fbb6f51e75d41304a19355518|39:39",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/lazy/resolve/RawFirNonLocalDeclarationBuilder.kt",
+        "revision": "bdf9c864f1c98b6fbb6f51e75d41304a19355518",
+        "expectedRanges": [
+            {
+                "start": 39,
+                "end": 39
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9693,
+        "title": "KT-91441 [LL] Build lazy bodies of companion block members as static",
+        "discussionMessages": [
+            ">, without converting the rest of the file.\n\nThat's not technically accurate. I'd reword it to be less strict, as we do with lazy resolve in general – it avoids redundant work as much as possible",
+            "49785bc3359f0a9dfc04d647d91753242e9d69d2"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/lazy/resolve/RawFirNonLocalDeclarationBuilder.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/lazy/resolve/RawFirNonLocalDeclarationBuilder.kt\n@@ -17,6 +17,7 @@\n import org.jetbrains.kotlin.fir.builder.PsiRawFirBuilder\n import org.jetbrains.kotlin.fir.builder.buildDestructuringVariable\n import org.jetbrains.kotlin.fir.declarations.*\n+import org.jetbrains.kotlin.fir.declarations.utils.isCompanionBlockMember\n import org.jetbrains.kotlin.fir.declarations.utils.isExpect\n import org.jetbrains.kotlin.fir.declarations.utils.isInner\n import org.jetbrains.kotlin.fir.expressions.FirMultiDelegatedConstructorCall\n@@ -28,7 +29,6 @@\n import org.jetbrains.kotlin.name.NameUtils\n import org.jetbrains.kotlin.psi.*\n import org.jetbrains.kotlin.psi.psiUtil.containingClassOrObject\n-import org.jetbrains.kotlin.psi.psiUtil.isFromCompanionBlock\n import org.jetbrains.kotlin.util.PrivateForInline\n import org.jetbrains.kotlin.utils.addToStdlib.requireIsInstance\n import org.jetbrains.kotlin.utils.exceptions.errorWithAttachment\n@@ -36,7 +36,7 @@\n import org.jetbrains.kotlin.utils.exceptions.withPsiEntry\n \n /**\n- * Builds the raw FIR of a single non-local declaration, including its body, without converting the rest of the file.\n+ * Builds the raw FIR of a single non-local declaration, including its body, converting as little of the rest of the file as possible.\n  *\n  * In a file built with [BodyBuildingMode.LAZY_BODIES], bodies, initializers and similar parts are lazy placeholders. To calculate them\n  * for a declaration, [FirLazyBodiesCalculator] converts the declaration again with this builder and moves these parts from the copy to\n@@ -44,9 +44,9 @@\n  * they use the symbol of the original declaration as their container, `return` expressions target the original function or\n  * accessors, and local classes capture the original type parameters.\n  *\n- * The containing declarations aren't converted. The builder restores only part of their context from the path of the\n- * [FirDesignation], such as the class names and type parameters, and overrides the members that need more of it, such as\n- * [isDirectlyInsideCompanionBlock].\n+ * Instead of converting the containing declarations, the builder restores the context that the declaration needs from them: the\n+ * class names and type parameters come from the path of the [FirDesignation], and the companion block around the declaration from\n+ * the original declaration.\n  */\n internal class RawFirNonLocalDeclarationBuilder private constructor(\n     session: FirSession,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9693#discussion_r4524808194"
+    },
+    "label": "NEGATIVE",
+    "description": "The documentation accurately states that the builder converts as little of the rest of the file as possible.",
+    "provenance": {
+        "workItemId": "pr-9693-cc99c71bf4239214",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

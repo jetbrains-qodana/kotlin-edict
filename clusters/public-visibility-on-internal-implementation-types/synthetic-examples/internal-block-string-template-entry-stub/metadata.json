@@ -1,0 +1,6 @@
+{
+    "id": "internal-block-string-template-entry-stub",
+    "fileName": "KotlinBlockStringTemplateEntryStubImpl.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

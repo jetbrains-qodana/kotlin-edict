@@ -1,0 +1,34 @@
+{
+    "id": "s-d012d4592a",
+    "idempotencyKey": "pr-9045-07832f299cb97f0b|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/CommonCompilerArgumentsImpl.kt|dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36|517:518",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/CommonCompilerArgumentsImpl.kt",
+        "revision": "dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36",
+        "expectedRanges": [
+            {
+                "start": 517,
+                "end": 518
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "In which cases realistically we can get `IllegalStateException`? Is it when old API passes us an argument that is already completely removed?\nLater arguments conversion reports an error on such unrecognized arguments. Since `optionsMap` is `@Transient`, would not it be missed for error reporting?",
+            "What if `toImpl` throws the exception? (e.g., the enum value does not exist).",
+            "> In which cases realistically we can get IllegalStateException? Is it when old API passes us an argument that is already completely removed?\r\n\r\nessentially, yes\r\n\r\n> Later arguments conversion reports an error on such unrecognized arguments. Since optionsMap is @Transient, would not it be missed for error reporting?\r\n\r\nNo, you're right that this is not present in the current PR because we don't have the new daemon mechanism here yet, but essentially the argument checking (and throwing exception) will happen client-side, before serialization. And we'll only serialize and send valid arguments after that, if successful.\r\n\r\nthe reason is that with kotlinx.serialization we can't really (and shouldn't) serialize arbitrary (`Any`) values that could be in the optionsMap, everything should be known at compile time\r\n\r\n> What if toImpl throws the exception? (e.g., the enum value does not exist).\r\n\r\nthat's a good catch, I think I'll have to add a custom exception for the case when option is unknown to catch it, while leaving IllegalStateExceptions to be thrown to the user",
+            "> that's a good catch, I think I'll have to add a custom exception for the case when option is unknown to catch it, while leaving IllegalStateExceptions to be thrown to the user\r\n\r\nwith the new change in how properties are resolved (no reflection), this is also outdated and fixed as a result"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/CommonCompilerArgumentsImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/CommonCompilerArgumentsImpl.kt\n@@ -413,3 +514,8 @@\n+    if (key.availableSinceVersion > KotlinReleaseVersion(2, 5, 20)) {\n       throw IllegalStateException(\"${key.id} is available only since ${key.availableSinceVersion}\")\n     }\n-    try { setPropertyByName(propertyAccessMap, key.id, CommonCompilerArgumentValueAdapter.toImpl(value)) } catch (_: IllegalStateException) { optionsMap[key.id] = value }\n+    when (key.id) {\n+      \"P\" -> pluginOptions = CommonCompilerArgumentValueAdapter.toImpl(value)\n+      \"XX_LANGUAGE\" -> manuallyConfiguredFeatures = CommonCompilerArgumentValueAdapter.toImpl(value)\n+      \"XX_DEBUG_LEVEL_COMPILER_CHECKS\" -> debugLevelCompilerChecks = CommonCompilerArgumentValueAdapter.toImpl(value)\n+      \"XX_DUMP_MODEL\" -> dumpArgumentsDir = CommonCompilerArgumentValueAdapter.toImpl(value)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4383644202"
+    },
+    "label": "NEGATIVE",
+    "description": "The argument setter dispatches directly without broadly catching conversion exceptions.",
+    "provenance": {
+        "workItemId": "pr-9045-07832f299cb97f0b",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    },
+    "syntheticExampleId": "direct-conversion-dispatch"
+}

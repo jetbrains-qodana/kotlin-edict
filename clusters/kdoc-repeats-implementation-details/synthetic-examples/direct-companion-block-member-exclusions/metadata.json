@@ -1,0 +1,11 @@
+{
+    "id": "direct-companion-block-member-exclusions",
+    "fileName": "ktPsiUtil.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 15,
+            "end": 17
+        }
+    ]
+}

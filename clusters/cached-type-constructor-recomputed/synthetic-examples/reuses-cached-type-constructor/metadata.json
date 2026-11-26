@@ -1,0 +1,6 @@
+{
+    "id": "reuses-cached-type-constructor",
+    "fileName": "ReusesCachedTypeConstructor.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

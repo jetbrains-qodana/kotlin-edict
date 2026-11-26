@@ -1,0 +1,36 @@
+{
+    "id": "s-86b339a393",
+    "idempotencyKey": "pr-9074-4cd0b20b9918441c|3|NEGATIVE|native/swift/sir-light-classes/src/org/jetbrains/sir/lightclasses/utils/AnnotationUtils.kt|50fb519c050e7e4b3f6a40ece04c8e4af91ea630|36:37",
+    "fileRevision": {
+        "path": "native/swift/sir-light-classes/src/org/jetbrains/sir/lightclasses/utils/AnnotationUtils.kt",
+        "revision": "50fb519c050e7e4b3f6a40ece04c8e4af91ea630",
+        "expectedRanges": [
+            {
+                "start": 36,
+                "end": 37
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9074,
+        "title": "[Swift Export] add support for MustUseReturnValue checker ^KT-90378 fixed",
+        "discussionMessages": [
+            "Does this account for the different modes? There is a big difference here in how Kotlin and Swift use this feature. In Kotlin it's opt-in where in Swift it isn't. I feel like we need to properly translate this.\n\nE.g. without any config / annotations in Kotlin, I would expect no `DiscardableResult` attributes in Swift.\nOnly in full mode I would expect to see it on every declaration.\n\nRight now it looks like this is adding the attribute to a lot of places, but I don't see any config / annotations for the Kotlin code. Or am I missing something?",
+            "> E.g. without any config / annotations in Kotlin, I would expect no DiscardableResult attributes in Swift.\r\n\r\nWhy? Without any config, the default behavior of Kotlin matches the behavior of Swift func marked by discaradbleResult - Kotlin compiler does not enforces the usage of the return value. ",
+            "The behaviour indeed matches, but the intention of the developer doesn't. Without any config / annotation on the Kotlin side the intention of the developer is unspecified. For the majority of the declarations that means the return value shouldn't be discarded. I feel like we shouldn't add the `DiscardableResult` attribute unless we have some specific input from the developer. If we start adding this to all declarations we are effectively disabling a useful feature from Swift.",
+            "> Without any config / annotation on the Kotlin side the intention of the developer is unspecified\n\nWhile the intention is unspecified, the behavior of the compiler is quite clear - the Kotlin compiler allows to discard return value. I would argue that without a config a developer is quite used to the fact that there is no checks from the compiler and the API is designed in that way. \n\nIMHO It's really strange that we chose the current behavior from the start - translating discardable result as a non discardable. I would love to change that default to match the behavior.",
+            "The difference is in how this feature is integrated in the languages. On the Kotlin side we never had such a feature, and now it is an opt-in feature. Where on the Swift side it isn't opt-in.\r\n\r\nIIUC we have 3 modes in Kotlin:\r\n\r\n* `disable` (which is the default). IMO in this mode we shouldn't add any attribute on the Swift side.\r\n* `check`, where we should match the behaviour based on the used annotations.\r\n* `full`, same as `check` but in this mode all declarations are implicitly annotated.\r\n\r\nNote: if we can use annotations with the `disable` mode we should match on those. But without annotations I feel like we shouldn't mark everything as `DiscardableResult`.\r\n\r\nThe `full` mode is effectively how Swift works. But since `disable` is the default it feels wrong to disable the Swift feature based on this opt-in one from Kotlin.\r\n\r\nIf it really is the intention to make every declaration `DiscardableResult`, users can enable the `check` mode.\r\nIt would mark everything as `DiscardableResult`, unless the `MustUseReturnValues` annotation is used.\r\n\r\nIMO the attributes should match the (implicit) annotations. If you ask me, simply leaving the checker disabled in Kotlin shouldn't disable this feature in Swift. Only enabling this feature (or adding an annotation) in Kotlin proves intent.\r\n\r\nP.S. I am not sure if we can actually determine the mode for a specific declaration though.\r\nIf not I guess we can use the mode from the module that is running Swift Export.",
+            "> disable (which is the default)\r\n\r\nThat's actually a bit outdated - with 2.5.0 release the default is `check` :) \r\nhttps://kotlinlang.org/docs/whatsnew-eap.html#stable-language-features \r\n",
+            "After some consideration - Reworked"
+        ],
+        "diffPositiveToNegative": "--- a/native/swift/sir-light-classes/src/org/jetbrains/sir/lightclasses/utils/AnnotationUtils.kt\n+++ b/native/swift/sir-light-classes/src/org/jetbrains/sir/lightclasses/utils/AnnotationUtils.kt\n@@ -33,9 +33,8 @@\n         val returnType = symbol.returnType\n         when {\n             returnType.classId == KaStandardTypeClassIds.UNIT && !returnType.isMarkedNullable -> null\n-            returnType.classId == KaStandardTypeClassIds.NOTHING -> SirAttribute.DiscardableResult\n-            symbol.returnValueStatus == KaReturnValueStatus.MustUse -> null\n-            else -> SirAttribute.DiscardableResult\n+            symbol.returnValueStatus == KaReturnValueStatus.ExplicitlyIgnorable -> SirAttribute.DiscardableResult\n+            else -> null\n         }\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9074#discussion_r4333867559"
+    },
+    "label": "NEGATIVE",
+    "description": "Only explicitly ignorable return statuses yield DiscardableResult; other statuses omit the attribute.",
+    "provenance": {
+        "workItemId": "pr-9074-4cd0b20b9918441c",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

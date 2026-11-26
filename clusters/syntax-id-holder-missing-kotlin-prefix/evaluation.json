@@ -1,0 +1,68 @@
+{
+    "inspectionHash": "3859b2578932e483ba1660187c91c0391f8fe71fd8cc096d87fa447bd7ac7613",
+    "exampleSetDigest": "cc93a899b58c52484839c84da32ef09d1f66f51e847ac0220cdcd54df1edd347",
+    "examples": {
+        "design-token-ids-are-not-syntax": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "full-kotlin-prefix-is-accepted": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "generic-syntax-token-ids": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "kt-prefixed-syntax-token-id": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "token-id-alias-needs-kotlin-prefix": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "tokens-holder-with-token-id": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "tokens-named-holder-needs-kotlin-prefix": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unrelated-template-token-ids-are-accepted": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "cffaf72c6dfae74c55638124ea9ebeaec121b863",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/kwPym/reports/y2lJv1"
+    },
+    "inspectionName": "Kotlin syntax token ID holder lacks the full Kotlin prefix",
+    "inspectionDescription": "<html>\n<body>\n    Reports objects in the <code>org.jetbrains.kotlin</code> package namespace that store syntax token IDs\n    but whose names do not start with the full <code>Kotlin</code> prefix. The full language name distinguishes shared syntax-model\n    infrastructure from generic platform concepts and from PSI declarations conventionally\n    prefixed with <code>Kt</code>.\n</body>\n</html>",
+    "tp": 4,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.888888888888889
+}

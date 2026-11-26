@@ -1,0 +1,30 @@
+{
+    "id": "s-1ed2462966",
+    "idempotencyKey": "pr-7989-d36875cdabb84bc3|0|POSITIVE|libraries/kotlinx-metadata/klib/test/kotlinx/metadata/klib/KlibReadStrictLenientTest.kt|02538829248b0e992eaf11bc06c6f15542ad8c18|57:57",
+    "fileRevision": {
+        "path": "libraries/kotlinx-metadata/klib/test/kotlinx/metadata/klib/KlibReadStrictLenientTest.kt",
+        "revision": "02538829248b0e992eaf11bc06c6f15542ad8c18",
+        "expectedRanges": [
+            {
+                "start": 57,
+                "end": 57
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 7989,
+        "title": "[Klib] Deprecate reading `KlibModuleMetadata.name`",
+        "discussionMessages": [
+            "No, there should be non-empty fragments."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/kotlinx-metadata/klib/test/kotlinx/metadata/klib/KlibReadStrictLenientTest.kt\n+++ b/libraries/kotlinx-metadata/klib/test/kotlinx/metadata/klib/KlibReadStrictLenientTest.kt\n@@ -50,27 +51,29 @@\n \n     @Test\n     fun testLenientReadingWithoutHeader() {\n-        val module = readWithVersion(nextVersion, lenient = true, withHeader = false)\n-        @Suppress(\"DEPRECATION\")\n-        assertNull(module.name)\n-        // TODO(KT-87197): Expect the fragments to be read once the packages are enumerated without the header.\n-        assertEquals(emptyList(), module.fragments)\n+        assertReadingWithoutHeader(lenient = true)\n     }\n \n     @Test\n     fun testStrictReadingWithoutHeader() {\n-        // TODO(KT-87197): Expect strict reading to succeed once the packages are enumerated without the header.\n-        assertFailsWith<IllegalStateException> { readWithVersion(nextVersion, lenient = false, withHeader = false) }\n+        assertReadingWithoutHeader(lenient = false)\n+    }\n+\n+    private fun assertReadingWithoutHeader(lenient: Boolean) {\n+        val module = readWithVersion(currentVersion, lenient = lenient, withHeader = false)\n+        @Suppress(\"DEPRECATION\")\n+        assertNull(module.name)\n+        assertEquals(listOf(\"klib\"), module.fragments.map { it.fqName })\n+        assertEquals(listOf(\"klib/Klass\"), module.fragments.single().classes.map { it.name })\n     }\n \n     @Test\n     fun testWritingWithoutName() {\n         val metadata = KlibModuleMetadata(\n             name = null,\n-            fragments = listOf(KmModuleFragment().apply { fqName = \"klib\" }),\n+            fragments = listOf(sampleFragment()),\n             metadataVersion = currentVersion,\n         )\n-        // TODO(KT-87197): Expect writing to succeed once the header is dropped.\n         assertFailsWith<IllegalStateException> { metadata.write() }\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/7989#discussion_r3986924537"
+    },
+    "label": "POSITIVE",
+    "description": "The headerless-reading test incorrectly expects an empty fragment list instead of the available non-empty fragment.",
+    "provenance": {
+        "workItemId": "pr-7989-d36875cdabb84bc3",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

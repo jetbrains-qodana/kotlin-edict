@@ -1,0 +1,6 @@
+{
+    "id": "private-array-of-name-constant",
+    "fileName": "PrivateArrayOfNameConstant.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

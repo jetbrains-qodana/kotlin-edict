@@ -1,0 +1,35 @@
+{
+    "id": "s-5bfc425df1",
+    "idempotencyKey": "pr-9073-468a82c01589c1c9|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|d76196bd3939c02ee581c650804aa16e4f8f04e3|312:322,371:373",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "d76196bd3939c02ee581c650804aa16e4f8f04e3",
+        "expectedRanges": [
+            {
+                "start": 312,
+                "end": 322
+            },
+            {
+                "start": 371,
+                "end": 373
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "This might be unnecessary if `resolveExternalReference` returned MemberResolutionResult",
+            "Ok, changed its return type and refactored use sites accordingly."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -309,17 +345,15 @@\n \n     private fun resolveExternalReference(classQualifier: String, qualifierClassId: ClassId?, fieldName: String): MemberResolutionResult? {\n         val resolver = customExternalConstantResolver\n-        val value = if (resolver != null) {\n-            resolver.resolve(classQualifier, qualifierClassId, fieldName)\n+        return if (resolver != null) {\n+            resolver.resolve(classQualifier, qualifierClassId, fieldName)?.let(MemberResolutionResult::Constant)\n         } else {\n             resolutionContext.fileContext.session.resolveExternalFieldValue(\n                 classQualifier,\n                 qualifierClassId,\n                 fieldName,\n                 resolutionContext.packageFqName,\n             )\n         }\n-        return value?.let(MemberResolutionResult::Constant)\n     }\n \n-    private fun resolveSimpleName(name: String): MemberResolutionResult? {\n@@ -368,9 +411,6 @@\n                 return MemberResolutionResult.EnumEntry(classId, Name.identifier(memberName))\n             }\n             resolveExternalReference(classId.asSingleFqName().asString(), classId, memberName)?.let { return it }\n-            if (session.getClassDeclaredPropertySymbols(classId, Name.identifier(memberName)).any()) {\n-                return MemberResolutionResult.NonConstantField\n-            }\n         }\n \n         for (supertype in javaClass.supertypes) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4440934604"
+    },
+    "label": "POSITIVE",
+    "description": "External resolution collapses raw values and provider results into constants, requiring a separate non-constant-field query.",
+    "provenance": {
+        "workItemId": "pr-9073-468a82c01589c1c9",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "typealiased-generic-assertion-error",
+    "fileName": "TypealiasedAssertionError.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

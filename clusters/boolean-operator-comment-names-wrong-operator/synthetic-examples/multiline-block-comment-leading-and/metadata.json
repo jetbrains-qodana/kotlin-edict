@@ -1,0 +1,11 @@
+{
+    "id": "multiline-block-comment-leading-and",
+    "fileName": "MultilineBooleanComment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 4
+        }
+    ]
+}

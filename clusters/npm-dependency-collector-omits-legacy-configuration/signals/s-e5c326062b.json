@@ -1,0 +1,32 @@
+{
+    "id": "s-e5c326062b",
+    "idempotencyKey": "pr-8818-8eb0877e4208fec7|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt|be704f94c40334baefb76c38d93920122e9375dd|79:84",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt",
+        "revision": "be704f94c40334baefb76c38d93920122e9375dd",
+        "expectedRanges": [
+            {
+                "start": 79,
+                "end": 84
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "`sourceSet.npmDependenciesCollector.npmDependencies.get()` - this only fetches npm deps from the 'npm dsl collector', but we also need to be lenient and continue collecting from the legacy configuration-based approach. \n\nTwo options:\n\n- add a test (functional test ideally, but integration test will do) to test a project with both types of dependencies works, then fix it.\n- Create a YT issue and fix it later.\n\n\nWhich option do you prefer?",
+            "Let's do it here.\r\n",
+            "Done. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt\n@@ -3,6 +3,8 @@\n  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n  */\n \n+@file:Suppress(\"TYPEALIAS_EXPANSION_DEPRECATION\")\n+\n package org.jetbrains.kotlin.gradle.targets.web.npm.shared\n \n import org.gradle.api.Project\n@@ -18,7 +20,9 @@\n import org.jetbrains.kotlin.gradle.targets.js.ir.KotlinJsIrCompilation\n import org.jetbrains.kotlin.gradle.targets.js.ir.KotlinJsIrTarget\n import org.jetbrains.kotlin.gradle.targets.js.nodejs.JsPlatformDisambiguator\n+import org.jetbrains.kotlin.gradle.targets.js.npm.NpmDependencyDeprecated\n import org.jetbrains.kotlin.gradle.targets.js.npm.RequiresNpmDependenciesTask\n+import org.jetbrains.kotlin.gradle.targets.js.npm.toKotlinNpmDependency\n import org.jetbrains.kotlin.gradle.targets.js.testing.KotlinJsTest\n import org.jetbrains.kotlin.gradle.targets.js.webTargetVariant\n import org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmPlatformDisambiguator\n@@ -71,17 +75,23 @@\n     platform: HasPlatformDisambiguator,\n ) {\n     moduleName.convention(compilation.outputModuleName)\n-    directDependencies.convention(project.provider { collectDirectDeclaredNpmDependencies(compilation) })\n-    toolDependencies.convention(project.provider { project.collectDevNpmDependencies(compilation) })\n+    directUserDependencies.convention(project.provider { collectDirectDeclaredNpmDependencies(compilation, npmRuntimeDependenciesResolver) })\n+    npmToolingDependencies.convention(project.provider { project.collectDevNpmDependencies(compilation) })\n     dependencyReports.from(project.npmRuntimeDependenciesReports(npmRuntimeDependenciesResolver, platform))\n }\n \n-private fun collectDirectDeclaredNpmDependencies(compilation: KotlinJsIrCompilation): Set<DefaultKotlinNpmDependency> =\n-    (compilation.allAssociatedCompilations + compilation)\n+private fun collectDirectDeclaredNpmDependencies(\n+    compilation: KotlinJsIrCompilation,\n+    npmRuntimeDependenciesResolver: Configuration,\n+): Set<DefaultKotlinNpmDependency> {\n+    val fromCollectors = (compilation.allAssociatedCompilations + compilation)\n         .flatMap { it.allKotlinSourceSets }\n-        .flatMapTo(mutableSetOf()) { sourceSet ->\n-            sourceSet.npmDependenciesCollector.npmDependencies.get()\n-        }\n+        .flatMap { sourceSet -> sourceSet.npmDependenciesCollector.npmDependencies.get() }\n+    val fromConfigurations = npmRuntimeDependenciesResolver.allDependencies\n+        .withType(NpmDependencyDeprecated::class.java)\n+        .map { it.toKotlinNpmDependency() }\n+    return (fromCollectors + fromConfigurations).toSet()\n+}\n \n private fun Project.collectDevNpmDependencies(compilation: KotlinJsIrCompilation): Set<DefaultKotlinNpmDependency> =\n     tasks.withType<RequiresNpmDependenciesTask>()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4517391043"
+    },
+    "label": "POSITIVE",
+    "description": "Direct npm dependencies were collected only from source-set DSL collectors, omitting legacy configuration-declared dependencies.",
+    "provenance": {
+        "workItemId": "pr-8818-8eb0877e4208fec7",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

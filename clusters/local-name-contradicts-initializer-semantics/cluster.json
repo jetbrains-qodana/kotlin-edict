@@ -1,0 +1,5 @@
+{
+    "id": "local-name-contradicts-initializer-semantics",
+    "language": "Kotlin",
+    "status": "Pending"
+}

@@ -1,0 +1,25 @@
+{
+    "id": "s-15de262c98",
+    "idempotencyKey": "github:JetBrains/kotlin|public-visibility-on-internal-implementation-types|commit-0ed47cacc1d5a25f|0|POSITIVE|compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/impl/KotlinElementTypeProviderImpl.kt|9e6b3fb730f496d6cef74890da672698473cf06b|30:30",
+    "fileRevision": {
+        "path": "compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/impl/KotlinElementTypeProviderImpl.kt",
+        "revision": "9e6b3fb730f496d6cef74890da672698473cf06b",
+        "expectedRanges": [
+            {
+                "start": 30,
+                "end": 30
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "0ed47cacc1d5a25f9fd189e39573e6152931e560",
+        "url": "https://github.com/JetBrains/kotlin/commit/0ed47cacc1d5a25f9fd189e39573e6152931e560"
+    },
+    "label": "POSITIVE",
+    "description": "KotlinElementTypeProviderImpl is publicly visible despite being an implementation-only type.",
+    "provenance": {
+        "workItemId": "commit-0ed47cacc1d5a25f"
+    },
+    "syntheticExampleId": "reflectively-loaded-public-element-type-provider"
+}

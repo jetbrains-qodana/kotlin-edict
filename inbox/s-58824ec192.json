@@ -1,0 +1,31 @@
+{
+    "id": "s-58824ec192",
+    "idempotencyKey": "pr-9641-9b89d77172ba5cb7|1|NEGATIVE|plugins/scripting/scripting-tests/testData/cli/arguments/scriptAsRegularSourceFile.out|9a79e8d3087bd971b313e7d3f0b41979e5c212fa|1:2",
+    "fileRevision": {
+        "path": "plugins/scripting/scripting-tests/testData/cli/arguments/scriptAsRegularSourceFile.out",
+        "revision": "9a79e8d3087bd971b313e7d3f0b41979e5c212fa",
+        "expectedRanges": [
+            {
+                "start": 1,
+                "end": 2
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9641,
+        "title": "demiurg906/k1-dependencies-removal-3-scripting",
+        "discussionMessages": [
+            "This should remain an error. You should probably rebase it on top of https://github.com/JetBrains/kotlin/pull/8359",
+            "Rebase fixed the issue."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/scripting/scripting-tests/testData/cli/arguments/scriptAsRegularSourceFile.out\n+++ b/plugins/scripting/scripting-tests/testData/cli/arguments/scriptAsRegularSourceFile.out\n@@ -1,1 +1,2 @@\n-OK\n+error: no source files\n+COMPILATION_ERROR\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9641#discussion_r4516037940"
+    },
+    "label": "NEGATIVE",
+    "description": "The test expectation preserves the no-source-files compilation error for a script passed as a regular source file.",
+    "provenance": {
+        "workItemId": "pr-9641-9b89d77172ba5cb7",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

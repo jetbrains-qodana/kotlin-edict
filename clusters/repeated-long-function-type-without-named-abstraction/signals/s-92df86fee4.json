@@ -1,0 +1,32 @@
+{
+    "id": "s-92df86fee4",
+    "idempotencyKey": "pr-9073-a4a87496eb816205|3|NEGATIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034|347:359",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034",
+        "expectedRanges": [
+            {
+                "start": 347,
+                "end": 359
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "IMO, long nullable function type require an fun interface or a type alias.",
+            "Also, since it has only a single non-test impl, we might call the function straight without the callback.\nOr at least, I'd refer to it in a kdoc, because the first thing I want to do when reviewing is going to implementation.",
+            "Added fun interface and called the function directly."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -235,4 +324,59 @@\n+            val javaClass = classifierAdapterFor(resolvedClassId, c = resolutionContext)\n+            if (javaClass != null) {\n+                return findMember(javaClass, reference.memberName, mutableSetOf())\n+                    ?: MemberResolutionResult.Unresolved(reference)\n+            }\n+        }\n+        // No class adapter. If `resolvedClassId` is null, the qualifier is not a class java-direct\n+        // resolves (a JVM facade, or a class FIR serves as a builtin). Otherwise the session has no\n+        // symbol provider, which happens only in unit tests with the custom resolver hook.\n+        resolveExternalReference(reference.qualifier, resolvedClassId, reference.memberName)?.let { return it }\n \n-        return resolveExternalReference?.invoke(className, resolvedClassId, fieldName)\n+        // A Kotlin file facade is a JVM class, but it does not have a class symbol of its own.\n+        // If a single-type import supplied the qualifier, use its fully qualified name for facade lookup.\n+        if (nameParts.size == 2) {\n+            val importedClassName = getSimpleImport(nameParts.first(), c = resolutionContext)\n+            if (importedClassName != null) {\n+                resolveExternalReference(importedClassName.asString(), null, reference.memberName)?.let { return it }\n+            }\n+        }\n+        return MemberResolutionResult.Unresolved(reference)\n+    }\n+\n+    private fun resolveExternalReference(classQualifier: String, qualifierClassId: ClassId?, fieldName: String): MemberResolutionResult? {\n+        val resolver = customExternalConstantResolver\n+        return if (resolver != null) {\n+            resolver.resolve(classQualifier, qualifierClassId, fieldName)?.let(MemberResolutionResult::Constant)\n+        } else {\n+            resolutionContext.fileContext.session.resolveExternalFieldValue(\n+                classQualifier,\n+                qualifierClassId,\n+                fieldName,\n+                resolutionContext.packageFqName,\n+            )\n+        }\n     }\n \n+    /**\n+     * Resolves a bare name through lexical scopes, single-static imports, then static star\n+     * imports. A missing member in one scope is `null` so lookup can continue; `Unresolved` is the\n+     * final result when no scope supplies a member, optionally retaining an explicit import for\n+     * annotation-argument fallback.\n+     */\n+    private fun resolveSimpleName(name: String): MemberResolutionResult {\n+        val visited = mutableSetOf<ClassId>()\n+        var currentClass: JavaClass? = containingClass\n+        while (currentClass != null) {\n+            findMember(currentClass, name, visited)?.let { return it }\n+            currentClass = currentClass.outerClass\n+        }\n+\n+        var unresolvedImport: StaticMemberReference? = null\n+        resolveSingleStaticImport(name, resolutionContext)?.let { imported ->\n+            val javaClass = imported.qualifierClassId?.let { classifierAdapterFor(it, c = resolutionContext) }\n+            if (javaClass != null) {\n+                findMember(javaClass, imported.memberName, mutableSetOf())?.let { return it }\n+            } else {\n+                resolveExternalReference(imported.qualifier, imported.qualifierClassId, imported.memberName)?.let { return it }\n+            }\n+            unresolvedImport = imported\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4350479328"
+    },
+    "label": "NEGATIVE",
+    "description": "Production external constant resolution calls the session directly while the optional resolver remains only as an explicit test override.",
+    "provenance": {
+        "workItemId": "pr-9073-a4a87496eb816205",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

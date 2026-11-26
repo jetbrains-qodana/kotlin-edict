@@ -1,0 +1,32 @@
+{
+    "id": "s-55706aae8d",
+    "idempotencyKey": "pr-9173-38f814755e5480be|0|POSITIVE|compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/pipeline/JKlibInlineFunctionSymbolResolver.kt|03cb5a509caa53c5ca43f7ddabadb25d550e77e6|87:88",
+    "fileRevision": {
+        "path": "compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/pipeline/JKlibInlineFunctionSymbolResolver.kt",
+        "revision": "03cb5a509caa53c5ca43f7ddabadb25d550e77e6",
+        "expectedRanges": [
+            {
+                "start": 87,
+                "end": 88
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9173,
+        "title": "[JKlib] Hand the FIR2IR output to the consumer instead of round-tripping it through a KLIB",
+        "discussionMessages": [
+            "Probably a non issue for this cl, but this would fail if @ JvmName() was ever used in an accessor function\n\nThis might be better\n```\nif (signature is IdSignature.AccessorSignature) {\n    val property = findProperty(signature.propertySignature)?.owner ?: return null\n    return listOfNotNull(property.getter, property.setter).matching(signature)?.symbol\n}\n```",
+            "`@JvmName` doesn't affect this: the accessor part of the signature is built from the accessor's IR name, and FIR2IR always names accessors `<get-x>/<set-x>`. `@JvmName` only changes the JVM method name. I added a test with `@JvmName` on the getter and setter of a top-level and a member property (`crossModuleJvmNameAccessors.kt`). \n\nThat being said, matching on the signature is more consistent with the rest of the resolver and doesn't rely on the naming convention, so I've switched to your version."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/pipeline/JKlibInlineFunctionSymbolResolver.kt\n+++ b/compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/pipeline/JKlibInlineFunctionSymbolResolver.kt\n@@ -84,8 +84,7 @@\n     private fun findFunction(signature: IdSignature): IrSymbol? {\n         if (signature is IdSignature.AccessorSignature) {\n             val property = findProperty(signature.propertySignature)?.owner ?: return null\n-            val isGetter = signature.accessorSignature.shortName.startsWith(GETTER_PREFIX)\n-            return (if (isGetter) property.getter else property.setter)?.symbol\n+            return listOfNotNull(property.getter, property.setter).matching(signature)?.symbol\n         }\n         val common = signature.asPublic() ?: return null\n         val enclosingClass = enclosingClassOf(common)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9173#discussion_r4408464960"
+    },
+    "label": "POSITIVE",
+    "description": "Accessor resolution infers getter versus setter from a name prefix instead of matching the requested signature.",
+    "provenance": {
+        "workItemId": "pr-9173-38f814755e5480be",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    },
+    "syntheticExampleId": "accessor-resolution-by-name-prefix-positive"
+}

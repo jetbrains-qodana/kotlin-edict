@@ -1,0 +1,31 @@
+{
+    "id": "s-b4e6a2e951",
+    "idempotencyKey": "pr-9727-bf3f5665af244f2f|0|POSITIVE|compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/extensions/impl/PluginTypeResolverFactory.kt|2f33eeb4dc7c4d3e3f8d9919923c5ac78caa8e91|14:14",
+    "fileRevision": {
+        "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/extensions/impl/PluginTypeResolverFactory.kt",
+        "revision": "2f33eeb4dc7c4d3e3f8d9919923c5ac78caa8e91",
+        "expectedRanges": [
+            {
+                "start": 14,
+                "end": 14
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9727,
+        "title": "[Plugins] Introduce PluginTypeResolver to declaration generation",
+        "discussionMessages": [
+            "Whoops, need to create a ticket for this. I want to move a lot of `.impl` packaged stuff from `:semantics.api` into `:resolve` so it's outside the plugin API."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/extensions/impl/PluginTypeResolverFactory.kt\n+++ b/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/extensions/impl/PluginTypeResolverFactory.kt\n@@ -11,7 +11,7 @@\n import org.jetbrains.kotlin.fir.extensions.PluginTypeResolver\n import org.jetbrains.kotlin.fir.symbols.impl.FirClassSymbol\n \n-// TODO(KT-?): collapse abstraction when semantics and resolve modules are reorganized.\n+// TODO(KT-91604): collapse abstraction when semantics and resolve modules are reorganized.\n @FirExtensionApiInternals\n abstract class PluginTypeResolverFactory : FirSessionComponent {\n     abstract fun getTypeResolver(klass: FirClassSymbol<*>): PluginTypeResolver?\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9727#discussion_r4556035923"
+    },
+    "label": "POSITIVE",
+    "description": "The TODO used a placeholder issue identifier instead of a concrete tracking ticket.",
+    "provenance": {
+        "workItemId": "pr-9727-bf3f5665af244f2f",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    },
+    "syntheticExampleId": "todo-placeholder-issue-id"
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-073d67c623",
+    "idempotencyKey": "pr-9690-2672de9771659fca|0|POSITIVE|repo/gradle-build-conventions/test-federation-convention/src/main/kotlin/org/jetbrains/kotlin/test/federation/TestFederationPlanHtmlRenderer.kt|4b5375c84c0b79cc74b2e343fde17b9044c036f7|18:18",
+    "fileRevision": {
+        "path": "repo/gradle-build-conventions/test-federation-convention/src/main/kotlin/org/jetbrains/kotlin/test/federation/TestFederationPlanHtmlRenderer.kt",
+        "revision": "4b5375c84c0b79cc74b2e343fde17b9044c036f7",
+        "expectedRanges": [
+            {
+                "start": 18,
+                "end": 18
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9690,
+        "title": "Make HTML test federation plan more beautiful",
+        "discussionMessages": [
+            "`.js.js`? ",
+            "Fixed"
+        ],
+        "diffPositiveToNegative": "--- a/repo/gradle-build-conventions/test-federation-convention/src/main/kotlin/org/jetbrains/kotlin/test/federation/TestFederationPlanHtmlRenderer.kt\n+++ b/repo/gradle-build-conventions/test-federation-convention/src/main/kotlin/org/jetbrains/kotlin/test/federation/TestFederationPlanHtmlRenderer.kt\n@@ -15,7 +15,8 @@\n ) {\n     companion object {\n         private const val STYLE_CSS_FILE = \".test-federation.style.css\"\n-        private const val DARK_THEME_JS_FILE = \".test-federation.dark-theme.js.js\"\n+        private const val THEME_SWITCHER_JS_FILE = \".test-federation.theme-switcher.js\"\n+        private const val CHIP_FOLDING_JS_FILE = \".test-federation.chip-folding.js\"\n         private const val FILTERING_SVG_FILE = \".test-federation.filtering-hierarchy.svg\"\n     }\n \n@@ -26,14 +27,33 @@\n                 meta(charset = \"utf-8\")\n                 title(\"Test Federation\")\n                 link(rel = \"stylesheet\", href = STYLE_CSS_FILE)\n-                script(src = DARK_THEME_JS_FILE) {}\n+                script(src = THEME_SWITCHER_JS_FILE) {}\n+                script(src = CHIP_FOLDING_JS_FILE) {}\n             }\n             body {\n+                renderThemeSwitcher()\n                 renderPlan()\n                 renderSubsetsExplanation()\n                 renderPrefixesExplanation()\n             }\n         }\n+\n+    private fun BODY.renderThemeSwitcher() {\n+        div(\"theme-switcher\") {\n+            button(classes = \"theme-option\") {\n+                attributes[\"theme\"] = \"auto\"\n+                +\"Sync with OS\"\n+            }\n+            button(classes = \"theme-option\") {\n+                attributes[\"theme\"] = \"light\"\n+                +\"Light\"\n+            }\n+            button(classes = \"theme-option\") {\n+                attributes[\"theme\"] = \"dark\"\n+                +\"Dark\"\n+            }\n+        }\n+    }\n \n     private fun BODY.renderPlan() {\n         h2 { +\"Execution plan\" }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9690#discussion_r4535706944"
+    },
+    "label": "POSITIVE",
+    "description": "The dark-theme script asset name mistakenly ends with a duplicated .js suffix.",
+    "provenance": {
+        "workItemId": "pr-9690-2672de9771659fca",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

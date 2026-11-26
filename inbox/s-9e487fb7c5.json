@@ -1,0 +1,32 @@
+{
+    "id": "s-9e487fb7c5",
+    "idempotencyKey": "pr-9045-b32ffb6018cb7f08|0|POSITIVE|compiler/build-tools/kotlin-build-tools-compat/build.gradle.kts|ac258a833c7cfa54a738a2be980ff7ea25326d76|8:8",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-compat/build.gradle.kts",
+        "revision": "ac258a833c7cfa54a738a2be980ff7ea25326d76",
+        "expectedRanges": [
+            {
+                "start": 8,
+                "end": 8
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "What about compiling it against a stable version? Would it make any difference?",
+            "I don't think we changed the API between beta1 and stable, but once stable is out then yes we should simply replace this with stable",
+            "I suggest creating a task so that you don't forget."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-compat/build.gradle.kts\n+++ b/compiler/build-tools/kotlin-build-tools-compat/build.gradle.kts\n@@ -5,7 +5,7 @@\n }\n \n dependencies {\n-    compileOnly(\"org.jetbrains.kotlin:kotlin-build-tools-api:2.5.0-Beta1\")\n+    compileOnly(\"org.jetbrains.kotlin:kotlin-build-tools-api:2.5.0-Beta1\") // KT-90734 [BTA] Update compat BTA API version to 2.5.0 stable\n     compileOnly(libs.kotlin.compiler.before.bta.v2)\n     implementation(project(\":kotlin-tooling-core\")) // to reuse `KotlinToolingVersion`\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375090068"
+    },
+    "label": "POSITIVE",
+    "description": "The prerelease BTA API dependency has no tracking reference for upgrading to the stable release.",
+    "provenance": {
+        "workItemId": "pr-9045-b32ffb6018cb7f08",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

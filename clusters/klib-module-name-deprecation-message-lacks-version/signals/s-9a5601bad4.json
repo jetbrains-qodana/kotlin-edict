@@ -1,0 +1,30 @@
+{
+    "id": "s-9a5601bad4",
+    "idempotencyKey": "pr-7989-7a31f2cd6f6ee1d2|1|NEGATIVE|libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt|f8ab3be9c9782817f587173c4a3eac17d2f9a8c3|219:219",
+    "fileRevision": {
+        "path": "libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt",
+        "revision": "f8ab3be9c9782817f587173c4a3eac17d2f9a8c3",
+        "expectedRanges": [
+            {
+                "start": 219,
+                "end": 219
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 7989,
+        "title": "[Klib] Deprecate reading `KlibModuleMetadata.name`",
+        "discussionMessages": [
+            "```\r\nerror(\"The module name is required to write the metadata header in MV < 2.6.0 (see https://youtrack.jetbrains.com/issue/KT-87197)\")\r\n```"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt\n+++ b/libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt\n@@ -214,7 +216,7 @@\n         }\n \n         @Suppress(\"DEPRECATION\") // The name keeps being written to the header until it is dropped (KT-87197).\n-        val moduleName = name ?: error(\"The module name is required to write the metadata header (KT-87197)\")\n+        val moduleName = name ?: error(\"The module name is required to write the metadata header in MV < 2.6.0 (see https://youtrack.jetbrains.com/issue/KT-87197)\")\n         return SerializedKlibMetadata(\n             KlibMetadataProtoBuf.Header.newBuilder().also { proto ->\n                 proto.moduleName = wrapModuleName(moduleName)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/7989#discussion_r4388265986"
+    },
+    "label": "NEGATIVE",
+    "description": "The write failure states that a module name is required for metadata versions before 2.6.0 and links the tracking issue.",
+    "provenance": {
+        "workItemId": "pr-7989-7a31f2cd6f6ee1d2",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-fd4d841286",
+    "idempotencyKey": "pr-9677-92687e0f17e10d8f|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/compilationAssertions.kt|1ea68f678d2c512f27782fc4cca623a700f53f00|155:155",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/compilationAssertions.kt",
+        "revision": "1ea68f678d2c512f27782fc4cca623a700f53f00",
+        "expectedRanges": [
+            {
+                "start": 155,
+                "end": 155
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9677,
+        "title": "[Gradle] Avoid `DEBUG` logs in incremental integration tests",
+        "discussionMessages": [
+            "/final",
+            "nit: any reason to prefer `assert` to `assertTrue`?",
+            "Good question. I think the agent tried to copy the existing `assertOutputContains()` functions, with use `assert()` under the hood. I'll update it."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/compilationAssertions.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/compilationAssertions.kt\n@@ -11,6 +11,8 @@\n import java.io.File\n import java.nio.file.Path\n import java.nio.file.Paths\n+import kotlin.test.assertContains\n+import kotlin.test.assertTrue\n import kotlin.test.asserter\n \n private val kotlinSrcRegex by lazy { Regex(\"\\\\[KOTLIN] (v: )?compile iteration: ([^\\\\r\\\\n]*)\") }\n@@ -52,7 +54,7 @@\n fun assertCompiledKotlinSources(\n     expectedSources: Iterable<Path>,\n     output: String,\n-    errorMessageSuffix: String = \"\"\n+    errorMessageSuffix: String = \"\",\n ) {\n     val actualSources = extractCompiledKotlinFiles(output)\n     assertSameFiles(expectedSources, actualSources, \"Compiled Kotlin files differ${errorMessageSuffix}:\\n\")\n@@ -66,7 +68,7 @@\n fun GradleProject.assertCompiledJavaSources(\n     expectedSources: Iterable<Path>,\n     output: String,\n-    errorMessageSuffix: String = \"\"\n+    errorMessageSuffix: String = \"\",\n ) {\n     val actualSources = extractCompiledJavaFiles(projectPath.toRealPath().toFile(), output)\n     assertSameFiles(expectedSources, actualSources, \"Compiled Java files differ${errorMessageSuffix}:\\n\")\n@@ -152,12 +154,9 @@\n \n private fun BuildResult.assertKotlinBuildReportOutcome(expected: String, vararg unexpected: String) {\n     val report = kotlinBuildReport()\n-    assert(expected in report) { \"Report doesn't contain '$expected':\\n$report\" }\n-\n-    // Also check that the other cases didn't happen\n-    unexpected.forEach {\n-        assert(it !in report) { \"Report unexpectedly contains '$it':\\n$report\" }\n-    }\n+    assertContains(report, expected)\n+    val unexpectedFound = unexpected.filter { it in report }\n+    assertTrue(unexpectedFound.isEmpty(), \"Report unexpectedly contains $unexpectedFound:\\n$report\")\n }\n \n // Each of the following messages should uniquely correspond to a case in `IncrementalCompilerRunner.ICResult`\n@@ -210,7 +209,7 @@\n  */\n fun BuildResult.assertCompiledKotlinSourcesHandleKapt(\n     sources: List<Path>,\n-    taskPath: String = \"\"\n+    taskPath: String = \"\",\n ) {\n     assertCompiledKotlinSources(\n         sources,\n@@ -231,7 +230,7 @@\n  */\n fun BuildResult.assertCompiledKotlinTestSourcesAreHandledByKapt(\n     sources: List<Path>,\n-    taskPath: String = \"\"\n+    taskPath: String = \"\",\n ) {\n     assertCompiledKotlinSources(\n         sources,\n@@ -266,7 +265,7 @@\n  * Note: the build must run with [BuildOptions.buildReport] containing `BuildReportType.FILE`.\n  */\n fun BuildResult.assertKotlinCompilationStepsInBuildReport(\n-    vararg sourcesPerStep: Iterable<Path>\n+    vararg sourcesPerStep: Iterable<Path>,\n ) {\n     val actualSourcesPerStep = extractKotlinBuildReportCompileIterations(kotlinBuildReport())\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9677#discussion_r4523142974"
+    },
+    "label": "POSITIVE",
+    "description": "The expected report entry is checked with a generic assertion instead of a dedicated containment assertion.",
+    "provenance": {
+        "workItemId": "pr-9677-92687e0f17e10d8f",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

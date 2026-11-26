@@ -1,0 +1,33 @@
+{
+    "id": "s-8673924f15",
+    "idempotencyKey": "pr-9399-22782ee1059f1740|0|POSITIVE|compiler/syntax.common/common/src/org/jetbrains/kotlin/KDocNodeTypeId.kt|e4e2a6d495a7329edf91bd9cb419e6c09430624f|6:6",
+    "fileRevision": {
+        "path": "compiler/syntax.common/common/src/org/jetbrains/kotlin/KDocNodeTypeId.kt",
+        "revision": "e4e2a6d495a7329edf91bd9cb419e6c09430624f",
+        "expectedRanges": [
+            {
+                "start": 6,
+                "end": 6
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9399,
+        "title": "[Parser, PSI, Raw FIR] Introduce the `core:language.syntax` module with platform-independent syntax IDs",
+        "discussionMessages": [
+            "Use more specific package for these files, like `org.jetbrains.kotlin.syntax`.",
+            "The idea was to minimize futher diffs in multiple files since the identifiers will be used in multiple sites and when they under `org.jetbrains.kotlin` (the same for `KtNodeTypes`) they don't require adding package importing.\r\n\r\nI'll change since you are requesting.",
+            "Changed to `org.jetbrains.kotlin.syntax` in a `!fixup` commit."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/syntax.common/common/src/org/jetbrains/kotlin/KDocNodeTypeId.kt\n+++ /dev/null\n@@ -1,12 +0,0 @@\n-/*\n- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.\n- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n- */\n-\n-package org.jetbrains.kotlin\n-\n-object KDocNodeTypeId {\n-    const val KDOC_SECTION: Int = KDocTokenId.CODE_SPAN_TEXT + 1\n-    const val KDOC_TAG: Int = KDOC_SECTION + 1\n-    const val KDOC_NAME: Int = KDOC_TAG + 1\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9399#discussion_r4456345610"
+    },
+    "label": "POSITIVE",
+    "description": "The KDoc syntax ID declarations use the overly general org.jetbrains.kotlin package instead of a syntax-specific package.",
+    "provenance": {
+        "workItemId": "pr-9399-22782ee1059f1740",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    },
+    "syntheticExampleId": "kdoc-node-type-id-general-package"
+}

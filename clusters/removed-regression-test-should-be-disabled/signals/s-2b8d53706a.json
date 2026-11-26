@@ -1,0 +1,32 @@
+{
+    "id": "s-2b8d53706a",
+    "idempotencyKey": "pr-8818-2b3dc3887ce9546b|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/SharedNpmSubprojectTest.kt|1745daf54ea86c283dc94111570e276fc775a306|258:259",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/SharedNpmSubprojectTest.kt",
+        "revision": "1745daf54ea86c283dc94111570e276fc775a306",
+        "expectedRanges": [
+            {
+                "start": 258,
+                "end": 259
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "Can this test be re-added?\n\nI thought the plan was to keep the filtering so compile wasn't triggered?\nhttps://github.com/JetBrains/kotlin/pull/8818#discussion_r4482587718\n\nIf you want to change that, no problem, but please keep the test and mark it as `@Disabled(\"will be fixed by KT-...\")`",
+            "Given [this comment](https://github.com/JetBrains/kotlin/pull/8818#discussion_r4524102160), we decided to do the opposite. It is good idea to keep this test back and mark with planned fixing ticket.",
+            "I re-added the test as `@Disabled(\"will be fixed by KT-91337\")`."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/SharedNpmSubprojectTest.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/SharedNpmSubprojectTest.kt\n@@ -227,6 +255,23 @@\n     }\n \n     @Test\n+    @Disabled(\"will be fixed by KT-91337\")\n+    fun `collecting the npm dependencies of a test compilation does not compile main`() {\n+        val project = buildProjectWithMPP {\n+            kotlin { js { nodejs() } }\n+        }\n+        project.evaluate()\n+\n+        val mainCompileTask = project.jsTarget().compilations.getByName(\"main\").compileKotlinTaskName\n+        val reportBuildDependencies = project.npmDependencies(\"jsTestNpmDependenciesReport\").dependencyReports\n+            .buildDependencies.getDependencies(null).map { it.name }\n+        assertTrue(\n+            mainCompileTask !in reportBuildDependencies,\n+            \"jsTestNpmDependenciesReport must not depend on $mainCompileTask: $reportBuildDependencies\",\n+        )\n+    }\n+\n+    @Test\n     fun `the npm dependency report of a dependency project is an input of the dependent one`() {\n         val root = buildProject(projectBuilder = { withName(\"root\") })\n         val lib = buildProjectWithMPP(projectBuilder = { withParent(root).withName(\"lib\") }) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4517323287"
+    },
+    "label": "NEGATIVE",
+    "description": "The regression test for avoiding main compilation is retained but disabled pending KT-91337.",
+    "provenance": {
+        "workItemId": "pr-8818-2b3dc3887ce9546b",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

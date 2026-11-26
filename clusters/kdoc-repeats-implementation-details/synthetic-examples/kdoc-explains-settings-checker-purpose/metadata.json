@@ -1,0 +1,6 @@
+{
+    "id": "kdoc-explains-settings-checker-purpose",
+    "fileName": "LanguageVersionSettingsChecker.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

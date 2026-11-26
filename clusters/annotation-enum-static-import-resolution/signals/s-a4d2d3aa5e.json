@@ -1,0 +1,25 @@
+{
+    "id": "s-a4d2d3aa5e",
+    "idempotencyKey": "annotation-enum-static-import-resolution|commit-d76925afa91ac5b|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt|c09188125b6095360a93af481ed3a2d3a46d7917|234:238",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt",
+        "revision": "c09188125b6095360a93af481ed3a2d3a46d7917",
+        "expectedRanges": [
+            {
+                "start": 234,
+                "end": 238
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "d76925afa91ac5bfb5f961efaa7e7516bf2bebcb",
+        "url": "https://github.com/JetBrains/kotlin/commit/d76925afa91ac5bfb5f961efaa7e7516bf2bebcb"
+    },
+    "label": "POSITIVE",
+    "description": "Dotted enum qualifiers from qualified or static-imported annotation values were forced into top-level ClassIds instead of being resolved as nested classes.",
+    "provenance": {
+        "workItemId": "commit-d76925afa91ac5b"
+    },
+    "syntheticExampleId": "nested-enum-static-import-forced-top-level"
+}

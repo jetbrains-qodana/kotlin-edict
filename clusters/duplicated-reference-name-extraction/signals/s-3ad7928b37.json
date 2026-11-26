@@ -1,0 +1,31 @@
+{
+    "id": "s-3ad7928b37",
+    "idempotencyKey": "pr-9073-e643d37c49988b4c|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|d76196bd3939c02ee581c650804aa16e4f8f04e3|50:70",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "d76196bd3939c02ee581c650804aa16e4f8f04e3",
+        "expectedRanges": [
+            {
+                "start": 50,
+                "end": 70
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "WDYT of unification with `extractReferenceNameParts`?\nIt mostly does the same thing.",
+            "Unified with a flag passing. It may be too \"wordy\" for the case, but I hope it is clear enough."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -49,24 +62,28 @@\n+}\n+\n-/** Extracts the identifier components of a simple or qualified reference expression. */\n-internal fun LightSyntaxTree.referenceNameParts(node: LightNode): List<String>? {\n+/** Extracts identifier components of a [syntax] reference; `null` if it is not a name. */\n+private fun LightSyntaxTree.collectReferenceNameParts(node: LightNode, syntax: ReferenceSyntax): List<String>? {\n     val parts = mutableListOf<String>()\n \n     fun collect(current: LightNode): Boolean {\n         for (child in getChildren(current)) {\n-            val type = getType(child)\n-            when {\n-                type == JavaSyntaxTokenType.IDENTIFIER -> parts += getText(child).toString()\n-                type == JavaSyntaxTokenType.DOT ||\n-                        type == JavaSyntaxElementType.REFERENCE_PARAMETER_LIST ||\n-                        type == SyntaxTokenTypes.WHITE_SPACE ||\n-                        type in JavaSyntaxDefinition.comments -> Unit\n-                type == JavaSyntaxElementType.REFERENCE_EXPRESSION ||\n-                        type == JavaSyntaxElementType.JAVA_CODE_REFERENCE -> if (!collect(child)) return false\n-                else -> return false\n+            when (getType(child)) {\n+                JavaSyntaxTokenType.IDENTIFIER -> parts += getText(child).toString()\n+                JavaSyntaxElementType.JAVA_CODE_REFERENCE -> if (!collect(child)) return false\n+                JavaSyntaxElementType.REFERENCE_EXPRESSION -> if (syntax == EXPRESSION && !collect(child)) return false\n+\n+                JavaSyntaxTokenType.DOT,\n+                JavaSyntaxElementType.REFERENCE_PARAMETER_LIST,\n+                SyntaxTokenTypes.WHITE_SPACE,\n+                in JavaSyntaxDefinition.comments\n+                    -> Unit\n+\n+                else -> if (syntax == EXPRESSION) return false\n             }\n         }\n         return true\n     }\n \n-    return parts.takeIf { collect(node) && it.isNotEmpty() }\n+    return parts.takeIf { collect(node) }\n }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4427344779"
+    },
+    "label": "POSITIVE",
+    "description": "Reference-expression name extraction is implemented separately instead of sharing parsing with type references.",
+    "provenance": {
+        "workItemId": "pr-9073-e643d37c49988b4c",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

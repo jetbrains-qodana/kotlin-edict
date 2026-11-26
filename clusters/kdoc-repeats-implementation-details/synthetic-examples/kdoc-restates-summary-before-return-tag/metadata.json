@@ -1,0 +1,11 @@
+{
+    "id": "kdoc-restates-summary-before-return-tag",
+    "fileName": "SortedNames.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 2
+        }
+    ]
+}

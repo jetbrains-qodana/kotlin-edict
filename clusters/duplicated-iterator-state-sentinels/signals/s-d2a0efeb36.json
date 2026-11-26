@@ -1,0 +1,31 @@
+{
+    "id": "s-d2a0efeb36",
+    "idempotencyKey": "pr-8662-25cba19b63c5db8e|1|NEGATIVE|libraries/stdlib/src/kotlin/collections/Sequences.kt|bf057efe8847d1c6e14939f55b296fe134f0711f|288:288",
+    "fileRevision": {
+        "path": "libraries/stdlib/src/kotlin/collections/Sequences.kt",
+        "revision": "bf057efe8847d1c6e14939f55b296fe134f0711f",
+        "expectedRanges": [
+            {
+                "start": 288,
+                "end": 288
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8662,
+        "title": "[stdlib] KT-89925 Optimize Sequence.filterIndexed to eliminate IndexedValue allocations",
+        "discussionMessages": [
+            "@HamidRezaLS, sorry for the long review. It requires a few minor changes, but otherwise it is all good.",
+            "Please reuse the `FlatteningSequence.State`. You can just extract it from `FlatteningSequence`."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/stdlib/src/kotlin/collections/Sequences.kt\n+++ b/libraries/stdlib/src/kotlin/collections/Sequences.kt\n@@ -274,38 +274,36 @@\n }\n \n /**\n- * A sequence that returns the values from the underlying [sequence] that either match or do not match\n- * the specified [predicate], where the predicate function takes the index of the value in the underlying\n- * sequence along with the value itself.\n+ * A sequence that returns the values from the underlying [sequence] that match the specified [predicate],\n+ * where the predicate function takes the index of the value in the underlying sequence along with the value itself.\n  */\n internal class FilteringIndexedSequence<T>(\n     private val sequence: Sequence<T>,\n-    private val sendWhen: Boolean = true,\n     private val predicate: (index: Int, T) -> Boolean\n ) : Sequence<T> {\n \n     override fun iterator(): Iterator<T> = object : Iterator<T> {\n-        val iterator = sequence.iterator()\n-        var index = 0\n-        var nextState: Int = -1 // -1 for unknown, 0 for done, 1 for continue\n-        var nextItem: T? = null\n+        private val iterator = sequence.iterator()\n+        private var index = 0\n+        private var nextState: Int = SequenceIteratorState.UNDEFINED\n+        private var nextItem: T? = null\n \n         private fun calcNext() {\n             while (iterator.hasNext()) {\n                 val item = iterator.next()\n-                if (predicate(checkIndexOverflow(index++), item) == sendWhen) {\n+                if (predicate(checkIndexOverflow(index++), item)) {\n                     nextItem = item\n-                    nextState = 1\n+                    nextState = SequenceIteratorState.READY\n                     return\n                 }\n             }\n-            nextState = 0\n+            nextState = SequenceIteratorState.DONE\n         }\n \n         override fun next(): T {\n-            if (nextState == -1)\n+            if (nextState == SequenceIteratorState.UNDEFINED)\n                 calcNext()\n-            if (nextState == 0)\n+            if (nextState == SequenceIteratorState.DONE)\n                 throw NoSuchElementException()\n             val result = nextItem\n             nextItem = null\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8662#discussion_r4542244351"
+    },
+    "label": "NEGATIVE",
+    "description": "The indexed filtering iterator reuses the extracted sequence iterator state constants.",
+    "provenance": {
+        "workItemId": "pr-8662-25cba19b63c5db8e",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

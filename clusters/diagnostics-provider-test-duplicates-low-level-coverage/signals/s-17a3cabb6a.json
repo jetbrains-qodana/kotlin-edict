@@ -1,0 +1,31 @@
+{
+    "id": "s-17a3cabb6a",
+    "idempotencyKey": "pr-9693-310d71ef3a8eb4d2|0|POSITIVE|analysis/analysis-api/testData/components/diagnosticsProvider/diagnostics/companionBlockDelegatedProperty.kt|c610bbeb7ccf0c24d7c0dbaabbd60f8b4d4792d2|1:21",
+    "fileRevision": {
+        "path": "analysis/analysis-api/testData/components/diagnosticsProvider/diagnostics/companionBlockDelegatedProperty.kt",
+        "revision": "c610bbeb7ccf0c24d7c0dbaabbd60f8b4d4792d2",
+        "expectedRanges": [
+            {
+                "start": 1,
+                "end": 21
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9693,
+        "title": "KT-91441 [LL] Build lazy bodies of companion block members as static",
+        "discussionMessages": [
+            "Is there a reason to have `diagnosticsProvider` tests for this feature, considering everything is covered by LL tests already?",
+            "Removed 4d53e905db9c39c3f65de84909ddd0a2e4af6f2c"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api/testData/components/diagnosticsProvider/diagnostics/companionBlockDelegatedProperty.kt\n+++ /dev/null\n@@ -1,21 +0,0 @@\n-// LANGUAGE: +CompanionBlocks +CompanionExtensions\n-import kotlin.reflect.KProperty\n-\n-class StaticOnlyDelegate {\n-    operator fun getValue(thisRef: Nothing?, property: KProperty<*>): Int = 1\n-    operator fun setValue(thisRef: Nothing?, property: KProperty<*>, value: Int) {}\n-}\n-\n-class StaticOnlyDelegateProvider {\n-    operator fun provideDelegate(thisRef: Nothing?, property: KProperty<*>): StaticOnlyDelegate = StaticOnlyDelegate()\n-}\n-\n-class Owner {\n-    companion {\n-        val delegatedProperty: Int by StaticOnlyDelegate()\n-        var mutableDelegatedProperty: Int by StaticOnlyDelegate()\n-        val providedDelegateProperty: Int by StaticOnlyDelegateProvider()\n-    }\n-}\n-\n-fun use(): Int = Owner.delegatedProperty\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9693#discussion_r4524671646"
+    },
+    "label": "POSITIVE",
+    "description": "A diagnostics-provider test duplicates coverage already supplied by low-level tests.",
+    "provenance": {
+        "workItemId": "pr-9693-310d71ef3a8eb4d2",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

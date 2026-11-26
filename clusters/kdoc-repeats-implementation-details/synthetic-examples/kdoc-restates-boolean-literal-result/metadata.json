@@ -1,0 +1,11 @@
+{
+    "id": "kdoc-restates-boolean-literal-result",
+    "fileName": "BooleanResult.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ]
+}

@@ -1,0 +1,36 @@
+{
+    "id": "s-244efeaa8a",
+    "idempotencyKey": "pr-9333-1b0d1ed3a4d4a408|1|NEGATIVE|analysis/low-level-api-fir/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/AbstractContextCollectorTest.kt|6069696aca55876b6a44324918f13248b4213d7a|46:61,78:79",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/AbstractContextCollectorTest.kt",
+        "revision": "6069696aca55876b6a44324918f13248b4213d7a",
+        "expectedRanges": [
+            {
+                "start": 46,
+                "end": 61
+            },
+            {
+                "start": 78,
+                "end": 79
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9333,
+        "title": "KT-90840 Analysis API FIR: Flaky ContextCollector and pre-resolve lazy resolve tests: FIR is collected between test steps",
+        "discussionMessages": [
+            "/final",
+            "Minor: both `resolutionFacade` and `originalFirFile` can be passed to the test now to avoid redundant calls",
+            "https://github.com/JetBrains/kotlin/pull/9333/commits/9ebbc3a6ab0d8906aa42680ae56c164aaa689e06"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/AbstractContextCollectorTest.kt\n+++ b/analysis/low-level-api-fir/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/AbstractContextCollectorTest.kt\n@@ -41,13 +43,22 @@\n         val resolutionFacade = mainModule.ktModule.getResolutionFacade(mainFile.project)\n         val originalFirFile = mainFile.getOrBuildFirFile(resolutionFacade)\n \n-        performTestByMainFile(mainFile, mainModule, testServices, testPrefixes = emptyList(), useBodyElement = false)\n-        performTestByMainFile(mainFile, mainModule, testServices, testPrefixes = listOf(\"body\"), useBodyElement = true)\n+        performTestByMainFile(\n+            mainFile, originalFirFile, resolutionFacade, testServices, testPrefixes = emptyList(), useBodyElement = false,\n+        )\n+        performTestByMainFile(\n+            mainFile, originalFirFile, resolutionFacade, testServices, testPrefixes = listOf(\"body\"), useBodyElement = true,\n+        )\n \n         val fakeFile = createFileCopy(mainFile)\n+        val fakeFirFile = fakeFile.getOrBuildFirFile(resolutionFacade)\n \n-        performTestByMainFile(fakeFile, mainModule, testServices, testPrefixes = listOf(\"copy\"), useBodyElement = false)\n-        performTestByMainFile(fakeFile, mainModule, testServices, testPrefixes = listOf(\"copy\", \"body.copy\"), useBodyElement = true)\n+        performTestByMainFile(\n+            fakeFile, fakeFirFile, resolutionFacade, testServices, testPrefixes = listOf(\"copy\"), useBodyElement = false,\n+        )\n+        performTestByMainFile(\n+            fakeFile, fakeFirFile, resolutionFacade, testServices, testPrefixes = listOf(\"copy\", \"body.copy\"), useBodyElement = true,\n+        )\n \n         check(mainFile.getOrBuildFirFile(resolutionFacade) === originalFirFile) { \"The original FIR file must not be rebuilt\" }\n     }\n@@ -64,13 +75,12 @@\n \n     private fun performTestByMainFile(\n         mainFile: KtFile,\n-        mainModule: KtTestModule,\n+        firFile: FirFile,\n+        resolutionFacade: LLResolutionFacade,\n         testServices: TestServices,\n         testPrefixes: List<String>,\n         useBodyElement: Boolean\n     ) {\n-        val resolutionFacade = mainModule.ktModule.getResolutionFacade(mainFile.project)\n-        val firFile = mainFile.getOrBuildFirFile(resolutionFacade)\n         val targetElement = testServices.expressionMarkerProvider\n             .getBottommostSelectedElementOfType(mainFile, KtElement::class)\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9333#discussion_r4404210176"
+    },
+    "label": "NEGATIVE",
+    "description": "The caller computes each resolution facade and FIR file once and passes them into repeated test passes.",
+    "provenance": {
+        "workItemId": "pr-9333-1b0d1ed3a4d4a408",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

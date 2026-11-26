@@ -1,0 +1,11 @@
+{
+    "id": "object-helper-default-omits-runtime-evaluation",
+    "fileName": "ObjectHelperDefault.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 11
+        }
+    ]
+}

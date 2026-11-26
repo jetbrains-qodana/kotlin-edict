@@ -1,0 +1,11 @@
+{
+    "id": "nondeprecated-parser-mode-suppression",
+    "fileName": "ParserModeSuppression.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 14,
+            "end": 14
+        }
+    ]
+}

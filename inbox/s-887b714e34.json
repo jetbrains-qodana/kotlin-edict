@@ -1,0 +1,30 @@
+{
+    "id": "s-887b714e34",
+    "idempotencyKey": "pr-9399-4241cd8a260a592f|0|POSITIVE|compiler/syntax.common/README.md|5db25b55e8244ec1355377681ee717a20d9cdffa|49:53",
+    "fileRevision": {
+        "path": "compiler/syntax.common/README.md",
+        "revision": "5db25b55e8244ec1355377681ee717a20d9cdffa",
+        "expectedRanges": [
+            {
+                "start": 49,
+                "end": 53
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9399,
+        "title": "[Parser, PSI, Raw FIR] Introduce the `core:language.syntax` module with platform-independent syntax IDs",
+        "discussionMessages": [
+            "Probably no more relevant considering today's discussion."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/syntax.common/README.md\n+++ /dev/null\n@@ -1,61 +0,0 @@\n-# Common syntax definitions for Kotlin frontends\n-\n-A lightweight Kotlin Multiplatform module (JVM and Wasm) with no IntelliJ platform dependencies. It holds the syntax-level\n-definitions shared by all three Kotlin syntax trees:\n-\n-* PSI (`compiler/psi`)\n-* LightTree (`PsiBuilder`-based light tree, `compiler/fir/raw-fir/light-tree2fir`)\n-* KMP (the multiplatform parser, `compiler/multiplatform-parsing`)\n-\n-The module is part of getting rid of the IntelliJ platform dependency in the compiler frontend.\n-\n-## Purpose\n-\n-### Syntax element identifiers\n-\n-The module holds the list of all syntax element identifiers, which are consistent across all three frontends:\n-\n-* `BasicElementTypeId`\n-* `KtTokenId`\n-* `KtNodeTypeId`\n-* `KDocTokenId`\n-* `KDocNodeTypeId`\n-* `NO_ID`\n-\n-An identifier has the same name as the element type it's assigned to (e.g., `KtTokenId.LBRACE` for `KtTokens.LBRACE`).\n-Always reference identifiers qualified with their object instead of importing them by name: an imported `LBRACE` would\n-clash with the element type of the same name.\n-\n-The element types of every frontend take their IDs from here:\n-\n-* PSI tokens (`org.jetbrains.kotlin.lexer.KtTokens`, `org.jetbrains.kotlin.kdoc.lexer.KDocTokens`) pass them to their\n-  constructors.\n-* KMP element types (`org.jetbrains.kotlin.kmp.lexer.KtTokens`, `org.jetbrains.kotlin.kmp.parser.KtNodeTypes`, ...) are\n-  registered with them.\n-\n-Syntax checkers, positioning strategies and other utilities should rely on these identifiers rather than on\n-frontend-specific element type classes (`IElementType` for PSI and LightTree, `SyntaxElementType` for KMP). This way the\n-same code works for any tree, and the dependency on the IntelliJ platform classes can be dropped.\n-\n-The identifiers are `const val`s. Java code (e.g., `psi-api`, `psi:parser`) gets their values inlined at compile time,\n-so such modules only need a `compileOnly` dependency on this module.\n-The identifiers also allow `when` expressions over node types to be compiled into fast table/lookup switches.\n-\n-### Common tree abstractions\n-\n-The module is also intended to hold common and abstract classes for syntax trees that don't depend on a specific\n-frontend, so that the light tree-based utilities and FIR can work with any tree:\n-\n-* `KtSourceElement` and related classes (`KtSourceElementKind`, `AbstractKtSourceElement`, ...)\n-* A platform-independent replacement for `LighterASTNode`, which exposes the node ID\n-  (`tokenId`) instead of an `IElementType`\n-* A platform-independent replacement for `FlyweightCapableTreeStructure`\n-* Small utilities needed by them (e.g., `Ref`)\n-\n-## Rules for identifiers\n-\n-* IDs are contiguous and start from `NO_ID` (`0`). The first ID of each object continues the last ID of the previous\n-  one (`BasicElementTypeId` → `KtTokenId` → `KtNodeTypeId` → `KDocTokenId` → `KDocNodeTypeId`). Remember to update the first constant of the next\n-  object after adding a new identifier.\n-* Every identifier must be unique.\n-* Element types with the same identifier must represent the same syntax element in all frontends.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9399#discussion_r4442075500"
+    },
+    "label": "POSITIVE",
+    "description": "The README lists planned common tree abstractions that are no longer relevant to the module's design.",
+    "provenance": {
+        "workItemId": "pr-9399-4241cd8a260a592f",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "id": "s-86645857a0",
+    "idempotencyKey": "pr-9073-bfecba05af1a1fcf|4|NEGATIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034|385:391",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034",
+        "expectedRanges": [
+            {
+                "start": 385,
+                "end": 391
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "Am I right that in a non-test ENV it always returns null?",
+            "Should we allow to resolve a field from a superclass?\n",
+            "Yes, and few other cases was missing too. [KT-90787](https://youtrack.jetbrains.com/issue/KT-90787)\r\nThanks for catching.\r\nAs with previous comment, fix is in the amend, test in a separate commit."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -273,8 +382,12 @@\n+            unresolvedImport = imported\n+        }\n \n-        val segments = classId.relativeClassName.pathSegments()\n-        val topLevelName = segments.firstOrNull() ?: return null\n-        var result = resolutionContext.scopeContext.sameFileTopLevelClassProvider(topLevelName) as? JavaClassOverAst ?: return null\n-        for (segment in segments.drop(1)) {\n-            result = result.findInnerClass(segment) as? JavaClassOverAst ?: return null\n+        for (className in resolutionContext.fileContext.imports.staticStarImports) {\n+            val classId = resolveImportedClassName(className, c = resolutionContext)\n+            val javaClass = classId?.let { classifierAdapterFor(it, c = resolutionContext) }\n+            if (javaClass != null) {\n+                findMember(javaClass, name, mutableSetOf())?.let { return it }\n+            }\n+            resolveExternalReference(className.asString(), null, name)?.let { return it }\n         }\n-        return result\n+        return MemberResolutionResult.Unresolved(unresolvedImport)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4379103679"
+    },
+    "label": "NEGATIVE",
+    "description": "Bare-name resolution searches static-star imports and resolves matching class members or external fields.",
+    "provenance": {
+        "workItemId": "pr-9073-bfecba05af1a1fcf",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    },
+    "syntheticExampleId": "static-star-import-loop-resolves-member"
+}

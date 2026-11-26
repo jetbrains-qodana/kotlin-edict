@@ -1,0 +1,6 @@
+{
+    "id": "different-exception-two-call-region",
+    "fileName": "DifferentExceptionTwoCallRegion.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

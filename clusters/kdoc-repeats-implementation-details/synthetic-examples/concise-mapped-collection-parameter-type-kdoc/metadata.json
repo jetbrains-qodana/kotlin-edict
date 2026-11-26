@@ -1,0 +1,7 @@
+{
+    "id": "concise-mapped-collection-parameter-type-kdoc",
+    "fileName": "ConciseMappedCollectionParameterTypeKdoc.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/methods/SymbolLightMethodForMappedJavaCollectionStubMethod.kt"
+}

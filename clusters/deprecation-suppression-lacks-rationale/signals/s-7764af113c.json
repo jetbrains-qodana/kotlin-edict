@@ -1,0 +1,32 @@
+{
+    "id": "s-7764af113c",
+    "idempotencyKey": "pr-8359-5c18df9880acb716|0|POSITIVE|compiler/cli/src/org/jetbrains/kotlin/cli/common/arguments.kt|2a2a218fe503be16dddca052fa41608f3d912988|89:89",
+    "fileRevision": {
+        "path": "compiler/cli/src/org/jetbrains/kotlin/cli/common/arguments.kt",
+        "revision": "2a2a218fe503be16dddca052fa41608f3d912988",
+        "expectedRanges": [
+            {
+                "start": 89,
+                "end": 89
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8359,
+        "title": "Compiler: drop -Xuse-fir-lt compiler argument (KT-86283)",
+        "discussionMessages": [
+            "The problem with missing functionality in the `CollectAdditionalScriptSourcesExtension` is quite important imho, although your PR did not create it, of course. So we may decide that we need a followup instead.",
+            "Suppress is probably not needed anymore."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/src/org/jetbrains/kotlin/cli/common/arguments.kt\n+++ b/compiler/cli/src/org/jetbrains/kotlin/cli/common/arguments.kt\n@@ -86,7 +86,7 @@\n     checkRedundantArguments(arguments)\n \n     put(CommonConfigurationKeys.USE_FIR, languageVersionSettings.languageVersion.usesK2)\n-    put(CommonConfigurationKeys.PARSER_MODE, @Suppress(\"DEPRECATION\") ParserMode.LightTree)\n+    put(CommonConfigurationKeys.PARSER_MODE, ParserMode.LightTree)\n \n     buildHmppModuleStructure(arguments)?.let { put(CommonConfigurationKeys.HMPP_MODULE_STRUCTURE, it) }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8359#discussion_r4492692325"
+    },
+    "label": "POSITIVE",
+    "description": "The parser-mode assignment retained a deprecation suppression after the referenced API was no longer deprecated.",
+    "provenance": {
+        "workItemId": "pr-8359-5c18df9880acb716",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    },
+    "syntheticExampleId": "nondeprecated-parser-mode-suppression"
+}

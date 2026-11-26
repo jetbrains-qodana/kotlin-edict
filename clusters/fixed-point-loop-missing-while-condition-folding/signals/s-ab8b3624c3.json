@@ -1,0 +1,30 @@
+{
+    "id": "s-ab8b3624c3",
+    "idempotencyKey": "pr-9751-b1dfd3c0554662fd|0|NEGATIVE|compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/lower/FixedPointOptimizationsLowering.kt|762faaa0d5bc592390e2b8bfee6dd59e1b658c66|36:36",
+    "fileRevision": {
+        "path": "compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/lower/FixedPointOptimizationsLowering.kt",
+        "revision": "762faaa0d5bc592390e2b8bfee6dd59e1b658c66",
+        "expectedRanges": [
+            {
+                "start": 36,
+                "end": 36
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9751,
+        "title": "[JS] Optimization loop lowering",
+        "discussionMessages": [
+            "Seems like you've forgotten to add `WhileConditionFoldingLowering` here "
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/lower/FixedPointOptimizationsLowering.kt\n+++ b/compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/lower/FixedPointOptimizationsLowering.kt\n@@ -7,7 +7,6 @@\n \n import org.jetbrains.kotlin.backend.common.BodyLoweringPass\n import org.jetbrains.kotlin.backend.common.lower.WhileConditionFoldingLowering\n-import org.jetbrains.kotlin.ir.backend.js.JsIrBackendContext\n import org.jetbrains.kotlin.ir.backend.js.JsIrOptimizationContext\n import org.jetbrains.kotlin.ir.declarations.IrDeclaration\n import org.jetbrains.kotlin.ir.expressions.IrBody\n@@ -19,6 +18,7 @@\n  */\n abstract class ChangeAwareBodyLoweringPass : BodyLoweringPass {\n     var hasChanges: Boolean = false\n+        protected set\n \n     /**\n      * Returns whether there should be another pass.\n@@ -33,6 +33,7 @@\n \n class FixedPointOptimizationsLowering(context: JsIrOptimizationContext) : BodyLoweringPass {\n     val loop: List<ChangeAwareBodyLoweringPass> = listOf(\n+        WhileConditionFoldingLowering(context),\n     )\n \n     override fun lower(irBody: IrBody, container: IrDeclaration) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9751#discussion_r4539759366"
+    },
+    "label": "NEGATIVE",
+    "description": "The fixed-point optimization loop includes WhileConditionFoldingLowering.",
+    "provenance": {
+        "workItemId": "pr-9751-b1dfd3c0554662fd",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

@@ -1,0 +1,12 @@
+{
+    "id": "artifact-type-after-fluent-attribute-setter",
+    "fileName": "ChainedConfigurationArtifactType.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 10,
+            "end": 10
+        }
+    ],
+    "contextPath": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/internal/WitPreparationSetupAction.kt"
+}

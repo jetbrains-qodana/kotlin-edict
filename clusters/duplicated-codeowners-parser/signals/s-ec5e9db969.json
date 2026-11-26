@@ -1,0 +1,31 @@
+{
+    "id": "s-ec5e9db969",
+    "idempotencyKey": "pr-8918-e9b25522c01000a2|1|NEGATIVE|repo/codebase-tests/tests/org/jetbrains/kotlin/code/DomainOwnersTest.kt|8748f58bb3d12fa8850162f336e3df9b90c1a4b9|18:18",
+    "fileRevision": {
+        "path": "repo/codebase-tests/tests/org/jetbrains/kotlin/code/DomainOwnersTest.kt",
+        "revision": "8748f58bb3d12fa8850162f336e3df9b90c1a4b9",
+        "expectedRanges": [
+            {
+                "start": 18,
+                "end": 18
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8918,
+        "title": "[Build] Add teams and firstResponders to domains",
+        "discussionMessages": [
+            "There's a `CodeOwners` and `parseCodeOwners` in the repo, can it be used here? ",
+            "Done, reused ✅ "
+        ],
+        "diffPositiveToNegative": "--- a/repo/codebase-tests/tests/org/jetbrains/kotlin/code/DomainOwnersTest.kt\n+++ b/repo/codebase-tests/tests/org/jetbrains/kotlin/code/DomainOwnersTest.kt\n@@ -15,7 +15,7 @@\n  */\n class DomainOwnersTest {\n     private val codeOwnersFile = File(System.getProperty(\"codeOwnersTest.spaceCodeOwnersFile\"))\n-    private val codeOwnersTeams = parseCodeOwnersTeams(codeOwnersFile)\n+    private val codeOwnersTeams = parseCodeOwners(codeOwnersFile).permittedOwners.map { it.name }.toSet()\n \n     @Test\n     fun `domain teams exist in CODEOWNERS`() {\n@@ -27,25 +27,4 @@\n             fail(problems.joinToString(\"\\n\", prefix = \"Domain teams missing in CODEOWNERS:\\n\"))\n         }\n     }\n-}\n-\n-private val ownerNamesRegex = \"(\\\"[^\\\"]+\\\")|(\\\\S+)\".toRegex()\n-\n-private fun parseOwnerNames(owners: String): List<String> =\n-    ownerNamesRegex.findAll(owners).map { it.value }.toList()\n-\n-/**\n- * Teams are returned in their quoted form, as they appear in CODEOWNERS (e.g. `\"Kotlin JVM\"`).\n- */\n-private fun parseCodeOwnersTeams(file: File): Set<String> {\n-    val teams = mutableSetOf<String>()\n-    file.readLines().forEach { line ->\n-        when {\n-            line.startsWith(\"# SPACE_OWNER: \") ->\n-                teams += parseOwnerNames(line.removePrefix(\"# SPACE_OWNER: \"))\n-            line.startsWith(\"# SPACE_TO_GITHUB_OWNER: \") ->\n-                teams += parseOwnerNames(line.removePrefix(\"# SPACE_TO_GITHUB_OWNER: \")).take(1)\n-        }\n-    }\n-    return teams\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8918#discussion_r4280557423"
+    },
+    "label": "NEGATIVE",
+    "description": "The test reuses the shared CODEOWNERS parser and derives names from its permitted owners.",
+    "provenance": {
+        "workItemId": "pr-8918-e9b25522c01000a2",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

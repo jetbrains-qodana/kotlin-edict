@@ -1,0 +1,32 @@
+{
+    "id": "s-0de683bc32",
+    "idempotencyKey": "pr-8297-bea4ebbf340bf7bc|1|NEGATIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/parseCommandLineArguments.kt|f7655c91606b5b5ad50603f6e5a29d60fb9d3b75|273:273",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/parseCommandLineArguments.kt",
+        "revision": "f7655c91606b5b5ad50603f6e5a29d60fb9d3b75",
+        "expectedRanges": [
+            {
+                "start": 273,
+                "end": 273
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8297,
+        "title": "[CLI] Report argument parsing problems as CLI diagnostics",
+        "discussionMessages": [
+            "/final",
+            "nit: I would assume that `args.indexOf(delimiter)` is generally more efficient.",
+            "Thanks, it's fixed."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/parseCommandLineArguments.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/parseCommandLineArguments.kt\n@@ -304,7 +270,7 @@\n             arg.startsWith(\"-XXLanguage\") -> ':'\n             else -> '='\n         }\n-        val delimiterIndex = arg.indexOfFirst { it == delimiter }\n+        val delimiterIndex = arg.indexOf(delimiter)\n \n         val key: String\n         val value: String? // `null` means no delimiter; empty means a delimiter with empty string afterwords\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8297#discussion_r4561212937"
+    },
+    "label": "NEGATIVE",
+    "description": "Delimiter lookup uses the direct indexOf character overload.",
+    "provenance": {
+        "workItemId": "pr-8297-bea4ebbf340bf7bc",
+        "analysisBatchId": "9c346bb514d39617c36909f0"
+    }
+}

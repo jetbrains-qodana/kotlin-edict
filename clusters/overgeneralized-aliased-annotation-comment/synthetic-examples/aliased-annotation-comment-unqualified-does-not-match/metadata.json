@@ -1,0 +1,11 @@
+{
+    "id": "aliased-annotation-comment-unqualified-does-not-match",
+    "fileName": "UnqualifiedAliasedAnnotationComment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 4
+        }
+    ]
+}

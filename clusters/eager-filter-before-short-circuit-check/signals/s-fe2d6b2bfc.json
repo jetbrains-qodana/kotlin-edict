@@ -1,0 +1,32 @@
+{
+    "id": "s-fe2d6b2bfc",
+    "idempotencyKey": "pr-9241-2f10ecfd3e9c1cb1|1|NEGATIVE|analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt|ab99af9222392460e2993f79cd58dc6cd26f7e86|175:179",
+    "fileRevision": {
+        "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt",
+        "revision": "ab99af9222392460e2993f79cd58dc6cd26f7e86",
+        "expectedRanges": [
+            {
+                "start": 175,
+                "end": 179
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9241,
+        "title": "KT-90578, KT-90652, KT-90653, KT-90654, KT-90800: [SLC] Fix various small bugs in mapped collections",
+        "discussionMessages": [
+            "/final",
+            "This collection now eagerly computes for the whole collection. I suggest returning to something like this:\r\n```\r\n    val isErasedSignature = javaMethod.name in ERASED_COLLECTION_METHOD_NAMES ||\r\n            javaMethod.parameterList.parameters.zip(ownFunction.valueParameters)\r\n                .takeUnless { it.isNotEmpty() }\r\n                ?.all { [javaParameter, parameter] ->\r\n                    !javaParameter.type.isJavaLangObject() || parameter.returnType.isTypeParameterErasedToObject()\r\n                } == true\r\n```",
+            "https://github.com/JetBrains/kotlin/pull/9241/commits/03099f2b05084862a691ab4ccd85145b9af0b12c"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt\n+++ b/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt\n@@ -168,12 +171,12 @@\n     val collectionSupertype = allSupertypes.find { it.classId == kotlinCollectionFunction.callableId?.classId } ?: return true\n     val javaCollection = javaMethod.containingClass ?: return true\n     val substitutor = createPsiSubstitutor(javaCollection, collectionSupertype, containingClass)\n-    // The parameters of `ownFunction` that are `Object` in Java\n-    val objectParameters = ownFunction.valueParameters.filterIndexed { index, _ ->\n-        javaMethod.parameterList.getParameter(index)?.type?.isJavaLangObject() == true\n-    }\n     val isErasedSignature = javaMethod.name in ERASED_COLLECTION_METHOD_NAMES ||\n-            objectParameters.isNotEmpty() && objectParameters.all { it.returnType is KaTypeParameterType }\n+            javaMethod.parameterList.parameters.zip(ownFunction.valueParameters)\n+                .takeIf { it.isNotEmpty() }\n+                ?.all { [javaParameter, parameter] ->\n+                    !javaParameter.type.isJavaLangObject() || parameter.returnType.isTypeParameterErasedToObject()\n+                } == true\n \n     val lightMemberOrigin = (ownFunction.psi as? KtDeclaration)?.let { originalElement ->\n         LightMemberOriginForDeclaration(originalElement, originKind)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9241#discussion_r4404518153"
+    },
+    "label": "NEGATIVE",
+    "description": "Evaluating the erased-signature predicate directly over paired parameters allows the all check to short-circuit.",
+    "provenance": {
+        "workItemId": "pr-9241-2f10ecfd3e9c1cb1",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

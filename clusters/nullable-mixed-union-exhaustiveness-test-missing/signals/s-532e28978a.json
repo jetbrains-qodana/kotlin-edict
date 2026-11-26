@@ -1,0 +1,32 @@
+{
+    "id": "s-532e28978a",
+    "idempotencyKey": "pr-9344-d680b110e58ccf34|0|NEGATIVE|compiler/testData/diagnostics/tests/richErrors/exhaustiveness/nullableUnion.kt|1d6a0e8eb0f669176c06164dfb7706ee1a3e007d|27:31",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/richErrors/exhaustiveness/nullableUnion.kt",
+        "revision": "1d6a0e8eb0f669176c06164dfb7706ee1a3e007d",
+        "expectedRanges": [
+            {
+                "start": 27,
+                "end": 31
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9344,
+        "title": "Rich Errors DFA & Exhaustive When",
+        "discussionMessages": [
+            "Nice work! Didn't turn out to be too many changes on the DFA side of things. Adding a new entry to `Operation` seems to have been the way to go! 👍 ",
+            "Assuming that `(String | Foo | Bar)?` is not allowed due to the lack of test case?",
+            "It's equivalent to `String? | Foo | Bar` which is more or less covered by `nullableIsCheck`. But I'm adding the case."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/tests/richErrors/exhaustiveness/nullableUnion.kt\n+++ b/compiler/testData/diagnostics/tests/richErrors/exhaustiveness/nullableUnion.kt\n@@ -24,6 +24,12 @@\n     is Foo -> 2\n }\n \n+fun nullableIsCheck2(x: (String | Foo | Bar)?): Int = when (x) {\n+    is String -> 0\n+    is RichError -> 1\n+    null -> 2\n+}\n+\n fun nullableUnion(x: (Foo | Bar)?): Int = when (x) {\n     is Foo -> 1\n     is Bar -> 2\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9344#discussion_r4402208881"
+    },
+    "label": "NEGATIVE",
+    "description": "A diagnostic test covers an exhaustive when over a nullable union containing ordinary and rich-error alternatives.",
+    "provenance": {
+        "workItemId": "pr-9344-d680b110e58ccf34",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

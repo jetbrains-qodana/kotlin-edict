@@ -1,0 +1,31 @@
+{
+    "id": "s-6ce9d41203",
+    "idempotencyKey": "pr-9045-b8a89209ed388aa5|3|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt|dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36|399:400",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt",
+        "revision": "dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36",
+        "expectedRanges": [
+            {
+                "start": 399,
+                "end": 400
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "I think that now the conversion happens twice - once here and then in private `get`, `set`, which is redundant. The private one could now be removed.",
+            "this is superseded by the new commit that refactors getting/setting options"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n@@ -174,8 +376,48 @@\n+    \"JDK_HOME\" -> jdkHome\n+    \"JVM_DEFAULT\" -> jvmDefaultStable\n+    \"JVM_TARGET\" -> jvmTarget\n+    \"MODULE_NAME\" -> moduleName\n+    \"NO_JDK\" -> noJdk\n+    \"NO_REFLECT\" -> noReflect\n+    \"NO_STDLIB\" -> noStdlib\n+    \"SCRIPT_TEMPLATES\" -> scriptTemplates\n+    \"X_PROFILE\" -> profile\n+    \"X_NULLABILITY_ANNOTATIONS\" -> nullabilityAnnotations\n+    \"X_JSR305\" -> jsr305\n+    else -> {\n+            check(key.id in optionsMap) { \"Argument ${key.id} is not set and has no default value\" }\n+            optionsMap[key.id]\n+        }\n   }\n+  )\n \n   @UseFromImplModuleRestricted\n   override operator fun <V> `set`(key: JvmCompilerArguments.JvmCompilerArgument<V>, `value`: V) {\n-    if (key.availableSinceVersion > KotlinReleaseVersion(2, 5, 0)) {\n+    if (key.availableSinceVersion > KotlinReleaseVersion(2, 5, 20)) {\n       throw IllegalStateException(\"${key.id} is available only since ${key.availableSinceVersion}\")\n     }\n-    this[key.id] = JvmCompilerArgumentValueAdapter.toImpl(value)\n+    when (key.id) {\n+      \"X_ABI_STABILITY\" -> abiStability = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_ADD_MODULES\" -> additionalJavaModules = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_ALLOW_NO_SOURCE_FILES\" -> allowNoSourceFiles = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_ALLOW_UNSTABLE_DEPENDENCIES\" -> allowUnstableDependencies = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_ANNOTATIONS_IN_METADATA\" -> annotationsInMetadata = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_ASSERTIONS\" -> assertionsMode = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_BACKEND_THREADS\" -> backendThreads = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_BUILD_FILE\" -> buildFile = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_DEBUG\" -> enableDebugMode = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_DEFAULT_SCRIPT_EXTENSION\" -> defaultScriptExtension = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_DIRECT_JAVA_ACTUALIZATION\" -> directJavaActualization = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_DISABLE_STANDARD_SCRIPT\" -> disableStandardScript = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_EMIT_JVM_TYPE_ANNOTATIONS\" -> emitJvmTypeAnnotations = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_ENHANCED_COROUTINES_DEBUGGING\" -> enhancedCoroutinesDebugging = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_FRIEND_PATHS\" -> friendPaths = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_GENERATE_STRICT_METADATA_VERSION\" -> strictMetadataVersionSemantics = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_IGNORED_ANNOTATIONS_FOR_BRIDGES\" -> ignoredAnnotationsForBridges = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_INDY_ALLOW_ANNOTATED_LAMBDAS\" -> indyAllowAnnotatedLambdas = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_JAVA_DIRECT\" -> javaDirect = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_JAVA_PACKAGE_PREFIX\" -> javaPackagePrefix = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_JAVA_SOURCE_ROOTS\" -> javaSourceRoots = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_JDK_RELEASE\" -> jdkRelease = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_JSPECIFY_ANNOTATIONS\" -> jspecifyAnnotations = JvmCompilerArgumentValueAdapter.toImpl(value)\n+      \"X_JVM_DEFAULT\" -> jvmDefault = JvmCompilerArgumentValueAdapter.toImpl(value)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375362113"
+    },
+    "label": "NEGATIVE",
+    "description": "Setter branches convert each value once while assigning the corresponding backing property.",
+    "provenance": {
+        "workItemId": "pr-9045-b8a89209ed388aa5",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

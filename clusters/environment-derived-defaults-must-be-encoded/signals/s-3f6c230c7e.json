@@ -1,0 +1,31 @@
+{
+    "id": "s-3f6c230c7e",
+    "idempotencyKey": "pr-9045-a899917dff41f731|3|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/executionPolicyImpls.kt|dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36|41:42",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/executionPolicyImpls.kt",
+        "revision": "dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36",
+        "expectedRanges": [
+            {
+                "start": 41,
+                "end": 42
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "By default, serialization excludes properties with default values; see https://kotlinlang.org/docs/serialization-customization-options.html#manage-the-serialization-of-default-properties-with-encodedefault.\n\nBoth `daemonRunDirPath` and `logsPath` depend on the environment, e.g., java.io.tmpdir. Can it happen that the receiving process runs with different system properties? Could these default values then be overwritten?",
+            "yes I think you're right, I'll make these options that rely on environment variables always encoded (even for defaults)"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/executionPolicyImpls.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/executionPolicyImpls.kt\n@@ -29,11 +31,20 @@\n @ConsistentCopyVisibility\n internal data class DaemonExecutionPolicyImpl private constructor(\n     @SerialName(\"JVM_ARGUMENTS\") var jvmArguments: List<String>? = null,\n-    @SerialName(\"SHUTDOWN_DELAY_MILLIS\") var shutdownDelayMillis: Long? = null,\n-    @SerialName(\"DAEMON_RUN_DIR_PATH\") var daemonRunDirPath: Path = Path(DaemonOptions().runFilesPath),\n+    @SerialName(\"SHUTDOWN_DELAY_MILLIS\")\n+    var shutdownDelayMillis: Long? = null,\n+\n+    @EncodeDefault\n+    @SerialName(\"DAEMON_RUN_DIR_PATH\")\n+    var daemonRunDirPath: Path = Path(DaemonOptions().runFilesPath),\n+\n+    @EncodeDefault\n     @SerialName(\"LOGS_PATH\") var logsPath: Path = Path(DEFAULT_LOG_FILE_DIRECTORY),\n-    @SerialName(\"LOGS_FILE_SIZE_LIMIT\") var logsFileSizeLimit: Long? = DEFAULT_LOG_FILE_SIZE_LIMIT,\n-    @SerialName(\"LOGS_FILE_COUNT_LIMIT\") var logsFileCountLimit: Int? = DEFAULT_LOG_FILE_COUNT_LIMIT,\n+    @SerialName(\"LOGS_FILE_SIZE_LIMIT\")\n+    var logsFileSizeLimit: Long? = DEFAULT_LOG_FILE_SIZE_LIMIT,\n+\n+    @SerialName(\"LOGS_FILE_COUNT_LIMIT\")\n+    var logsFileCountLimit: Int? = DEFAULT_LOG_FILE_COUNT_LIMIT,\n ) : ExecutionPolicy.WithDaemon, ExecutionPolicy.WithDaemon.Builder,\n     DeepCopyable<DaemonExecutionPolicyImpl> {\n \n@@ -42,12 +53,12 @@\n     @Suppress(\"UNCHECKED_CAST\")\n     @UseFromImplModuleRestricted\n     override fun <V> get(key: ExecutionPolicy.WithDaemon.Option<V>): V =\n-        DaemonExecutionPolicyImpl::class.getPropertyWithSerialNameValue(this, key.id)\n+        getPropertyByName(propertyAccessMap, key.id)\n \n     @UseFromImplModuleRestricted\n     override fun <V> set(key: ExecutionPolicy.WithDaemon.Option<V>, value: V) {\n         checkOptionIsAvailableForVersion(key)\n-        DaemonExecutionPolicyImpl::class.setPropertyWithSerialNameValue(this, key.id, value)\n+        setPropertyByName(propertyAccessMap, key.id, value)\n     }\n \n     override fun build(): ExecutionPolicy.WithDaemon = deepCopy()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4376038454"
+    },
+    "label": "NEGATIVE",
+    "description": "The environment-derived log path is always encoded, including its default value.",
+    "provenance": {
+        "workItemId": "pr-9045-a899917dff41f731",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

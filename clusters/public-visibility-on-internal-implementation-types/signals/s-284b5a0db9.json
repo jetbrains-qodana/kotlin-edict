@@ -1,0 +1,31 @@
+{
+    "id": "s-284b5a0db9",
+    "idempotencyKey": "pr-9045-4df70545800a5960|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/arguments/Jsr305Related.kt|dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36|47:47",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/arguments/Jsr305Related.kt",
+        "revision": "dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36",
+        "expectedRanges": [
+            {
+                "start": 47,
+                "end": 47
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "internal?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/arguments/Jsr305Related.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/arguments/Jsr305Related.kt\n@@ -42,10 +43,12 @@\n private fun jsr305mode(mode: String, fullEntry: String) = Jsr305Impl.Mode.values().firstOrNull { entry -> entry.stringValue == mode }\n     ?: throw CompilerArgumentsParseException(\"Unknown -Xjsr305 mode: $fullEntry\")\n \n-public sealed class Jsr305Impl {\n-    public abstract val mode: Mode\n+@Serializable\n+internal sealed class Jsr305Impl {\n+    abstract val mode: Mode\n \n-    public class Global(override val mode: Mode) : Jsr305Impl() {\n+    @Serializable\n+    class Global(override val mode: Mode) : Jsr305Impl() {\n         override fun equals(other: Any?): Boolean {\n             if (this === other) return true\n             if (other !is Global) return false\n@@ -57,7 +60,8 @@\n         override fun toString(): String = \"Global(mode=$mode)\"\n     }\n \n-    public class UnderMigration(override val mode: Mode) : Jsr305Impl() {\n+    @Serializable\n+    class UnderMigration(override val mode: Mode) : Jsr305Impl() {\n         override fun equals(other: Any?): Boolean {\n             if (this === other) return true\n             if (other !is UnderMigration) return false\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375371013"
+    },
+    "label": "NEGATIVE",
+    "description": "Jsr305Impl uses internal visibility for the implementation-only type.",
+    "provenance": {
+        "workItemId": "pr-9045-4df70545800a5960",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    },
+    "syntheticExampleId": "internal-jsr305-impl"
+}

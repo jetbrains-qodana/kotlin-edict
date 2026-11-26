@@ -1,0 +1,32 @@
+{
+    "id": "s-952a2b99f0",
+    "idempotencyKey": "pr-8918-58d14f4e92c6fc08|0|POSITIVE|repo/domains.yaml|6a44902d063b9418578d1e9ba883795838a32fdf|304:307",
+    "fileRevision": {
+        "path": "repo/domains.yaml",
+        "revision": "6a44902d063b9418578d1e9ba883795838a32fdf",
+        "expectedRanges": [
+            {
+                "start": 304,
+                "end": 307
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8918,
+        "title": "[Build] Add teams and firstResponders to domains",
+        "discussionMessages": [
+            "What is the source of such selection for the Kotlin Build Infrastucture team? ",
+            "It is fist selected by the amount of commits within the domain, then edited by me personally",
+            "Nice idea! It also explains getting emails - they are available in the commits. Latest committers in the domain can definitely be a good start if you need someone in particular to ping. \r\n\r\nYet, I would still not proceed with the list in the repo for now based on that principle - it's new process and new role to have. "
+        ],
+        "diffPositiveToNegative": "--- a/repo/domains.yaml\n+++ b/repo/domains.yaml\n@@ -286,9 +244,6 @@\n # It is used to declare which domains will affect IntelliJ and to infer when to run tests against kt-master\n IntelliJ:\n   team: \"Kotlin Analysis API\"\n-  firstResponders:\n-    - dmitry.gridin@jetbrains.com\n-    - yan.zhulanow@jetbrains.com\n   include:\n     - \"prepare/ide-plugin-dependencies\"\n   mustRunAllTestsOnChangesIn:\n@@ -301,10 +256,6 @@\n \n BuildInfrastructure:\n   team: \"Kotlin Build Infrastructure\"\n-  firstResponders:\n-    - cristian.garcia-marin@jetbrains.com\n-    - radoslaw.panuszewski@jetbrains.com\n-    - sebastian.sellmair@jetbrains.com\n   include:\n     - \"repo\"\n     - \"gradle\"\n@@ -317,10 +268,38 @@\n \n Unknown:\n   team: \"Kotlin\"\n-  firstResponders:\n-    - sebastian.sellmair@jetbrains.com\n-    - dmitriy.novozhilov@jetbrains.com\n   # Files not matching other domains will be sorted into 'Unknown' by default.\n   include: [ ]\n   mustRunAllTestsOnChangesIn:\n     - CompilerInfrastructure\n+\n+\n+# Files matching these rules belong to no domain.\n+#   Such files may not require running any tests or builds before merging to master\n+#   An approval from the respective codeowners can suffice.\n+# Rules are evaluated in order: the last matching rule wins.\n+#   Rules starting with '!' re-include paths matched by a previous rule. They have to be declared after the rule they negate.\n+ignore:\n+  - \"tests/mute-common.csv\"\n+\n+  # Fast track all readme files (except for those in resource folders)\n+  - \"ReadMe.md\"\n+  - \"**/ReadMe.md\"\n+  - \"**/README.md\"\n+  - \"**/readme.md\"\n+  - \"!**/resources/**\"\n+  - \"!license\"\n+\n+  # Fast track top level documents\n+  - \"SECURITY.md\"\n+  - \"CODE_OF_CONDUCT.md\"\n+\n+  # Fast track AI rules\n+  - \".junie\"\n+  - \".claude\"\n+  - \".ai\"\n+  - \"AGENTS.md\"\n+  - \"CLAUDE.md\"\n+\n+  # Ignore docs\n+  - \"docs\"\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8918#discussion_r4280591364"
+    },
+    "label": "POSITIVE",
+    "description": "The build-infrastructure domain hard-codes individual first responders selected from commit activity before the role and process are established.",
+    "provenance": {
+        "workItemId": "pr-8918-58d14f4e92c6fc08",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

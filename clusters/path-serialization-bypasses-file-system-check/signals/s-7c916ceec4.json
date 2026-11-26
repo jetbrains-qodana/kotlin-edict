@@ -1,0 +1,34 @@
+{
+    "id": "s-7c916ceec4",
+    "idempotencyKey": "pr-9045-514fb7f10ec253ad|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/SerializationUtils.kt|dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36|38:38",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/SerializationUtils.kt",
+        "revision": "dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36",
+        "expectedRanges": [
+            {
+                "start": 38,
+                "end": 38
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "Should it be `toFile().absolutePath`? (or `absolutePathStringOrThrow`).",
+            "good catch, it should be toFile() to detect usage of custom filesystems (and throw in that case) but I think we should preserve the original path for now (even if it's relative) instead of converting it to absolute",
+            ">  I think we should preserve the original path for now (even if it's relative) instead of converting it to absolute\r\n\r\nWhy?",
+            "Ou, because the daemon process can have a different absolute path.",
+            "no, actually this is supposed to only serialize the data, not change it. And an absolute path is a different thing (different information) than a relative path.\r\nfor example, there are objects related to IC that will be serialized using this, which are never supposed to hold absolute paths, and it will actually cause exceptions if we deserialize them and suddenly changed their paths to absolute"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/SerializationUtils.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/SerializationUtils.kt\n@@ -19,25 +17,25 @@\n-import kotlin.reflect.full.declaredMemberProperties\n+import kotlin.reflect.KMutableProperty1\n \n-\n-private fun KClass<*>.findPropertyWithSerialName(name: String): KMutableProperty<*> {\n-    return this.declaredMemberProperties.filterIsInstance<KMutableProperty<*>>()\n-        .firstOrNull { it.annotations.any { ann -> ann is SerialName && ann.value == name } }\n-        ?: error(\"Property with serial name $name not found in $this\")\n-}\n-\n-internal fun <T, K : Any> KClass<K>.getPropertyWithSerialNameValue(obj: K, name: String): T {\n+internal fun <T, K : Any> K.getPropertyByName(\n+    propertyAccessors: Map<String, KMutableProperty1<*, out Any?>>,\n+    name: String,\n+): T {\n     @Suppress(\"UNCHECKED_CAST\")\n-    return findPropertyWithSerialName(name).getter.call(obj) as T\n+    return (propertyAccessors[name] ?: error(\"Property with name $name not found in $this\")).getter.call(this) as T\n }\n \n-internal fun <T, K : Any> KClass<K>.setPropertyWithSerialNameValue(obj: K, name: String, value: T) {\n-    findPropertyWithSerialName(name).setter.call(obj, value)\n+internal fun <T, K : Any> K.setPropertyByName(\n+    propertyAccessors: Map<String, KMutableProperty1<*, out Any?>>,\n+    name: String,\n+    value: T,\n+) {\n+    (propertyAccessors[name] ?: error(\"Property with name $name not found in $this\")).setter.call(this, value)\n }\n \n internal object PathAsStringSerializer : KSerializer<Path> {\n     override val descriptor = PrimitiveSerialDescriptor(\"Path\", PrimitiveKind.STRING)\n \n-    override fun serialize(encoder: Encoder, value: Path) = encoder.encodeString(value.pathString)\n+    override fun serialize(encoder: Encoder, value: Path) = encoder.encodeString(value.toFile().path)\n \n     override fun deserialize(decoder: Decoder): Path = Path(decoder.decodeString())\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375532793"
+    },
+    "label": "NEGATIVE",
+    "description": "Path serialization converts through toFile while preserving the original relative path text.",
+    "provenance": {
+        "workItemId": "pr-9045-514fb7f10ec253ad",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

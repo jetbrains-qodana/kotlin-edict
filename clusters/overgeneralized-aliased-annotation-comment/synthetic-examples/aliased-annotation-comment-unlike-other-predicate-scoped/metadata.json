@@ -1,0 +1,6 @@
+{
+    "id": "aliased-annotation-comment-unlike-other-predicate-scoped",
+    "fileName": "UnlikeOtherPredicateAliasedAnnotationComment.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

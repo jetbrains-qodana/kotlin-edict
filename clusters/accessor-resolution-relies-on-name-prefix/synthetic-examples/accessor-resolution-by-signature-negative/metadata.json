@@ -1,0 +1,6 @@
+{
+    "id": "accessor-resolution-by-signature-negative",
+    "fileName": "AccessorResolutionBySignature.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

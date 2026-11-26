@@ -1,0 +1,6 @@
+{
+    "id": "self-typed-superclass-is-not-enclosing-class",
+    "fileName": "SelfTypedSuperclassIsNotEnclosingClass.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

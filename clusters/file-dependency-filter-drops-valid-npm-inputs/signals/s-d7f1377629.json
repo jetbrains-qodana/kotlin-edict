@@ -1,0 +1,34 @@
+{
+    "id": "s-d7f1377629",
+    "idempotencyKey": "pr-8818-42a70c9746cd4374|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt|1745daf54ea86c283dc94111570e276fc775a306|144:147",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt",
+        "revision": "1745daf54ea86c283dc94111570e276fc775a306",
+        "expectedRanges": [
+            {
+                "start": 144,
+                "end": 147
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "I'm not sure filtering by extension is correct or necessary.\n\nThe configuration should just get klibs, or unpacked klibs.\n",
+            "discussed. \r\n\r\nWill keep the filtering for now to avoid trigger compilation tasks. The compilation tasks are triggered unnecessarily by the associator.\r\n\r\n@rbbozkurt will file an issue to remove the filter and update the associator",
+            "@rbbozkurt Did you remove the filter in this commit?\nhttps://github.com/JetBrains/kotlin/pull/8818/changes/6142404fa54fb47567698fd46d12663b58be48a6#diff-2768be485e680567eec94ceffef4f4caf5c4ace82159afdd830f046124edc92bL229-L243",
+            "Yes, I removed it. The filter silently dropped unpacked klibs and `package.json` files declared with `files(...)`. Main's output is also a directory, so no filter could keep klibs and unpacked klibs while dropping main's output. So we decided to accept the extra main compilation for test compilations and filed KT-91337 to fix the associator. It is referenced as a TODO in `createNpmRuntimeDependenciesResolver`.",
+            "got it, thanks"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n@@ -113,29 +121,33 @@\n+    val sources = listOf(\n+        KLIB_TYPE to KotlinUsages.consumerRuntimeUsage(target),\n+        DIRECTORY_TYPE to fileDependencyUsage,\n+        JSON_TYPE to fileDependencyUsage,\n+    )\n+    for ((fromArtifactType, fromUsage) in sources) {\n+        dependencies.registerTransform(PackageJsonToNpmDependencyReportTransform::class.java) { transform ->\n+            transform.from.attribute(ARTIFACT_TYPE_ATTRIBUTE, fromArtifactType)\n+            transform.from.attribute(Usage.USAGE_ATTRIBUTE, fromUsage)\n+            transform.to.attribute(ARTIFACT_TYPE_ATTRIBUTE, NPM_DEPENDENCY_REPORT_ARTIFACT_TYPE)\n+            transform.to.attribute(Usage.USAGE_ATTRIBUTE, usageByName(platform.npmRuntimeDependenciesUsageName))\n+            transform.parameters.target.set(platform.platformName)\n+        }\n     }\n }\n \n-internal fun Project.createNpmRuntimeDependenciesResolver(compilation: KotlinJsIrCompilation): Configuration {\n-    val runtimeDependencies = declaredRuntimeDependencies(compilation)\n-    return configurations.createResolvable(compilation.npmRuntimeDependenciesResolverConfigurationName) {\n+internal fun Project.createNpmRuntimeDependenciesResolver(compilation: KotlinJsIrCompilation): Configuration =\n+    configurations.createResolvable(compilation.npmRuntimeDependenciesResolverConfigurationName) {\n         setInvisibleIfSupported()\n         description = \"Resolves the runtime dependencies of $compilation to collect their npm dependencies.\"\n         usesPlatformOf(compilation.target)\n         attributes.attribute(Usage.USAGE_ATTRIBUTE, KotlinUsages.consumerRuntimeUsage(compilation.target))\n         attributes.attribute(Category.CATEGORY_ATTRIBUTE, categoryByName(Category.LIBRARY))\n-        // Not extendsFrom: it takes every dependency and can't drop main output in tests.\n-        // TODO(KT-91220): collect npm runtime dependencies through extendsFrom instead of addAllLater.\n-        dependencies.addAllLater(runtimeDependencies)\n+        listOf(API_SCOPE, IMPLEMENTATION_SCOPE, RUNTIME_ONLY_SCOPE).forEach { scope ->\n+            // TODO(KT-91337): for associated compilations, this holds main output and triggers main compile.\n+            extendsFrom(compilationDependencyConfigurationByScope(compilation, scope))\n+        }\n     }\n-}\n \n-// Drops file deps that are not all klibs: only a klib can carry package.json.\n-// Tests get main output as one; Gradle would compile main just to resolve it.\n-private fun Project.declaredRuntimeDependencies(compilation: KotlinJsIrCompilation): Provider<List<Dependency>> = provider {\n-    listOf(API_SCOPE, IMPLEMENTATION_SCOPE, RUNTIME_ONLY_SCOPE)\n-        .flatMap { scope -> compilationDependencyConfigurationByScope(compilation, scope).allDependencies }\n-        .filter { it !is FileCollectionDependency || it.files.all { file -> file.extension == KLIB_TYPE } }\n-}\n-\n-/** Projects offer their report; klibs are turned into one by [KlibToNpmDependencyReportTransform]. */\n+/** Projects offer their report; other dependencies are turned into one by [PackageJsonToNpmDependencyReportTransform]. */\n internal fun Project.npmRuntimeDependenciesReports(resolver: Configuration, platform: HasPlatformDisambiguator): FileCollection =\n     resolver.incoming.artifactView { view ->\n         view.attributes { attributes ->\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4473537748"
+    },
+    "label": "NEGATIVE",
+    "description": "The resolver extends from dependency configurations without filtering file dependencies by extension.",
+    "provenance": {
+        "workItemId": "pr-8818-42a70c9746cd4374",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

@@ -1,0 +1,5 @@
+{
+    "id": "public-captured-recursion-wrapper-not-inlined",
+    "language": "Kotlin",
+    "status": "Pending"
+}

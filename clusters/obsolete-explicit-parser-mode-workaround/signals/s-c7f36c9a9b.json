@@ -1,0 +1,32 @@
+{
+    "id": "s-c7f36c9a9b",
+    "idempotencyKey": "pr-9639-e0f33c03817968c0|0|POSITIVE|compiler/android-tests/tests/org/jetbrains/kotlin/android/tests/CodegenTestsOnAndroidGenerator.kt|96859fe88d7aecf12ca086c32c4259113ad5b1f1|285:285",
+    "fileRevision": {
+        "path": "compiler/android-tests/tests/org/jetbrains/kotlin/android/tests/CodegenTestsOnAndroidGenerator.kt",
+        "revision": "96859fe88d7aecf12ca086c32c4259113ad5b1f1",
+        "expectedRanges": [
+            {
+                "start": 285,
+                "end": 285
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9639,
+        "title": "Introduce `FirSyntaxComponent` + light-tree parser mode by default",
+        "discussionMessages": [
+            "Create an issue in YT for that",
+            "It's better to wait for merging of https://github.com/JetBrains/kotlin/pull/8359 (it should be soon). In this case the issue will not be needed at all.",
+            "I've removed this line, see https://github.com/JetBrains/kotlin/pull/9639#discussion_r4516517649"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/android-tests/tests/org/jetbrains/kotlin/android/tests/CodegenTestsOnAndroidGenerator.kt\n+++ b/compiler/android-tests/tests/org/jetbrains/kotlin/android/tests/CodegenTestsOnAndroidGenerator.kt\n@@ -282,7 +282,6 @@\n                 listOf(ModuleBuilder(name = test.moduleName, outputDir = outputDir.path, type = \"android-test-module\"))\n             )\n             addKotlinSourceRoots(writePatchedSources(test).map { it.path })\n-            parserMode = ParserMode.LightTree // TODO: replace with `require(parserMode.treeBased)` once KT-86283 is fixed.\n             // Compile files in the order in which they are declared in the test data.\n             dontSortSourceFiles = true\n             this.messageCollector = messageCollector\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9639#discussion_r4513342912"
+    },
+    "label": "POSITIVE",
+    "description": "Explicitly forcing LightTree mode leaves an unnecessary temporary parser-mode workaround in the Android test configuration.",
+    "provenance": {
+        "workItemId": "pr-9639-e0f33c03817968c0",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

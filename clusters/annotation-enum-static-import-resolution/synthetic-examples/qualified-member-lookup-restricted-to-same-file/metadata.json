@@ -1,0 +1,11 @@
+{
+    "id": "qualified-member-lookup-restricted-to-same-file",
+    "fileName": "ConstantEvaluator.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 32,
+            "end": 32
+        }
+    ]
+}

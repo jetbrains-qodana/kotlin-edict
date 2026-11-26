@@ -1,0 +1,31 @@
+{
+    "id": "s-daf27e1eee",
+    "idempotencyKey": "pr-9273-f270692c03dcba63|0|POSITIVE|repo/testLifecycleTask.dump.txt|3176be1cc7e7b76fa68821ad7119d28c6af3349b|221:221",
+    "fileRevision": {
+        "path": "repo/testLifecycleTask.dump.txt",
+        "revision": "3176be1cc7e7b76fa68821ad7119d28c6af3349b",
+        "expectedRanges": [
+            {
+                "start": 221,
+                "end": 221
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9273,
+        "title": "Add Analysis API syntax artifacts",
+        "discussionMessages": [
+            "Here as well",
+            "Updated dump files in https://github.com/JetBrains/kotlin/pull/9273/changes/87bbc88212ed78c775b293b4f4c862fb3bbcbbed."
+        ],
+        "diffPositiveToNegative": "--- a/repo/testLifecycleTask.dump.txt\n+++ b/repo/testLifecycleTask.dump.txt\n@@ -218,7 +228,8 @@\n     - :compiler:psi:psi-impl:test [AnalysisApi]\n     - :compiler:psi:psi-impl:testCodebase [AnalysisApi]\n     - :compiler:psi:psi-utils:testCodebase [AnalysisApi]\n-    - :compiler:psi:stubs:testCodebase [AnalysisApi]\n+    - :prepare:analysis-api:kotlin-analysis-api-smoke-tests:test [AnalysisApi]\n+    - :prepare:analysis-api:kotlin-analysis-api-syntax-smoke-tests:test [AnalysisApi]\n \n :gradlePluginIntegrationMasterTest: [Gradle]\n   qualityGate: Master\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9273#discussion_r4390850395"
+    },
+    "label": "POSITIVE",
+    "description": "The test lifecycle dump references the outdated compiler:psi:stubs test task.",
+    "provenance": {
+        "workItemId": "pr-9273-f270692c03dcba63",
+        "analysisBatchId": "afad5cc44355d396149e0f01"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-f1bfc61378",
+    "idempotencyKey": "pr-9004-22a9418b8688d56c|1|NEGATIVE|compiler/testData/diagnostics/tests/generics/projectionsScope/kt7296.kt|49720f30761d7fae37aa5d6860433534e5798ab9|14:14",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/generics/projectionsScope/kt7296.kt",
+        "revision": "49720f30761d7fae37aa5d6860433534e5798ab9",
+        "expectedRanges": [
+            {
+                "start": 14,
+                "end": 14
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "@dzharkov, I guess the better way of addressing these tests would probably be going and setting the new type so that the `checkType` checks remain green, but I'd like to first get your feedback regarding the change in general, and the approach."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/tests/generics/projectionsScope/kt7296.kt\n+++ b/compiler/testData/diagnostics/tests/generics/projectionsScope/kt7296.kt\n@@ -11,7 +11,7 @@\n     val c : ListOfLists<*> = b\n     val d : ArrayList<ArrayList<*>> = c.<!INITIALIZER_TYPE_MISMATCH!>x<!>\n \n-    c.x checkType { <!UNRESOLVED_REFERENCE_WRONG_RECEIVER!>_<!><ArrayList<out ArrayList<*>>>() }\n+    c.x checkType { _<ArrayList<out ArrayList<*>>>() }\n }\n \n /* GENERATED_FIR_TAGS: capturedType, classDeclaration, funWithExtensionReceiver, functionDeclaration, functionalType,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4280534424"
+    },
+    "label": "NEGATIVE",
+    "description": "The checkType assertion resolves normally while retaining the expected captured type.",
+    "provenance": {
+        "workItemId": "pr-9004-22a9418b8688d56c",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

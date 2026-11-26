@@ -1,0 +1,11 @@
+{
+    "id": "internal-file-local-array-of-name-constant",
+    "fileName": "InternalFileLocalArrayOfNameConstant.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 1,
+            "end": 1
+        }
+    ]
+}

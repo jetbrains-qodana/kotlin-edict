@@ -1,0 +1,31 @@
+{
+    "id": "s-0db0179a3f",
+    "idempotencyKey": "pr-8461-402c951c50336950|0|NEGATIVE|libraries/tools/gradle/kotlin-gradle-ecosystem-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/ecosystem/KotlinEcosystemExtension.kt|973202e92a74080534aea5bf6eb54192b4cc790a|241:245",
+    "fileRevision": {
+        "path": "libraries/tools/gradle/kotlin-gradle-ecosystem-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/ecosystem/KotlinEcosystemExtension.kt",
+        "revision": "973202e92a74080534aea5bf6eb54192b4cc790a",
+        "expectedRanges": [
+            {
+                "start": 241,
+                "end": 245
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8461,
+        "title": "Wasm component model",
+        "discussionMessages": [
+            "same as with wasi adapter, I think it makes sense to explain a bit what is wasmTools and why they're needed. just one sentence or link to the documentation",
+            "Done"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/gradle/kotlin-gradle-ecosystem-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/ecosystem/KotlinEcosystemExtension.kt\n+++ b/libraries/tools/gradle/kotlin-gradle-ecosystem-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/ecosystem/KotlinEcosystemExtension.kt\n@@ -233,6 +238,12 @@\n     /**\n      * Configures the wasm-tools toolchain service used by the whole build.\n      *\n+     * Kotlin compiles Wasm code into a core WebAssembly module, which knows nothing about WIT worlds,\n+     * while a WebAssembly component is a core module with the WIT declarations embedded into it and wrapped\n+     * into the component format. `wasm-tools` is the command-line tool of the Bytecode Alliance that performs\n+     * this conversion: `wasm-tools component embed` puts the WIT world into the module and\n+     * `wasm-tools component new` turns the result into a component.\n+     *\n      * At most one service may be selected inside the block: call only one of\n      * [WasmToolsToolchainManagementDsl.toolchainService] or [WasmToolsToolchainManagementDsl.disable].\n      * If the block is omitted, the mode is taken from the `kotlin.wasm.wasmtools.toolchain` Gradle property,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8461#discussion_r4295304555"
+    },
+    "label": "NEGATIVE",
+    "description": "The wasm-tools toolchain documentation explains how wasm-tools embeds WIT declarations and converts a core module into a component.",
+    "provenance": {
+        "workItemId": "pr-8461-402c951c50336950",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

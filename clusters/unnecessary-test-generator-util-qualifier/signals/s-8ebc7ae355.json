@@ -1,0 +1,84 @@
+{
+    "id": "s-8ebc7ae355",
+    "idempotencyKey": "pr-9387-78fb9f96d8c25ddd|1|NEGATIVE|js/js.tests/testFixtures/org/jetbrains/kotlin/generators/tests/GenerateJsTests.kt|63d08ade0736f49e8cd1f3c5c7b3288eba2fc748|97:97,101:101,105:105,109:109,113:113,117:117,123:123,127:127,131:131,135:135,139:139,143:143,147:147,151:151",
+    "fileRevision": {
+        "path": "js/js.tests/testFixtures/org/jetbrains/kotlin/generators/tests/GenerateJsTests.kt",
+        "revision": "63d08ade0736f49e8cd1f3c5c7b3288eba2fc748",
+        "expectedRanges": [
+            {
+                "start": 97,
+                "end": 97
+            },
+            {
+                "start": 101,
+                "end": 101
+            },
+            {
+                "start": 105,
+                "end": 105
+            },
+            {
+                "start": 109,
+                "end": 109
+            },
+            {
+                "start": 113,
+                "end": 113
+            },
+            {
+                "start": 117,
+                "end": 117
+            },
+            {
+                "start": 123,
+                "end": 123
+            },
+            {
+                "start": 127,
+                "end": 127
+            },
+            {
+                "start": 131,
+                "end": 131
+            },
+            {
+                "start": 135,
+                "end": 135
+            },
+            {
+                "start": 139,
+                "end": 139
+            },
+            {
+                "start": 143,
+                "end": 143
+            },
+            {
+                "start": 147,
+                "end": 147
+            },
+            {
+                "start": 151,
+                "end": 151
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9387,
+        "title": "[Tests] Unify testgenenerator patterns",
+        "discussionMessages": [
+            "/final",
+            "Maybe let's import the constant itself, so we don't have to prefix usages with `TestGeneratorUtil.`?",
+            "NP, Pr is updated with force-push (since two fixups would cause merge conflict during auto-squash)"
+        ],
+        "diffPositiveToNegative": "--- a/js/js.tests/testFixtures/org/jetbrains/kotlin/generators/tests/GenerateJsTests.kt\n+++ b/js/js.tests/testFixtures/org/jetbrains/kotlin/generators/tests/GenerateJsTests.kt\n@@ -95,1 +97,1 @@\n-                model(pattern = TestGeneratorUtil.KT_WITHOUT_UNDERSCORE_PREFIX, excludeDirs = listOf(\"es6classes\"))\n+                model(pattern = KT_WITHOUT_UNDERSCORE_PREFIX, excludeDirs = listOf(\"es6classes\"))\n@@ -99,1 +101,1 @@\n-                model(pattern = TestGeneratorUtil.KT_WITHOUT_UNDERSCORE_PREFIX, excludeDirs = listOf(\"es6classes\"))\n+                model(pattern = KT_WITHOUT_UNDERSCORE_PREFIX, excludeDirs = listOf(\"es6classes\"))\n@@ -103,1 +105,1 @@\n-                model(pattern = TestGeneratorUtil.KT_WITHOUT_UNDERSCORE_PREFIX)\n+                model(pattern = KT_WITHOUT_UNDERSCORE_PREFIX)\n@@ -107,1 +109,1 @@\n-                model(pattern = TestGeneratorUtil.KT_WITHOUT_UNDERSCORE_PREFIX, excludeDirs = listOf(\"es6classes\"))\n+                model(pattern = KT_WITHOUT_UNDERSCORE_PREFIX, excludeDirs = listOf(\"es6classes\"))\n@@ -111,1 +113,1 @@\n-                model(pattern = TestGeneratorUtil.KT_WITHOUT_UNDERSCORE_PREFIX)\n+                model(pattern = KT_WITHOUT_UNDERSCORE_PREFIX)\n@@ -115,1 +117,1 @@\n-                model(pattern = TestGeneratorUtil.KT_WITHOUT_UNDERSCORE_PREFIX)\n+                model(pattern = KT_WITHOUT_UNDERSCORE_PREFIX)\n@@ -121,1 +123,1 @@\n-                model(pattern = TestGeneratorUtil.KT_WITHOUT_UNDERSCORE_PREFIX)\n+                model(pattern = KT_WITHOUT_UNDERSCORE_PREFIX)\n@@ -125,1 +127,1 @@\n-                model(pattern = TestGeneratorUtil.KT_WITHOUT_UNDERSCORE_PREFIX)\n+                model(pattern = KT_WITHOUT_UNDERSCORE_PREFIX)\n@@ -129,1 +131,1 @@\n-                model(pattern = TestGeneratorUtil.KT_WITHOUT_UNDERSCORE_PREFIX)\n+                model(pattern = KT_WITHOUT_UNDERSCORE_PREFIX)\n@@ -133,1 +135,1 @@\n-                model(pattern = TestGeneratorUtil.KT_WITHOUT_UNDERSCORE_PREFIX)\n+                model(pattern = KT_WITHOUT_UNDERSCORE_PREFIX)\n@@ -137,1 +139,1 @@\n-                model(pattern = TestGeneratorUtil.KT_WITHOUT_UNDERSCORE_PREFIX)\n+                model(pattern = KT_WITHOUT_UNDERSCORE_PREFIX)\n@@ -141,1 +143,1 @@\n-                model(pattern = TestGeneratorUtil.KT_WITHOUT_UNDERSCORE_PREFIX)\n+                model(pattern = KT_WITHOUT_UNDERSCORE_PREFIX)\n@@ -145,1 +147,1 @@\n-                model(pattern = TestGeneratorUtil.KT_WITHOUT_UNDERSCORE_PREFIX)\n+                model(pattern = KT_WITHOUT_UNDERSCORE_PREFIX)\n@@ -149,1 +151,1 @@\n-                model(pattern = TestGeneratorUtil.KT_WITHOUT_UNDERSCORE_PREFIX)\n+                model(pattern = KT_WITHOUT_UNDERSCORE_PREFIX)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9387#discussion_r4411274101"
+    },
+    "label": "NEGATIVE",
+    "description": "Test-generator models use the directly imported KT_WITHOUT_UNDERSCORE_PREFIX constant without repeating the utility-class qualifier.",
+    "provenance": {
+        "workItemId": "pr-9387-78fb9f96d8c25ddd",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

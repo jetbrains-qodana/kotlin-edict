@@ -1,0 +1,6 @@
+{
+    "id": "or-comment-before-truth-table",
+    "fileName": "BooleanOrCommentBeforeTruthTable.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

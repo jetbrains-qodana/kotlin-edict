@@ -1,0 +1,6 @@
+{
+    "id": "deprecated-module-name-suppression-with-rationale",
+    "fileName": "MetadataDumper.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

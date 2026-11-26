@@ -1,0 +1,31 @@
+{
+    "id": "s-3e74d0e6ef",
+    "idempotencyKey": "pr-9004-76a7f0fb570a162f|0|POSITIVE|core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt|cb817c9e9838ff8c14b966befa92867708233a8a|376:376",
+    "fileRevision": {
+        "path": "core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt",
+        "revision": "cb817c9e9838ff8c14b966befa92867708233a8a",
+        "expectedRanges": [
+            {
+                "start": 376,
+                "end": 376
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "I'd even inline in to ResultTypeResolver as there its only usage, but not sure here.",
+            "I don't have a strong opinion here, but let's inline"
+        ],
+        "diffPositiveToNegative": "--- a/core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt\n+++ b/core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt\n@@ -373,22 +370,6 @@\n     @K2Only\n     fun createSubstitutionFromSubtypingStubTypesToTypeVariables(): TypeSubstitutorMarker\n \n-    fun createCapturedStarProjectionForSelfType(\n-        typeVariable: TypeVariableTypeConstructorMarker,\n-        typesForRecursiveTypeParameters: List<KotlinTypeMarker>,\n-        withStarProjectedSupertype: Boolean = false,\n-    ): CapturedTypeMarker? {\n-        val typeParameter = typeVariable.typeParameter ?: return null\n-        return if (!withStarProjectedSupertype) {\n-            val superType = prepareSupertypeForCaptured(typeVariable, typesForRecursiveTypeParameters, mapTypeVariable = { it })\n-            createCapturedTypeForSelfReferentialSupertypes(typeVariable, typeParameter, CaptureStatus.FROM_EXPRESSION, listOf(superType))\n-        } else {\n-            val starProjection = createStarProjection(typeParameter)\n-            val superType = prepareSupertypeForCaptured(typeVariable, typesForRecursiveTypeParameters, mapTypeVariable = { starProjection })\n-            createCapturedType(starProjection, listOf(superType), lowerType = null, CaptureStatus.FROM_EXPRESSION)\n-        }\n-    }\n-\n     fun createSubstitutorForSuperTypes(baseType: KotlinTypeMarker): TypeSubstitutorMarker?\n \n     fun computeEmptyIntersectionTypeKind(types: Collection<KotlinTypeMarker>): EmptyIntersectionTypeInfo? =\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4386465347"
+    },
+    "label": "POSITIVE",
+    "description": "A helper used only by ResultTypeResolver should be inlined at its call site.",
+    "provenance": {
+        "workItemId": "pr-9004-76a7f0fb570a162f",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

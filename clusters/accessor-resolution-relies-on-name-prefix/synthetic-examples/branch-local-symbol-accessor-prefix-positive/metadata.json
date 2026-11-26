@@ -1,0 +1,11 @@
+{
+    "id": "branch-local-symbol-accessor-prefix-positive",
+    "fileName": "BranchLocalSymbolAccessorPrefix.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ]
+}

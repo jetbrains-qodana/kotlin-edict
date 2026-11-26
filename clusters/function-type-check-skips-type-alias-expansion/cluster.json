@@ -1,0 +1,5 @@
+{
+    "id": "function-type-check-skips-type-alias-expansion",
+    "language": "Kotlin",
+    "status": "Pending"
+}

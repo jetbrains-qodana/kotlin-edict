@@ -1,0 +1,32 @@
+{
+    "id": "s-7252ed9260",
+    "idempotencyKey": "pr-9399-d7a769f9b6a7c899|1|NEGATIVE|compiler/fir/raw-fir/light-tree2fir/src/org/jetbrains/kotlin/fir/lightTree/converter/AbstractTreeRawFirBuilder.kt|f7836093931c07bac0083cf9fbdb3c940631df5b|207:207",
+    "fileRevision": {
+        "path": "compiler/fir/raw-fir/light-tree2fir/src/org/jetbrains/kotlin/fir/lightTree/converter/AbstractTreeRawFirBuilder.kt",
+        "revision": "f7836093931c07bac0083cf9fbdb3c940631df5b",
+        "expectedRanges": [
+            {
+                "start": 207,
+                "end": 207
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9399,
+        "title": "[Parser, PSI, Raw FIR] Introduce the `core:language.syntax` module with platform-independent syntax IDs",
+        "discussionMessages": [
+            "Do not leave TODOs without a ticket.",
+            "Filled KT-91283, added to the `TODO`."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/raw-fir/light-tree2fir/src/org/jetbrains/kotlin/fir/lightTree/converter/AbstractTreeRawFirBuilder.kt\n+++ b/compiler/fir/raw-fir/light-tree2fir/src/org/jetbrains/kotlin/fir/lightTree/converter/AbstractTreeRawFirBuilder.kt\n@@ -200,11 +200,11 @@\n     }\n \n     companion object {\n-        val ignoredTokensId: HashSet<Int> = hashSetOf(\n-            KtTokenId.EOL_COMMENT, KtTokenId.BLOCK_COMMENT, KtTokenId.DOC_COMMENT, KtTokenId.SHEBANG_COMMENT,\n-            BasicElementTypeId.WHITE_SPACE, BasicElementTypeId.BAD_CHARACTER, BasicElementTypeId.ERROR_ELEMENT,\n-            KtTokenId.SEMICOLON,\n-            NO_ID, // TODO: preserved for safety but should be removed in future because `NO_ID` should never occur during kotlin files parsing\n+        val ignoredTokensId: HashSet<SyntaxId> = hashSetOf(\n+            KotlinSyntaxTokenIds.EOL_COMMENT, KotlinSyntaxTokenIds.BLOCK_COMMENT, KotlinSyntaxTokenIds.DOC_COMMENT, KotlinSyntaxTokenIds.SHEBANG_COMMENT,\n+            BasicSyntaxElementTypeIds.WHITE_SPACE, BasicSyntaxElementTypeIds.BAD_CHARACTER, BasicSyntaxElementTypeIds.ERROR_ELEMENT,\n+            KotlinSyntaxTokenIds.SEMICOLON,\n+            BasicSyntaxElementTypeIds.NO_ID, // TODO: it should be removed, KT-91283\n         )\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9399#discussion_r4456511137"
+    },
+    "label": "NEGATIVE",
+    "description": "The TODO cites KT-91283, making the follow-up work traceable.",
+    "provenance": {
+        "workItemId": "pr-9399-d7a769f9b6a7c899",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    },
+    "syntheticExampleId": "todo-with-kt-91283-reference"
+}

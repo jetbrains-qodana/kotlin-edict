@@ -1,0 +1,11 @@
+{
+    "id": "kdoc-narrates-two-stage-loader",
+    "fileName": "SettingsLoader.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ]
+}

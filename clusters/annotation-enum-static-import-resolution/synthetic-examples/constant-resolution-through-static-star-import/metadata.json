@@ -1,0 +1,6 @@
+{
+    "id": "constant-resolution-through-static-star-import",
+    "fileName": "StaticStarConstantResolution.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

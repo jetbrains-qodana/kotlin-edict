@@ -1,0 +1,6 @@
+{
+    "id": "accessor-name-classification-negative",
+    "fileName": "AccessorNameClassification.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

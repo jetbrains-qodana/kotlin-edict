@@ -1,0 +1,11 @@
+{
+    "id": "public-backing-field-stub",
+    "fileName": "BackingFieldStubExample.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 13,
+            "end": 13
+        }
+    ]
+}

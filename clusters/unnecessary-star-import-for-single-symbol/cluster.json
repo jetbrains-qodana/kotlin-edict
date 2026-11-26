@@ -1,0 +1,5 @@
+{
+    "id": "unnecessary-star-import-for-single-symbol",
+    "language": "Kotlin",
+    "status": "Pending"
+}

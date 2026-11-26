@@ -1,0 +1,6 @@
+{
+    "id": "syntax-specific-kdoc-package",
+    "fileName": "KDocNodeTypeId.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

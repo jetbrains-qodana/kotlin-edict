@@ -1,0 +1,31 @@
+{
+    "id": "s-ded860a9ef",
+    "idempotencyKey": "pr-9173-71a4b4f5b5cb8f8c|1|NEGATIVE|compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/pipeline/JKlibIrOnlyDeclarationDeserializer.kt|0acefbed2693f4d36eecaea77ea08ff951ad5e7a|108:108",
+    "fileRevision": {
+        "path": "compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/pipeline/JKlibIrOnlyDeclarationDeserializer.kt",
+        "revision": "0acefbed2693f4d36eecaea77ea08ff951ad5e7a",
+        "expectedRanges": [
+            {
+                "start": 108,
+                "end": 108
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9173,
+        "title": "[JKlib] Hand the FIR2IR output to the consumer instead of round-tripping it through a KLIB",
+        "discussionMessages": [
+            "Same here: `topLevel.file.irFile.declarations += it`",
+            "Done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/pipeline/JKlibIrOnlyDeclarationDeserializer.kt\n+++ b/compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/pipeline/JKlibIrOnlyDeclarationDeserializer.kt\n@@ -81,3 +85,7 @@\n+            .also {\n+                it.parent = enclosingClass\n+                enclosingClass.declarations += it\n+            }\n     }\n \n     /**\n@@ -95,7 +103,10 @@\n             .deserializeDeclaration(topLevel.proto, parentStart = null)\n             // Like the IR linker does, parent the top-level declarations to their file, from which the file facade they belong\n             // to is computed.\n-            .also { it.parent = topLevel.file.irFile }\n+            .also {\n+                it.parent = topLevel.file.irFile\n+                topLevel.file.irFile.declarations += it\n+            }\n     }\n \n     private fun indexOf(library: KotlinLibrary): Map<IdSignature, TopLevelDeclaration> =\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9173#discussion_r4410699085"
+    },
+    "label": "NEGATIVE",
+    "description": "The deserialized top-level declaration is added to its parent file's declaration list after parenting.",
+    "provenance": {
+        "workItemId": "pr-9173-71a4b4f5b5cb8f8c",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

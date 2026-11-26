@@ -1,0 +1,6 @@
+{
+    "id": "nested-implementation-class",
+    "fileName": "NestedImplementationClass.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

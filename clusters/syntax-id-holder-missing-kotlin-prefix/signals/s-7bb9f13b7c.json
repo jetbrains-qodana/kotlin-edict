@@ -1,0 +1,33 @@
+{
+    "id": "s-7bb9f13b7c",
+    "idempotencyKey": "pr-9399-fb6b8f9228f191e9|0|POSITIVE|compiler/syntax.common/common/src/org/jetbrains/kotlin/syntax/SyntaxTokenIds.kt|c5805cf79212b43ad9168be8fcffeb9a25c81857|8:8",
+    "fileRevision": {
+        "path": "compiler/syntax.common/common/src/org/jetbrains/kotlin/syntax/SyntaxTokenIds.kt",
+        "revision": "c5805cf79212b43ad9168be8fcffeb9a25c81857",
+        "expectedRanges": [
+            {
+                "start": 8,
+                "end": 8
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9399,
+        "title": "[Parser, PSI, Raw FIR] Introduce the `core:language.syntax` module with platform-independent syntax IDs",
+        "discussionMessages": [
+            "Shouldn't we use `Kotlin` prefix (`KotlinSyntaxTokenIds`)? It seems other languages in IntelliJ follow this convention (at least some, including Java)",
+            "See the previous discussion: https://github.com/JetBrains/kotlin/pull/9399#discussion_r4465199688 What's your final suggestion?\r\n\r\n* `KotlinSyntaxTokenIds`\r\n* `KotlinSyntaxNodeTypeIds`\r\n* Do nothing for KDoc?",
+            "I'd say the name should be consistent with `SyntaxId`, which probably should be `KotlinSyntaxId`/`KotlinSyntaxTokenId`/`KotlinSyntaxElementType`.\r\nAnd their storage is `KotlinSyntaxIds`/`KotlinSyntaxTokenId`/etc.\r\nAs an example, Java has `JavaSyntaxTokenType` and `JavaSyntaxElementType`, while the type itself is `SyntaxElementType` (the common platform concept)"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/syntax.common/common/src/org/jetbrains/kotlin/syntax/SyntaxTokenIds.kt\n+++ /dev/null\n@@ -1,31 +0,0 @@\n-/*\n- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.\n- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n- */\n-\n-package org.jetbrains.kotlin.syntax\n-\n-object SyntaxTokenIds {\n-    const val DOC_COMMENT: SyntaxId = SyntaxBasicElementTypeIds.ERROR_ELEMENT + 1\n-    const val EOF: SyntaxId = DOC_COMMENT + 1\n-    const val RESERVED: SyntaxId = EOF + 1\n-    const val BLOCK_COMMENT: SyntaxId = RESERVED + 1\n-    const val EOL_COMMENT: SyntaxId = BLOCK_COMMENT + 1\n-    const val SHEBANG_COMMENT: SyntaxId = EOL_COMMENT + 1\n-\n-    const val INTEGER_LITERAL: SyntaxId = SHEBANG_COMMENT + 1\n-    const val FLOAT_LITERAL: SyntaxId = INTEGER_LITERAL + 1\n-    const val CHARACTER_LITERAL: SyntaxId = FLOAT_LITERAL + 1\n-\n-    const val CLOSING_QUOTE: SyntaxId = CHARACTER_LITERAL + 1\n-    const val OPEN_QUOTE: SyntaxId = CLOSING_QUOTE + 1\n-    const val REGULAR_STRING_PART: SyntaxId = OPEN_QUOTE + 1\n-    const val ESCAPE_SEQUENCE: SyntaxId = REGULAR_STRING_PART + 1\n-    const val SHORT_TEMPLATE_ENTRY_START: SyntaxId = ESCAPE_SEQUENCE + 1\n-    const val LONG_TEMPLATE_ENTRY_START: SyntaxId = SHORT_TEMPLATE_ENTRY_START + 1\n-    const val LONG_TEMPLATE_ENTRY_END: SyntaxId = LONG_TEMPLATE_ENTRY_START + 1\n-    const val DANGLING_NEWLINE: SyntaxId = LONG_TEMPLATE_ENTRY_END + 1\n-\n-    const val PACKAGE_KEYWORD: SyntaxId = DANGLING_NEWLINE + 1\n-    const val AS_KEYWORD: SyntaxId = PACKAGE_KEYWORD + 1\n-    const val TYPE_ALIAS_KEYWORD: SyntaxId = AS_KEYWORD + 1\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9399#discussion_r4485853077"
+    },
+    "label": "POSITIVE",
+    "description": "Syntax token ID storage used the generic name SyntaxTokenIds without a Kotlin prefix.",
+    "provenance": {
+        "workItemId": "pr-9399-fb6b8f9228f191e9",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    },
+    "syntheticExampleId": "generic-syntax-token-ids"
+}

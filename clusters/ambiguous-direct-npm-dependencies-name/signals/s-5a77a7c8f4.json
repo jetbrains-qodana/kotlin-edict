@@ -1,0 +1,32 @@
+{
+    "id": "s-5a77a7c8f4",
+    "idempotencyKey": "pr-8818-2c35cd297f9ebf10|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedPackageJsonTask.kt|838379cad149deb5bf350249405d1264311ed317|113:113",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedPackageJsonTask.kt",
+        "revision": "838379cad149deb5bf350249405d1264311ed317",
+        "expectedRanges": [
+            {
+                "start": 113,
+                "end": 113
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "Why are the direct and 'tool' dependencies handled differently?\n(More of a question for myself, I'll keep looking.)",
+            "okay, got it. Direct dependencies are 'user dependencies', and 'tool' dependencies are KGP's implicit npm tooling deps.",
+            "Yes, I believe `directDependencies` is not the best name. Let's call it `directUserDependencies` and make tool dependencies `npmToolingDependencies`"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedPackageJsonTask.kt\n+++ /dev/null\n@@ -90,47 +0,0 @@\n-    companion object {\n-        internal val HasPlatformDisambiguator.sharedPackageJsonTaskName: String\n-            get() = extensionName(\"sharedPackageJson\")\n-    }\n-}\n-\n-internal abstract class CompilationPackageJsonInputs {\n-\n-    @get:Input\n-    abstract val moduleName: Property<String>\n-\n-    @get:Input\n-    abstract val packageVersion: Property<String>\n-\n-    @get:Input\n-    abstract val main: Property<String>\n-\n-    @get:Input\n-    @get:Optional\n-    abstract val types: Property<String>\n-\n-    /** Declared by the user with `npm`, `npmDev`, `npmOptional` and `npmPeer`. */\n-    @get:Input\n-    abstract val directDependencies: SetProperty<DefaultKotlinNpmDependency>\n-\n-    /** Required by this compilation's tasks, test framework, webpack, etc. */\n-    @get:Input\n-    abstract val toolDependencies: SetProperty<DefaultKotlinNpmDependency>\n-\n-    /** Dependency projects' package.json and Maven klibs. */\n-    @get:InputFiles\n-    @get:PathSensitive(PathSensitivity.NONE)\n-    abstract val transitiveArtifacts: ConfigurableFileCollection\n-}\n-\n-/** `devDependencies` are not inherited. */\n-private fun PackageJsonDependencies.npmDependencies(): List<KotlinNpmDependency> {\n-    fun scope(scope: KotlinNpmDependency.Scope, dependencies: Map<String, String>) =\n-        dependencies.map { (name, version) -> DefaultKotlinNpmDependency(name, version, scope) }\n-\n-    return scope(KotlinNpmDependency.Scope.NORMAL, dependencies) +\n-            scope(KotlinNpmDependency.Scope.PEER, peerDependencies) +\n-            scope(KotlinNpmDependency.Scope.OPTIONAL, optionalDependencies)\n-}\n-\n-private fun KotlinNpmDependency.toDeclaration(): NpmDependencyDeclaration =\n-    NpmDependencyDeclaration(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4400736413"
+    },
+    "label": "POSITIVE",
+    "description": "The name directDependencies does not distinguish user-declared dependencies from other direct dependencies.",
+    "provenance": {
+        "workItemId": "pr-8818-2c35cd297f9ebf10",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

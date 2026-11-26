@@ -1,0 +1,30 @@
+{
+    "id": "s-411ec6bbb2",
+    "idempotencyKey": "pr-9842-93c0738a10c92cab|0|POSITIVE|compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/jsexport/ExportModelGenerator.kt|44179770f878b459518feebd37dc04945931b299|36:36",
+    "fileRevision": {
+        "path": "compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/jsexport/ExportModelGenerator.kt",
+        "revision": "44179770f878b459518feebd37dc04945931b299",
+        "expectedRanges": [
+            {
+                "start": 36,
+                "end": 36
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9842,
+        "title": "[JS] Build export model per declaration instead of per file",
+        "discussionMessages": [
+            "Minor: there is no point in using the memory-optimized version of `mapNotNull` if we're going to discard its result right away. I only makes sense to use memory-optimized versions if their result is stored somewhere long-term (like a JS AST or IR).\n\nBefore your changes, the result of calling `memoryOptimizedMapNotNull` would sometimes be returned from `generateExport` as is. This is not the case anymore."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/jsexport/ExportModelGenerator.kt\n+++ b/compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/jsexport/ExportModelGenerator.kt\n@@ -22,7 +22,6 @@\n import org.jetbrains.kotlin.name.FqName\n import org.jetbrains.kotlin.utils.addIfNotNull\n import org.jetbrains.kotlin.utils.keysToMap\n-import org.jetbrains.kotlin.utils.memoryOptimizedMapNotNull\n \n class ExportModelGenerator(val context: JsIrBackendContext, val generateNamespacesForPackages: Boolean) {\n     fun wrapInNamespaces(packageFqName: FqName, exports: List<ExportedDeclaration>): List<ExportedDeclaration> = when {\n@@ -33,7 +32,7 @@\n     }\n \n     fun generateExports(file: IrPackageFragment): Map<IrDeclaration, List<ExportedDeclaration>> =\n-        file.declarations.memoryOptimizedMapNotNull { declaration ->\n+        file.declarations.mapNotNull { declaration ->\n             declaration.takeIf { it.couldBeConvertedToExplicitExport() != true }\n                 ?.let(::exportDeclaration)\n                 ?.let { declaration to listOf(it) }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9842#discussion_r4587797144"
+    },
+    "label": "POSITIVE",
+    "description": "A transient export-model transformation uses the memory-optimized map-not-null implementation even though its result is immediately converted to a map.",
+    "provenance": {
+        "workItemId": "pr-9842-93c0738a10c92cab",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

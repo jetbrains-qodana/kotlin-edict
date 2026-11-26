@@ -1,0 +1,25 @@
+{
+    "id": "s-0e67f62115",
+    "idempotencyKey": "todo-missing-concrete-issue-reference|commit-f6d71bce08374730|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/testing/playwright/PlaywrightTestExecutor.kt|f6d71bce0837473058cd57f93dc69e127ddbeb97|117:117",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/testing/playwright/PlaywrightTestExecutor.kt",
+        "revision": "f6d71bce0837473058cd57f93dc69e127ddbeb97",
+        "expectedRanges": [
+            {
+                "start": 117,
+                "end": 117
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "f6d71bce0837473058cd57f93dc69e127ddbeb97",
+        "url": "https://github.com/JetBrains/kotlin/commit/f6d71bce0837473058cd57f93dc69e127ddbeb97"
+    },
+    "label": "NEGATIVE",
+    "description": "The TODO cites KT-86706 for using the runner name as the root ID.",
+    "provenance": {
+        "workItemId": "commit-f6d71bce08374730"
+    },
+    "syntheticExampleId": "todo-with-kt-86706-runner-root"
+}

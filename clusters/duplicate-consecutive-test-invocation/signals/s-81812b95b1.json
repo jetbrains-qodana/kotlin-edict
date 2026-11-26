@@ -1,0 +1,31 @@
+{
+    "id": "s-81812b95b1",
+    "idempotencyKey": "pr-8359-b6ac83dba0a3c9c8|0|POSITIVE|libraries/tools/kotlin-main-kts-test/test/org/jetbrains/kotlin/mainKts/test/mainKtsIT.kt|dff7a5b02b321a19cd748586f04f62d8fa6892bd|245:249",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-main-kts-test/test/org/jetbrains/kotlin/mainKts/test/mainKtsIT.kt",
+        "revision": "dff7a5b02b321a19cd748586f04f62d8fa6892bd",
+        "expectedRanges": [
+            {
+                "start": 245,
+                "end": 249
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8359,
+        "title": "Compiler: drop -Xuse-fir-lt compiler argument (KT-86283)",
+        "discussionMessages": [
+            "Sorry, there are a couple more issues.",
+            "This run is redundant, after you removed the option, it is equal to the previous one. Just drop it."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-main-kts-test/test/org/jetbrains/kotlin/mainKts/test/mainKtsIT.kt\n+++ b/libraries/tools/kotlin-main-kts-test/test/org/jetbrains/kotlin/mainKts/test/mainKtsIT.kt\n@@ -242,17 +242,6 @@\n                 classpath = listOf(mainKtsJar),\n             )\n \n-            runWithK2JVMCompiler(\n-                scriptPath,\n-                listOf(\"hello\"),\n-                classpath = listOf(mainKtsJar),\n-            )\n-\n-            runWithKotlincAndMainKts(\n-                scriptPath,\n-                listOf(\"hello\"),\n-            )\n-\n             runWithKotlincAndMainKts(\n                 scriptPath,\n                 listOf(\"hello\"),\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8359#discussion_r4515329734"
+    },
+    "label": "POSITIVE",
+    "description": "A K2 JVM compiler test invocation duplicates the immediately preceding call after its distinguishing option was removed.",
+    "provenance": {
+        "workItemId": "pr-8359-b6ac83dba0a3c9c8",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

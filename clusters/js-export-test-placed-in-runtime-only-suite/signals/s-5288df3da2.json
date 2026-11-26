@@ -1,0 +1,31 @@
+{
+    "id": "s-5288df3da2",
+    "idempotencyKey": "pr-9479-5533ddba09274d6d|0|POSITIVE|js/js.translator/testData/box/export/exportedSuspendAbstractAnonymous.kt|5dd860fe03d50bb4f1f42666d1533485b4f44efb|1:2",
+    "fileRevision": {
+        "path": "js/js.translator/testData/box/export/exportedSuspendAbstractAnonymous.kt",
+        "revision": "5dd860fe03d50bb4f1f42666d1533485b4f44efb",
+        "expectedRanges": [
+            {
+                "start": 1,
+                "end": 2
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9479,
+        "title": "[Tests] Add test data for KT-90587",
+        "discussionMessages": [
+            "Please prefer putting JS export tests into `js/js.translator/testData/typescript-export/js`: this way we can test not only the runtime behavior, but also .d.ts generation."
+        ],
+        "diffPositiveToNegative": "--- a/js/js.translator/testData/box/export/exportedSuspendAbstractAnonymous.kt\n+++ /dev/null\n@@ -1,38 +0,0 @@\n-// RUN_PLAIN_BOX_FUNCTION\n-// ISSUE: KT-90587\n-\n-// MODULE: lib\n-// FILE: lib.kt\n-\n-@JsExport\n-abstract class Base {\n-    abstract suspend fun value(x: Int): String\n-}\n-\n-private class NamedImplementation : Base() {\n-    override suspend fun value(x: Int): String = \"OK$x\"\n-}\n-\n-@JsExport\n-fun anonymous(): Base = object : Base() {\n-    override suspend fun value(x: Int): String = \"OK$x\"\n-}\n-\n-@JsExport\n-fun named(): Base = NamedImplementation()\n-\n-@JsExport\n-suspend fun callBase(base: Base): String = base.value(42)\n-\n-// FILE: main.js\n-async function box() {\n-    const anonymous = this.lib.anonymous();\n-    const named = this.lib.named();\n-    const results = [\n-        await anonymous.value(42),\n-        await named.value(42),\n-        await this.lib.callBase(anonymous),\n-        await this.lib.callBase(named)\n-    ].join(\";\");\n-    return results === \"OK42;OK42;OK42;OK42\" ? \"OK\" : results;\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9479#discussion_r4455459333"
+    },
+    "label": "POSITIVE",
+    "description": "A JS export test is placed in box/export, where it checks runtime behavior without TypeScript declaration generation.",
+    "provenance": {
+        "workItemId": "pr-9479-5533ddba09274d6d",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    },
+    "syntheticExampleId": "export-runtime-only-abstract-anonymous"
+}

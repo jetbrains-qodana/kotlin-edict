@@ -1,0 +1,30 @@
+{
+    "id": "s-52c28c33d5",
+    "idempotencyKey": "pr-9023-b0b334d0b9300cf2|2|NEGATIVE|compiler/build-tools/kotlin-build-tools-api-tests/src/testIcEvents/kotlin/IcEventCollectorTest.kt|e5078df86a7a21854c0c9dd1dd672daf9ea20624|6:6",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api-tests/src/testIcEvents/kotlin/IcEventCollectorTest.kt",
+        "revision": "e5078df86a7a21854c0c9dd1dd672daf9ea20624",
+        "expectedRanges": [
+            {
+                "start": 6,
+                "end": 6
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9023,
+        "title": "Typed Incremental Compilation Events Reporting",
+        "discussionMessages": [
+            "move this block on top, also better to add package"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api-tests/src/testIcEvents/kotlin/IcEventCollectorTest.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api-tests/src/testIcEvents/kotlin/IcEventCollectorTest.kt\n@@ -1,18 +1,27 @@\n-import org.jetbrains.kotlin.buildtools.api.BaseCompilationOperation\n+/*\n+ * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.\n+ * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n+ */\n+\n+package org.jetbrains.kotlin.buildtools.tests.compilation\n+\n import org.jetbrains.kotlin.buildtools.api.KotlinToolchains\n+import org.jetbrains.kotlin.buildtools.api.SourcesChanges\n+import org.jetbrains.kotlin.buildtools.api.BaseCompilationOperation.Companion.IC_EVENT_COLLECTOR\n import org.jetbrains.kotlin.buildtools.api.jvm.JvmPlatformToolchain.Companion.jvm\n import org.jetbrains.kotlin.buildtools.api.trackers.IcEvent\n import org.jetbrains.kotlin.buildtools.api.trackers.IcEventCollector\n-import org.jetbrains.kotlin.buildtools.tests.compilation.BaseCompilationTest\n+import org.jetbrains.kotlin.buildtools.tests.compilation.assertions.assertCompiledSources\n+import org.jetbrains.kotlin.buildtools.tests.compilation.model.BtaV2StrategyAgnosticCompilationTest\n import org.jetbrains.kotlin.buildtools.tests.compilation.model.BtaVersionsOnlyCompilationTest\n+import org.jetbrains.kotlin.buildtools.tests.compilation.model.jvmProject\n+import org.jetbrains.kotlin.test.TestMetadata\n import org.junit.jupiter.api.DisplayName\n import org.junit.jupiter.api.Assertions.assertEquals\n+import org.junit.jupiter.api.Assertions.assertTrue\n+import java.nio.file.Files\n import java.nio.file.Paths\n-\n-/*\n- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.\n- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n- */\n+import java.nio.file.StandardCopyOption\n \n class IcEventCollectorTest : BaseCompilationTest() {\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9023#discussion_r4323964477"
+    },
+    "label": "NEGATIVE",
+    "description": "The test source declares its intended package.",
+    "provenance": {
+        "workItemId": "pr-9023-b0b334d0b9300cf2",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

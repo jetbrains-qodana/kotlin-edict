@@ -1,0 +1,32 @@
+{
+    "id": "s-c40aa3d89a",
+    "idempotencyKey": "pr-7989-1a3dd3106b9a1944|7|NEGATIVE|libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt|f8ab3be9c9782817f587173c4a3eac17d2f9a8c3|219:219",
+    "fileRevision": {
+        "path": "libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt",
+        "revision": "f8ab3be9c9782817f587173c4a3eac17d2f9a8c3",
+        "expectedRanges": [
+            {
+                "start": 219,
+                "end": 219
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 7989,
+        "title": "[Klib] Deprecate reading `KlibModuleMetadata.name`",
+        "discussionMessages": [
+            "We should be ready to read KLIBs with the new MV - w/o the header file. So, `name` should be made nullable. And `KlibModuleMetadata.readLenient()` should not fail when there is no header file.\r\n\r\nAlso, `KlibModuleMetadata.write()` should fail if `name == null` because we don't yet support writing the metadata w/o the header file.",
+            "This will require making `moduleHeaderData` in `KlibModuleMetadata.MetadataLibraryProvider` also nullable.\r\n",
+            "> We should be ready to read KLIBs with the new MV - w/o the header file. \r\n\r\nPlease add a test on this."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt\n+++ b/libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt\n@@ -187,16 +198,25 @@\n \n         val packageFragmentNames: List<String> = groupedFragments.map { it.key }\n         val emptyPackageFragmentNames: List<String> = groupedFragments.filter { it.value.all(KmModuleFragment::isEmpty) }.map { it.key }\n-        val versionExt = KlibMetadataVersionWriteExtension(metadataVersion)\n+\n+        val writeExtensions = if (writeStrategy != KlibModuleFragmentWriteStrategy.DEFAULT)\n+            listOf(\n+                KlibTypeWriteExtension(writeStrategy::processType),\n+                KlibAnnotationWriteExtension(writeStrategy::processAnnotation),\n+                KlibMetadataVersionWriteExtension(metadataVersion),\n+            )\n+        else\n+            listOf(KlibMetadataVersionWriteExtension(metadataVersion))\n+\n         val groupedProtos = groupedFragments.mapValues { [_, fragments] ->\n             fragments.map { mf ->\n-                val c = WriteContext(ApproximatingStringTable(), listOf(versionExt))\n+                val c = WriteContext(ApproximatingStringTable(), writeExtensions)\n                 KlibModuleFragmentWriter(c.strings as ApproximatingStringTable, c.contextExtensions).also { it.writeModuleFragment(mf) }.write()\n             }\n         }\n \n         @Suppress(\"DEPRECATION\") // The name keeps being written to the header until it is dropped (KT-87197).\n-        val moduleName = name\n+        val moduleName = name ?: error(\"The module name is required to write the metadata header in MV < 2.6.0 (see https://youtrack.jetbrains.com/issue/KT-87197)\")\n         return SerializedKlibMetadata(\n             KlibMetadataProtoBuf.Header.newBuilder().also { proto ->\n                 proto.moduleName = wrapModuleName(moduleName)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/7989#discussion_r3965973476"
+    },
+    "label": "NEGATIVE",
+    "description": "Metadata writing fails explicitly when the module name needed for the legacy header is absent.",
+    "provenance": {
+        "workItemId": "pr-7989-1a3dd3106b9a1944",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

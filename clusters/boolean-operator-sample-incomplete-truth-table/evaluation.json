@@ -1,0 +1,92 @@
+{
+    "inspectionHash": "573e89554b1ef069c5144cb723146736c760aae5b3977a90794f1687f53db0c5",
+    "exampleSetDigest": "85856c90dfdb8378051a27237c775bde5a48a0557f220bff0c3f304b8f1141ed",
+    "examples": {
+        "and-complete-truth-table": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "and-incomplete-truth-table": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "complete-truth-table-out-of-order": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "incomplete-canonical-prefix-truth-table": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "incomplete-truth-table-with-aliased-assertions": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "incomplete-truth-table-with-assertion-messages": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "incomplete-truth-table-with-qualified-assertions": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "or-complete-truth-table": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "or-incomplete-truth-table": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "symbolic-short-circuit-operators": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "xor-covers-complete-truth-table": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "xor-incomplete-truth-table": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "aeb07db9a61d5bbe29b220a78be9c2894d3b6c1f",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/kwPym/reports/g4qQd4"
+    },
+    "inspectionName": "Boolean operator sample has an incomplete or unordered truth table",
+    "inspectionDescription": "<html>\n<body>\nReports truth-table-like Kotlin samples for the Boolean infix functions\n<code>and</code>, <code>or</code>, and <code>xor</code> when their direct\nassertions do not cover all four literal operand combinations in the\ncanonical order: false/false, false/true, true/false, true/true.\n</body>\n</html>",
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

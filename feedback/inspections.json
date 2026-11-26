@@ -1,0 +1,114 @@
+[
+    {
+        "clusterId": "annotation-enum-static-import-resolution",
+        "digest": "aecbab798879bacc285261ed7f5ec20e5d344e8bf6f847255070a05bf142032f",
+        "path": "inspections/annotation-enum-static-import-resolution.inspection.kts",
+        "inspectionName": "Static-star member lookup preserves external fallback",
+        "inspectionDescription": "<html>\n<body>\nReports static-star member lookup iterations that exit when primary owner or class-adapter\nresolution fails. The imported owner may still denote a JVM facade or externally resolved\ncontainer, so the iteration must preserve the owner for its independent fallback lookup.\n</body>\n</html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "artifact-type-attribute-set-on-configuration",
+        "digest": "8326a4c779bd0f59f946f21c866e4eae5692109a3c4b758a87eb0e142312fd73",
+        "path": "inspections/artifact-type-attribute-set-on-configuration.inspection.kts",
+        "inspectionName": "Artifact type attribute set directly on a Gradle configuration",
+        "inspectionDescription": "<html><body>\nReports assignments of <code>ArtifactTypeDefinition.ARTIFACT_TYPE_ATTRIBUTE</code> directly to a Gradle configuration.\nTo request an artifact type, set the attribute on an artifact view instead. For outgoing artifacts, declare the artifact type on the artifact.\n</body></html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "bare-name-lookup-ignores-outer-classes",
+        "digest": "d22fe8954c42e06685ade21c02305abd7feb2ee5fabf2b0ba412ac06be5fd151",
+        "path": "inspections/bare-name-lookup-ignores-outer-classes.inspection.kts",
+        "inspectionName": "Simple-name lookup stops at the immediate class",
+        "inspectionDescription": "<html>\n<body>\nReports simple-name lookup functions that query only their immediate class context even though\nthat context exposes a lexical enclosing-class link. Lexical lookup should continue through\nenclosing classes when the immediate class does not contain the requested member.\n</body>\n</html>",
+        "precision": 0.9
+    },
+    {
+        "clusterId": "boolean-accumulation-loop-can-use-any",
+        "digest": "380d81dad855b0bb57a110f8179131f0d084627c7b72234f2011584178a2e8ed",
+        "path": "inspections/boolean-accumulation-loop-can-use-any.inspection.kts",
+        "inspectionName": "Boolean accumulation loop can use any",
+        "inspectionDescription": "<html>\n<body>\nReports a mutable Boolean initialized to <code>false</code>, set to <code>true</code> by the\nsole statement of a <code>for</code> loop, and returned immediately afterwards. Such an\naccumulating search flag can be expressed directly with <code>any</code>, avoiding a mutable\nvariable and making the search intent explicit. A leading <code>!flag</code> guard is allowed.\nLoops that perform another action, reset the flag, or invoke an unqualified condition helper\nwhose repeated effects may be required are not reported.\n</body>\n</html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "boolean-operator-comment-names-wrong-operator",
+        "digest": "726d8e498f990a213d77834185b448edfbe02b2453bdd27eec1a6700b1b332b6",
+        "path": "inspections/boolean-operator-comment-names-wrong-operator.inspection.kts",
+        "inspectionName": "Boolean operator comment names the wrong operator",
+        "inspectionDescription": "<html>\n<body>\n    Reports comments that name a different Boolean operator family than the operator used by the\n    immediately following Kotlin statement. Operator names in backticks, qualified Boolean operator\n    names, leading capitalized operator names, and standalone or backticked short-circuit symbols\n    are recognized. Boolean expressions embedded in comments are not treated as operator names.\n</body>\n</html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "boolean-operator-sample-incomplete-truth-table",
+        "digest": "573e89554b1ef069c5144cb723146736c760aae5b3977a90794f1687f53db0c5",
+        "path": "inspections/boolean-operator-sample-incomplete-truth-table.inspection.kts",
+        "inspectionName": "Boolean operator sample has an incomplete or unordered truth table",
+        "inspectionDescription": "<html>\n<body>\nReports truth-table-like Kotlin samples for the Boolean infix functions\n<code>and</code>, <code>or</code>, and <code>xor</code> when their direct\nassertions do not cover all four literal operand combinations in the\ncanonical order: false/false, false/true, true/false, true/true.\n</body>\n</html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "boolean-truth-table-comment-inside-assertions",
+        "digest": "3b1b5e6e200d4e3e3e398020cc83a27e5da66be35a3d4a64e696160da06b1ba1",
+        "path": "inspections/boolean-truth-table-comment-inside-assertions.inspection.kts",
+        "inspectionName": "Boolean truth-table comment interrupts assertions",
+        "inspectionDescription": "<html>\n<body>\n    Reports comments placed between assertions that exercise the same Boolean operator with\n    literal operands. A comment that introduces a Boolean truth table belongs before the\n    assertion sequence so that it does not interrupt the table.\n</body>\n</html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "broad-illegal-state-catch-in-argument-setter",
+        "digest": "6b8806703490665825b8429a4c98560b287fc22c92812129bf0bede8543e9add",
+        "path": "inspections/broad-illegal-state-catch-in-argument-setter.inspection.kts",
+        "inspectionName": "IllegalStateException catch covers multiple calls",
+        "inspectionDescription": "<html>\n<body>\nReports catches of <code>IllegalStateException</code> whose protected region performs\nmultiple calls. Such a handler cannot distinguish the state failure it intends to\nrecover from from an <code>IllegalStateException</code> thrown by another call, and may\naccidentally hide conversion, validation, or setter failures.\n</body>\n</html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "builder-default-comment-omits-runtime-evaluation",
+        "digest": "aa051d0163681e6965d01afbc829562cb28e51cb54fcb54edd073dee400dc38d",
+        "path": "inspections/builder-default-comment-omits-runtime-evaluation.inspection.kts",
+        "inspectionName": "Builder default comment omits runtime evaluation",
+        "inspectionDescription": "<html>\n<body>\nReports comments on <code>@Builder.Default</code> constructor parameters that say a\ndefault is not evaluatable at compile time but omit an affirmative explanation that\nthe builder can calculate the value at runtime. Such comments can incorrectly suggest\nthat the default is unsupported even though the builder evaluates it while building.\n</body>\n</html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "kdoc-repeats-implementation-details",
+        "digest": "0194591de09d1447f87482f3dcfcc330d81e89dcedf2b9f7005c0f72b2c0c009",
+        "path": "inspections/kdoc-repeats-implementation-details.inspection.kts",
+        "inspectionName": "KDoc appears to repeat declaration or implementation details",
+        "inspectionDescription": "<html><body>\nReports KDoc that appears to restate a function signature, spell out opposite values of a flag,\nor narrate identifiers and operations visible in the function body rather than explaining its contract.\nThese checks use wording and local source structure; review the marked passage before removing it.\n</body></html>",
+        "precision": 0.9838709677419355
+    },
+    {
+        "clusterId": "public-visibility-on-internal-implementation-types",
+        "digest": "adda9fa76d8bc95bd9aa3173cd7a51ccb44f8cc9f7299b82b907af8e7caa5a9b",
+        "path": "inspections/public-visibility-on-internal-implementation-types.inspection.kts",
+        "inspectionName": "Public type with implementation naming",
+        "inspectionDescription": "<html>\n<body>\n    <p>Reports a public top-level Kotlin type whose name or package identifies it as an implementation detail.\n    An <code>Impl</code> type name is an explicit naming convention. An <code>impl</code> or <code>internal</code>\n    package segment is a convention for implementation classes and objects. A package name alone is not used to\n    flag interfaces, abstract or sealed classes, enums, annotation classes, or type aliases.</p>\n    <p>Check whether the type is intended to be public. Consider <code>internal</code> if it is not part of a\n    public contract. The inspection does not determine whether other files use the type.</p>\n</body>\n</html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "syntax-id-declarations-in-overly-general-package",
+        "digest": "b69b5d975f553c5ef4dced362ecdc14cca07490a97f8cdbe408604b8df62e198",
+        "path": "inspections/syntax-id-declarations-in-overly-general-package.inspection.kts",
+        "inspectionName": "Syntax identity APIs use an overly general package",
+        "inspectionDescription": "<html>\n<body>\n    Reports Kotlin syntax-identity APIs declared directly in the broad\n    <code>org.jetbrains.kotlin</code> package. Syntax ID functions and\n    node/token type-ID containers should use a syntax-specific package so\n    their ownership is explicit.\n</body>\n</html>",
+        "precision": 0.75
+    },
+    {
+        "clusterId": "syntax-id-holder-missing-kotlin-prefix",
+        "digest": "3859b2578932e483ba1660187c91c0391f8fe71fd8cc096d87fa447bd7ac7613",
+        "path": "inspections/syntax-id-holder-missing-kotlin-prefix.inspection.kts",
+        "inspectionName": "Kotlin syntax token ID holder lacks the full Kotlin prefix",
+        "inspectionDescription": "<html>\n<body>\n    Reports objects in the <code>org.jetbrains.kotlin</code> package namespace that store syntax token IDs\n    but whose names do not start with the full <code>Kotlin</code> prefix. The full language name distinguishes shared syntax-model\n    infrastructure from generic platform concepts and from PSI declarations conventionally\n    prefixed with <code>Kt</code>.\n</body>\n</html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "top-level-internal-declaration-referenced-in-file",
+        "digest": "b74a9ae17864a5bcb1f0a9111b617506b3700808f3ef070edb79a8afac1406fe",
+        "path": "inspections/top-level-internal-declaration-referenced-in-file.inspection.kts",
+        "inspectionName": "Top-level internal declaration referenced in its file",
+        "inspectionDescription": "<html>\n<body>\n    Reports top-level Kotlin functions and properties that use <code>internal</code> visibility and are referenced\n    from the same file. A same-file reference can indicate that the declaration is a candidate for narrower\n    visibility; callers outside the file must still be considered before changing it to <code>private</code>.\n</body>\n</html>",
+        "precision": 1.0
+    }
+]

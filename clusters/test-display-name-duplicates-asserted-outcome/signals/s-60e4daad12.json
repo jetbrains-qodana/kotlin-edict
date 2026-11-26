@@ -1,0 +1,32 @@
+{
+    "id": "s-60e4daad12",
+    "idempotencyKey": "pr-9597-c701d4e9c9cec1da|0|POSITIVE|compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt|e1c7770a809a4c0c6e942b6ace44e76969723917|376:376",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt",
+        "revision": "e1c7770a809a4c0c6e942b6ace44e76969723917",
+        "expectedRanges": [
+            {
+                "start": 376,
+                "end": 376
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9597,
+        "title": "[BTA] Cover JsDtsGenerationOperation options and restructure tests",
+        "discussionMessages": [
+            "I think there's no need for such verbose commit message which just mostly rephrases what is done in the commit itself",
+            "Probably same here",
+            "Applied."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt\n@@ -373,7 +371,7 @@\n         assertEquals(JsDtsGranularity.WHOLE_PROGRAM, perModule[JsDtsGenerationOperation.GRANULARITY])\n     }\n \n-    @DisplayName(\"configureFrom with typed arguments takes COMPILE_LONG_AS_BIG_INT from X_ES_LONG_AS_BIGINT, even when TARGET is set\")\n+    @DisplayName(\"configureFrom with typed arguments: explicit X_ES_LONG_AS_BIGINT takes precedence over auto-configuration from TARGET\")\n     @BtaVersionsOnlyCompilationTest\n     fun configureFromTypedArgumentsTakesExplicitLongAsBigInt(kotlinToolchain: KotlinToolchains) {\n         kotlinToolchain.assumeJsDtsGenerationIsSupported()\n@@ -388,7 +386,7 @@\n         assertEquals(false, es2020ExplicitFalse[JsDtsGenerationOperation.COMPILE_LONG_AS_BIG_INT])\n     }\n \n-    @DisplayName(\"configureFrom with typed arguments derives COMPILE_LONG_AS_BIG_INT from TARGET: on for ES2020, off for older\")\n+    @DisplayName(\"configureFrom with typed arguments derives COMPILE_LONG_AS_BIG_INT from TARGET\")\n     @BtaVersionsOnlyCompilationTest\n     fun configureFromTypedArgumentsDerivesLongAsBigIntFromTarget(kotlinToolchain: KotlinToolchains) {\n         kotlinToolchain.assumeJsDtsGenerationIsSupported()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9597#discussion_r4524300221"
+    },
+    "label": "POSITIVE",
+    "description": "The test display name described explicit long-as-bigint precedence verbosely and ambiguously.",
+    "provenance": {
+        "workItemId": "pr-9597-c701d4e9c9cec1da",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

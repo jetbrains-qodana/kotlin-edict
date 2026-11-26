@@ -1,0 +1,32 @@
+{
+    "id": "s-6d2533b9e1",
+    "idempotencyKey": "pr-9344-afdbea177649a9fa|2|POSITIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/ResolveUtils.kt|c73e31190d79cb27ee6408728b5f0316498a756e|939:939",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/ResolveUtils.kt",
+        "revision": "c73e31190d79cb27ee6408728b5f0316498a756e",
+        "expectedRanges": [
+            {
+                "start": 939,
+                "end": 939
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9344,
+        "title": "Rich Errors DFA & Exhaustive When",
+        "discussionMessages": [
+            "Nice work! Didn't turn out to be too many changes on the DFA side of things. Adding a new entry to `Operation` seems to have been the way to go! 👍 ",
+            "nit: So many different names for a `SessionHolder` context parameter throughout our code... ☹️ We really should try to standardize on something. A name is also not even needed here.",
+            "Cleaned up."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/ResolveUtils.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/ResolveUtils.kt\n@@ -927,16 +927,16 @@\n  *\n  * A notable counterexample is `T & NonError` where `T : X | MyError` which is the type of the safe receiver in `t|.someCall()`.\n  */\n-context(context: SessionHolder)\n+context(holder: SessionHolder)\n fun ConeKotlinType.isUnsafeUnion(): Boolean {\n-    return unionSuperTypeOrNull(context.session) != null &&\n-            !isSubtypeOf(StandardTypes.NullableNonError, context.session)\n+    return unionSuperTypeOrNull(holder.session) != null &&\n+            !isSubtypeOf(StandardTypes.NullableNonError, holder.session)\n }\n \n /**\n  * True when [canBeNull] or [isUnsafeUnion].\n  */\n-context(sessionHolder: SessionHolder)\n+context(_: SessionHolder)\n fun ConeKotlinType.isUnsafeAsDispatchReceiver(): Boolean {\n     return canBeNull() || isUnsafeUnion()\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9344#discussion_r4402163761"
+    },
+    "label": "POSITIVE",
+    "description": "An unused SessionHolder context parameter is unnecessarily named sessionHolder.",
+    "provenance": {
+        "workItemId": "pr-9344-afdbea177649a9fa",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

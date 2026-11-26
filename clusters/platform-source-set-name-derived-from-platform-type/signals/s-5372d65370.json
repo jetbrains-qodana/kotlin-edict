@@ -1,0 +1,30 @@
+{
+    "id": "s-5372d65370",
+    "idempotencyKey": "pr-9388-b5fc85a6d3f6d690|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/mpp/ClasspathMetadataIncrementalIT.kt|0eecaec4656337c49adfbde603d4270dc829259e|34:34",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/mpp/ClasspathMetadataIncrementalIT.kt",
+        "revision": "0eecaec4656337c49adfbde603d4270dc829259e",
+        "expectedRanges": [
+            {
+                "start": 34,
+                "end": 34
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9388,
+        "title": "Support IC of common code for JS KMP projects",
+        "discussionMessages": [
+            "nit: this branch is only correct for js and jvm; imho it would be better to just pass the platform source set name in the constructor"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/mpp/ClasspathMetadataIncrementalIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/mpp/ClasspathMetadataIncrementalIT.kt\n@@ -30,11 +31,12 @@\n abstract class ClasspathMetadataIncrementalITBase(\n     val platformType: KotlinPlatformType,\n     val taskToExecute: String,\n+    val platformSourceSet: String,\n     val setupBuildScript: GradleProjectBuildScriptInjectionContext.() -> Unit,\n ) : KGPBaseTest() {\n \n     override val defaultBuildOptions: BuildOptions\n-        get() = super.defaultBuildOptions.copy(logLevel = LogLevel.DEBUG).let {\n+        get() = super.defaultBuildOptions.copy(buildReport = listOf(BuildReportType.FILE)).let {\n             when (platformType) {\n                 KotlinPlatformType.js -> it.copy(enableJsUnsafeIncrementalCompilationForMultiplatform = true)\n                     .disableIsolatedProjectsBecauseOfJsAndWasmKT75899()\n@@ -44,11 +46,6 @@\n             }\n         }\n \n-    protected val platformSourceSet = when (platformType) {\n-        KotlinPlatformType.wasm -> \"wasmJsMain\"\n-        else -> \"${platformType.name}Main\"\n-    }\n-\n     @GradleTest\n     @DisplayName(\"A recompiled common source resolves against common declarations only\")\n     fun testCommonSourceResolvesAgainstCommonDeclarations(gradleVersion: GradleVersion) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9388#discussion_r4525448889"
+    },
+    "label": "NEGATIVE",
+    "description": "The base test receives the exact platform source-set name as a constructor argument.",
+    "provenance": {
+        "workItemId": "pr-9388-b5fc85a6d3f6d690",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "id": "captured-context-abbreviation-filter",
+    "fileName": "CapturedContextAbbreviationFilter.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

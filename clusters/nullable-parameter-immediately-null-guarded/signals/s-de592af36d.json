@@ -1,0 +1,31 @@
+{
+    "id": "s-de592af36d",
+    "idempotencyKey": "pr-9073-257c8a9f16746cca|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|f932ac68ffde2b87cbb1384662cecaf638c314a0|282:283",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "f932ac68ffde2b87cbb1384662cecaf638c314a0",
+        "expectedRanges": [
+            {
+                "start": 282,
+                "end": 283
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "Just adding a safe call on a line below make this one redundant.",
+            "done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -279,6 +396,3 @@\n-        return findFieldValue(javaClass, fieldName, mutableSetOf())\n-    }\n-\n-    private fun findFieldValue(javaClass: JavaClass?, fieldName: String, visited: MutableSet<ClassId>): FieldValue? {\n-        javaClass ?: return null\n+    /** Looks [memberName] up among the fields of [javaClass] and then of its supertypes (JLS 8.3). */\n+    private fun findMember(javaClass: JavaClass, memberName: String, visited: MutableSet<ClassId>): MemberResolutionResult? {\n         val classId = javaClass.classId ?: return null\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4403506979"
+    },
+    "label": "POSITIVE",
+    "description": "The member-search helper accepted a nullable class and immediately returned when it was null.",
+    "provenance": {
+        "workItemId": "pr-9073-257c8a9f16746cca",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

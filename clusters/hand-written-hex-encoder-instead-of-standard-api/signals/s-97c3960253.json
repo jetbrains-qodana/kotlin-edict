@@ -1,0 +1,30 @@
+{
+    "id": "s-97c3960253",
+    "idempotencyKey": "pr-9296-149eb6dc228465b6|0|POSITIVE|compiler/daemon/daemon-common/src/org/jetbrains/kotlin/daemon/common/DaemonConnectionAuth.kt|1002fb13eb8f0a19763f721d2fbb4aa9c0e8da84|198:198",
+    "fileRevision": {
+        "path": "compiler/daemon/daemon-common/src/org/jetbrains/kotlin/daemon/common/DaemonConnectionAuth.kt",
+        "revision": "1002fb13eb8f0a19763f721d2fbb4aa9c0e8da84",
+        "expectedRanges": [
+            {
+                "start": 198,
+                "end": 198
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9296,
+        "title": "[Daemon] Authenticate network connections",
+        "discussionMessages": [
+            "`toHexString`?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/daemon/daemon-common/src/org/jetbrains/kotlin/daemon/common/DaemonConnectionAuth.kt\n+++ b/compiler/daemon/daemon-common/src/org/jetbrains/kotlin/daemon/common/DaemonConnectionAuth.kt\n@@ -195,7 +191,7 @@\n     val tempFile = Files.createTempFile(directory, runFile.name, \".tmp\")\n     try {\n         restrictAccessToOwner(tempFile)\n-        Files.write(tempFile, secret.toHex().toByteArray(Charsets.US_ASCII))\n+        Files.write(tempFile, secret.toHexString().toByteArray(Charsets.US_ASCII))\n         Files.move(tempFile, runFile.toPath(), StandardCopyOption.ATOMIC_MOVE)\n     } finally {\n         Files.deleteIfExists(tempFile)\n@@ -204,9 +200,11 @@\n \n fun readRunFileSecret(runFile: File): ByteArray? =\n     try {\n-        runFile.readText(Charsets.US_ASCII).trim().fromHex()?.takeIf { it.size == DAEMON_AUTH_SECRET_SIZE }\n+        runFile.readText(Charsets.US_ASCII).trim().hexToByteArray().takeIf { it.size == DAEMON_AUTH_SECRET_SIZE }\n     } catch (_: IOException) {\n         null\n+    } catch (_: IllegalArgumentException) {\n+        null\n     }\n \n private fun restrictAccessToOwner(path: Path) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9296#discussion_r4385538371"
+    },
+    "label": "POSITIVE",
+    "description": "Run-file secret encoding calls a hand-written byte-array hex formatter instead of the standard API.",
+    "provenance": {
+        "workItemId": "pr-9296-149eb6dc228465b6",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

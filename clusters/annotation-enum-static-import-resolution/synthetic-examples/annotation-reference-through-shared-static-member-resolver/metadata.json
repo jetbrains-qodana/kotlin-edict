@@ -1,0 +1,6 @@
+{
+    "id": "annotation-reference-through-shared-static-member-resolver",
+    "fileName": "JavaAnnotationOverAst.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

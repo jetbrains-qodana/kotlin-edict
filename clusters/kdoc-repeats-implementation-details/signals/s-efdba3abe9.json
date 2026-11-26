@@ -1,0 +1,32 @@
+{
+    "id": "s-efdba3abe9",
+    "idempotencyKey": "pr-9693-5e3be459daab06fb|0|POSITIVE|compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/psiUtil/ktPsiUtil.kt|af7382510077388288ea6f639e96e8af64a8cd46|719:721",
+    "fileRevision": {
+        "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/psiUtil/ktPsiUtil.kt",
+        "revision": "af7382510077388288ea6f639e96e8af64a8cd46",
+        "expectedRanges": [
+            {
+                "start": 719,
+                "end": 721
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9693,
+        "title": "KT-91441 [LL] Build lazy bodies of companion block members as static",
+        "discussionMessages": [
+            "Isn't it a kind of obvious thing?",
+            "488951ac58202e99bf3f9494a669350566c50cc7"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/psiUtil/ktPsiUtil.kt\n+++ b/compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/psiUtil/ktPsiUtil.kt\n@@ -716,10 +716,6 @@\n  * Whether this declaration is a direct member of a\n  * [companion block](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0449-companions-block-extension.md#companion-blocks).\n  *\n- * It is `false` for declarations nested deeper, such as local declarations and the members of a class declared in the block, and for\n- * the members of a companion object. The check is syntactic: it is `true` even for a declaration that is not allowed in a companion\n- * block, such as a class.\n- *\n  * ### Example:\n  *\n  * ```kotlin\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9693#discussion_r4524829075"
+    },
+    "label": "POSITIVE",
+    "description": "The API documentation redundantly restates obvious exclusions that are already clear from the direct-member definition and example.",
+    "provenance": {
+        "workItemId": "pr-9693-5e3be459daab06fb",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    },
+    "syntheticExampleId": "direct-companion-block-member-exclusions"
+}

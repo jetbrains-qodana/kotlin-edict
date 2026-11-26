@@ -1,0 +1,11 @@
+{
+    "id": "bounded-type-parameter-object-erasure-positive",
+    "fileName": "MappedCollectionSignature.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 40,
+            "end": 42
+        }
+    ]
+}

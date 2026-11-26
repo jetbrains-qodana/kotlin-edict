@@ -1,0 +1,32 @@
+{
+    "id": "s-8c98ea0e3b",
+    "idempotencyKey": "pr-9045-b9a890eec6c0e826|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/SerializationUtils.kt|dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36|19:32",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/SerializationUtils.kt",
+        "revision": "dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36",
+        "expectedRanges": [
+            {
+                "start": 19,
+                "end": 32
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "I'll probably amend this PR to remove matching by annotation and instead pre-generate a map <String,KMutableProperty> in each class that needs it for easier lookups ",
+            "for now that refactor is in the first commit in the next (WIP) PR - to be broken out into smaller pieces:\r\nhttps://github.com/JetBrains/kotlin/pull/9181/commits",
+            "(the commit was added to this PR)"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/SerializationUtils.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/SerializationUtils.kt\n@@ -14,30 +14,28 @@\n import java.nio.file.Path\n import kotlin.io.path.Path\n import kotlin.io.path.pathString\n-import kotlin.reflect.KClass\n-import kotlin.reflect.KMutableProperty\n-import kotlin.reflect.full.declaredMemberProperties\n+import kotlin.reflect.KMutableProperty1\n \n-\n-private fun KClass<*>.findPropertyWithSerialName(name: String): KMutableProperty<*> {\n-    return this.declaredMemberProperties.filterIsInstance<KMutableProperty<*>>()\n-        .firstOrNull { it.annotations.any { ann -> ann is SerialName && ann.value == name } }\n-        ?: error(\"Property with serial name $name not found in $this\")\n-}\n-\n-internal fun <T, K : Any> KClass<K>.getPropertyWithSerialNameValue(obj: K, name: String): T {\n+internal fun <T, K : Any> K.getPropertyByName(\n+    propertyAccessors: Map<String, KMutableProperty1<*, out Any?>>,\n+    name: String,\n+): T {\n     @Suppress(\"UNCHECKED_CAST\")\n-    return findPropertyWithSerialName(name).getter.call(obj) as T\n+    return (propertyAccessors[name] ?: error(\"Property with name $name not found in $this\")).getter.call(this) as T\n }\n \n-internal fun <T, K : Any> KClass<K>.setPropertyWithSerialNameValue(obj: K, name: String, value: T) {\n-    findPropertyWithSerialName(name).setter.call(obj, value)\n+internal fun <T, K : Any> K.setPropertyByName(\n+    propertyAccessors: Map<String, KMutableProperty1<*, out Any?>>,\n+    name: String,\n+    value: T,\n+) {\n+    (propertyAccessors[name] ?: error(\"Property with name $name not found in $this\")).setter.call(this, value)\n }\n \n internal object PathAsStringSerializer : KSerializer<Path> {\n     override val descriptor = PrimitiveSerialDescriptor(\"Path\", PrimitiveKind.STRING)\n \n-    override fun serialize(encoder: Encoder, value: Path) = encoder.encodeString(value.pathString)\n+    override fun serialize(encoder: Encoder, value: Path) = encoder.encodeString(value.toFile().path)\n \n     override fun deserialize(decoder: Decoder): Path = Path(decoder.decodeString())\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4313018000"
+    },
+    "label": "NEGATIVE",
+    "description": "Property lookup uses the supplied pre-generated name-to-property accessor map.",
+    "provenance": {
+        "workItemId": "pr-9045-b9a890eec6c0e826",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

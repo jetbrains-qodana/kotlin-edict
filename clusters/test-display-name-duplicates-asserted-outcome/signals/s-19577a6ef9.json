@@ -1,0 +1,32 @@
+{
+    "id": "s-19577a6ef9",
+    "idempotencyKey": "pr-9597-0127f8cae50da9d9|0|POSITIVE|compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt|e1c7770a809a4c0c6e942b6ace44e76969723917|292:292",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt",
+        "revision": "e1c7770a809a4c0c6e942b6ace44e76969723917",
+        "expectedRanges": [
+            {
+                "start": 292,
+                "end": 292
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9597,
+        "title": "[BTA] Cover JsDtsGenerationOperation options and restructure tests",
+        "discussionMessages": [
+            "I think there's no need for such verbose commit message which just mostly rephrases what is done in the commit itself",
+            "I'd suggest a rephrasing for clarity:\n\n```suggestion\n    @DisplayName(\"configureFrom with typed arguments: explicit MODULE_KIND takes precedence over auto-configuration from TARGET\")\n```",
+            "Applied."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt\n@@ -289,7 +287,7 @@\n         assertEquals(true, dataClassCopy[JsDtsGenerationOperation.DATA_CLASS_COPY_RESPECTS_CONSTRUCTOR_VISIBILITY])\n     }\n \n-    @DisplayName(\"configureFrom with typed arguments takes MODULE_KIND from the linking MODULE_KIND, even when TARGET is set\")\n+    @DisplayName(\"configureFrom with typed arguments: explicit MODULE_KIND takes precedence over auto-configuration from TARGET\")\n     @BtaVersionsOnlyCompilationTest\n     fun configureFromTypedArgumentsTakesExplicitModuleKind(kotlinToolchain: KotlinToolchains) {\n         kotlinToolchain.assumeJsDtsGenerationIsSupported()\n@@ -306,7 +304,7 @@\n         assertEquals(JsModuleKind.COMMONJS, fromBoth[JsDtsGenerationOperation.MODULE_KIND])\n     }\n \n-    @DisplayName(\"configureFrom with typed arguments derives ES MODULE_KIND from TARGET ES2015 or newer\")\n+    @DisplayName(\"configureFrom with typed arguments derives MODULE_KIND from TARGET\")\n     @BtaVersionsOnlyCompilationTest\n     fun configureFromTypedArgumentsDerivesModuleKindFromTarget(kotlinToolchain: KotlinToolchains) {\n         kotlinToolchain.assumeJsDtsGenerationIsSupported()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9597#discussion_r4524282051"
+    },
+    "label": "POSITIVE",
+    "description": "The test display name described module-kind selection verbosely and ambiguously.",
+    "provenance": {
+        "workItemId": "pr-9597-0127f8cae50da9d9",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

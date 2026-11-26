@@ -1,0 +1,31 @@
+{
+    "id": "s-cb2bb97a09",
+    "idempotencyKey": "pr-9417-c594ed9957dc9963|0|NEGATIVE|analysis/low-level-api-fir/low-level-api-fir-compiler-tests/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/compiler/based/TestGenerator.kt|b9ca70f6c7c12e468c812c4edb26282b3e71ead9|192:196",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/low-level-api-fir-compiler-tests/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/compiler/based/TestGenerator.kt",
+        "revision": "b9ca70f6c7c12e468c812c4edb26282b3e71ead9",
+        "expectedRanges": [
+            {
+                "start": 192,
+                "end": 196
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9417,
+        "title": "KT-90979, KT-90978: Check JVM default mode and JVM target of source dependency modules",
+        "discussionMessages": [
+            "Claude review:\n\n**1. `duplicateJvmSignature` is not backend-only (should fix).** The commit message says both excluded folders \"check only backend diagnostics\". That's true for `exposedPrivate` (IR inline-exposure errors), but `duplicateJvmSignature` also has frontend diagnostics:\n- `javaInterop/`: 5 tests with `ACCIDENTAL_OVERRIDE_CLASH_BY_JVM_SIGNATURE`, which is a FIR checker (`FirJvmErrors`), plus `OVERRIDING_FINAL_MEMBER`. The `charAt*` cases are tested only here; elsewhere LL covers just 2 other cases, in `j+k/collectionOverrides`.\n- `accidentalOverrides/overridesNothing.kt` (`NOTHING_TO_OVERRIDE`), `finalMembersFromBuiltIns/enumMembers.kt` (`VIRTUAL_MEMBER_HIDDEN`), `erasure/superTraitAndDelegationToTraitImpl.kt`, and `REDECLARATION` in `specialNames/`.\n\nI'd suggest keeping at least `duplicateJvmSignature/javaInterop` in LL. Only `CONFLICTING_INHERITED_JVM_DECLARATIONS` there would need a `.ll.kt`. I haven't checked that the folder passes under LL. At minimum, the wording should change.\n\n**2. New IDE behavior beyond K1 (worth a sentence in the commit message).** K1's `InlinePlatformCompatibilityChecker` also checked only deserialized declarations. So the IDE now reports a red error that neither K1 nor K2 ever reported. That matches the build, but it relies on the IDE knowing both modules' `jvmTarget` correctly. LL limits the risk: it registers `FirJvmTargetProvider` only for sessions with a single JDK platform and a known target. So KMP common modules and modules with an unknown target produce no reports.\n\n**3. KMP edge case in the JVM default fix (a question, low impact).** For an interface in `commonMain`, the mode now comes from the common module's language settings. The build compiles common sources with the JVM compilation's `-jvm-default`. If the IDE's common module doesn't carry that setting, the IDE and build can disagree. K1 behaved the same way. The checker only runs when `AllowSuperCallToJavaInterface` is off (it's on by default since 2.1), so real impact is close to zero.\n\n**4. Nit: the `jvmDefaultMode` parameter is now nearly redundant.** It's only used when the member has no containing class (e.g. a local function inside an interface method). Both callers pass `session.languageVersionSettings.jvmDefaultMode`, so the parameter could be dropped.\n\n**5. Nit: the commit message's list of divergence reasons is incomplete.** `classFromJdkInLibrary.ll.kt` doesn't match any listed reason. It records a dependency-order difference: the library's source `java.util.Date` comes before the JDK.",
+            "https://github.com/JetBrains/kotlin/commit/71161b03e64a3eaabb62bda8d8eb7a6538b1e11b\r\nhttps://github.com/JetBrains/kotlin/commit/f03afe919c7c4c540ec4c91a07b6ce097a77916d"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/low-level-api-fir-compiler-tests/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/compiler/based/TestGenerator.kt\n+++ b/analysis/low-level-api-fir/low-level-api-fir-compiler-tests/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/compiler/based/TestGenerator.kt\n@@ -189,6 +189,11 @@\n                     pattern = KT_OR_KTS.canFreezeIDE,\n                     excludeDirs = listOf(\"headerMode\", \"jvm/duplicateJvmSignature\", \"jvm/exposedPrivate\")\n                 )\n+                model(\n+                    \"diagnostics/tests/jvm/duplicateJvmSignature/javaInterop\",\n+                    excludedPattern = CUSTOM_TEST_DATA_EXTENSION_PATTERN,\n+                    pattern = KT_OR_KTS.canFreezeIDE,\n+                )\n                 model(\n                     \"diagnostics/testsWithStdLib\",\n                     excludedPattern = CUSTOM_TEST_DATA_EXTENSION_PATTERN,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9417#discussion_r4423606265"
+    },
+    "label": "NEGATIVE",
+    "description": "The diagnostics generator explicitly includes javaInterop tests even though their duplicateJvmSignature parent directory is excluded.",
+    "provenance": {
+        "workItemId": "pr-9417-c594ed9957dc9963",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

@@ -1,0 +1,25 @@
+{
+    "id": "s-53f804098a",
+    "idempotencyKey": "todo-missing-concrete-issue-reference|commit-7eed82a72f70961e|0|POSITIVE|libraries/scripting/jvm-host/src/kotlin/script/experimental/jvmhost/jsr223/base/KotlinJsr223JvmScriptEngineBase.kt|e3e7afa10cb483d6ae6dda61347027338be842c6|71:71",
+    "fileRevision": {
+        "path": "libraries/scripting/jvm-host/src/kotlin/script/experimental/jvmhost/jsr223/base/KotlinJsr223JvmScriptEngineBase.kt",
+        "revision": "e3e7afa10cb483d6ae6dda61347027338be842c6",
+        "expectedRanges": [
+            {
+                "start": 71,
+                "end": 71
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "7eed82a72f70961eb61aa203c56a036e7efa762e",
+        "url": "https://github.com/JetBrains/kotlin/commit/7eed82a72f70961eb61aa203c56a036e7efa762e"
+    },
+    "label": "POSITIVE",
+    "description": "A TODO about missing default ScriptContext bindings has no concrete issue reference.",
+    "provenance": {
+        "workItemId": "commit-7eed82a72f70961e"
+    },
+    "syntheticExampleId": "todo-default-script-context-bindings"
+}

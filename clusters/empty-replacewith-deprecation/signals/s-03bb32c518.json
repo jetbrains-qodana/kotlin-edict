@@ -1,0 +1,33 @@
+{
+    "id": "s-03bb32c518",
+    "idempotencyKey": "pr-9727-6c02554388ab06c7|0|POSITIVE|compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/extensions/FirSupertypeGenerationExtension.kt|f2426088b019eb531a0b2f66669243c4d3241874|32:32",
+    "fileRevision": {
+        "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/extensions/FirSupertypeGenerationExtension.kt",
+        "revision": "f2426088b019eb531a0b2f66669243c4d3241874",
+        "expectedRanges": [
+            {
+                "start": 32,
+                "end": 32
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9727,
+        "title": "[Plugins] Introduce PluginTypeResolver to declaration generation",
+        "discussionMessages": [
+            "Generally LGTM.",
+            "Why do you need empty `ReplaceWith`?",
+            "➕ ",
+            "Can't remember if it was the compiler or IntelliJ that was warning me about not having a `ReplaceWith`. One of them was and I'll double-check. If it's IntelliJ, I'll just ignore the warning."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/extensions/FirSupertypeGenerationExtension.kt\n+++ b/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/extensions/FirSupertypeGenerationExtension.kt\n@@ -29,7 +29,6 @@\n     @Deprecated(\n         message = \"TypeResolveService is being replaced with PluginTypeResolver. \" +\n                 \"Replace override with function that takes PluginTypeResolver as a parameter instead.\",\n-        replaceWith = ReplaceWith(\"\"),\n     )\n     open fun computeAdditionalSupertypes(\n         classLikeDeclaration: FirClassLikeDeclaration,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9727#discussion_r4561783943"
+    },
+    "label": "POSITIVE",
+    "description": "The deprecation annotation unnecessarily supplied an empty ReplaceWith expression.",
+    "provenance": {
+        "workItemId": "pr-9727-6c02554388ab06c7",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

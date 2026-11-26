@@ -1,0 +1,6 @@
+{
+    "id": "aliased-annotation-comment-scoped-never-on-non-local",
+    "fileName": "ScopedAliasedAnnotationComment.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

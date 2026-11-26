@@ -1,0 +1,14 @@
+{
+    "id": "top-level-internal-declaration-referenced-in-file",
+    "language": "Kotlin",
+    "status": "Pending",
+    "predecessorId": "top-level-internal-declaration-referenced-in-file",
+    "processedSignalIds": [
+        "s-2941992b6c",
+        "s-565a26b710",
+        "s-a84c6c9dcf",
+        "s-dfdb668798",
+        "s-eed05587a0",
+        "s-fd0229874e"
+    ]
+}

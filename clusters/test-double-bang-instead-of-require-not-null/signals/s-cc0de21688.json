@@ -1,0 +1,31 @@
+{
+    "id": "s-cc0de21688",
+    "idempotencyKey": "pr-9284-3411fad8f27a025a|1|NEGATIVE|compiler/incremental-compilation-impl/tests/org/jetbrains/kotlin/incremental/IncrementalCompilationCustomScopeTest.kt|6af581cc07871cadc35cf00c80c66bbca351abe3|123:123",
+    "fileRevision": {
+        "path": "compiler/incremental-compilation-impl/tests/org/jetbrains/kotlin/incremental/IncrementalCompilationCustomScopeTest.kt",
+        "revision": "6af581cc07871cadc35cf00c80c66bbca351abe3",
+        "expectedRanges": [
+            {
+                "start": 123,
+                "end": 123
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9284,
+        "title": "Removing (most of) usages of GlobalSearchScope",
+        "discussionMessages": [
+            "nit: what about using `requireNotNull`? or assertNotNull?",
+            "used `requireNotNull`"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/incremental-compilation-impl/tests/org/jetbrains/kotlin/incremental/IncrementalCompilationCustomScopeTest.kt\n+++ b/compiler/incremental-compilation-impl/tests/org/jetbrains/kotlin/incremental/IncrementalCompilationCustomScopeTest.kt\n@@ -108,13 +113,14 @@\n     }\n \n     @Test\n+    @OptIn(K1Deprecation::class)\n     fun testTheInMemoryRootRestrictsTheLookupToItself(@TempDir tempDir: File) {\n         val outputFileSystem = InMemoryOutputFileSystem()\n         val previousOutputClass = outputFileSystem.addFile(\"p/Ref.class\")\n         val localOutputClass = localClassFile(tempDir)\n         val [_, context] = prepareClasspaths(tempDir, ComponentsWithCustomScope(outputFileSystem.root))\n \n-        val classpath = context!!.precompiledBinaries!!\n+        val classpath = requireNotNull(context?.precompiledBinaries)\n         val scope = projectEnvironment.psiSearchScope(classpath)\n         assertTrue(scope.contains(previousOutputClass), \"the class file of the previous build lies under the root the components named\")\n         assertFalse(\n@@ -123,8 +129,18 @@\n         )\n         assertFalse(scope.contains(localOutputClass), \"a file on disk is not under that root either\")\n \n-        val otherFileSystemClass = InMemoryOutputFileSystem().addFile(\"p/Ref.class\")\n-        assertTrue(classpath.containsFile(otherFileSystemClass), \"root-ID matching intentionally ignores VirtualFile system identity\")\n+        val localOutputRoot = checkNotNull(localOutputClass.parent?.parent)\n+        val otherFileSystem = InMemoryOutputFileSystem()\n+        assertTrue(\n+            classpath.containsRoot(otherFileSystem.root),\n+            \"root-ID matching intentionally ignores VirtualFile system identity\",\n+        )\n+        assertFalse(classpath.containsRoot(localOutputRoot), \"a local root is not the in-memory output root\")\n \n         val finder = CliVirtualFileFinder(\n-            FixedJvmDependenciesIndex(listOf(previousOutputClass, localOutputClass)),\n+            FixedJvmDependenciesIndex(\n+                listOf(previousOutputClass, localOutputClass),\n+                sequenceOf(\n+                    JavaRoot(outputFileSystem.root, JavaRoot.RootType.BINARY),\n+                    JavaRoot(localOutputRoot, JavaRoot.RootType.BINARY),\n+                ),\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9284#discussion_r4492771371"
+    },
+    "label": "NEGATIVE",
+    "description": "The test uses requireNotNull on the optional precompiled-binaries classpath.",
+    "provenance": {
+        "workItemId": "pr-9284-3411fad8f27a025a",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-c0f12676f3",
+    "idempotencyKey": "pr-9204-3ef97d5fe25d2feb|0|POSITIVE|kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolIrLinker.kt|b124c990501dd3db3c356673c24471a46c609117|162:162",
+    "fileRevision": {
+        "path": "kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolIrLinker.kt",
+        "revision": "b124c990501dd3db3c356673c24471a46c609117",
+        "expectedRanges": [
+            {
+                "start": 162,
+                "end": 162
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9204,
+        "title": "[KLIB Tool] Dump all IR declarations of C-interop libs in `dump-ir` command",
+        "discussionMessages": [
+            "This is confusing: aren't they all going to end up in the same `<ROOT>` package?",
+            "Good catch! Thanks! All stubs are in odd packages in IR text dumps now.",
+            "Fixed"
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolIrLinker.kt\n+++ b/kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolIrLinker.kt\n@@ -159,7 +154,0 @@\n-                    kind = ClassKind.CLASS,\n-                    modality = Modality.OPEN,\n-            ).apply {\n-                parent = syntheticPackageFragment\n-                createThisReceiverParameter()\n-            }.also { clazz ->\n-                // Generate private default constructor.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9204#discussion_r4410238393"
+    },
+    "label": "POSITIVE",
+    "description": "Generated standard-library stubs are all attached to a single root package fragment, losing their package and enclosing-class hierarchy.",
+    "provenance": {
+        "workItemId": "pr-9204-3ef97d5fe25d2feb",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

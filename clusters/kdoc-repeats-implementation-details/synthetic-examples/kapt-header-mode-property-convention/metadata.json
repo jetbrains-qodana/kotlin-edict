@@ -1,0 +1,11 @@
+{
+    "id": "kapt-header-mode-property-convention",
+    "fileName": "Kapt3KotlinGradleSubplugin.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 12,
+            "end": 12
+        }
+    ]
+}

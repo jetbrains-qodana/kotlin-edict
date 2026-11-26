@@ -1,0 +1,30 @@
+{
+    "id": "s-861db4f995",
+    "idempotencyKey": "pr-7989-4572ddf6595fed97|2|POSITIVE|libraries/tools/kotlinp/klib/src/org/jetbrains/kotlin/kotlinp/klib/KlibKotlinp.kt|a0b164be28d12cdec007c130dd6dac5b802bf646|22:22",
+    "fileRevision": {
+        "path": "libraries/tools/kotlinp/klib/src/org/jetbrains/kotlin/kotlinp/klib/KlibKotlinp.kt",
+        "revision": "a0b164be28d12cdec007c130dd6dac5b802bf646",
+        "expectedRanges": [
+            {
+                "start": 22,
+                "end": 22
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 7989,
+        "title": "[Klib] Deprecate reading `KlibModuleMetadata.name`",
+        "discussionMessages": [
+            "`renderModule()` is used internally only from KLIB tool. I would suggest to drop the `moduleName` parameter here and exclude it from metadata dumps produced by the KLIB tool."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlinp/klib/src/org/jetbrains/kotlin/kotlinp/klib/KlibKotlinp.kt\n+++ b/libraries/tools/kotlinp/klib/src/org/jetbrains/kotlin/kotlinp/klib/KlibKotlinp.kt\n@@ -16,10 +16,9 @@\n     settings: Settings,\n     private val signatureComputer: ExternalSignatureComputer?,\n ) : Kotlinp(settings) {\n-    fun renderModule(moduleName: String, module: KlibModuleMetadata, printer: Printer): Unit = with(printer) {\n+    fun renderModule(module: KlibModuleMetadata, printer: Printer): Unit = with(printer) {\n         appendLine(\"library {\")\n         withIndent {\n-            appendCommentedLine(\"module name: \", \"<$moduleName>\")\n             module.fragments.forEach { renderModuleFragment(it, printer) }\n         }\n         appendLine(\"}\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/7989#discussion_r3956979193"
+    },
+    "label": "POSITIVE",
+    "description": "The KLIB metadata dump includes a module-name comment that the KLIB tool should omit.",
+    "provenance": {
+        "workItemId": "pr-7989-4572ddf6595fed97",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

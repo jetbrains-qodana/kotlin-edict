@@ -1,0 +1,31 @@
+{
+    "id": "s-b211ac3c9a",
+    "idempotencyKey": "pr-9479-26ca116ffa6d784f|0|POSITIVE|js/js.translator/testData/box/export/exportedSuspendInterfaceAbstractOverride.kt|5dd860fe03d50bb4f1f42666d1533485b4f44efb|1:2",
+    "fileRevision": {
+        "path": "js/js.translator/testData/box/export/exportedSuspendInterfaceAbstractOverride.kt",
+        "revision": "5dd860fe03d50bb4f1f42666d1533485b4f44efb",
+        "expectedRanges": [
+            {
+                "start": 1,
+                "end": 2
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9479,
+        "title": "[Tests] Add test data for KT-90587",
+        "discussionMessages": [
+            "Could you please move this test to `js/js.translator/testData/typescript-export/js`? It will fail with IR-based export because of [KT-91194](https://youtrack.jetbrains.com/issue/KT-91194), so you'll have to mute it with `// IGNORE_BACKEND: JS_IR, JS_IR_ES6`."
+        ],
+        "diffPositiveToNegative": "--- a/js/js.translator/testData/box/export/exportedSuspendInterfaceAbstractOverride.kt\n+++ /dev/null\n@@ -1,28 +0,0 @@\n-// RUN_PLAIN_BOX_FUNCTION\n-// ISSUE: KT-90925\n-\n-// MODULE: lib\n-// FILE: lib.kt\n-\n-@JsExport\n-interface ValueProvider {\n-    suspend fun value(x: Int = 7): String\n-}\n-\n-@JsExport\n-abstract class Base : ValueProvider {\n-    abstract override suspend fun value(x: Int): String\n-}\n-\n-@JsExport\n-class Implementation : Base() {\n-    override suspend fun value(x: Int): String = \"K\" + x\n-}\n-\n-// FILE: main.js\n-async function box() {\n-    const value = new this.lib.Implementation();\n-    if (await value.value(2) !== \"K2\") return \"explicit argument\";\n-    if (await value.value() !== \"K7\") return \"omitted argument\";\n-    return \"OK\";\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9479#discussion_r4455375811"
+    },
+    "label": "POSITIVE",
+    "description": "A JS export test affected by IR-based export behavior is placed in the box/export runtime-test suite.",
+    "provenance": {
+        "workItemId": "pr-9479-26ca116ffa6d784f",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    },
+    "syntheticExampleId": "export-runtime-only-interface-abstract-override"
+}

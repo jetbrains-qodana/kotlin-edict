@@ -1,0 +1,6 @@
+{
+    "id": "wasm-default-partial-linkage-log-level",
+    "fileName": "WasmDefaultPartialLinkageLogLevel.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

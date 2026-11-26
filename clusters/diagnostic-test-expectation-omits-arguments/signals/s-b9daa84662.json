@@ -1,0 +1,31 @@
+{
+    "id": "s-b9daa84662",
+    "idempotencyKey": "pr-9004-f1b36fc576020024|2|NEGATIVE|compiler/testData/diagnostics/tests/inference/incorporation/insideOtherConstraintsWithFlexibleTypes.kt|49720f30761d7fae37aa5d6860433534e5798ab9|31:31",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/inference/incorporation/insideOtherConstraintsWithFlexibleTypes.kt",
+        "revision": "49720f30761d7fae37aa5d6860433534e5798ab9",
+        "expectedRanges": [
+            {
+                "start": 31,
+                "end": 31
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "Is it expected?",
+            "Nope, thanks! For some reason, there's no `// RENDER_DIAGNOSTIC_ARGUMENTS`. I'll include it in the file"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/tests/inference/incorporation/insideOtherConstraintsWithFlexibleTypes.kt\n+++ b/compiler/testData/diagnostics/tests/inference/incorporation/insideOtherConstraintsWithFlexibleTypes.kt\n@@ -27,7 +28,7 @@\n         defaultB(),\n     )\n \n-    <!TYPE_MISMATCH!>funA(\n+    <!TYPE_MISMATCH(\"Enum<CapturedType(*)!>!; CapturedType(*) & Any\")!>funA(\n         JavaHelper.createInterfaceA(),\n         defaultB(),\n     )<!>\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4413472058"
+    },
+    "label": "NEGATIVE",
+    "description": "The type-mismatch expectation records the inferred diagnostic arguments.",
+    "provenance": {
+        "workItemId": "pr-9004-f1b36fc576020024",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

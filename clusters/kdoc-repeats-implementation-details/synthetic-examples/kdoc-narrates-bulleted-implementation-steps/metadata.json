@@ -1,0 +1,11 @@
+{
+    "id": "kdoc-narrates-bulleted-implementation-steps",
+    "fileName": "LabelFormatting.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 1,
+            "end": 9
+        }
+    ]
+}

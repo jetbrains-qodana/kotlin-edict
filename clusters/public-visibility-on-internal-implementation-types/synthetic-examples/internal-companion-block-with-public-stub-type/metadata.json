@@ -1,0 +1,6 @@
+{
+    "id": "internal-companion-block-with-public-stub-type",
+    "fileName": "KtCompanionBlockImpl.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

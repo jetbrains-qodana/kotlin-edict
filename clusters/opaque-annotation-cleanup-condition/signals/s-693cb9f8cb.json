@@ -1,0 +1,32 @@
+{
+    "id": "s-693cb9f8cb",
+    "idempotencyKey": "pr-9073-c6a0a7db0cecd9a7|0|POSITIVE|compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/generators/CallAndReferenceGenerator.kt|c46a87b55ccc088d6decc501320c034e94709f0c|1036:1037",
+    "fileRevision": {
+        "path": "compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/generators/CallAndReferenceGenerator.kt",
+        "revision": "c46a87b55ccc088d6decc501320c034e94709f0c",
+        "expectedRanges": [
+            {
+                "start": 1036,
+                "end": 1037
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "IMO, it would be clearer to write it also here explicitly\n```kotlin\n        if (this is IrAnnotation && (configuration.skipBodies || isJavaOrBinaryAnnotation)) {\n            this.cleanUp()\n        }\n```",
+            "But generally, I'd try to come up with a contract for `filterOutErrorArgsInAnnotation` what does it do and maybe why.",
+            "Moved to filterOutErrorArgsInAnnotation"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/generators/CallAndReferenceGenerator.kt\n+++ b/compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/generators/CallAndReferenceGenerator.kt\n@@ -978,7 +978,7 @@\n             irAnnotation\n                 .applyReceiversAndArguments(annotationCall, declarationSiteSymbol = firConstructorSymbol, explicitReceiverExpression = null)\n                 .applyTypeArgumentsWithTypealiasConstructorRemapping(firConstructorSymbol?.fir, annotationCall?.typeArguments.orEmpty())\n-                .filterOutErrorArgsInAnnotation(annotation !is FirAnnotationCall)\n+                .filterOutErrorArgsInAnnotation(isJavaOrBinaryAnnotation = annotation !is FirAnnotationCall)\n         }\n     }\n \n@@ -1010,9 +1010,22 @@\n         }\n     }\n \n+    /**\n+     * Drops erroneous arguments from this annotation if it is an [IrAnnotation], so that no error nodes reach the backend.\n+     *\n+     * The default value of the parameter applies, if any. Error elements of array arguments are removed from the array. Nested\n+     * annotations are cleaned up recursively.\n+     *\n+     * The cleanup is done only in two cases:\n+     * - In Kapt stub generation mode ([Fir2IrConfiguration.skipBodies]), for all annotations: Kapt generates stubs for code that\n+     *   does not have to resolve, so frontend errors do not stop the compilation, and error nodes must not reach the backend.\n+     * - For annotations that do not come from Kotlin sources ([isJavaOrBinaryAnnotation]): Java sources and binaries are not\n+     *   checked by the Kotlin frontend, so their arguments may refer to declarations missing from the classpath, e.g., an enum\n+     *   entry removed after a Java binary was compiled (KT-90361, KT-90363).\n+     *\n+     * Errors in annotations from Kotlin sources are reported by the frontend and stop the compilation before fir2ir.\n+     */\n     private fun IrExpression.filterOutErrorArgsInAnnotation(isJavaOrBinaryAnnotation: Boolean): IrExpression {\n-        if ((!configuration.skipBodies && !isJavaOrBinaryAnnotation) || this !is IrAnnotation) return this\n-\n         fun IrElement?.cleanUp(): Boolean {\n             return when (this) {\n                 is IrErrorExpression -> true\n@@ -1033,8 +1046,7 @@\n             }\n         }\n \n-        // For Kapt and annotations from Java sources or binaries, ignore error nodes completely.\n-        this.cleanUp()\n+        if (this is IrAnnotation && (configuration.skipBodies || isJavaOrBinaryAnnotation)) cleanUp()\n         return this\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4315598673"
+    },
+    "label": "POSITIVE",
+    "description": "Cleanup gating was split between an earlier return and an unconditional-looking cleanup call, leaving the function contract unclear.",
+    "provenance": {
+        "workItemId": "pr-9073-c6a0a7db0cecd9a7",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

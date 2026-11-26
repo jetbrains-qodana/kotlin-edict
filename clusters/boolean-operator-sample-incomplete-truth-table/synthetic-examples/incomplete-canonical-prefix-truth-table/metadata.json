@@ -1,0 +1,11 @@
+{
+    "id": "incomplete-canonical-prefix-truth-table",
+    "fileName": "IncompleteCanonicalPrefixTruthTable.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 8
+        }
+    ]
+}

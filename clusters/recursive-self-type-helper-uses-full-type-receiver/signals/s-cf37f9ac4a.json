@@ -1,0 +1,33 @@
+{
+    "id": "s-cf37f9ac4a",
+    "idempotencyKey": "pr-9004-596a9834ef07bae6|0|POSITIVE|compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/InferenceUtils.kt|39816085da6f61504796559dee4f568f12b2109d|52:52",
+    "fileRevision": {
+        "path": "compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/InferenceUtils.kt",
+        "revision": "39816085da6f61504796559dee4f568f12b2109d",
+        "expectedRanges": [
+            {
+                "start": 52,
+                "end": 52
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "Also, probably there should be some RCA?",
+            "Why did we need to change the receiver to type?\nIt feels like constructor still should be enough?\n",
+            "Not exactly. The `hasRecursiveBounds()` I introduced for captured types accesses `lowerType` under the hood, and in `IrTypeSystemContext`, it's not stored in the type constructor but rather the captured type itself",
+            "Looking for recursion in `lowerType` is not really necessary for this fix to work, but it in general feels like the right thing to do. Otherwise anyone reading this code would be asking \"why isn't it there too?\""
+        ],
+        "diffPositiveToNegative": "--- a/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/InferenceUtils.kt\n+++ b/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/InferenceUtils.kt\n@@ -49,16 +49,36 @@\n }\n \n context(c: TypeSystemInferenceExtensionContext)\n-fun KotlinTypeMarker.hasRecursiveTypeParametersWithGivenSelfType(languageVersionSettings: LanguageVersionSettings): Boolean {\n-    if (typeConstructor().getParameters().any { it.hasRecursiveBounds(typeConstructor()) }) return true\n+fun TypeConstructorMarker.hasRecursionCapturedTypes(): Boolean {\n+    fun TypeConstructorMarker.hasRecursiveSupertypes() =\n+        supertypes().any { it.typeConstructor().hasRecursionCapturedTypes() }\n+\n+    return when {\n+        isIntersection() -> hasRecursiveSupertypes()\n+        this is CapturedTypeConstructorMarker -> hasRecursiveBounds()\n+        else -> false\n+    }\n+}\n+\n+context(c: TypeSystemInferenceExtensionContext)\n+private fun CapturedTypeConstructorMarker.hasRecursiveBounds(): Boolean =\n+    supertypes().any { it.hasAsArgument(this) }\n+\n+context(c: TypeSystemInferenceExtensionContext)\n+private fun KotlinTypeMarker.hasAsArgument(constructor: TypeConstructorMarker): Boolean = when {\n+    typeConstructor().isIntersection() -> typeConstructor().supertypes().any { it.hasAsArgument(constructor) }\n+    else -> getArguments().any { it.getType()?.typeConstructor() == constructor }\n+}\n+\n+context(c: TypeSystemInferenceExtensionContext)\n+fun TypeConstructorMarker.hasRecursiveTypeParametersWithGivenSelfType(): Boolean {\n+    if (getParameters().any { it.hasRecursiveBounds(this) }) return true\n     if (!c.isK2) return false\n \n-    val considerUseSiteRecursion = languageVersionSettings.supportsFeature(LanguageFeature.ConsiderUseSiteRecursiveBoundsOnCapturedTypes)\n-    val simpleType = if (considerUseSiteRecursion) unwrapToSimpleTypeUsingLowerBound() else this\n-\n-    if (simpleType is CapturedTypeMarker || simpleType.typeConstructor().isIntersection()) {\n-        return simpleType.typeConstructor().supertypes().any { it.hasRecursiveTypeParametersWithGivenSelfType(languageVersionSettings) }\n-                || considerUseSiteRecursion && simpleType is CapturedTypeMarker && simpleType.hasRecursiveBounds()\n+    if (this is CapturedTypeConstructorMarker || this.isIntersection()) {\n+        return supertypes().any {\n+            it.typeConstructor().hasRecursiveTypeParametersWithGivenSelfType()\n+        }\n     }\n \n     return false\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4391929654"
+    },
+    "label": "POSITIVE",
+    "description": "Recursive self-type detection unnecessarily depends on a full type receiver.",
+    "provenance": {
+        "workItemId": "pr-9004-596a9834ef07bae6",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "id": "static-star-local-function-return",
+    "fileName": "StaticStarLocalFunctionReturn.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

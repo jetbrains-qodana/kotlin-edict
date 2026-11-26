@@ -1,0 +1,11 @@
+{
+    "id": "constant-true-constructor-argument",
+    "fileName": "ConstantTrueConstructorArgument.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 6
+        }
+    ]
+}

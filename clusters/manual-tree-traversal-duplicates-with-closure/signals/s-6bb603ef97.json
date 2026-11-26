@@ -1,0 +1,36 @@
+{
+    "id": "s-6bb603ef97",
+    "idempotencyKey": "pr-9752-161914b2bf2ce897|1|NEGATIVE|compiler/multiplatform-parsing/jvm/test/org/jetbrains/kotlin/kmp/infra/LazyTestParser.kt|2017615c8754cc1032b3a8e2920f4ca76ecb3703|194:211",
+    "fileRevision": {
+        "path": "compiler/multiplatform-parsing/jvm/test/org/jetbrains/kotlin/kmp/infra/LazyTestParser.kt",
+        "revision": "2017615c8754cc1032b3a8e2920f4ca76ecb3703",
+        "expectedRanges": [
+            {
+                "start": 194,
+                "end": 211
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9752,
+        "title": "[Parsing] Convert lazy syntax trees to test trees iteratively",
+        "discussionMessages": [
+            "Btw, there is a 'withClosure' utility in kotlin-tooling-core (which is a base module) which I find convenient :) ",
+            "Is it necessary? ",
+            "I mean I can ask my agent to use it, but will anybody benefit from it?",
+            "No, it's not necessary. \n\n\n>  but will anybody benefit from it?\n\nYes, I think so. Using a common utility with an understandable name can help you understand the code. \nIs it worth going another loop and wiring up the dependency? Maybe: Your call.\nHowever, I am not sure what to think about the 'nobody cares' sentiment I read into the message 🤷‍♂️  I get that you may not read or write code yourself anymore from here on out.",
+            "Okay, I've looked into `withClosure` now. It's indeed useful. My original impression was that it's some sugar for instantiating or dealing with ArrayDeque. So I argued with this wrong assumption of mine. Sorry for that.",
+            "No worries! Understood: \nIt was still just a 'by the way' advertisement for this utility, as I really use it a lot. ",
+            "Updated"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/multiplatform-parsing/jvm/test/org/jetbrains/kotlin/kmp/infra/LazyTestParser.kt\n+++ b/compiler/multiplatform-parsing/jvm/test/org/jetbrains/kotlin/kmp/infra/LazyTestParser.kt\n@@ -34,6 +36,7 @@\n import org.jetbrains.kotlin.kmp.parser.KotlinParser\n import org.jetbrains.kotlin.kmp.parser.KtNodeTypes\n import org.jetbrains.kotlin.kmp.utils.SyntaxElementTypesWithIds\n+import org.jetbrains.kotlin.tooling.core.withClosure\n \n /**\n  * Builds [KmpSyntaxNode] trees with lazily parseable blocks and lambdas.\n@@ -162,31 +191,24 @@\n  * The tree is traversed iteratively because a recursive traversal overflows the stack on deeply nested code (KTI-3876).\n  */\n fun SyntaxNode.toTestParseNode(shift: Int = 0): TestParseNode<SyntaxNode> {\n-    class PendingNode(val node: SyntaxNode) {\n-        var nextChild: SyntaxNode? = node.firstChild()\n-        val children: MutableList<TestParseNode<SyntaxNode>> = mutableListOf()\n-\n-        fun toTestParseNode(): TestParseNode<SyntaxNode> =\n-            TestParseNode(node.type.toString(), node.startOffset + shift, node.endOffset + shift, node, children)\n+    val nodes = withClosure { node ->\n+        // LightTree and PSI builders ignore empty leaf tokens by default (for instance, `DANGLING_NEWLINE`)\n+        node.children().filter { it.startOffset != it.endOffset || it.isMarker() }.asIterable()\n     }\n \n-    val pendingNodes = ArrayDeque<PendingNode>().apply { addLast(PendingNode(this@toTestParseNode)) }\n-    while (true) {\n-        val pendingNode = pendingNodes.last()\n-        val child = pendingNode.nextChild\n-        if (child == null) {\n-            pendingNodes.removeLast()\n-            val testParseNode = pendingNode.toTestParseNode()\n-            val parent = pendingNodes.lastOrNull() ?: return testParseNode\n-            parent.children.add(testParseNode)\n+    // The BFS order of `nodes` guarantees that parents are visited before their children and siblings are visited in order\n+    val childrenByNode = HashMap<SyntaxNode, MutableList<TestParseNode<SyntaxNode>>>(nodes.size)\n+    lateinit var root: TestParseNode<SyntaxNode>\n+    for (node in nodes) {\n+        val children = mutableListOf<TestParseNode<SyntaxNode>>().also { childrenByNode[node] = it }\n+        val testParseNode = TestParseNode(node.type.toString(), node.startOffset + shift, node.endOffset + shift, node, children)\n+        if (node == this) {\n+            root = testParseNode\n         } else {\n-            pendingNode.nextChild = child.nextSibling()\n-            // LightTree and PSI builders ignore empty leaf tokens by default (for instance, `DANGLING_NEWLINE`)\n-            if (child.startOffset != child.endOffset || child.isMarker()) {\n-                pendingNodes.addLast(PendingNode(child))\n-            }\n+            childrenByNode.getValue(node.parent()!!).add(testParseNode)\n         }\n     }\n+    return root\n }\n \n private fun SyntaxNode.isMarker(): Boolean =\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9752#discussion_r4540128529"
+    },
+    "label": "NEGATIVE",
+    "description": "Tree conversion uses the shared closure traversal utility and then assembles children in breadth-first order.",
+    "provenance": {
+        "workItemId": "pr-9752-161914b2bf2ce897",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

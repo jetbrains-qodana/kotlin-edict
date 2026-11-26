@@ -1,0 +1,6 @@
+{
+    "id": "annotation-qualified-constant-through-normal-member-resolution",
+    "fileName": "JavaAnnotationOverAst.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

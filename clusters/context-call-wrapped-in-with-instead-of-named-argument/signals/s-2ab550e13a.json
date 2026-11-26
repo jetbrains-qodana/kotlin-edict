@@ -1,0 +1,32 @@
+{
+    "id": "s-2ab550e13a",
+    "idempotencyKey": "pr-9073-687b8f355cd1c7d1|1|NEGATIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034|107:107",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034",
+        "expectedRanges": [
+            {
+                "start": 107,
+                "end": 107
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "I'm sorry for telling it each time, but I think we should try to avoid multiplying new IDE warnings, and the simplest way I see so far for that case is either having an extension on the context or passing it as a named parameter",
+            "(this applies to many other `with` calls).",
+            "Changed the calls touched by this branch, in the appropriate commits.\r\nAdded minor commit that updates the remaining misused in the `java-direct`"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -27,3 +84,42 @@\n+        return true\n+    }\n+\n+    return parts.takeIf { collect(node) }\n+}\n+\n+/** Extracts the identifier components of a simple or qualified reference expression. */\n+internal fun LightSyntaxTree.referenceNameParts(node: LightNode): List<String>? =\n+    collectReferenceNameParts(node, ReferenceSyntax.EXPRESSION)?.takeIf { it.isNotEmpty() }\n+\n+/** Extracts type-name segments, skipping syntax outside nested Java code references. */\n+internal fun LightSyntaxTree.typeReferenceNameParts(node: LightNode): List<String> =\n+    collectReferenceNameParts(node, ReferenceSyntax.TYPE).orEmpty()\n+\n+/**\n+ * A constant or enum-entry reference has the form `Identifier` or `TypeName.Identifier`, so split\n+ * only at the final identifier. [resolve] classifies the qualifier left to right.\n+ */\n+private fun resolveQualifiedMemberReference(referenceParts: List<String>, resolutionContext: JavaResolutionContext): StaticMemberReference {\n+    val qualifierParts = referenceParts.dropLast(1)\n+    val qualifier = qualifierParts.joinToString(\".\")\n+    return StaticMemberReference(\n+        qualifier,\n+        resolve(qualifier, c = resolutionContext),\n+        referenceParts.last(),\n+    )\n+}\n+\n+/** Resolves a bare name through explicit single-static imports; star imports are handled later. */\n+private fun resolveSingleStaticImport(name: String, resolutionContext: JavaResolutionContext): StaticMemberReference? {\n+    val importedMember = getStaticImport(name, c = resolutionContext) ?: return null\n+    val qualifier = importedMember.parent()\n+    return StaticMemberReference(\n+        qualifier.asString(),\n+        resolveImportedClassName(qualifier, c = resolutionContext),\n+        importedMember.shortName().asString(),\n+    )\n+}\n+\n /**\n  * Evaluates the constant expressions of the JLS 15.29 subset: Java field initializers as well as\n  * annotation arguments and annotation-method default values (JLS 9.6.1 / 9.7).\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4350541322"
+    },
+    "label": "NEGATIVE",
+    "description": "The resolver call passes its resolution context explicitly as the named `c` argument.",
+    "provenance": {
+        "workItemId": "pr-9073-687b8f355cd1c7d1",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

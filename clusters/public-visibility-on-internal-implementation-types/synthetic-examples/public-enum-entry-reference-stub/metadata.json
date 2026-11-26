@@ -1,0 +1,11 @@
+{
+    "id": "public-enum-entry-reference-stub",
+    "fileName": "KotlinEnumEntrySuperclassReferenceExpressionStubImpl.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 15,
+            "end": 15
+        }
+    ]
+}

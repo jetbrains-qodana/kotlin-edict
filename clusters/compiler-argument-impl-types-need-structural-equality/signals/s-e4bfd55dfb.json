@@ -1,0 +1,33 @@
+{
+    "id": "s-e4bfd55dfb",
+    "idempotencyKey": "pr-9045-f0a9eee085efabe8|0|POSITIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/arguments/CompilerPluginsRelated.kt|cee1faed971c242cfc9c1ca747fd8ef87c9cf007|71:71",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/arguments/CompilerPluginsRelated.kt",
+        "revision": "cee1faed971c242cfc9c1ca747fd8ef87c9cf007",
+        "expectedRanges": [
+            {
+                "start": 71,
+                "end": 71
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "Q: Should this class have equal/hashcode?",
+            "the original class doesn't have it, I don't see anywhere in our code that would need it? why did you ask about this one specifically, do you think it should?",
+            "For consistency, this is the only custom class that does not have it defined.",
+            "looks like you added equals and hashcode just to write easier assertions in tests (`assertEquals`) for these other classes\n\nbut sure, we can make these compiler related classes  `data` classes in impl, it won't hurt."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/arguments/CompilerPluginsRelated.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/arguments/CompilerPluginsRelated.kt\n@@ -68,13 +73,14 @@\n     return currentValue + rawValue\n }\n \n-public class CompilerPluginOptionImpl(public val key: String, public val value: String) {\n+@Serializable\n+internal data class CompilerPluginOptionImpl(val key: String, val value: String) {\n     internal fun toApi(): CompilerPluginOption = CompilerPluginOption(key, value)\n }\n \n internal fun CompilerPluginOption.toImpl(): CompilerPluginOptionImpl = CompilerPluginOptionImpl(key, value)\n \n-public enum class CompilerPluginPartialOrderRelationImpl {\n+internal enum class CompilerPluginPartialOrderRelationImpl {\n     BEFORE,\n     AFTER,\n     ;\n@@ -85,9 +91,10 @@\n internal fun CompilerPluginPartialOrderRelation.toImpl(): CompilerPluginPartialOrderRelationImpl =\n     CompilerPluginPartialOrderRelationImpl.valueOf(name)\n \n-public class CompilerPluginPartialOrderImpl(\n-    public val relation: CompilerPluginPartialOrderRelationImpl,\n-    public val otherPluginId: String,\n+@Serializable\n+internal data class CompilerPluginPartialOrderImpl(\n+    val relation: CompilerPluginPartialOrderRelationImpl,\n+    val otherPluginId: String,\n ) {\n     internal fun toApi(): CompilerPluginPartialOrder = CompilerPluginPartialOrder(relation.toApi(), otherPluginId)\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375382709"
+    },
+    "label": "POSITIVE",
+    "description": "CompilerPluginOptionImpl is a regular value class without generated structural equality.",
+    "provenance": {
+        "workItemId": "pr-9045-f0a9eee085efabe8",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

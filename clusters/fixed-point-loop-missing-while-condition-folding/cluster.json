@@ -1,0 +1,5 @@
+{
+    "id": "fixed-point-loop-missing-while-condition-folding",
+    "language": "Kotlin",
+    "status": "Pending"
+}

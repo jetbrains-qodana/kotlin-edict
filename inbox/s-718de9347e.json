@@ -1,0 +1,47 @@
+{
+    "id": "s-718de9347e",
+    "idempotencyKey": "pr-9552-acfda4728ab00907|1|NEGATIVE|libraries/stdlib/jklib-for-test/build.gradle.kts|17cdc09d558fd5f8ee691da850f5a37d9902d63e|106:107,115:118,126:126,136:138",
+    "fileRevision": {
+        "path": "libraries/stdlib/jklib-for-test/build.gradle.kts",
+        "revision": "17cdc09d558fd5f8ee691da850f5a37d9902d63e",
+        "expectedRanges": [
+            {
+                "start": 106,
+                "end": 107
+            },
+            {
+                "start": 115,
+                "end": 118
+            },
+            {
+                "start": 126,
+                "end": 126
+            },
+            {
+                "start": 136,
+                "end": 138
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9552,
+        "title": "[JKlib] Build the test stdlib from the full stdlib sources",
+        "discussionMessages": [
+            "This will probably break build caches and build cache relocation. \nMaybe @CristianGM has advice for us here?",
+            "I have questions (I didn't read the whole PR):\n- why is it a property instead of an input file? Doesn't its content change the result?\n- why do we use a hardcoded path instead of connecting this task to the producer of the klib?",
+            "I see.. we use is just as a path to generate a new string.\n\nUsually you make the input string to be the relative path and then you can use the absolute path internally.",
+            "> why is it a property instead of an input file? Doesn't its content change the result?\n\nThis is the argument that tells the later task where to put the file\n\n> why do we use a hardcoded path instead of connecting this task to the producer of the klib?\n\nThis one will create the arguments for this producer 🤔 \n\n___ \n\nMaybe you have an entirely different idea on how to avoid the problem on Windows CLI invocations getting too long. \nHow do we typically handle lthis?",
+            "OkI think the simplest fix is to drop the argfile entirely: the latest fixup passes the two source directories (build/src/stdlib/src/jvm and build/src/stdlib/src/common, the latter also as -Xcommon-sources) instead of listing every file. That keeps the command line at ~700 characters, well under the Windows limit, without a generated file or an extra task.\r\n\r\nThe arguments, including -d, are now relative to the project directory which is the task's working directory, and the sources are tracked with PathSensitivity.RELATIVE. So the task inputs no longer depend on the project location. \r\n\r\nThe produced klib is byte-identical to the previous version.",
+            "With @CristianGM now being a reviewer here, I drop from the review as his approval is sufficient 👍 "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/stdlib/jklib-for-test/build.gradle.kts\n+++ b/libraries/stdlib/jklib-for-test/build.gradle.kts\n@@ -152,6 +103,8 @@\n         include(\"**/*.kt\")\n     }\n     inputs.files(sourceTree)\n+        .withPathSensitivity(PathSensitivity.RELATIVE)\n+        .withPropertyName(\"sources\")\n     inputs.files(jklibCompilerClasspath)\n         .withNormalizer(ClasspathNormalizer::class)\n         .withPropertyName(\"jklibCompilerClasspath\")\n@@ -162,4 +113,7 @@\n-    argumentProviders.add(CommandLineArgumentProvider { listOf(\"@${argFile.get().absolutePath}\") })\n+    // Pass the source directories rather than every source file, which would exceed the Windows command line limit. The paths\n+    // are relative to the working directory, so that the arguments don't depend on the location of the project.\n+    workingDir = projectDir\n+    val sourceRoot = sourceTask.get().destinationDir.resolve(\"src\")\n+    val commonSourceRoot = sourceRoot.resolve(\"common\").relativeTo(projectDir).path\n+    val jvmSourceRoot = sourceRoot.resolve(\"jvm\").relativeTo(projectDir).path\n \n-    doFirst {\n-        logger.lifecycle(\"Running K2JKlibCompiler with Java version: ${System.getProperty(\"java.version\")}\")\n@@ -166,0 +123,7 @@\n+        \"-Xexpect-actual-classes\",\n+        \"-module-name\", \"kotlin-stdlib\",\n+        \"-Xstdlib-compilation\",\n+        \"-d\", klibOutput.get().asFile.relativeTo(projectDir).path,\n+        \"-Xmulti-platform\",\n+        \"-opt-in=kotlin.contracts.ExperimentalContracts\",\n+        \"-opt-in=kotlin.ExperimentalMultiplatform\",\n@@ -167,2 +133,9 @@\n+        *dogfoodedExperimentalFeatures.toTypedArray(),\n+        \"-Xreturn-value-checker=full\",\n+        \"-Xcompanion-blocks\",\n+        \"-Xcommon-sources=$commonSourceRoot\",\n+        jvmSourceRoot,\n+        commonSourceRoot,\n+    )\n }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9552#discussion_r4536320031"
+    },
+    "label": "NEGATIVE",
+    "description": "Compiler inputs use relative path sensitivity and project-relative source and output arguments, allowing build-cache relocation.",
+    "provenance": {
+        "workItemId": "pr-9552-acfda4728ab00907",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

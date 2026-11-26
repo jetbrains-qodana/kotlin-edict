@@ -1,0 +1,31 @@
+{
+    "id": "s-f404ac0c91",
+    "idempotencyKey": "pr-9693-a38253b7de71cdfe|0|POSITIVE|analysis/low-level-api-fir/testData/partialRawBuilder/companionBlockDelegatedProperty.kt|c610bbeb7ccf0c24d7c0dbaabbd60f8b4d4792d2|1:10",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/testData/partialRawBuilder/companionBlockDelegatedProperty.kt",
+        "revision": "c610bbeb7ccf0c24d7c0dbaabbd60f8b4d4792d2",
+        "expectedRanges": [
+            {
+                "start": 1,
+                "end": 10
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9693,
+        "title": "KT-91441 [LL] Build lazy bodies of companion block members as static",
+        "discussionMessages": [
+            "We don't need new tests in `partialRawBuilder`. That's a redundant test suite, which I will drop soon (https://github.com/JetBrains/kotlin/pull/9701).\nInstead, you should write tests in the raw-fir module.",
+            "4d53e905db9c39c3f65de84909ddd0a2e4af6f2c, fa9bb079970dcbd0b453510042d84b065acd6136"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/testData/partialRawBuilder/companionBlockDelegatedProperty.kt\n+++ /dev/null\n@@ -1,10 +0,0 @@\n-// PROPERTY: foo\n-// LANGUAGE: +CompanionBlocks +CompanionExtensions\n-\n-package test.classes\n-\n-class Owner {\n-    companion {\n-        var foo: Int by Delegate()\n-    }\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9693#discussion_r4524714276"
+    },
+    "label": "POSITIVE",
+    "description": "A new companion-block delegated-property test is placed in the redundant partialRawBuilder suite.",
+    "provenance": {
+        "workItemId": "pr-9693-a38253b7de71cdfe",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

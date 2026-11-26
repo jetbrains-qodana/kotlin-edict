@@ -1,0 +1,33 @@
+{
+    "id": "s-46bc78f348",
+    "idempotencyKey": "pr-9459-da03b12fc7b1a6b5|0|POSITIVE|kotlin-native/Interop/Runtime/src/native/kotlin/kotlinx/cinterop/internal/Annotations.kt|fd8cd9208d178a7c3005fa9f7703fbc14cae746e|142:142",
+    "fileRevision": {
+        "path": "kotlin-native/Interop/Runtime/src/native/kotlin/kotlinx/cinterop/internal/Annotations.kt",
+        "revision": "fd8cd9208d178a7c3005fa9f7703fbc14cae746e",
+        "expectedRanges": [
+            {
+                "start": 142,
+                "end": 142
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9459,
+        "title": "[K/N] Clean up around `CBridgeGen` after #8699",
+        "discussionMessages": [
+            "Does this annotation need to be PublishedApi if it's used only on the second compilation stage?",
+            "IIUC, no, it does not.\r\nBut the long-term plan is to move the transformation that generates it to the first compilation stage (see e.g. [OSIP-783](https://youtrack.jetbrains.com/issue/OSIP-783)).\r\n\r\nWould you suggest removing `@PublishedApi` and returning it only when it is actually needed?",
+            "Yes, it would be easier to reason about it if PublishedApi is introduced simultaneously with the change that requires it.",
+            "Done."
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/Interop/Runtime/src/native/kotlin/kotlinx/cinterop/internal/Annotations.kt\n+++ b/kotlin-native/Interop/Runtime/src/native/kotlin/kotlinx/cinterop/internal/Annotations.kt\n@@ -139,7 +139,6 @@\n  */\n @Target(AnnotationTarget.FUNCTION)\n @Retention(AnnotationRetention.BINARY)\n-@PublishedApi\n @UsedFromCompilerGeneratedCode\n internal annotation class CToKotlinBridge\n \n@@ -148,6 +147,5 @@\n  */\n @Target(AnnotationTarget.FUNCTION)\n @Retention(AnnotationRetention.BINARY)\n-@PublishedApi\n @UsedFromCompilerGeneratedCode\n internal annotation class KotlinToCBridge(val language: String, val impl: String, val library: String)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9459#discussion_r4513594737"
+    },
+    "label": "POSITIVE",
+    "description": "CToKotlinBridge is unnecessarily marked PublishedApi even though it is only used during the second compilation stage.",
+    "provenance": {
+        "workItemId": "pr-9459-da03b12fc7b1a6b5",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

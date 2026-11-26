@@ -1,0 +1,11 @@
+{
+    "id": "public-top-level-typealias-impl",
+    "fileName": "PublicTopLevelTypealiasImpl.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 4,
+            "end": 4
+        }
+    ]
+}

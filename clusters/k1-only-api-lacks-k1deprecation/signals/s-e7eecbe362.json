@@ -1,0 +1,31 @@
+{
+    "id": "s-e7eecbe362",
+    "idempotencyKey": "pr-9284-6fe63f2924f28c0b|0|NEGATIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/KotlinCoreEnvironment.kt|6af581cc07871cadc35cf00c80c66bbca351abe3|331:331",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/KotlinCoreEnvironment.kt",
+        "revision": "6af581cc07871cadc35cf00c80c66bbca351abe3",
+        "expectedRanges": [
+            {
+                "start": 331,
+                "end": 331
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9284,
+        "title": "Removing (most of) usages of GlobalSearchScope",
+        "discussionMessages": [
+            "If it's K1-only function, add `@K1Deprecation` to it.",
+            "added"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/KotlinCoreEnvironment.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/KotlinCoreEnvironment.kt\n@@ -328,6 +328,7 @@\n     }\n \n     /** Scope-based factory for the K1 analysis entry points only; K2 code uses the [JvmClasspath] overload. */\n+    @K1Deprecation\n     fun createPackagePartProvider(scope: GlobalSearchScope): JvmPackagePartProvider {\n         return JvmPackagePartProvider(configuration.languageVersionSettings) { it in scope }.apply {\n             addRoots(initialRoots, configuration)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9284#discussion_r4490432988"
+    },
+    "label": "NEGATIVE",
+    "description": "The K1-only GlobalSearchScope package-part-provider overload is marked @K1Deprecation.",
+    "provenance": {
+        "workItemId": "pr-9284-6fe63f2924f28c0b",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-427c596c3a",
+    "idempotencyKey": "pr-9004-3f6454a313aa0409|0|NEGATIVE|compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/ResultTypeResolver.kt|49720f30761d7fae37aa5d6860433534e5798ab9|77:77",
+    "fileRevision": {
+        "path": "compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/ResultTypeResolver.kt",
+        "revision": "49720f30761d7fae37aa5d6860433534e5798ab9",
+        "expectedRanges": [
+            {
+                "start": 77,
+                "end": 77
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "/final",
+            "I'd consider having a comment that this branch is red-code-only because we don't support self-type inference with 2+ parameters"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/ResultTypeResolver.kt\n+++ b/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/ResultTypeResolver.kt\n@@ -74,6 +74,7 @@\n             type.replaceArgumentsDeeply {\n                 when (val typeConstructor = it.getType()?.typeConstructor()) {\n                     typeVariable -> mapTypeVariable(it)\n+                    // We only support self-recursion with a single type variable, so map all the others to uninferred types.\n                     is TypeVariableTypeConstructorMarker -> c.createTypeArgument(c.createUninferredType(typeConstructor), it.getVariance())\n                     else -> it\n                 }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4444945381"
+    },
+    "label": "NEGATIVE",
+    "description": "The uninferred-type fallback is documented as handling unsupported self-recursion with multiple type variables.",
+    "provenance": {
+        "workItemId": "pr-9004-3f6454a313aa0409",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

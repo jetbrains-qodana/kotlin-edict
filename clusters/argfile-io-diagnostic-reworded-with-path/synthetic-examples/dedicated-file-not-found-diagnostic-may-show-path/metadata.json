@@ -1,0 +1,6 @@
+{
+    "id": "dedicated-file-not-found-diagnostic-may-show-path",
+    "fileName": "DedicatedFileNotFoundDiagnosticMayShowPath.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

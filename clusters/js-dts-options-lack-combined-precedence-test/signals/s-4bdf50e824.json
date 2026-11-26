@@ -1,0 +1,31 @@
+{
+    "id": "s-4bdf50e824",
+    "idempotencyKey": "pr-9734-1207390a001135d8|0|NEGATIVE|compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt|7f3735565b4a3148a155150cb6c3456d37b78309|284:286",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt",
+        "revision": "7f3735565b4a3148a155150cb6c3456d37b78309",
+        "expectedRanges": [
+            {
+                "start": 284,
+                "end": 286
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9734,
+        "title": "Cover JsDtsGenerationOperation OUTPUT_NAME and MAIN_MODULE_NAME",
+        "discussionMessages": [
+            "What do you think about a test that sets both `OUTPUT_NAME` and `MAIN_MODULE_NAME`?\n\nSchematically, like\n```\ncompilationConfigAction = {\n    it[JsDtsGenerationOperation.OUTPUT_NAME] = \"customOutput\"\n    it[JsDtsGenerationOperation.MAIN_MODULE_NAME] = \"MyLib\"\n},\n// ...\nassertOutputs(\"customOutput.d.ts\")\nassertTrue(\"export as namespace MyLib;\" in dts)\n```",
+            "Good idea, added in dbdc91a8ec5c6588a4d407afdd0c8dc26c984bce"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt\n@@ -267,6 +267,38 @@\n         }\n     }\n \n+    @BtaV2StrategyAgnosticCompilationTest\n+    @TestMetadata(\"js-ts-generation\")\n+    @DisplayName(\"MAIN_MODULE_NAME set on the operation takes precedence over OUTPUT_NAME for the exported namespace\")\n+    fun mainModuleNameOverridesOutputNameForNamespace(strategyConfig: CompilerExecutionStrategyConfiguration) {\n+        strategyConfig.first.assumeJsDtsGenerationIsSupported()\n+        strategyConfig.first.assumeJsDtsConfigureFromArgumentResolutionIsSupported()\n+\n+        jsProject(strategyConfig) {\n+            val module = module(\"js-ts-generation\")\n+            module.compile()\n+\n+            val outputDirectory = module.buildDirectory.resolve(\"dts-output-name-and-main-module-name\")\n+            module.generateDts(\n+                outputDirectory = outputDirectory,\n+                compilationConfigAction = {\n+                    it[JsDtsGenerationOperation.OUTPUT_NAME] = \"customOutput\"\n+                    it[JsDtsGenerationOperation.MAIN_MODULE_NAME] = \"MyLib\"\n+                },\n+            ) {\n+                assertOutputs(\"customOutput.d.ts\")\n+            }\n+\n+            val dts = outputDirectory.resolve(\"customOutput.d.ts\").readText()\n+            assertTrue(\"export as namespace MyLib;\" in dts) {\n+                \"The UMD namespace must follow MAIN_MODULE_NAME when both options are set. Declarations:\\n$dts\"\n+            }\n+            assertFalse(\"export as namespace customOutput;\" in dts) {\n+                \"OUTPUT_NAME must not leak into the UMD namespace when MAIN_MODULE_NAME is set. Declarations:\\n$dts\"\n+            }\n+        }\n+    }\n+\n     @DisplayName(\"configureFrom with typed arguments copies boolean options from their arguments\")\n     @BtaVersionsOnlyCompilationTest\n     fun configureFromTypedArgumentsCopiesBooleanOptions(kotlinToolchain: KotlinToolchains) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9734#discussion_r4543744811"
+    },
+    "label": "NEGATIVE",
+    "description": "A DTS-generation test sets OUTPUT_NAME and MAIN_MODULE_NAME together and verifies filename and exported-namespace precedence.",
+    "provenance": {
+        "workItemId": "pr-9734-1207390a001135d8",
+        "analysisBatchId": "afad5cc44355d396149e0f01"
+    }
+}

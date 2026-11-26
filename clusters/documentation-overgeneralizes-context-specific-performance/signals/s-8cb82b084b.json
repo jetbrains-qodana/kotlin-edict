@@ -1,0 +1,36 @@
+{
+    "id": "s-8cb82b084b",
+    "idempotencyKey": "pr-9384-4568be8e79d9e34e|0|POSITIVE|analysis/analysis-api-platform-interface/src/org/jetbrains/kotlin/analysis/api/platform/declarations/KotlinDeclarationProvider.kt|701e5a28ab5f1b5cfbf905d3f448fd3fe9ac4e3c|62:63,82:83",
+    "fileRevision": {
+        "path": "analysis/analysis-api-platform-interface/src/org/jetbrains/kotlin/analysis/api/platform/declarations/KotlinDeclarationProvider.kt",
+        "revision": "701e5a28ab5f1b5cfbf905d3f448fd3fe9ac4e3c",
+        "expectedRanges": [
+            {
+                "start": 62,
+                "end": 63
+            },
+            {
+                "start": 82,
+                "end": 83
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9384,
+        "title": "Experimental `mayHaveName` lambdas for Kotlin Declaration Providers (LSP-1689)",
+        "discussionMessages": [
+            "Looks good! This fits with what I was expecting, so overall I agree with the architectural choices here.\n\nI've added a few smaller points in several comments.\n\nRegarding commit messages, it looks like the Kodee bot is expecting the issue links to be at the end of the commit message like:\n\n```\n[XY] Title\n\n...\n\n^LSP-1689\n```",
+            "Regarding \"too slow for large projects\" (both in comments and the commit messages, not just this line), I would qualify it with \"in the Kotlin LSP server.\" For IDE use cases, the \"names in package\" set is often faster than querying the index for each class/callable name. Or should be, at least, given how the \"names in package\" sets improved performance by avoiding index access for classes and callables, including in larger projects like `ultimate`. That said, there can of course still be outliers where this isn't the case.",
+            "Adjusted the descriptions everywhere 👍 "
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-platform-interface/src/org/jetbrains/kotlin/analysis/api/platform/declarations/KotlinDeclarationProvider.kt\n+++ b/analysis/analysis-api-platform-interface/src/org/jetbrains/kotlin/analysis/api/platform/declarations/KotlinDeclarationProvider.kt\n@@ -59,8 +59,8 @@\n      * `null` if the declaration provider has no such native check. In this case, [getTopLevelKotlinClassLikeDeclarationNamesInPackage] is\n      * used instead.\n      *\n-     * The property is experimental. It was introduced because building \"names in package\" sets can be too slow for large projects, see\n-     * https://youtrack.jetbrains.com/issue/LSP-1689.\n+     * The property is experimental. It was introduced because building \"names in package\" sets can be too slow for large projects in the\n+     * Kotlin LSP server, see https://youtrack.jetbrains.com/issue/LSP-1689.\n      */\n     @KaExperimentalApi\n     public val mayHaveTopLevelKotlinClassLikeDeclaration: ((classId: ClassId) -> Boolean)?\n@@ -79,8 +79,8 @@\n      *\n      * `null` if the declaration provider has no such native check. In this case, [getTopLevelCallableNamesInPackage] is used instead.\n      *\n-     * The property is experimental. It was introduced because building \"names in package\" sets can be too slow for large projects, see\n-     * https://youtrack.jetbrains.com/issue/LSP-1689.\n+     * The property is experimental. It was introduced because building \"names in package\" sets can be too slow for large projects in the\n+     * Kotlin LSP server, see https://youtrack.jetbrains.com/issue/LSP-1689.\n      */\n     @KaExperimentalApi\n     public val mayHaveTopLevelCallable: ((packageFqName: FqName, name: Name) -> Boolean)?\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9384#discussion_r4441512637"
+    },
+    "label": "POSITIVE",
+    "description": "The API documentation presents names-in-package performance as a general large-project problem without its LSP-specific context.",
+    "provenance": {
+        "workItemId": "pr-9384-4568be8e79d9e34e",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

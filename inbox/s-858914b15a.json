@@ -1,0 +1,32 @@
+{
+    "id": "s-858914b15a",
+    "idempotencyKey": "pr-8297-5dab122032e0e453|0|POSITIVE|compiler/testData/cli/jvm/extraArgCommonChecks/unknownExtraFlagWithWerror.out|8fcbf2e2b16ad0294e4c134b1678ff35ff249559|1:3",
+    "fileRevision": {
+        "path": "compiler/testData/cli/jvm/extraArgCommonChecks/unknownExtraFlagWithWerror.out",
+        "revision": "8fcbf2e2b16ad0294e4c134b1678ff35ff249559",
+        "expectedRanges": [
+            {
+                "start": 1,
+                "end": 3
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8297,
+        "title": "[CLI] Report argument parsing problems as CLI diagnostics",
+        "discussionMessages": [
+            "It might be a breaking change for many build systems. Before we commit to this behavior, we need to assess the risks. Was it discussed wide enough?",
+            "I think the breaking change is minor and straightforward: just remove the non-existing arguments.\n\nBy the way, this test [was added recently](https://github.com/JetBrains/kotlin/commit/4d337fad790ca70632bb1c37663afd64dff37f7e) by @lunakoly recently the following text:\n\n```\n[Tests] Add a test for -Werror with unknown extra flag\nActually, a real compilation would still fail when supplied with\na non-existing option, even though the corresponding `CliTestGenerated`\ntest passes. `-Werror` seems to be handled in multiple places for\ndifferent diagnostics, some of which happen within this test runners,\nsome don't.\n\nThe idea behind adding this test is to simply acknowledge that this is\nhow things work.\n```\n\nAnyway, I'll discuss this topic in a meeting.",
+            "The severity changed to `Log` as we previously discussed in last commit: https://github.com/JetBrains/kotlin/pull/8297/changes/8814a375fd4140f359d6a3ab1bfab73528b17b6d"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/cli/jvm/extraArgCommonChecks/unknownExtraFlagWithWerror.out\n+++ b/compiler/testData/cli/jvm/extraArgCommonChecks/unknownExtraFlagWithWerror.out\n@@ -1,3 +1,2 @@\n-warning: flag is not supported by this version of the compiler: -Xnot-a-real-flag\n-error: warnings found and -Werror specified\n-COMPILATION_ERROR\n+info: flag is not supported by this version of the compiler: '-Xnot-a-real-flag'.\n+OK\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8297#discussion_r4072679670"
+    },
+    "label": "POSITIVE",
+    "description": "An unsupported extra flag was emitted as a warning, causing -Werror to fail compilation.",
+    "provenance": {
+        "workItemId": "pr-8297-5dab122032e0e453",
+        "analysisBatchId": "9c346bb514d39617c36909f0"
+    }
+}

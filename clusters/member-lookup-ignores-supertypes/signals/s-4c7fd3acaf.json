@@ -1,0 +1,32 @@
+{
+    "id": "s-4c7fd3acaf",
+    "idempotencyKey": "pr-9073-bfecba05af1a1fcf|5|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|c1605e1537f470a1e66ff591fa47f6ce7877dba2|293:295",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "c1605e1537f470a1e66ff591fa47f6ce7877dba2",
+        "expectedRanges": [
+            {
+                "start": 293,
+                "end": 295
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "Am I right that in a non-test ENV it always returns null?",
+            "Should we allow to resolve a field from a superclass?\n",
+            "Yes, and few other cases was missing too. [KT-90787](https://youtrack.jetbrains.com/issue/KT-90787)\r\nThanks for catching.\r\nAs with previous comment, fix is in the amend, test in a separate commit."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -292,4 +413,6 @@\n+            resolveExternalReference(classId.asSingleFqName().asString(), classId, memberName)?.let { return it }\n+        }\n \n-    private fun resolveFieldValue(javaClass: JavaClassOverAst, fieldName: String): Any? {\n-        val field = javaClass.fields.find { it.name.asString() == fieldName } ?: return null\n-        return field.initializerValue\n+        for (supertype in javaClass.supertypes) {\n+            val superClass = supertype.classifier as? JavaClass ?: continue\n+            findMember(superClass, memberName, visited)?.let { return it }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4379103679"
+    },
+    "label": "POSITIVE",
+    "description": "Field lookup inspects only fields declared directly on the resolved Java class.",
+    "provenance": {
+        "workItemId": "pr-9073-bfecba05af1a1fcf",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

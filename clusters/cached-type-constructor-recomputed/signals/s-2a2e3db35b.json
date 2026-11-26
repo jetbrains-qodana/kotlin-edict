@@ -1,0 +1,30 @@
+{
+    "id": "s-2a2e3db35b",
+    "idempotencyKey": "pr-9004-819d115090a3de4f|0|POSITIVE|compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/VariableFixationFinder.kt|be90c88f305db83150e7533492006a9353555b42|339:339",
+    "fileRevision": {
+        "path": "compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/VariableFixationFinder.kt",
+        "revision": "be90c88f305db83150e7533492006a9353555b42",
+        "expectedRanges": [
+            {
+                "start": 339,
+                "end": 339
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "`typeConstructor.hasRecursiveTypeParametersWithGivenSelfType()`?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/VariableFixationFinder.kt\n+++ b/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/VariableFixationFinder.kt\n@@ -336,7 +336,7 @@\n     private fun Constraint.isProperSelfTypeConstraint(ownerTypeVariable: TypeConstructorMarker): Boolean {\n         val typeConstructor = type.typeConstructor()\n         return position.from is DeclaredUpperBoundConstraintPosition<*>\n-                && (type.typeConstructor().hasRecursiveTypeParametersWithGivenSelfType() || typeConstructor.isRecursiveTypeParameter())\n+                && (typeConstructor.hasRecursiveTypeParametersWithGivenSelfType() || typeConstructor.isRecursiveTypeParameter())\n                 && !hasDependencyToOtherTypeVariable(ownerTypeVariable)\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4425599491"
+    },
+    "label": "POSITIVE",
+    "description": "A locally cached type constructor is ignored and recomputed when checking recursive self-type parameters.",
+    "provenance": {
+        "workItemId": "pr-9004-819d115090a3de4f",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

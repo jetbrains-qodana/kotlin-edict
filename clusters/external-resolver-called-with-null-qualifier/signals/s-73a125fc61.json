@@ -1,0 +1,31 @@
+{
+    "id": "s-73a125fc61",
+    "idempotencyKey": "pr-9073-eb492cbef25c22c2|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|f932ac68ffde2b87cbb1384662cecaf638c314a0|273:273",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "f932ac68ffde2b87cbb1384662cecaf638c314a0",
+        "expectedRanges": [
+            {
+                "start": 273,
+                "end": 273
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "Passing qualifier as null only makes sense for tests.\nMaybe we should call the callback explicitly here and make `resolveExternalReference` accepting not-nulls?",
+            "done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -272,4 +390,6 @@\n+            }\n+            resolveExternalReference(className.asString(), null, name)?.let { return it }\n         }\n-        return resolveExternalReference(null, null, fieldName)?.let(::FieldValue)\n+        return MemberResolutionResult.Unresolved(unresolvedImport)\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4403617616"
+    },
+    "label": "POSITIVE",
+    "description": "Bare unqualified names invoked the external resolver with a null class qualifier after local and import lookup failed.",
+    "provenance": {
+        "workItemId": "pr-9073-eb492cbef25c22c2",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

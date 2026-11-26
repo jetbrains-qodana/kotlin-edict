@@ -1,0 +1,32 @@
+{
+    "id": "s-1cc2af7600",
+    "idempotencyKey": "pr-9004-b1e22ccd7394be83|0|POSITIVE|compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/types/IrTypeSystemContext.kt|39816085da6f61504796559dee4f568f12b2109d|228:228",
+    "fileRevision": {
+        "path": "compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/types/IrTypeSystemContext.kt",
+        "revision": "39816085da6f61504796559dee4f568f12b2109d",
+        "expectedRanges": [
+            {
+                "start": 228,
+                "end": 228
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "Also, probably there should be some RCA?",
+            "Do we actually need to `unwrapLowerBound`? `this@hasRecursiveBounds` is proven to be a captured type already",
+            "Nope, we don't. Thanks!"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/types/IrTypeSystemContext.kt\n+++ b/compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/types/IrTypeSystemContext.kt\n@@ -221,15 +221,6 @@\n         return false\n     }\n \n-    override fun CapturedTypeMarker.hasRecursiveBounds(): Boolean {\n-        require(this is IrCapturedType)\n-\n-        fun IrType.hasThisAsArgument(): Boolean = true == arguments\n-            ?.any { it.typeOrNull?.typeConstructor() == this@hasRecursiveBounds.unwrapToSimpleTypeUsingLowerBound().typeConstructor() }\n-\n-        return constructor.superTypes.any { it.hasThisAsArgument() } || lowerType?.hasThisAsArgument() == true\n-    }\n-\n     override fun areEqualTypeConstructors(c1: TypeConstructorMarker, c2: TypeConstructorMarker): Boolean =\n         if (c1 is IrClassifierSymbol && c2 is IrClassifierSymbol) {\n             FqNameEqualityChecker.areEqual(c1 , c2)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4391888324"
+    },
+    "label": "POSITIVE",
+    "description": "A captured type should not be unwrapped to obtain a constructor already known from the receiver.",
+    "provenance": {
+        "workItemId": "pr-9004-b1e22ccd7394be83",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

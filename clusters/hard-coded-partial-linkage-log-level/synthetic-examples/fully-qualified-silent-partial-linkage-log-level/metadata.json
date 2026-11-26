@@ -1,0 +1,11 @@
+{
+    "id": "fully-qualified-silent-partial-linkage-log-level",
+    "fileName": "FullyQualifiedSilentPartialLinkageLogLevel.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 10,
+            "end": 10
+        }
+    ]
+}

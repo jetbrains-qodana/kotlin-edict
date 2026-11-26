@@ -1,0 +1,31 @@
+{
+    "id": "s-675f97ee76",
+    "idempotencyKey": "pr-9241-235a45d789aa9208|0|POSITIVE|analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt|219682032d55d2fc3e171a217a7cf0800e93b4d7|448:449",
+    "fileRevision": {
+        "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt",
+        "revision": "219682032d55d2fc3e171a217a7cf0800e93b4d7",
+        "expectedRanges": [
+            {
+                "start": 448,
+                "end": 449
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9241,
+        "title": "KT-90578, KT-90652, KT-90653, KT-90654, KT-90800: [SLC] Fix various small bugs in mapped collections",
+        "discussionMessages": [
+            "Minor: `return` can be lifted out or the whole block can be replaced with `when` for better readability",
+            "d4b1ab683170"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt\n+++ b/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt\n@@ -428,7 +437,7 @@\n     if (javaParameterType == null || !javaParameterType.isJavaLangObject()) return emptyList()\n \n     val psiType = substitutor.substitutionMap.values.singleOrNull() ?: return emptyList()\n-    if (psiType.isTypeParameter()) return emptyList()\n+    if (psiType.isTypeParameterErasedToObject()) return emptyList()\n \n     val finalBridgeWithObject = method.finalBridge(containingClass, substitutor)\n     val abstractKotlinVariantWithGeneric = method.wrap(containingClass, substitutor, substituteObjectWith = psiType)\n@@ -439,14 +448,32 @@\n     this is PsiClassType && this.resolve() is PsiTypeParameter\n \n /**\n- * Returns the primitive type for this boxed primitive type, e.g., `int` for `Integer`. Other types are returned unchanged.\n+ * Returns `true` if this is a type parameter that erases to `Object`, like `E` in `List<E>`.\n+ * A Kotlin method with such a type in place of an `Object` parameter has the JVM signature of the Java method.\n  *\n- * A type annotated with `@Nullable` stays boxed: it comes from a nullable Kotlin type, like `Int?` in `List<Int?>`,\n- * which can't be primitive.\n+ * A bounded type parameter, like `E : CharSequence`, erases to its bound instead, so `contains(element: E)` is `contains(CharSequence)`\n+ * and needs a final bridge `contains(Object)`.\n  */\n-internal fun PsiType.unboxedOrSelf(): PsiType {\n-    if (hasAnnotation(JvmAnnotationNames.JETBRAINS_NULLABLE_ANNOTATION.asString())) return this\n-    return PsiPrimitiveType.getUnboxedType(this)?.annotate(TypeAnnotationProvider.EMPTY) ?: this\n+private fun PsiType.isTypeParameterErasedToObject(): Boolean =\n+    isTypeParameter() && TypeConversionUtil.erasure(this).isJavaLangObject()\n+\n+/**\n+ * Returns `true` if this is a type parameter type that erases to `Object`, like [PsiType.isTypeParameterErasedToObject].\n+ */\n+context(_: KaSession)\n+private fun KaType.isTypeParameterErasedToObject(): Boolean =\n+    this is KaTypeParameterType && mapToJvmTypeDescriptor() == AsmTypes.OBJECT_TYPE.descriptor\n+\n+/**\n+ * Returns the primitive type for this boxed primitive type, e.g., `int` for `Integer`, unless this type is annotated with `@Nullable`.\n+ * Other types are returned unchanged.\n+ *\n+ * The annotation comes from [createPsiSubstitutor], which maps the type arguments of the Kotlin collection supertype to Java types\n+ * annotated with their nullability. It marks a nullable Kotlin type, like `Int?` in `List<Int?>`, which can't be primitive.\n+ */\n+internal fun PsiType.unboxedUnlessNullable(): PsiType = when {\n+    hasAnnotation(JvmAnnotationNames.JETBRAINS_NULLABLE_ANNOTATION.asString()) -> this\n+    else -> PsiPrimitiveType.getUnboxedType(this)?.annotate(TypeAnnotationProvider.EMPTY) ?: this\n }\n \n internal fun PsiType.isJavaLangObject(): Boolean =\n@@ -465,7 +492,7 @@\n \n     val signature = when (method.name) {\n         \"get\" -> {\n-            if (k.isTypeParameter()) return null\n+            if (k.isTypeParameterErasedToObject()) return null\n             MethodSignature(parameterTypes = listOf(k), returnType = v)\n         }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9241#discussion_r4376699968"
+    },
+    "label": "POSITIVE",
+    "description": "The nullable-type branch uses separate early and final returns that make the small conversion helper harder to read.",
+    "provenance": {
+        "workItemId": "pr-9241-235a45d789aa9208",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

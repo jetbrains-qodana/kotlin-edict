@@ -1,0 +1,11 @@
+{
+    "id": "top-level-function-runtime-evaluation-omitted",
+    "fileName": "BuilderDefaultFunctionCall.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 10,
+            "end": 10
+        }
+    ]
+}

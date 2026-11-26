@@ -1,0 +1,7 @@
+{
+    "id": "concise-fatal-diagnostic-compatibility-kdoc",
+    "fileName": "ConciseFatalDiagnosticCompatibilityKdoc.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/ArgumentParseDiagnostic.kt"
+}

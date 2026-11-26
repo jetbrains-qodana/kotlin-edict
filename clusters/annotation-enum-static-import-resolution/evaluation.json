@@ -1,0 +1,206 @@
+{
+    "inspectionHash": "aecbab798879bacc285261ed7f5ec20e5d344e8bf6f847255070a05bf142032f",
+    "exampleSetDigest": "9f17863541d4709136d4627cbfc206ec082c81c10531dcc9b508de2d3a8ff14e",
+    "examples": {
+        "annotation-enum-argument-duplicates-member-resolution": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "annotation-enum-qualifier-uses-scope-resolver": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "annotation-expressions-use-limited-evaluator": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "annotation-expressions-use-shared-constant-evaluator": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "annotation-external-constant-null-resolver": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "annotation-qualified-constant-through-normal-member-resolution": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "annotation-reference-falls-back-to-constant-evaluator": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "annotation-reference-skips-java-static-final-evaluation": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "annotation-reference-through-shared-static-member-resolver": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "annotation-reference-uses-shared-member-classification": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "constant-resolution-through-static-star-import": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "imported-qualifier-sent-to-local-lookup": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "nested-enum-static-import-forced-top-level": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "nested-member-loop-continue-preserves-owner": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "qualified-member-lookup-restricted-to-same-file": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "qualified-member-type-before-search": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "redundant-early-class-scope-lookup-before-resolve": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "single-static-import-only-for-enum-entry": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "static-star-early-return-skips-fallback": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "static-star-explicit-null-continue": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "static-star-facade-skipped-without-class-id": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "static-star-foreach-skips-facade": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "static-star-import-call-misses-member": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "static-star-import-facade-fallback": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "static-star-import-loop-resolves-member": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "static-star-inline-lambda-nonlocal-return": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "static-star-labeled-outer-continue": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "static-star-local-function-return": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "static-star-type-resolution-requires-class-id": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "top-level-constant-lookup-ignores-facade": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "top-level-constant-matches-jvm-facade": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "cffaf72c6dfae74c55638124ea9ebeaec121b863",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/kwPym/reports/79vLyk"
+    },
+    "inspectionName": "Static-star member lookup preserves external fallback",
+    "inspectionDescription": "<html>\n<body>\nReports static-star member lookup iterations that exit when primary owner or class-adapter\nresolution fails. The imported owner may still denote a JVM facade or externally resolved\ncontainer, so the iteration must preserve the owner for its independent fallback lookup.\n</body>\n</html>",
+    "tp": 5,
+    "fp": 0,
+    "fn": 12,
+    "precision": 1.0,
+    "recall": 0.29411764705882354,
+    "f1": 0.45454545454545453
+}

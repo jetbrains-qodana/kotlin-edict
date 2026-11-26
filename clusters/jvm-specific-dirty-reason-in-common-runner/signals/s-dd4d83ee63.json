@@ -1,0 +1,30 @@
+{
+    "id": "s-dd4d83ee63",
+    "idempotencyKey": "pr-9023-561abd098b0fcdfe|0|POSITIVE|compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalCompilerRunner.kt|123a74b707ab876cb64fbe749297a0044924c30d|634:634",
+    "fileRevision": {
+        "path": "compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalCompilerRunner.kt",
+        "revision": "123a74b707ab876cb64fbe749297a0044924c30d",
+        "expectedRanges": [
+            {
+                "start": 634,
+                "end": 634
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9023,
+        "title": "Typed Incremental Compilation Events Reporting",
+        "discussionMessages": [
+            "this code is shared for both JVM and JS and for JS semantics of additionalDirtyFiles() calculation is different - maybe move it to `IncrementalJvmCompilerRunnerBase.additionalDirtyFiles`"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalCompilerRunner.kt\n+++ b/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalCompilerRunner.kt\n@@ -624,14 +631,12 @@\n             }\n \n             val generatedFiles = outputItemsCollector.outputs.map {\n-                it.toGeneratedFile(metadataVersionFromLanguageVersion)\n+                it.toGeneratedFile(metadataVersionFromLanguageVersion, icContext.compilerGeneratedSyntheticSources)\n             }\n             if (compilationMode is CompilationMode.Incremental) {\n                 // todo: feels dirty, can this be refactored?\n-                val dirtySourcesSet = dirtySources.toHashSet()\n-                val additionalDirtyFiles = additionalDirtyFiles(caches, generatedFiles, services).filter { it !in dirtySourcesSet }\n+                val additionalDirtyFiles = additionalDirtyFiles(caches, generatedFiles, services, dirtySources)\n                 if (additionalDirtyFiles.isNotEmpty()) {\n-                    reporter.reportMarkDirty(additionalDirtyFiles, ScopeExpansionReason.SHARED_CLASS_NAME)\n                     dirtySources.addAll(additionalDirtyFiles)\n                     generatedFiles.forEach { transaction.deleteFile(it.outputFile.toPath()) }\n                     continue\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9023#discussion_r4376461901"
+    },
+    "label": "POSITIVE",
+    "description": "A JVM-specific shared-class-name dirty reason is emitted from the common JVM and JS compilation loop.",
+    "provenance": {
+        "workItemId": "pr-9023-561abd098b0fcdfe",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

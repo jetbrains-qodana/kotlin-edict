@@ -1,0 +1,30 @@
+{
+    "id": "s-0a77745472",
+    "idempotencyKey": "pr-9388-31ce0eb5499a3bb3|0|POSITIVE|compiler/cli/cli-js/src/org/jetbrains/kotlin/cli/pipeline/web/WebCommonSerializationPipelinePhase.kt|a4bff9f4a3c5799b08627efa5b829bb9353683fb|39:39",
+    "fileRevision": {
+        "path": "compiler/cli/cli-js/src/org/jetbrains/kotlin/cli/pipeline/web/WebCommonSerializationPipelinePhase.kt",
+        "revision": "a4bff9f4a3c5799b08627efa5b829bb9353683fb",
+        "expectedRanges": [
+            {
+                "start": 39,
+                "end": 39
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9388,
+        "title": "Support IC of common code for JS KMP projects",
+        "discussionMessages": [
+            "Please create a ticket with a `kotlin-todo` tag and mention the ticket number in this comment: we aim to not have TODOs without tickets."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-js/src/org/jetbrains/kotlin/cli/pipeline/web/WebCommonSerializationPipelinePhase.kt\n+++ b/compiler/cli/cli-js/src/org/jetbrains/kotlin/cli/pipeline/web/WebCommonSerializationPipelinePhase.kt\n@@ -28,7 +28,7 @@\n  *\n  * Adapted from the JVM counterpart, `org.jetbrains.kotlin.cli.pipeline.jvm.metadata.JvmSerializeCommonMetadataPipelinePhase`.\n  */\n-internal object WebCommonSerializationPipelinePhase : PipelinePhase<WebFir2IrPipelineArtifact, WebFir2IrPipelineArtifact>(\n+object WebCommonSerializationPipelinePhase : PipelinePhase<WebFir2IrPipelineArtifact, WebFir2IrPipelineArtifact>(\n     name = \"WebCommonSerializationPipelinePhase\",\n ) {\n     override fun executePhase(input: WebFir2IrPipelineArtifact): WebFir2IrPipelineArtifact {\n@@ -36,7 +36,7 @@\n         return input\n     }\n \n-    // TODO (unify with JVM)\n+    // TODO(KT-91013): Unify with the JVM counterpart\n     private fun serializeCommonMetadataIfNeeded(input: WebFir2IrPipelineArtifact) {\n         val configuration = input.configuration\n         if (!configuration.jsIncrementalCompilationEnabled) return\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9388#discussion_r4422933065"
+    },
+    "label": "POSITIVE",
+    "description": "The TODO to unify the web and JVM implementations has no issue reference for tracking the follow-up work.",
+    "provenance": {
+        "workItemId": "pr-9388-31ce0eb5499a3bb3",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

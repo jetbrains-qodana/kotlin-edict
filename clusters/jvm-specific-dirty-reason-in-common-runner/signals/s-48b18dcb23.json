@@ -1,0 +1,30 @@
+{
+    "id": "s-48b18dcb23",
+    "idempotencyKey": "pr-9023-561abd098b0fcdfe|1|NEGATIVE|compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalJvmCompilerRunnerBase.kt|e5078df86a7a21854c0c9dd1dd672daf9ea20624|168:168",
+    "fileRevision": {
+        "path": "compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalJvmCompilerRunnerBase.kt",
+        "revision": "e5078df86a7a21854c0c9dd1dd672daf9ea20624",
+        "expectedRanges": [
+            {
+                "start": 168,
+                "end": 168
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9023,
+        "title": "Typed Incremental Compilation Events Reporting",
+        "discussionMessages": [
+            "this code is shared for both JVM and JS and for JS semantics of additionalDirtyFiles() calculation is different - maybe move it to `IncrementalJvmCompilerRunnerBase.additionalDirtyFiles`"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalJvmCompilerRunnerBase.kt\n+++ b/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalJvmCompilerRunnerBase.kt\n@@ -161,7 +164,9 @@\n \n         result.addAll(cache.getObsoleteMultifileClasses().flatMap(::partsByFacadeName))\n \n-        return result\n+        val filteredResult = result.filter { it !in dirtySources }\n+        reporter.reportMarkDirty(filteredResult, ScopeExpansionReason.SHARED_CLASS_NAME)\n+        return filteredResult\n     }\n \n     override fun runWithNoDirtyKotlinSources(caches: IncrementalJvmCachesManager): Boolean =\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9023#discussion_r4376461901"
+    },
+    "label": "NEGATIVE",
+    "description": "Shared-class-name dirty reporting is confined to the JVM-specific additional-dirty-files calculation.",
+    "provenance": {
+        "workItemId": "pr-9023-561abd098b0fcdfe",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

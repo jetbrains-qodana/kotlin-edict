@@ -1,0 +1,36 @@
+{
+    "id": "s-6a0e6370a3",
+    "idempotencyKey": "pr-9772-c2c3dbfae1083f9b|0|NEGATIVE|compiler/jvm.tests/testFixtures/org/jetbrains/kotlin/test/runners/codegen/AbstractJvmBlackBoxCodegenTestBase.kt|7ddfccf98c301d825f96c9ea133f203538a58b4f|72:74,76:76",
+    "fileRevision": {
+        "path": "compiler/jvm.tests/testFixtures/org/jetbrains/kotlin/test/runners/codegen/AbstractJvmBlackBoxCodegenTestBase.kt",
+        "revision": "7ddfccf98c301d825f96c9ea133f203538a58b4f",
+        "expectedRanges": [
+            {
+                "start": 72,
+                "end": 74
+            },
+            {
+                "start": 76,
+                "end": 76
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9772,
+        "title": "KT-89663, KT-91411…: Migrate diagnostic tests to phased runner and remove obsolete PSI-based tests across platforms",
+        "discussionMessages": [
+            "/final",
+            "Maybe add a comment explaining why we're keeping it, to prevent it from being removed by someone else. :)",
+            "Done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/jvm.tests/testFixtures/org/jetbrains/kotlin/test/runners/codegen/AbstractJvmBlackBoxCodegenTestBase.kt\n+++ b/compiler/jvm.tests/testFixtures/org/jetbrains/kotlin/test/runners/codegen/AbstractJvmBlackBoxCodegenTestBase.kt\n@@ -68,5 +68,12 @@\n \n open class AbstractFirLightTreeBlackBoxCodegenTest : AbstractJvmBlackBoxCodegenTestBase(FirParser.LightTree)\n \n+/*\n+ * PSI codegen tests are left here despite the fact that PSI mode is removed from the CLI compiler\n+ * to test the compiler in IDE debugger environment. Yes, there are tests for debugger in AA modules,\n+ * but their coverage is much less than `compiler/testData/codegen`.\n+ *\n+ * Later this test could be moved to AA tests.\n+ */\n @FirPsiCodegenTest\n open class AbstractFirPsiBlackBoxCodegenTest : AbstractJvmBlackBoxCodegenTestBase(FirParser.Psi)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9772#discussion_r4551635335"
+    },
+    "label": "NEGATIVE",
+    "description": "A comment explains why PSI codegen tests remain despite PSI mode removal and notes their possible future move to AA tests.",
+    "provenance": {
+        "workItemId": "pr-9772-c2c3dbfae1083f9b",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

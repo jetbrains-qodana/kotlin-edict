@@ -1,0 +1,6 @@
+{
+    "id": "internal-import-directive-stub",
+    "fileName": "ImportDirectiveStubExample.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

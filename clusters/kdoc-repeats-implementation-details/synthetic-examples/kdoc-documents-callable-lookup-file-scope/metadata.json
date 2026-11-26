@@ -1,0 +1,7 @@
+{
+    "id": "kdoc-documents-callable-lookup-file-scope",
+    "fileName": "CallableLookupScope.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/symbolProviders/LLKotlinSourceSymbolProvider.kt"
+}

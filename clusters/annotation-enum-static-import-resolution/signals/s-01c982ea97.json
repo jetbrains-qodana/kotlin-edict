@@ -1,0 +1,25 @@
+{
+    "id": "s-01c982ea97",
+    "idempotencyKey": "annotation-enum-static-import-resolution|commit-bd89a179f07702f2|3|NEGATIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt|bd89a179f07702f28c3d37914eb045b0fcde13eb|137:140",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt",
+        "revision": "bd89a179f07702f28c3d37914eb045b0fcde13eb",
+        "expectedRanges": [
+            {
+                "start": 137,
+                "end": 140
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "bd89a179f07702f28c3d37914eb045b0fcde13eb",
+        "url": "https://github.com/JetBrains/kotlin/commit/bd89a179f07702f28c3d37914eb045b0fcde13eb"
+    },
+    "label": "NEGATIVE",
+    "description": "Annotation expressions delegate to the shared constant evaluator, covering polyadic, parenthesized, cast, and imported-field references.",
+    "provenance": {
+        "workItemId": "commit-bd89a179f07702f2"
+    },
+    "syntheticExampleId": "annotation-expressions-use-shared-constant-evaluator"
+}

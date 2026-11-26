@@ -1,0 +1,31 @@
+{
+    "id": "s-73ae5cd49b",
+    "idempotencyKey": "pr-8818-e4cf3d762f394ec5|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/NpmDependencyCollectionMode.kt|838379cad149deb5bf350249405d1264311ed317|8:11",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/NpmDependencyCollectionMode.kt",
+        "revision": "838379cad149deb5bf350249405d1264311ed317",
+        "expectedRanges": [
+            {
+                "start": 8,
+                "end": 11
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "given that this is for an internal kotlin property I think it's okay to just check by strings and avoid the enum.",
+            "Enum gone together with property."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/NpmDependencyCollectionMode.kt\n+++ /dev/null\n@@ -1,11 +0,0 @@\n-/*\n- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.\n- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n- */\n-\n-package org.jetbrains.kotlin.gradle.targets.web.npm\n-\n-internal enum class NpmDependencyCollectionMode {\n-    ISOLATED_PROJECTS,\n-    LEGACY,\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4400503786"
+    },
+    "label": "POSITIVE",
+    "description": "A dedicated enum adds unnecessary type machinery for an internal string-backed property.",
+    "provenance": {
+        "workItemId": "pr-8818-e4cf3d762f394ec5",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

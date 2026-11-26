@@ -1,0 +1,12 @@
+{
+    "id": "artifact-type-in-configuration-attributes-with",
+    "fileName": "ScopedConfigurationArtifactType.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 8,
+            "end": 8
+        }
+    ],
+    "contextPath": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/internal/WitPreparationSetupAction.kt"
+}

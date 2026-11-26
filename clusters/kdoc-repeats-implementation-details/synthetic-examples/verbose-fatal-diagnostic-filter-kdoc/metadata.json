@@ -1,0 +1,12 @@
+{
+    "id": "verbose-fatal-diagnostic-filter-kdoc",
+    "fileName": "VerboseFatalDiagnosticFilterKdoc.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 9
+        }
+    ],
+    "contextPath": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/ArgumentParseDiagnostic.kt"
+}

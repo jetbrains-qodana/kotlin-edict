@@ -1,0 +1,12 @@
+{
+    "id": "artifact-type-set-on-consumable-configuration",
+    "fileName": "ConsumableConfigurationAttribute.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 27,
+            "end": 27
+        }
+    ],
+    "contextPath": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "reflectively-loaded-public-element-type-provider",
+    "fileName": "KotlinElementTypeProviderImpl.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "id": "io-diagnostic-includes-absolute-path",
+    "fileName": "ArgfileIoDiagnosticIncludesAbsolutePath.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 12,
+            "end": 12
+        }
+    ]
+}

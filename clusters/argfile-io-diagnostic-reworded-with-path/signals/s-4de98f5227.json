@@ -1,0 +1,32 @@
+{
+    "id": "s-4de98f5227",
+    "idempotencyKey": "pr-8297-5ad013b800808744|0|POSITIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/preprocessCommandLineArguments.kt|54feed1c540af47c24a600921f00c958debf2261|50:50",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/preprocessCommandLineArguments.kt",
+        "revision": "54feed1c540af47c24a600921f00c958debf2261",
+        "expectedRanges": [
+            {
+                "start": 50,
+                "end": 50
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8297,
+        "title": "[CLI] Report argument parsing problems as CLI diagnostics",
+        "discussionMessages": [
+            "Is there a reason for the rewording here? To my eye the previous variant is better.",
+            "Fixed in https://github.com/JetBrains/kotlin/pull/8297/changes/e9820e0f349e97666c285133b282b3489ca47e89"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/preprocessCommandLineArguments.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/preprocessCommandLineArguments.kt\n@@ -42,12 +42,12 @@\n         bufferedReader(Charsets.UTF_8).use {\n             generateSequence { it.parseNextArgument() }.toList()\n         }\n-    } catch (e: FileNotFoundException) {\n+    } catch (_: FileNotFoundException) {\n         // Process FNFE separately to render absolutePath in error message\n         diagnostics += ArgumentParseDiagnostic.ArgfileError(\"Argfile not found: '$absolutePath'.\")\n         emptyList()\n     } catch (e: IOException) {\n-        diagnostics += ArgumentParseDiagnostic.ArgfileError(\"Cannot read argfile '$absolutePath': $e\")\n+        diagnostics += ArgumentParseDiagnostic.ArgfileError(\"Error while reading argfile: $e\")\n         emptyList()\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8297#discussion_r4073014632"
+    },
+    "label": "POSITIVE",
+    "description": "The argfile I/O diagnostic unnecessarily rewords the established message and includes the absolute path.",
+    "provenance": {
+        "workItemId": "pr-8297-5ad013b800808744",
+        "analysisBatchId": "9c346bb514d39617c36909f0"
+    },
+    "syntheticExampleId": "io-diagnostic-includes-absolute-path"
+}

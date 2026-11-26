@@ -1,0 +1,25 @@
+{
+    "id": "s-ce4f0a86b6",
+    "idempotencyKey": "github:JetBrains/kotlin|public-visibility-on-internal-implementation-types|commit-8e9792a37346b2e|13|NEGATIVE|compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/stubs/impl/KotlinImportAliasStubImpl.kt|8e9792a37346b2e18fe2eeb09904976048e2d3c0|17:17",
+    "fileRevision": {
+        "path": "compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/stubs/impl/KotlinImportAliasStubImpl.kt",
+        "revision": "8e9792a37346b2e18fe2eeb09904976048e2d3c0",
+        "expectedRanges": [
+            {
+                "start": 17,
+                "end": 17
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "8e9792a37346b2e18fe2eeb09904976048e2d3c0",
+        "url": "https://github.com/JetBrains/kotlin/commit/8e9792a37346b2e18fe2eeb09904976048e2d3c0"
+    },
+    "label": "NEGATIVE",
+    "description": "KotlinImportAliasStubImpl uses internal visibility because it is instantiated only inside psi-impl.",
+    "provenance": {
+        "workItemId": "commit-8e9792a37346b2e"
+    },
+    "syntheticExampleId": "internal-import-alias-stub"
+}

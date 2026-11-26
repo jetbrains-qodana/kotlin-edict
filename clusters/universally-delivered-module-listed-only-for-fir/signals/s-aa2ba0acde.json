@@ -1,0 +1,31 @@
+{
+    "id": "s-aa2ba0acde",
+    "idempotencyKey": "pr-9273-cf0338fd22ef2cfa|1|NEGATIVE|repo/kotlin-build-helpers/src/CompilerModules.kt|e30388bfe2a4da7754cb6caddf484ab747ed71a1|212:212",
+    "fileRevision": {
+        "path": "repo/kotlin-build-helpers/src/CompilerModules.kt",
+        "revision": "e30388bfe2a4da7754cb6caddf484ab747ed71a1",
+        "expectedRanges": [
+            {
+                "start": 212,
+                "end": 212
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9273,
+        "title": "Add Analysis API syntax artifacts",
+        "discussionMessages": [
+            "Shouldn't at least `\":compiler:psi:psi-api\"` be considered rather `analysisApiSyntaxSurface` than `analysisApiSyntaxSurfaceDependencies`? Or maybe the whole list should be called that way",
+            "Introduced `analysisApiSyntaxSurfaceModules` in https://github.com/JetBrains/kotlin/pull/9273/changes/06eb33754bba59ae1f9190c98e5b4cbe84b43d25."
+        ],
+        "diffPositiveToNegative": "--- a/repo/kotlin-build-helpers/src/CompilerModules.kt\n+++ b/repo/kotlin-build-helpers/src/CompilerModules.kt\n@@ -14,7 +14,6 @@\n     val psiModules = arrayOf(\n         \":compiler:psi:psi-api\",\n         \":compiler:psi:psi-impl\",\n-        \":compiler:psi:psi-stubs\",\n         \":compiler:psi:psi-utils\",\n         \":compiler:psi:psi-frontend-utils\",\n         \":compiler:psi:parser\",\n@@ -201,7 +200,6 @@\n         \":core:error.handling\",\n         \":core:names\",\n         \":core:language.model\",\n-        \":compiler:psi:psi-api\",\n     )\n \n     val analysisApiSurfaceDependencies = analysisApiSyntaxSurfaceDependencies + listOf(\n@@ -210,6 +208,15 @@\n         \":core:language.version-settings\",\n     )\n \n+    val analysisApiSyntaxSurfaceModules = arrayOf(\n+        \":compiler:psi:psi-api\",\n+    )\n+\n+    val analysisApiSyntaxImplementationModules = arrayOf(\n+        \":compiler:psi:psi-impl\",\n+        \":compiler:psi:parser\",\n+    )\n+\n     val cliCompilerModules = arrayOf(\n         \":compiler:arguments.common\",\n         \":compiler:cli-base\",\n@@ -276,6 +283,7 @@\n         \":prepare:analysis-api:kotlin-analysis-api-syntax-surface\",\n         \":prepare:analysis-api:kotlin-analysis-api-platform-interface\",\n         \":prepare:analysis-api:kotlin-analysis-api-implementation\",\n+        \":prepare:analysis-api:kotlin-analysis-api-syntax-implementation\",\n         \":prepare:analysis-api:kotlin-analysis-api-fir-diagnostics\",\n         \":prepare:analysis-api:kotlin-analysis-api-standalone-surface\",\n         \":prepare:analysis-api:kotlin-analysis-api-standalone-implementation\",\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9273#discussion_r4390912990"
+    },
+    "label": "NEGATIVE",
+    "description": "The PSI API module is listed as a syntax-surface module rather than as a dependency.",
+    "provenance": {
+        "workItemId": "pr-9273-cf0338fd22ef2cfa",
+        "analysisBatchId": "afad5cc44355d396149e0f01"
+    }
+}

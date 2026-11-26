@@ -1,0 +1,33 @@
+{
+    "id": "s-f30e9d3952",
+    "idempotencyKey": "pr-9372-caf7ac619ee4cd78|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/internal/CInteropCommonizerConfigurations.kt|edf052c9f255681a5c23337b9a18824f45f4b0b9|150:151",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/internal/CInteropCommonizerConfigurations.kt",
+        "revision": "edf052c9f255681a5c23337b9a18824f45f4b0b9",
+        "expectedRanges": [
+            {
+                "start": 150,
+                "end": 151
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9372,
+        "title": "[Gradle] Fix commonized cinterops are also searched in external dependencies",
+        "discussionMessages": [
+            "I wonder why lenient resolution didn't work?\n\nbecause now it is a bit more dangerous as you would resolve one configuration and then convert it to dependencies? and for included builds you make coordinates on fly instead of taking them from \"requested\" for example.\n\n",
+            "i'm reading this https://github.com/gradle/gradle/issues/39632\nwill try to understand it deeper",
+            "ok so resolving leniently cause memory pollution when there are a lot of errors. \n\nbut resolving components via `resolutionResult.root.allComponents` does not?",
+            "we've discussed it on call - basically here `resolutionResult` is taken from `resolvableMetadataConfiguration` which previously commonized CInterop dependency configuration was extending. But now the logic just passes from that configuration project components and also set transitive flag to `false`. So it is kind of unconventional filtering of project dependencies."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/internal/CInteropCommonizerConfigurations.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/internal/CInteropCommonizerConfigurations.kt\n@@ -132,25 +134,39 @@\n  * to be traversed.\n  *\n  * @return dependencies on all project components (of the current or included builds) found in the metadata dependency graph\n- * of the given [sourceSet]. Included build projects are declared using their module coordinates to be substituted by Gradle.\n+ * of the given [sourceSet]. Projects of included builds can't be referenced directly, so they are declared using module coordinates\n+ * to be substituted by Gradle. The coordinates are taken from the module requested in the graph, as this is what the substitution\n+ * is matched against (e.g. when included build uses explicit `dependencySubstitution`). If a project was requested by another project\n+ * of the included build, then the coordinates of the project itself are used.\n  */\n-private fun Project.commonizedCInteropProducerDependencies(sourceSet: KotlinSourceSet): List<Dependency> {\n+private fun Project.commonizedCInteropFromProjectDependencies(sourceSet: KotlinSourceSet): List<Dependency> {\n     val resolutionResult = sourceSet.internal.resolvableMetadataConfiguration.incoming.resolutionResult\n     val root = resolutionResult.root\n \n-    return resolutionResult.allComponents\n-        .filter { it != root }\n-        .mapNotNull { component ->\n-            val id = component.id as? ProjectComponentIdentifier ?: return@mapNotNull null\n+    return resolutionResult.allDependencies\n+        .filterIsInstance<ResolvedDependencyResult>()\n+        .filter { it.selected != root }\n+        .mapNotNull { dependency ->\n+            val id = dependency.selected.id as? ProjectComponentIdentifier ?: return@mapNotNull null\n \n             if (id in currentBuild) {\n-                dependencies.project(mapOf(\"path\" to id.projectPath))\n+                \"project\" to id.projectPath\n             } else {\n                 // Dependency is coming from included build\n-                val moduleVersion = component.moduleVersion ?: return@mapNotNull null\n-                dependencies.create(\"${moduleVersion.group}:${moduleVersion.name}:${moduleVersion.version}\")\n+                val requested = dependency.requested as? ModuleComponentSelector\n+                val coordinates = if (requested != null) {\n+                    \"${requested.group}:${requested.module}:${requested.version}\"\n+                } else {\n+                    val moduleVersion = dependency.selected.moduleVersion ?: return@mapNotNull null\n+                    \"${moduleVersion.group}:${moduleVersion.name}:${moduleVersion.version}\"\n+                }\n+                \"module\" to coordinates\n             }\n         }\n+        .distinct()\n+        .map { (kind, notation) ->\n+            if (kind == \"project\") dependencies.project(mapOf(\"path\" to notation)) else dependencies.create(notation)\n+        }\n }\n \n private fun Project.setupBasicCommonizedCInteropConfigurationAttributes(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9372#discussion_r4410791848"
+    },
+    "label": "POSITIVE",
+    "description": "Included-build dependencies are recreated from the selected component's own module coordinates, which can miss coordinates used by dependency substitution.",
+    "provenance": {
+        "workItemId": "pr-9372-caf7ac619ee4cd78",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

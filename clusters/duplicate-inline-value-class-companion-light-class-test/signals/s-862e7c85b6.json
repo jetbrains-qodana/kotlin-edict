@@ -1,0 +1,31 @@
+{
+    "id": "s-862e7c85b6",
+    "idempotencyKey": "pr-9368-496df54a3dbb77de|0|POSITIVE|analysis/symbol-light-classes/testData/lightClassByFqName/companionBlocks/CompanionBlockInsideValueClassUnmangled.kt|c7734bfbd939d08b31d8d13c8a241f1af41bed14|7:8",
+    "fileRevision": {
+        "path": "analysis/symbol-light-classes/testData/lightClassByFqName/companionBlocks/CompanionBlockInsideValueClassUnmangled.kt",
+        "revision": "c7734bfbd939d08b31d8d13c8a241f1af41bed14",
+        "expectedRanges": [
+            {
+                "start": 7,
+                "end": 8
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9368,
+        "title": "KT-90855 SLC: companion block members of inline value classes are missing from light classes",
+        "discussionMessages": [
+            "/final",
+            "Probably `analysis/symbol-light-classes/testData/lightClassByFqName/companionBlocks/CompanionBlockInsideValueClass.kt` should be reused instead"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/symbol-light-classes/testData/lightClassByFqName/companionBlocks/CompanionBlockInsideValueClassUnmangled.kt\n+++ /dev/null\n@@ -1,23 +0,0 @@\n-// one.C\n-// LANGUAGE: +CompanionBlocks +CompanionExtensions\n-// WITH_STDLIB\n-// LIBRARY_PLATFORMS: JVM\n-package one\n-\n-@JvmInline\n-value class C(val value: String) {\n-    companion {\n-        fun describe(): String = \"describe\"\n-        fun plain(v: Int): Int = v\n-        val label: String get() = \"label\"\n-        var counter: Int = 0\n-        internal fun internalFun(): Int = 1\n-        private fun privateFun(): Int = 2\n-\n-        // The value class in the signature still mangles the name\n-        fun of(v: Int): C = C(v.toString())\n-    }\n-}\n-\n-// DECLARATIONS_NO_LIGHT_ELEMENTS: C.class[of]\n-// LIGHT_ELEMENTS_NO_DECLARATION: C.class[constructor-impl;equals-impl;equals-impl0;hashCode-impl;of-Aykwt80;toString-impl]\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9368#discussion_r4417093019"
+    },
+    "label": "POSITIVE",
+    "description": "A separate inline value class companion-block light-class test duplicates an existing reusable test case.",
+    "provenance": {
+        "workItemId": "pr-9368-496df54a3dbb77de",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

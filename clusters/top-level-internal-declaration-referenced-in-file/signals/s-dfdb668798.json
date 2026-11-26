@@ -1,0 +1,25 @@
+{
+    "id": "s-dfdb668798",
+    "idempotencyKey": "file-local-constant-has-internal-visibility|commit-a0682f740613692e|0|POSITIVE|compiler/ir/backend.jvm/lower/src/org/jetbrains/kotlin/backend/jvm/lower/VarargLowering.kt|814bc9d3b63d1c1c525f480db2b713542a43f900|95:95",
+    "fileRevision": {
+        "path": "compiler/ir/backend.jvm/lower/src/org/jetbrains/kotlin/backend/jvm/lower/VarargLowering.kt",
+        "revision": "814bc9d3b63d1c1c525f480db2b713542a43f900",
+        "expectedRanges": [
+            {
+                "start": 95,
+                "end": 95
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "a0682f740613692ef7d8e32a6ee384f833cbbebb",
+        "url": "https://github.com/JetBrains/kotlin/commit/a0682f740613692ef7d8e32a6ee384f833cbbebb"
+    },
+    "label": "POSITIVE",
+    "description": "A constant referenced only within its source file has internal visibility.",
+    "provenance": {
+        "workItemId": "commit-a0682f740613692e"
+    },
+    "syntheticExampleId": "internal-file-local-array-of-name-constant"
+}

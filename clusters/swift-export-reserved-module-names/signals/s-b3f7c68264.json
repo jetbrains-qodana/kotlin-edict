@@ -1,0 +1,31 @@
+{
+    "id": "s-b3f7c68264",
+    "idempotencyKey": "pr-9665-0db2d981442cfb7b|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/apple/swiftexport/internal/SwiftExportInit.kt|7dce40301bda078ff8abb6b5bb5eca2d16fe764b|44:44",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/apple/swiftexport/internal/SwiftExportInit.kt",
+        "revision": "7dce40301bda078ff8abb6b5bb5eca2d16fe764b",
+        "expectedRanges": [
+            {
+                "start": 44,
+                "end": 44
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9665,
+        "title": "[Gradle] Disallow reserved Swift Export module names",
+        "discussionMessages": [
+            "There is also KotlinStdlib https://github.com/JetBrains/kotlin/blob/6e6b0c8bc4f9f04cfabcde962e6f7758c6b77fa8/native/swift/swift-export-standalone/src/org/jetbrains/kotlin/swiftexport/standalone/config/SwiftExportConfig.kt#L44",
+            "Added, thanks! [3180e2a](https://github.com/JetBrains/kotlin/pull/9665/commits/3180e2a6d0c88e069f4808b99c9d78faf6eedd0b)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/apple/swiftexport/internal/SwiftExportInit.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/apple/swiftexport/internal/SwiftExportInit.kt\n@@ -41,6 +41,7 @@\n     \"KotlinRuntimeSupport\",\n     \"KotlinRuntime\",\n     \"KotlinCoroutineSupport\",\n+    \"KotlinStdlib\",\n )\n private val swiftExportModuleNameDelimiters = Regex(SWIFT_EXPORT_MODULE_NAME_DELIMITERS_PATTERN)\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9665#discussion_r4514384289"
+    },
+    "label": "NEGATIVE",
+    "description": "The Swift Export reserved-module set includes KotlinStdlib so user modules cannot collide with that support module.",
+    "provenance": {
+        "workItemId": "pr-9665-0db2d981442cfb7b",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

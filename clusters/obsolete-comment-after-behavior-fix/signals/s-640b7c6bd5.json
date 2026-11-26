@@ -1,0 +1,32 @@
+{
+    "id": "s-640b7c6bd5",
+    "idempotencyKey": "pr-8297-dd8bd8c4c9fec644|0|POSITIVE|plugins/kapt/kapt-cli/src/KaptCli.kt|8fcbf2e2b16ad0294e4c134b1678ff35ff249559|48:51",
+    "fileRevision": {
+        "path": "plugins/kapt/kapt-cli/src/KaptCli.kt",
+        "revision": "8fcbf2e2b16ad0294e4c134b1678ff35ff249559",
+        "expectedRanges": [
+            {
+                "start": 48,
+                "end": 51
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8297,
+        "title": "[CLI] Report argument parsing problems as CLI diagnostics",
+        "discussionMessages": [
+            "Please add YT issue",
+            "Ok, I see it is removed in the next commit. I think you don't need this comment at all in this case.",
+            "The comment removed in https://github.com/JetBrains/kotlin/pull/8297/changes/c26ae07fc94c2e357e401e90c07bd3ce12f06d8a"
+        ],
+        "diffPositiveToNegative": "--- a/plugins/kapt/kapt-cli/src/KaptCli.kt\n+++ b/plugins/kapt/kapt-cli/src/KaptCli.kt\n@@ -45,10 +45,6 @@\n     val kotlincTransformed = preprocessCommandLineArguments(args, cliDiagnostics)\n \n     if (cliDiagnostics.hasFatalError) {\n-        // The branch is actually unreachable because `preprocessCommandLineArguments` only ever produces non-fatal `ArgfileError`s (bug)\n-        // But keep behaviour for now for consistency.\n-        // TODO: change the behavior to report all diagnostics disregarding the `hasFatalError` value\n-        // Otherwise a broken `@argfile` is swallowed and kapt silently continues with a truncated argument list.\n         messageCollector.reportCliArgumentFatalDiagnostics(cliDiagnostics)\n         return emptyList()\n     }\n@@ -61,6 +57,9 @@\n     }\n }\n \n+// Repeatable options that also accept a comma-separated list.\n+private val LIST_OPTIONS = setOf(KaptCliOption.CLASSPATH_CHANGES, KaptCliOption.ANNOTATION_PROCESSORS_OPTION)\n+\n private const val KAPT_COMPILER_PLUGIN_JAR_NAME = \"kotlin-annotation-processing.jar\"\n \n private fun transformKaptToolArgs(args: List<String>, messageCollector: MessageCollector, isTest: Boolean): List<String> {\n@@ -102,6 +101,16 @@\n \n         val transformedOption = option.cliToolOption.transform(arg)\n \n+        // kotlinc splits `-P` and `-Xplugin` values on ',', so such a value cannot reach the plugin as is.\n+        if (',' in transformedOption) {\n+            if (option.pluginOption !in LIST_OPTIONS) {\n+                argError(\"$arg: values containing ',' are not supported by ${option.cliToolOption.name}\")\n+            }\n+            transformedOption.split(',').map { it.trim() }.filter { it.isNotEmpty() }\n+                .forEach { transformed += kaptArg(option.pluginOption, it) }\n+            continue\n+        }\n+\n         when (option.pluginOption) {\n             KaptCliOption.TOOLS_JAR_OPTION -> {\n                 // TOOLS_JAR option is not passed as other compiler plugin options.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8297#discussion_r4072890570"
+    },
+    "label": "POSITIVE",
+    "description": "An obsolete explanatory TODO remained above fatal argfile diagnostic handling after the behavior was fixed.",
+    "provenance": {
+        "workItemId": "pr-8297-dd8bd8c4c9fec644",
+        "analysisBatchId": "9c346bb514d39617c36909f0"
+    }
+}

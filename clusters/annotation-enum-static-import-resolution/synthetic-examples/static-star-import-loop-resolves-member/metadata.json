@@ -1,0 +1,6 @@
+{
+    "id": "static-star-import-loop-resolves-member",
+    "fileName": "StaticStarImportLoopResolvesMember.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

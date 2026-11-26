@@ -1,0 +1,34 @@
+{
+    "id": "s-feaf59ad63",
+    "idempotencyKey": "pr-9399-db6e1793c5f74481|0|POSITIVE|compiler/syntax.common/common/src/org/jetbrains/kotlin/KtTokenId.kt|5db25b55e8244ec1355377681ee717a20d9cdffa|8:8",
+    "fileRevision": {
+        "path": "compiler/syntax.common/common/src/org/jetbrains/kotlin/KtTokenId.kt",
+        "revision": "5db25b55e8244ec1355377681ee717a20d9cdffa",
+        "expectedRanges": [
+            {
+                "start": 8,
+                "end": 8
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9399,
+        "title": "[Parser, PSI, Raw FIR] Introduce the `core:language.syntax` module with platform-independent syntax IDs",
+        "discussionMessages": [
+            "Change this class name to `SyntaxTokenIds`. The `Kt` prefix reads as it's something belonging to PSI (as all PSI elements start with `Kt`), but in reality it's about common syntax.",
+            "> The Kt prefix reads as it's something belonging to PSI \r\n\r\nThere is a look from a different angle: `Kt` prefix means something belonging to Kotlin because we also have `KDocTokens` and `KDocParseNodes` for KDoc.\r\n\r\nSo, how to rename the KDoc nodes in this case? `SyntaxKDocTokenIds` and `SyntaxKDocNodeTypeIds`?",
+            "> `SyntaxKDocTokenIds` and `SyntaxKDocNodeTypeIds`?\r\n\r\nYes.",
+            "Renamed as we agreed + `BasicElementTypeId` -> `SyntaxBasicElementTypeIds`"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/syntax.common/common/src/org/jetbrains/kotlin/KtTokenId.kt\n+++ /dev/null\n@@ -1,31 +0,0 @@\n-/*\n- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.\n- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n- */\n-\n-package org.jetbrains.kotlin\n-\n-object KtTokenId {\n-    const val DOC_COMMENT: SyntaxId = BasicElementTypeId.ERROR_ELEMENT + 1\n-    const val EOF: SyntaxId = DOC_COMMENT + 1\n-    const val RESERVED: SyntaxId = EOF + 1\n-    const val BLOCK_COMMENT: SyntaxId = RESERVED + 1\n-    const val EOL_COMMENT: SyntaxId = BLOCK_COMMENT + 1\n-    const val SHEBANG_COMMENT: SyntaxId = EOL_COMMENT + 1\n-\n-    const val INTEGER_LITERAL: SyntaxId = SHEBANG_COMMENT + 1\n-    const val FLOAT_LITERAL: SyntaxId = INTEGER_LITERAL + 1\n-    const val CHARACTER_LITERAL: SyntaxId = FLOAT_LITERAL + 1\n-\n-    const val CLOSING_QUOTE: SyntaxId = CHARACTER_LITERAL + 1\n-    const val OPEN_QUOTE: SyntaxId = CLOSING_QUOTE + 1\n-    const val REGULAR_STRING_PART: SyntaxId = OPEN_QUOTE + 1\n-    const val ESCAPE_SEQUENCE: SyntaxId = REGULAR_STRING_PART + 1\n-    const val SHORT_TEMPLATE_ENTRY_START: SyntaxId = ESCAPE_SEQUENCE + 1\n-    const val LONG_TEMPLATE_ENTRY_START: SyntaxId = SHORT_TEMPLATE_ENTRY_START + 1\n-    const val LONG_TEMPLATE_ENTRY_END: SyntaxId = LONG_TEMPLATE_ENTRY_START + 1\n-    const val DANGLING_NEWLINE: SyntaxId = LONG_TEMPLATE_ENTRY_END + 1\n-\n-    const val PACKAGE_KEYWORD: SyntaxId = DANGLING_NEWLINE + 1\n-    const val AS_KEYWORD: SyntaxId = PACKAGE_KEYWORD + 1\n-    const val TYPE_ALIAS_KEYWORD: SyntaxId = AS_KEYWORD + 1\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9399#discussion_r4465199688"
+    },
+    "label": "POSITIVE",
+    "description": "The common syntax token-ID holder is named KtTokenId, whose Kt prefix misleadingly suggests PSI ownership.",
+    "provenance": {
+        "workItemId": "pr-9399-db6e1793c5f74481",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    },
+    "syntheticExampleId": "kt-prefixed-syntax-token-id"
+}

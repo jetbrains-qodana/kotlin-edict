@@ -1,0 +1,6 @@
+{
+    "id": "accessor-resolution-relies-on-name-prefix",
+    "language": "Kotlin",
+    "status": "Pending",
+    "predecessorId": "accessor-resolution-relies-on-name-prefix"
+}

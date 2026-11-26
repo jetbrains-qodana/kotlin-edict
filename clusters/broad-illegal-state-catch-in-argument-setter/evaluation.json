@@ -1,0 +1,172 @@
+{
+    "inspectionHash": "6b8806703490665825b8429a4c98560b287fc22c92812129bf0bede8543e9add",
+    "exampleSetDigest": "267d2ab1912ac3fc0018f01358d49b0cb15e56b70915bb0794395870d7422554",
+    "examples": {
+        "broad-catch-around-conversion": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 8,
+            "weight": 8
+        },
+        "different-exception-two-call-region": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "direct-conversion-dispatch": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "handler-calls-outside-protected-region": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "local-function-body-not-executed": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "aeb07db9a61d5bbe29b220a78be9c2894d3b6c1f",
+        "totalFindings": 8,
+        "reviewedFindings": 8,
+        "truePositiveFindings": [
+            {
+                "fileRevision": {
+                    "path": "compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/internal/wrappers/KotlinWrapperPre2_3_20.kt",
+                    "revision": "aeb07db9a61d5bbe29b220a78be9c2894d3b6c1f",
+                    "expectedRanges": [
+                        {
+                            "start": 145,
+                            "end": 145
+                        }
+                    ]
+                },
+                "message": "This IllegalStateException catch covers multiple calls and cannot distinguish which call failed",
+                "contextSnippet": "IllegalStateException",
+                "contextStartLine": 145
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/internal/wrappers/KotlinWrapperPre2_3_20.kt",
+                    "revision": "aeb07db9a61d5bbe29b220a78be9c2894d3b6c1f",
+                    "expectedRanges": [
+                        {
+                            "start": 271,
+                            "end": 271
+                        }
+                    ]
+                },
+                "message": "This IllegalStateException catch covers multiple calls and cannot distinguish which call failed",
+                "contextSnippet": "IllegalStateException",
+                "contextStartLine": 271
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/internal/wrappers/KotlinWrapperPre2_3_20.kt",
+                    "revision": "aeb07db9a61d5bbe29b220a78be9c2894d3b6c1f",
+                    "expectedRanges": [
+                        {
+                            "start": 295,
+                            "end": 295
+                        }
+                    ]
+                },
+                "message": "This IllegalStateException catch covers multiple calls and cannot distinguish which call failed",
+                "contextSnippet": "IllegalStateException",
+                "contextStartLine": 295
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/internal/wrappers/KotlinWrapperPre2_3_20.kt",
+                    "revision": "aeb07db9a61d5bbe29b220a78be9c2894d3b6c1f",
+                    "expectedRanges": [
+                        {
+                            "start": 320,
+                            "end": 320
+                        }
+                    ]
+                },
+                "message": "This IllegalStateException catch covers multiple calls and cannot distinguish which call failed",
+                "contextSnippet": "IllegalStateException",
+                "contextStartLine": 320
+            },
+            {
+                "fileRevision": {
+                    "path": "compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/internal/wrappers/KotlinWrapperPre2_3_20.kt",
+                    "revision": "aeb07db9a61d5bbe29b220a78be9c2894d3b6c1f",
+                    "expectedRanges": [
+                        {
+                            "start": 73,
+                            "end": 73
+                        }
+                    ]
+                },
+                "message": "This IllegalStateException catch covers multiple calls and cannot distinguish which call failed",
+                "contextSnippet": "IllegalStateException",
+                "contextStartLine": 73
+            },
+            {
+                "fileRevision": {
+                    "path": "libraries/stdlib/src/kotlin/time/TimeSources.kt",
+                    "revision": "aeb07db9a61d5bbe29b220a78be9c2894d3b6c1f",
+                    "expectedRanges": [
+                        {
+                            "start": 196,
+                            "end": 196
+                        }
+                    ]
+                },
+                "message": "This IllegalStateException catch covers multiple calls and cannot distinguish which call failed",
+                "contextSnippet": "IllegalStateException",
+                "contextStartLine": 196
+            },
+            {
+                "fileRevision": {
+                    "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/internal/RewriteSourceMapFilterReader.kt",
+                    "revision": "aeb07db9a61d5bbe29b220a78be9c2894d3b6c1f",
+                    "expectedRanges": [
+                        {
+                            "start": 129,
+                            "end": 129
+                        }
+                    ]
+                },
+                "message": "This IllegalStateException catch covers multiple calls and cannot distinguish which call failed",
+                "contextSnippet": "IllegalStateException",
+                "contextStartLine": 129
+            },
+            {
+                "fileRevision": {
+                    "path": "plugins/compose/compiler-hosted/src/main/java/androidx/compose/compiler/plugins/kotlin/analysis/StabilityConfigParser.kt",
+                    "revision": "aeb07db9a61d5bbe29b220a78be9c2894d3b6c1f",
+                    "expectedRanges": [
+                        {
+                            "start": 62,
+                            "end": 62
+                        }
+                    ]
+                },
+                "message": "This IllegalStateException catch covers multiple calls and cannot distinguish which call failed",
+                "contextSnippet": "IllegalStateException",
+                "contextStartLine": 62
+            }
+        ],
+        "reportUrl": "https://qodana.cloud/projects/kwPym/reports/WyLl6M"
+    },
+    "inspectionName": "IllegalStateException catch covers multiple calls",
+    "inspectionDescription": "<html>\n<body>\nReports catches of <code>IllegalStateException</code> whose protected region performs\nmultiple calls. Such a handler cannot distinguish the state failure it intends to\nrecover from from an <code>IllegalStateException</code> thrown by another call, and may\naccidentally hide conversion, validation, or setter failures.\n</body>\n</html>",
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

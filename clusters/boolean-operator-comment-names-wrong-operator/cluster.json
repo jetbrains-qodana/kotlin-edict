@@ -1,0 +1,12 @@
+{
+    "id": "boolean-operator-comment-names-wrong-operator",
+    "language": "Kotlin",
+    "status": "Pending",
+    "predecessorId": "boolean-operator-comment-names-wrong-operator",
+    "processedSignalIds": [
+        "s-07a72f7113",
+        "s-7f8de0ad36",
+        "s-d3a66dd41f",
+        "s-ed9358685d"
+    ]
+}

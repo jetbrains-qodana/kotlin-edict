@@ -1,0 +1,36 @@
+{
+    "id": "s-51ee7457d9",
+    "idempotencyKey": "pr-9374-191b1a46dc896b1b|1|NEGATIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/element/builder/FirElementBuilder.kt|4a7dd3ddbe19aa34847daec7b4a2a23ecb2797fe|412:413,415:418",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/element/builder/FirElementBuilder.kt",
+        "revision": "4a7dd3ddbe19aa34847daec7b4a2a23ecb2797fe",
+        "expectedRanges": [
+            {
+                "start": 412,
+                "end": 413
+            },
+            {
+                "start": 415,
+                "end": 418
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9374,
+        "title": "KT-76271: [LL] Show dangling modifier lists to containing declaration predicate",
+        "discussionMessages": [
+            "/final",
+            "Maybe a bit better KDoc:\n\n```\n/**\n * Returns the first non-local element from [parentsWithSelf] that matches [predicate] if it is a [KtDeclaration],\n * or `null` otherwise.\n *\n * Non-local elements that are not declarations, such as a non-local dangling [KtModifierList] or a [KtFile],\n * are passed to [predicate] as well. For example, the non-local container of an element inside a class-level dangling\n * modifier list is the modifier list, not the class, so the default [predicate] gives `null` for this element.\n * A caller that needs the declaration around such elements has to skip them explicitly with `it is KtDeclaration`.\n *\n * @see getNonLocalContainingOrThisElement\n */\n```",
+            "I think this commit message would be more understandable:\n\n```\n[LL] Pass dangling modifier lists to containing declaration predicate\n\nSince dangling modifier lists and files became non-local resolution\nunits, getNonLocalContainingOrThisDeclaration filtered them out before\ncalling the predicate. For an element inside a class-level dangling\nmodifier list, it returned the class, although the modifier list is the\nelement's non-local container, and the predicate could not react to\nthat.\n\nThe predicate now takes a `KtElement` and sees all non-local elements,\nand the result is `null` when the first matching element is not a\ndeclaration, so each caller decides how to handle such elements. For a\nfile, the result doesn't change: the file is the outermost element, so\nthe result is `null` either way.\n\nThe existing callers behave as before. ContextCollector,\ncollectUseSiteContainers and the IR metadata helper of the compiler\nfacility need a declaration, so they skip dangling modifier lists with\nan explicit `it is KtDeclaration`. LLFirDeclarationModificationService\ngets `null` instead of the class, which it didn't treat as reanalyzable\neither.\n\nThe anchor test uses getNonLocalContainingOrThisElement to show all\nnon-local elements, including dangling modifier lists and files, and the\nin-block modification test uses it to render the actual non-local\ncontainer.\n\n^KT-76271 Fixed\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n```"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/element/builder/FirElementBuilder.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/element/builder/FirElementBuilder.kt\n@@ -409,11 +409,13 @@\n     }\n \n /**\n- * Returns the first non-local element from [parentsWithSelf] matching the [predicate] if it is a [KtDeclaration].\n+ * Returns the first non-local element from [parentsWithSelf] that matches [predicate] if it is a [KtDeclaration],\n+ * or `null` otherwise.\n  *\n- * Non-declaration elements, such as a non-local dangling [KtModifierList] or a [KtFile], are passed to the [predicate] as well,\n- * and the result is **null** if such an element is matched first.\n- * A caller which needs the containing declaration of such elements has to skip them explicitly with `it is KtDeclaration`.\n+ * Non-local elements that are not declarations, such as a non-local dangling [KtModifierList] or a [KtFile],\n+ * are passed to [predicate] as well. For example, the non-local container of an element inside a class-level dangling\n+ * modifier list is the modifier list, not the class, so with the default [predicate] the result is `null` for this element.\n+ * A caller that needs the declaration around such elements has to skip them explicitly with `it is KtDeclaration`.\n  *\n  * @see getNonLocalContainingOrThisElement\n  */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9374#discussion_r4422382944"
+    },
+    "label": "NEGATIVE",
+    "description": "The KDoc states that a matching non-declaration yields null and explains how dangling modifier lists affect the default predicate.",
+    "provenance": {
+        "workItemId": "pr-9374-191b1a46dc896b1b",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

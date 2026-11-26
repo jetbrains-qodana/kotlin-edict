@@ -1,0 +1,31 @@
+{
+    "id": "s-6bb77cad4c",
+    "idempotencyKey": "pr-7989-564d22fd48e25f35|0|POSITIVE|kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/MetadataDumper.kt|dcb1bffcf37a3c31cbb1c7a950a1587b9c199889|59:59",
+    "fileRevision": {
+        "path": "kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/MetadataDumper.kt",
+        "revision": "dcb1bffcf37a3c31cbb1c7a950a1587b9c199889",
+        "expectedRanges": [
+            {
+                "start": 59,
+                "end": 59
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 7989,
+        "title": "[Klib] Deprecate reading `KlibModuleMetadata.name`",
+        "discussionMessages": [
+            "Please add a comment why deprecation is suppressed."
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/MetadataDumper.kt\n+++ b/kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/MetadataDumper.kt\n@@ -48,7 +48,8 @@\n     private fun loadModuleMetadata(library: KotlinLibrary) = KlibModuleMetadata.readLenient(\n             object : KlibModuleMetadata.MetadataLibraryProvider {\n                 private val metadata = library.metadata\n-                override val moduleHeaderData get() = metadata.moduleHeaderData ?: error(\"No metadata header data found\")\n+                override val moduleHeaderData get() = metadata.moduleHeaderData\n+                override val packageFqNames: Set<String> = metadata.getPackageNames()\n                 override val metadataVersion = KlibMetadataVersion((library.metadataVersion?.toArray()\n                         ?: error(\"No metadata version specified in ${library.path}\")))\n                 override fun packageMetadata(fqName: String, partName: String) = metadata.getPackageFragment(fqName, partName)\n@@ -56,7 +57,7 @@\n             }\n     )\n \n-    @Suppress(\"DEPRECATION\")\n+    @Suppress(\"DEPRECATION\") // The name is copied as is until the header is dropped in MV=2.6.0 (KT-87197).\n     private fun preprocessMetadataForTests(module: KlibModuleMetadata) = KlibModuleMetadata(\n         name = module.name,\n         fragments = module.fragments.groupBy { it.fqName }.mapNotNull { [packageFqName, fragments] ->\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/7989#discussion_r4388249590"
+    },
+    "label": "POSITIVE",
+    "description": "The deprecation suppression gives no reason for continuing to copy the deprecated module name.",
+    "provenance": {
+        "workItemId": "pr-7989-564d22fd48e25f35",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    },
+    "syntheticExampleId": "deprecated-module-name-suppression-without-rationale"
+}

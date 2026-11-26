@@ -1,0 +1,32 @@
+{
+    "id": "s-cb4a183720",
+    "idempotencyKey": "pr-9597-cba7a86724d00da7|2|NEGATIVE|compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation.kt|1137ca58d06736fa5cd7dc621e4cb06140e904de|63:63",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation.kt",
+        "revision": "1137ca58d06736fa5cd7dc621e4cb06140e904de",
+        "expectedRanges": [
+            {
+                "start": 63,
+                "end": 63
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9597,
+        "title": "[BTA] Cover JsDtsGenerationOperation options and restructure tests",
+        "discussionMessages": [
+            "I think there's no need for such verbose commit message which just mostly rephrases what is done in the commit itself",
+            "It feels that we should document it. WDYT?",
+            "Agreed. Documented it in the KDoc of `JsDtsGenerationOperation.outputDirectory` (operation and builder) and in the `@param` of `JsPlatformToolchain.jsDtsGenerationOperationBuilder`, and dropped the comment from the test."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation.kt\n@@ -38,7 +38,7 @@\n     public val klibs: List<Path>\n \n     /**\n-     * The directory the generated `.d.ts` files are written into.\n+     * The directory the generated `.d.ts` files are written into. It is created if it does not exist.\n      */\n     public val outputDirectory: Path\n \n@@ -60,7 +60,7 @@\n         public val klibs: List<Path>\n \n         /**\n-         * The directory the generated `.d.ts` files are written into.\n+         * The directory the generated `.d.ts` files are written into. It is created if it does not exist.\n          */\n         public val outputDirectory: Path\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9597#discussion_r4524242505"
+    },
+    "label": "NEGATIVE",
+    "description": "The builder output-directory KDoc states that a missing directory is created.",
+    "provenance": {
+        "workItemId": "pr-9597-cba7a86724d00da7",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "id": "file-private-implementation-class",
+    "fileName": "PrivateFrameDecoder.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

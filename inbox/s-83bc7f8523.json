@@ -1,0 +1,30 @@
+{
+    "id": "s-83bc7f8523",
+    "idempotencyKey": "pr-8359-6284e437fbf95e7c|0|POSITIVE|plugins/scripting/scripting-tests/testData/cli/arguments/dirWithKotlinScriptPsi.args|2a2a218fe503be16dddca052fa41608f3d912988|1:4",
+    "fileRevision": {
+        "path": "plugins/scripting/scripting-tests/testData/cli/arguments/dirWithKotlinScriptPsi.args",
+        "revision": "2a2a218fe503be16dddca052fa41608f3d912988",
+        "expectedRanges": [
+            {
+                "start": 1,
+                "end": 4
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8359,
+        "title": "Compiler: drop -Xuse-fir-lt compiler argument (KT-86283)",
+        "discussionMessages": [
+            "It seems like this test data should be removed completely otherwise its existing is confusing (according to the name it checks `psi` mode). Also we already have a `dirWithKotlinScript` test."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/scripting/scripting-tests/testData/cli/arguments/dirWithKotlinScriptPsi.args\n+++ /dev/null\n@@ -1,4 +0,0 @@\n--Xallow-any-scripts-in-source-roots\n-$TESTDATA_DIR$/dirWithKotlinScript\n--d\n-$TEMP_DIR$\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8359#discussion_r4493513389"
+    },
+    "label": "POSITIVE",
+    "description": "A misleadingly named PSI-mode test duplicated the existing directory-with-script test data.",
+    "provenance": {
+        "workItemId": "pr-8359-6284e437fbf95e7c",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

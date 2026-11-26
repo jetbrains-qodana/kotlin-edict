@@ -1,0 +1,6 @@
+{
+    "id": "internal-nullability-annotation-impl",
+    "fileName": "NullabilityAnnotationsRelated.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

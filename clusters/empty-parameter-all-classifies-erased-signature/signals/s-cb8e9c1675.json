@@ -1,0 +1,31 @@
+{
+    "id": "s-cb8e9c1675",
+    "idempotencyKey": "pr-9241-14110111712f34c4|1|NEGATIVE|analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt|ab99af9222392460e2993f79cd58dc6cd26f7e86|174:179",
+    "fileRevision": {
+        "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt",
+        "revision": "ab99af9222392460e2993f79cd58dc6cd26f7e86",
+        "expectedRanges": [
+            {
+                "start": 174,
+                "end": 179
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9241,
+        "title": "KT-90578, KT-90652, KT-90653, KT-90654, KT-90800: [SLC] Fix various small bugs in mapped collections",
+        "discussionMessages": [
+            "The behavior silently changed from `false` to `true` when the collection was empty. \nIt's not a problem now, as all declarations have at least one parameter, but it would still be clearer to handle it as well",
+            "b6f551098a68"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt\n+++ b/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt\n@@ -167,10 +171,12 @@\n     val collectionSupertype = allSupertypes.find { it.classId == kotlinCollectionFunction.callableId?.classId } ?: return true\n     val javaCollection = javaMethod.containingClass ?: return true\n     val substitutor = createPsiSubstitutor(javaCollection, collectionSupertype, containingClass)\n     val isErasedSignature = javaMethod.name in ERASED_COLLECTION_METHOD_NAMES ||\n-            javaMethod.parameterList.parameters.zip(ownFunction.valueParameters).all { [javaParameter, parameter] ->\n-                !javaParameter.type.isJavaLangObject() || parameter.returnType is KaTypeParameterType\n-            }\n+            javaMethod.parameterList.parameters.zip(ownFunction.valueParameters)\n+                .takeIf { it.isNotEmpty() }\n+                ?.all { [javaParameter, parameter] ->\n+                    !javaParameter.type.isJavaLangObject() || parameter.returnType.isTypeParameterErasedToObject()\n+                } == true\n \n     val lightMemberOrigin = (ownFunction.psi as? KtDeclaration)?.let { originalElement ->\n         LightMemberOriginForDeclaration(originalElement, originKind)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9241#discussion_r4376802026"
+    },
+    "label": "NEGATIVE",
+    "description": "Guarding the zipped parameters with a non-empty check keeps zero-parameter methods from being classified as erased.",
+    "provenance": {
+        "workItemId": "pr-9241-14110111712f34c4",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-87d59dad9b",
+    "idempotencyKey": "pr-9004-7ff953cc17873477|0|POSITIVE|core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt|43eeeef5d08ac3a0a8b488e61089a58d75a6b2ea|233:233",
+    "fileRevision": {
+        "path": "core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt",
+        "revision": "43eeeef5d08ac3a0a8b488e61089a58d75a6b2ea",
+        "expectedRanges": [
+            {
+                "start": 233,
+                "end": 233
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "Typo \"Referentialf\""
+        ],
+        "diffPositiveToNegative": "--- a/core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt\n+++ b/core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt\n@@ -230,10 +228,10 @@\n         captureStatus: CaptureStatus\n     ): CapturedTypeMarker\n \n-    fun createCapturedTypeForSelReferentialfSupertypes(\n-        typeParameter: TypeParameterMarker,\n+    fun createCapturedTypeForSelfReferentialSupertypes(\n+        typeVariable: TypeVariableTypeConstructorMarker,\n+        supertypes: List<KotlinTypeMarker>,\n         status: CaptureStatus,\n-        supertypes: List<KotlinTypeMarker>,\n     ): CapturedTypeMarker?\n \n     fun createStubTypeForBuilderInference(typeVariable: TypeVariableMarker): StubTypeMarker\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4284182354"
+    },
+    "label": "POSITIVE",
+    "description": "A self-referential captured-type factory is misspelled as SelReferentialf.",
+    "provenance": {
+        "workItemId": "pr-9004-7ff953cc17873477",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

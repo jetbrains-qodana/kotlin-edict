@@ -1,0 +1,31 @@
+{
+    "id": "s-71d4aae09b",
+    "idempotencyKey": "pr-9173-71a4b4f5b5cb8f8c|0|POSITIVE|compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/pipeline/JKlibIrOnlyDeclarationDeserializer.kt|03cb5a509caa53c5ca43f7ddabadb25d550e77e6|98:98",
+    "fileRevision": {
+        "path": "compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/pipeline/JKlibIrOnlyDeclarationDeserializer.kt",
+        "revision": "03cb5a509caa53c5ca43f7ddabadb25d550e77e6",
+        "expectedRanges": [
+            {
+                "start": 98,
+                "end": 98
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9173,
+        "title": "[JKlib] Hand the FIR2IR output to the consumer instead of round-tripping it through a KLIB",
+        "discussionMessages": [
+            "Same here: `topLevel.file.irFile.declarations += it`",
+            "Done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/pipeline/JKlibIrOnlyDeclarationDeserializer.kt\n+++ b/compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/pipeline/JKlibIrOnlyDeclarationDeserializer.kt\n@@ -77,7 +82,10 @@\n         val proto = topLevel.file.findMember(topLevel.proto, signature) ?: return null\n         return topLevel.file.declarationDeserializer\n             .deserializeDeclaration(proto, parentStart = null)\n-            .also { it.parent = enclosingClass }\n+            .also {\n+                it.parent = enclosingClass\n+                enclosingClass.declarations += it\n+            }\n     }\n \n     /**\n@@ -95,7 +103,10 @@\n             .deserializeDeclaration(topLevel.proto, parentStart = null)\n             // Like the IR linker does, parent the top-level declarations to their file, from which the file facade they belong\n             // to is computed.\n-            .also { it.parent = topLevel.file.irFile }\n+            .also {\n+                it.parent = topLevel.file.irFile\n+                topLevel.file.irFile.declarations += it\n+            }\n     }\n \n     private fun indexOf(library: KotlinLibrary): Map<IdSignature, TopLevelDeclaration> =\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9173#discussion_r4410699085"
+    },
+    "label": "POSITIVE",
+    "description": "A deserialized top-level declaration is assigned a file parent but is not added to that file's declaration list.",
+    "provenance": {
+        "workItemId": "pr-9173-71a4b4f5b5cb8f8c",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

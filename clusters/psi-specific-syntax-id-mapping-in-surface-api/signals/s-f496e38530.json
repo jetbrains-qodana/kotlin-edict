@@ -1,0 +1,34 @@
+{
+    "id": "s-f496e38530",
+    "idempotencyKey": "pr-9399-d2438afbc74caf31|0|NEGATIVE|compiler/psi/psi-frontend-utils/src/org/jetbrains/kotlin/syntax/PsiSyntaxIds.kt|f7836093931c07bac0083cf9fbdb3c940631df5b|24:24",
+    "fileRevision": {
+        "path": "compiler/psi/psi-frontend-utils/src/org/jetbrains/kotlin/syntax/PsiSyntaxIds.kt",
+        "revision": "f7836093931c07bac0083cf9fbdb3c940631df5b",
+        "expectedRanges": [
+            {
+                "start": 24,
+                "end": 24
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9399,
+        "title": "[Parser, PSI, Raw FIR] Introduce the `core:language.syntax` module with platform-independent syntax IDs",
+        "discussionMessages": [
+            "Why is this mapping placed on the surface part? It's currently used only on one LT module, and that module isn't even published to the Analysis API.",
+            "It's placed to the module where `KtTokens`, `KtNodeTypes` live. It will be used in a PSI/LightTree module to return language-agnostic sytnax ID we can rely on (for instance, `KtPsiSourceElement`, `KtLightSourceElement`. The `KtSourceElement.elementType` will be transformed to `KtSourceElement.syntaxId`).\r\n\r\nWhich module it should belong to in your opinion?",
+            "`compiler/psi/psi-frontend-utils` can be used then",
+            "Yes, the `compiler/psi/psi-frontend-utils` seems like a good idea.",
+            "Moved it `compiler/psi/psi-frontend-utils`. Although it causes other problems described in https://youtrack.jetbrains.com/issue/KT-91461 But it can be resolved later once `KtSourceElement` becomes parse-tree agnostic. "
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/compiler/psi/psi-frontend-utils/src/org/jetbrains/kotlin/syntax/PsiSyntaxIds.kt\n@@ -0,0 +1,67 @@\n+/*\n+ * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.\n+ * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n+ */\n+\n+package org.jetbrains.kotlin.syntax\n+\n+import com.intellij.psi.TokenType\n+import com.intellij.psi.tree.IElementType\n+import org.jetbrains.kotlin.KtNodeTypes\n+import org.jetbrains.kotlin.lexer.KtToken\n+import org.jetbrains.kotlin.lexer.KtTokens\n+import org.jetbrains.kotlin.psi.KtImplementationDetail\n+import java.lang.Deprecated\n+\n+/**\n+ * @receiver A Kotlin element type\n+ * @return The ID from `core:language.syntax` that is consistent across all frontends (PSI/LightTree and KMP).\n+ * Only Kotlin tokens ([KotlinSyntaxTokenIds]), node types declared in [KotlinSyntaxNodeTypeIds], [KtTokens.DOC_COMMENT],\n+ * and the basic element types [TokenType.WHITE_SPACE], [TokenType.BAD_CHARACTER] and [TokenType.ERROR_ELEMENT] are mapped.\n+ * For other element types (e.g., KDoc element types or non-Kotlin ones), the result is [BasicSyntaxElementTypeIds.NO_ID].\n+ */\n+@KtImplementationDetail\n+fun IElementType.syntaxId(): SyntaxId =\n+    when {\n+        this is KtToken -> tokenId\n+        index < indexToId.size -> indexToId[index.toInt()]\n+        else -> BasicSyntaxElementTypeIds.NO_ID\n+    }\n+\n+private val indexToId: IntArray = run {\n+    val indexToIdMap = mutableMapOf<Short, SyntaxId>()\n+\n+    var maxIndex: Short = 0\n+    var id = KotlinSyntaxNodeTypeIds.FILE\n+    KtNodeTypes::class.java.declaredFields.forEach {\n+        if (it.isAnnotationPresent(Deprecated::class.java)) return@forEach\n+        val index = (it.get(null) as IElementType).index\n+        indexToIdMap[index] = id++\n+        if (index > maxIndex) {\n+            maxIndex = index\n+        }\n+    }\n+    KtTokens.DOC_COMMENT.index.let {\n+        indexToIdMap[it] = KotlinSyntaxTokenIds.DOC_COMMENT\n+        if (it > maxIndex) {\n+            maxIndex = it\n+        }\n+    }\n+    listOf(\n+        TokenType.WHITE_SPACE to BasicSyntaxElementTypeIds.WHITE_SPACE,\n+        TokenType.BAD_CHARACTER to BasicSyntaxElementTypeIds.BAD_CHARACTER,\n+        TokenType.ERROR_ELEMENT to BasicSyntaxElementTypeIds.ERROR_ELEMENT,\n+    ).forEach { [elementType, basicId] ->\n+        val index = elementType.index\n+        indexToIdMap[index] = basicId\n+        if (index > maxIndex) {\n+            maxIndex = index\n+        }\n+    }\n+\n+    IntArray(maxIndex.toInt() + 1).apply {\n+        indexToIdMap.forEach { [index, id] ->\n+            this[index.toInt()] = id\n+        }\n+    }\n+}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9399#discussion_r4485897270"
+    },
+    "label": "NEGATIVE",
+    "description": "The PSI-specific element-type-to-syntax-ID mapping is located in psi-frontend-utils, where PSI element types live.",
+    "provenance": {
+        "workItemId": "pr-9399-d2438afbc74caf31",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

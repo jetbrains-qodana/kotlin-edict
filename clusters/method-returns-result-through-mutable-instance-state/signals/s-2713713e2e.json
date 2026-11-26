@@ -1,0 +1,31 @@
+{
+    "id": "s-2713713e2e",
+    "idempotencyKey": "pr-9683-c9ddf4dab9009069|0|POSITIVE|libraries/stdlib/native-wasm/src/kotlin/text/regex/sets/DecomposedCharSet.kt|e090e4577c389ea1056ebfff27d99b45c2777aad|153:153",
+    "fileRevision": {
+        "path": "libraries/stdlib/native-wasm/src/kotlin/text/regex/sets/DecomposedCharSet.kt",
+        "revision": "e090e4577c389ea1056ebfff27d99b45c2777aad",
+        "expectedRanges": [
+            {
+                "start": 153,
+                "end": 153
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9683,
+        "title": "KT-91400 Avoid data race in native REs",
+        "discussionMessages": [
+            "The mutable instance state has been replaced with explicit argument passing, right?",
+            "Kind of, yes. Previously, the number of consumed characters was stored in a mutable property and now it is returned along with the codepoint value."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/stdlib/native-wasm/src/kotlin/text/regex/sets/DecomposedCharSet.kt\n+++ b/libraries/stdlib/native-wasm/src/kotlin/text/regex/sets/DecomposedCharSet.kt\n@@ -33,18 +31,13 @@\n ) : SimpleSet() {\n \n-    /** Contains information about number of chars that were read for a codepoint last time */\n-    private var readCharsForCodePoint = 1\n+    private typealias CodepointInfo = Long\n+\n+    private fun CodepointInfo(codepointValue: Int, consumedChars: Int): CodepointInfo =\n+        consumedChars.toLong().shl(32).or(codepointValue.toLong())\n \n-    /** UTF-16 encoding of decomposedChar */\n-    @OptIn(ExperimentalNativeApi::class)\n-    private val decomposedCharUTF16: String by lazy {\n-        val strBuff = StringBuilder()\n+    private val CodepointInfo.codepointValue: Int get() = this.toInt()\n \n-        for (i in 0..decomposedCharLength - 1) {\n-            strBuff.append(Char.toChars(decomposedChar[i]))\n-        }\n-        return@lazy strBuff.toString()\n-    }\n+    private val CodepointInfo.charsConsumed: Int get() = this.shr(32).toInt()\n \n     override val consumesFixedLength: Boolean\n         get() = true\n@@ -133,14 +128,14 @@\n \n         // We store information about number of codepoints we read at variable readCharsForCodePoint.\n         val curChar: Int\n-        readCharsForCodePoint = 1\n+        var readCharsForCodePoint = 1\n         if (index < rightBound - 1) {\n             val high = testString[index++]\n             val low = testString[index]\n \n             if (Char.isSurrogatePair(high, low)) {\n                 curChar = Char.toCodePoint(high, low)\n                 readCharsForCodePoint = 2\n             } else {\n                 @Suppress(\"DEPRECATION\")\n                 curChar = high.toInt()\n@@ -150,7 +145,7 @@\n             curChar = testString[index].toInt()\n         }\n \n-        return curChar\n+        return CodepointInfo(curChar, readCharsForCodePoint)\n     }\n \n     override fun first(set: AbstractSet): Boolean {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9683#discussion_r4538162019"
+    },
+    "label": "POSITIVE",
+    "description": "Code-point decoding returns only the value while storing the consumed character count in mutable instance state.",
+    "provenance": {
+        "workItemId": "pr-9683-c9ddf4dab9009069",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

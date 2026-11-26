@@ -1,0 +1,35 @@
+{
+    "id": "s-34cd0a15fd",
+    "idempotencyKey": "pr-9045-b8a89209ed388aa5|0|POSITIVE|compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt|cee1faed971c242cfc9c1ca747fd8ef87c9cf007|163:163,169:173",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt",
+        "revision": "cee1faed971c242cfc9c1ca747fd8ef87c9cf007",
+        "expectedRanges": [
+            {
+                "start": 163,
+                "end": 163
+            },
+            {
+                "start": 169,
+                "end": 173
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "I think that now the conversion happens twice - once here and then in private `get`, `set`, which is redundant. The private one could now be removed.",
+            "this is superseded by the new commit that refactors getting/setting options"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/gen/org/jetbrains/kotlin/buildtools/internal/arguments/JvmCompilerArgumentsImpl.kt\n@@ -162,2 +194,6 @@\n+  @SerialName(\"X_OUTPUT_BUILTINS_METADATA\")\n+  internal var outputBuiltinsMetadata: Boolean = defaultArguments.outputBuiltinsMetadata\n \n-  private operator fun `get`(key: String): Any? = JvmCompilerArgumentValueAdapter.toApi(optionsMap[key])\n+  @SerialName(\"X_SAM_CONVERSIONS\")\n+  internal var samConversions: SamConversionsMode? =\n+      defaultArguments.samConversions?.let { SamConversionsMode.values().firstOrNull { entry -> entry.stringValue.equals(it, true) }?.also { entry -> checkCaseMatches(_restrictedArgViolations, defaultArguments::samConversions, entry.stringValue, it) } ?: throw CompilerArgumentsParseException(\"Unknown -Xsam-conversions value: $it\") }\n@@ -167,7 +310,10 @@\n+    this.argumentParseDiagnostics += argumentParseDiagnostics\n   }\n \n+  override fun createDefaultArguments(): K2JVMCompilerArguments = K2JVMCompilerArguments()\n+\n   @Suppress(\"UNCHECKED_CAST\")\n   @UseFromImplModuleRestricted\n-  override operator fun <V> `get`(key: JvmCompilerArguments.JvmCompilerArgument<V>): V {\n-    check(key.id in optionsMap) { \"Argument ${key.id} is not set and has no default value\" }\n-    return JvmCompilerArgumentValueAdapter.toApi(this[key.id]) as V\n+  override operator fun <V> `get`(key: JvmCompilerArguments.JvmCompilerArgument<V>): V = JvmCompilerArgumentValueAdapter.toApi(when (key.id) {\n+    \"X_ABI_STABILITY\" -> abiStability\n+    \"X_ADD_MODULES\" -> additionalJavaModules\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375362113"
+    },
+    "label": "POSITIVE",
+    "description": "The public getter converts through toApi after a private string-key getter has already converted the stored value.",
+    "provenance": {
+        "workItemId": "pr-9045-b8a89209ed388aa5",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

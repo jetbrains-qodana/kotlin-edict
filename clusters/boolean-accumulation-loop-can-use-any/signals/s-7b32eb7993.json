@@ -1,0 +1,31 @@
+{
+    "id": "s-7b32eb7993",
+    "idempotencyKey": "pr-9296-b5672337695a098b|1|NEGATIVE|compiler/daemon/daemon-common/src/org/jetbrains/kotlin/daemon/common/DaemonConnectionAuth.kt|c9c734469de8c74c1905e554e4d92a5ed0a523aa|86:86",
+    "fileRevision": {
+        "path": "compiler/daemon/daemon-common/src/org/jetbrains/kotlin/daemon/common/DaemonConnectionAuth.kt",
+        "revision": "c9c734469de8c74c1905e554e4d92a5ed0a523aa",
+        "expectedRanges": [
+            {
+                "start": 86,
+                "end": 86
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9296,
+        "title": "[Daemon] Authenticate network connections",
+        "discussionMessages": [
+            "this could be less verbose _and_ return early, like so: `return daemonSecretsByPort.values.any {MessageDigest.isEqual(it, secret) }`"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/daemon/daemon-common/src/org/jetbrains/kotlin/daemon/common/DaemonConnectionAuth.kt\n+++ b/compiler/daemon/daemon-common/src/org/jetbrains/kotlin/daemon/common/DaemonConnectionAuth.kt\n@@ -83,11 +83,7 @@\n \n     private fun isAccepted(secret: ByteArray): Boolean {\n         ownSecret?.let { return MessageDigest.isEqual(it, secret) }\n-        var accepted = false\n-        for (known in daemonSecretsByPort.values) {\n-            if (MessageDigest.isEqual(known, secret)) accepted = true\n-        }\n-        return accepted\n+        return daemonSecretsByPort.values.any { MessageDigest.isEqual(it, secret) }\n     }\n \n     internal fun writeHandshake(out: OutputStream, secret: ByteArray) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9296#discussion_r4398685356"
+    },
+    "label": "NEGATIVE",
+    "description": "Secret matching uses any to return as soon as a known secret matches.",
+    "provenance": {
+        "workItemId": "pr-9296-b5672337695a098b",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    },
+    "syntheticExampleId": "secret-match-uses-any"
+}

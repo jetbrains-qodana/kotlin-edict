@@ -1,0 +1,30 @@
+{
+    "id": "s-626b890d34",
+    "idempotencyKey": "pr-9004-9b76d36903f71571|0|POSITIVE|core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt|cb817c9e9838ff8c14b966befa92867708233a8a|414:414",
+    "fileRevision": {
+        "path": "core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt",
+        "revision": "cb817c9e9838ff8c14b966befa92867708233a8a",
+        "expectedRanges": [
+            {
+                "start": 414,
+                "end": 414
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "Too long line"
+        ],
+        "diffPositiveToNegative": "--- a/core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt\n+++ b/core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt\n@@ -401,23 +382,6 @@\n     val lexicographicVariableReadinessCalculation: Boolean get() = false\n }\n \n-context(context: TypeSystemInferenceExtensionContext)\n-private inline fun prepareSupertypeForCaptured(\n-    typeVariable: TypeVariableTypeConstructorMarker,\n-    typesForRecursiveTypeParameters: List<KotlinTypeMarker>,\n-    crossinline mapTypeVariable: (TypeArgumentMarker) -> TypeArgumentMarker,\n-): KotlinTypeMarker = context.intersectTypes(\n-    typesForRecursiveTypeParameters.map { type ->\n-        type.replaceArgumentsDeeply {\n-            when (val typeConstructor = it.getType()?.typeConstructor()) {\n-                typeVariable -> mapTypeVariable(it)\n-                is TypeVariableTypeConstructorMarker -> context.createTypeArgument(context.createUninferredType(typeConstructor), it.getVariance())\n-                else -> it\n-            }\n-        }\n-    }\n-)\n-\n class ArgumentList(initialSize: Int) : ArrayList<TypeArgumentMarker>(initialSize), TypeArgumentListMarker\n \n /**\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4386380689"
+    },
+    "label": "POSITIVE",
+    "description": "A nested type-argument construction is kept on a single overlong line.",
+    "provenance": {
+        "workItemId": "pr-9004-9b76d36903f71571",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

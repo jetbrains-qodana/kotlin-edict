@@ -1,0 +1,31 @@
+{
+    "id": "s-3204f4fa33",
+    "idempotencyKey": "pr-9752-b579d390b82650a4|0|POSITIVE|compiler/multiplatform-parsing/jvm/test/org/jetbrains/kotlin/kmp/LazyParserTests.kt|4eb553592fe15aef9a038fb132cd1d5210326a1f|69:69",
+    "fileRevision": {
+        "path": "compiler/multiplatform-parsing/jvm/test/org/jetbrains/kotlin/kmp/LazyParserTests.kt",
+        "revision": "4eb553592fe15aef9a038fb132cd1d5210326a1f",
+        "expectedRanges": [
+            {
+                "start": 69,
+                "end": 69
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9752,
+        "title": "[Parsing] Convert lazy syntax trees to test trees iteratively",
+        "discussionMessages": [
+            "Why does the test run with large stack but we actually should check small stack according to the nature of the KTI-3876 issue?",
+            "fixed and force-pushed "
+        ],
+        "diffPositiveToNegative": "--- a/compiler/multiplatform-parsing/jvm/test/org/jetbrains/kotlin/kmp/LazyParserTests.kt\n+++ b/compiler/multiplatform-parsing/jvm/test/org/jetbrains/kotlin/kmp/LazyParserTests.kt\n@@ -48,6 +50,21 @@\n     override val ignoreFilesWithSyntaxError: Boolean = true\n \n     /**\n+     * Ensures that the lazy parser actually collapses blocks and lambdas.\n+     * Otherwise, the comparison with the non-lazy parser would be trivial.\n+     * Nested blocks and lambdas are collapsed only on expanding of their parents, so they aren't visible after the initial parsing.\n+     */\n+    @Test\n+    fun testBlocksAndLambdasAreCollapsed() {\n+        val text = \"\"\"\n+            fun f() { run { 1 } }\n+            val x = run { 2 }\n+        \"\"\".trimIndent()\n+\n+        assertEquals(listOf(\"BLOCK\", \"LAMBDA_EXPRESSION\"), lazyParser.getCollapsedLazyParseableNodeTypes(\"test.kt\", text))\n+    }\n+\n+    /**\n      * Lazy parsing and expanding of deeply nested lambdas and function bodies should not depend on the nesting depth (KTI-3876).\n      * The non-lazy parser and the tree comparison are recursive, so they run on a thread with a large stack.\n      */\n@@ -56,17 +73,38 @@\n         val depth = 2000\n         val text = \"fun f() {\\n\" + \"run {\\nfun g() {\\n\".repeat(depth) + \"}\\n}\\n\".repeat(depth) + \"}\\n\"\n \n+        assertEquals(listOf(\"BLOCK\"), lazyParser.getCollapsedLazyParseableNodeTypes(\"test.kt\", text))\n+\n         val lazyTree = lazyParser.parse(\"test.kt\", text)\n \n-        val areStructurallyEqual = runWithLargeStack {\n+        val areStructurallyEqual = runWithStack(LARGE_STACK_SIZE) {\n             checkSyntaxElements(nonLazyParser.parse(\"test.kt\", text), lazyTree)\n         }\n         assertTrue(areStructurallyEqual, \"Lazy parser produced a different tree for deeply nested code\")\n     }\n \n+    /**\n+     * The deepest tree among the test data files is a long chain of binary operators inside a lazily parsed function body.\n+     * Its lazy parsing and expanding should work with a stack much smaller than the default one (KTI-3876).\n+     */\n+    @Test\n+    fun testLongBinaryExpressionChainWithSmallStack() {\n+        val file = testDataDirs\n+            .map { it.resolve(\"diagnostics/tests/expresssions/operators/binaryOpStackOverflow.kt\") }\n+            .single { it.exists() }\n+        val text = clearTextFromDiagnosticMarkup(file.readText())\n+\n+        val lazyTree = runWithStack(SMALL_STACK_SIZE) { lazyParser.parse(file.name, text) }\n+\n+        assertTrue(\n+            checkSyntaxElements(nonLazyParser.parse(file.name, text), lazyTree),\n+            \"Lazy parser produced a different tree for `${file.name}`\"\n+        )\n+    }\n+\n-    private fun <T> runWithLargeStack(block: () -> T): T {\n+    private fun <T> runWithStack(stackSize: Long, block: () -> T): T {\n         var result: Result<T>? = null\n-        val thread = Thread(null, { result = runCatching(block) }, \"Large stack thread\", 1L shl 30)\n+        val thread = Thread(null, { result = runCatching(block) }, \"Thread with $stackSize bytes of stack\", stackSize)\n         thread.start()\n         thread.join()\n         return result!!.getOrThrow()\n@@ -76,4 +114,16 @@\n     fun cleanup() {\n         disposeRootInWriteAction(disposable)\n     }\n+\n+    private companion object {\n+        /**\n+         * The non-lazy parsing and the comparison of the trees in [testDeeplyNestedLambdasAndFunctionBodies] need 4–8 MiB of stack.\n+         */\n+        const val LARGE_STACK_SIZE = 64L shl 20\n+\n+        /**\n+         * A quarter of the default thread stack size. The recursive conversion of lazy trees overflowed even the default one.\n+         */\n+        const val SMALL_STACK_SIZE = 256L shl 10\n+    }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9752#discussion_r4539940156"
+    },
+    "label": "POSITIVE",
+    "description": "The regression helper hardcodes a one-gigabyte stack, so the test does not verify lazy parsing under a constrained stack.",
+    "provenance": {
+        "workItemId": "pr-9752-b579d390b82650a4",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

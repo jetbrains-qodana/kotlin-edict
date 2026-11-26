@@ -1,0 +1,32 @@
+{
+    "id": "s-fb452de90b",
+    "idempotencyKey": "pr-9073-bfecba05af1a1fcf|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|c1605e1537f470a1e66ff591fa47f6ce7877dba2|229:229",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "c1605e1537f470a1e66ff591fa47f6ce7877dba2",
+        "expectedRanges": [
+            {
+                "start": 229,
+                "end": 229
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "Am I right that in a non-test ENV it always returns null?",
+            "Should we allow to resolve a field from a superclass?\n",
+            "Yes, and few other cases was missing too. [KT-90787](https://youtrack.jetbrains.com/issue/KT-90787)\r\nThanks for catching.\r\nAs with previous comment, fix is in the amend, test in a separate commit."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -210,39 +303,14 @@\n         return JavaLiteralParser.coerceToPrimitive(value, primitive)\n     }\n \n-    private fun evaluateReferenceExpression(node: LightNode): Any? {\n-        val refText = tree.getText(node).toString()\n+    private fun evaluateReferenceExpression(node: LightNode): Any? =\n+        (resolveReference(node) as? MemberResolutionResult.Constant)?.value\n \n-        val lastDot = refText.lastIndexOf('.')\n-\n-        val className: String\n-        val fieldName: String\n-        val classId: ClassId?\n-        var isStaticImport = false\n-        if (lastDot < 0) {\n-            val localValue = containingClass?.let { resolveFieldValue(it, refText) }\n-            if (localValue != null) return localValue\n-\n-            val staticImportFqn = getStaticImport(refText, c = resolutionContext)?.asString()\n-            val importDot = staticImportFqn?.lastIndexOf('.') ?: -1\n-            if (staticImportFqn == null || importDot < 0) {\n-                return resolveExternalReference(null, null, refText)\n-            }\n-            isStaticImport = true\n-            className = staticImportFqn.substring(0, importDot)\n-            fieldName = staticImportFqn.substring(importDot + 1)\n-            // The class of a single-static import is a canonical name (JLS 7.5.3), not looked up in the file's scope.\n-            classId = resolveImportedClassName(FqName(className), c = resolutionContext)\n-        } else {\n-            className = refText.substring(0, lastDot)\n-            fieldName = refText.substring(lastDot + 1)\n-            classId = null\n-        }\n-\n-        val targetClass = if (classId == null && !isStaticImport && '.' !in className) findClassInScope(className) else null\n-        if (targetClass != null) {\n-            return resolveFieldValue(targetClass, fieldName)\n-        }\n+    /** Resolves a reference expression node to the static member it denotes. */\n+    internal fun resolveReference(node: LightNode): MemberResolutionResult {\n+        val nameParts = tree.referenceNameParts(node) ?: return MemberResolutionResult.Unresolved()\n+        if (nameParts.size == 1) return resolveSimpleName(nameParts.single())\n+        val reference = resolveQualifiedMemberReference(nameParts, resolutionContext)\n \n         // Resolve the class qualifier as a type name (via the unit's imports + same-package + java.lang\n         // probes, JLS 6.5.5) before passing it to the cross-language callback. Without this,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4379103679"
+    },
+    "label": "POSITIVE",
+    "description": "An unresolved bare name is delegated to external resolution with both qualifier and class ID null, which cannot resolve in production.",
+    "provenance": {
+        "workItemId": "pr-9073-bfecba05af1a1fcf",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

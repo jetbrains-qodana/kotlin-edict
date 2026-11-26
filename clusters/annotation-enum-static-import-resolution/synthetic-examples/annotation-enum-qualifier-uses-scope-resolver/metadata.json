@@ -1,0 +1,7 @@
+{
+    "id": "annotation-enum-qualifier-uses-scope-resolver",
+    "fileName": "AnnotationEnumQualifierResolution.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt"
+}

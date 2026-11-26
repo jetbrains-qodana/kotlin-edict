@@ -1,0 +1,6 @@
+{
+    "id": "kdoc-explains-null-for-deleted",
+    "fileName": "UserDirectory.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

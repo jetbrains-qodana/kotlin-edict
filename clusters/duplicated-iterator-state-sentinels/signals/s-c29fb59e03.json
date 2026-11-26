@@ -1,0 +1,30 @@
+{
+    "id": "s-c29fb59e03",
+    "idempotencyKey": "pr-8662-442420f14a3c28a1|0|POSITIVE|libraries/stdlib/src/kotlin/collections/Sequences.kt|2bc39d1399531cbb89f4fd7dda7c36872f3070ee|373:377",
+    "fileRevision": {
+        "path": "libraries/stdlib/src/kotlin/collections/Sequences.kt",
+        "revision": "2bc39d1399531cbb89f4fd7dda7c36872f3070ee",
+        "expectedRanges": [
+            {
+                "start": 373,
+                "end": 377
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8662,
+        "title": "[stdlib] KT-89925 Optimize Sequence.filterIndexed to eliminate IndexedValue allocations",
+        "discussionMessages": [
+            "Please, extract it from this class instead of keeping in inner object and referring from other iterator.\n\n```suggestion\n\nprivate object SequenceIteratorState {\n    const val UNDEFINED = 0\n    const val READY = 1\n    const val DONE = 2\n}\n\ninternal class FlatteningSequence<T, R, E>\nconstructor(\n    private val sequence: Sequence<T>,\n    private val transformer: (T) -> R,\n    private val iterator: (R) -> Iterator<E>\n) : Sequence<E> {\n\n```"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/stdlib/src/kotlin/collections/Sequences.kt\n+++ b/libraries/stdlib/src/kotlin/collections/Sequences.kt\n@@ -280,7 +280,6 @@\n internal class FilteringIndexedSequence<T>(\n     private val sequence: Sequence<T>,\n     private val predicate: (index: Int, T) -> Boolean\n ) : Sequence<T> {\n-    private typealias State = FlatteningSequence.State\n \n     override fun iterator(): Iterator<T> = object : Iterator<T> {\n@@ -364,35 +363,35 @@\n     }\n }\n \n+private object SequenceIteratorState {\n+    const val UNDEFINED = 0\n+    const val READY = 1\n+    const val DONE = 2\n+}\n+\n internal class FlatteningSequence<T, R, E>\n constructor(\n     private val sequence: Sequence<T>,\n     private val transformer: (T) -> R,\n     private val iterator: (R) -> Iterator<E>\n ) : Sequence<E> {\n-    internal object State {\n-        const val UNDEFINED = 0\n-        const val READY = 1\n-        const val DONE = 2\n-    }\n-\n     override fun iterator(): Iterator<E> = object : Iterator<E> {\n         val iterator = sequence.iterator()\n         var itemIterator: Iterator<E>? = null\n \n         // Use state to avoid excessive ensureItemIterator calls.\n         // The state is represented by the integer to avoid an overhead associated with the enum.\n-        var state = State.UNDEFINED\n+        var state = SequenceIteratorState.UNDEFINED\n \n         override fun next(): E {\n-            if (state == State.DONE) throw NoSuchElementException()\n-            if (state == State.UNDEFINED && !ensureItemIterator()) {\n+            if (state == SequenceIteratorState.DONE) throw NoSuchElementException()\n+            if (state == SequenceIteratorState.UNDEFINED && !ensureItemIterator()) {\n                 throw NoSuchElementException()\n             }\n-            state = State.UNDEFINED\n+            state = SequenceIteratorState.UNDEFINED\n             return itemIterator!!.next()\n         }\n \n         override fun hasNext(): Boolean {\n-            if (state == State.READY) return true\n-            if (state == State.DONE) return false\n+            if (state == SequenceIteratorState.READY) return true\n+            if (state == SequenceIteratorState.DONE) return false\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8662#discussion_r4556448275"
+    },
+    "label": "POSITIVE",
+    "description": "Shared iterator-state constants are nested inside FlatteningSequence even though another sequence iterator needs them.",
+    "provenance": {
+        "workItemId": "pr-8662-442420f14a3c28a1",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-7e31be2db8",
+    "idempotencyKey": "pr-9804-5c6a63c50706cd54|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/nodejs-setup-default-repositories-mode/build.gradle.kts|a98adc4e170555509ba003dff1d374e04dc738f0|1:10",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/nodejs-setup-default-repositories-mode/build.gradle.kts",
+        "revision": "a98adc4e170555509ba003dff1d374e04dc738f0",
+        "expectedRanges": [
+            {
+                "start": 1,
+                "end": 10
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9804,
+        "title": "kotlinNodeJsSetup task should not run when Node.js toolchain is enabled",
+        "discussionMessages": [
+            "Could you use buildscript injection to create the project instead please?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/nodejs-setup-default-repositories-mode/build.gradle.kts\n+++ /dev/null\n@@ -1,10 +0,0 @@\n-plugins {\n-    kotlin(\"multiplatform\")\n-}\n-\n-kotlin {\n-    js {\n-        browser()\n-        nodejs()\n-    }\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9804#discussion_r4553916805"
+    },
+    "label": "POSITIVE",
+    "description": "A checked-in build script hard-codes the Node.js test project instead of creating it with buildscript injection.",
+    "provenance": {
+        "workItemId": "pr-9804-5c6a63c50706cd54",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

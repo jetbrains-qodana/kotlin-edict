@@ -1,0 +1,6 @@
+{
+    "id": "artifact-view-inside-configuration-setup",
+    "fileName": "NestedArtifactViewAttribute.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

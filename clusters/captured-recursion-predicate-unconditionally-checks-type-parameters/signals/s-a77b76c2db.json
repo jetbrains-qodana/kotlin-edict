@@ -1,0 +1,31 @@
+{
+    "id": "s-a77b76c2db",
+    "idempotencyKey": "pr-9004-0ed792dd1b18e236|0|POSITIVE|compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/ResultTypeResolver.kt|be90c88f305db83150e7533492006a9353555b42|208:209",
+    "fileRevision": {
+        "path": "compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/ResultTypeResolver.kt",
+        "revision": "be90c88f305db83150e7533492006a9353555b42",
+        "expectedRanges": [
+            {
+                "start": 208,
+                "end": 209
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "It might be something like that\n```\nIndex: compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/InferenceUtils.kt\nIDEA additional info:\nSubsystem: com.intellij.openapi.diff.impl.patch.CharsetEP\n<+>UTF-8\n===================================================================\ndiff --git a/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/InferenceUtils.kt b/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/InferenceUtils.kt\n--- a/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/InferenceUtils.kt\t(revision be90c88f305db83150e7533492006a9353555b42)\n+++ b/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/InferenceUtils.kt\t(date 1793384716120)\n@@ -55,18 +55,19 @@\n \n     return when {\n         isIntersection() -> hasRecursiveSupertypes()\n-        this is CapturedTypeConstructorMarker -> hasRecursiveBounds() || hasRecursiveSupertypes()\n+        this is CapturedTypeConstructorMarker -> hasRecursiveBounds()\n         else -> false\n     }\n }\n \n context(c: TypeSystemInferenceExtensionContext)\n-private fun CapturedTypeConstructorMarker.hasRecursiveBounds(): Boolean = with(c) {\n-    supertypes().any { supertype ->\n-        supertype.getArguments().any {\n-            it.getType()?.typeConstructor() == this@hasRecursiveBounds\n-        }\n-    }\n+private fun CapturedTypeConstructorMarker.hasRecursiveBounds(): Boolean =\n+    supertypes().any { it.hasAsArgument(this) }\n+\n+context(c: TypeSystemInferenceExtensionContext)\n+private fun KotlinTypeMarker.hasAsArgument(constructor: TypeConstructorMarker): Boolean = when {\n+    typeConstructor().isIntersection() -> typeConstructor().supertypes().any { it.hasAsArgument(constructor) }\n+    else -> getArguments().any { it.getType()?.typeConstructor() == constructor }\n }\n \n context(c: TypeSystemInferenceExtensionContext)\nIndex: compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/ResultTypeResolver.kt\nIDEA additional info:\nSubsystem: com.intellij.openapi.diff.impl.patch.CharsetEP\n<+>UTF-8\n===================================================================\ndiff --git a/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/ResultTypeResolver.kt b/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/ResultTypeResolver.kt\n--- a/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/ResultTypeResolver.kt\t(revision be90c88f305db83150e7533492006a9353555b42)\n+++ b/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/ResultTypeResolver.kt\t(date 1793376827867)\n@@ -204,9 +204,12 @@\n     }\n \n     context(c: TypeSystemInferenceExtensionContext)\n-    private fun TypeConstructorMarker.hasRecursionInTypeParametersOrCapturedTypes(): Boolean =\n-        hasRecursiveTypeParametersWithGivenSelfType()\n-                || languageVersionSettings.supportsFeature(LanguageFeature.ConsiderUseSiteRecursiveBoundsOnCapturedTypes) && hasRecursionCapturedTypes()\n+    private fun TypeConstructorMarker.hasRecursionInTypeParametersOrCapturedTypes(): Boolean {\n+        return when {\n+            languageVersionSettings.supportsFeature(LanguageFeature.ConsiderUseSiteRecursiveBoundsOnCapturedTypes) -> hasRecursionCapturedTypes()\n+            else -> hasRecursiveTypeParametersWithGivenSelfType()\n+        }\n+    }\n \n     /**\n      * Returns `true` if using [approximatedResultType] as result type leads to a contradiction.\n\n```",
+            "Oh, how I see 🙈 You're totally right, I made a typo last time [I was verifying](https://github.com/JetBrains/kotlin/pull/9004#discussion_r4424036796) your suggestion. Checking the recursion in parameters is, indeed, unnecessary... Thanks for the explicit example! "
+        ],
+        "diffPositiveToNegative": "--- a/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/ResultTypeResolver.kt\n+++ b/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/ResultTypeResolver.kt\n@@ -204,9 +205,10 @@\n     }\n \n     context(c: TypeSystemInferenceExtensionContext)\n-    private fun TypeConstructorMarker.hasRecursionInTypeParametersOrCapturedTypes(): Boolean =\n-        hasRecursiveTypeParametersWithGivenSelfType()\n-                || languageVersionSettings.supportsFeature(LanguageFeature.ConsiderUseSiteRecursiveBoundsOnCapturedTypes) && hasRecursionCapturedTypes()\n+    private fun TypeConstructorMarker.hasRecursionInTypeParametersOrCapturedTypes(): Boolean = when {\n+        languageVersionSettings.supportsFeature(LanguageFeature.ConsiderUseSiteRecursiveBoundsOnCapturedTypes) -> hasRecursionCapturedTypes()\n+        else -> hasRecursiveTypeParametersWithGivenSelfType()\n+    }\n \n     /**\n      * Returns `true` if using [approximatedResultType] as result type leads to a contradiction.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4427213363"
+    },
+    "label": "POSITIVE",
+    "description": "The recursion predicate always checks recursive type parameters and only conditionally adds captured-type recursion.",
+    "provenance": {
+        "workItemId": "pr-9004-0ed792dd1b18e236",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

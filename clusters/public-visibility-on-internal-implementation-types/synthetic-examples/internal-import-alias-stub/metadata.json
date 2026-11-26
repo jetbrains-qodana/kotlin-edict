@@ -1,0 +1,6 @@
+{
+    "id": "internal-import-alias-stub",
+    "fileName": "KotlinImportAliasStubImpl.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

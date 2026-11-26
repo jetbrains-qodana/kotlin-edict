@@ -1,0 +1,11 @@
+{
+    "id": "static-star-import-call-misses-member",
+    "fileName": "StaticStarImportCallMissesMember.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 31,
+            "end": 31
+        }
+    ]
+}

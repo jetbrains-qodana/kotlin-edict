@@ -1,0 +1,11 @@
+{
+    "id": "recomputes-cached-type-constructor",
+    "fileName": "RecomputesCachedTypeConstructor.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 26,
+            "end": 26
+        }
+    ]
+}

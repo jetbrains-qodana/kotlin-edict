@@ -1,0 +1,31 @@
+{
+    "id": "s-5ab3a20d44",
+    "idempotencyKey": "pr-9367-c5c32e10a18905da|0|POSITIVE|js/js.tests/klib-compatibility/testFixtures/org/jetbrains/kotlin/js/test/klib/CustomJsCompilerSecondStageEnvironmentConfigurator.kt|e044343e555af8e97ddbb71bb83cfc8fafa978dc|29:29",
+    "fileRevision": {
+        "path": "js/js.tests/klib-compatibility/testFixtures/org/jetbrains/kotlin/js/test/klib/CustomJsCompilerSecondStageEnvironmentConfigurator.kt",
+        "revision": "e044343e555af8e97ddbb71bb83cfc8fafa978dc",
+        "expectedRanges": [
+            {
+                "start": 29,
+                "end": 29
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9367,
+        "title": "[Tests] Run PL silently in KLIB backward-compatibility tests",
+        "discussionMessages": [
+            "`PartialLinkageLogLevel.DEFAULT` would be more correct"
+        ],
+        "diffPositiveToNegative": "--- a/js/js.tests/klib-compatibility/testFixtures/org/jetbrains/kotlin/js/test/klib/CustomJsCompilerSecondStageEnvironmentConfigurator.kt\n+++ b/js/js.tests/klib-compatibility/testFixtures/org/jetbrains/kotlin/js/test/klib/CustomJsCompilerSecondStageEnvironmentConfigurator.kt\n@@ -26,6 +26,6 @@\n     override fun configureCompilerConfiguration(configuration: CompilerConfiguration, module: TestModule) {\n         super.configureCompilerConfiguration(configuration, module)\n         configuration.verifyIr = IrVerificationMode.NONE\n-        configuration.setupPartialLinkageConfig(PartialLinkageConfig(PartialLinkageLogLevel.SILENT))\n+        configuration.setupPartialLinkageConfig(PartialLinkageConfig(PartialLinkageLogLevel.DEFAULT))\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9367#discussion_r4409550278"
+    },
+    "label": "POSITIVE",
+    "description": "Hard-coding SILENT selects an explicit partial-linkage log level instead of the production default.",
+    "provenance": {
+        "workItemId": "pr-9367-c5c32e10a18905da",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    },
+    "syntheticExampleId": "silent-partial-linkage-log-level"
+}

@@ -1,0 +1,33 @@
+{
+    "id": "s-1f77cf69d8",
+    "idempotencyKey": "pr-9004-27be12fe05d0a4c0|0|POSITIVE|core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt|cb817c9e9838ff8c14b966befa92867708233a8a|379:379",
+    "fileRevision": {
+        "path": "core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt",
+        "revision": "cb817c9e9838ff8c14b966befa92867708233a8a",
+        "expectedRanges": [
+            {
+                "start": 379,
+                "end": 379
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "Do we need a default here?",
+            "I'd consider some sort of `isObsoleteCapturedTypedMode` name with clarifications in kdoc.\nBecause otherwise, it looks like both branches in the if below are legit.",
+            "I was thinking, the default kinda hints towards what we should do, and diverging from the default should only be done when the caller knows why they need it. But I don't have a strong opinion here.",
+            "> I'd consider some sort of `isObsoleteCapturedTypedMode` name with clarifications in kdoc.\r\nBecause otherwise, it looks like both branches in the if below are legit.\r\n\r\nI was a bit hesitant to do so, I thought it's the call site that is allowed to call something \"obsolete\" or not, and in `TypeSystemInferenceExtensionContext` itself we should rather actually spell out what we're doing, but if you're fine with `isObsoleteCapturedTypedMode`, let's go this way"
+        ],
+        "diffPositiveToNegative": "--- a/core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt\n+++ b/core/compiler.common/src/org/jetbrains/kotlin/types/model/TypeSystemContext.kt\n@@ -373,22 +370,6 @@\n     @K2Only\n     fun createSubstitutionFromSubtypingStubTypesToTypeVariables(): TypeSubstitutorMarker\n \n-    fun createCapturedStarProjectionForSelfType(\n-        typeVariable: TypeVariableTypeConstructorMarker,\n-        typesForRecursiveTypeParameters: List<KotlinTypeMarker>,\n-        withStarProjectedSupertype: Boolean = false,\n-    ): CapturedTypeMarker? {\n-        val typeParameter = typeVariable.typeParameter ?: return null\n-        return if (!withStarProjectedSupertype) {\n-            val superType = prepareSupertypeForCaptured(typeVariable, typesForRecursiveTypeParameters, mapTypeVariable = { it })\n-            createCapturedTypeForSelfReferentialSupertypes(typeVariable, typeParameter, CaptureStatus.FROM_EXPRESSION, listOf(superType))\n-        } else {\n-            val starProjection = createStarProjection(typeParameter)\n-            val superType = prepareSupertypeForCaptured(typeVariable, typesForRecursiveTypeParameters, mapTypeVariable = { starProjection })\n-            createCapturedType(starProjection, listOf(superType), lowerType = null, CaptureStatus.FROM_EXPRESSION)\n-        }\n-    }\n-\n     fun createSubstitutorForSuperTypes(baseType: KotlinTypeMarker): TypeSubstitutorMarker?\n \n     fun computeEmptyIntersectionTypeKind(types: Collection<KotlinTypeMarker>): EmptyIntersectionTypeInfo? =\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4386387183"
+    },
+    "label": "POSITIVE",
+    "description": "A behavioral mode parameter has a default that silently selects one branch for callers.",
+    "provenance": {
+        "workItemId": "pr-9004-27be12fe05d0a4c0",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-9a789eb5c6",
+    "idempotencyKey": "pr-9693-299119053fe24f2e|0|POSITIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/lazy/resolve/RawFirNonLocalDeclarationBuilder.kt|7f42aaae921abb80a132cd95ceee9f5df6b7bb65|114:119",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/lazy/resolve/RawFirNonLocalDeclarationBuilder.kt",
+        "revision": "7f42aaae921abb80a132cd95ceee9f5df6b7bb65",
+        "expectedRanges": [
+            {
+                "start": 114,
+                "end": 119
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9693,
+        "title": "KT-91441 [LL] Build lazy bodies of companion block members as static",
+        "discussionMessages": [
+            "That seems rather like a hack. I'd expect to see a real `withCompanionBlock` call somewhere inside `moveNext` or a reason why it can be done this way",
+            "de00c98b553bac923ab77bf1f8a154235c2d9b2a, 03d5df4e9863a591a4d38887bea7023d8cb74db6"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/lazy/resolve/RawFirNonLocalDeclarationBuilder.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/lazy/resolve/RawFirNonLocalDeclarationBuilder.kt\n@@ -107,17 +107,6 @@\n         }\n     }\n \n-    /**\n-     * Takes the answer for [declarationToBuild] from its PSI, since the builder doesn't enter the companion block around it.\n-     */\n-    @OptIn(KtExperimentalApi::class)\n-    override val isDirectlyInsideCompanionBlock: Boolean\n-        get() = if (context.containerSymbolIfAny == null) {\n-            (declarationToBuild as? KtDeclaration)?.isFromCompanionBlock == true\n-        } else {\n-            super.isDirectlyInsideCompanionBlock\n-        }\n-\n     override fun bindFunctionTarget(target: FirFunctionTarget, function: FirFunction) {\n         super.bindFunctionTarget(target, computeRebindTarget(function) as? FirFunction ?: function)\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9693#discussion_r4524784860"
+    },
+    "label": "POSITIVE",
+    "description": "Companion-block context is inferred from PSI through an overridden property instead of entering the FIR builder context.",
+    "provenance": {
+        "workItemId": "pr-9693-299119053fe24f2e",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

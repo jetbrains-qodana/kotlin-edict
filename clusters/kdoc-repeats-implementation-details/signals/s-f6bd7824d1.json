@@ -1,0 +1,33 @@
+{
+    "id": "s-f6bd7824d1",
+    "idempotencyKey": "pr-9639-13bce4723b3a8927|0|POSITIVE|compiler/fir/tree/src/org/jetbrains/kotlin/fir/syntax/FirSyntaxComponent.kt|96859fe88d7aecf12ca086c32c4259113ad5b1f1|25:26",
+    "fileRevision": {
+        "path": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/syntax/FirSyntaxComponent.kt",
+        "revision": "96859fe88d7aecf12ca086c32c4259113ad5b1f1",
+        "expectedRanges": [
+            {
+                "start": 25,
+                "end": 26
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9639,
+        "title": "Introduce `FirSyntaxComponent` + light-tree parser mode by default",
+        "discussionMessages": [
+            "Generally LGTM",
+            "The last part of the comment could be removed. It's implicitly implied by modules dependencies.",
+            "Removed in https://github.com/JetBrains/kotlin/pull/9639/changes/8cf5722ceae87fb1a9bb020222fc5a87de5b1868"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/tree/src/org/jetbrains/kotlin/fir/syntax/FirSyntaxComponent.kt\n+++ b/compiler/fir/tree/src/org/jetbrains/kotlin/fir/syntax/FirSyntaxComponent.kt\n@@ -10,6 +10,7 @@\n import org.jetbrains.kotlin.fir.FirSession\n import org.jetbrains.kotlin.fir.FirSessionComponent\n import org.jetbrains.kotlin.fir.NoMutableState\n+import org.jetbrains.kotlin.fir.SessionHolder\n import org.jetbrains.kotlin.fir.utils.exceptions.withSourceEntry\n import org.jetbrains.kotlin.name.Name\n import org.jetbrains.kotlin.utils.exceptions.errorWithAttachment\n@@ -21,9 +22,6 @@\n  * used for the session's sources.\n  * The implementation is registered only for source sessions (in the CLI, it's selected by [org.jetbrains.kotlin.config.parserMode]);\n  * the Analysis API always uses the PSI-based implementation.\n- *\n- * The API of this class must not expose IntelliJ platform types,\n- * since the [ParserMode.KmpTree]-based implementation is intended to be free of the IntelliJ platform dependency.\n  */\n @NoMutableState\n abstract class FirSyntaxComponent<T> : FirSessionComponent {\n@@ -59,3 +57,6 @@\n }\n \n val FirSession.syntaxComponent: FirSyntaxComponent<*> by FirSession.Companion.sessionComponentAccessor()\n+\n+context(sessionHolder: SessionHolder)\n+inline fun <R> withSyntax(block: FirSyntaxComponent<*>.() -> R): R = sessionHolder.session.syntaxComponent.block()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9639#discussion_r4512567052"
+    },
+    "label": "POSITIVE",
+    "description": "The component documentation redundantly states an API dependency constraint already enforced by module dependencies.",
+    "provenance": {
+        "workItemId": "pr-9639-13bce4723b3a8927",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    },
+    "syntheticExampleId": "fir-syntax-component-api-boundary"
+}

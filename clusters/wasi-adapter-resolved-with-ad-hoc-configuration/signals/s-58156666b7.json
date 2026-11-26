@@ -1,0 +1,31 @@
+{
+    "id": "s-58156666b7",
+    "idempotencyKey": "pr-8461-d165e25dfedcfb45|2|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/WasmComponentizeTask.kt|0ccdd29f01c9ff06ad0da0bec0fb1bed053d1ba1|130:133",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/WasmComponentizeTask.kt",
+        "revision": "0ccdd29f01c9ff06ad0da0bec0fb1bed053d1ba1",
+        "expectedRanges": [
+            {
+                "start": 130,
+                "end": 133
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8461,
+        "title": "Wasm component model",
+        "discussionMessages": [
+            "Could you please migrate to Toolchain Buildservices for downloading wasm toolchains. ",
+            "we should stop doing that, in 2.5.20 we plan to release Kotlin Toolchain mechanism for NodeJS (it is already partially supported for 2.5.0)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/WasmComponentizeTask.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/WasmComponentizeTask.kt\n@@ -122,20 +119,19 @@\n     @get:OutputDirectory\n     abstract val outputDirectory: DirectoryProperty\n \n-    @get:Internal\n-    abstract var adapter: Provider<Configuration>\n-\n-    @get:Classpath\n-    @get:Optional\n-    internal val dist: File by lazy {\n-        withUrlRepo {\n-            adapter.get().files.single()\n-        }\n-    }\n-\n     @TaskAction\n     fun componentize() {\n-        val wasmTools = executable.get()\n+        val wasmTools = wasmToolsToolchainService.get()\n+            .request(wasmToolsRequest.get())\n+            .get()\n+            .executable\n+            .get()\n+\n+        val adaptFile = wasiAdapterToolchainService.get()\n+            .requestAdapter(wasiAdapterRequest.get())\n+            .get()\n+            .adapterFile\n+            .getFile()\n \n         val inputModule = inputFile.getFile()\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8461#discussion_r4204304969"
+    },
+    "label": "POSITIVE",
+    "description": "The WASI adapter is resolved through an ad hoc configuration and repository helper instead of a toolchain service.",
+    "provenance": {
+        "workItemId": "pr-8461-d165e25dfedcfb45",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

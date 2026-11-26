@@ -1,0 +1,5 @@
+{
+    "id": "expression-body-missing-explicit-return-type",
+    "language": "Kotlin",
+    "status": "Pending"
+}

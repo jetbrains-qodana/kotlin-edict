@@ -1,0 +1,31 @@
+{
+    "id": "s-921e4ee027",
+    "idempotencyKey": "pr-9312-13ce8710ae718f85|1|NEGATIVE|wasm/wasm.tests/klib-compatibility/testFixtures/org/jetbrains/kotlin/wasm/test/handlers/WasmCompilationSetsGroupingStageBoxWithSingleVmRunner.kt|9f1bade80d89901e60b79ab88cc8e4335f17c0f9|21:21",
+    "fileRevision": {
+        "path": "wasm/wasm.tests/klib-compatibility/testFixtures/org/jetbrains/kotlin/wasm/test/handlers/WasmCompilationSetsGroupingStageBoxWithSingleVmRunner.kt",
+        "revision": "9f1bade80d89901e60b79ab88cc8e4335f17c0f9",
+        "expectedRanges": [
+            {
+                "start": 21,
+                "end": 21
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9312,
+        "title": "[Wasm, WASI] Remove node and WasmEdge as WASI test runners",
+        "discussionMessages": [
+            "I would say, it's probably depends on who's faster",
+            "Good point, will change, thanks!"
+        ],
+        "diffPositiveToNegative": "--- a/wasm/wasm.tests/klib-compatibility/testFixtures/org/jetbrains/kotlin/wasm/test/handlers/WasmCompilationSetsGroupingStageBoxWithSingleVmRunner.kt\n+++ b/wasm/wasm.tests/klib-compatibility/testFixtures/org/jetbrains/kotlin/wasm/test/handlers/WasmCompilationSetsGroupingStageBoxWithSingleVmRunner.kt\n@@ -18,5 +18,5 @@\n     override val wasmBoxRunner: WasmBoxRunner\n         get() = WasmBoxRunner(firstNonGroupingTestServices, executeWithV8Only = true)\n \n-    // TODO KT-90785: Add an overwrite to only run on Wasmtime once WasiBoxRunner also runs WasmEdge again\n+    // NOTE: Wasmtime is the only VM that WASI tests are run on, if we add another VM, consider overwriting this method to run on a single VM only\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9312#discussion_r4390965897"
+    },
+    "label": "NEGATIVE",
+    "description": "The note requires limiting future WASI execution to one VM without preselecting which VM.",
+    "provenance": {
+        "workItemId": "pr-9312-13ce8710ae718f85",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

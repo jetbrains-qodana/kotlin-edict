@@ -1,0 +1,31 @@
+{
+    "id": "s-16f48147c4",
+    "idempotencyKey": "pr-9613-33eab4fbc688154f|0|POSITIVE|native/objcexport-header-generator/impl/k1/testFixtures/org/jetbrains/kotlin/backend/konan/testUtils/Fe10Utils.kt|08e55a9a86b4e2d1cbd256ae4d467566daec6445|38:38",
+    "fileRevision": {
+        "path": "native/objcexport-header-generator/impl/k1/testFixtures/org/jetbrains/kotlin/backend/konan/testUtils/Fe10Utils.kt",
+        "revision": "08e55a9a86b4e2d1cbd256ae4d467566daec6445",
+        "expectedRanges": [
+            {
+                "start": 38,
+                "end": 38
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9613,
+        "title": "demiurg906/k1-dependencies-removal-4-objc-export-tests",
+        "discussionMessages": [
+            "/final",
+            "I see both params are used. A leftover from an earlier iteration?"
+        ],
+        "diffPositiveToNegative": "--- a/native/objcexport-header-generator/impl/k1/testFixtures/org/jetbrains/kotlin/backend/konan/testUtils/Fe10Utils.kt\n+++ b/native/objcexport-header-generator/impl/k1/testFixtures/org/jetbrains/kotlin/backend/konan/testUtils/Fe10Utils.kt\n@@ -35,7 +35,6 @@\n     return compileAndDeserializeSources(testSourcesFiles)\n }\n \n-@Suppress(\"UNUSED_PARAMETER\")\n @OptIn(K1Deprecation::class)\n fun compileAndDeserializeSources(kotlinFiles: List<File>, dependencyKlibs: List<Path> = emptyList()): ModuleDescriptor {\n     val moduleDescriptorFactory = K1KlibMetadataModuleDescriptorFactoryImpl()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9613#discussion_r4494793847"
+    },
+    "label": "POSITIVE",
+    "description": "An UNUSED_PARAMETER suppression remains even though both function parameters are used.",
+    "provenance": {
+        "workItemId": "pr-9613-33eab4fbc688154f",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-a109fa714a",
+    "idempotencyKey": "pr-9073-d3c47554a1c33eca|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|eebee55a7889eb2ec333877ac8a638f5fce8c88d|222:222",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "eebee55a7889eb2ec333877ac8a638f5fce8c88d",
+        "expectedRanges": [
+            {
+                "start": 222,
+                "end": 222
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "Is it correct that for the case of imported class we look for it in a current scope here.\nI mean like if the import was `foo.bar.CONST` we might look for nested `foo.bar` as a nested in this class.",
+            "Sort of, but it is rejected in `findClassInCurrentScope`. The code was definitely misleading. Fixed. Also added missing `findSameFileClass` case."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -219,7 +308,0 @@\n-            classId = null\n-        }\n-\n-        val targetClass = findLocalClass(className)\n-        if (targetClass != null) {\n-            return resolveFieldValue(targetClass, fieldName)\n-        }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4350958780"
+    },
+    "label": "POSITIVE",
+    "description": "An imported qualifier is sent through local-class lookup, obscuring how canonical imported class names are resolved.",
+    "provenance": {
+        "workItemId": "pr-9073-d3c47554a1c33eca",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    },
+    "syntheticExampleId": "imported-qualifier-sent-to-local-lookup"
+}

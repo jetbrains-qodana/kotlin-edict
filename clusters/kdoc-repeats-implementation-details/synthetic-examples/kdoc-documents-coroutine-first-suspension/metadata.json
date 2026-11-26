@@ -1,0 +1,7 @@
+{
+    "id": "kdoc-documents-coroutine-first-suspension",
+    "fileName": "CoroutineFirstSuspension.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "kotlin-native/runtime/src/main/kotlin/kotlin/coroutines/intrinsics/IntrinsicsNative.kt"
+}

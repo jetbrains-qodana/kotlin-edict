@@ -1,0 +1,6 @@
+{
+    "id": "kdoc-returns-closest-non-local-element",
+    "fileName": "FileStructure.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

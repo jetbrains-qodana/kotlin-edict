@@ -1,0 +1,31 @@
+{
+    "id": "s-d273412233",
+    "idempotencyKey": "pr-8818-5381c396e047de28|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSetupSharedNpmProjectTask.kt|397beb3e84d6df8fe5fadc507c82495fe7959581|64:64",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSetupSharedNpmProjectTask.kt",
+        "revision": "397beb3e84d6df8fe5fadc507c82495fe7959581",
+        "expectedRanges": [
+            {
+                "start": 64,
+                "end": 64
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "`rootPackageVersion` is santized with `fixSemver()` on line 54, but not here. ",
+            "Fixed. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSetupSharedNpmProjectTask.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSetupSharedNpmProjectTask.kt\n@@ -51,9 +51,15 @@\n         val packagesDirectory = outputDirectory.resolve(\"packages\")\n         packagesDirectory.deleteRecursively()\n \n+        val reports = reportFiles.files.associateWith { file -> file.npmDependencyReportOrNull() }\n+        val invalidFiles = reports.filterValues { it == null }.keys.sorted()\n+        if (invalidFiles.isNotEmpty()) {\n+            reportDiagnostic(KotlinToolingDiagnostics.SharedNpmProjectInvalidNpmDependencyReport(invalidFiles))\n+            return\n+        }\n+\n         val workspaceVersion = fixSemver(rootPackageVersion.get())\n-        val workspaceNames = reportFiles.files\n-            .mapNotNull { file -> file.npmDependencyReport() }\n+        val workspaceNames = reports.values.filterNotNull()\n             .map { report ->\n                 val name = report.compilation\n                 report.toPackageJson(workspaceVersion).saveTo(packagesDirectory.resolve(name).resolve(NpmProject.PACKAGE_JSON))\n@@ -61,20 +67,14 @@\n             }\n             .sorted()\n \n-        PackageJson(rootPackageName.get(), rootPackageVersion.get()).apply {\n+        PackageJson(rootPackageName.get(), workspaceVersion).apply {\n             private = true\n             workspaces = workspaceNames.map { \"packages/$it\" }\n         }.saveTo(outputDirectory.resolve(NpmProject.PACKAGE_JSON))\n     }\n \n-    private fun File.npmDependencyReport(): NpmDependencyReport? {\n-        val report = runCatching { readNpmDependencyReport(this) }.getOrNull()\n-        if (report == null || report.compilation.isBlank()) {\n-            reportDiagnostic(KotlinToolingDiagnostics.SharedNpmProjectInvalidNpmDependencyReport(this))\n-            return null\n-        }\n-        return report\n-    }\n+    private fun File.npmDependencyReportOrNull(): NpmDependencyReport? =\n+        runCatching { readNpmDependencyReport(this) }.getOrNull()?.takeIf { it.compilation.isNotBlank() }\n }\n \n private fun NpmDependencyReport.toPackageJson(version: String) = PackageJson(compilation, version).also {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4473586872"
+    },
+    "label": "POSITIVE",
+    "description": "The root package writes the unsanitized package version despite computing a semver-safe value.",
+    "provenance": {
+        "workItemId": "pr-8818-5381c396e047de28",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

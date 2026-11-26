@@ -1,0 +1,25 @@
+{
+    "id": "s-18b726e92d",
+    "idempotencyKey": "annotation-enum-static-import-resolution|commit-4dc9a6c20e910975|1|NEGATIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/resolution/JavaExternalConstResolver.kt|4dc9a6c20e910975eda53cd70da69e0e59b3f351|70:70",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/resolution/JavaExternalConstResolver.kt",
+        "revision": "4dc9a6c20e910975eda53cd70da69e0e59b3f351",
+        "expectedRanges": [
+            {
+                "start": 70,
+                "end": 70
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "4dc9a6c20e910975eda53cd70da69e0e59b3f351",
+        "url": "https://github.com/JetBrains/kotlin/commit/4dc9a6c20e910975eda53cd70da69e0e59b3f351"
+    },
+    "label": "NEGATIVE",
+    "description": "Top-level constant lookup filters properties by the requested JVM facade class before accepting the value.",
+    "provenance": {
+        "workItemId": "commit-4dc9a6c20e910975"
+    },
+    "syntheticExampleId": "top-level-constant-matches-jvm-facade"
+}

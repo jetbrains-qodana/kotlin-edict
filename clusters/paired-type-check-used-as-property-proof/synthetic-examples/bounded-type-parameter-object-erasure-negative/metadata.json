@@ -1,0 +1,6 @@
+{
+    "id": "bounded-type-parameter-object-erasure-negative",
+    "fileName": "MappedCollectionSignature.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

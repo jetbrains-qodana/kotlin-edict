@@ -1,0 +1,33 @@
+{
+    "id": "s-42f68a02ff",
+    "idempotencyKey": "pr-9698-a72727467df41127|0|POSITIVE|analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/components/KaDiagnosticProvider.kt|298cb47a89197bcfa8ce5b2a895edc976277dd3b|38:38",
+    "fileRevision": {
+        "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/components/KaDiagnosticProvider.kt",
+        "revision": "298cb47a89197bcfa8ce5b2a895edc976277dd3b",
+        "expectedRanges": [
+            {
+                "start": 38,
+                "end": 38
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9698,
+        "title": "KT-88649: [Analysis API] Stabilize the KaDiagnostics query API",
+        "discussionMessages": [
+            "Requesting changes mainly for the shape of `directOnly`/`includeSuppressed` and whether the suppression part is ready to become stable. The other comments are smaller KDoc points and nits.",
+            "The KDoc says to call `toList()`, but the deprecation message, which is what the IDE shows, doesn't. Following the message turns an eager `Collection` into a lazy query, which fails the lifetime check once it leaves `analyze`. `StandaloneSessionBuilderTest` here and four IntelliJ call sites needed `.toList()`. Maybe:\n\n```suggestion\n                \" The 'filter' argument becomes a 'withCheckers' modifier of the returned 'KaDiagnostics'.\" +\n                \" The query is lazy, so call 'toList()' if a collection is needed.\"\n```\n\nThe same applies to the message on line 105.",
+            "The whole API is different, so it's expected that the client reads it first. But will mention",
+            "https://github.com/JetBrains/kotlin/commit/474f0dcea5ac97d664a8e2b55788e3fc95fea25f"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/components/KaDiagnosticProvider.kt\n+++ b/analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/components/KaDiagnosticProvider.kt\n@@ -35,7 +35,8 @@\n      */\n     @Deprecated(\n         \"Use the 'org.jetbrains.kotlin.analysis.api.diagnostics.diagnostics' endpoint instead.\" +\n-                \" The 'filter' argument becomes a 'withCheckers' modifier of the returned 'KaDiagnostics'.\"\n+                \" The 'filter' argument becomes a 'withCheckers' modifier of the returned 'KaDiagnostics'.\" +\n+                \" The query is lazy, so call 'toList()' if a collection is needed.\"\n     )\n     public fun KtFile.collectDiagnostics(filter: KaDiagnosticCheckerFilter): Collection<KaDiagnosticWithPsi<*>>\n }\n@@ -102,7 +103,8 @@\n @KaObsoleteComponentApi\n @Deprecated(\n     \"Use the 'org.jetbrains.kotlin.analysis.api.diagnostics.diagnostics' endpoint instead.\" +\n-            \" The 'filter' argument becomes a 'withCheckers' modifier of the returned 'KaDiagnostics'.\"\n+            \" The 'filter' argument becomes a 'withCheckers' modifier of the returned 'KaDiagnostics'.\" +\n+            \" The query is lazy, so call 'toList()' if a collection is needed.\"\n )\n context(session: KaSession)\n public fun KtFile.collectDiagnostics(filter: KaDiagnosticCheckerFilter): Collection<KaDiagnosticWithPsi<*>> {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9698#discussion_r4536655881"
+    },
+    "label": "POSITIVE",
+    "description": "The deprecation message recommends the lazy diagnostics query without warning collection callers to materialize it before leaving the analysis session.",
+    "provenance": {
+        "workItemId": "pr-9698-a72727467df41127",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

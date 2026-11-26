@@ -1,0 +1,40 @@
+{
+    "id": "s-01ab4470a4",
+    "idempotencyKey": "pr-9698-395c7891f13dcaaa|0|POSITIVE|analysis/analysis-api-fir/testFixtures/org/jetbrains/kotlin/analysis/api/fir/test/cases/components/diagnosticProvider/AbstractCollectDiagnosticsTest.kt|298cb47a89197bcfa8ce5b2a895edc976277dd3b|78:78,81:81,84:84",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/testFixtures/org/jetbrains/kotlin/analysis/api/fir/test/cases/components/diagnosticProvider/AbstractCollectDiagnosticsTest.kt",
+        "revision": "298cb47a89197bcfa8ce5b2a895edc976277dd3b",
+        "expectedRanges": [
+            {
+                "start": 78,
+                "end": 78
+            },
+            {
+                "start": 81,
+                "end": 81
+            },
+            {
+                "start": 84,
+                "end": 84
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9698,
+        "title": "KT-88649: [Analysis API] Stabilize the KaDiagnostics query API",
+        "discussionMessages": [
+            "Requesting changes mainly for the shape of `directOnly`/`includeSuppressed` and whether the suppression part is ready to become stable. The other comments are smaller KDoc points and nits.",
+            "Nit: the rename stopped halfway here. The local `ignoringSuppression` and the parameter on line 142 keep the old wording next to `collectFileDiagnosticsIncludingSuppressed`. Maybe `includingSuppressed`?",
+            "https://github.com/JetBrains/kotlin/commit/0ba902fe85da79419da8d9e2860cf4c402756527"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/testFixtures/org/jetbrains/kotlin/analysis/api/fir/test/cases/components/diagnosticProvider/AbstractCollectDiagnosticsTest.kt\n+++ b/analysis/analysis-api-fir/testFixtures/org/jetbrains/kotlin/analysis/api/fir/test/cases/components/diagnosticProvider/AbstractCollectDiagnosticsTest.kt\n@@ -75,13 +75,13 @@\n                 analyzeForTest(ktFile) {\n                     val diagnosticsFromFile = collectFileDiagnostics(ktFile)\n                     printFileDiagnostics(preparedFile, diagnosticsFromFile, preparedFiles.size > 1)\n-                    val ignoringSuppression = collectFileDiagnosticsIncludingSuppressed(ktFile)\n+                    val includingSuppressed = collectFileDiagnosticsIncludingSuppressed(ktFile)\n                     checkDiagnosticsIncludingSuppressedSupersetOfRegular(\n                         withoutSuppression = diagnosticsFromFile,\n-                        withSuppression = ignoringSuppression,\n+                        withSuppression = includingSuppressed,\n                     )\n \n-                    val additionallyReported = ignoringSuppression.filter { it !in diagnosticsFromFile }\n+                    val additionallyReported = includingSuppressed.filter { it !in diagnosticsFromFile }\n                     if (additionallyReported.isNotEmpty()) {\n                         printFileDiagnostics(preparedFile, additionallyReported, preparedFiles.size > 1, ignoringSuppression = true)\n                     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9698#discussion_r4536655942"
+    },
+    "label": "POSITIVE",
+    "description": "A local containing diagnostics that include suppressed results retains the obsolete ignoringSuppression name after the API terminology changed.",
+    "provenance": {
+        "workItemId": "pr-9698-395c7891f13dcaaa",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

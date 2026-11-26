@@ -1,0 +1,37 @@
+{
+    "id": "s-b72c86ac7f",
+    "idempotencyKey": "pr-9004-bcebd04d991d4356|1|NEGATIVE|core/language.version-settings/src/org/jetbrains/kotlin/config/LanguageVersionSettings.kt|49720f30761d7fae37aa5d6860433534e5798ab9|581:581",
+    "fileRevision": {
+        "path": "core/language.version-settings/src/org/jetbrains/kotlin/config/LanguageVersionSettings.kt",
+        "revision": "49720f30761d7fae37aa5d6860433534e5798ab9",
+        "expectedRanges": [
+            {
+                "start": 581,
+                "end": 581
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "Also, probably there should be some RCA?",
+            "I feel a bit concerned about putting it to 2.5. Maybe it's not that bad to postpone it for 2.6.",
+            "I guess we could.\r\n\r\ncc @ice-phoenix",
+            "We can, to my mind, the thing postponing helps with is: if this change is very disruptive and makes a lot of red-green or green-red changes, we're avoiding the 2.5-to-2.5.20 compat problems. But if it does that, we need a KTLC in 2.6 :hehe:\r\n\r\nIf that's not the case, and we do not believe this to be an issue, what would change by 2.6 so that we're not concerned anymore and can go through with the changes? cc @dzharkov ",
+            "We've experimented a but with a few alternative approaches, and while they did break a few tests (which we considered pretty minor), this one doesn't (no checkType check breaks, no unreachable code becoming reachable due to Nothing not being inferred, no breaks on set calls against callables from receivers with projections). It feels like if something should fail, suddenly, it's likely very minor 🤔 But that's my personal assumption",
+            "> If that's not the case, and we do not believe this to be an issue, what would change by 2.6 so that we're not concerned anymore and can go through with the changes? cc [Denis Zharkov (@dzharkov)](https://github.com/dzharkov)\r\n\r\nI don't know, at least maybe at least Beta-marinating? :)\r\n",
+            "Agreed. If it turns out the code from [KT-90176](https://youtrack.jetbrains.com/issue/KT-90176) actually happens in real world and impacts users, we can always bump it back to 2.5.20. Let's postpone to 2.6.\r\n\r\n@lunakoly WDYT?",
+            "Works for me 👍 "
+        ],
+        "diffPositiveToNegative": "--- a/core/language.version-settings/src/org/jetbrains/kotlin/config/LanguageVersionSettings.kt\n+++ b/core/language.version-settings/src/org/jetbrains/kotlin/config/LanguageVersionSettings.kt\n@@ -563,8 +563,6 @@\n     ForbidValueClassRecursionViaTypeParameters(sinceVersion = KOTLIN_2_5, enabledInProgressiveMode = true, issue = \"KT-85848\"),\n     IrCrossModuleInlinerBeforeKlibSerialization(KOTLIN_2_5, sinceApiVersion = ApiVersion.KOTLIN_2_3, forcesPreReleaseBinaries = true, issue = \"KT-71896\"),\n     JvmSupportRecursiveTypeOf(sinceVersion = KOTLIN_2_5, issue = \"KT-87339\"),\n-    AvoidStarProjectingSupertypeOfRecursiveCapturedTypes(sinceVersion = KOTLIN_2_5, \"KT-88674\"),\n-    ConsiderUseSiteRecursiveBoundsOnCapturedTypes(sinceVersion = KOTLIN_2_5, \"KT-90176\"),\n     ForbidNonLiteralStringArgumentsForCompilerRequiredAnnotationParameters(sinceVersion = KOTLIN_2_5, enabledInProgressiveMode = true, issue = \"KT-87072\"),\n     JsAllowExportTypealiases(sinceVersion = KOTLIN_2_5, \"KT-49795\"),\n     IntrinsicConstEvaluation(sinceVersion = KOTLIN_2_5, issue = \"KT-49303\"),\n@@ -580,6 +578,8 @@\n     ForbidJavaClassPropertyReferences(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, \"KTLC-375\"),\n     ForbidNonTopLevelEagerInitialization(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, \"KT-89476\"),\n     ReportSubclassCantCallCompanionProtectedNonStaticWithGenerics(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, \"KTLC-412\"),\n+    AvoidStarProjectingSupertypeOfRecursiveCapturedTypes(sinceVersion = KOTLIN_2_6, \"KT-88674\"),\n+    ConsiderUseSiteRecursiveBoundsOnCapturedTypes(sinceVersion = KOTLIN_2_6, \"KT-90176\"),\n     ConcurrentMapPurelyImplemented(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, \"KTLC-416\"),\n     ForbidUselessTypeArgumentsIn26(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, \"KTLC-390\"),\n     EnforceMissingNamedArgumentsOnJavaAnnotation(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, \"KTLC-418\"),\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4392003144"
+    },
+    "label": "NEGATIVE",
+    "description": "The recursive-captured-supertype feature is postponed to language version 2.6.",
+    "provenance": {
+        "workItemId": "pr-9004-bcebd04d991d4356",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

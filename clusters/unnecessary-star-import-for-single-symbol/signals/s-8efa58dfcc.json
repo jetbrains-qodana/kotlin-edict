@@ -1,0 +1,30 @@
+{
+    "id": "s-8efa58dfcc",
+    "idempotencyKey": "pr-9354-63506a9f7d311254|1|NEGATIVE|native/native.tests/tests/org/jetbrains/kotlin/konan/test/blackbox/CInteropKlibDependenciesTest.kt|f8e0aff43edecb19a9e1c91c1a4f68213a4cab46|25:25",
+    "fileRevision": {
+        "path": "native/native.tests/tests/org/jetbrains/kotlin/konan/test/blackbox/CInteropKlibDependenciesTest.kt",
+        "revision": "f8e0aff43edecb19a9e1c91c1a4f68213a4cab46",
+        "expectedRanges": [
+            {
+                "start": 25,
+                "end": 25
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9354,
+        "title": "[K/N] Allow hermetic cinterop builds, introduce `-nostdlib` option for C-interop tool",
+        "discussionMessages": [
+            "Is there a need for star import here?"
+        ],
+        "diffPositiveToNegative": "--- a/native/native.tests/tests/org/jetbrains/kotlin/konan/test/blackbox/CInteropKlibDependenciesTest.kt\n+++ b/native/native.tests/tests/org/jetbrains/kotlin/konan/test/blackbox/CInteropKlibDependenciesTest.kt\n@@ -12,7 +12,6 @@\n import org.jetbrains.kotlin.konan.test.blackbox.support.compilation.TestCompilationArtifact.KLIB\n import org.jetbrains.kotlin.konan.test.blackbox.support.compilation.TestCompilationResult.Companion.assertSuccess\n import org.jetbrains.kotlin.konan.test.blackbox.support.settings.KotlinNativeHome\n-import org.jetbrains.kotlin.konan.test.blackbox.support.settings.KotlinNativeTargets\n import org.jetbrains.kotlin.konan.test.blackbox.support.util.getAbsoluteFile\n import org.jetbrains.kotlin.library.KLIB_PROPERTY_DEPENDS\n import org.jetbrains.kotlin.test.services.JUnit5Assertions.assertEquals\n@@ -23,7 +22,7 @@\n import org.junit.jupiter.api.Test\n import org.junit.jupiter.api.assertThrows\n import java.io.File\n-import java.util.*\n+import java.util.Properties\n \n // The golden files were generated with the old library resolution logic, see KT-84665.\n @Tag(\"cinterop\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9354#discussion_r4403332065"
+    },
+    "label": "NEGATIVE",
+    "description": "The test imports only java.util.Properties, the declaration it uses.",
+    "provenance": {
+        "workItemId": "pr-9354-63506a9f7d311254",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

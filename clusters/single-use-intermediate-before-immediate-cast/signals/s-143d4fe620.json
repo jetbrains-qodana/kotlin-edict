@@ -1,0 +1,32 @@
+{
+    "id": "s-143d4fe620",
+    "idempotencyKey": "pr-9647-3f00f49af1f57136|1|NEGATIVE|libraries/stdlib/src/kotlin/collections/ArrayDeque.kt|a27787dfb03d644b034b83e4c246d0fc922c4106|561:561",
+    "fileRevision": {
+        "path": "libraries/stdlib/src/kotlin/collections/ArrayDeque.kt",
+        "revision": "a27787dfb03d644b034b83e4c246d0fc922c4106",
+        "expectedRanges": [
+            {
+                "start": 561,
+                "end": 561
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9647,
+        "title": "Fix Qodana issue \"Avoid broad UNCHECKED_CAST suppression\"",
+        "discussionMessages": [
+            "If anyone has idea for a better name, I would really appreciate it 😄 \n\n(the `destGeneric` is because the type of this variable is `Array<T>` and it's later casted to `Array<Any?>`)",
+            "I would rather say that the warning is incorrect here.",
+            "Agree, I demoted the warning to baseline and reverted the change"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/stdlib/src/kotlin/collections/ArrayDeque.kt\n+++ b/libraries/stdlib/src/kotlin/collections/ArrayDeque.kt\n@@ -557,10 +557,8 @@\n \n     @Suppress(\"NOTHING_TO_OVERRIDE\", \"NO_EXPLICIT_VISIBILITY_IN_API_MODE\") // different visibility inherited from the base class\n     override fun <T> toArray(array: Array<T>): Array<T> {\n-        val destGeneric = if (array.size >= size) array else arrayOfNulls(array, size)\n-\n         @Suppress(\"UNCHECKED_CAST\")\n-        val dest = destGeneric as Array<Any?>\n+        val dest = (if (array.size >= size) array else arrayOfNulls(array, size)) as Array<Any?>\n \n         val tail = internalIndex(size)\n         if (head < tail) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9647#discussion_r4511629404"
+    },
+    "label": "NEGATIVE",
+    "description": "The conditional array expression is cast directly, avoiding a redundant intermediate variable.",
+    "provenance": {
+        "workItemId": "pr-9647-3f00f49af1f57136",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

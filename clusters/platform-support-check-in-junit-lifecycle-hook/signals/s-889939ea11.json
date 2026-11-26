@@ -1,0 +1,30 @@
+{
+    "id": "s-889939ea11",
+    "idempotencyKey": "pr-9224-c0e9a84645a1af94|1|NEGATIVE|wasm/wasm.tests/testFixtures/org/jetbrains/kotlin/wasm/test/AbstractWasmCodegenBoxTest.kt|4d5dca94ab33ec53ecc0bd3473d92702eba17b63|196:209",
+    "fileRevision": {
+        "path": "wasm/wasm.tests/testFixtures/org/jetbrains/kotlin/wasm/test/AbstractWasmCodegenBoxTest.kt",
+        "revision": "4d5dca94ab33ec53ecc0bd3473d92702eba17b63",
+        "expectedRanges": [
+            {
+                "start": 196,
+                "end": 209
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9224,
+        "title": "[Wasm] add stack switching coroutines configuration for WASI to nightly running tests",
+        "discussionMessages": [
+            "nit: Could this be `@BeforeAll` instead (does that even exist here?)?"
+        ],
+        "diffPositiveToNegative": "--- a/wasm/wasm.tests/testFixtures/org/jetbrains/kotlin/wasm/test/AbstractWasmCodegenBoxTest.kt\n+++ b/wasm/wasm.tests/testFixtures/org/jetbrains/kotlin/wasm/test/AbstractWasmCodegenBoxTest.kt\n@@ -173,40 +176,41 @@\n \n abstract class AbstractWasmJsTranslatorTest : AbstractWasmJsCodegenBoxTest(\"js/js.translator/testData/box/\")\n \n+private fun TwoStageTestConfigurationBuilder.useStackSwitchingProposal() = commonConfiguration {\n+    defaultDirectives {\n+        +WasmEnvironmentConfigurationDirectives.USE_STACK_SWITCHING_PROPOSAL\n+    }\n+}\n+\n abstract class AbstractWasmJsCodegenCoroutinesStackSwitchingTest : AbstractWasmJsCodegenBoxTest() {\n     override val wasmCompilationSetsBoxRunner: Constructor<GroupingStageHandler<BinaryArtifacts.Wasm>> =\n         ::WasmJsCoroutinesStackSwitchingBoxRunner\n \n-    override fun configure(builder: TwoStageTestConfigurationBuilder): Unit = with(builder) {\n-        super.configure(this)\n-        commonConfiguration {\n-            defaultDirectives {\n-                +WasmEnvironmentConfigurationDirectives.USE_STACK_SWITCHING_PROPOSAL\n-            }\n-        }\n+    override fun configure(builder: TwoStageTestConfigurationBuilder) {\n+        super.configure(builder)\n+        builder.useStackSwitchingProposal()\n     }\n }\n \n-@WasmFirCompilerExtraTest\n-abstract class AbstractWasmWasiCodegenCoroutinesStackSwitchingTest : AbstractWasmWasiCodegenBoxTest() {\n-    override val wasmCompilationSetsBoxRunner: Constructor<GroupingStageHandler<BinaryArtifacts.Wasm>> =\n-        ::WasmWasiCoroutinesStackSwitchingBoxRunner\n-\n-    @BeforeEach\n-    fun assumeStackSwitchingIsSupported() {\n-        // Wasmtime supports the stack switching proposal only on x86_64 Linux\n+// Wasmtime supports the stack switching proposal only on x86_64 Linux\n+class StackSwitchingSupportedCondition : ExecutionCondition {\n+    override fun evaluateExecutionCondition(context: ExtensionContext): ConditionEvaluationResult {\n         val isLinux = System.getProperty(\"os.name\").startsWith(\"Linux\", ignoreCase = true)\n         val isX64 = System.getProperty(\"os.arch\").lowercase() in setOf(\"amd64\", \"x86_64\")\n-        Assumptions.assumeTrue(isLinux && isX64, \"Wasmtime supports the stack switching proposal only on x86_64 Linux\")\n+        return if (isLinux && isX64) {\n+            ConditionEvaluationResult.enabled(\"Wasmtime stack switching support is enabled on x86_64 Linux\")\n+        } else {\n+            ConditionEvaluationResult.disabled(\"Wasmtime supports the stack switching proposal only on x86_64 Linux\")\n+        }\n     }\n+}\n \n-    override fun configure(builder: TwoStageTestConfigurationBuilder): Unit = with(builder) {\n-        super.configure(this)\n-        commonConfiguration {\n-            defaultDirectives {\n-                +WasmEnvironmentConfigurationDirectives.USE_STACK_SWITCHING_PROPOSAL\n-            }\n-        }\n+@WasmFirCompilerExtraTest\n+@ExtendWith(StackSwitchingSupportedCondition::class)\n+abstract class AbstractWasmWasiCodegenCoroutinesStackSwitchingTest : AbstractWasmWasiCodegenBoxTest() {\n+    override fun configure(builder: TwoStageTestConfigurationBuilder) {\n+        super.configure(builder)\n+        builder.useStackSwitchingProposal()\n     }\n }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9224#discussion_r4358266957"
+    },
+    "label": "NEGATIVE",
+    "description": "The platform support check is a class-level execution condition attached to the test suite.",
+    "provenance": {
+        "workItemId": "pr-9224-c0e9a84645a1af94",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

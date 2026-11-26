@@ -1,0 +1,33 @@
+{
+    "id": "s-fd0229874e",
+    "idempotencyKey": "pr-8461-ddaa312a9306bd9e|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/ir/JsBinaries.kt|841e0d51b4ed61e4ad0905fb4951c406658a4a12|472:472",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/ir/JsBinaries.kt",
+        "revision": "841e0d51b4ed61e4ad0905fb4951c406658a4a12",
+        "expectedRanges": [
+            {
+                "start": 472,
+                "end": 472
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8461,
+        "title": "Wasm component model",
+        "discussionMessages": [
+            "Did these changes go through the design process? Please update the issue with the design doc. ",
+            "(nitpick) could be private? It's only used here.",
+            "Done, thanks"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/ir/JsBinaries.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/ir/JsBinaries.kt\n@@ -469,4 +469,4 @@\n \n internal const val COMPILE_SYNC = \"compileSync\"\n \n-internal const val COMPONENT_DIRECTORY_NAME = \"component\"\n+private const val COMPONENT_DIRECTORY_NAME = \"component\"\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8461#discussion_r4405875642"
+    },
+    "label": "POSITIVE",
+    "description": "A file-local component directory constant is exposed with internal visibility.",
+    "provenance": {
+        "workItemId": "pr-8461-ddaa312a9306bd9e",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    },
+    "syntheticExampleId": "component-directory-name-internal"
+}

@@ -1,0 +1,6 @@
+{
+    "id": "filename-prefix-routing-negative",
+    "fileName": "FilenamePrefixRouting.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

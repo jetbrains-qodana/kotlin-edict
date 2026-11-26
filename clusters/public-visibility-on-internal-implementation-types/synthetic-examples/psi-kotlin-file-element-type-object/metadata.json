@@ -1,0 +1,11 @@
+{
+    "id": "psi-kotlin-file-element-type-object",
+    "fileName": "KtFileElementType.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 8,
+            "end": 8
+        }
+    ]
+}

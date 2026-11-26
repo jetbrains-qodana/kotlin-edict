@@ -1,0 +1,33 @@
+{
+    "id": "s-45c5cf80b0",
+    "idempotencyKey": "pr-9399-522d37696d645b14|0|POSITIVE|compiler/psi/parser/build.gradle.kts|e4e2a6d495a7329edf91bd9cb419e6c09430624f|18:18",
+    "fileRevision": {
+        "path": "compiler/psi/parser/build.gradle.kts",
+        "revision": "e4e2a6d495a7329edf91bd9cb419e6c09430624f",
+        "expectedRanges": [
+            {
+                "start": 18,
+                "end": 18
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9399,
+        "title": "[Parser, PSI, Raw FIR] Introduce the `core:language.syntax` module with platform-independent syntax IDs",
+        "discussionMessages": [
+            "Why it's `compileOnly`, when all in-project dependencies here are `api`/`implementation`?",
+            "Currently the only compile type constants are used like:\r\n\r\n```kt\r\nconst val EOF: Int = WHITE_SPACE + 1\r\nconst val RESERVED: Int = EOF + 1\r\nconst val BLOCK_COMMENT: Int = RESERVED + 1\r\n...\r\n```\r\n\r\nThey are inlined by javac, so parser has no runtime reference to the module.\r\n\r\nBut it saves almost nothing and it would break on first non-constant use.\r\n\r\nSo, you are right and it should be changed either to `api` or `implementation`.\r\n\r\nI'll use `implementation` because it looks more stricter choice and switch to `api` when necessety occurs.\r\n\r\n",
+            "`implementation` is the way.",
+            "All `compileOnly` and `api` changed to `implementation` in a `!fixup` commit."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/psi/parser/build.gradle.kts\n+++ b/compiler/psi/parser/build.gradle.kts\n@@ -7,15 +7,10 @@\n val jflexPath = configurations.create(\"jflexPath\")\n \n dependencies {\n-    api(project(\":compiler:util\"))\n-    api(project(\":compiler:frontend.common\"))\n-\n     compileOnly(intellijCore())\n-    compileOnly(libs.guava)\n-    compileOnly(libs.intellij.fastutil)\n+    compileOnly(libs.org.jetbrains.annotations)\n \n     implementation(project(\":compiler:psi:psi-api\"))\n-    compileOnly(project(\":compiler:syntax.common\"))\n \n     jflexPath(commonDependency(\"org.jetbrains.intellij.deps.jflex\", \"jflex\")) {\n         // Flex brings many unrelated dependencies, so we are dropping them because only a flex `.jar` file is needed.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9399#discussion_r4456296267"
+    },
+    "label": "POSITIVE",
+    "description": "An in-project syntax dependency is declared compile-only even though future non-constant use would require it at runtime.",
+    "provenance": {
+        "workItemId": "pr-9399-522d37696d645b14",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

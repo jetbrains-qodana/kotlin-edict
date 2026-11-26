@@ -1,0 +1,25 @@
+{
+    "id": "s-fa1059b09e",
+    "idempotencyKey": "github:JetBrains/kotlin|public-visibility-on-internal-implementation-types|commit-8e9792a37346b2e|1|NEGATIVE|compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/stubs/StubUtils.kt|8e9792a37346b2e18fe2eeb09904976048e2d3c0|24:24",
+    "fileRevision": {
+        "path": "compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/stubs/StubUtils.kt",
+        "revision": "8e9792a37346b2e18fe2eeb09904976048e2d3c0",
+        "expectedRanges": [
+            {
+                "start": 24,
+                "end": 24
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "8e9792a37346b2e18fe2eeb09904976048e2d3c0",
+        "url": "https://github.com/JetBrains/kotlin/commit/8e9792a37346b2e18fe2eeb09904976048e2d3c0"
+    },
+    "label": "NEGATIVE",
+    "description": "StubUtils uses internal visibility because it is confined to the PSI implementation module.",
+    "provenance": {
+        "workItemId": "commit-8e9792a37346b2e"
+    },
+    "syntheticExampleId": "internal-stub-utils-object"
+}

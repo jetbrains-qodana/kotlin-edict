@@ -1,0 +1,11 @@
+{
+    "id": "public-jsr305-implementation-hierarchy",
+    "fileName": "Jsr305Related.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

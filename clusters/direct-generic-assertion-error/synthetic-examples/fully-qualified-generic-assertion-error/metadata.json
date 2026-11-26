@@ -1,0 +1,11 @@
+{
+    "id": "fully-qualified-generic-assertion-error",
+    "fileName": "FullyQualifiedAssertionError.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ]
+}

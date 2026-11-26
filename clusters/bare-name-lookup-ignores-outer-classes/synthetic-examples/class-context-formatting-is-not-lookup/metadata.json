@@ -1,0 +1,6 @@
+{
+    "id": "class-context-formatting-is-not-lookup",
+    "fileName": "ClassContextFormattingIsNotLookup.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

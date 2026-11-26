@@ -1,0 +1,31 @@
+{
+    "id": "s-c6671daba7",
+    "idempotencyKey": "pr-9241-235a45d789aa9208|1|NEGATIVE|analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt|ab99af9222392460e2993f79cd58dc6cd26f7e86|475:476",
+    "fileRevision": {
+        "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt",
+        "revision": "ab99af9222392460e2993f79cd58dc6cd26f7e86",
+        "expectedRanges": [
+            {
+                "start": 475,
+                "end": 476
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9241,
+        "title": "KT-90578, KT-90652, KT-90653, KT-90654, KT-90800: [SLC] Fix various small bugs in mapped collections",
+        "discussionMessages": [
+            "Minor: `return` can be lifted out or the whole block can be replaced with `when` for better readability",
+            "d4b1ab683170"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt\n+++ b/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt\n@@ -444,9 +454,26 @@\n- * A type annotated with `@Nullable` stays boxed: it comes from a nullable Kotlin type, like `Int?` in `List<Int?>`,\n- * which can't be primitive.\n+ * A bounded type parameter, like `E : CharSequence`, erases to its bound instead, so `contains(element: E)` is `contains(CharSequence)`\n+ * and needs a final bridge `contains(Object)`.\n  */\n-internal fun PsiType.unboxedOrSelf(): PsiType {\n-    if (hasAnnotation(JvmAnnotationNames.JETBRAINS_NULLABLE_ANNOTATION.asString())) return this\n-    return PsiPrimitiveType.getUnboxedType(this)?.annotate(TypeAnnotationProvider.EMPTY) ?: this\n+private fun PsiType.isTypeParameterErasedToObject(): Boolean =\n+    isTypeParameter() && TypeConversionUtil.erasure(this).isJavaLangObject()\n+\n+/**\n+ * Returns `true` if this is a type parameter type that erases to `Object`, like [PsiType.isTypeParameterErasedToObject].\n+ */\n+context(_: KaSession)\n+private fun KaType.isTypeParameterErasedToObject(): Boolean =\n+    this is KaTypeParameterType && mapToJvmTypeDescriptor() == AsmTypes.OBJECT_TYPE.descriptor\n+\n+/**\n+ * Returns the primitive type for this boxed primitive type, e.g., `int` for `Integer`, unless this type is annotated with `@Nullable`.\n+ * Other types are returned unchanged.\n+ *\n+ * The annotation comes from [createPsiSubstitutor], which maps the type arguments of the Kotlin collection supertype to Java types\n+ * annotated with their nullability. It marks a nullable Kotlin type, like `Int?` in `List<Int?>`, which can't be primitive.\n+ */\n+internal fun PsiType.unboxedUnlessNullable(): PsiType = when {\n+    hasAnnotation(JvmAnnotationNames.JETBRAINS_NULLABLE_ANNOTATION.asString()) -> this\n+    else -> PsiPrimitiveType.getUnboxedType(this)?.annotate(TypeAnnotationProvider.EMPTY) ?: this\n }\n \n internal fun PsiType.isJavaLangObject(): Boolean =\n@@ -465,7 +492,7 @@\n \n     val signature = when (method.name) {\n         \"get\" -> {\n-            if (k.isTypeParameter()) return null\n+            if (k.isTypeParameterErasedToObject()) return null\n             MethodSignature(parameterTypes = listOf(k), returnType = v)\n         }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9241#discussion_r4376699968"
+    },
+    "label": "NEGATIVE",
+    "description": "The nullable-type conversion is expressed as readable branches of one expression-bodied when.",
+    "provenance": {
+        "workItemId": "pr-9241-235a45d789aa9208",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

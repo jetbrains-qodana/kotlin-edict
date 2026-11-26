@@ -1,0 +1,11 @@
+{
+    "id": "kdoc-paraphrases-contains-package-directory",
+    "fileName": "BinaryClassFileIndex.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 4,
+            "end": 4
+        }
+    ]
+}

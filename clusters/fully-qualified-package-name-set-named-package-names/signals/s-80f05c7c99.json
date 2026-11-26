@@ -1,0 +1,30 @@
+{
+    "id": "s-80f05c7c99",
+    "idempotencyKey": "pr-7989-bf0a848c1ad87bb8|1|NEGATIVE|libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt|f8ab3be9c9782817f587173c4a3eac17d2f9a8c3|102:102",
+    "fileRevision": {
+        "path": "libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt",
+        "revision": "f8ab3be9c9782817f587173c4a3eac17d2f9a8c3",
+        "expectedRanges": [
+            {
+                "start": 102,
+                "end": 102
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 7989,
+        "title": "[Klib] Deprecate reading `KlibModuleMetadata.name`",
+        "discussionMessages": [
+            "I would better name it `packageFqNames` to reduce the level of disambiguation."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt\n+++ b/libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt\n@@ -88,7 +88,7 @@\n      * Serialized representation of module metadata.\n      */\n     class SerializedKlibMetadata(\n-        val header: ByteArray,\n+        val header: ByteArray?,\n         val fragments: List<List<ByteArray>>,\n         val fragmentNames: List<String>,\n         val metadataVersion: KlibMetadataVersion,\n@@ -98,8 +98,8 @@\n      * Specifies access to library's metadata.\n      */\n     interface MetadataLibraryProvider {\n-        val moduleHeaderData: ByteArray\n-        val packageNames: Set<String>\n+        val moduleHeaderData: ByteArray?\n+        val packageFqNames: Set<String>\n         val metadataVersion: KlibMetadataVersion\n         fun packageMetadataParts(fqName: String): Set<String>\n         fun packageMetadata(fqName: String, partName: String): ByteArray\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/7989#discussion_r4388297517"
+    },
+    "label": "NEGATIVE",
+    "description": "The metadata provider names the set packageFqNames to make its fully qualified contents explicit.",
+    "provenance": {
+        "workItemId": "pr-7989-bf0a848c1ad87bb8",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

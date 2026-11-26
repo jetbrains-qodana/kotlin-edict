@@ -1,0 +1,25 @@
+{
+    "id": "s-ed98473565",
+    "idempotencyKey": "github:JetBrains/kotlin|public-visibility-on-internal-implementation-types|commit-57a3a327fcd21410|1|NEGATIVE|compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/stubs/elements/KtFileElementType.kt|57a3a327fcd214102e6abe0abcbbc352af39e723|14:14",
+    "fileRevision": {
+        "path": "compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/stubs/elements/KtFileElementType.kt",
+        "revision": "57a3a327fcd214102e6abe0abcbbc352af39e723",
+        "expectedRanges": [
+            {
+                "start": 14,
+                "end": 14
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "57a3a327fcd214102e6abe0abcbbc352af39e723",
+        "url": "https://github.com/JetBrains/kotlin/commit/57a3a327fcd214102e6abe0abcbbc352af39e723"
+    },
+    "label": "NEGATIVE",
+    "description": "KtFileElementType uses internal visibility for the implementation-only type confined to psi-impl.",
+    "provenance": {
+        "workItemId": "commit-57a3a327fcd21410"
+    },
+    "syntheticExampleId": "internal-kt-file-element-object"
+}

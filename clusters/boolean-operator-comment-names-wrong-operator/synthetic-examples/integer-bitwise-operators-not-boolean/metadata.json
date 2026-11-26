@@ -1,0 +1,6 @@
+{
+    "id": "integer-bitwise-operators-not-boolean",
+    "fileName": "IntegerBitwiseOperators.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

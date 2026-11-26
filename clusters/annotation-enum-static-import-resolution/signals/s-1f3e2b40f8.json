@@ -1,0 +1,25 @@
+{
+    "id": "s-1f3e2b40f8",
+    "idempotencyKey": "annotation-enum-static-import-resolution|commit-bd89a179f07702f2|2|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt|e0c36463ac98b33edc32b4c3cebac1426f4f6006|132:133",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt",
+        "revision": "e0c36463ac98b33edc32b4c3cebac1426f4f6006",
+        "expectedRanges": [
+            {
+                "start": 132,
+                "end": 133
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "bd89a179f07702f28c3d37914eb045b0fcde13eb",
+        "url": "https://github.com/JetBrains/kotlin/commit/bd89a179f07702f28c3d37914eb045b0fcde13eb"
+    },
+    "label": "POSITIVE",
+    "description": "Non-literal annotation expressions used a separate limited evaluator instead of the normal constant resolver.",
+    "provenance": {
+        "workItemId": "commit-bd89a179f07702f2"
+    },
+    "syntheticExampleId": "annotation-expressions-use-limited-evaluator"
+}

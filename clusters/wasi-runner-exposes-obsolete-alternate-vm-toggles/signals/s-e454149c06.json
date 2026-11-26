@@ -1,0 +1,32 @@
+{
+    "id": "s-e454149c06",
+    "idempotencyKey": "pr-9224-bf5a899cefcc39ff|0|POSITIVE|wasm/wasm.tests/testFixtures/org/jetbrains/kotlin/wasm/test/handlers/WasiBoxRunner.kt|54d0a0514a20b2aff1aeae6fc0d48cd7d159df11|62:68",
+    "fileRevision": {
+        "path": "wasm/wasm.tests/testFixtures/org/jetbrains/kotlin/wasm/test/handlers/WasiBoxRunner.kt",
+        "revision": "54d0a0514a20b2aff1aeae6fc0d48cd7d159df11",
+        "expectedRanges": [
+            {
+                "start": 62,
+                "end": 68
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9224,
+        "title": "[Wasm] add stack switching coroutines configuration for WASI to nightly running tests",
+        "discussionMessages": [
+            "I'll remove the need for this soon by making Wasmtime the only runner, so I'd wait with this PR until then, if it's not super time critical",
+            "@jmrtsh `wasmEdge` will be removed as well?",
+            "Yes"
+        ],
+        "diffPositiveToNegative": "--- a/wasm/wasm.tests/testFixtures/org/jetbrains/kotlin/wasm/test/handlers/WasiBoxRunner.kt\n+++ b/wasm/wasm.tests/testFixtures/org/jetbrains/kotlin/wasm/test/handlers/WasiBoxRunner.kt\n@@ -39,18 +27,10 @@\n-    } catch(e) {\n-        console.log('Failed with exception!');\n-        console.log(e);\n-        process.exit(1);\n-    }\n-    \"\"\".trimIndent()\n-\n-/**\n- * The export the standalone WASI VMs invoke. In a driver-linked batch, `startTest` is the result-collecting driver.\n+ * The export the WASI VMs invoke. In a driver-linked batch, `startTest` is the result-collecting driver.\n  * Otherwise a `// RUN_UNIT_TESTS` test is isolated, and its `startTest` export is `wasiBoxTestRun.kt`'s glue that runs\n  * `box()` alone. Such a test runs `startUnitTests` instead: the compiler exports it from every binary with\n  * `@kotlin.test.Test` functions, and the `@Test` launcher of `WasmJsLauncherAdditionalSourceProvider` calls `box()`\n  * inside the suite, so that one export covers the unit tests and the box verdict alike.\n  */\n-internal fun wasiStandaloneEntryExport(hasGroupedTestsDriver: Boolean, runUnitTests: Boolean): String = when {\n+internal fun wasiEntryExport(hasGroupedTestsDriver: Boolean, runUnitTests: Boolean): String = when {\n     hasGroupedTestsDriver -> WASI_BOX_ENTRY_EXPORT\n     runUnitTests -> WASI_UNIT_TESTS_ENTRY_EXPORT\n     else -> WASI_BOX_ENTRY_EXPORT\n@@ -59,14 +39,8 @@\n // TODO reduce amount of duplicated code between this class and WasmBoxRunner\n class WasiBoxRunner(\n     testServices: TestServices,\n-    executeWithNodeJsOnly: Boolean = false, // Klib backward compatibility testsuite needs only one best Wasi runner\n-    executeWithWasmtimeOnly: Boolean = false, // Stack switching proposal is supported only by Wasmtime among Wasi runners\n ) : AbstractWasmArtifactsCollector(testServices) {\n-    internal val vmsToCheck: List<WasmVM> = when {\n-        executeWithNodeJsOnly -> listOf(WasmVM.NodeJs)\n-        executeWithWasmtimeOnly -> listOf(WasmVM.Wasmtime)\n-        else -> listOf(WasmVM.NodeJs, WasmVM.WasmEdge, WasmVM.Wasmtime)\n-    }\n+    internal val vmsToCheck: List<WasmVM> = listOf(WasmVM.Wasmtime)\n \n     override fun processAfterAllModules(someAssertionWasFailed: Boolean) {\n         if (!someAssertionWasFailed) {\n@@ -75,7 +49,7 @@\n     }\n \n     /**\n-     * Runs the WASI compilation set on the WASI VMs (NodeJs / WasmEdge / Wasmtime).\n+     * Runs the WASI compilation set on the WASI VMs ([vmsToCheck]).\n      *\n      * Mirrors [WasmBoxRunner.runWasmCode] so that the IN_PROCESS grouping stage\n      * ([WasmCompilationSetsGroupingStageBoxRunner]) can delegate WASI runs here instead of to the\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9224#discussion_r4358156612"
+    },
+    "label": "POSITIVE",
+    "description": "WASI runner selection exposes obsolete alternate-runner toggles and can select Node.js or WasmEdge instead of the intended sole runner.",
+    "provenance": {
+        "workItemId": "pr-9224-bf5a899cefcc39ff",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

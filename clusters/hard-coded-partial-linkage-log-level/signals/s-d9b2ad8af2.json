@@ -1,0 +1,31 @@
+{
+    "id": "s-d9b2ad8af2",
+    "idempotencyKey": "pr-9367-53df35c5b9d0a1d8|0|POSITIVE|wasm/wasm.tests/klib-compatibility/testFixtures/org/jetbrains/kotlin/wasm/test/klib/CustomWasmCompilerSecondStageEnvironmentConfigurator.kt|e044343e555af8e97ddbb71bb83cfc8fafa978dc|33:33",
+    "fileRevision": {
+        "path": "wasm/wasm.tests/klib-compatibility/testFixtures/org/jetbrains/kotlin/wasm/test/klib/CustomWasmCompilerSecondStageEnvironmentConfigurator.kt",
+        "revision": "e044343e555af8e97ddbb71bb83cfc8fafa978dc",
+        "expectedRanges": [
+            {
+                "start": 33,
+                "end": 33
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9367,
+        "title": "[Tests] Run PL silently in KLIB backward-compatibility tests",
+        "discussionMessages": [
+            "Same"
+        ],
+        "diffPositiveToNegative": "--- a/wasm/wasm.tests/klib-compatibility/testFixtures/org/jetbrains/kotlin/wasm/test/klib/CustomWasmCompilerSecondStageEnvironmentConfigurator.kt\n+++ b/wasm/wasm.tests/klib-compatibility/testFixtures/org/jetbrains/kotlin/wasm/test/klib/CustomWasmCompilerSecondStageEnvironmentConfigurator.kt\n@@ -30,6 +30,6 @@\n     override fun configureCompilerConfiguration(configuration: CompilerConfiguration, module: TestModule) {\n         super.configureCompilerConfiguration(configuration, module)\n         configuration.verifyIr = IrVerificationMode.NONE\n-        configuration.setupPartialLinkageConfig(PartialLinkageConfig(PartialLinkageLogLevel.SILENT))\n+        configuration.setupPartialLinkageConfig(PartialLinkageConfig(PartialLinkageLogLevel.DEFAULT))\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9367#discussion_r4409553664"
+    },
+    "label": "POSITIVE",
+    "description": "Hard-coding SILENT selects an explicit partial-linkage log level instead of the production default.",
+    "provenance": {
+        "workItemId": "pr-9367-53df35c5b9d0a1d8",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    },
+    "syntheticExampleId": "wasm-silent-partial-linkage-log-level"
+}

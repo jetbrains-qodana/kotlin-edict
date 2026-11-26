@@ -1,0 +1,31 @@
+{
+    "id": "s-642bceed13",
+    "idempotencyKey": "pr-8359-54c940e7de83e5ed|0|POSITIVE|libraries/tools/kotlin-main-kts-test/test/org/jetbrains/kotlin/mainKts/test/mainKtsIT.kt|dff7a5b02b321a19cd748586f04f62d8fa6892bd|251:254",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-main-kts-test/test/org/jetbrains/kotlin/mainKts/test/mainKtsIT.kt",
+        "revision": "dff7a5b02b321a19cd748586f04f62d8fa6892bd",
+        "expectedRanges": [
+            {
+                "start": 251,
+                "end": 254
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8359,
+        "title": "Compiler: drop -Xuse-fir-lt compiler argument (KT-86283)",
+        "discussionMessages": [
+            "Sorry, there are a couple more issues.",
+            "The same here"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-main-kts-test/test/org/jetbrains/kotlin/mainKts/test/mainKtsIT.kt\n+++ b/libraries/tools/kotlin-main-kts-test/test/org/jetbrains/kotlin/mainKts/test/mainKtsIT.kt\n@@ -242,17 +242,6 @@\n                 classpath = listOf(mainKtsJar),\n             )\n \n-            runWithK2JVMCompiler(\n-                scriptPath,\n-                listOf(\"hello\"),\n-                classpath = listOf(mainKtsJar),\n-            )\n-\n-            runWithKotlincAndMainKts(\n-                scriptPath,\n-                listOf(\"hello\"),\n-            )\n-\n             runWithKotlincAndMainKts(\n                 scriptPath,\n                 listOf(\"hello\"),\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8359#discussion_r4515331783"
+    },
+    "label": "POSITIVE",
+    "description": "A main-kts compiler test invocation duplicates the immediately following equivalent call after its distinguishing option was removed.",
+    "provenance": {
+        "workItemId": "pr-8359-54c940e7de83e5ed",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "id": "s-8a40ebc0a2",
+    "idempotencyKey": "pr-7989-7b8b8af26f0a059e|0|NEGATIVE|kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolCommands.kt|f8ab3be9c9782817f587173c4a3eac17d2f9a8c3|93:93,112:112",
+    "fileRevision": {
+        "path": "kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolCommands.kt",
+        "revision": "f8ab3be9c9782817f587173c4a3eac17d2f9a8c3",
+        "expectedRanges": [
+            {
+                "start": 93,
+                "end": 93
+            },
+            {
+                "start": 112,
+                "end": 112
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 7989,
+        "title": "[Klib] Deprecate reading `KlibModuleMetadata.name`",
+        "discussionMessages": [
+            "I would still print module name if the module header is available. Do you see any problems with this?",
+            "No problem, brought it back; we just have a little redundancy, because the name is also printed in manifest properties a few lines below. "
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolCommands.kt\n+++ b/kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolCommands.kt\n@@ -88,6 +90,8 @@\n     override fun execute() {\n         val metadata = args.library.metadata\n \n+        val metadataHeader = parseModuleHeader(metadata.moduleHeaderData)\n+\n         val nonEmptyPackageFQNs = buildSet {\n             addAll(metadata.getPackageNames())\n \n@@ -105,6 +109,7 @@\n                 .associateTo(sortedMapOf()) { it.key.toString() to it.value.toString() }\n \n         output.appendLine(\"Full path: ${args.library.path.toRealPath()}\")\n+        metadataHeader?.let { output.appendLine(\"Module name (metadata): ${it.moduleName}\") }\n         output.appendLine(\"Non-empty package FQNs (${nonEmptyPackageFQNs.size}):\")\n         nonEmptyPackageFQNs.forEach { packageFQN ->\n             output.appendLine(\"  $packageFQN\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/7989#discussion_r4388230015"
+    },
+    "label": "NEGATIVE",
+    "description": "The KLIB info command conditionally prints the metadata module name whenever a module header is available.",
+    "provenance": {
+        "workItemId": "pr-7989-7b8b8af26f0a059e",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

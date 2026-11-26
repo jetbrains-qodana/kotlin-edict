@@ -1,0 +1,12 @@
+{
+    "id": "artifact-type-attribute-set-on-configuration",
+    "language": "Kotlin",
+    "status": "Pending",
+    "processedSignalIds": [
+        "s-10e9fdde3f",
+        "s-1b9a617827",
+        "s-3f9bc94fd1",
+        "s-de0850a589"
+    ],
+    "predecessorId": "artifact-type-attribute-set-on-configuration"
+}

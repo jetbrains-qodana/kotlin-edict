@@ -1,0 +1,33 @@
+{
+    "id": "s-5a2e4c31c9",
+    "idempotencyKey": "pr-9073-bfecba05af1a1fcf|3|NEGATIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034|368:371",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034",
+        "expectedRanges": [
+            {
+                "start": 368,
+                "end": 371
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "Am I right that in a non-test ENV it always returns null?",
+            "Should we allow to resolve a field from a superclass?\n",
+            "Yes, and few other cases was missing too. [KT-90787](https://youtrack.jetbrains.com/issue/KT-90787)\r\nThanks for catching.\r\nAs with previous comment, fix is in the amend, test in a separate commit."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -263,18 +346,48 @@\n-            return containingClass\n+    private fun resolveExternalReference(classQualifier: String, qualifierClassId: ClassId?, fieldName: String): MemberResolutionResult? {\n+        val resolver = customExternalConstantResolver\n+        return if (resolver != null) {\n+            resolver.resolve(classQualifier, qualifierClassId, fieldName)?.let(MemberResolutionResult::Constant)\n+        } else {\n+            resolutionContext.fileContext.session.resolveExternalFieldValue(\n+                classQualifier,\n+                qualifierClassId,\n+                fieldName,\n+                resolutionContext.packageFqName,\n+            )\n         }\n-        // Route through the shared resolution context so that sibling top-level classes are\n-        // retrieved from the file-level cache (same JavaClassOverAst instance, same type-parameter\n-        // identity) instead of being freshly constructed here.\n-        return findClassInCurrentScope(Name.identifier(name), c = resolutionContext) as? JavaClassOverAst\n     }\n \n-    private fun findSameFileClass(classId: ClassId?): JavaClassOverAst? {\n-        if (classId == null || classId.packageFqName != resolutionContext.packageFqName) return null\n+    /**\n+     * Resolves a bare name through lexical scopes, single-static imports, then static star\n+     * imports. A missing member in one scope is `null` so lookup can continue; `Unresolved` is the\n+     * final result when no scope supplies a member, optionally retaining an explicit import for\n+     * annotation-argument fallback.\n+     */\n+    private fun resolveSimpleName(name: String): MemberResolutionResult {\n+        val visited = mutableSetOf<ClassId>()\n+        var currentClass: JavaClass? = containingClass\n+        while (currentClass != null) {\n+            findMember(currentClass, name, visited)?.let { return it }\n+            currentClass = currentClass.outerClass\n+        }\n+\n+        var unresolvedImport: StaticMemberReference? = null\n+        resolveSingleStaticImport(name, resolutionContext)?.let { imported ->\n+            val javaClass = imported.qualifierClassId?.let { classifierAdapterFor(it, c = resolutionContext) }\n+            if (javaClass != null) {\n+                findMember(javaClass, imported.memberName, mutableSetOf())?.let { return it }\n+            } else {\n+                resolveExternalReference(imported.qualifier, imported.qualifierClassId, imported.memberName)?.let { return it }\n+            }\n+            unresolvedImport = imported\n+        }\n \n-        val segments = classId.relativeClassName.pathSegments()\n-        val topLevelName = segments.firstOrNull() ?: return null\n-        var result = resolutionContext.scopeContext.sameFileTopLevelClassProvider(topLevelName) as? JavaClassOverAst ?: return null\n-        for (segment in segments.drop(1)) {\n-            result = result.findInnerClass(segment) as? JavaClassOverAst ?: return null\n+        for (className in resolutionContext.fileContext.imports.staticStarImports) {\n+            val classId = resolveImportedClassName(className, c = resolutionContext)\n+            val javaClass = classId?.let { classifierAdapterFor(it, c = resolutionContext) }\n+            if (javaClass != null) {\n+                findMember(javaClass, name, mutableSetOf())?.let { return it }\n+            }\n+            resolveExternalReference(className.asString(), null, name)?.let { return it }\n         }\n-        return result\n+        return MemberResolutionResult.Unresolved(unresolvedImport)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4379103679"
+    },
+    "label": "NEGATIVE",
+    "description": "Bare-name lookup walks the containing class and each outer class.",
+    "provenance": {
+        "workItemId": "pr-9073-bfecba05af1a1fcf",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    },
+    "syntheticExampleId": "walks-containing-and-outer-classes"
+}

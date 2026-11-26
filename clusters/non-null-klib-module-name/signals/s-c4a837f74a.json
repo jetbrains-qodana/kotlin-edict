@@ -1,0 +1,32 @@
+{
+    "id": "s-c4a837f74a",
+    "idempotencyKey": "pr-7989-1a3dd3106b9a1944|0|POSITIVE|libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt|ac248e55a7980b16279daa3fb63a0299b61518e0|71:71",
+    "fileRevision": {
+        "path": "libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt",
+        "revision": "ac248e55a7980b16279daa3fb63a0299b61518e0",
+        "expectedRanges": [
+            {
+                "start": 71,
+                "end": 71
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 7989,
+        "title": "[Klib] Deprecate reading `KlibModuleMetadata.name`",
+        "discussionMessages": [
+            "We should be ready to read KLIBs with the new MV - w/o the header file. So, `name` should be made nullable. And `KlibModuleMetadata.readLenient()` should not fail when there is no header file.\r\n\r\nAlso, `KlibModuleMetadata.write()` should fail if `name == null` because we don't yet support writing the metadata w/o the header file.",
+            "This will require making `moduleHeaderData` in `KlibModuleMetadata.MetadataLibraryProvider` also nullable.\r\n",
+            "> We should be ready to read KLIBs with the new MV - w/o the header file. \r\n\r\nPlease add a test on this."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt\n+++ b/libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt\n@@ -54,6 +55,16 @@\n      */\n     fun processPackageParts(parts: List<KmModuleFragment>): List<KmModuleFragment> = parts\n \n+    /**\n+     * Allows pre-processing [KmType] before serializing it.\n+     */\n+    fun processType(type: KmType) {}\n+\n+    /**\n+     * Allows pre-processing [KmAnnotation] before serializing it.\n+     */\n+    fun processAnnotation(annotation: KmAnnotation) {}\n+\n     companion object {\n         val DEFAULT = object : KlibModuleFragmentWriteStrategy {}\n     }\n@@ -64,11 +75,11 @@\n  */\n class KlibModuleMetadata(\n     @Deprecated(\n-        \"The module name is going to be dropped from KLIB metadata (KT-87197). \" +\n+        \"The module name is going to be dropped in MV=2.6.0 (see https://youtrack.jetbrains.com/issue/KT-87197). \" +\n                 \"Use the `unique_name` property from the KLIB manifest instead.\",\n         level = DeprecationLevel.WARNING,\n     )\n-    val name: String,\n+    val name: String?,\n     val fragments: List<KmModuleFragment>,\n     val metadataVersion: KlibMetadataVersion,\n     internal val isAllowedToWrite: Boolean = true,\n@@ -77,7 +88,7 @@\n      * Serialized representation of module metadata.\n      */\n     class SerializedKlibMetadata(\n-        val header: ByteArray,\n+        val header: ByteArray?,\n         val fragments: List<List<ByteArray>>,\n         val fragmentNames: List<String>,\n         val metadataVersion: KlibMetadataVersion,\n@@ -87,7 +98,8 @@\n      * Specifies access to library's metadata.\n      */\n     interface MetadataLibraryProvider {\n-        val moduleHeaderData: ByteArray\n+        val moduleHeaderData: ByteArray?\n+        val packageFqNames: Set<String>\n         val metadataVersion: KlibMetadataVersion\n         fun packageMetadataParts(fqName: String): Set<String>\n         fun packageMetadata(fqName: String, partName: String): ByteArray\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/7989#discussion_r3965973476"
+    },
+    "label": "POSITIVE",
+    "description": "KlibModuleMetadata declares its name as non-null even though headerless metadata has no module name.",
+    "provenance": {
+        "workItemId": "pr-7989-1a3dd3106b9a1944",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

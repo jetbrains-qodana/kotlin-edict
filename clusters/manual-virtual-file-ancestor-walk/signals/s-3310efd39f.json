@@ -1,0 +1,31 @@
+{
+    "id": "s-3310efd39f",
+    "idempotencyKey": "pr-9400-6c2eace7168c939e|1|NEGATIVE|analysis/analysis-api-standalone/analysis-api-standalone-fir/src/org/jetbrains/kotlin/analysis/api/standalone/fir/projectStructure/StandaloneProjectFactory.kt|43f38e0f269d5ab65801580f5533aedbe602b2f0|363:364",
+    "fileRevision": {
+        "path": "analysis/analysis-api-standalone/analysis-api-standalone-fir/src/org/jetbrains/kotlin/analysis/api/standalone/fir/projectStructure/StandaloneProjectFactory.kt",
+        "revision": "43f38e0f269d5ab65801580f5533aedbe602b2f0",
+        "expectedRanges": [
+            {
+                "start": 363,
+                "end": 364
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9400,
+        "title": "AA Standalone: Java file without matching package statement leaks subpackage `package-info.java annotations` into the root package",
+        "discussionMessages": [
+            "`VfsUtilCore` offers an easier way to check this: `VfsUtilCore.isAncestor()` checks whether the file is inside another one. But as you already have a set of `VirtualFile`s, you can also use `VfsUtilCore.isUnder()` which accepts a set.",
+            "I didn't know, thanks!"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-standalone/analysis-api-standalone-fir/src/org/jetbrains/kotlin/analysis/api/standalone/fir/projectStructure/StandaloneProjectFactory.kt\n+++ b/analysis/analysis-api-standalone/analysis-api-standalone-fir/src/org/jetbrains/kotlin/analysis/api/standalone/fir/projectStructure/StandaloneProjectFactory.kt\n@@ -17,6 +17,7 @@\n import com.intellij.openapi.roots.PackageIndex\n import com.intellij.openapi.util.Disposer\n import com.intellij.openapi.util.io.FileUtil\n+import com.intellij.openapi.vfs.VfsUtilCore\n import com.intellij.openapi.vfs.VirtualFile\n import com.intellij.openapi.vfs.VirtualFileManager\n import com.intellij.openapi.vfs.impl.ZipHandler\n@@ -359,7 +360,8 @@\n \n         val rootFiles = result.mapTo(HashSet()) { it.virtualFile }\n         return result.filter { root ->\n-            generateSequence(root.virtualFile.parent) { it.parent }.none { it in rootFiles }\n+            val parent = root.virtualFile.parent\n+            parent == null || !VfsUtilCore.isUnder(parent, rootFiles)\n         }\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9400#discussion_r4467362899"
+    },
+    "label": "NEGATIVE",
+    "description": "Ancestor filtering delegates the containment check to VfsUtilCore.isUnder for the existing set of roots.",
+    "provenance": {
+        "workItemId": "pr-9400-6c2eace7168c939e",
+        "analysisBatchId": "afad5cc44355d396149e0f01"
+    }
+}

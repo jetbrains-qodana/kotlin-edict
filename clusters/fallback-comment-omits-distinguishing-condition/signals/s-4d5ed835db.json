@@ -1,0 +1,33 @@
+{
+    "id": "s-4d5ed835db",
+    "idempotencyKey": "pr-9073-b91e586946e4f119|0|NEGATIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034|330:332",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034",
+        "expectedRanges": [
+            {
+                "start": 330,
+                "end": 332
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "I wonder if it's a possible situation when `javaClass == null` while `resolvedClassId` isn't.",
+            "Yes, in case when there is no class adapter. See the comment added.",
+            "Didn't get it, `classifierAdapterFor` returns null only if symbol provider is null, doesn't it?",
+            "Yes. With a resolved class ID, the adapter is missing only when the session has no symbol provider, which happens only in the unit tests with the resolver hook. And resolvedClassId == null for facades and builtins. \nComment is fixed, and I already prepared the follow-up that removes the hook and switches tests to the regular sessions."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -284,9 +309,8 @@\n     /** Resolves a reference expression node to the static member it denotes. */\n     internal fun resolveReference(node: LightNode): MemberResolutionResult {\n         val nameParts = tree.referenceNameParts(node) ?: return MemberResolutionResult.Unresolved()\n-        if (nameParts.size == 1) return resolveSimpleName(nameParts.single()) ?: MemberResolutionResult.Unresolved()\n-        val reference = resolveStaticMemberReference(nameParts, resolutionContext)\n-            ?: return MemberResolutionResult.Unresolved()\n+        if (nameParts.size == 1) return resolveSimpleName(nameParts.single())\n+        val reference = resolveQualifiedMemberReference(nameParts, resolutionContext)\n \n         // Resolve the class qualifier as a type name (via the unit's imports + same-package + java.lang\n         // probes, JLS 6.5.5) before passing it to the cross-language callback. Without this,\n@@ -303,14 +327,26 @@\n                     ?: MemberResolutionResult.Unresolved(reference)\n             }\n         }\n+        // No class adapter. If `resolvedClassId` is null, the qualifier is not a class java-direct\n+        // resolves (a JVM facade, or a class FIR serves as a builtin). Otherwise the session has no\n+        // symbol provider, which happens only in unit tests with the custom resolver hook.\n+        resolveExternalReference(reference.qualifier, resolvedClassId, reference.memberName)?.let { return it }\n+\n+        // A Kotlin file facade is a JVM class, but it does not have a class symbol of its own.\n+        // If a single-type import supplied the qualifier, use its fully qualified name for facade lookup.\n+        if (nameParts.size == 2) {\n+            val importedClassName = getSimpleImport(nameParts.first(), c = resolutionContext)\n+            if (importedClassName != null) {\n+                resolveExternalReference(importedClassName.asString(), null, reference.memberName)?.let { return it }\n+            }\n+        }\n-        return resolveExternalReference(reference.qualifier, resolvedClassId, reference.memberName)\n-            ?: MemberResolutionResult.Unresolved(reference)\n+        return MemberResolutionResult.Unresolved(reference)\n     }\n \n     private fun resolveExternalReference(classQualifier: String, qualifierClassId: ClassId?, fieldName: String): MemberResolutionResult? {\n         val resolver = customExternalConstantResolver\n-        val value = if (resolver != null) {\n-            resolver.resolve(classQualifier, qualifierClassId, fieldName)\n+        return if (resolver != null) {\n+            resolver.resolve(classQualifier, qualifierClassId, fieldName)?.let(MemberResolutionResult::Constant)\n         } else {\n             resolutionContext.fileContext.session.resolveExternalFieldValue(\n                 classQualifier,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4427492421"
+    },
+    "label": "NEGATIVE",
+    "description": "The fallback comment distinguishes unresolved facade or builtin IDs from missing adapters in test sessions without a symbol provider.",
+    "provenance": {
+        "workItemId": "pr-9073-b91e586946e4f119",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

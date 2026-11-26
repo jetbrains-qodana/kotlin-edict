@@ -1,0 +1,31 @@
+{
+    "id": "s-581154d0fd",
+    "idempotencyKey": "pr-9384-55a4f5d96943cc3f|0|POSITIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/resolve/extensions/LLFirResolveExtensionTool.kt|b0449bc758bc4117071b22119bcf3d71df7eb701|222:223",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/resolve/extensions/LLFirResolveExtensionTool.kt",
+        "revision": "b0449bc758bc4117071b22119bcf3d71df7eb701",
+        "expectedRanges": [
+            {
+                "start": 222,
+                "end": 223
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9384,
+        "title": "Experimental `mayHaveName` lambdas for Kotlin Declaration Providers (LSP-1689)",
+        "discussionMessages": [
+            "Looks good! This fits with what I was expecting, so overall I agree with the architectural choices here.\n\nI've added a few smaller points in several comments.\n\nRegarding commit messages, it looks like the Kodee bot is expecting the issue links to be at the end of the commit message like:\n\n```\n[XY] Title\n\n...\n\n^LSP-1689\n```",
+            "Here as well: the reasoning is missing."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/resolve/extensions/LLFirResolveExtensionTool.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/resolve/extensions/LLFirResolveExtensionTool.kt\n@@ -103,8 +103,12 @@\n             .flatMapTo(mutableSetOf()) { it.getTopLevelCallableNames() }\n     }\n \n-    // Specific checks are deliberately disabled for now. This hurts composability, since composites containing this provider cannot use\n-    // specific checks either, but resolve extensions are expected to be absent in most projects.\n+    // Specific checks are deliberately disabled for now. `mayHaveTopLevelClassifier` and `mayHaveTopLevelCallable` iterate over all resolve\n+    // extension files in the package on each call, without any caching. Without specific checks, composite symbol names providers fall back\n+    // to \"names in package\" sets, which are cached.\n+    //\n+    // This hurts composability, since composites containing this provider cannot use specific checks either, but resolve extensions are\n+    // expected to be absent in most projects.\n     override val hasSpecificTopLevelClassifierCheck: Boolean get() = false\n \n     override fun mayHaveTopLevelClassifier(classId: ClassId): Boolean = forbidAnalysis {\n@@ -219,8 +223,11 @@\n             .flatMapTo(mutableSetOf()) { it.getTopLevelKotlinClassLikeDeclarationNamesInPackage(packageFqName) }\n     }\n \n-    // Native checks are deliberately disabled for now. This hurts composability, since composite declaration providers containing this\n-    // provider cannot have native checks either, but resolve extensions are expected to be absent in most projects.\n+    // Native checks are deliberately disabled for now. They would have to iterate over all resolve extension files in the package on each\n+    // call, without any caching. Without native checks, symbol names providers fall back to \"names in package\" sets, which are cached.\n+    //\n+    // This hurts composability, since composite declaration providers containing this provider cannot have native checks either, but\n+    // resolve extensions are expected to be absent in most projects.\n     @KaExperimentalApi\n     override val mayHaveTopLevelKotlinClassLikeDeclaration: ((ClassId) -> Boolean)? get() = null\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9384#discussion_r4441577190"
+    },
+    "label": "POSITIVE",
+    "description": "The comment says native name checks are disabled but omits why.",
+    "provenance": {
+        "workItemId": "pr-9384-55a4f5d96943cc3f",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

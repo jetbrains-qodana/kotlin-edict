@@ -1,0 +1,31 @@
+{
+    "id": "s-bfd60f40aa",
+    "idempotencyKey": "pr-9004-5d94240aea183425|1|NEGATIVE|compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/ResultTypeResolver.kt|49720f30761d7fae37aa5d6860433534e5798ab9|252:252",
+    "fileRevision": {
+        "path": "compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/ResultTypeResolver.kt",
+        "revision": "49720f30761d7fae37aa5d6860433534e5798ab9",
+        "expectedRanges": [
+            {
+                "start": 252,
+                "end": 252
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "I think we might leave the legacy version as it was before.",
+            "Indeed!\r\n"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/ResultTypeResolver.kt\n+++ b/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/ResultTypeResolver.kt\n@@ -247,7 +249,7 @@\n         val preparedSuperType = when {\n             superType == null -> null\n             similarCapturedTypesInK2 -> superType\n-            c.isK2 && superType.typeConstructor().hasRecursionInTypeParametersOrCapturedTypes() -> superType\n+            c.isK2 && superType.typeConstructor().hasRecursiveTypeParametersWithGivenSelfType() -> superType\n             else -> typeApproximator.approximateToSubType(superType, TypeApproximatorConfiguration.InternalTypesApproximation) ?: superType\n             // Super type should be the most flexible, sub type should be the least one\n         }.makeFlexibleIfNecessary(constraints)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4425788959"
+    },
+    "label": "NEGATIVE",
+    "description": "The legacy result-type path keeps its prior recursive-type-parameter check.",
+    "provenance": {
+        "workItemId": "pr-9004-5d94240aea183425",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

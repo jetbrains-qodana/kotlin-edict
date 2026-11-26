@@ -1,0 +1,32 @@
+{
+    "id": "s-c7eb3c382c",
+    "idempotencyKey": "pr-8818-4f9f9a72c59a3c7b|3|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt|1745daf54ea86c283dc94111570e276fc775a306|49:49",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt",
+        "revision": "1745daf54ea86c283dc94111570e276fc775a306",
+        "expectedRanges": [
+            {
+                "start": 49,
+                "end": 49
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "Let's avoid 'PackageJson' terminology. suggestion: `SetupNpmDependencyReportSideEffect` instead.",
+            "Other renames:\n\n- `KotlinSharedPackageJsonTask` -> `KotlinNpmDependencyReportTask`\n- task `jsSharedPackageJson` -> `kotlinJsNpmDependenciesReport`\n- `npmSharedPackageJsonFilesForRoot` -> `kotlinNpmDependenciesReportJs`\n- `npmSharedPackageJsonForDependents` -> `kotlinNpmRuntimeDependenciesJs`\n- `npmSharedPackageJsonFromDependenciesResolver` -> `<compilation>NpmRuntimeDependenciesResolver`\n- `CompilationPackageJsonInputs` -> `CompilationNpmDependencies`\n- `SetupSharedPackageJsonSideEffect` -> `SetupNpmDependencyReportSideEffect`\n\n\n`PackageJsonDependencies` can stay, since it does parse `package.json`.",
+            "Renamed all as listed."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt\n@@ -52,2 +48,5 @@\n-        sharedPackageJsonTask.configure { task ->\n-            task.compilations.add(project.compilationPackageJsonInputs(compilation, packageJsonsFromDependencies, platform))\n+        val npmRuntimeDependenciesResolver = project.createNpmRuntimeDependenciesResolver(compilation)\n+        val reportTask = project.registerTask<KotlinNpmDependencyReportTask>(compilation.npmDependenciesReportTaskName) { task ->\n+            task.description = \"Collects the npm dependencies of $compilation.\"\n+            task.target.convention(platformDirectoryName)\n+            task.compilation.configure(project, compilation, npmRuntimeDependenciesResolver, platform)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4401707294"
+    },
+    "label": "NEGATIVE",
+    "description": "The report-producing task is registered with an npm dependency-report task type.",
+    "provenance": {
+        "workItemId": "pr-8818-4f9f9a72c59a3c7b",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

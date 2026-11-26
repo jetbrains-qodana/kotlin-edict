@@ -1,0 +1,5 @@
+{
+    "id": "qualified-facade-lookup-ignores-single-type-import",
+    "language": "Kotlin",
+    "status": "Pending"
+}

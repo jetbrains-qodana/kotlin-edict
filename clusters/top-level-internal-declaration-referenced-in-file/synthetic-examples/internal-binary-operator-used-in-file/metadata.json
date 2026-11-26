@@ -1,0 +1,11 @@
+{
+    "id": "internal-binary-operator-used-in-file",
+    "fileName": "InternalBinaryOperatorUsedInFile.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

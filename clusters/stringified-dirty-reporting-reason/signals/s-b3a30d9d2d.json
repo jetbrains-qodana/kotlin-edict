@@ -1,0 +1,30 @@
+{
+    "id": "s-b3a30d9d2d",
+    "idempotencyKey": "pr-9023-0903a92176975aa3|0|POSITIVE|compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/dirtyFiles/DirtyFilesContainer.kt|123a74b707ab876cb64fbe749297a0044924c30d|31:31",
+    "fileRevision": {
+        "path": "compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/dirtyFiles/DirtyFilesContainer.kt",
+        "revision": "123a74b707ab876cb64fbe749297a0044924c30d",
+        "expectedRanges": [
+            {
+                "start": 31,
+                "end": 31
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9023,
+        "title": "Typed Incremental Compilation Events Reporting",
+        "discussionMessages": [
+            "NIT: use `org.jetbrains.kotlin.build.report.ICReporterKt.reportMarkDirty` here"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/dirtyFiles/DirtyFilesContainer.kt\n+++ b/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/dirtyFiles/DirtyFilesContainer.kt\n@@ -28,7 +29,7 @@\n         if (existingKotlinFiles.isNotEmpty()) {\n             myDirtyFiles.addAll(existingKotlinFiles)\n             if (reason != null) {\n-                reporter.reportMarkDirty(existingKotlinFiles, reason.toString())\n+                reporter.reportMarkDirty(existingKotlinFiles, reason)\n             }\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9023#discussion_r4376679171"
+    },
+    "label": "POSITIVE",
+    "description": "Converts the scope-expansion reason to a string before reporting dirty files.",
+    "provenance": {
+        "workItemId": "pr-9023-0903a92176975aa3",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

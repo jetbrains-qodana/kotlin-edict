@@ -1,0 +1,31 @@
+{
+    "id": "s-c26c0c0b6f",
+    "idempotencyKey": "pr-9375-3604c31fb34fb156|0|POSITIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/body/resolve/FirDeclarationsResolveTransformer.kt|39883330bae67110e4a9342cb0ccfc6bbce4104e|281:289",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/body/resolve/FirDeclarationsResolveTransformer.kt",
+        "revision": "39883330bae67110e4a9342cb0ccfc6bbce4104e",
+        "expectedRanges": [
+            {
+                "start": 281,
+                "end": 289
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9375,
+        "title": "KT-77554: [FIR] Skip explicit setter return types on the implicit type phase",
+        "discussionMessages": [
+            "Hm, I think Claude is indeed correct here, `it.returnTypeRef is FirImplicitTypeRef` should be impossible. I think leaving the logic is rather misleading, it's better to remove it then or add an assert",
+            "https://github.com/JetBrains/kotlin/commit/286d9b07a75495cae5fe4e322068334042418230"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/body/resolve/FirDeclarationsResolveTransformer.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/body/resolve/FirDeclarationsResolveTransformer.kt\n@@ -278,15 +278,6 @@\n                         // we still need to resolve types in accessors (as per IMPLICIT_TYPES_BODY_RESOLVE contract).\n                         property.getter?.transformTypeWithPropertyType(propertyTypeRefAfterResolve)\n                         property.setter?.transformTypeWithPropertyType(propertyTypeRefAfterResolve)\n-                        // An explicit return type is transformed on the body phase, when its annotation arguments are calculated\n-                        property.setter?.takeIf { it.returnTypeRef is FirImplicitTypeRef }?.transformReturnTypeRef(\n-                            transformer,\n-                            ResolutionMode.UpdateImplicitTypeRef(\n-                                buildResolvedTypeRef {\n-                                    coneType = StandardTypes.Unit\n-                                }\n-                            )\n-                        )\n                     }\n                 }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9375#discussion_r4423732759"
+    },
+    "label": "POSITIVE",
+    "description": "A guarded setter return-type transformation retains unreachable logic and misleadingly suggests implicit setter return types can occur.",
+    "provenance": {
+        "workItemId": "pr-9375-3604c31fb34fb156",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

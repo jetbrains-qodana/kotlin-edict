@@ -1,0 +1,12 @@
+{
+    "id": "top-level-constant-lookup-ignores-facade",
+    "fileName": "TopLevelConstantLookupWithoutFacade.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 38,
+            "end": 38
+        }
+    ],
+    "contextPath": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/resolution/JavaExternalConstResolver.kt"
+}

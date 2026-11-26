@@ -1,0 +1,32 @@
+{
+    "id": "s-e060dfe2a5",
+    "idempotencyKey": "pr-9597-cba7a86724d00da7|0|POSITIVE|compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt|e1c7770a809a4c0c6e942b6ace44e76969723917|184:185",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt",
+        "revision": "e1c7770a809a4c0c6e942b6ace44e76969723917",
+        "expectedRanges": [
+            {
+                "start": 184,
+                "end": 185
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9597,
+        "title": "[BTA] Cover JsDtsGenerationOperation options and restructure tests",
+        "discussionMessages": [
+            "I think there's no need for such verbose commit message which just mostly rephrases what is done in the commit itself",
+            "It feels that we should document it. WDYT?",
+            "Agreed. Documented it in the KDoc of `JsDtsGenerationOperation.outputDirectory` (operation and builder) and in the `@param` of `JsPlatformToolchain.jsDtsGenerationOperationBuilder`, and dropped the comment from the test."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/JsDtsGenerationTest.kt\n@@ -181,8 +181,6 @@\n     fun missingOutputDirectoryIsCreated(strategyConfig: CompilerExecutionStrategyConfiguration) {\n         strategyConfig.first.assumeJsDtsGenerationIsSupported()\n \n-        // The API does not document whether the output directory must exist; BTA passes the path through\n-        // and the compiler creates it. Pinned here because non-Gradle consumers may pass a missing directory.\n         jsProject(strategyConfig) {\n             val module = module(\"js-ts-generation\")\n             module.compile()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9597#discussion_r4524242505"
+    },
+    "label": "POSITIVE",
+    "description": "Output-directory creation behavior was documented only in a compatibility-test comment instead of the public API.",
+    "provenance": {
+        "workItemId": "pr-9597-cba7a86724d00da7",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

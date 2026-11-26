@@ -1,0 +1,11 @@
+{
+    "id": "todo-without-issue-no-id-d0c4ef25e2",
+    "fileName": "TodoWithoutIssueNoId.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 4,
+            "end": 4
+        }
+    ]
+}

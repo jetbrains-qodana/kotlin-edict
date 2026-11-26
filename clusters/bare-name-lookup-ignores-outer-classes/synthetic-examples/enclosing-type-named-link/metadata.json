@@ -1,0 +1,11 @@
+{
+    "id": "enclosing-type-named-link",
+    "fileName": "EnclosingTypeNamedLink.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 10,
+            "end": 10
+        }
+    ]
+}

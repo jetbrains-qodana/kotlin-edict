@@ -1,0 +1,25 @@
+{
+    "id": "s-24d3b40e2a",
+    "idempotencyKey": "todo-missing-concrete-issue-reference|commit-f6d71bce08374730|1|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/testing/playwright/PlaywrightTestExecutor.kt|68fffe36d5c3b1693c12ea186f89d40a0c9c9104|117:117",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/testing/playwright/PlaywrightTestExecutor.kt",
+        "revision": "68fffe36d5c3b1693c12ea186f89d40a0c9c9104",
+        "expectedRanges": [
+            {
+                "start": 117,
+                "end": 117
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "f6d71bce0837473058cd57f93dc69e127ddbeb97",
+        "url": "https://github.com/JetBrains/kotlin/commit/f6d71bce0837473058cd57f93dc69e127ddbeb97"
+    },
+    "label": "POSITIVE",
+    "description": "A TODO about using the runner name as the root ID has no concrete issue reference.",
+    "provenance": {
+        "workItemId": "commit-f6d71bce08374730"
+    },
+    "syntheticExampleId": "todo-without-issue-runner-root-id"
+}

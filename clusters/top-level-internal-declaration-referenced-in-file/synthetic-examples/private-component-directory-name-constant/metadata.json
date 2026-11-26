@@ -1,0 +1,6 @@
+{
+    "id": "private-component-directory-name-constant",
+    "fileName": "PrivateComponentDirectoryNameConstant.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

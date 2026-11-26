@@ -1,0 +1,30 @@
+{
+    "id": "s-6d91bfc31a",
+    "idempotencyKey": "pr-9132-347b669c954648b6|1|NEGATIVE|js/js.translator/testData/incremental/invalidation/intrinsicConstEnumName/project.info|7f363a55e080563a75f162edcbe26fba97ed0d8e|6:6",
+    "fileRevision": {
+        "path": "js/js.translator/testData/incremental/invalidation/intrinsicConstEnumName/project.info",
+        "revision": "7f363a55e080563a75f162edcbe26fba97ed0d8e",
+        "expectedRanges": [
+            {
+                "start": 6,
+                "end": 6
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9132,
+        "title": "[Tests] Add test data for KT-80804",
+        "discussionMessages": [
+            "seems like, in both steps all files are dirty - maybe, test more complex combinations of dirty/clean files?"
+        ],
+        "diffPositiveToNegative": "--- a/js/js.translator/testData/incremental/invalidation/intrinsicConstEnumName/project.info\n+++ b/js/js.translator/testData/incremental/invalidation/intrinsicConstEnumName/project.info\n@@ -3,8 +3,8 @@\n STEP 0:\n     libs: lib1, lib2, main\n     dirty js modules: lib1, lib2, main\n-    dirty js files: lib1/l1, lib2/l2, main/m, main/m.export, main\n+    dirty js files: lib1/l1, lib1/stable, lib2/l2, lib2/stable, main/m, main/stable, main/m.export, main\n STEP 1:\n     libs: lib1, lib2, main\n     dirty js modules: lib1, lib2, main\n     dirty js files: lib1/l1, lib2/l2, main/m\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9132#discussion_r4329829136"
+    },
+    "label": "NEGATIVE",
+    "description": "The initial build includes stable files that are omitted from the step-one dirty list, creating a mixed dirty and clean scenario.",
+    "provenance": {
+        "workItemId": "pr-9132-347b669c954648b6",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

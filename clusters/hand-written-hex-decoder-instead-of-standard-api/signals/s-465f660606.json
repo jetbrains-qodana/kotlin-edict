@@ -1,0 +1,30 @@
+{
+    "id": "s-465f660606",
+    "idempotencyKey": "pr-9296-de0f6c06548d43c3|1|NEGATIVE|compiler/daemon/daemon-common/src/org/jetbrains/kotlin/daemon/common/DaemonConnectionAuth.kt|c9c734469de8c74c1905e554e4d92a5ed0a523aa|203:203",
+    "fileRevision": {
+        "path": "compiler/daemon/daemon-common/src/org/jetbrains/kotlin/daemon/common/DaemonConnectionAuth.kt",
+        "revision": "c9c734469de8c74c1905e554e4d92a5ed0a523aa",
+        "expectedRanges": [
+            {
+                "start": 203,
+                "end": 203
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9296,
+        "title": "[Daemon] Authenticate network connections",
+        "discussionMessages": [
+            "`hexToByteArray`?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/daemon/daemon-common/src/org/jetbrains/kotlin/daemon/common/DaemonConnectionAuth.kt\n+++ b/compiler/daemon/daemon-common/src/org/jetbrains/kotlin/daemon/common/DaemonConnectionAuth.kt\n@@ -195,7 +191,7 @@\n     val tempFile = Files.createTempFile(directory, runFile.name, \".tmp\")\n     try {\n         restrictAccessToOwner(tempFile)\n-        Files.write(tempFile, secret.toHex().toByteArray(Charsets.US_ASCII))\n+        Files.write(tempFile, secret.toHexString().toByteArray(Charsets.US_ASCII))\n         Files.move(tempFile, runFile.toPath(), StandardCopyOption.ATOMIC_MOVE)\n     } finally {\n         Files.deleteIfExists(tempFile)\n@@ -204,9 +200,11 @@\n \n fun readRunFileSecret(runFile: File): ByteArray? =\n     try {\n-        runFile.readText(Charsets.US_ASCII).trim().fromHex()?.takeIf { it.size == DAEMON_AUTH_SECRET_SIZE }\n+        runFile.readText(Charsets.US_ASCII).trim().hexToByteArray().takeIf { it.size == DAEMON_AUTH_SECRET_SIZE }\n     } catch (_: IOException) {\n         null\n+    } catch (_: IllegalArgumentException) {\n+        null\n     }\n \n private fun restrictAccessToOwner(path: Path) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9296#discussion_r4385537722"
+    },
+    "label": "NEGATIVE",
+    "description": "Run-file secret decoding uses hexToByteArray and handles malformed input exceptions.",
+    "provenance": {
+        "workItemId": "pr-9296-de0f6c06548d43c3",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

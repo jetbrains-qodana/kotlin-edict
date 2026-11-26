@@ -1,0 +1,30 @@
+{
+    "id": "s-4e2b91c021",
+    "idempotencyKey": "pr-7989-3464adcb7575222e|0|POSITIVE|libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt|dcb1bffcf37a3c31cbb1c7a950a1587b9c199889|77:77",
+    "fileRevision": {
+        "path": "libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt",
+        "revision": "dcb1bffcf37a3c31cbb1c7a950a1587b9c199889",
+        "expectedRanges": [
+            {
+                "start": 77,
+                "end": 77
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 7989,
+        "title": "[Klib] Deprecate reading `KlibModuleMetadata.name`",
+        "discussionMessages": [
+            "```\r\n\"The module name is going to be dropped in MV=2.6.0 (see https://youtrack.jetbrains.com/issue/KT-87197). \" +\r\n                \"Use the `unique_name` property from the KLIB manifest instead.\",\r\n```"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt\n+++ b/libraries/kotlinx-metadata/klib/src/kotlinx/metadata/klib/KlibModuleMetadata.kt\n@@ -74,7 +75,7 @@\n  */\n class KlibModuleMetadata(\n     @Deprecated(\n-        \"The module name is going to be dropped from KLIB metadata (KT-87197). \" +\n+        \"The module name is going to be dropped in MV=2.6.0 (see https://youtrack.jetbrains.com/issue/KT-87197). \" +\n                 \"Use the `unique_name` property from the KLIB manifest instead.\",\n         level = DeprecationLevel.WARNING,\n     )\n@@ -87,7 +88,7 @@\n      * Serialized representation of module metadata.\n      */\n     class SerializedKlibMetadata(\n-        val header: ByteArray,\n+        val header: ByteArray?,\n         val fragments: List<List<ByteArray>>,\n         val fragmentNames: List<String>,\n         val metadataVersion: KlibMetadataVersion,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/7989#discussion_r4388260689"
+    },
+    "label": "POSITIVE",
+    "description": "The deprecation message omits the metadata version when the module name will be dropped and provides only a bare issue key.",
+    "provenance": {
+        "workItemId": "pr-7989-3464adcb7575222e",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

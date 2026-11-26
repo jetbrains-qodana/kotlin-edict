@@ -1,0 +1,116 @@
+{
+    "inspectionHash": "d22fe8954c42e06685ade21c02305abd7feb2ee5fabf2b0ba412ac06be5fd151",
+    "exampleSetDigest": "e2046c5a0f8addc592807601d6bf15343fef03f7c0fef181be7d755dc9fef5a7",
+    "examples": {
+        "callback-receiver-is-not-class-context": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "class-context-formatting-is-not-lookup": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "context-label-construction-is-not-lookup": {
+            "label": "NEGATIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "enclosing-type-named-link": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "expression-bodied-immediate-lookup": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "generic-enclosing-class-link": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "immediate-containing-class-only": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "interface-typed-enclosing-link": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "map-index-immediate-lookup": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "nested-key-normalization-immediate-lookup": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "non-null-context-immediate-lookup": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "optional-context-name-normalization": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "qualified-class-context-type": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "self-typed-superclass-is-not-enclosing-class": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "transitive-enclosing-interface-link": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "walks-containing-and-outer-classes": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "aeb07db9a61d5bbe29b220a78be9c2894d3b6c1f",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/kwPym/reports/6KXOLw"
+    },
+    "inspectionName": "Simple-name lookup stops at the immediate class",
+    "inspectionDescription": "<html>\n<body>\nReports simple-name lookup functions that query only their immediate class context even though\nthat context exposes a lexical enclosing-class link. Lexical lookup should continue through\nenclosing classes when the immediate class does not contain the requested member.\n</body>\n</html>",
+    "tp": 9,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.9,
+    "recall": 0.9,
+    "f1": 0.9
+}

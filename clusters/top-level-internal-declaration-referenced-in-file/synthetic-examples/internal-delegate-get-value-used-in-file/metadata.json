@@ -1,0 +1,11 @@
+{
+    "id": "internal-delegate-get-value-used-in-file",
+    "fileName": "InternalDelegateGetValueUsedInFile.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

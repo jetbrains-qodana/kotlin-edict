@@ -1,0 +1,31 @@
+{
+    "id": "s-5523033255",
+    "idempotencyKey": "pr-9641-9b89d77172ba5cb7|0|POSITIVE|plugins/scripting/scripting-tests/testData/cli/arguments/scriptAsRegularSourceFile.out|cb04dee2d6929b39079dae37f1068e2d9ab47d90|1:1",
+    "fileRevision": {
+        "path": "plugins/scripting/scripting-tests/testData/cli/arguments/scriptAsRegularSourceFile.out",
+        "revision": "cb04dee2d6929b39079dae37f1068e2d9ab47d90",
+        "expectedRanges": [
+            {
+                "start": 1,
+                "end": 1
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9641,
+        "title": "demiurg906/k1-dependencies-removal-3-scripting",
+        "discussionMessages": [
+            "This should remain an error. You should probably rebase it on top of https://github.com/JetBrains/kotlin/pull/8359",
+            "Rebase fixed the issue."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/scripting/scripting-tests/testData/cli/arguments/scriptAsRegularSourceFile.out\n+++ b/plugins/scripting/scripting-tests/testData/cli/arguments/scriptAsRegularSourceFile.out\n@@ -1,1 +1,2 @@\n-OK\n+error: no source files\n+COMPILATION_ERROR\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9641#discussion_r4516037940"
+    },
+    "label": "POSITIVE",
+    "description": "The test expectation incorrectly treats compiling a script as a regular source file as successful.",
+    "provenance": {
+        "workItemId": "pr-9641-9b89d77172ba5cb7",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

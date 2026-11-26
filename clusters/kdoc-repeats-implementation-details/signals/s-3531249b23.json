@@ -1,0 +1,32 @@
+{
+    "id": "s-3531249b23",
+    "idempotencyKey": "pr-8297-f1b767a7d7c3d9f6|0|POSITIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/ArgumentParseDiagnostic.kt|8fcbf2e2b16ad0294e4c134b1678ff35ff249559|98:100",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/ArgumentParseDiagnostic.kt",
+        "revision": "8fcbf2e2b16ad0294e4c134b1678ff35ff249559",
+        "expectedRanges": [
+            {
+                "start": 98,
+                "end": 100
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8297,
+        "title": "[CLI] Report argument parsing problems as CLI diagnostics",
+        "discussionMessages": [
+            "The only useful part of this comment is that the flag is left for compatibility. Please shorten it.",
+            "Fixed in https://github.com/JetBrains/kotlin/pull/8297/changes/c26ae07fc94c2e357e401e90c07bd3ce12f06d8a"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/ArgumentParseDiagnostic.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/ArgumentParseDiagnostic.kt\n@@ -83,9 +92,6 @@\n     class ArgumentWithDeprecatedName(val deprecatedName: String, val newName: String) :\n         ArgumentParseDiagnostic()\n \n-    class ArgfileError(val message: String) :\n-        ArgumentParseDiagnostic()\n-\n     class InternalArgumentError(val message: String) :\n         ArgumentParseDiagnostic()\n \n@@ -95,9 +101,7 @@\n \n private sealed class CliDiagnosticReporterWrapper<T> {\n     /**\n-     * The [fatal] flag selects which diagnostics to report: `true` reports only the fatal ones, `false` only the non-fatal ones.\n-     *\n-     * The flag could be dropped entirely (reporting all diagnostics whenever a fatal error is encountered),\n+     * The flag [fatal] could be dropped entirely (reporting all diagnostics whenever a fatal error is encountered),\n      * but the old behavior is preserved for backward compatibility.\n      */\n     fun reportDiagnostics(arguments: CommonToolArguments, fatal: Boolean) : T {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8297#discussion_r4072715264"
+    },
+    "label": "POSITIVE",
+    "description": "The fatal-filter documentation redundantly described both flag values instead of preserving only the compatibility rationale.",
+    "provenance": {
+        "workItemId": "pr-8297-f1b767a7d7c3d9f6",
+        "analysisBatchId": "9c346bb514d39617c36909f0"
+    },
+    "syntheticExampleId": "verbose-fatal-diagnostic-filter-kdoc"
+}

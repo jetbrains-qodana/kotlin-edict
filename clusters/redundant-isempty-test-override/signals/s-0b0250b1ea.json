@@ -1,0 +1,33 @@
+{
+    "id": "s-0b0250b1ea",
+    "idempotencyKey": "pr-8945-58f801ae68f13b4c|0|POSITIVE|compiler/testData/ir/irText/fakeOverrides/charsequence/javaCharSequenceOverride.kt|322ec84b4a70634c38ad985e78cd3a50e142f0ad|89:91",
+    "fileRevision": {
+        "path": "compiler/testData/ir/irText/fakeOverrides/charsequence/javaCharSequenceOverride.kt",
+        "revision": "322ec84b4a70634c38ad985e78cd3a50e142f0ad",
+        "expectedRanges": [
+            {
+                "start": 89,
+                "end": 91
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8945,
+        "title": "Update all remaining tests that were running on JDK < 17",
+        "discussionMessages": [
+            "/final",
+            "Nit: honestly I'd prefer `return false` as the default implementation of this function among all FIR2IR tests.",
+            "(in case it's needed at all. See https://github.com/JetBrains/kotlin/pull/8945#discussion_r4269218539)",
+            "Done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/ir/irText/fakeOverrides/charsequence/javaCharSequenceOverride.kt\n+++ b/compiler/testData/ir/irText/fakeOverrides/charsequence/javaCharSequenceOverride.kt\n@@ -86,9 +86,6 @@\n     override operator fun get(index: Number): Char {\n         return 'a'\n     }\n-    override fun isEmpty(): Boolean {\n-        return null!!\n-    }\n }\n \n class G : Java1(), KotlinInterface {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8945#discussion_r4269460050"
+    },
+    "label": "POSITIVE",
+    "description": "The class redundantly overrides isEmpty even though its inherited CharSequence default is sufficient.",
+    "provenance": {
+        "workItemId": "pr-8945-58f801ae68f13b4c",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

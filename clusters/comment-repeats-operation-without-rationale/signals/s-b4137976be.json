@@ -1,0 +1,32 @@
+{
+    "id": "s-b4137976be",
+    "idempotencyKey": "pr-9733-e97165e17120a74d|0|POSITIVE|compiler/ir/backend.jvm/lower/src/org/jetbrains/kotlin/backend/jvm/lower/GenerateMultifileFacades.kt|6ca58a55f181633add583305ffdc291bb3082eb0|55:55",
+    "fileRevision": {
+        "path": "compiler/ir/backend.jvm/lower/src/org/jetbrains/kotlin/backend/jvm/lower/GenerateMultifileFacades.kt",
+        "revision": "6ca58a55f181633add583305ffdc291bb3082eb0",
+        "expectedRanges": [
+            {
+                "start": 55,
+                "end": 55
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9733,
+        "title": "[JVM] Skip GenerateMultifileFacades when there are no multifile parts.",
+        "discussionMessages": [
+            "/final",
+            "TBH this comment is obvious and can be omitted.",
+            "Done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.jvm/lower/src/org/jetbrains/kotlin/backend/jvm/lower/GenerateMultifileFacades.kt\n+++ b/compiler/ir/backend.jvm/lower/src/org/jetbrains/kotlin/backend/jvm/lower/GenerateMultifileFacades.kt\n@@ -52,7 +52,6 @@\n  */\n internal class GenerateMultifileFacades(private val context: JvmBackendContext) : ModuleLoweringPass {\n     override fun lower(irModule: IrModuleFragment) {\n-        // Avoid two full-module IR traversals when there are no multifile facades to generate.\n         if (context.multifileFacadesToAdd.isEmpty()) return\n \n         val functionDelegates = mutableMapOf<IrSimpleFunction, IrSimpleFunction>()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9733#discussion_r4531461053"
+    },
+    "label": "POSITIVE",
+    "description": "A redundant comment restates that the following empty-facade guard avoids unnecessary traversals.",
+    "provenance": {
+        "workItemId": "pr-9733-e97165e17120a74d",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

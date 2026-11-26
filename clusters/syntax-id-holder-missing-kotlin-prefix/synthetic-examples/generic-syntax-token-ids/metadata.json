@@ -1,0 +1,11 @@
+{
+    "id": "generic-syntax-token-ids",
+    "fileName": "GenericSyntaxTokenIds.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ]
+}

@@ -1,0 +1,37 @@
+{
+    "id": "s-23c6da5699",
+    "idempotencyKey": "pr-8945-8752df9a4727e63b|0|POSITIVE|analysis/analysis-test-framework/testFixtures/org/jetbrains/kotlin/analysis/test/framework/projectStructure/KaLibraryModuleImpl.kt|b453dd636ddaa217dd71164dcf8e61a11d51302e|45:46,53:53",
+    "fileRevision": {
+        "path": "analysis/analysis-test-framework/testFixtures/org/jetbrains/kotlin/analysis/test/framework/projectStructure/KaLibraryModuleImpl.kt",
+        "revision": "b453dd636ddaa217dd71164dcf8e61a11d51302e",
+        "expectedRanges": [
+            {
+                "start": 45,
+                "end": 46
+            },
+            {
+                "start": 53,
+                "end": 53
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8945,
+        "title": "Update all remaining tests that were running on JDK < 17",
+        "discussionMessages": [
+            "@marcopennekamp please take a look at this change. Maybe it's relevant to production as well",
+            "It shouldn't be relevant to production since it's part of the AA test framework. Standalone has its own implementations.\n\nThat said, it's slightly strange to define equals only for SDK modules. Can we turn this into a general equals implementation over the same fields?",
+            "IDK.. let's try :)",
+            "Apparently, yes, we can"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-test-framework/testFixtures/org/jetbrains/kotlin/analysis/test/framework/projectStructure/KaLibraryModuleImpl.kt\n+++ b/analysis/analysis-test-framework/testFixtures/org/jetbrains/kotlin/analysis/test/framework/projectStructure/KaLibraryModuleImpl.kt\n@@ -42,20 +42,19 @@\n         if (this === other) return true\n         if (other !is KaLibraryModuleImpl) return false\n \n-        return (isSdk && other.isSdk) &&\n-                libraryName == other.libraryName &&\n+        return libraryName == other.libraryName &&\n                 targetPlatform == other.targetPlatform &&\n                 project == other.project &&\n-                binaryRoots == other.binaryRoots\n+                binaryRoots == other.binaryRoots &&\n+                isSdk == other.isSdk\n     }\n \n     override fun hashCode(): Int {\n-        if (!isSdk) return System.identityHashCode(this)\n-\n         var result = libraryName.hashCode()\n         result = 31 * result + targetPlatform.hashCode()\n         result = 31 * result + project.hashCode()\n         result = 31 * result + binaryRoots.hashCode()\n+        result = 31 * result + isSdk.hashCode()\n         return result\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8945#discussion_r4269350117"
+    },
+    "label": "POSITIVE",
+    "description": "Equality is restricted to SDK modules, while non-SDK modules use identity hashing instead of the same structural fields.",
+    "provenance": {
+        "workItemId": "pr-8945-8752df9a4727e63b",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

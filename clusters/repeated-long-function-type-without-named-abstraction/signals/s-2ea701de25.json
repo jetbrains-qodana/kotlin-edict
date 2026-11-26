@@ -1,0 +1,40 @@
+{
+    "id": "s-2ea701de25",
+    "idempotencyKey": "pr-9073-a4a87496eb816205|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|eebee55a7889eb2ec333877ac8a638f5fce8c88d|40:40,45:45,55:55",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "eebee55a7889eb2ec333877ac8a638f5fce8c88d",
+        "expectedRanges": [
+            {
+                "start": 40,
+                "end": 40
+            },
+            {
+                "start": 45,
+                "end": 45
+            },
+            {
+                "start": 55,
+                "end": 55
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "IMO, long nullable function type require an fun interface or a type alias.",
+            "Also, since it has only a single non-test impl, we might call the function straight without the callback.\nOr at least, I'd refer to it in a kdoc, because the first thing I want to do when reviewing is going to implementation.",
+            "Added fun interface and called the function directly."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -37,5 +133,6 @@\n     private val tree: LightSyntaxTree,\n     private val resolutionContext: JavaResolutionContext,\n     private val containingClass: JavaClassOverAst?,\n-    private val resolveExternalReference: ((classQualifier: String?, qualifierClassId: ClassId?, fieldName: String) -> Any?)?,\n+    private val customExternalConstantResolver: ExternalConstantResolver?,\n ) {\n+    /**\n@@ -42,5 +153,5 @@\n     /** Evaluator for an expression written inside [containingClass], i.e. a field initializer. */\n     constructor(\n         containingClass: JavaClassOverAst,\n-        resolveExternalReference: ((classQualifier: String?, qualifierClassId: ClassId?, fieldName: String) -> Any?)? = null,\n-    ) : this(containingClass.tree, containingClass.resolutionContext, containingClass, resolveExternalReference)\n+        customExternalConstantResolver: ExternalConstantResolver? = null,\n+    ) : this(containingClass.tree, containingClass.resolutionContext, containingClass, customExternalConstantResolver)\n@@ -52,5 +163,5 @@\n     constructor(\n         tree: LightSyntaxTree,\n         resolutionContext: JavaResolutionContext,\n-        resolveExternalReference: ((classQualifier: String?, qualifierClassId: ClassId?, fieldName: String) -> Any?)? = null,\n-    ) : this(tree, resolutionContext, resolutionContext.scopeContext.containingClass as? JavaClassOverAst, resolveExternalReference)\n+        customExternalConstantResolver: ExternalConstantResolver? = null,\n+    ) : this(tree, resolutionContext, resolutionContext.scopeContext.containingClass as? JavaClassOverAst, customExternalConstantResolver)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4350479328"
+    },
+    "label": "POSITIVE",
+    "description": "The external constant resolver was exposed as a repeated long nullable function type in the evaluator field and constructors.",
+    "provenance": {
+        "workItemId": "pr-9073-a4a87496eb816205",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "configuration-subtype-direct-attribute",
+    "fileName": "ConfigurationSubtypeDirectAttribute.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 20,
+            "end": 20
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "id": "earlier-parameter-runtime-evaluation-omitted",
+    "fileName": "BuilderDefaultEarlierParameter.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 8,
+            "end": 8
+        }
+    ]
+}

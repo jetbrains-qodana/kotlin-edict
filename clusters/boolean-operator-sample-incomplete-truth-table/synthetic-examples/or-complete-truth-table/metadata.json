@@ -1,0 +1,7 @@
+{
+    "id": "or-complete-truth-table",
+    "fileName": "BooleanOrCompleteTruthTable.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "libraries/stdlib/samples/test/samples/misc/BooleanSamples.kt"
+}

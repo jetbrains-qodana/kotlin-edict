@@ -1,0 +1,32 @@
+{
+    "id": "s-cbeccc5fdd",
+    "idempotencyKey": "pr-8818-4f9f9a72c59a3c7b|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt|838379cad149deb5bf350249405d1264311ed317|31:31",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt",
+        "revision": "838379cad149deb5bf350249405d1264311ed317",
+        "expectedRanges": [
+            {
+                "start": 31,
+                "end": 31
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "Let's avoid 'PackageJson' terminology. suggestion: `SetupNpmDependencyReportSideEffect` instead.",
+            "Other renames:\n\n- `KotlinSharedPackageJsonTask` -> `KotlinNpmDependencyReportTask`\n- task `jsSharedPackageJson` -> `kotlinJsNpmDependenciesReport`\n- `npmSharedPackageJsonFilesForRoot` -> `kotlinNpmDependenciesReportJs`\n- `npmSharedPackageJsonForDependents` -> `kotlinNpmRuntimeDependenciesJs`\n- `npmSharedPackageJsonFromDependenciesResolver` -> `<compilation>NpmRuntimeDependenciesResolver`\n- `CompilationPackageJsonInputs` -> `CompilationNpmDependencies`\n- `SetupSharedPackageJsonSideEffect` -> `SetupNpmDependencyReportSideEffect`\n\n\n`PackageJsonDependencies` can stay, since it does parse `package.json`.",
+            "Renamed all as listed."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt\n@@ -10,6 +12,7 @@\n import org.jetbrains.kotlin.gradle.npm.DefaultKotlinNpmDependency\n import org.jetbrains.kotlin.gradle.npm.KotlinNpmDependency\n import org.jetbrains.kotlin.gradle.npm.npmDependenciesCollector\n+import org.jetbrains.kotlin.gradle.plugin.mpp.disambiguateName\n import org.jetbrains.kotlin.gradle.plugin.mpp.isMain\n import org.jetbrains.kotlin.gradle.targets.KotlinTargetSideEffect\n import org.jetbrains.kotlin.gradle.targets.js.KotlinWasmTargetType\n@@ -17,18 +20,17 @@\n import org.jetbrains.kotlin.gradle.targets.js.ir.KotlinJsIrCompilation\n import org.jetbrains.kotlin.gradle.targets.js.ir.KotlinJsIrTarget\n import org.jetbrains.kotlin.gradle.targets.js.nodejs.JsPlatformDisambiguator\n-import org.jetbrains.kotlin.gradle.targets.js.npm.NpmProject\n+import org.jetbrains.kotlin.gradle.targets.js.npm.NpmDependencyDeprecated\n import org.jetbrains.kotlin.gradle.targets.js.npm.RequiresNpmDependenciesTask\n-import org.jetbrains.kotlin.gradle.targets.js.npm.npmProject\n+import org.jetbrains.kotlin.gradle.targets.js.npm.toKotlinNpmDependency\n import org.jetbrains.kotlin.gradle.targets.js.testing.KotlinJsTest\n import org.jetbrains.kotlin.gradle.targets.js.webTargetVariant\n import org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmPlatformDisambiguator\n import org.jetbrains.kotlin.gradle.targets.web.HasPlatformDisambiguator\n-import org.jetbrains.kotlin.gradle.targets.web.npm.shared.KotlinSharedPackageJsonTask.Companion.sharedPackageJsonTaskName\n-import org.jetbrains.kotlin.gradle.tasks.locateOrRegisterTask\n+import org.jetbrains.kotlin.gradle.tasks.registerTask\n import org.jetbrains.kotlin.gradle.utils.withType\n \n-internal val SetupSharedPackageJsonSideEffect = KotlinTargetSideEffect { target ->\n+internal val SetupNpmDependencyReportSideEffect = KotlinTargetSideEffect { target ->\n     if (target !is KotlinJsIrTarget) return@KotlinTargetSideEffect\n     if (target.wasmTargetType == KotlinWasmTargetType.WASI) return@KotlinTargetSideEffect\n \n@@ -39,15 +41,8 @@\n     )\n     val platformDirectoryName = platform.platformDisambiguator ?: JsPlatformDisambiguator.jsPlatform\n \n-    val sharedPackageJsonTask = project.locateOrRegisterTask<KotlinSharedPackageJsonTask>(platform.sharedPackageJsonTaskName) { task ->\n-        task.description = \"Collects the npm dependencies of the '$platformDirectoryName' compilations into one package.json per compilation.\"\n-        task.outputDirectory.set(project.layout.buildDirectory.dir(\"kotlin-npm/$platformDirectoryName/shared-package-json\"))\n-    }\n-\n-    val packageJsonForDependents = project.maybeCreatePackageJsonForDependents(target, platform)\n-    val packageJsonsForRoot = project.maybeCreatePackageJsonsForRoot(platform)\n+    project.registerOncePackageJsonToNpmDependencyReportTransform(target, platform)\n+    val npmDependenciesReport = project.maybeCreateNpmDependenciesReport(platform)\n \n     target.compilations.all { compilation ->\n-        val packageJsonsFromDependencies = project.createPackageJsonsFromDependenciesResolver(compilation)\n-        sharedPackageJsonTask.configure { task ->\n-            task.compilations.add(project.compilationPackageJsonInputs(compilation, packageJsonsFromDependencies, platform))\n+        val npmRuntimeDependenciesResolver = project.createNpmRuntimeDependenciesResolver(compilation)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4401707294"
+    },
+    "label": "POSITIVE",
+    "description": "The target side effect is named for shared package-json setup even though it produces npm dependency reports.",
+    "provenance": {
+        "workItemId": "pr-8818-4f9f9a72c59a3c7b",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

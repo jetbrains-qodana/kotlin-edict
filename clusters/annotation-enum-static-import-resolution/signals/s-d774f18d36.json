@@ -1,0 +1,32 @@
+{
+    "id": "s-d774f18d36",
+    "idempotencyKey": "pr-9073-d3c47554a1c33eca|1|NEGATIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034|313:313",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "35ad73ad1f6a1f1c4ec310ad3e4f08c5f2c38034",
+        "expectedRanges": [
+            {
+                "start": 313,
+                "end": 313
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "Is it correct that for the case of imported class we look for it in a current scope here.\nI mean like if the import was `foo.bar.CONST` we might look for nested `foo.bar` as a nested in this class.",
+            "Sort of, but it is rejected in `findClassInCurrentScope`. The code was definitely misleading. Fixed. Also added missing `findSameFileClass` case."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -192,37 +303,14 @@\n         return JavaLiteralParser.coerceToPrimitive(value, primitive)\n     }\n \n-    private fun evaluateReferenceExpression(node: LightNode): Any? {\n-        val refText = tree.getText(node).toString()\n+    private fun evaluateReferenceExpression(node: LightNode): Any? =\n+        (resolveReference(node) as? MemberResolutionResult.Constant)?.value\n \n-        val lastDot = refText.lastIndexOf('.')\n-\n-        val className: String\n-        val fieldName: String\n-        val classId: ClassId?\n-        if (lastDot < 0) {\n-            val localValue = containingClass?.let { resolveFieldValue(it, refText) }\n-            if (localValue != null) return localValue\n-\n-            val staticImportFqn = with(resolutionContext) { getStaticImport(refText) }?.asString()\n-            val importDot = staticImportFqn?.lastIndexOf('.') ?: -1\n-            if (staticImportFqn == null || importDot < 0) {\n-                return resolveExternalReference?.invoke(null, null, refText)\n-            }\n-            className = staticImportFqn.substring(0, importDot)\n-            fieldName = staticImportFqn.substring(importDot + 1)\n-            // The class of a single-static import is a canonical name (JLS 7.5.3), not looked up in the file's scope.\n-            classId = with(resolutionContext) { resolveImportedClassName(FqName(className)) }\n-        } else {\n-            className = refText.substring(0, lastDot)\n-            fieldName = refText.substring(lastDot + 1)\n-            classId = null\n-        }\n-\n-        val targetClass = findLocalClass(className)\n-        if (targetClass != null) {\n-            return resolveFieldValue(targetClass, fieldName)\n-        }\n+    /** Resolves a reference expression node to the static member it denotes. */\n+    internal fun resolveReference(node: LightNode): MemberResolutionResult {\n+        val nameParts = tree.referenceNameParts(node) ?: return MemberResolutionResult.Unresolved()\n+        if (nameParts.size == 1) return resolveSimpleName(nameParts.single())\n+        val reference = resolveQualifiedMemberReference(nameParts, resolutionContext)\n \n         // Resolve the class qualifier as a type name (via the unit's imports + same-package + java.lang\n         // probes, JLS 6.5.5) before passing it to the cross-language callback. Without this,\n@@ -231,6 +319,17 @@\n         // top-level class — neither of which exists. A qualified name like `p.X.Y` is classified left\n         // to right (JLS 6.5.4.2): it is the nested class `p.X.Y` if `p.X` is a class, never a class `Y`\n         // of a package `p.X`, which splitting the string at its last dot would suggest.\n-        val resolvedClassId = classId ?: with(resolutionContext) { resolve(className) }\n+        val resolvedClassId = reference.qualifierClassId\n+        if (resolvedClassId != null) {\n+            val javaClass = classifierAdapterFor(resolvedClassId, c = resolutionContext)\n+            if (javaClass != null) {\n+                return findMember(javaClass, reference.memberName, mutableSetOf())\n+                    ?: MemberResolutionResult.Unresolved(reference)\n+            }\n+        }\n+        // No class adapter. If `resolvedClassId` is null, the qualifier is not a class java-direct\n+        // resolves (a JVM facade, or a class FIR serves as a builtin). Otherwise the session has no\n+        // symbol provider, which happens only in unit tests with the custom resolver hook.\n+        resolveExternalReference(reference.qualifier, resolvedClassId, reference.memberName)?.let { return it }\n \n-        return resolveExternalReference?.invoke(className, resolvedClassId, fieldName)\n+        // A Kotlin file facade is a JVM class, but it does not have a class symbol of its own.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4350958780"
+    },
+    "label": "NEGATIVE",
+    "description": "Qualified member lookup resolves the qualifier as a type and obtains its class adapter before member search.",
+    "provenance": {
+        "workItemId": "pr-9073-d3c47554a1c33eca",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    },
+    "syntheticExampleId": "qualified-member-type-before-search"
+}

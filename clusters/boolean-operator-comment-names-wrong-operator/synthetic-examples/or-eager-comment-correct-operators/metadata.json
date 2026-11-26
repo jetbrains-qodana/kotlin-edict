@@ -1,0 +1,7 @@
+{
+    "id": "or-eager-comment-correct-operators",
+    "fileName": "BooleanOperatorComment.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "libraries/stdlib/samples/test/samples/misc/BooleanSamples.kt"
+}

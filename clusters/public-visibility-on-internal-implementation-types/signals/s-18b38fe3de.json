@@ -1,0 +1,25 @@
+{
+    "id": "s-18b38fe3de",
+    "idempotencyKey": "github:JetBrains/kotlin|public-visibility-on-internal-implementation-types|commit-8e9792a37346b2e|8|POSITIVE|compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/stubs/impl/KotlinContractEffectType.kt|e168babbe1e3b98a3c93320a426d8e18cd09421e|130:130",
+    "fileRevision": {
+        "path": "compiler/psi/psi-impl/src/org/jetbrains/kotlin/psi/stubs/impl/KotlinContractEffectType.kt",
+        "revision": "e168babbe1e3b98a3c93320a426d8e18cd09421e",
+        "expectedRanges": [
+            {
+                "start": 130,
+                "end": 130
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "8e9792a37346b2e18fe2eeb09904976048e2d3c0",
+        "url": "https://github.com/JetBrains/kotlin/commit/8e9792a37346b2e18fe2eeb09904976048e2d3c0"
+    },
+    "label": "POSITIVE",
+    "description": "KotlinContractSerializationVisitor is publicly visible despite being used only by PSI stub serialization.",
+    "provenance": {
+        "workItemId": "commit-8e9792a37346b2e"
+    },
+    "syntheticExampleId": "public-contract-serialization-visitor"
+}

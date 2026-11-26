@@ -1,0 +1,30 @@
+{
+    "id": "s-4d3be8c263",
+    "idempotencyKey": "pr-9023-348b2cda423e3a3e|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/trackers/IcEvent.kt|e5078df86a7a21854c0c9dd1dd672daf9ea20624|26:31",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/trackers/IcEvent.kt",
+        "revision": "e5078df86a7a21854c0c9dd1dd672daf9ea20624",
+        "expectedRanges": [
+            {
+                "start": 26,
+                "end": 31
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9023,
+        "title": "Typed Incremental Compilation Events Reporting",
+        "discussionMessages": [
+            "add Kdoc"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/trackers/IcEvent.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/trackers/IcEvent.kt\n@@ -7,17 +7,41 @@\n \n import org.jetbrains.kotlin.buildtools.api.ExperimentalBuildToolsApi\n \n+/**\n+ * Carries data about compiler decisions that happen during the Incremental Compilation (IC) process.\n+ * Serves as a transport method between BTA-impl and its caller.\n+ *\n+ * Currently only used to report incremental compilation attempts running through `IncrementalCompilerRunner`.\n+ *\n+ * Each event captures the following common properties:\n+ * - [type]: String representing type of the event (which determines what data it carries).\n+ * - [timestamp]: Timestamp indicating when the event was recorded.\n+ * - [iteration]: Sequence number of the compilation iteration during which the event occurred (counted from 0).\n+ */\n @ExperimentalBuildToolsApi\n public interface IcEvent {\n     public val type: String\n     public val timestamp: Long\n     public val iteration: Int\n \n+    /**\n+     * Used to indicate a start of a compilation round.\n+     *\n+     * - [isIncremental]: Boolean indicating whether the given compilation is incremental.\n+     * - [reason]: String representing the reason for why the given compilation is not incremental.\n+     */\n     public interface CompilationStarted : IcEvent {\n         public val isIncremental: Boolean\n         public val reason: String?\n     }\n \n+    /**\n+     * Emitted at the end of each compilation round.\n+     *\n+     * - [reasons]: Map from each file compiled in the given compilation round to a list\n+     *              of human-readable reasons for why it was recompiled.\n+     * - [exitCode]: String representation of the `ExitCode` emitted at the end of the given compilation round.\n+     */\n     public interface CompileIteration : IcEvent {\n         public val reasons: Map<String, List<FileCompilationReason>>\n         public val exitCode: String\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9023#discussion_r4376635593"
+    },
+    "label": "NEGATIVE",
+    "description": "Documents when compilation-started events are emitted and what their fields mean.",
+    "provenance": {
+        "workItemId": "pr-9023-348b2cda423e3a3e",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

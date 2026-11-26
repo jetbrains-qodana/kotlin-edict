@@ -1,0 +1,11 @@
+{
+    "id": "io-subclass-generic-diagnostic-with-path",
+    "fileName": "IoSubclassGenericDiagnosticWithPath.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 12,
+            "end": 12
+        }
+    ]
+}

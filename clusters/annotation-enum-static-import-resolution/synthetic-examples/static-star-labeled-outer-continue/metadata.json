@@ -1,0 +1,11 @@
+{
+    "id": "static-star-labeled-outer-continue",
+    "fileName": "StaticStarLabeledOuterContinue.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 25,
+            "end": 25
+        }
+    ]
+}

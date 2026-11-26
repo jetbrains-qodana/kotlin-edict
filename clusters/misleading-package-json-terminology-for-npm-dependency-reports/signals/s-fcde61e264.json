@@ -1,0 +1,32 @@
+{
+    "id": "s-fcde61e264",
+    "idempotencyKey": "pr-8818-4f9f9a72c59a3c7b|11|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt|1745daf54ea86c283dc94111570e276fc775a306|48:48",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt",
+        "revision": "1745daf54ea86c283dc94111570e276fc775a306",
+        "expectedRanges": [
+            {
+                "start": 48,
+                "end": 48
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "Let's avoid 'PackageJson' terminology. suggestion: `SetupNpmDependencyReportSideEffect` instead.",
+            "Other renames:\n\n- `KotlinSharedPackageJsonTask` -> `KotlinNpmDependencyReportTask`\n- task `jsSharedPackageJson` -> `kotlinJsNpmDependenciesReport`\n- `npmSharedPackageJsonFilesForRoot` -> `kotlinNpmDependenciesReportJs`\n- `npmSharedPackageJsonForDependents` -> `kotlinNpmRuntimeDependenciesJs`\n- `npmSharedPackageJsonFromDependenciesResolver` -> `<compilation>NpmRuntimeDependenciesResolver`\n- `CompilationPackageJsonInputs` -> `CompilationNpmDependencies`\n- `SetupSharedPackageJsonSideEffect` -> `SetupNpmDependencyReportSideEffect`\n\n\n`PackageJsonDependencies` can stay, since it does parse `package.json`.",
+            "Renamed all as listed."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt\n@@ -24,11 +27,10 @@\n import org.jetbrains.kotlin.gradle.targets.js.webTargetVariant\n import org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmPlatformDisambiguator\n import org.jetbrains.kotlin.gradle.targets.web.HasPlatformDisambiguator\n-import org.jetbrains.kotlin.gradle.targets.web.npm.shared.KotlinSharedPackageJsonTask.Companion.sharedPackageJsonTaskName\n-import org.jetbrains.kotlin.gradle.tasks.locateOrRegisterTask\n+import org.jetbrains.kotlin.gradle.tasks.registerTask\n import org.jetbrains.kotlin.gradle.utils.withType\n \n-internal val SetupSharedPackageJsonSideEffect = KotlinTargetSideEffect { target ->\n+internal val SetupNpmDependencyReportSideEffect = KotlinTargetSideEffect { target ->\n     if (target !is KotlinJsIrTarget) return@KotlinTargetSideEffect\n     if (target.wasmTargetType == KotlinWasmTargetType.WASI) return@KotlinTargetSideEffect\n \n@@ -39,28 +41,31 @@\n     )\n     val platformDirectoryName = platform.platformDisambiguator ?: JsPlatformDisambiguator.jsPlatform\n \n-    val sharedPackageJsonTask = project.locateOrRegisterTask<KotlinSharedPackageJsonTask>(platform.sharedPackageJsonTaskName) { task ->\n-        task.description = \"Collects the npm dependencies of the '$platformDirectoryName' compilations into one package.json per compilation.\"\n-        task.outputDirectory.set(project.layout.buildDirectory.dir(\"kotlin-npm/$platformDirectoryName/shared-package-json\"))\n-    }\n-\n-    val packageJsonForDependents = project.maybeCreatePackageJsonForDependents(target, platform)\n-    val packageJsonsForRoot = project.maybeCreatePackageJsonsForRoot(platform)\n+    project.registerOncePackageJsonToNpmDependencyReportTransform(target, platform)\n+    val npmDependenciesReport = project.maybeCreateNpmDependenciesReport(platform)\n \n     target.compilations.all { compilation ->\n-        val packageJsonsFromDependencies = project.createPackageJsonsFromDependenciesResolver(compilation)\n-        sharedPackageJsonTask.configure { task ->\n-            task.compilations.add(project.compilationPackageJsonInputs(compilation, packageJsonsFromDependencies, platform))\n+        val npmRuntimeDependenciesResolver = project.createNpmRuntimeDependenciesResolver(compilation)\n+        val reportTask = project.registerTask<KotlinNpmDependencyReportTask>(compilation.npmDependenciesReportTaskName) { task ->\n+            task.description = \"Collects the npm dependencies of $compilation.\"\n+            task.target.convention(platformDirectoryName)\n+            task.compilation.configure(project, compilation, npmRuntimeDependenciesResolver, platform)\n+            task.outputFile.convention(\n+                project.layout.buildDirectory.file(\n+                    compilation.outputModuleName.map { \"kotlin-npm/$platformDirectoryName/npm-dep-reports/$it/$NPM_DEPENDENCY_REPORT_FILE_NAME\" }\n+                )\n+            )\n         }\n \n-        val packageJsonFile = sharedPackageJsonTask.flatMap { task ->\n-            task.outputDirectory.file(compilation.outputModuleName.map { \"$it/${NpmProject.PACKAGE_JSON}\" })\n-        }\n-        project.artifacts.add(packageJsonsForRoot.name, packageJsonFile)\n+        val reportFile = reportTask.flatMap { it.outputFile }\n+        npmDependenciesReport.outgoing.artifact(reportFile)\n         if (compilation.isMain()) {\n-            project.artifacts.add(packageJsonForDependents.name, packageJsonFile)\n+            project.createNpmRuntimeDependenciesVariant(target, platform, reportFile)\n         }\n     }\n }\n \n-private fun Project.compilationPackageJsonInputs(\n+private val KotlinJsIrCompilation.npmDependenciesReportTaskName: String\n+    get() = disambiguateName(\"npmDependenciesReport\")\n+\n+private fun CompilationNpmDependencies.configure(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4401707294"
+    },
+    "label": "NEGATIVE",
+    "description": "The compilation resolver is named for the npm runtime dependencies it resolves.",
+    "provenance": {
+        "workItemId": "pr-8818-4f9f9a72c59a3c7b",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

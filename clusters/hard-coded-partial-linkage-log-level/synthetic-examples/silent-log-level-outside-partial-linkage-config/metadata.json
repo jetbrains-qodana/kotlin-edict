@@ -1,0 +1,6 @@
+{
+    "id": "silent-log-level-outside-partial-linkage-config",
+    "fileName": "SilentLogLevelOutsidePartialLinkageConfig.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

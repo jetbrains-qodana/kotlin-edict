@@ -1,0 +1,31 @@
+{
+    "id": "s-0b6f1f3e69",
+    "idempotencyKey": "pr-9073-b2b164f70aa4af75|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt|f932ac68ffde2b87cbb1384662cecaf638c314a0|221:227",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt",
+        "revision": "f932ac68ffde2b87cbb1384662cecaf638c314a0",
+        "expectedRanges": [
+            {
+                "start": 221,
+                "end": 227
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "After that, it feels much more natural to declare and initialize the vals after the if",
+            "Refactored along with rewrite"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/util/ConstantEvaluator.kt\n@@ -213,19 +303,14 @@\n         return JavaLiteralParser.coerceToPrimitive(value, primitive)\n     }\n \n-    private fun evaluateReferenceExpression(node: LightNode): Any? {\n-        val refText = tree.getText(node).toString()\n+    private fun evaluateReferenceExpression(node: LightNode): Any? =\n+        (resolveReference(node) as? MemberResolutionResult.Constant)?.value\n \n-        val lastDot = refText.lastIndexOf('.')\n-\n-        val className: String\n-        val fieldName: String\n-        if (lastDot < 0) {\n-            return resolveUnqualifiedFieldValue(refText)?.value\n-        } else {\n-            className = refText.substring(0, lastDot)\n-            fieldName = refText.substring(lastDot + 1)\n-        }\n+    /** Resolves a reference expression node to the static member it denotes. */\n+    internal fun resolveReference(node: LightNode): MemberResolutionResult {\n+        val nameParts = tree.referenceNameParts(node) ?: return MemberResolutionResult.Unresolved()\n+        if (nameParts.size == 1) return resolveSimpleName(nameParts.single())\n+        val reference = resolveQualifiedMemberReference(nameParts, resolutionContext)\n \n         // Resolve the class qualifier as a type name (via the unit's imports + same-package + java.lang\n         // probes, JLS 6.5.5) before passing it to the cross-language callback. Without this,\n@@ -234,17 +319,27 @@\n         // top-level class — neither of which exists. A qualified name like `p.X.Y` is classified left\n         // to right (JLS 6.5.4.2): it is the nested class `p.X.Y` if `p.X` is a class, never a class `Y`\n         // of a package `p.X`, which splitting the string at its last dot would suggest.\n-        val resolvedClassId = resolve(className, c = resolutionContext)\n+        val resolvedClassId = reference.qualifierClassId\n         if (resolvedClassId != null) {\n             val javaClass = classifierAdapterFor(resolvedClassId, c = resolutionContext)\n-            findFieldValue(javaClass, fieldName, mutableSetOf())?.let { return it.value }\n+            if (javaClass != null) {\n+                return findMember(javaClass, reference.memberName, mutableSetOf())\n+                    ?: MemberResolutionResult.Unresolved(reference)\n+            }\n+        }\n+        // No class adapter. If `resolvedClassId` is null, the qualifier is not a class java-direct\n+        // resolves (a JVM facade, or a class FIR serves as a builtin). Otherwise the session has no\n+        // symbol provider, which happens only in unit tests with the custom resolver hook.\n+        resolveExternalReference(reference.qualifier, resolvedClassId, reference.memberName)?.let { return it }\n+\n+        // A Kotlin file facade is a JVM class, but it does not have a class symbol of its own.\n+        // If a single-type import supplied the qualifier, use its fully qualified name for facade lookup.\n+        if (nameParts.size == 2) {\n+            val importedClassName = getSimpleImport(nameParts.first(), c = resolutionContext)\n+            if (importedClassName != null) {\n+                resolveExternalReference(importedClassName.asString(), null, reference.memberName)?.let { return it }\n+            }\n         }\n-        return resolveExternalReference(className, resolvedClassId, fieldName)\n+        return MemberResolutionResult.Unresolved(reference)\n     }\n \n-    private fun resolveExternalReference(classQualifier: String?, qualifierClassId: ClassId?, fieldName: String): Any? {\n-        customExternalConstantResolver?.let { return it.resolve(classQualifier, qualifierClassId, fieldName) }\n-        return resolutionContext.fileContext.session.resolveExternalFieldValue(\n-            classQualifier,\n-            qualifierClassId,\n-            fieldName,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4403485432"
+    },
+    "label": "POSITIVE",
+    "description": "Qualified-reference variables were declared before the unqualified early-return branch and initialized only afterward.",
+    "provenance": {
+        "workItemId": "pr-9073-b2b164f70aa4af75",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

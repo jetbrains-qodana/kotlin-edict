@@ -1,0 +1,6 @@
+{
+    "id": "file-private-resolve-qualified-member-reference",
+    "fileName": "FilePrivateResolveQualifiedMemberReference.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

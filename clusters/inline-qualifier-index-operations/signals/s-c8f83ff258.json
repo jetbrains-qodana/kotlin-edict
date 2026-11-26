@@ -1,0 +1,31 @@
+{
+    "id": "s-c8f83ff258",
+    "idempotencyKey": "pr-9694-5f879d6b84c407c5|1|NEGATIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/shortening/ElementsToShortenCollector.kt|443525b2130940eaadecb3b68716660080bc8ec8|1087:1087",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/shortening/ElementsToShortenCollector.kt",
+        "revision": "443525b2130940eaadecb3b68716660080bc8ec8",
+        "expectedRanges": [
+            {
+                "start": 1087,
+                "end": 1087
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9694,
+        "title": "[Analysis API] KTIJ-33945 Reference shortener computes the range of each collected qualifier once",
+        "discussionMessages": [
+            "Overall LGTM; please add the explicit type to the variable, that's my only request\n\nRegarding extracting logic to the class: please give it a try; if the class looks ugly or worse than the current approach, then it's OK to go like this",
+            "Personally, I would turn the `collectedQualifiers` + its logic into a separate private class with some concrete methods"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/shortening/ElementsToShortenCollector.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/shortening/ElementsToShortenCollector.kt\n@@ -960,25 +959,16 @@\n-     * The qualifiers of [typesToShorten] and [qualifiersToShorten] by their start offset.\n-     * No collected qualifier contains another, so their ranges never overlap.\n-     */\n-    private val collectedQualifiers = TreeMap<Int, CollectedQualifier>()\n+    private val collectedQualifiers: CollectedQualifiers = CollectedQualifiers()\n \n     private fun addElementToShorten(elementInfoToShorten: ElementToShorten) {\n         val range = elementInfoToShorten.element.getQualifier()?.textRange ?: return\n+        if (collectedQualifiers.hasQualifierContaining(range)) return\n \n-        // Only the qualifier that starts at or before `range` can contain it\n-        val enclosing = collectedQualifiers.floorEntry(range.startOffset)?.value\n-        if (enclosing != null && enclosing.range.contains(range)) return\n-\n-        // Each collected qualifier that starts inside `range` lies inside it\n-        val covered = collectedQualifiers.subMap(range.startOffset, range.endOffset)\n-        for (redundant in covered.values) {\n-            when (val element = redundant.element) {\n-                is ShortenType -> typesToShorten.remove(element)\n-                is ShortenQualifier -> qualifiersToShorten.remove(element)\n+        collectedQualifiers.removeQualifiersInside(range) { redundant ->\n+            when (redundant) {\n+                is ShortenType -> typesToShorten.remove(redundant)\n+                is ShortenQualifier -> qualifiersToShorten.remove(redundant)\n                 is ShortenThisLabel -> {}\n             }\n         }\n-        covered.clear()\n \n         when (elementInfoToShorten) {\n             is ShortenType -> typesToShorten.add(elementInfoToShorten)\n@@ -1089,3 +1079,36 @@\n  * how far it is from the element.\n  */\n private fun KtElement.findClassOrObjectParent(): KtClassOrObject? = parentOfType()\n+\n+/**\n+ * The qualifiers of the collected types and qualifiers by their start offset.\n+ * No collected qualifier contains another, so their ranges never overlap.\n+ */\n+private class CollectedQualifiers {\n+    private class CollectedQualifier(val range: TextRange, val element: ElementToShorten)\n+\n+    private val qualifiersByStartOffset: TreeMap<Int, CollectedQualifier> = TreeMap()\n+\n+    /**\n+     * Only the qualifier that starts at or before [range] can contain it.\n+     */\n+    fun hasQualifierContaining(range: TextRange): Boolean {\n+        val enclosing = qualifiersByStartOffset.floorEntry(range.startOffset)?.value ?: return false\n+        return enclosing.range.contains(range)\n+    }\n+\n+    /**\n+     * Each qualifier that starts inside [range] lies inside it.\n+     */\n+    fun removeQualifiersInside(range: TextRange, onRemove: (ElementToShorten) -> Unit) {\n+        val inside = qualifiersByStartOffset.subMap(range.startOffset, range.endOffset)\n+        for (qualifier in inside.values) {\n+            onRemove(qualifier.element)\n+        }\n+        inside.clear()\n+    }\n+\n+    fun add(range: TextRange, element: ElementToShorten) {\n+        qualifiersByStartOffset[range.startOffset] = CollectedQualifier(range, element)\n+    }\n+}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9694#discussion_r4549373633"
+    },
+    "label": "NEGATIVE",
+    "description": "Qualifier storage and containment logic are encapsulated in a dedicated private class with concrete operations.",
+    "provenance": {
+        "workItemId": "pr-9694-5f879d6b84c407c5",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

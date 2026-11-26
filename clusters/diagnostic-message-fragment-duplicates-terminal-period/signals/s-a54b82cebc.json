@@ -1,0 +1,31 @@
+{
+    "id": "s-a54b82cebc",
+    "idempotencyKey": "pr-9420-d22ccc38a68f19e0|0|POSITIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/LombokDiagnostics.kt|8b736f6815956c3d922e37e7aadd0c41927b6405|158:158",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/LombokDiagnostics.kt",
+        "revision": "8b736f6815956c3d922e37e7aadd0c41927b6405",
+        "expectedRanges": [
+            {
+                "start": 158,
+                "end": 158
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9420,
+        "title": "Introduce diagnostics around Lombok.Builder applied to body properties (KT-90508, KT-90590, KT-90879)",
+        "discussionMessages": [
+            "Base diagnostic message already ends with a period.\n```suggestion\n                    \"Specify a type explicitly to include property in builder\"\n```",
+            "Applied manually"
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/LombokDiagnostics.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/LombokDiagnostics.kt\n@@ -145,7 +145,7 @@\n \n     enum class NotIncludedReason(internal val message: String?) {\n         CLASS_PROPERTY_IN_PRESENCE_OF_PARAMETERS(\n-            \"builder fields are generated from the primary constructor''s value parameters. \" +\n+            \"builder fields are generated from the primary constructor's value parameters. \" +\n                     \"To make the property a builder field, declare it in the primary constructor. \" +\n                     \"You may also move @Builder annotation from the class to its constructor to avoid this warning\"\n         ),\n@@ -154,10 +154,13 @@\n                     \"To make the property a builder field, declare it in the primary constructor or change it to be a mutable property\"\n         ),\n         HAS_IMPLICIT_RETURN_TYPE(\n-            \"its type must not be implicit. \" +\n-                    \"Specify a type explicitly to include property in builder.\"\n+            \"its type must not be implicit. Specify a type explicitly to include property in builder\"\n         ),\n-        OTHER_REASON_THAT_WE_DONT_REPORT(null),\n+\n+        /**\n+         * We still don't include this property into builder, but don't report about it\n+         */\n+        NOT_REPORTED(null),\n         ;\n \n         override fun toString(): String = message ?: \"???\"\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9420#discussion_r4444623069"
+    },
+    "label": "POSITIVE",
+    "description": "Diagnostic message fragment adds a terminal period even though the surrounding message already supplies one.",
+    "provenance": {
+        "workItemId": "pr-9420-d22ccc38a68f19e0",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

@@ -1,0 +1,151 @@
+{
+    "inspectionHash": "8326a4c779bd0f59f946f21c866e4eae5692109a3c4b758a87eb0e142312fd73",
+    "exampleSetDigest": "46f2ff3af3915efc333c0076f04af812ce37c72e200eff82a0f2f35e959d965b",
+    "examples": {
+        "aliased-artifact-type-attribute": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "artifact-type-after-fluent-attribute-setter": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "artifact-type-configuration-extends-runtime-dependencies": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "artifact-type-in-action-parameter-named-attributes": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "artifact-type-in-configuration-attributes-with": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "artifact-type-requested-on-artifact-view": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "artifact-type-set-in-attributes-block": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "artifact-type-set-in-configuration-extension": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "artifact-type-set-on-consumable-configuration": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "artifact-type-set-on-direct-configuration": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "artifact-type-static-like-companion-member": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "artifact-view-inside-configuration-setup": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "configuration-subtype-direct-attribute": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "nullable-configuration-safe-call": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+        "totalFindings": 3,
+        "reviewedFindings": 3,
+        "truePositiveFindings": [
+            {
+                "fileRevision": {
+                    "path": "kotlin-native/build-tools/src/main/kotlin/org/jetbrains/kotlin/interop/NativeInteropPlugin.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 50,
+                            "end": 50
+                        }
+                    ]
+                },
+                "message": "Artifact type is set directly on a Gradle configuration",
+                "contextSnippet": "attribute(ArtifactTypeDefinition.ARTIFACT_TYPE_ATTRIBUTE, ArtifactTypeDefinition.DIRECTORY_TYPE)",
+                "contextStartLine": 50
+            },
+            {
+                "fileRevision": {
+                    "path": "kotlin-native/build-tools/src/main/kotlin/org/jetbrains/kotlin/interop/NativeInteropPlugin.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 68,
+                            "end": 68
+                        }
+                    ]
+                },
+                "message": "Artifact type is set directly on a Gradle configuration",
+                "contextSnippet": "attribute(ArtifactTypeDefinition.ARTIFACT_TYPE_ATTRIBUTE, ArtifactTypeDefinition.DIRECTORY_TYPE)",
+                "contextStartLine": 68
+            },
+            {
+                "fileRevision": {
+                    "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/scripting/internal/ScriptingGradleSubplugin.kt",
+                    "revision": "e160ea9d0018a07c517abf1eacdd3219739c4363",
+                    "expectedRanges": [
+                        {
+                            "start": 133,
+                            "end": 133
+                        }
+                    ]
+                },
+                "message": "Artifact type is set directly on a Gradle configuration",
+                "contextSnippet": "attribute(ArtifactTypeDefinition.ARTIFACT_TYPE_ATTRIBUTE, scriptFilesExtensions)",
+                "contextStartLine": 133
+            }
+        ],
+        "reportUrl": "https://qodana.cloud/projects/kwPym/reports/MWwnnG"
+    },
+    "inspectionName": "Artifact type attribute set directly on a Gradle configuration",
+    "inspectionDescription": "<html><body>\nReports assignments of <code>ArtifactTypeDefinition.ARTIFACT_TYPE_ATTRIBUTE</code> directly to a Gradle configuration.\nTo request an artifact type, set the attribute on an artifact view instead. For outgoing artifacts, declare the artifact type on the artifact.\n</body></html>",
+    "tp": 6,
+    "fp": 0,
+    "fn": 6,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6666666666666666
+}

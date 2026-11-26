@@ -1,0 +1,25 @@
+{
+    "id": "s-6f8784b607",
+    "idempotencyKey": "kdoc-repeats-implementation-details|commit-98d9f554c473d7ee|0|POSITIVE|compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/java/structure/impl/classFiles/BinaryClassFileIndex.kt|99b4263df560d5efa1f86568a79bf179637a93d8|33:33",
+    "fileRevision": {
+        "path": "compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/java/structure/impl/classFiles/BinaryClassFileIndex.kt",
+        "revision": "99b4263df560d5efa1f86568a79bf179637a93d8",
+        "expectedRanges": [
+            {
+                "start": 33,
+                "end": 33
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "98d9f554c473d7eeb141d9372a148199a2f8ca0a",
+        "url": "https://github.com/JetBrains/kotlin/commit/98d9f554c473d7eeb141d9372a148199a2f8ca0a"
+    },
+    "label": "POSITIVE",
+    "description": "A KDoc merely paraphrases that containsPackageDirectory checks whether a package directory exists.",
+    "provenance": {
+        "workItemId": "commit-98d9f554c473d7ee"
+    },
+    "syntheticExampleId": "kdoc-paraphrases-contains-package-directory"
+}

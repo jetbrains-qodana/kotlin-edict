@@ -1,0 +1,56 @@
+{
+    "inspectionHash": "380d81dad855b0bb57a110f8179131f0d084627c7b72234f2011584178a2e8ed",
+    "exampleSetDigest": "faaf1e85f31e99531477ad2798714a35efc97d5823969a25b129c204d037c2c1",
+    "examples": {
+        "condition-call-must-process-all-elements": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 4,
+            "weight": 4
+        },
+        "else-branch-reassigns-false": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "guarded-search-flag-still-uses-any": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "loop-has-additional-side-effect": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "secret-match-accumulates-boolean": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "secret-match-uses-any": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "aeb07db9a61d5bbe29b220a78be9c2894d3b6c1f",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/kwPym/reports/bQZGXB"
+    },
+    "inspectionName": "Boolean accumulation loop can use any",
+    "inspectionDescription": "<html>\n<body>\nReports a mutable Boolean initialized to <code>false</code>, set to <code>true</code> by the\nsole statement of a <code>for</code> loop, and returned immediately afterwards. Such an\naccumulating search flag can be expressed directly with <code>any</code>, avoiding a mutable\nvariable and making the search intent explicit. A leading <code>!flag</code> guard is allowed.\nLoops that perform another action, reset the flag, or invoke an unqualified condition helper\nwhose repeated effects may be required are not reported.\n</body>\n</html>",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-ee06618b40",
+    "idempotencyKey": "pr-9004-fde5c0eebd24016d|1|NEGATIVE|compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/InferenceUtils.kt|49720f30761d7fae37aa5d6860433534e5798ab9|56:59",
+    "fileRevision": {
+        "path": "compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/InferenceUtils.kt",
+        "revision": "49720f30761d7fae37aa5d6860433534e5798ab9",
+        "expectedRanges": [
+            {
+                "start": 56,
+                "end": 59
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9004,
+        "title": "KT-90176: Fix type argument inference and captured type approximations in FIR analysis",
+        "discussionMessages": [
+            "I believe it might become much clearer if captured and intersection cases were separated."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/InferenceUtils.kt\n+++ b/compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/InferenceUtils.kt\n@@ -50,35 +49,29 @@\n }\n \n context(c: TypeSystemInferenceExtensionContext)\n-fun KotlinTypeMarker.hasRecursionInTypeParametersOrCapturedTypes(languageVersionSettings: LanguageVersionSettings): Boolean =\n-    if (languageVersionSettings.supportsFeature(LanguageFeature.ConsiderUseSiteRecursiveBoundsOnCapturedTypes)) {\n-        hasRecursionInTypeParametersOrCapturedTypes()\n-    } else {\n-        @OptIn(OnlyForDefaultLanguageFeatureDisabled::class)\n-        typeConstructor().hasRecursiveTypeParametersWithGivenSelfType()\n+fun TypeConstructorMarker.hasRecursionCapturedTypes(): Boolean {\n+    fun TypeConstructorMarker.hasRecursiveSupertypes() =\n+        supertypes().any { it.typeConstructor().hasRecursionCapturedTypes() }\n+\n+    return when {\n+        isIntersection() -> hasRecursiveSupertypes()\n+        this is CapturedTypeConstructorMarker -> hasRecursiveBounds()\n+        else -> false\n     }\n+}\n \n context(c: TypeSystemInferenceExtensionContext)\n-private fun KotlinTypeMarker.hasRecursionInTypeParametersOrCapturedTypes(): Boolean {\n-    if (typeConstructor().getParameters().any { it.hasRecursiveBounds(typeConstructor()) }) return true\n-    if (!c.isK2) return false\n-\n-    val simpleType = unwrapToSimpleTypeUsingLowerBound()\n-\n-    if (simpleType is CapturedTypeMarker || simpleType.typeConstructor().isIntersection()) {\n-        return simpleType.typeConstructor().supertypes().any { it.hasRecursionInTypeParametersOrCapturedTypes() }\n-                || simpleType is CapturedTypeMarker && simpleType.hasRecursiveBounds()\n-    }\n-\n-    return false\n-}\n+private fun CapturedTypeConstructorMarker.hasRecursiveBounds(): Boolean =\n+    supertypes().any { it.hasAsArgument(this) }\n \n context(c: TypeSystemInferenceExtensionContext)\n-fun CapturedTypeMarker.hasRecursiveBounds(): Boolean = with(c) { hasRecursiveBounds() }\n+private fun KotlinTypeMarker.hasAsArgument(constructor: TypeConstructorMarker): Boolean = when {\n+    typeConstructor().isIntersection() -> typeConstructor().supertypes().any { it.hasAsArgument(constructor) }\n+    else -> getArguments().any { it.getType()?.typeConstructor() == constructor }\n+}\n \n-@OnlyForDefaultLanguageFeatureDisabled(LanguageFeature.ConsiderUseSiteRecursiveBoundsOnCapturedTypes)\n context(c: TypeSystemInferenceExtensionContext)\n-private fun TypeConstructorMarker.hasRecursiveTypeParametersWithGivenSelfType(): Boolean {\n+fun TypeConstructorMarker.hasRecursiveTypeParametersWithGivenSelfType(): Boolean {\n     if (getParameters().any { it.hasRecursiveBounds(this) }) return true\n     if (!c.isK2) return false\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9004#discussion_r4413087493"
+    },
+    "label": "NEGATIVE",
+    "description": "A constructor-level branch handles intersection and captured recursion as separate cases.",
+    "provenance": {
+        "workItemId": "pr-9004-fde5c0eebd24016d",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

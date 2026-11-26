@@ -1,0 +1,12 @@
+{
+    "id": "annotation-expressions-use-limited-evaluator",
+    "fileName": "AnnotationExpressionLimitedEvaluator.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 73,
+            "end": 74
+        }
+    ],
+    "contextPath": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "export-runtime-only-abstract-anonymous",
+    "fileName": "exportedSuspendAbstractAnonymous.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 1,
+            "end": 2
+        }
+    ]
+}

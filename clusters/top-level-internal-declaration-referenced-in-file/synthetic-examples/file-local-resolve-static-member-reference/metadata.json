@@ -1,0 +1,11 @@
+{
+    "id": "file-local-resolve-static-member-reference",
+    "fileName": "FileLocalResolveStaticMemberReference.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 8,
+            "end": 8
+        }
+    ]
+}

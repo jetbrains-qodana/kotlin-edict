@@ -1,0 +1,31 @@
+{
+    "id": "s-2ece7ebea0",
+    "idempotencyKey": "pr-8461-6b1663c0485f7646|0|NEGATIVE|libraries/tools/gradle/kotlin-gradle-ecosystem-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/ecosystem/KotlinEcosystemExtension.kt|973202e92a74080534aea5bf6eb54192b4cc790a|154:157",
+    "fileRevision": {
+        "path": "libraries/tools/gradle/kotlin-gradle-ecosystem-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/ecosystem/KotlinEcosystemExtension.kt",
+        "revision": "973202e92a74080534aea5bf6eb54192b4cc790a",
+        "expectedRanges": [
+            {
+                "start": 154,
+                "end": 157
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8461,
+        "title": "Wasm component model",
+        "discussionMessages": [
+            "what is wasi adapter in first place, not clear from the documentation. maybe we can add some short explanation or link to the documentation",
+            "Done, thanks!"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/gradle/kotlin-gradle-ecosystem-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/ecosystem/KotlinEcosystemExtension.kt\n+++ b/libraries/tools/gradle/kotlin-gradle-ecosystem-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/ecosystem/KotlinEcosystemExtension.kt\n@@ -151,6 +151,11 @@\n     /**\n      * Configures the WASI adapter toolchain service used by the whole build.\n      *\n+     * Kotlin compiles Wasm WASI code into a core WebAssembly module that imports the legacy\n+     * `wasi_snapshot_preview1` interface, while a WebAssembly component is expected to import the WASI preview2 world.\n+     * The WASI adapter is the module, published with Wasmtime releases, that bridges these two worlds: it is passed to\n+     * `wasm-tools component new --adapt wasi_snapshot_preview1=<adapter>` when the compiled module is turned into a component.\n+     *\n      * At most one service may be selected inside the block: call only one of\n      * [WasiAdapterToolchainManagementDsl.toolchainService] or [WasiAdapterToolchainManagementDsl.disable].\n      * If the block is omitted, WASI adapter toolchain service will be resolved from Gradle properties\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8461#discussion_r4295295423"
+    },
+    "label": "NEGATIVE",
+    "description": "The WASI adapter toolchain documentation explains how the adapter bridges preview1 imports to a component's preview2 world.",
+    "provenance": {
+        "workItemId": "pr-8461-6b1663c0485f7646",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "id": "inline-file-not-found-branch-may-show-path",
+    "fileName": "InlineFileNotFoundBranchMayShowPath.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

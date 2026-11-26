@@ -1,0 +1,31 @@
+{
+    "id": "s-62d903df04",
+    "idempotencyKey": "pr-9045-9d343d2103dc8677|6|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/src/test/kotlin/SerializationTest.kt|dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36|141:152",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/test/kotlin/SerializationTest.kt",
+        "revision": "dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36",
+        "expectedRanges": [
+            {
+                "start": 141,
+                "end": 152
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "I'd say you should add more tests (custom types, lists...).",
+            "keeping this open for now and will generate some more tests"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/test/kotlin/SerializationTest.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/test/kotlin/SerializationTest.kt\n@@ -50,0 +118,58 @@\n+        val global = Jsr305Impl.Global(Jsr305Impl.Mode.STRICT)\n+        val migration = Jsr305Impl.UnderMigration(Jsr305Impl.Mode.WARN)\n+        val specific = Jsr305Impl.SpecificAnnotation(\"javax.annotation.Nonnull\", Jsr305Impl.Mode.IGNORE)\n+\n+        assertEquals(global, serializer.serializeAndDeserialize<Jsr305Impl.Global>(global))\n+        assertEquals(migration, serializer.serializeAndDeserialize<Jsr305Impl.UnderMigration>(migration))\n+        assertEquals(specific, serializer.serializeAndDeserialize<Jsr305Impl.SpecificAnnotation>(specific))\n+    }\n+\n+    @Test\n+    @DisplayName(\"WarningLevel and NullabilityAnnotation serialization\")\n+    fun warningLevelsAndNullabilitySerialization() {\n+        val warningLevel = WarningLevelImpl(\"UNUSED_VARIABLE\", WarningLevelImpl.Severity.ERROR)\n+        val deserializedWarning = serializer.serializeAndDeserialize(warningLevel)\n+        assertEquals(warningLevel, deserializedWarning)\n+\n+        val nullability = NullabilityAnnotationImpl(\"org.jspecify.nullness.Nullable\", NullabilityAnnotationImpl.Mode.STRICT)\n+        val deserializedNullability = serializer.serializeAndDeserialize(nullability)\n+        assertEquals(nullability, deserializedNullability)\n+    }\n+\n+    @Test\n+    @DisplayName(\"ProfileCompilerCommand and RestrictedArgViolation serialization\")\n+    fun profileCompilerCommandAndRestrictedArgViolationSerialization() {\n+        val profileCmd = ProfileCompilerCommandImpl(Path(\"/path/to/profiler\"), \"start\", Path(\"/path/to/out\"))\n+        val deserializedCmd = serializer.serializeAndDeserialize(profileCmd)\n+        assertEquals(profileCmd, deserializedCmd)\n+\n+        val warning = RestrictedArgViolation.Warning(\"warning message\")\n+        val deserializedWarning = serializer.serializeAndDeserialize<RestrictedArgViolation.Warning>(warning)\n+        assertEquals(warning, deserializedWarning)\n+\n+        val error = RestrictedArgViolation.Error(\"error message\")\n+        val deserializedError = serializer.serializeAndDeserialize<RestrictedArgViolation.Error>(error)\n+        assertEquals(error, deserializedError)\n+    }\n+\n+    @Test\n+    @DisplayName(\"DaemonExecutionPolicy default values and limits round-trip\")\n+    fun daemonExecutionPolicyFullConfig() {\n+        val defaultDaemonPolicy = DaemonExecutionPolicyImpl()\n+        val deserializedDefaults = serializer.serializeAndDeserialize(defaultDaemonPolicy)\n+        assertEquals(defaultDaemonPolicy, deserializedDefaults)\n+\n+        val fullDaemonPolicy = DaemonExecutionPolicyImpl().apply {\n+            logsPath = Path(\"/tmp/logs\")\n+            daemonRunDirPath = Path(\"/tmp/daemonRun\")\n+            jvmArguments = listOf(\"-Xmx2g\", \"-XX:+UseG1GC\")\n+            shutdownDelayMillis = 5000L\n+            logsFileSizeLimit = 1024 * 1024L\n+            logsFileCountLimit = 5\n+        }\n+        val deserializedFull = serializer.serializeAndDeserialize(fullDaemonPolicy)\n+        assertEquals(fullDaemonPolicy, deserializedFull)\n+    }\n+\n+    @Test\n+    @DisplayName(\"PathAsStringSerializer serializes paths correctly\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375629207"
+    },
+    "label": "NEGATIVE",
+    "description": "Serialization coverage includes profile commands and both restricted-argument violation variants.",
+    "provenance": {
+        "workItemId": "pr-9045-9d343d2103dc8677",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

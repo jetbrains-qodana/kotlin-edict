@@ -1,0 +1,11 @@
+{
+    "id": "todo-without-issue-runner-root-id",
+    "fileName": "MissingRunnerRootIssue.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

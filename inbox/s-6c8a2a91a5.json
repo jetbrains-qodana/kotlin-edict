@@ -1,0 +1,33 @@
+{
+    "id": "s-6c8a2a91a5",
+    "idempotencyKey": "pr-8359-e28daf878647eabb|0|POSITIVE|plugins/scripting/scripting-tests/testData/cli/arguments/scriptAsRegularSourceFile.out|2a2a218fe503be16dddca052fa41608f3d912988|1:1",
+    "fileRevision": {
+        "path": "plugins/scripting/scripting-tests/testData/cli/arguments/scriptAsRegularSourceFile.out",
+        "revision": "2a2a218fe503be16dddca052fa41608f3d912988",
+        "expectedRanges": [
+            {
+                "start": 1,
+                "end": 1
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8359,
+        "title": "Compiler: drop -Xuse-fir-lt compiler argument (KT-86283)",
+        "discussionMessages": [
+            "The problem with missing functionality in the `CollectAdditionalScriptSourcesExtension` is quite important imho, although your PR did not create it, of course. So we may decide that we need a followup instead.",
+            "This is incorrect, and points out the missing functionality on the LT path. \nIt should only drop warning, but leave the error intact.\nIt looks like LT now ignores `-Xallow-any-scripts-in-source-roots` processing, present in the `ScriptingProcessSourcesBeforeCompilingExtension`.\nI copy my proposed patch to the next message.",
+            "Index: plugins/scripting/scripting-compiler/src/org/jetbrains/kotlin/scripting/compiler/plugin/fir/CollectAdditionalScriptSourcesExtension.kt\nIDEA additional info:\nSubsystem: com.intellij.openapi.diff.impl.patch.CharsetEP\n<+>UTF-8\n===================================================================\ndiff --git a/plugins/scripting/scripting-compiler/src/org/jetbrains/kotlin/scripting/compiler/plugin/fir/CollectAdditionalScriptSourcesExtension.kt b/plugins/scripting/scripting-compiler/src/org/jetbrains/kotlin/scripting/compiler/plugin/fir/CollectAdditionalScriptSourcesExtension.kt\n--- a/plugins/scripting/scripting-compiler/src/org/jetbrains/kotlin/scripting/compiler/plugin/fir/CollectAdditionalScriptSourcesExtension.kt\t(revision c19d08ca705cfa6b5c87da0dbbf1aa7c44c957db)\n+++ b/plugins/scripting/scripting-compiler/src/org/jetbrains/kotlin/scripting/compiler/plugin/fir/CollectAdditionalScriptSourcesExtension.kt\t(date 1793964515705)\n@@ -14,6 +14,7 @@\n import org.jetbrains.kotlin.cli.report\n import org.jetbrains.kotlin.compiler.plugin.getCompilerExtensions\n import org.jetbrains.kotlin.config.CompilerConfiguration\n+import org.jetbrains.kotlin.config.allowAnyScriptsInSourceRoots\n import org.jetbrains.kotlin.config.disableStandardScriptDefinition\n import org.jetbrains.kotlin.config.languageVersionSettings\n import org.jetbrains.kotlin.config.scriptingHostConfiguration\n@@ -111,10 +112,28 @@\n                 }\n             else null  // TODO: support non-file sources (KT-83973)\n \n+        val acceptStandalone = configuration.allowAnyScriptsInSourceRoots\n+\n+        fun SourceCode.isAcceptedOrReport(): Boolean {\n+            val scriptDefinition = definitionProvider.findBaseCompilationConfiguration(this)?.valueOr {\n+                // The diagnostic could be a breaking change for errorneous situations, so we need to decide, whether we want it this way\n+                configuration.report(CliDiagnostics.SCRIPTING_ERROR, \"Error finding script definition for ${locationId ?: \"script\"}: ${it.reports.joinToString(postfix = \"\\n\") { it.render(withSeverity = false) }}\")\n+                return false\n+            } ?: run {\n+                // diagnostic here could be a breaking change if `-Werror` is used, so we may want to skip it for now\n+                configuration.report(CliDiagnostics.SCRIPTING_WARNING, \"Unable to find script definition for ${locationId ?: \"script\"}\")\n+                return false\n+            }\n+            if (!acceptStandalone && scriptDefinition.get(ScriptCompilationConfiguration.isStandalone) != false) {\n+                // standalone scripts are silently ignored per KT-52525\n+                return false\n+            }\n+            return true\n+        }\n \n         val sourcesToFiles = sources\n             .associateBy(KtSourceFile::toSourceCode)\n-            .filterTo(mutableMapOf()) { definitionProvider.isScript(it.key) }\n+            .filterTo(mutableMapOf()) { it.key.isAcceptedOrReport() }\n \n         val remainingSources = ArrayList<SourceCode>().also { it.addAll(sourcesToFiles.keys) }\n         val knownSources = sourcesToFiles.keys.mapTo(mutableSetOf()) { it.locationId?.toSystemIndependentScriptPath() }\n@@ -123,7 +142,9 @@\n         while (remainingSources.isNotEmpty()) {\n             val sourceCode = remainingSources.pop()\n             sourceCode.collectImports()?.let { imports ->\n-                imports.filter { knownSources.add(it.locationId?.toSystemIndependentScriptPath()) }.forEach { newImport ->\n+                imports.filter {\n+                    knownSources.add(it.locationId?.toSystemIndependentScriptPath()) && it.isAcceptedOrReport()\n+                }.forEach { newImport ->\n                     remainingSources.add(newImport)\n                     toSourceFile(newImport)?.let {\n                         sourcesToFiles[newImport] = it\n",
+            "It could be optimized a bit, maybe. And see the comments near the reporting, we need to decide, whether we need to keep the errors/warnings, or emulate old silent dropping instead.\nI haven't tested it, and we probably have to add a couple of tests.\nAlternatively, we (I) can do it in a separate PR."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/scripting/scripting-tests/testData/cli/arguments/scriptAsRegularSourceFile.out\n+++ b/plugins/scripting/scripting-tests/testData/cli/arguments/scriptAsRegularSourceFile.out\n@@ -1,1 +1,2 @@\n-OK\n+error: no source files\n+COMPILATION_ERROR\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8359#discussion_r4492392611"
+    },
+    "label": "POSITIVE",
+    "description": "The expected result incorrectly treated a script ignored as a regular source as a successful compilation.",
+    "provenance": {
+        "workItemId": "pr-8359-e28daf878647eabb",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

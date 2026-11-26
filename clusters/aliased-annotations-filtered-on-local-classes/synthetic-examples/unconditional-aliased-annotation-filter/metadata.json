@@ -1,0 +1,11 @@
+{
+    "id": "unconditional-aliased-annotation-filter",
+    "fileName": "UnconditionalAliasedAnnotationFilter.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 22,
+            "end": 22
+        }
+    ]
+}

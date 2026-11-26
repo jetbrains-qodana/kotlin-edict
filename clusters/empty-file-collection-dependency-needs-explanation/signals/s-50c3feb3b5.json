@@ -1,0 +1,33 @@
+{
+    "id": "s-50c3feb3b5",
+    "idempotencyKey": "pr-9708-66dfdd13c627c596|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/KotlinPluginWrapper.kt|c5b0b7a24204a69d0a394fb3401a026589c446df|205:205",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/KotlinPluginWrapper.kt",
+        "revision": "c5b0b7a24204a69d0a394fb3401a026589c446df",
+        "expectedRanges": [
+            {
+                "start": 205,
+                "end": 205
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9708,
+        "title": "[KT-82953] Improve error message when custom compilerVersion doesn't exist",
+        "discussionMessages": [
+            "What does the `project.files()` call do in this context?",
+            "`project.files()` with no arguments is an empty file collection, I used it to match `else` path of `if else`. \nPS: `KmpPartiallyResolvedDependenciesChecker` uses the same pattern for its validation. If there are more elegant ways, I am open for suggestions. ",
+            "Makes sense! No objections, maybe worth a brief clarifying comment, as it's not clear what's going on looking at the code alone.",
+            "You are right, I have added a comment there. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/KotlinPluginWrapper.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/KotlinPluginWrapper.kt\n@@ -202,6 +202,7 @@\n                 )\n                 val compilerVersionCheck = project.provider {\n                     if (task.runViaBuildToolsApi.get()) project.checkKotlinCompilerVersionResolves(pluginVersion)\n+                    // Empty files for dependsOn in both branches of if else with empty file list.\n                     project.files()\n                 }\n                 task.dependsOn(compilerVersionCheck)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9708#discussion_r4525726572"
+    },
+    "label": "NEGATIVE",
+    "description": "A clarifying comment explains that the empty file collection supplies a compatible dependsOn value when the conditional check does not run.",
+    "provenance": {
+        "workItemId": "pr-9708-66dfdd13c627c596",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    }
+}

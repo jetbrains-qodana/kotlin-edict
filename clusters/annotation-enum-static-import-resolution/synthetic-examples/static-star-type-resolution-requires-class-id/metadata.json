@@ -1,0 +1,7 @@
+{
+    "id": "static-star-type-resolution-requires-class-id",
+    "fileName": "StaticStarTypeResolutionRequiresClassId.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/resolution/JavaTypeResolver.kt"
+}

@@ -1,0 +1,7 @@
+{
+    "id": "illustrative-and-expression-not-operator-name",
+    "fileName": "IllustrativeBooleanExpression.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/createByPattern.kt"
+}

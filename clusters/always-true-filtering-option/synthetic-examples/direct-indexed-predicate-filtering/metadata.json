@@ -1,0 +1,6 @@
+{
+    "id": "direct-indexed-predicate-filtering",
+    "fileName": "DirectIndexedPredicateFiltering.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

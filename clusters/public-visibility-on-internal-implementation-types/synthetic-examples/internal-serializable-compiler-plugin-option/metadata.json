@@ -1,0 +1,6 @@
+{
+    "id": "internal-serializable-compiler-plugin-option",
+    "fileName": "CompilerPluginOptionExample.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

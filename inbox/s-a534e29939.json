@@ -1,0 +1,35 @@
+{
+    "id": "s-a534e29939",
+    "idempotencyKey": "pr-8461-100123b5f6011740|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/resources/org/jetbrains/kotlin/gradle/targets/wasm/component/README.md|68d71d49aee8117f9695c1403db986fe88b77c45|5:5,7:7",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/resources/org/jetbrains/kotlin/gradle/targets/wasm/component/README.md",
+        "revision": "68d71d49aee8117f9695c1403db986fe88b77c45",
+        "expectedRanges": [
+            {
+                "start": 5,
+                "end": 5
+            },
+            {
+                "start": 7,
+                "end": 7
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8461,
+        "title": "Wasm component model",
+        "discussionMessages": [
+            "Any benefit from storing it in the resources? Can we download it along with wasmtime?",
+            "In case of downloading we usually process different cases for instance \"no-download\" (offline option).\r\nI think we can process a lot of cases, but I don't realize how we can work with \"no-download\" option. Even if not from internet, but it should be downloaded.\r\nI tried to do so, to not download file a user can set their own configuration with local file. In this case file will not be downloaded"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/resources/org/jetbrains/kotlin/gradle/targets/wasm/component/README.md\n+++ /dev/null\n@@ -1,9 +0,0 @@\n-# WASI Component Model Adapter\n-\n-This is a WASI component model adapter that translates preview1 imports to import2.\n-\n-The WASM file is taken from Wasmtime version 47.0.3.\n-\n-Release link: https://github.com/bytecodealliance/wasmtime/releases/download/v47.0.3/wasi_snapshot_preview1.command.wasm\n-\n-SHA-256: 9b1c0683da07acc749a148335c98ac5cbd9155876013dc20d73679f86a421bcd\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8461#discussion_r4160572150"
+    },
+    "label": "POSITIVE",
+    "description": "The WASI adapter is stored as a bundled resource tied to a specific Wasmtime release artifact.",
+    "provenance": {
+        "workItemId": "pr-8461-100123b5f6011740",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

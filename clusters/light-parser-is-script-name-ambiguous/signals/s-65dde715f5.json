@@ -1,0 +1,35 @@
+{
+    "id": "s-65dde715f5",
+    "idempotencyKey": "pr-8359-0b8c4f77447b2e98|1|NEGATIVE|compiler/psi/parser/src/org/jetbrains/kotlin/parsing/KotlinLightParser.kt|7fb64889dba498c6134ad7a2fd2becf3dfa433ae|29:29,38:38",
+    "fileRevision": {
+        "path": "compiler/psi/parser/src/org/jetbrains/kotlin/parsing/KotlinLightParser.kt",
+        "revision": "7fb64889dba498c6134ad7a2fd2becf3dfa433ae",
+        "expectedRanges": [
+            {
+                "start": 29,
+                "end": 29
+            },
+            {
+                "start": 38,
+                "end": 38
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8359,
+        "title": "Compiler: drop -Xuse-fir-lt compiler argument (KT-86283)",
+        "discussionMessages": [
+            "The problem with missing functionality in the `CollectAdditionalScriptSourcesExtension` is quite important imho, although your PR did not create it, of course. So we may decide that we need a followup instead.",
+            "Maybe it makes sense to rename it to `isParsedAsScript`, to be more precise."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/psi/parser/src/org/jetbrains/kotlin/parsing/KotlinLightParser.kt\n+++ b/compiler/psi/parser/src/org/jetbrains/kotlin/parsing/KotlinLightParser.kt\n@@ -26,7 +26,7 @@\n         val builder = PsiBuilderFactory.getInstance().createBuilder(KotlinParserDefinition(), KotlinLexer(), code)\n         return parse(\n             builder,\n-            isScript = sourceFile?.let(::isScript) ?: false\n+            isScript = sourceFile?.let(::isParsedAsScript) ?: false\n         ).also {\n             if (errorListener != null) checkOrReportSyntaxErrors(it.root, it, errorListener)\n         }\n@@ -35,7 +35,7 @@\n     /**\n      * Whether [sourceFile] is parsed as a script by the light tree parser: any file without the `.kt` extension is.\n      */\n-    fun isScript(sourceFile: KtSourceFile): Boolean =\n+    fun isParsedAsScript(sourceFile: KtSourceFile): Boolean =\n         FileUtilRt.getExtension(sourceFile.name) != KotlinFileType.EXTENSION\n \n     fun parse(builder: PsiBuilder, isScript: Boolean): FlyweightCapableTreeStructure<LighterASTNode> {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8359#discussion_r4492795838"
+    },
+    "label": "NEGATIVE",
+    "description": "The helper name isParsedAsScript explicitly describes the light-tree parser's treatment of a source file.",
+    "provenance": {
+        "workItemId": "pr-8359-0b8c4f77447b2e98",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "standalone-aliased-annotation-comment-claims-never-matches",
+    "fileName": "StandaloneAliasedAnnotationComment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 29,
+            "end": 30
+        }
+    ]
+}

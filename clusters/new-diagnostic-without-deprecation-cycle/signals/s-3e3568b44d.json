@@ -1,0 +1,32 @@
+{
+    "id": "s-3e3568b44d",
+    "idempotencyKey": "pr-9615-e3c87ff22eb32acd|0|POSITIVE|compiler/fir/checkers/checkers-component-generator/src/org/jetbrains/kotlin/fir/checkers/generator/diagnostics/FirWebCommonDiagnosticList.kt|aaad2bfab67ed01c0f20088975ea52e1bf8915a1|37:37",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers-component-generator/src/org/jetbrains/kotlin/fir/checkers/generator/diagnostics/FirWebCommonDiagnosticList.kt",
+        "revision": "aaad2bfab67ed01c0f20088975ea52e1bf8915a1",
+        "expectedRanges": [
+            {
+                "start": 37,
+                "end": 37
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9615,
+        "title": "[Wasm, JS] prohibit @JsQualifier on non-toplevel and non-external declarations KT-90277",
+        "discussionMessages": [
+            "Shouldn't there be a deprecation cycle, since it makes previosly green code red?",
+            "Right, I forgot about that",
+            "For this reason there's a reminder :) Please check all the checkboxes\r\nhttps://github.com/JetBrains/kotlin/pull/9615#issuecomment-6685968647"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers-component-generator/src/org/jetbrains/kotlin/fir/checkers/generator/diagnostics/FirWebCommonDiagnosticList.kt\n+++ b/compiler/fir/checkers/checkers-component-generator/src/org/jetbrains/kotlin/fir/checkers/generator/diagnostics/FirWebCommonDiagnosticList.kt\n@@ -34,8 +34,8 @@\n             parameter<ConeKotlinType>(\"annotation\")\n         }\n         val JS_MODULE_PROHIBITED_IN_FILE_WITH_JS_QUALIFIER by error<KtElement>()\n-        val JS_QUALIFIER_PROHIBITED_ON_NON_EXTERNAL by error<KtElement>()\n-        val JS_QUALIFIER_PROHIBITED_ON_NON_TOP_LEVEL by error<KtElement>()\n+        val JS_QUALIFIER_PROHIBITED_ON_NON_EXTERNAL by deprecationError<KtElement>(ProhibitJsQualifierOnMembersAndNonExternals)\n+        val JS_QUALIFIER_PROHIBITED_ON_NON_TOP_LEVEL by deprecationError<KtElement>(ProhibitJsQualifierOnMembersAndNonExternals)\n         val INAPPLICABLE_EAGER_INITIALIZATION by deprecationError<KtElement>(ForbidNonTopLevelEagerInitialization)\n         val NATIVE_ANNOTATIONS_ALLOWED_ONLY_ON_MEMBER_FUN by error<KtElement> {\n             parameter<ConeKotlinType>(\"type\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9615#discussion_r4493505041"
+    },
+    "label": "POSITIVE",
+    "description": "The non-external @JsQualifier diagnostic is emitted as an immediate error without a deprecation cycle.",
+    "provenance": {
+        "workItemId": "pr-9615-e3c87ff22eb32acd",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

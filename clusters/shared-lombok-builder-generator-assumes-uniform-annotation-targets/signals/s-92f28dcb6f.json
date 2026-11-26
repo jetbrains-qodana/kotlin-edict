@@ -1,0 +1,36 @@
+{
+    "id": "s-92f28dcb6f",
+    "idempotencyKey": "pr-9834-8fc3c3bef14cb74c|0|POSITIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt|f2fb054218cee79bcded08ffd8575b75a33c030a|831:833,857:857",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt",
+        "revision": "f2fb054218cee79bcded08ffd8575b75a33c030a",
+        "expectedRanges": [
+            {
+                "start": 831,
+                "end": 833
+            },
+            {
+                "start": 857,
+                "end": 857
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9834,
+        "title": "Lombok: upgrade used Java plugin version to 1.18.48 (KT-89599)",
+        "discussionMessages": [
+            "/final",
+            "nit: This doesn't seem right to me... This presumes that all `annotationClassIds` will have the exact same `allowedTargets`. Also, some of this checking of allowed targets seems like it would be better to encapsulate within `ConeAnnotationCompanions.SuperBuilder.getOrNull()` instead. And it also seems like we're splitting implementation details between the `AbstractBuilderGenerator` hierarchy and the `AbstractBuilder : ConeLombokAnnotation()` hierarchy, which requires multiple API handoffs that make the code complex and highly coupled.\n\nI think as a followup, it might be nice to push some of these implementation details into `ConeAnnotationCompanions.AbstractBuilder`/`Builder`/`SuperBuilder` somehow and remove the need for the `annotationClassIds` property entirely.",
+            "Thank you, I will think if something like that can be done easily..."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n@@ -812,7 +806,7 @@\n      *\n      * Lightweight enough to be called as early as SUPER_TYPES.\n      */\n-    @OptIn(SymbolInternals::class, DirectDeclarationsAccess::class)\n+    @OptIn(SymbolInternals::class)\n     private fun extractBuilderDescriptions(classSymbol: FirClassSymbol<*>): List<BuilderDescription<T>>? {\n         // A companion object is never an entity in its own right: the Builder class always nests under the\n         // containing entity class, never under its companion, so the companion's own `@Builder`-annotated\n@@ -826,35 +820,11 @@\n         // its callables were generated (KT-88848). Java has no\n         // `@Builder` on a local class either, a builder requiring a static class.\n         if (classSymbol.isLocal) return null\n-\n-        val entityClass = classSymbol.fir as? FirRegularClass ?: return null\n-        val annotationSymbol = annotationClassIds.firstNotNullOfOrNull { it.toSymbol(session) as? FirRegularClassSymbol }\n-            ?: return emptyList()\n-        val allowedTargets = annotationSymbol.fir.getAllowedAnnotationTargets(session)\n-\n-        fun MutableList<BuilderDescription<T>>.addAnnotatedCallables(owner: FirClassSymbol<*>) {\n-            for (declarationSymbol in owner.declarationSymbols) {\n-                if (declarationSymbol is FirConstructorSymbol && allowedTargets.contains(KotlinTarget.CONSTRUCTOR) ||\n-                    declarationSymbol is FirFunctionSymbol<*> && allowedTargets.contains(KotlinTarget.FUNCTION)\n-                ) {\n-                    // Left alone; `FirLombokBuilderChecker` reports it as\n-                    // `BUILDER_WITH_RECEIVER_OR_CONTEXT_PARAMETERS`.\n-                    if (declarationSymbol.hasReceiverOrContextParameters) continue\n-                    // A constructor builder instantiates the very class the constructor belongs to, so it is\n-                    // dropped wherever the class-level one is. A function builder is untouched: it builds\n-                    // whatever the function returns, which need not be this class.\n-                    if (declarationSymbol is FirConstructorSymbol && !owner.canBeInstantiatedByBuilder) continue\n-                    getBuilder(declarationSymbol)?.let { builder ->\n-                        val declaration = declarationSymbol.fir\n-                        val items = calculateBuilderItems(entityClass, declaration, emptyMap())\n-                        add(BuilderDescription(builder, declaration, items))\n-                    }\n-                }\n-            }\n-        }\n+        if (classSymbol !is FirRegularClassSymbol) return null\n+        val entityClass = classSymbol.fir\n \n         return buildList {\n-            if (allowedTargets.contains(KotlinTarget.CLASS) && classSymbol.canHostClassLevelBuilder) {\n+            if (classSymbol.canHostClassLevelBuilder) {\n                 getBuilder(classSymbol)?.let { builder ->\n                     add(\n                         BuilderDescription(\n@@ -874,6 +844,6 @@\n             // FIR's lazy-resolve contract forbids (`FirLazyResolveContractViolationException`). An explicitly\n             // source-declared companion (the only kind relevant here — we never generate one) already has its\n             // raw symbol populated well before this phase, so the fast path suffices.\n-            (classSymbol as? FirRegularClassSymbol)?.companionObjectSymbol?.let { addAnnotatedCallables(it) }\n+            classSymbol.companionObjectSymbol?.let { addAnnotatedCallables(it) }\n         }.takeIf { it.isNotEmpty() }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9834#discussion_r4588290996"
+    },
+    "label": "POSITIVE",
+    "description": "Builder extraction derives allowed targets from the first annotation class ID and applies them across builder annotations.",
+    "provenance": {
+        "workItemId": "pr-9834-8fc3c3bef14cb74c",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-e545fc126e",
+    "idempotencyKey": "pr-9420-819b9b23be14e31d|0|POSITIVE|plugins/lombok/testData/box/builders/builderDefaultsOnConstructorParameters_kotlin.kt|9c26080765c4270882d5f6dec8d19a7c98d94307|12:12",
+    "fileRevision": {
+        "path": "plugins/lombok/testData/box/builders/builderDefaultsOnConstructorParameters_kotlin.kt",
+        "revision": "9c26080765c4270882d5f6dec8d19a7c98d94307",
+        "expectedRanges": [
+            {
+                "start": 12,
+                "end": 12
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9420,
+        "title": "Introduce diagnostics around Lombok.Builder applied to body properties (KT-90508, KT-90590, KT-90879)",
+        "discussionMessages": [
+            "But these are actually okay and no diagnostics are reported?",
+            "Yes, I extended both comments here."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/testData/box/builders/builderDefaultsOnConstructorParameters_kotlin.kt\n+++ b/plugins/lombok/testData/box/builders/builderDefaultsOnConstructorParameters_kotlin.kt\n@@ -9,9 +9,11 @@\n @Builder\n class Entity(\n     @Builder.Default val a: Int = 1,\n-    // Not evaluatable at compile time: refers to an earlier parameter\n+    // Not evaluatable at compile time: refers to an earlier parameter,\n+    // however builder in runtime may calculate it (no instance access)\n     @Builder.Default val b: Int = a + 1,\n-    // Not evaluatable at compile time: calls a function\n+    // Not evaluatable at compile time: calls a function,\n+    // however builder in runtime may calculate it (no instance access)\n     @Builder.Default val c: Int = next(),\n     @Builder.Default val d: Int = X + Y,\n ) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9420#discussion_r4424230704"
+    },
+    "label": "POSITIVE",
+    "description": "The comment says the earlier-parameter default is not compile-time evaluatable without clarifying runtime builder behavior.",
+    "provenance": {
+        "workItemId": "pr-9420-819b9b23be14e31d",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    },
+    "syntheticExampleId": "earlier-parameter-runtime-evaluation-omitted"
+}

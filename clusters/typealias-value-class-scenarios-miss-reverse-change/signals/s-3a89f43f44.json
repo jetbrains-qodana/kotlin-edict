@@ -1,0 +1,31 @@
+{
+    "id": "s-3a89f43f44",
+    "idempotencyKey": "pr-9057-6107afa439291dff|0|NEGATIVE|compiler/build-tools/kotlin-build-tools-api-tests/src/testInputChangesTracking/kotlin/TypealiasChangesTest.kt|55e07242030595b08a8fb787db1a6762f06bd5c4|129:148",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api-tests/src/testInputChangesTracking/kotlin/TypealiasChangesTest.kt",
+        "revision": "55e07242030595b08a8fb787db1a6762f06bd5c4",
+        "expectedRanges": [
+            {
+                "start": 129,
+                "end": 148
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9057,
+        "title": "Incremental compilation fails after changing typealias used in a property type of an unchanged class",
+        "discussionMessages": [
+            "What do you think, is it worth covering the reversed change too? (value class -> typealias)",
+            "Sure, why not"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api-tests/src/testInputChangesTracking/kotlin/TypealiasChangesTest.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api-tests/src/testInputChangesTracking/kotlin/TypealiasChangesTest.kt\n@@ -73,6 +73,33 @@\n     }\n \n     @DefaultStrategyAndPlatformAgnosticScenarioTest\n+    @DisplayName(\"KT-89857: Changing a typealias should recompile the unchanged file whose inferred type carries its expansion\")\n+    @TestMetadata(\"ic-scenarios/typealias-expansion-through-inferred-type\")\n+    fun testChangingTypealiasBehindInferredTypeInUnchangedSignature(scenario: ScenarioCreator) {\n+        scenario {\n+            val mod = module(\"ic-scenarios/typealias-expansion-through-inferred-type\")\n+\n+            mod.replaceFileWithVersion(\"alias.kt\", \"change-alias-type\")\n+            mod.replaceFileWithVersion(\"ServiceUsage.kt\", \"change-alias-type\")\n+\n+            mod.compile {\n+                expectFailWithError(\n+                    \".*ServiceUsage\\\\.kt:\\\\d+:\\\\d+ Argument type mismatch: actual type is 'Int', but 'String' was expected.*\".toRegex()\n+                )\n+                when (this@scenario) {\n+                    // TODO(KT-91450): the error recovery round retries only the sources that look up the typealias, so it adds\n+                    //  `sink.kt`, but not `Service.kt`, whose property type is inferred from `makeSink()`. Once fixed, it\n+                    //  has to succeed with `assertCompiledSources(\"alias.kt\", \"sink.kt\", \"Service.kt\", \"ServiceUsage.kt\")`.\n+                    is JvmScenarioDsl -> assertCompiledSources(\"alias.kt\", \"sink.kt\", \"ServiceUsage.kt\")\n+                    // TODO(KT-89851): the klib IC cache does not track typealiases, so there is no error recovery round.\n+                    is JsScenarioDsl, is WasmScenarioDsl -> assertCompiledSources(\"alias.kt\", \"ServiceUsage.kt\")\n+                    else -> error(\"Unsupported scenario type: ${this@scenario}\")\n+                }\n+            }\n+        }\n+    }\n+\n+    @DefaultStrategyAndPlatformAgnosticScenarioTest\n     @DisplayName(\"KT-86585: Replacing a typealias with a value class should recompile the unchanged file using it as a parameter type\")\n     @TestMetadata(\"ic-scenarios/typealias-to-value-class\")\n     fun testReplacingTypealiasWithValueClass(scenario: ScenarioCreator) {\n@@ -99,7 +126,28 @@\n         }\n     }\n \n     @DefaultStrategyAndPlatformAgnosticScenarioTest\n+    @DisplayName(\"Replacing a value class with a typealias should recompile the unchanged file using it as a parameter type\")\n+    @TestMetadata(\"ic-scenarios/value-class-to-typealias\")\n+    fun testReplacingValueClassWithTypealias(scenario: ScenarioCreator) {\n+        scenario {\n+            // `@JvmInline` is required on JVM, but cannot be used in non-JVM sources\n+            val mod = when (this@scenario) {\n+                is JvmScenarioDsl -> module(\"ic-scenarios/value-class-to-typealias\")\n+                is JsScenarioDsl, is WasmScenarioDsl -> module(\"ic-scenarios/value-class-to-typealias-klib\")\n+                else -> error(\"Unsupported scenario type: ${this@scenario}\")\n+            }\n+\n+            mod.replaceFileWithVersion(\"Foo.kt\", \"change-to-typealias\")\n+            mod.replaceFileWithVersion(\"Oof.kt\", \"change-to-typealias\")\n+\n+            mod.compile {\n+                assertCompiledSources(\"Foo.kt\", \"Bar.kt\", \"Oof.kt\")\n+            }\n+        }\n+    }\n+\n+    @DefaultStrategyAndPlatformAgnosticScenarioTest\n     @DisplayName(\"KT-28233: Changing a typealias should recompile the interface using it as a member return type\")\n     @TestMetadata(\"ic-scenarios/typealias-in-interface-member-type\")\n     fun testChangingTypealiasUsedAsInterfaceMemberType(scenario: ScenarioCreator) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9057#discussion_r4495329314"
+    },
+    "label": "NEGATIVE",
+    "description": "The incremental-compilation scenarios cover replacing a value class with a typealias on JVM, JS, and Wasm.",
+    "provenance": {
+        "workItemId": "pr-9057-6107afa439291dff",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

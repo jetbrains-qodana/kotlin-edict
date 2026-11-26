@@ -1,0 +1,31 @@
+{
+    "id": "s-f2b566c4ad",
+    "idempotencyKey": "pr-8818-0c3caa82da88a932|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt|1745daf54ea86c283dc94111570e276fc775a306|95:95",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt",
+        "revision": "1745daf54ea86c283dc94111570e276fc775a306",
+        "expectedRanges": [
+            {
+                "start": 95,
+                "end": 95
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "could you add some brief kdoc? It's not clear what 'dependents' are in this context.",
+            "Addressed. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n@@ -70,24 +72,47 @@\n+        npmDependenciesReportAttributes(attributes, platform.npmDependenciesReportUsageName)\n     }\n \n-internal fun Project.createPackageJsonsFromSubprojectsResolver(platform: HasPlatformDisambiguator): Configuration {\n+internal fun Project.createNpmDependenciesReportResolver(platform: HasPlatformDisambiguator): Configuration {\n     val sharedDependencies = configurations.createDependencyScope(platform.npmSharedDependenciesConfigurationName) {\n         setInvisibleIfSupported()\n         description = \"Projects contributing to the shared-npm-project.\"\n     }\n \n-    return configurations.createResolvable(platform.npmSharedPackageJsonFilesFromSubprojectsResolverConfigurationName) {\n+    return configurations.createResolvable(platform.npmDependenciesReportResolverConfigurationName) {\n         setInvisibleIfSupported()\n-        description = \"Resolves the '${platform.npmSharedPackageJsonFilesForRootConfigurationName}' package.json files of the projects in '${platform.npmSharedDependenciesConfigurationName}'.\"\n+        description = \"Resolves the '${platform.npmDependenciesReportConfigurationName}' npm dependency reports of the projects in '${platform.npmSharedDependenciesConfigurationName}'.\"\n         extendsFrom(sharedDependencies.get())\n-        sharedPackageJsonAttributes(attributes, platform.npmSharedPackageJsonFilesForRootUsageName)\n+        npmDependenciesReportAttributes(attributes, platform.npmDependenciesReportUsageName)\n     }\n }\n \n+internal const val NPM_DEPENDENCY_REPORT_ARTIFACT_TYPE = \"kotlin-npm-dependency-report\"\n+\n+private const val JSON_TYPE = \"json\"\n+\n+private const val FILE_DEPENDENCY_USAGE = \"kotlinNpmFileDependency\"\n+\n-internal fun Project.maybeCreatePackageJsonForDependents(\n+/** Offers the main compilation's report to projects that depend on this one, next to its klib. */\n+internal fun Project.createNpmRuntimeDependenciesVariant(\n     target: KotlinJsIrTarget,\n     platform: HasPlatformDisambiguator,\n-): Configuration =\n-    configurations.maybeCreateConsumable(target.npmSharedPackageJsonForDependentsConfigurationName) {\n-        setInvisibleIfSupported()\n-        description = \"Shared package.json of the '${target.name}' target for dependent projects.\"\n-        sharedPackageJsonAttributes(attributes, platform.npmSharedPackageJsonForDependentsUsageName)\n+    report: Provider<RegularFile>,\n+) {\n+    val runtimeElements = configurations.getByName(target.runtimeElementsConfigurationName)\n+    runtimeElements.outgoing.variants.create(target.npmRuntimeDependenciesVariantName) { variant ->\n+        variant.attributes.attribute(Usage.USAGE_ATTRIBUTE, usageByName(platform.npmRuntimeDependenciesUsageName))\n+        variant.registerArtifact(report, type = NPM_DEPENDENCY_REPORT_ARTIFACT_TYPE)\n+    }\n+}\n+\n+internal fun Project.registerOncePackageJsonToNpmDependencyReportTransform(target: KotlinJsIrTarget, platform: HasPlatformDisambiguator) {\n+    val registeredKey = \"PackageJsonToNpmDependencyReportTransform.${platform.platformName}\"\n+    if (!extensions.extraProperties.has(registeredKey)) {\n+        registerPackageJsonToNpmDependencyReportTransform(target, platform)\n+        extensions.extraProperties[registeredKey] = true\n+    }\n+}\n+\n+/** Covers Maven klibs and `files(...)` klibs, unpacked klibs and `package.json` files, which come without a report. */\n+private fun Project.registerPackageJsonToNpmDependencyReportTransform(target: KotlinJsIrTarget, platform: HasPlatformDisambiguator) {\n+    val fileDependencyUsage = usageByName(FILE_DEPENDENCY_USAGE)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4401891894"
+    },
+    "label": "NEGATIVE",
+    "description": "The variant helper documents that it offers the main compilation's report beside its klib to projects that depend on this project.",
+    "provenance": {
+        "workItemId": "pr-8818-0c3caa82da88a932",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

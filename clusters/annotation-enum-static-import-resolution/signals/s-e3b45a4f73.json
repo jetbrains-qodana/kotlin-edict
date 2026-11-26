@@ -1,0 +1,32 @@
+{
+    "id": "s-e3b45a4f73",
+    "idempotencyKey": "pr-9073-5d48231e7ebea121|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt|c1605e1537f470a1e66ff591fa47f6ce7877dba2|127:128",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt",
+        "revision": "c1605e1537f470a1e66ff591fa47f6ce7877dba2",
+        "expectedRanges": [
+            {
+                "start": 127,
+                "end": 128
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9073,
+        "title": "KT-90357, KT-90361…: Fix Java annotation handling and resolve nested imports to prevent backend crashes",
+        "discussionMessages": [
+            "I wonder why we make the externalResolver always returning null?\nCan't it be `@myAnn(Integer.MAX_VALUE) void foo() {}`?",
+            "Thanks for catching it. The investigation discovered a somewhat broader problem [KT-90786](https://youtrack.jetbrains.com/issue/KT-90786). It is not caused by this PR, but I added a test (in a separate commit) and a fix (in an amend commit)."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt\n+++ b/compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt\n@@ -106,27 +107,23 @@\n     return when (tree.getType(valueNode)) {\n         JavaSyntaxElementType.LITERAL_EXPRESSION -> {\n             val value = JavaLiteralParser.evaluateLiteral(valueNode, tree)\n-            JavaLiteralAnnotationArgumentOverAst(name, value)\n+            if (value != null) JavaLiteralAnnotationArgumentOverAst(name, value) else JavaUnknownAnnotationArgumentOverAst(name)\n         }\n         JavaSyntaxElementType.ARRAY_INITIALIZER_EXPRESSION, JavaSyntaxElementType.ANNOTATION_ARRAY_INITIALIZER -> {\n             JavaArrayAnnotationArgumentOverAst(name, valueNode, tree, resolutionContext)\n         }\n         JavaSyntaxElementType.REFERENCE_EXPRESSION -> {\n-            // Could be an enum entry reference (e.g. `RetentionPolicy.RUNTIME`) or a const-val\n-            // reference (e.g. `KotlinClass.FOO_INT`). These are disambiguated here through\n-            // `JavaResolutionContext.resolveConstFieldValue` (session-backed): if the reference\n-            // does not resolve to a const value (or the session has no symbol provider —\n-            // parsing-level unit fixtures), fall back to the enum-entry shape.\n-            val enumArg = JavaEnumValueAnnotationArgumentOverAst(name, valueNode, tree, resolutionContext)\n-            val classId = enumArg.enumClassId\n-            val constValue = if (classId != null) {\n-                resolveConstFieldValue(classId, enumArg.entryName, c = resolutionContext)\n-            } else null\n-            // Not a `const val`: the reference may still name a Java `static final` constant of\n-            // this compilation unit, that is evaluated on the AST.\n-            val value = constValue ?: ConstantEvaluator(tree, resolutionContext) { _, _, _ -> null }\n-                .evaluate(valueNode)\n-            if (value != null) JavaLiteralAnnotationArgumentOverAst(name, value) else enumArg\n+            // An enum entry or a constant field; an enum class can declare both.\n+            when (val resolution = ConstantEvaluator(tree, resolutionContext).resolveReference(valueNode)) {\n+                is MemberResolutionResult.EnumEntry ->\n+                    JavaEnumValueAnnotationArgumentOverAst(name, resolution.enumClassId, resolution.entryName)\n+                is MemberResolutionResult.Constant -> JavaLiteralAnnotationArgumentOverAst(name, resolution.value)\n+                MemberResolutionResult.NonConstantField -> JavaUnknownAnnotationArgumentOverAst(name)\n+                is MemberResolutionResult.Unresolved ->\n+                    createUnresolvedReferenceArgument(\n+                        name, tree.referenceNameParts(valueNode), resolution.reference, resolutionContext,\n+                    )\n+            }\n         }\n         JavaSyntaxElementType.CLASS_OBJECT_ACCESS_EXPRESSION -> {\n             JavaClassObjectAnnotationArgumentOverAst(name, valueNode, tree, resolutionContext)\n@@ -138,7 +135,7 @@\n         JavaSyntaxElementType.POLYADIC_EXPRESSION, JavaSyntaxElementType.PARENTH_EXPRESSION,\n         JavaSyntaxElementType.TYPE_CAST_EXPRESSION -> {\n             val value = ConstantEvaluator(tree, resolutionContext).evaluate(valueNode)\n-            JavaLiteralAnnotationArgumentOverAst(name, value)\n+            if (value != null) JavaLiteralAnnotationArgumentOverAst(name, value) else JavaUnknownAnnotationArgumentOverAst(name)\n         }\n         else -> {\n             JavaUnknownAnnotationArgumentOverAst(name)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9073#discussion_r4379054511"
+    },
+    "label": "POSITIVE",
+    "description": "Annotation reference evaluation installs an external resolver that always returns null, preventing external constants from resolving.",
+    "provenance": {
+        "workItemId": "pr-9073-5d48231e7ebea121",
+        "analysisBatchId": "3f057f163af9d386cc77ab1b"
+    },
+    "syntheticExampleId": "annotation-external-constant-null-resolver"
+}

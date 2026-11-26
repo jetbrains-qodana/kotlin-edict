@@ -1,0 +1,34 @@
+{
+    "id": "s-b41c82bde1",
+    "idempotencyKey": "pr-9159-56abba75b128796a|0|NEGATIVE|libraries/tools/kotlin-maven-plugin-test/src/test/kotlin/org/jetbrains/kotlin/maven/KaptIT.kt|3d47f214152c5e435a3ac6588fd5a0ad73afcfb2|114:114",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-maven-plugin-test/src/test/kotlin/org/jetbrains/kotlin/maven/KaptIT.kt",
+        "revision": "3d47f214152c5e435a3ac6588fd5a0ad73afcfb2",
+        "expectedRanges": [
+            {
+                "start": 114,
+                "end": 114
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9159,
+        "title": "KAPT: Adapt FIR header mode to KAPT",
+        "discussionMessages": [
+            "Why is Kotlin daemon disabled on windows host?",
+            "Fixed",
+            "I see it is still being disabled",
+            "Ah, my bad, you meant the Maven test. The reason is because in Gradle, classloaders are cleaned up after the execution and thus there is no .jar file locks preventing a cleanup after the test. Maven compiler daemon does not do such cleanup and the compiler daemon keeps the files locked after maven exits. Anyway, filed https://youtrack.jetbrains.com/issue/KT-90859",
+            "Please add a comment with a link to the issue above this line"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-maven-plugin-test/src/test/kotlin/org/jetbrains/kotlin/maven/KaptIT.kt\n+++ b/libraries/tools/kotlin-maven-plugin-test/src/test/kotlin/org/jetbrains/kotlin/maven/KaptIT.kt\n@@ -111,6 +111,7 @@\n     @MavenTest\n     @DisplayName(\"KAPT generates stubs in header mode\")\n     fun testKaptHeaderMode(mavenVersion: TestVersions.Maven) {\n+        // TODO: Cleanup classloaders after the execution in Maven as well. KT-90859\n         val buildOptions = if (isWindowsHost) buildOptions.copy(useKotlinDaemon = false) else buildOptions\n         testProject(\"test-kapt-generateKotlinCode\", mavenVersion, buildOptions) {\n             modifyPomXml(\"app/pom.xml\") {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9159#discussion_r4390000027"
+    },
+    "label": "NEGATIVE",
+    "description": "Explain why the Maven KAPT header-mode test disables the Kotlin daemon on Windows and link the cleanup issue.",
+    "provenance": {
+        "workItemId": "pr-9159-56abba75b128796a",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

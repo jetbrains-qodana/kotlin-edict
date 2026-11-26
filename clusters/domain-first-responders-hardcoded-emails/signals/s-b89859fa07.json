@@ -1,0 +1,37 @@
+{
+    "id": "s-b89859fa07",
+    "idempotencyKey": "pr-8918-6f07727224ebb441|0|POSITIVE|repo/gradle-build-conventions/test-federation-convention/src/main/generated/domains.kt|6a44902d063b9418578d1e9ba883795838a32fdf|35:35",
+    "fileRevision": {
+        "path": "repo/gradle-build-conventions/test-federation-convention/src/main/generated/domains.kt",
+        "revision": "6a44902d063b9418578d1e9ba883795838a32fdf",
+        "expectedRanges": [
+            {
+                "start": 35,
+                "end": 35
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8918,
+        "title": "[Build] Add teams and firstResponders to domains",
+        "discussionMessages": [
+            "I suggest only have responsible teams, and avoid sharing emails. I'm afraid in such form it will be hard to support, and if there's a duty in the team such list of individual contributors can be even misleading.",
+            "I wonder how this would be different from the emails we already do have in codeowners? \r\nFrom the previous ideas we had, I would expect that a firstResponder is required to build automatin. \r\nShould we use names instead of emails?",
+            "> I wonder how this would be different from the emails we already do have in codeowners?\r\n\r\nI believe in the code-owners it was more an exception (it mostly teams), and it was mostly done by involved people themself (like if someone volunteered to the activity outside of the team). The difference here, that we put it as a system instead of the corner case. I guess it's fine if people are aligned.\r\n\r\n> From the previous ideas we had, I would expect that a firstResponder is required to build automation.\r\nShould we use names instead of emails?\r\n\r\nI was expected that mostly it's going to be someone in a duty not a rigid list. ",
+            "> I expected that it would mostly be someone on duty, not a rigid list.\r\n\r\nYes, this is true. If a team defines a 'duty' person somewhere accessible to our automation, then we can read the team from the domain and ping the corresponding duty. If a team does not have a fixed duty, then having a contact point may still be required in some form (otherwise we would need to ping the entire team, or pick someone at random?)  \r\n\r\nI'd say that: Until we do have any automation built around duty or 'selecting someone from the team ', a list of 'responsible people' that can be contacted seems to be a good starting point.",
+            "Let me clarify. I think it's great to have a connection between teams and domains. That's something that can stay - it already provides an understanding of domain ownership. And I expect it's enough for the first level of communication.\r\n\r\nIt's also great that we have a list of first responders - it's something we can start with internally.\r\n\r\nBut this MR does more than just collect a list of responders. It also introduces a new concept in domains when we don't clearly understand how it's going to be used (maybe automation won't need it after all, an example with the Kotlin Infra shows that list should be revised first), encourages sharing email addresses, suggests listing multiple people on the team, and adds the effort of keeping the list up to date through PRs to the repo. I don't think we need all of this **yet**, and it doesn't look like a final solution too.\r\n\r\nSo I recommend postponing the introduction of a fixed list of first responders in the repo until we have a clear understanding that it's something we actually need.\r\n\r\n",
+            "What would be wrong with the responders listed in the `BuildInfrastructure` domain?",
+            "> What would be wrong with the responders listed in the BuildInfrastructure domain?\r\n\r\nThe person on duty \"Kotlin Infra Duty\" should be used instead, pinging other people as first responders is undesirable. ",
+            "Got it! Quick idea: Using Slack handles isn't an option, right? This way, we could list `@kotlin-infrastructure-duty` here as the only option"
+        ],
+        "diffPositiveToNegative": "--- a/repo/gradle-build-conventions/test-federation-convention/src/main/generated/domains.kt\n+++ b/repo/gradle-build-conventions/test-federation-convention/src/main/generated/domains.kt\n@@ -13,6 +13,7 @@\n     CoreLibs,\n     AnalysisApi,\n     BuildToolsApi,\n+    BuildToolsLibraries,\n     SwiftExport,\n     CompilerPlugins,\n     DocumentationModel,\n@@ -32,7 +33,6 @@\n     override val exclude: List<String> = listOf()\n     override val mustRunAllTestsOnChangesIn: List<DomainInfo> by lazy { listOf(CoreLibsDomainInfo) }\n     override val team: String = \"Kotlin Frontend\"\n-    override val firstResponders: List<String> = listOf(\"dmitriy.novozhilov@jetbrains.com\", \"kirill.rakhman@jetbrains.com\")\n }\n \n internal object FrontendDomainInfo : DomainInfo {\n@@ -41,7 +41,6 @@\n     override val exclude: List<String> = listOf()\n     override val mustRunAllTestsOnChangesIn: List<DomainInfo> by lazy { listOf(CoreLibsDomainInfo, CompilerInfrastructureDomainInfo) }\n     override val team: String = \"Kotlin Frontend\"\n-    override val firstResponders: List<String> = listOf(\"kirill.rakhman@jetbrains.com\", \"ilya.chernikov@jetbrains.com\", \"mikhail.glukhikh@jetbrains.com\")\n }\n \n internal object CommonBackendDomainInfo : DomainInfo {\n@@ -50,7 +49,6 @@\n     override val exclude: List<String> = listOf()\n     override val mustRunAllTestsOnChangesIn: List<DomainInfo> by lazy { listOf(CoreLibsDomainInfo, CompilerInfrastructureDomainInfo, FrontendDomainInfo) }\n     override val team: String = \"Kotlin Common Backend\"\n-    override val firstResponders: List<String> = listOf(\"dmitriy.dolovov@jetbrains.com\", \"ivan.kylchik@jetbrains.com\", \"milosz.piekutowski@jetbrains.com\")\n }\n \n internal object JvmDomainInfo : DomainInfo {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8918#discussion_r4261441643"
+    },
+    "label": "POSITIVE",
+    "description": "Generated domain metadata hard-codes individual first-responder email addresses before the responder process is defined.",
+    "provenance": {
+        "workItemId": "pr-8918-6f07727224ebb441",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

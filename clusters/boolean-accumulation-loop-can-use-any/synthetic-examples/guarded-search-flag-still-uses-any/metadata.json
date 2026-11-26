@@ -1,0 +1,11 @@
+{
+    "id": "guarded-search-flag-still-uses-any",
+    "fileName": "GuardedSearchFlagStillUsesAny.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 7
+        }
+    ]
+}

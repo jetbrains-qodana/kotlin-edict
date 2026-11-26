@@ -1,0 +1,6 @@
+{
+    "id": "static-star-import-facade-fallback",
+    "fileName": "StaticStarImportFacadeFallback.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

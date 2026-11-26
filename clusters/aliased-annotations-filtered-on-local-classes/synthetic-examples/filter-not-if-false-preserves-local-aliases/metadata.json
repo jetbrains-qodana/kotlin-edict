@@ -1,0 +1,6 @@
+{
+    "id": "filter-not-if-false-preserves-local-aliases",
+    "fileName": "FilterNotIfFalsePreservesLocalAliases.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

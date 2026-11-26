@@ -1,0 +1,31 @@
+{
+    "id": "s-bd0024d35f",
+    "idempotencyKey": "pr-8818-a4aa78cc9714f8a3|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KlibToNpmDependencyReportTransform.kt|88d8d61b67679d450e6c25d546f580500911465a|27:27",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KlibToNpmDependencyReportTransform.kt",
+        "revision": "88d8d61b67679d450e6c25d546f580500911465a",
+        "expectedRanges": [
+            {
+                "start": 27,
+                "end": 27
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "Possibly shouldn't be cacheable, since it's a simple local file unpack operation?",
+            "Removed. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KlibToNpmDependencyReportTransform.kt\n+++ /dev/null\n@@ -1,60 +0,0 @@\n-/*\n- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.\n- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n- */\n-\n-package org.jetbrains.kotlin.gradle.targets.web.npm.shared\n-\n-import org.gradle.api.artifacts.transform.CacheableTransform\n-import org.gradle.api.artifacts.transform.InputArtifact\n-import org.gradle.api.artifacts.transform.TransformAction\n-import org.gradle.api.artifacts.transform.TransformOutputs\n-import org.gradle.api.artifacts.transform.TransformParameters\n-import org.gradle.api.file.FileSystemLocation\n-import org.gradle.api.provider.Property\n-import org.gradle.api.provider.Provider\n-import org.gradle.api.tasks.Input\n-import org.gradle.api.tasks.PathSensitive\n-import org.gradle.api.tasks.PathSensitivity\n-import org.jetbrains.kotlin.gradle.internal.json.KgpJson\n-import org.jetbrains.kotlin.gradle.targets.js.npm.NpmProject\n-import org.jetbrains.kotlin.gradle.targets.js.npm.PackageJsonDependencies\n-import org.jetbrains.kotlin.gradle.targets.js.npm.isCompatibleArchive\n-import java.io.File\n-import java.util.zip.ZipFile\n-\n-/** Reads the `package.json` of a klib that comes without an [NpmDependencyReport]. */\n-@CacheableTransform\n-internal abstract class KlibToNpmDependencyReportTransform : TransformAction<KlibToNpmDependencyReportTransform.Parameters> {\n-\n-    interface Parameters : TransformParameters {\n-        @get:Input\n-        val target: Property<String>\n-    }\n-\n-    @get:InputArtifact\n-    @get:PathSensitive(PathSensitivity.NONE)\n-    abstract val klib: Provider<FileSystemLocation>\n-\n-    override fun transform(outputs: TransformOutputs) {\n-        val klib = klib.get().asFile\n-        val packageJson = klib.packageJsonText() ?: return\n-        val dependencies = KgpJson.default.decodeFromString<PackageJsonDependencies>(packageJson)\n-\n-        val report = CompilationNpmDependencyReport(\n-            dependencies = dependencies.dependencies,\n-            peerDependencies = dependencies.peerDependencies,\n-            optionalDependencies = dependencies.optionalDependencies,\n-        )\n-        NpmDependencyReport(parameters.target.get(), mapOf(klib.nameWithoutExtension to report))\n-            .writeTo(outputs.file(NPM_DEPENDENCY_REPORT_FILE_NAME))\n-    }\n-\n-    private fun File.packageJsonText(): String? = when {\n-        isDirectory -> resolve(NpmProject.PACKAGE_JSON).takeIf { it.isFile }?.readText()\n-        isCompatibleArchive -> ZipFile(this).use { zip ->\n-            zip.getEntry(NpmProject.PACKAGE_JSON)?.let { zip.getInputStream(it).reader().use { reader -> reader.readText() } }\n-        }\n-        else -> null\n-    }\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4456506432"
+    },
+    "label": "POSITIVE",
+    "description": "A simple local file-unpack artifact transform is marked cacheable even though caching adds overhead without useful reuse.",
+    "provenance": {
+        "workItemId": "pr-8818-a4aa78cc9714f8a3",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

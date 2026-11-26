@@ -1,0 +1,44 @@
+package org.jetbrains.kotlin.fir.syntax
+
+import org.jetbrains.kotlin.KtSourceElement
+import org.jetbrains.kotlin.config.ParserMode
+import org.jetbrains.kotlin.fir.FirSession
+import org.jetbrains.kotlin.fir.FirSessionComponent
+import org.jetbrains.kotlin.fir.NoMutableState
+import org.jetbrains.kotlin.name.Name
+
+/**
+ * Provides syntax-specific services for the source elements of a [org.jetbrains.kotlin.fir.FirSession].
+ *
+ * There is one implementation per [ParserMode]; it must match the kind of source elements produced by the raw FIR builder
+ * used for the session's sources.
+ * The implementation is registered only for source sessions (in the CLI, it's selected by [org.jetbrains.kotlin.config.parserMode]);
+ * the Analysis API always uses the PSI-based implementation.
+ *
+ * The API of this class must not expose IntelliJ platform types,
+ * since the [ParserMode.KmpTree]-based implementation is intended to be free of the IntelliJ platform dependency.
+ */
+@NoMutableState
+abstract class FirSyntaxComponent<T> : FirSessionComponent {
+    abstract val parserMode: ParserMode
+
+    abstract fun KtSourceElement.unwrap(): T
+
+    abstract fun KtSourceElement.findContextParameterListSources(): List<KtSourceElement>
+
+    abstract fun KtSourceElement.findFunctionTypeContextParameterListSource(): KtSourceElement?
+
+    abstract fun KtSourceElement.findDefaultValueSource(): KtSourceElement?
+
+    abstract fun KtSourceElement.findValOrVarKeywordSource(): KtSourceElement?
+
+    abstract fun KtSourceElement.findExplicitReceiverOfDotQualifiedSource(): KtSourceElement?
+
+    abstract fun KtSourceElement.findParameterNameSource(name: Name): KtSourceElement?
+
+    abstract fun KtSourceElement.getContainingStringTemplateEntriesCount(): Int?
+
+    abstract fun KtSourceElement.isTrailingLambdaOnNewLine(): Boolean
+}
+
+val FirSession.syntaxComponent: FirSyntaxComponent<*> by FirSession.Companion.sessionComponentAccessor()

@@ -1,0 +1,11 @@
+{
+    "id": "kdoc-default-omits-runtime-explanation",
+    "fileName": "KDocBuilderDefault.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ]
+}

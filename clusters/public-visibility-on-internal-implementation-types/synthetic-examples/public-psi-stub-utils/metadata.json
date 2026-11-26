@@ -1,0 +1,11 @@
+{
+    "id": "public-psi-stub-utils",
+    "fileName": "Utils.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

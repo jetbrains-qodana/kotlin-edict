@@ -1,0 +1,32 @@
+{
+    "id": "s-4d93eec8b3",
+    "idempotencyKey": "pr-8818-647518243a147b6a|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt|838379cad149deb5bf350249405d1264311ed317|104:104",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt",
+        "revision": "838379cad149deb5bf350249405d1264311ed317",
+        "expectedRanges": [
+            {
+                "start": 104,
+                "end": 104
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "Why `addAllLater()` instead of `extendsFrom()`?",
+            "`extendsFrom` takes every dependency and cannot filter. Test compilation gets main output as file dependency, so report task would compile main just to collect npm metadata. `addAllLater` with provider stays lazy and drops it. Functional test checks `jsTestNpmDependenciesReport` does not depend on `compileKotlinJs`.\r\n",
+            "https://youtrack.jetbrains.com/issue/KT-91220/Collect-npm-runtime-dependencies-through-extendsFrom-instead-of-addAllLater\r\n"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n@@ -101,4 +141,6 @@\n         usesPlatformOf(compilation.target)\n         attributes.attribute(Usage.USAGE_ATTRIBUTE, KotlinUsages.consumerRuntimeUsage(compilation.target))\n         attributes.attribute(Category.CATEGORY_ATTRIBUTE, categoryByName(Category.LIBRARY))\n-        dependencies.addAllLater(runtimeDependencies)\n+        listOf(API_SCOPE, IMPLEMENTATION_SCOPE, RUNTIME_ONLY_SCOPE).forEach { scope ->\n+            // TODO(KT-91337): for associated compilations, this holds main output and triggers main compile.\n+            extendsFrom(compilationDependencyConfigurationByScope(compilation, scope))\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4400946982"
+    },
+    "label": "POSITIVE",
+    "description": "The resolver copies a provider-computed dependency list with addAllLater instead of inheriting the dependency configurations.",
+    "provenance": {
+        "workItemId": "pr-8818-647518243a147b6a",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

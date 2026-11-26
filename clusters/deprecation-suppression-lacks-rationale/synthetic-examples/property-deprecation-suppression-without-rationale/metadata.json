@@ -1,0 +1,11 @@
+{
+    "id": "property-deprecation-suppression-without-rationale",
+    "fileName": "PropertyDeprecationSuppressionWithoutRationale.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+{
+    "id": "s-4a38d84fca",
+    "idempotencyKey": "annotation-enum-static-import-resolution|commit-bd89a179f07702f2|0|POSITIVE|compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt|e0c36463ac98b33edc32b4c3cebac1426f4f6006|124:124",
+    "fileRevision": {
+        "path": "compiler/java-direct/src/org/jetbrains/kotlin/java/direct/model/JavaAnnotationOverAst.kt",
+        "revision": "e0c36463ac98b33edc32b4c3cebac1426f4f6006",
+        "expectedRanges": [
+            {
+                "start": 124,
+                "end": 124
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "bd89a179f07702f28c3d37914eb045b0fcde13eb",
+        "url": "https://github.com/JetBrains/kotlin/commit/bd89a179f07702f28c3d37914eb045b0fcde13eb"
+    },
+    "label": "POSITIVE",
+    "description": "Annotation reference arguments fell back to enum entries when const-val lookup failed, so Java static-final references were not evaluated.",
+    "provenance": {
+        "workItemId": "commit-bd89a179f07702f2"
+    },
+    "syntheticExampleId": "annotation-reference-skips-java-static-final-evaluation"
+}

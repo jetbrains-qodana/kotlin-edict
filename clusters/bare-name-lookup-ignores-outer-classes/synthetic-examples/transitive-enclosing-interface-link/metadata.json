@@ -1,0 +1,11 @@
+{
+    "id": "transitive-enclosing-interface-link",
+    "fileName": "TransitiveEnclosingInterfaceLink.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 20,
+            "end": 20
+        }
+    ]
+}

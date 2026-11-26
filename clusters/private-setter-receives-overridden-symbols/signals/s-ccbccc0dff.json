@@ -1,0 +1,31 @@
+{
+    "id": "s-ccbccc0dff",
+    "idempotencyKey": "pr-9632-8446a849a1e24ef6|1|NEGATIVE|compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/overrides/IrFakeOverrideBuilder.kt|5394f3db68d2f15d5e2fe3ad046dd79056814605|52:52",
+    "fileRevision": {
+        "path": "compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/overrides/IrFakeOverrideBuilder.kt",
+        "revision": "5394f3db68d2f15d5e2fe3ad046dd79056814605",
+        "expectedRanges": [
+            {
+                "start": 52,
+                "end": 52
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9632,
+        "title": "FIR2IR: do not include private setters in overridenSymbols during fake override construction",
+        "discussionMessages": [
+            "I think there is also a bug in the opposite direction. If `this.setter` is private, it also shouldn't override anything. \n(Also, there is a more generic fix in #9030 of the similar thing, but I'd merge this separately anyway). ",
+            "Fixed and updated IR verifier to check this case too."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/overrides/IrFakeOverrideBuilder.kt\n+++ b/compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/overrides/IrFakeOverrideBuilder.kt\n@@ -48,10 +48,10 @@\n                     this.getter?.let { getter ->\n                         getter.overriddenSymbols = overriddenProperties.memoryOptimizedMapNotNull { it.owner.getter?.symbol }\n                     }\n-                    this.setter?.let { setter ->\n+                    // Filter out private setters (KT-91399)\n+                    this.setter?.takeUnless { DescriptorVisibilities.isPrivate(it.visibility) }?.let { setter ->\n                         setter.overriddenSymbols = overriddenProperties.memoryOptimizedMapNotNull {\n-                            // Filter out private setters (KT-91399)\n-                            it.owner.setter?.takeUnless { setter -> setter.visibility == DescriptorVisibilities.PRIVATE }?.symbol\n+                            it.owner.setter?.takeUnless { setter -> DescriptorVisibilities.isPrivate(setter.visibility) }?.symbol\n                         }\n                     }\n                     this.overriddenSymbols = overriddenProperties\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9632#discussion_r4510948394"
+    },
+    "label": "NEGATIVE",
+    "description": "Private setters are excluded before assigning overridden symbols, preventing them from overriding base accessors.",
+    "provenance": {
+        "workItemId": "pr-9632-8446a849a1e24ef6",
+        "analysisBatchId": "8943163217b8572a3711d2ea"
+    }
+}

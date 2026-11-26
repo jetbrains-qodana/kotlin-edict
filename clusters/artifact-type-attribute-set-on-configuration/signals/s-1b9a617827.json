@@ -1,0 +1,36 @@
+{
+    "id": "s-1b9a617827",
+    "idempotencyKey": "pr-8461-eb7085c034dfa345|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/internal/WitPreparationSetupAction.kt|3e6022545ae480671b1a9c25a6a78d1cacc26b1f|57:57,77:77",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/internal/WitPreparationSetupAction.kt",
+        "revision": "3e6022545ae480671b1a9c25a6a78d1cacc26b1f",
+        "expectedRanges": [
+            {
+                "start": 57,
+                "end": 57
+            },
+            {
+                "start": 77,
+                "end": 77
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8461,
+        "title": "Wasm component model",
+        "discussionMessages": [
+            "in gradle we shouldn't add ARTIFACT_TYPE_ATTRIBUTE directly to configuration.\n\ninstead, other attributes should be used.\n\nand in your case it feels like you need to have artifact view on  runtimeDependencyConfiguration where you can request custom artifactType",
+            "Did it with `artifactView`"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/internal/WitPreparationSetupAction.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/component/internal/WitPreparationSetupAction.kt\n@@ -34,54 +13,27 @@\n-        runtimeDependencyConfiguration,\n-    )\n-\n-    if (compilation.isMain()) {\n-        createWitOutputConsumableConfiguration(\n-            compilation,\n-            runtimeDependencyConfiguration,\n-        )\n-    }\n-}\n+/**\n+ * Exposes the `wit` directory of the project as a secondary variant of its runtime elements,\n+ * so that consumers can request WIT declarations of a project dependency\n+ * by the [KOTLIN_WASM_WIT_ARTIFACT_TYPE] artifact type.\n+ *\n+ * WIT declarations of published libraries are extracted from their klibs by [WitExtractionTransform],\n+ * but klibs of project dependencies do not contain the `wit` directory of the producing project,\n+ * so it has to be exposed as a separate artifact.\n+ */\n+internal val WitPreparationSetupAction = KotlinTargetSideEffect { target ->\n+    if (target !is KotlinJsIrTarget || target.wasmTargetType != KotlinWasmTargetType.WASI) return@KotlinTargetSideEffect\n \n-private fun createWitResolvableConfiguration(\n-    compilation: KotlinJsIrCompilation,\n-    runtimeDependencyConfiguration: Configuration?,\n-) {\n-    val target = compilation.target\n     val project = target.project\n \n-    val witConfiguration = compilation.project.configurations.maybeCreateResolvable(compilation.witConfigurationName) {\n-        description = \"Resolves WIT declarations.\"\n-        setInvisibleIfSupported()\n-        KotlinUsages.configureProducerRuntimeUsage(this, target)\n-        attributes.attribute(Category.CATEGORY_ATTRIBUTE, project.categoryByName(Category.LIBRARY))\n-        attributes.attribute(ArtifactTypeDefinition.ARTIFACT_TYPE_ATTRIBUTE, KOTLIN_WASM_WIT_ARTIFACT_TYPE)\n-\n-        usesPlatformOf(target)\n-    }\n-\n-    witConfiguration.extendsFrom(runtimeDependencyConfiguration)\n+    project.configurations.getByName(target.runtimeElementsConfigurationName)\n+        .outgoing\n+        .variants\n+        .maybeCreate(WIT_SECONDARY_VARIANT_NAME)\n+        .artifact(project.layout.projectDirectory.dir(WIT_DIRECTORY_NAME)) {\n+            it.type = KOTLIN_WASM_WIT_ARTIFACT_TYPE\n+        }\n }\n \n-private fun createWitOutputConsumableConfiguration(\n-    compilation: KotlinJsIrCompilation,\n-    runtimeDependencyConfiguration: Configuration?,\n-) {\n-    val target = compilation.target\n-    val project = target.project\n-\n-    val witOutputConfiguration = project.configurations.maybeCreateConsumable(compilation.witOutputConfigurationName) {\n-        description = \"Consumable configuration with WIT declarations.\"\n-        setInvisibleIfSupported()\n-        KotlinUsages.configureProducerRuntimeUsage(this, target)\n-        attributes.attribute(Category.CATEGORY_ATTRIBUTE, project.categoryByName(Category.LIBRARY))\n-        attributes.attribute(ArtifactTypeDefinition.ARTIFACT_TYPE_ATTRIBUTE, KOTLIN_WASM_WIT_ARTIFACT_TYPE)\n-        usesPlatformOf(target)\n-\n-        project.artifacts.add(\n-            compilation.witOutputConfigurationName,\n-            project.layout.projectDirectory.dir(WIT_DIRECTORY_NAME)\n-        )\n-    }\n-\n-    witOutputConfiguration.extendsFrom(runtimeDependencyConfiguration)\n-}\n+/**\n+ * Name of the secondary variant with WIT declarations of a project.\n+ */\n+internal const val WIT_SECONDARY_VARIANT_NAME = \"wit\"\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8461#discussion_r4385861458"
+    },
+    "label": "POSITIVE",
+    "description": "WIT artifact types are attached directly to custom resolvable and consumable configurations.",
+    "provenance": {
+        "workItemId": "pr-8461-eb7085c034dfa345",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    },
+    "syntheticExampleId": "artifact-type-set-on-consumable-configuration"
+}

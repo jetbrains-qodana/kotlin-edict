@@ -1,0 +1,31 @@
+{
+    "id": "s-77945d2898",
+    "idempotencyKey": "pr-9045-9e5b43751eec6fcf|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/arguments/ProfileCompilerCommandRelated.kt|dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36|41:41",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/arguments/ProfileCompilerCommandRelated.kt",
+        "revision": "dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36",
+        "expectedRanges": [
+            {
+                "start": 41,
+                "end": 41
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "internal?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/arguments/ProfileCompilerCommandRelated.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/arguments/ProfileCompilerCommandRelated.kt\n@@ -20,7 +25,7 @@\n }\n \n internal fun applyProfileCompilerCommand(\n-    currentValue: ProfileCompilerCommandImpl?,\n+    @Suppress(\"unused\") currentValue: ProfileCompilerCommandImpl?,\n     compilerArgs: K2JVMCompilerArguments,\n ): ProfileCompilerCommandImpl? {\n     val stringValue = compilerArgs.profileCompilerCommand ?: return null\n@@ -32,10 +37,11 @@\n     return ProfileCompilerCommandImpl(Path(parts[0]), parts[1], Path(parts[2]))\n }\n \n-public class ProfileCompilerCommandImpl(\n-    public val profilerPath: Path,\n-    public val command: String,\n-    public val outputDir: Path,\n+@Serializable\n+internal class ProfileCompilerCommandImpl(\n+    val profilerPath: Path,\n+    val command: String,\n+    val outputDir: Path,\n ) {\n     override fun equals(other: Any?): Boolean {\n         if (this === other) return true\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375374100"
+    },
+    "label": "NEGATIVE",
+    "description": "ProfileCompilerCommandImpl uses internal visibility for the implementation-only type.",
+    "provenance": {
+        "workItemId": "pr-9045-9e5b43751eec6fcf",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    },
+    "syntheticExampleId": "internal-serializable-profile-compiler-command"
+}

@@ -1,0 +1,37 @@
+{
+    "id": "s-49903b1768",
+    "idempotencyKey": "pr-9045-a67ebea0c5cb4318|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/build.gradle.kts|dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36|17:17",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/build.gradle.kts",
+        "revision": "dfb9f674ed0791dc2d47c2ca7c8dea3d0209ba36",
+        "expectedRanges": [
+            {
+                "start": 17,
+                "end": 17
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9045,
+        "title": "Road to Daemon-over-BTA 1: freeze compat, compiler arguments refactor, add serialization",
+        "discussionMessages": [
+            "Q: But this means that all consumers will now have to add those two libraries to their setup, right? What if customers use their own version of the serialization library (since it's quite popular) - could that cause any issues? Should the library be embedded into BTA instead?",
+            "if they just depend on BTA using regular maven resolution they won't have to add anything, it will just resolve as a transitive dependency\r\n\r\nin fact we already use serialization & protobuf in the CRI impl artifact, now we're just moving it to the main bta-impl as well",
+            "> if they just depend on BTA using regular maven resolution they won't have to add anything, it will just resolve as a transitive dependency\r\n\r\nAre you sure? I remember back on Buck we had to include all transitive libraries on the classpath to make it work. But that was back with V1.",
+            "well yes you have to have all transitive dependencies on the classpath, but what I mean it usually happens automatically when build tools resolve the dependencies for BTA - they resolve the full transitive dependency closure without manual changes required, unless someone is building that dependency list by hand (without using maven based dependency resolution). Maybe that's what Buck did?",
+            "> What if customers use their own version of the serialization library (since it's quite popular) - could that cause any issues?\r\n\r\nIdeally, `kotlin-build-tools-impl` should be resolved separately and loaded in an isolated classloader – then there will be no possibility of such potential issues",
+            "> Maybe that's what Buck did?\r\n\r\nI don't know. They had their own tooling, so maybe you're right.",
+            "> in fact we already use serialization & protobuf in the CRI impl artifact\r\n\r\nJust to clarify, they use shaded versions. ",
+            "> Just to clarify, they use shaded versions\r\n\r\nyou're right! I don't know how I thought different, I must have checked it wrong. In that case we should remove the shaded versions from CRI-impl and use shaded in the main bta-impl.\r\n\r\nedit: and that is done!"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/build.gradle.kts\n+++ b/compiler/build-tools/kotlin-build-tools-impl/build.gradle.kts\n@@ -14,8 +14,7 @@\n     api(project(\":compiler:build-tools:kotlin-build-tools-api\"))\n     compileOnly(project(\":compiler:build-tools:kotlin-build-tools-api-jps\"))\n     implementation(kotlinStdlib())\n-    implementation(libs.kotlinx.serialization.core)\n-    implementation(libs.kotlinx.serialization.protobuf)\n+    compileOnly(libs.kotlinx.serialization.protobuf)\n     compileOnly(libs.guava)\n     compileOnly(project(\":compiler:cli\"))\n     compileOnly(project(\":compiler:cli-jvm\"))\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9045#discussion_r4375438096"
+    },
+    "label": "NEGATIVE",
+    "description": "Serialization protobuf is compile-only and serialization core is no longer exposed as an implementation dependency.",
+    "provenance": {
+        "workItemId": "pr-9045-a67ebea0c5cb4318",
+        "analysisBatchId": "64f12ad47ee4a535288f5a3f"
+    }
+}

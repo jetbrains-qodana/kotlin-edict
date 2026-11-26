@@ -1,0 +1,31 @@
+{
+    "id": "s-14ee22363d",
+    "idempotencyKey": "pr-9399-f78c011202e55a50|2|NEGATIVE|core/language.syntax/build.gradle.kts|f7836093931c07bac0083cf9fbdb3c940631df5b|63:65",
+    "fileRevision": {
+        "path": "core/language.syntax/build.gradle.kts",
+        "revision": "f7836093931c07bac0083cf9fbdb3c940631df5b",
+        "expectedRanges": [
+            {
+                "start": 63,
+                "end": 65
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9399,
+        "title": "[Parser, PSI, Raw FIR] Introduce the `core:language.syntax` module with platform-independent syntax IDs",
+        "discussionMessages": [
+            "I'd say the new module should be in `core` (probably `:core:language.syntax`, like `:core:language.model`), with all checks such as `abiValidation()`, `explicitApi()` and `registerForeignClassUsageTasks`.\r\nThe Analysis API should own both `.api` and `.foreign` generated files.",
+            "Fixed in first commit."
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/core/language.syntax/build.gradle.kts\n@@ -0,0 +1,65 @@\n+import org.gradle.kotlin.dsl.support.serviceOf\n+import org.jetbrains.kotlin.build.foreign.registerForeignClassUsageTasks\n+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation\n+\n+plugins {\n+    id(\"common-configuration\")\n+    id(\"com.autonomousapps.dependency-analysis\")\n+    kotlin(\"multiplatform\")\n+    id(\"test-inputs-check\")\n+    id(\"binaryen-configuration\")\n+    id(\"nodejs-configuration\")\n+    id(\"d8-configuration\")\n+    id(\"kotlin-git.gradle-build-conventions.foreign-class-usage-checker\")\n+}\n+\n+kotlin {\n+    explicitApi()\n+\n+    @OptIn(ExperimentalAbiValidation::class)\n+    abiValidation()\n+\n+    jvm()\n+\n+    val buildFeatures = serviceOf<BuildFeatures>()\n+    wasmJs {\n+        if (!buildFeatures.isolatedProjects.active.get()) {\n+            browser()\n+            nodejs()\n+            d8()\n+        }\n+    }\n+\n+    sourceSets {\n+        getByName(\"commonMain\") {\n+            dependencies {\n+                api(kotlinStdlib())\n+            }\n+            kotlin {\n+                srcDir(\"common/src\")\n+            }\n+        }\n+        getByName(\"jvmTest\") {\n+            dependencies {\n+                implementation(libs.junit.jupiter.api)\n+                runtimeOnly(libs.junit.jupiter.engine)\n+                runtimeOnly(libs.junit.platform.launcher)\n+                implementation(kotlinTest(\"junit5\"))\n+                implementation(commonDependency(\"org.jetbrains.kotlin:kotlin-reflect\"))\n+            }\n+            kotlin {\n+                srcDir(\"jvm/test\")\n+            }\n+        }\n+    }\n+}\n+\n+projectTests {\n+    testTask(taskName = \"jvmTest\", skipInLocalBuild = false)\n+}\n+\n+registerForeignClassUsageTasks {\n+    // The plugin picks up the classes of the `java` plugin's main source set, which a multiplatform project does not have\n+    classes.from(kotlin.jvm().compilations.named(\"main\").map { it.output.classesDirs })\n+    outputFile = file(\"api/language-syntax-api.foreign\")\n+}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9399#discussion_r4485781105"
+    },
+    "label": "NEGATIVE",
+    "description": "The language syntax module registers foreign-class usage checks and writes its foreign API file.",
+    "provenance": {
+        "workItemId": "pr-9399-f78c011202e55a50",
+        "analysisBatchId": "4141940ee6aec57eeddeb015"
+    }
+}

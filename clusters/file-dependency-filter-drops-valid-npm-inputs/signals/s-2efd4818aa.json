@@ -1,0 +1,32 @@
+{
+    "id": "s-2efd4818aa",
+    "idempotencyKey": "pr-8818-647518243a147b6a|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt|1745daf54ea86c283dc94111570e276fc775a306|146:146",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt",
+        "revision": "1745daf54ea86c283dc94111570e276fc775a306",
+        "expectedRanges": [
+            {
+                "start": 146,
+                "end": 146
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8818,
+        "title": "[KT-89427] Build the shared npm project from npm dependency reports",
+        "discussionMessages": [
+            "Why `addAllLater()` instead of `extendsFrom()`?",
+            "`extendsFrom` takes every dependency and cannot filter. Test compilation gets main output as file dependency, so report task would compile main just to collect npm metadata. `addAllLater` with provider stays lazy and drops it. Functional test checks `jsTestNpmDependenciesReport` does not depend on `compileKotlinJs`.\r\n",
+            "https://youtrack.jetbrains.com/issue/KT-91220/Collect-npm-runtime-dependencies-through-extendsFrom-instead-of-addAllLater\r\n"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/sharedNpmConfigurations.kt\n@@ -104,3 +144,5 @@\n-        dependencies.addAllLater(runtimeDependencies)\n+        listOf(API_SCOPE, IMPLEMENTATION_SCOPE, RUNTIME_ONLY_SCOPE).forEach { scope ->\n+            // TODO(KT-91337): for associated compilations, this holds main output and triggers main compile.\n+            extendsFrom(compilationDependencyConfigurationByScope(compilation, scope))\n+        }\n     }\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8818#discussion_r4400946982"
+    },
+    "label": "NEGATIVE",
+    "description": "The resolver directly extends from each compilation dependency configuration.",
+    "provenance": {
+        "workItemId": "pr-8818-647518243a147b6a",
+        "analysisBatchId": "2db796d7b75cc56f0edca959"
+    }
+}

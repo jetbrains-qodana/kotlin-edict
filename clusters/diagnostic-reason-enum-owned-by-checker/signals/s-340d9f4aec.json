@@ -1,0 +1,30 @@
+{
+    "id": "s-340d9f4aec",
+    "idempotencyKey": "pr-9420-c93257426bbc5c78|1|NEGATIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/LombokDiagnostics.kt|45da83104df3ec7ac90ba57cec31a14aaae65097|146:167",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/LombokDiagnostics.kt",
+        "revision": "45da83104df3ec7ac90ba57cec31a14aaae65097",
+        "expectedRanges": [
+            {
+                "start": 146,
+                "end": 167
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9420,
+        "title": "Introduce diagnostics around Lombok.Builder applied to body properties (KT-90508, KT-90590, KT-90879)",
+        "discussionMessages": [
+            "nit: I find it a code small that we're using a nested enum class from a checker object as a parameter to a diagnostic. I think the \"owner\" of this enum is actually the diagnostic and not the checker. The diagnostic defines the reportable reasons something is not included, and the checker is only picking the entry to report.\n\nLet's move the enum as a nested class here? Then the reason messages must be code reviewed like the diagnostic messages. Clearer ownership and better reviewability; win-win!"
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/LombokDiagnostics.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/LombokDiagnostics.kt\n@@ -129,6 +131,7 @@\n     val BUILDER_DEFAULT_AND_SINGULAR_MIXED by error0<KtAnnotationEntry>()\n     val BUILDER_FIELD_ANNOTATION_ON_BODY_PROPERTY by strongWarning1<KtAnnotationEntry, String>()\n     val BUILDER_PROPERTY_NOT_INCLUDED by strongWarning2<KtNamedDeclaration, Name, NotIncludedReason>(SourceElementPositioningStrategies.DECLARATION_NAME)\n+    val BUILDER_PROPERTY_NOT_INCLUDED_ERROR by strongWarning2<KtNamedDeclaration, Name, NotIncludedReason>(SourceElementPositioningStrategies.DECLARATION_NAME)\n     val BUILDER_REQUIRES_EXPLICIT_RETURN_TYPE by error0<KtAnnotationEntry>()\n     val BUILDER_REQUIRES_PRIMARY_CONSTRUCTOR by error1<KtAnnotationEntry, Name>()\n     val BUILDER_WITH_RECEIVER_OR_CONTEXT_PARAMETERS by error0<KtAnnotationEntry>()\n@@ -139,6 +142,33 @@\n     val SINGULAR_REQUIRES_GUAVA by error1<KtAnnotationEntry, FqName>()\n \n     override fun getRendererFactory(): BaseDiagnosticRendererFactory = LombokFirDiagnosticsMessages\n+\n+    enum class NotIncludedReason(internal val message: String?) {\n+        CLASS_PROPERTY_IN_PRESENCE_OF_PARAMETERS(\n+            \"builder fields are generated from the primary constructor's value parameters. \" +\n+                    \"To make the property a builder field, declare it in the primary constructor. \" +\n+                    \"You may also move @Builder annotation from the class to its constructor to avoid this warning\"\n+        ),\n+        VAL_BODY_PROPERTY(\n+            \"builder fields are generated from the mutable properties if there are no primary constructor parameters. \" +\n+                    \"To make the property a builder field, declare it in the primary constructor or change it to be a mutable property\"\n+        ),\n+        HAS_IMPLICIT_RETURN_TYPE(\n+            \"its type must not be implicit. Specify a type explicitly to include property in builder\"\n+        ),\n+\n+        /**\n+         * We still don't include this property into builder, but don't report about it\n+         */\n+        NOT_REPORTED(null),\n+        ;\n+\n+        override fun toString(): String = message ?: \"???\"\n+    }\n+\n+    internal val NOT_INCLUDED_REASON = Renderer { element: NotIncludedReason ->\n+        element.message ?: error(\"This reason should never be used in a real diagnostic\")\n+    }\n }\n \n object LombokCliDiagnosticsMessages : BaseSourcelessDiagnosticRendererFactory() {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9420#discussion_r4424211362"
+    },
+    "label": "NEGATIVE",
+    "description": "NotIncludedReason and its messages are declared inside LombokFirDiagnostics, next to the diagnostics that render them.",
+    "provenance": {
+        "workItemId": "pr-9420-c93257426bbc5c78",
+        "analysisBatchId": "2e58ed6e4099baa22ae8f80a"
+    }
+}

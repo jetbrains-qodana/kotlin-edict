@@ -1,0 +1,30 @@
+{
+    "id": "s-c0e64c4801",
+    "idempotencyKey": "pr-9354-1cb30d38e8251ab9|0|POSITIVE|native/native.tests/tests/org/jetbrains/kotlin/konan/test/blackbox/CInteropKlibDependenciesTest.kt|9ec1e28f5595f6717e9edb0c0f07f88ac27f4fc4|85:87",
+    "fileRevision": {
+        "path": "native/native.tests/tests/org/jetbrains/kotlin/konan/test/blackbox/CInteropKlibDependenciesTest.kt",
+        "revision": "9ec1e28f5595f6717e9edb0c0f07f88ac27f4fc4",
+        "expectedRanges": [
+            {
+                "start": 85,
+                "end": 87
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9354,
+        "title": "[K/N] Allow hermetic cinterop builds, introduce `-nostdlib` option for C-interop tool",
+        "discussionMessages": [
+            "Actually, test now would pass on any compiler crash.\nWould you please assert the expected `reason`?\n\nWhile we're here: currently, the reason is \n```\njava.util.NoSuchElementException: Collection contains no element matching the predicate.\n\tat org.jetbrains.kotlin.native.interop.gen.jvm.MainKt.processCLib(main.kt:858)\n\tat org.jetbrains.kotlin.native.interop.gen.jvm.MainKt.processCLibSafe(main.kt:258)\n\tat org.jetbrains.kotlin.native.interop.gen.jvm.MainKt.access$processCLibSafe(main.kt:1)\n\tat org.jetbrains.kotlin.native.interop.gen.jvm.Interop.interop(main.kt:117)\n\tat org.jetbrains.kotlin.native.interop.gen.jvm.Interop.interopViaReflection(main.kt:97)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\n\tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n```\n, which is not the reason we'd like to show to user.\nIt worth failing earlier in `loadLibraries()` with better message like `stdlib is not found: pass it with -library when -nostdlib is specified`"
+        ],
+        "diffPositiveToNegative": "--- a/native/native.tests/tests/org/jetbrains/kotlin/konan/test/blackbox/CInteropKlibDependenciesTest.kt\n+++ b/native/native.tests/tests/org/jetbrains/kotlin/konan/test/blackbox/CInteropKlibDependenciesTest.kt\n@@ -62,9 +61,8 @@\n     fun testStdlibFromCliWithoutDistributionKlibs() {\n-        val nativeHome = testRunSettings.get<KotlinNativeHome>()\n-        val target = testRunSettings.get<KotlinNativeTargets>().testTarget\n+        val librariesDir = testRunSettings.get<KotlinNativeHome>().librariesDir\n \n-        val stdlibPath = nativeHome.librariesDir.resolve(\"common/stdlib\").assertExists().path\n-        val posixPath = nativeHome.librariesDir.resolve(\"platform/$target/org.jetbrains.kotlin.native.platform.posix\").assertExists().path\n+        val stdlibPath = librariesDir.resolve(\"common/stdlib\").assertExists().path\n+        val posixPath = librariesDir.resolve(\"platform/${targets.testTarget}/org.jetbrains.kotlin.native.platform.posix\").assertExists().path\n \n         fun doTest(vararg args: String) {\n             val klib = cinterop(\n@@ -82,9 +80,10 @@\n         doTest(\"-l\", stdlibPath)\n         doTest(\"-l\", stdlibPath, \"-l\", posixPath)\n \n-        assertThrows<CompilationToolException> {\n-            doTest(\"-nostdlib\")\n+        with(assertThrows<CompilationToolException> { doTest(\"-nostdlib\") }) {\n+            assertTrue(\"Failed to load libraries:\" in reason)\n+            assertTrue(\"stdlib is not found:\" in reason)\n         }\n         doTest(\"-nostdlib\", \"-l\", stdlibPath)\n         doTest(\"-nostdlib\", \"-l\", stdlibPath, \"-l\", posixPath)\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9354#discussion_r4402965001"
+    },
+    "label": "POSITIVE",
+    "description": "The missing-stdlib test accepts any CompilationToolException without checking that the expected library-loading failure caused it.",
+    "provenance": {
+        "workItemId": "pr-9354-1cb30d38e8251ab9",
+        "analysisBatchId": "f58658374a75a2a5864e09c9"
+    }
+}

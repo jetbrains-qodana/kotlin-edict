@@ -1,0 +1,11 @@
+{
+    "id": "local-destructuring-paired-property-proof-positive",
+    "fileName": "LocalDestructuringPropertyProof.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 16,
+            "end": 16
+        }
+    ]
+}
