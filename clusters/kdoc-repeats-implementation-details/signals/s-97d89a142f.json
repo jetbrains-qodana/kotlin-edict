@@ -1,0 +1,24 @@
+{
+    "id": "s-97d89a142f",
+    "idempotencyKey": "github.com/JetBrains/kotlin|kdoc-repeats-implementation-details|commit-6a77d743d4638d59|2|NEGATIVE|analysis/analysis-api-platform-interface/src/org/jetbrains/kotlin/analysis/api/platform/declarations/KotlinDeclarationProvider.kt|6a77d743d4638d59a63d0780b178abd2df7ca952|66-66",
+    "fileRevision": {
+        "path": "analysis/analysis-api-platform-interface/src/org/jetbrains/kotlin/analysis/api/platform/declarations/KotlinDeclarationProvider.kt",
+        "revision": "6a77d743d4638d59a63d0780b178abd2df7ca952",
+        "expectedRanges": [
+            {
+                "start": 66,
+                "end": 66
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "6a77d743d4638d59a63d0780b178abd2df7ca952",
+        "url": "https://github.com/JetBrains/kotlin/commit/6a77d743d4638d59a63d0780b178abd2df7ca952"
+    },
+    "label": "NEGATIVE",
+    "description": "The facade lookup KDoc states the library-only scope without referring to a concrete decompiler class.",
+    "provenance": {
+        "workItemId": "commit-6a77d743d4638d59"
+    }
+}

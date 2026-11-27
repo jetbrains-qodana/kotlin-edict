@@ -1,0 +1,36 @@
+{
+    "id": "s-f50c77c316",
+    "idempotencyKey": "pr-9945-77168ebdc009417c|0|POSITIVE|compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/cgen/InteropIrUtils.kt|e3da19e2e8d4e4523b61f60a55a6a39788517844|134:134",
+    "fileRevision": {
+        "path": "compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/cgen/InteropIrUtils.kt",
+        "revision": "e3da19e2e8d4e4523b61f60a55a6a39788517844",
+        "expectedRanges": [
+            {
+                "start": 134,
+                "end": 134
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9945,
+        "title": "[K/N] Support Array.of spreads in variadic interop calls ^KT-82852",
+        "discussionMessages": [
+            "Another nit: `irBuiltIns.arrayClass.owner && symbol.owner.name == OperatorNameConventions.OF` allows any function named `of` defined in `Array`. Including member functions and functions with different signatures.\n\nRight now there are probably no such functions. But the collection literals KEEP feature specifically explains the motivation behind adding such functions. See e.g. https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0416-collection-literals.md#operator-function-of-allowances.\nWhich means that the appearance of more `Array.of` functions is not unexpected in the future.\n\nA more reliable way to match the desired function here would be to check that it is indeed a `companion` function that has only a single argument which is `vararg`.",
+            "Yeah, I took a look at JVM implementation at https://github.com/JetBrains/kotlin/blob/2e4578041b7ee7a8a45a1b549acd97479cd82fbe/compiler/ir/backend.jvm/lower/src/org/jetbrains/kotlin/backend/jvm/lower/VarargLowering.kt#L104-L123\n\nI'd say it would be nice to move those helpers into `compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/ir/`, to share them between the backends. But if it's too much refactoring let's make the shape of those functions similar at least.",
+            "well, I don't think it is a big refactoring (maybe I'm missing something, but I think it is ok and tests passed). Please take a look",
+            "Now that I look at it again, I can see another problem:\nImagine someone actually adds `Array.of(T)` without varargs – a version of the operator optimized for the single-element case.\nAfter that, `cFunction(args = *Array.of(x))` will just stop working, but the error message will claim that `*Array.of()` works.\n\nThis is pretty minor, and I'm not sure we can reasonably make this future-proof. What do you think?",
+            "well, it is possible indeed and error message will be confusing. Do I understand correctly, that you suggest to explicitly say in the error message that we need a version of `Array.of(...)` with varargs here?",
+            "something like: ` ... or *Array.of(...) (vararg overload only)`?",
+            "Not really. That would basically turn the \"might become confusing in the future\" into \"will be confusing right away\".\nBut actually, now I see that if such overloads are added, some tests will fail. So, at the very least, the person who does that will notice something, and we'll have the opportunity to fix the problem then. Let's consider it enough for future-proofing :)"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/cgen/InteropIrUtils.kt\n+++ b/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/cgen/InteropIrUtils.kt\n@@ -11,7 +11,6 @@\n import org.jetbrains.kotlin.backend.konan.ir.superClasses\n import org.jetbrains.kotlin.ir.IrBuiltIns\n import org.jetbrains.kotlin.ir.declarations.*\n-import org.jetbrains.kotlin.ir.expressions.IrCall\n import org.jetbrains.kotlin.ir.objcinterop.isObjCObjectType\n import org.jetbrains.kotlin.ir.types.*\n import org.jetbrains.kotlin.ir.util.*\n@@ -22,7 +21,6 @@\n import org.jetbrains.kotlin.konan.target.KonanTarget\n import org.jetbrains.kotlin.name.FqName\n import org.jetbrains.kotlin.name.Name\n-import org.jetbrains.kotlin.util.OperatorNameConventions\n \n fun IrType.isCEnumType(): Boolean {\n     if (isNullable()) return false\n@@ -128,7 +126,3 @@\n \n fun IrFunction.isCGlobalAccess(): Boolean =\n     this.hasAnnotation(RuntimeNames.cGlobalAccess)\n-\n-fun IrCall.isVariadicSpreadArrayFactory(irBuiltIns: IrBuiltIns): Boolean =\n-        symbol == irBuiltIns.arrayOf ||\n-                symbol.owner.parent == irBuiltIns.arrayClass.owner && symbol.owner.name == OperatorNameConventions.OF\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9945#discussion_r4614921916"
+    },
+    "label": "POSITIVE",
+    "description": "The Native-specific array-factory predicate identifies Array.of by owner and name alone, without checking for a single vararg parameter.",
+    "provenance": {
+        "workItemId": "pr-9945-77168ebdc009417c",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

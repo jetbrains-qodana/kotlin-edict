@@ -1,0 +1,30 @@
+{
+    "id": "s-a41a3424f7",
+    "idempotencyKey": "pr-10083-c624c12f33f4c78d|0|POSITIVE|compiler/cli/cli-js/src/org/jetbrains/kotlin/cli/pipeline/web/js/JsConfigurationUpdater.kt|40e6d9e6520d4d0bb11729ff7019b5992d549c6f|12:12",
+    "fileRevision": {
+        "path": "compiler/cli/cli-js/src/org/jetbrains/kotlin/cli/pipeline/web/js/JsConfigurationUpdater.kt",
+        "revision": "40e6d9e6520d4d0bb11729ff7019b5992d549c6f",
+        "expectedRanges": [
+            {
+                "start": 12,
+                "end": 12
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10083,
+        "title": "[K/JS] Show per-file granularity error even with ES2015 if the module…",
+        "discussionMessages": [
+            "Unused import?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-js/src/org/jetbrains/kotlin/cli/pipeline/web/js/JsConfigurationUpdater.kt\n+++ b/compiler/cli/cli-js/src/org/jetbrains/kotlin/cli/pipeline/web/js/JsConfigurationUpdater.kt\n@@ -9,7 +9,6 @@\n import org.jetbrains.kotlin.cli.CliDiagnostics.WEB_ARGUMENT_ERROR\n import org.jetbrains.kotlin.cli.CliDiagnostics.WEB_ARGUMENT_WARNING\n import org.jetbrains.kotlin.cli.common.arguments.K2JSCompilerArguments\n-import org.jetbrains.kotlin.cli.common.arguments.K2JsArgumentConstants.MODULE_ES\n import org.jetbrains.kotlin.cli.common.createPhaseConfig\n import org.jetbrains.kotlin.cli.common.incrementalCompilationIsEnabledForJs\n import org.jetbrains.kotlin.cli.common.list\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10083#discussion_r4694378695"
+    },
+    "label": "POSITIVE",
+    "description": "JsConfigurationUpdater retains an unused import of the MODULE_ES argument constant.",
+    "provenance": {
+        "workItemId": "pr-10083-c624c12f33f4c78d",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

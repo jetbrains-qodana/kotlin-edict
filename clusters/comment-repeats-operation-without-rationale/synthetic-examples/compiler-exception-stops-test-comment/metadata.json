@@ -1,0 +1,6 @@
+{
+    "id": "compiler-exception-stops-test-comment",
+    "fileName": "NativeCompilerSecondStageFacade.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

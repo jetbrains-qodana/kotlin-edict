@@ -1,0 +1,11 @@
+{
+    "id": "syntax-name-doc-exposes-parser-details",
+    "fileName": "FirSyntaxComponent.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 12,
+            "end": 16
+        }
+    ]
+}

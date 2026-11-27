@@ -1,0 +1,5 @@
+{
+    "id": "klib-module-imports-must-exclude-module-exports",
+    "language": "Kotlin",
+    "status": "Pending"
+}

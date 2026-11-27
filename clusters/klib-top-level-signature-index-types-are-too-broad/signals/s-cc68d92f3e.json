@@ -1,0 +1,30 @@
+{
+    "id": "s-cc68d92f3e",
+    "idempotencyKey": "pr-10115-645d00e6c8f1c241|1|NEGATIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleSerializer.kt|cd2d96eee9e55719383b721c3b02b7090ba8c0d2|32:33",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleSerializer.kt",
+        "revision": "cd2d96eee9e55719383b721c3b02b7090ba8c0d2",
+        "expectedRanges": [
+            {
+                "start": 32,
+                "end": 33
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10115,
+        "title": "Support IC of signature indices in klib",
+        "discussionMessages": [
+            "There should be `IdSignature.CommonSignature` not `IdSignature` in types."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleSerializer.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleSerializer.kt\n@@ -13,21 +12,31 @@\n import org.jetbrains.kotlin.ir.declarations.IrSimpleFunction\n import org.jetbrains.kotlin.ir.declarations.packageFragmentDescriptor\n import org.jetbrains.kotlin.ir.util.IdSignature\n+import org.jetbrains.kotlin.ir.util.callableId\n import org.jetbrains.kotlin.ir.util.file\n+import org.jetbrains.kotlin.ir.util.originalOfPreparedInlineFunctionCopy\n import org.jetbrains.kotlin.ir.util.preparedInlineFunctionCopies\n import org.jetbrains.kotlin.library.SerializedIrFile\n-import org.jetbrains.kotlin.library.SerializedIrModule\n-import org.jetbrains.kotlin.utils.addToStdlib.runIf\n+import org.jetbrains.kotlin.name.CallableId\n+\n+class SerializedIrFiles(\n+    val irData: SerializedIrFile,\n+    val irInlineData: SerializedIrFile?,\n+    val exportedSignatures: Set<IdSignature.CommonSignature>,\n+    val importedSignatures: Set<IdSignature.CommonSignature>,\n+    val callableIdsOfInlineFuns: List<CallableId>,\n+)\n+\n+private class SerializedIrFileWithSignatures(\n+    val irData: SerializedIrFile,\n+    val declaredSignatures: Set<IdSignature.CommonSignature>,\n+    val referencedSignatures: Set<IdSignature.CommonSignature>,\n+)\n \n abstract class IrModuleSerializer<Serializer : IrFileSerializer>(\n     protected val settings: IrSerializationSettings,\n     protected val diagnosticReporter: IrDiagnosticReporter,\n ) {\n-    val signaturesOfPublicTopLevelDeclarations: Map<IrFile, Set<IdSignature>>\n-        field = hashMapOf()\n-    val signaturesOfTopLevelReferencedDeclarations: Map<IrFile, Set<IdSignature>>\n-        field = hashMapOf()\n-\n     abstract fun createFileSerializer(settings: IrSerializationSettings = this.settings): Serializer\n \n     /**\n@@ -40,7 +49,7 @@\n \n     protected abstract val globalDeclarationTable: GlobalDeclarationTable\n \n-    private fun serializeIrFile(file: IrFile): SerializedIrFile {\n+    private fun serializeIrFile(file: IrFile): SerializedIrFileWithSignatures {\n         val fileSerializer = createFileSerializer()\n         val serializedFile = fileSerializer.serializeIrFile(file)\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10115#discussion_r4681508516"
+    },
+    "label": "NEGATIVE",
+    "description": "The per-file serialization result types its declared and referenced signature sets as IdSignature.CommonSignature.",
+    "provenance": {
+        "workItemId": "pr-10115-645d00e6c8f1c241",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

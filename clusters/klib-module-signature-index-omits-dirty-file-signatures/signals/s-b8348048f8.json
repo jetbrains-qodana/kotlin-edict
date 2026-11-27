@@ -1,0 +1,30 @@
+{
+    "id": "s-b8348048f8",
+    "idempotencyKey": "pr-10115-b07354b53d66034c|2|POSITIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/serializeModuleIntoKlib.kt|6e2d5987d31d47b75b6aff2912a44213d5ac939f|154:154",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/serializeModuleIntoKlib.kt",
+        "revision": "6e2d5987d31d47b75b6aff2912a44213d5ac939f",
+        "expectedRanges": [
+            {
+                "start": 154,
+                "end": 154
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10115,
+        "title": "Support IC of signature indices in klib",
+        "discussionMessages": [
+            "```\nmodule.exportedSignatures = ∑ file.exportedSignatures\nmodule.importedSignatures = ∑ file.importedSignatures - module.exportedSignatures\n```"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/serializeModuleIntoKlib.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/serializeModuleIntoKlib.kt\n@@ -151,5 +154,3 @@\n-            val compiledKotlinFile = if (binaryFile == null)\n-                KotlinFileSerializedData(metadata, ktSourceFile?.path, packageFqName.asString())\n-            else\n-                KotlinFileSerializedData(metadata, binaryFile, inlineBinaryFile, signatureIndex = null) // TODO set proper value\n+                KotlinFileSerializedData(metadata, serializedIr.irData, serializedIr.irInlineData, serializedSignatureIndex)\n+            }\n \n@@ -190,10 +190,7 @@\n     val signatureIndex: SerializedSignatureIndex? = runIf(serializedIrFromDirtySources != null) {\n-        val exportSignatures = mutableSetOf<IdSignature>()\n-        val importSignatures = mutableSetOf<IdSignature>()\n-        for (file in compiledKotlinFiles) {\n-            val [export, import] = deserializeSignatures(file.signatureIndex ?: continue)\n-            exportSignatures.addAll(export)\n-            importSignatures.addAll(import)\n+        for (file in cleanFiles) {\n+            val [export, import] = deserializeSignaturesIndex(file.signatureIndex ?: continue)\n+            globalExportedSignatures.addAll(export)\n+            globalImportedSignatures.addAll(import)\n         }\n \n-        serializeSignatures(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10115#discussion_r4681384952"
+    },
+    "label": "POSITIVE",
+    "description": "Newly serialized IR files are given a null signature index and are skipped when their imports and exports should contribute to the module signature index.",
+    "provenance": {
+        "workItemId": "pr-10115-b07354b53d66034c",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "gradle-fir-runner-reasserts-light-tree-default",
+    "fileName": "KotlinCompileReduction.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 26,
+            "end": 26
+        }
+    ]
+}

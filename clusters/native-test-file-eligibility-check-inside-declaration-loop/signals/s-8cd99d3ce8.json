@@ -1,0 +1,31 @@
+{
+    "id": "s-8cd99d3ce8",
+    "idempotencyKey": "pr-10019-f34f7ffefbddc87e|1|NEGATIVE|kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/lower/TestsInitializer.kt|d62a690a3b370f792ad1f6c4e1ea8c5624db9d79|42:42",
+    "fileRevision": {
+        "path": "kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/lower/TestsInitializer.kt",
+        "revision": "d62a690a3b370f792ad1f6c4e1ea8c5624db9d79",
+        "expectedRanges": [
+            {
+                "start": 42,
+                "end": 42
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10019,
+        "title": "[K/N] Skip tests from dependencies",
+        "discussionMessages": [
+            "/final",
+            "Let's do it right at the start? (just like in `TestsDumper`)"
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/lower/TestsInitializer.kt\n+++ b/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/lower/TestsInitializer.kt\n@@ -21,27 +21,29 @@\n import org.jetbrains.kotlin.ir.util.hasAnnotation\n import kotlin.collections.plus\n \n+/**\n+ * Returns `true` if `@Test` from [irFile] need to be registered.\n+ *\n+ * Only the tests of the modules compiled from sources (including the `-Xinclude`d libraries) are to be registered.\n+ * Usually, the test initializers of the other libraries don't even get here: being private and unreferenced they aren't\n+ * deserialized. But when building with caches a library is deserialized in full, so its test initializers\n+ * must be skipped explicitly, otherwise its tests would leak to the test binaries depending on that library.\n+ */\n+internal fun NativeLoweringContext.shouldProcessFileWithTests(irFile: IrFile): Boolean {\n+    val sourceModules = configuration.sourcesModules\n+            ?: error(\"sourcesModules must have been set in the configuration by the frontend phase\")\n+    return irFile.moduleDescriptor in sourceModules\n+}\n+\n internal class TestsInitializer(private val context: NativeLoweringContext) : FileLoweringPass {\n     private val symbols = context.symbols\n \n-    private val sourcesModules = context.configuration.sourcesModules\n-            ?: error(\"sourcesModules must have been set in the configuration by the frontend phase\")\n-\n-    /**\n-     * Only the tests of the modules compiled from sources (including the `-Xinclude`d libraries) are to be registered.\n-     * Usually, the test initializers of the other libraries don't even get here: being private and unreferenced they aren't\n-     * deserialized. But when building with caches a library is deserialized in full, so its test initializers\n-     * must be skipped explicitly, otherwise its tests would leak to the test binaries depending on that library.\n-     * Note: the same skip is done for [TestsDumper][org.jetbrains.kotlin.backend.konan.lower.TestsDumper] as well.\n-     */\n-    private fun shouldProcessFile(irFile: IrFile): Boolean =\n-            irFile.moduleDescriptor in sourcesModules\n+    override fun lower(irFile: IrFile) {\n+        if (!context.shouldProcessFileWithTests(irFile)) return\n \n-    override fun lower(irFile: IrFile) {\n         for (idx in irFile.declarations.indices) {\n             val function = irFile.declarations[idx] as? IrSimpleFunction ?: continue\n             if (!function.hasAnnotation(symbols.testInitializer)) continue\n-            if (!shouldProcessFile(irFile)) return\n             irFile.declarations[idx] = context.irFactory.buildField {\n                 startOffset = function.startOffset\n                 endOffset = function.endOffset\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10019#discussion_r4707294458"
+    },
+    "label": "NEGATIVE",
+    "description": "The test lowering rejects ineligible files at entry, before scanning for annotated test initializers.",
+    "provenance": {
+        "workItemId": "pr-10019-f34f7ffefbddc87e",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

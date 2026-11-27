@@ -1,0 +1,24 @@
+{
+    "id": "s-a04ef5a001",
+    "idempotencyKey": "github.com/JetBrains/kotlin|kdoc-repeats-implementation-details|commit-6a77d743d4638d59|3|POSITIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/symbolProviders/LLKotlinStubBasedLibraryMultifileClassPartCallableSymbolProvider.kt|1d6b807e05c7ab7a3f6c02c27c41b5fa3555c6af|29-29",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/symbolProviders/LLKotlinStubBasedLibraryMultifileClassPartCallableSymbolProvider.kt",
+        "revision": "1d6b807e05c7ab7a3f6c02c27c41b5fa3555c6af",
+        "expectedRanges": [
+            {
+                "start": 29,
+                "end": 29
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "6a77d743d4638d59a63d0780b178abd2df7ca952",
+        "url": "https://github.com/JetBrains/kotlin/commit/6a77d743d4638d59a63d0780b178abd2df7ca952"
+    },
+    "label": "POSITIVE",
+    "description": "The multifile fallback provider KDoc adds an unused decompiler classifier link to its existing description of multifile class parts.",
+    "provenance": {
+        "workItemId": "commit-6a77d743d4638d59"
+    }
+}

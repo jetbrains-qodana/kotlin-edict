@@ -1,0 +1,32 @@
+{
+    "id": "s-3ddfac4c76",
+    "idempotencyKey": "pr-10083-63f3fcde533226d2|0|POSITIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/K2JSCompilerArgumentsConfigurator.kt|68b207ab1b17844f8068190cfc9e37621465866f|23:23",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/K2JSCompilerArgumentsConfigurator.kt",
+        "revision": "68b207ab1b17844f8068190cfc9e37621465866f",
+        "expectedRanges": [
+            {
+                "start": 23,
+                "end": 23
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10083,
+        "title": "[K/JS] Show per-file granularity error even with ES2015 if the module…",
+        "discussionMessages": [
+            "/final",
+            "I assume it's not a breaking change, since `-Xir-per-file` is an experimental mode?",
+            "Yes, it's experimental. But even if it's not, the behavior is incorrect/unexpected from the user's perspective: we just don't report an error with an incorrect module kind and then on the second phase the compiler crashes with an illegal state"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/K2JSCompilerArgumentsConfigurator.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/K2JSCompilerArgumentsConfigurator.kt\n@@ -5,13 +5,10 @@\n \n package org.jetbrains.kotlin.cli.common.arguments\n \n-import org.jetbrains.kotlin.cli.common.arguments.K2JsArgumentConstants.MODULE_ES\n-import org.jetbrains.kotlin.cli.js.targetVersion\n import org.jetbrains.kotlin.config.AnalysisFlag\n import org.jetbrains.kotlin.config.AnalysisFlags.allowFullyQualifiedNameInKClass\n import org.jetbrains.kotlin.config.LanguageFeature\n import org.jetbrains.kotlin.config.LanguageVersion\n-import org.jetbrains.kotlin.js.config.supportsPerFileGranularity\n \n class K2JSCompilerArgumentsConfigurator : CommonKlibBasedCompilerArgumentsConfigurator() {\n     override fun configureAnalysisFlags(\n@@ -20,12 +17,6 @@\n         languageVersion: LanguageVersion,\n     ): MutableMap<AnalysisFlag<*>, Any> = with(arguments) {\n         require(this is K2JSCompilerArguments)\n-        if (irPerFile && (moduleKind != MODULE_ES && !targetVersion.supportsPerFileGranularity)) {\n-            reporter.reportError(\n-                \"Per-file compilation can't be used with any `moduleKind` except `es` (ECMAScript Modules)\"\n-            )\n-        }\n-\n         super.configureAnalysisFlags(arguments, reporter, languageVersion).apply {\n             @Suppress(\"DEPRECATION\")\n             putAnalysisFlag(allowFullyQualifiedNameInKClass, wasm && wasmKClassFqn) //Only enabled WASM BE supports this flag\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10083#discussion_r4677676548"
+    },
+    "label": "POSITIVE",
+    "description": "The per-file compilation guard combines unsupported module kind and unsupported target with &&, so an invalid module kind goes undiagnosed on a target that supports per-file granularity.",
+    "provenance": {
+        "workItemId": "pr-10083-63f3fcde533226d2",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

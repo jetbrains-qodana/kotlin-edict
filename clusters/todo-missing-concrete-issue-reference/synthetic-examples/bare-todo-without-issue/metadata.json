@@ -1,0 +1,11 @@
+{
+    "id": "bare-todo-without-issue",
+    "fileName": "BareTodoWithoutIssue.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 16,
+            "end": 16
+        }
+    ]
+}

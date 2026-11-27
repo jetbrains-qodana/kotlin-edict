@@ -1,0 +1,30 @@
+{
+    "id": "s-c93dfa0f87",
+    "idempotencyKey": "pr-10115-b07354b53d66034c|1|NEGATIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/serializeModuleIntoKlib.kt|cd2d96eee9e55719383b721c3b02b7090ba8c0d2|200:200",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/serializeModuleIntoKlib.kt",
+        "revision": "cd2d96eee9e55719383b721c3b02b7090ba8c0d2",
+        "expectedRanges": [
+            {
+                "start": 200,
+                "end": 200
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10115,
+        "title": "Support IC of signature indices in klib",
+        "discussionMessages": [
+            "```\nmodule.exportedSignatures = ∑ file.exportedSignatures\nmodule.importedSignatures = ∑ file.importedSignatures - module.exportedSignatures\n```"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/serializeModuleIntoKlib.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/serializeModuleIntoKlib.kt\n@@ -188,18 +188,17 @@\n     )\n \n     val signatureIndex: SerializedSignatureIndex? = runIf(serializedIrFromDirtySources != null) {\n-        val exportSignatures = mutableSetOf<IdSignature>()\n-        val importSignatures = mutableSetOf<IdSignature>()\n-        for (file in compiledKotlinFiles) {\n-            val [export, import] = deserializeSignatures(file.signatureIndex ?: continue)\n-            exportSignatures.addAll(export)\n-            importSignatures.addAll(import)\n+        for (file in cleanFiles) {\n+            val [export, import] = deserializeSignaturesIndex(file.signatureIndex ?: continue)\n+            globalExportedSignatures.addAll(export)\n+            globalImportedSignatures.addAll(import)\n         }\n \n-        serializeSignatures(\n-            exportedSignatures = exportSignatures,\n-            importedSignatures = importSignatures\n-        ).writeIntoMemory().let(::SerializedSignatureIndex)\n+        serializeSignaturesIndex(\n+            exportedSignatures = globalExportedSignatures,\n+            // Subtract to remove declarations referenced from other files in the same module\n+            importedSignatures = globalImportedSignatures - globalExportedSignatures,\n+        ).let(::SerializedSignatureIndex)\n     }\n \n     return SerializerOutput(\n@@ -214,17 +213,6 @@\n     )\n }\n \n-private fun extractCallableIdsFromInlineFuns(irModuleFragment: IrModuleFragment?): Map<IrFile, List<CallableId>> {\n-    return irModuleFragment?.preparedInlineFunctionCopies\n-        ?.groupBy { it.file }\n-        ?.mapValues {\n-            it.value.map { func ->\n-                val original = func.originalOfPreparedInlineFunctionCopy!!\n-                original.correspondingPropertySymbol?.owner?.callableId ?: original.callableId\n-            }\n-        } ?: emptyMap()\n-}\n-\n private fun serializeKlibHeader(\n     languageVersionSettings: LanguageVersionSettings,\n     moduleName: String,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10115#discussion_r4681384952"
+    },
+    "label": "NEGATIVE",
+    "description": "The module signature index subtracts all module exports from the union of file imports so same-module references are not counted as module imports.",
+    "provenance": {
+        "workItemId": "pr-10115-b07354b53d66034c",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

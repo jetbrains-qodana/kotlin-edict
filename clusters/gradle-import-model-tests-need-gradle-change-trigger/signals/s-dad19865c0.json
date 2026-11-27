@@ -1,0 +1,30 @@
+{
+    "id": "s-dad19865c0",
+    "idempotencyKey": "pr-9585-0dff8a4c22def7f4|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/ImportModelsGoldenNormalizationTest.kt|501ac70318a2ef7b4c799e9f6a024a25cd01581d|28:28",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/ImportModelsGoldenNormalizationTest.kt",
+        "revision": "501ac70318a2ef7b4c799e9f6a024a25cd01581d",
+        "expectedRanges": [
+            {
+                "start": 28,
+                "end": 28
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9585,
+        "title": "[Gradle] Produce base and project import models in KGP",
+        "discussionMessages": [
+            "please also add `@MustRunOnChangesInGradle` annotation"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/ImportModelsGoldenNormalizationTest.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/ImportModelsGoldenNormalizationTest.kt\n@@ -17,13 +17,15 @@\n import org.jetbrains.kotlin.importmodels.proto.baseModel\n import org.jetbrains.kotlin.importmodels.proto.compilationUnitId\n import org.jetbrains.kotlin.importmodels.proto.projectModel\n+import org.jetbrains.kotlin.testFederation.MustRunOnChangesInGradle\n import org.jetbrains.kotlin.importmodels.proto.error as importModelError\n import org.jetbrains.kotlin.importmodels.proto.result as resultModel\n import kotlin.test.Test\n import kotlin.test.assertEquals\n import kotlin.test.assertFalse\n \n @JvmGradlePluginTests\n+@MustRunOnChangesInGradle\n class ImportModelsGoldenNormalizationTest : KGPBaseTest() {\n     @Test\n     fun `replaces the project dir in its printed escaped form`() {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9585#discussion_r4677658642"
+    },
+    "label": "NEGATIVE",
+    "description": "The import-model golden normalization test class uses @MustRunOnChangesInGradle to opt into test runs for Gradle changes.",
+    "provenance": {
+        "workItemId": "pr-9585-0dff8a4c22def7f4",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

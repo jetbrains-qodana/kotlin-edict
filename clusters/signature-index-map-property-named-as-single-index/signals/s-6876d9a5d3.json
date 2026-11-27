@@ -1,0 +1,31 @@
+{
+    "id": "s-6876d9a5d3",
+    "idempotencyKey": "pr-10115-bed645150a1e388b|1|NEGATIVE|build-common/src/org/jetbrains/kotlin/incremental/IncrementalKlibCache.kt|cd2d96eee9e55719383b721c3b02b7090ba8c0d2|53:53",
+    "fileRevision": {
+        "path": "build-common/src/org/jetbrains/kotlin/incremental/IncrementalKlibCache.kt",
+        "revision": "cd2d96eee9e55719383b721c3b02b7090ba8c0d2",
+        "expectedRanges": [
+            {
+                "start": 53,
+                "end": 53
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10115,
+        "title": "Support IC of signature indices in klib",
+        "discussionMessages": [
+            "/final",
+            "nit: `signatureIndexMap`?"
+        ],
+        "diffPositiveToNegative": "--- a/build-common/src/org/jetbrains/kotlin/incremental/IncrementalKlibCache.kt\n+++ b/build-common/src/org/jetbrains/kotlin/incremental/IncrementalKlibCache.kt\n@@ -50,7 +50,7 @@\n     private val irTranslationResults = registerMap(IrTranslationResultMap(IR_TRANSLATION_RESULT_MAP.storageFile, icContext))\n     private val irInlineTranslationResults = registerMap(IrTranslationResultMap(INLINE_FUNCTIONS.storageFile, icContext))\n     private val irInlineFunctionRepresentationMap = registerMap(IrInlineIdsMap(INLINE_FUNCTIONS_REPRESENTATION.storageFile, icContext))\n-    private val signatureIndex = registerMap(SignatureIndexMap(SIGNATURE_INDEX.storageFile, icContext))\n+    private val signatureIndexMap = registerMap(SignatureIndexMap(SIGNATURE_INDEX.storageFile, icContext))\n     private val dirtySources = hashSetOf<File>()\n \n     // KMP only\n@@ -130,7 +130,7 @@\n         }\n \n         for ([srcFile, newData] in incrementalResults.signatureIndexCache) {\n-            signatureIndex.put(srcFile, newData)\n+            signatureIndexMap.put(srcFile, newData)\n         }\n     }\n \n@@ -163,7 +163,7 @@\n             irTranslationResults.remove(it)\n             irInlineTranslationResults.remove(it)\n             irInlineFunctionRepresentationMap.remove(it)\n-            signatureIndex.remove(it)\n+            signatureIndexMap.remove(it)\n         }\n         removeAllFromClassStorage(dirtyOutputClassesMap.getDirtyOutputClasses(), changesCollector)\n         dirtySources.clear()\n@@ -213,11 +213,11 @@\n             }\n         }\n \n-    fun nonDirtySignatures(): Map<File, SerializedSignatureIndexForIC> =\n+    fun nonDirtySignatures(): Map<File, FileSignatureIndex> =\n         buildMap {\n-            for (file in signatureIndex.keys) {\n+            for (file in signatureIndexMap.keys) {\n                 if (file !in dirtySources) {\n-                    put(file, signatureIndex[file]!!)\n+                    put(file, signatureIndexMap[file]!!)\n                 }\n             }\n         }\n@@ -412,7 +412,7 @@\n private class SignatureIndexMap(\n     storageFile: File,\n     icContext: IncrementalCompilationContext,\n-) : AbstractBasicMap<File, SerializedSignatureIndexForIC>(\n+) : AbstractBasicMap<File, FileSignatureIndex>(\n     storageFile,\n     icContext.fileDescriptorForSourceFiles,\n     SerializedSignatureIndexExternalizer,\n@@ -420,25 +420,25 @@\n ) {\n \n     @TestOnly\n-    override fun dumpValue(value: SerializedSignatureIndexForIC): String {\n+    override fun dumpValue(value: FileSignatureIndex): String {\n         return \"SerializedSignatureIndex: ${value.signatureIndex.md5()}\"\n     }\n \n     @Synchronized\n     fun put(\n         sourceFile: File,\n-        serializedSignatureIndex: SerializedSignatureIndexForIC,\n+        serializedSignatureIndex: FileSignatureIndex,\n     ) {\n         this[sourceFile] = serializedSignatureIndex\n     }\n }\n \n-private object SerializedSignatureIndexExternalizer : DataExternalizer<SerializedSignatureIndexForIC> {\n-    override fun save(output: DataOutput, value: SerializedSignatureIndexForIC) {\n+private object SerializedSignatureIndexExternalizer : DataExternalizer<FileSignatureIndex> {\n+    override fun save(output: DataOutput, value: FileSignatureIndex) {\n         ByteArrayExternalizer.save(output, value.signatureIndex)\n     }\n \n-    override fun read(input: DataInput): SerializedSignatureIndexForIC {\n-        return SerializedSignatureIndexForIC(ByteArrayExternalizer.read(input))\n+    override fun read(input: DataInput): FileSignatureIndex {\n+        return FileSignatureIndex(ByteArrayExternalizer.read(input))\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10115#discussion_r4706592565"
+    },
+    "label": "NEGATIVE",
+    "description": "The signatureIndexMap cache property name distinguishes the map from an individual signature index.",
+    "provenance": {
+        "workItemId": "pr-10115-bed645150a1e388b",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

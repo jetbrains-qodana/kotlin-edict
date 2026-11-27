@@ -1,0 +1,30 @@
+{
+    "id": "s-4da9533daa",
+    "idempotencyKey": "pr-10115-efe4f61583fc7fb3|0|POSITIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/serializeModuleIntoKlib.kt|e9a1c473f7ca48ec01781f2785ab35c51f499098|146:149",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/serializeModuleIntoKlib.kt",
+        "revision": "e9a1c473f7ca48ec01781f2785ab35c51f499098",
+        "expectedRanges": [
+            {
+                "start": 146,
+                "end": 149
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10115,
+        "title": "Support IC of signature indices in klib",
+        "discussionMessages": [
+            "I see that `SerializedIrFile` has not identity but `val path: String`. But I don't like `O(n)` per each compiled file here.\n\nCan we choose or invent some universal seriazable identity that could be used both in `SerializedIrFile` and in `IrModuleSerializer.[signaturesOfPublicTopLevelDeclarations|signaturesOfTopLevelReferencedDeclarations]`?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/serializeModuleIntoKlib.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/serializeModuleIntoKlib.kt\n@@ -133,6 +131,11 @@\n \n     val compiledKotlinFiles = buildList {\n         addAll(cleanFiles)\n         metadataSerializer.forEachFile { i, ioFile, sourceFile, ktSourceFile, packageFqName ->\n-            val binaryFile = serializedDirtyFiles?.get(i)?.also {\n-                assert(ktSourceFile == null || ktSourceFile.path == it.path) {\n+            val protoBuf = metadataSerializer.serializeSingleFileMetadata(sourceFile)\n+            val metadata = protoBuf.toByteArray()\n+\n+            val serializedIr = serializedIrFromDirtySources?.get(i)\n+            val compiledKotlinFile = if (serializedIr == null) {\n+                KotlinFileSerializedData(metadata, ktSourceFile?.path, packageFqName.asString())\n+            } else {\n@@ -143,10 +147,2 @@\n                 }\n-            }\n \n-            val exportedSignatures = moduleSerializer.signaturesOfPublicTopLevelDeclarations.entries\n-                .firstOrNull { it.key.fileEntry.name == binaryFile?.path }?.value ?: emptySet()\n-            val referencedSignatures = moduleSerializer.signaturesOfTopLevelReferencedDeclarations.entries\n-                .firstOrNull { it.key.fileEntry.name == binaryFile?.path }?.value ?: emptySet()\n-            val imported = referencedSignatures - exportedSignatures\n-            val serializedSignatureIndex = serializeSignatures(\n-                exportedSignatures = exportedSignatures,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10115#discussion_r4681592988"
+    },
+    "label": "POSITIVE",
+    "description": "For each compiled file, signature-index serialization linearly scans the module-wide exported and referenced signature maps to find entries matching the file path.",
+    "provenance": {
+        "workItemId": "pr-10115-efe4f61583fc7fb3",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

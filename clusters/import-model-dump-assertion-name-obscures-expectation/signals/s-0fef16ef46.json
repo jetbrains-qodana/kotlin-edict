@@ -1,0 +1,30 @@
+{
+    "id": "s-0fef16ef46",
+    "idempotencyKey": "pr-9585-bbdb61af4c23aea7|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsGoldenFiles.kt|501ac70318a2ef7b4c799e9f6a024a25cd01581d|39:39",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsGoldenFiles.kt",
+        "revision": "501ac70318a2ef7b4c799e9f6a024a25cd01581d",
+        "expectedRanges": [
+            {
+                "start": 39,
+                "end": 39
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9585,
+        "title": "[Gradle] Produce base and project import models in KGP",
+        "discussionMessages": [
+            "Nit: I would rename it to `assertExpectedImportModelsPresentInDump` to make the expected check more clear"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsGoldenFiles.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsGoldenFiles.kt\n@@ -17,9 +19,9 @@\n import kotlin.io.path.isRegularFile\n import kotlin.io.path.listDirectoryEntries\n import kotlin.io.path.name\n+import kotlin.io.path.readBytes\n import kotlin.io.path.readText\n import kotlin.io.path.writeText\n-import kotlin.test.assertEquals\n import org.jetbrains.kotlin.importmodels.proto.error as importModelError\n import org.jetbrains.kotlin.importmodels.proto.result as resultModel\n \n@@ -28,14 +30,33 @@\n private fun importModelsDumpRoot(projectPath: Path): Path = projectPath.resolve(\"build/kotlin/import-models\")\n \n /**\n- * Compares the normalized TextFormat of a dumped import model with the checked-in golden file for [projectName],\n- * regenerating the golden file with the `-Pkotlin.test.update.test.data=true` flag instead of failing.\n+ * Compares the models the dump wrote for [projectName] with the golden files at [goldenRoot],\n+ * the checked-in ones by default: every model with a golden file must be dumped, with its\n+ * `.bin` beside its `.txt` and its text the printed form of its bytes, and the dump must hold\n+ * nothing without a golden file. All mismatches are reported in one failure, and the\n+ * `-Pkotlin.test.update.test.data=true` flag regenerates the golden files instead of failing.\n  */\n-internal fun assertImportModelsGolden(projectPath: Path, projectName: String, modelId: String) {\n+internal fun assertExpectedImportModelsPresentInDump(\n+    projectPath: Path,\n+    projectName: String,\n+    goldenRoot: Path = GOLDEN_FILES_ROOT / projectName,\n+) {\n+    val dumpRoot = importModelsDumpRoot(projectPath)\n+    // listDirectoryEntries fails on a missing directory, so an update run cannot pass without a dump\n+    val dumpEntryNames = dumpRoot.listDirectoryEntries().map { it.name }.sorted()\n+    val dumpedModelIds = dumpEntryNames\n+        .filter { it.endsWith(\".txt\") || it.endsWith(\".bin\") }\n+        .map { it.substringBeforeLast('.') }\n+        .distinct()\n+        .sorted()\n+    // A golden file's name is the model id, so the golden files are the expected model set\n+    val goldenModelIds = if (goldenRoot.isDirectory()) importModelIds(goldenRoot) else emptyList()\n     // Gradle prints canonical paths, so the placeholder targets the project's real path\n-    val dumpedResult = ImportModelsTextFormat.parseResult(\n-        importModelsDumpRoot(projectPath).resolve(\"$modelId.txt\").readText(),\n-    )\n-    val actual = normalizeImportModelsResultText(dumpedResult, projectPath.toRealPath().toString())\n-        .trimTrailingWhitespacesAndAddNewlineAtEOF()\n-    assertGoldenText(GOLDEN_FILES_ROOT / projectName / \"$modelId.txt\", actual)\n+    val projectDir = projectPath.toRealPath().toString()\n+    val mismatches = buildList {\n+        if (dumpedModelIds.isEmpty() && goldenModelIds.isEmpty()) {\n+            add(\"Nothing to assert: no models in the dump and no golden files\")\n+        }\n+        for (fileName in dumpEntryNames.filter { !it.endsWith(\".txt\") && !it.endsWith(\".bin\") }) {\n+            add(\"Unexpected file '$fileName' in the dump\")\n+        }\n@@ -44,7 +105,0 @@\n-/**\n- * Compares the files the dump wrote for [projectName] with the checked-in expected listing.\n- */\n-internal fun assertImportModelsDumpListing(projectPath: Path, projectName: String) {\n-    // listDirectoryEntries fails on a missing directory, so an update run cannot overwrite the listing with an empty one\n-    val actual = importModelsDumpRoot(projectPath)\n-        .listDirectoryEntries()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9585#discussion_r4677681005"
+    },
+    "label": "NEGATIVE",
+    "description": "The assertion name assertExpectedImportModelsPresentInDump states that the dump is checked for the expected import models.",
+    "provenance": {
+        "workItemId": "pr-9585-bbdb61af4c23aea7",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

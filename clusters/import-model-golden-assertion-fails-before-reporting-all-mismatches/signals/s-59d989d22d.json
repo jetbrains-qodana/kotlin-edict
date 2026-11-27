@@ -1,0 +1,31 @@
+{
+    "id": "s-59d989d22d",
+    "idempotencyKey": "pr-9585-2b1d485a1aeccc96|3|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsGoldenFiles.kt|501ac70318a2ef7b4c799e9f6a024a25cd01581d|103:103",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsGoldenFiles.kt",
+        "revision": "501ac70318a2ef7b4c799e9f6a024a25cd01581d",
+        "expectedRanges": [
+            {
+                "start": 103,
+                "end": 103
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9585,
+        "title": "[Gradle] Produce base and project import models in KGP",
+        "discussionMessages": [
+            "I would simplify it even further and combine this check with `assertImportModelsGolden`. The latter check could collect all diffs into some list and fail the test only if such list is not empty. \n\n`modelId` could be derived from the golden file name.\n",
+            "Done, it's now one helper which walks golden files"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsGoldenFiles.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsGoldenFiles.kt\n@@ -40,2 +55,5 @@\n-        .trimTrailingWhitespacesAndAddNewlineAtEOF()\n-    assertGoldenText(GOLDEN_FILES_ROOT / projectName / \"$modelId.txt\", actual)\n+    val projectDir = projectPath.toRealPath().toString()\n+    val mismatches = buildList {\n+        if (dumpedModelIds.isEmpty() && goldenModelIds.isEmpty()) {\n+            add(\"Nothing to assert: no models in the dump and no golden files\")\n+        }\n@@ -42,36 +80,34 @@\n+            } catch (e: IOException) {\n+                add(\"The binary leg of '$modelId' does not parse: ${e.message}\")\n+                continue\n+            }\n+            val dumpedText = txtFile.readText().removeSuffix(\"\\n\")\n+            val printedText = ImportModelsTextFormat.printResult(fromBin).removeSuffix(\"\\n\")\n+            if (printedText != dumpedText) {\n+                add(\"The text leg of '$modelId' is not the printed form of its binary leg\")\n+            }\n+            val actual = normalizeImportModelsResultText(fromBin, projectDir)\n+                .trimTrailingWhitespacesAndAddNewlineAtEOF()\n+            val goldenFile = goldenRoot / \"$modelId.txt\"\n+            if (updateTestData) {\n+                goldenFile.parent.createDirectories()\n+                goldenFile.writeText(actual)\n+            } else if (modelId in goldenModelIds) {\n+                val expected = goldenFile.readText().trimTrailingWhitespacesAndAddNewlineAtEOF()\n+                if (expected != actual) {\n+                    add(\"Dumped model '$modelId' differs from its golden file $goldenFile\")\n+                }\n+            }\n+        }\n+    }\n+    if (mismatches.isNotEmpty()) throw AssertionError(mismatches.joinToString(\"\\n\"))\n }\n \n-/**\n- * Compares the files the dump wrote for [projectName] with the checked-in expected listing.\n- */\n-internal fun assertImportModelsDumpListing(projectPath: Path, projectName: String) {\n-    // listDirectoryEntries fails on a missing directory, so an update run cannot overwrite the listing with an empty one\n-    val actual = importModelsDumpRoot(projectPath)\n-        .listDirectoryEntries()\n-        .map { it.name }\n-        .sorted()\n-        .joinToString(\"\\n\").trimTrailingWhitespacesAndAddNewlineAtEOF()\n-    assertGoldenText(GOLDEN_FILES_ROOT / projectName / \"dumpFiles.txt\", actual)\n-}\n+private fun importModelIds(directory: Path): List<String> =\n+    directory.listDirectoryEntries(\"*.txt\").map { it.name.removeSuffix(\".txt\") }.sorted()\n \n-/**\n- * Compares [actual] with the checked-in golden [goldenFile], regenerating it with the\n- * `-Pkotlin.test.update.test.data=true` flag instead of failing.\n- */\n-private fun assertGoldenText(goldenFile: Path, actual: String) {\n-    if (System.getProperty(\"kotlin.test.update.test.data\")?.toBoolean() == true) {\n-        goldenFile.parent.createDirectories()\n-        goldenFile.writeText(actual)\n-        return\n-    }\n-    if (!goldenFile.isRegularFile()) {\n-        throw AssertionError(\n-            \"Missing golden file $goldenFile: run with -Pkotlin.test.update.test.data=true to generate it\",\n-        )\n-    }\n-    // An IDE save that adds or strips the golden's final newline cannot fail the comparison\n-    assertEquals(goldenFile.readText().trimTrailingWhitespacesAndAddNewlineAtEOF(), actual)\n-}\n+private val updateTestData: Boolean\n+    get() = System.getProperty(\"kotlin.test.update.test.data\")?.toBoolean() == true\n \n /**\n  * Normalizes a dumped `Result` for comparison as readable TextFormat: the KGP version becomes a\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9585#discussion_r4677725930"
+    },
+    "label": "NEGATIVE",
+    "description": "The import-model dump assertion collects mismatches and reports them together in one assertion failure after checking the models.",
+    "provenance": {
+        "workItemId": "pr-9585-2b1d485a1aeccc96",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-2da555e874",
+    "idempotencyKey": "pr-9585-8fff7b92a20bae29|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsGoldenFiles.kt|501ac70318a2ef7b4c799e9f6a024a25cd01581d|74:75",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsGoldenFiles.kt",
+        "revision": "501ac70318a2ef7b4c799e9f6a024a25cd01581d",
+        "expectedRanges": [
+            {
+                "start": 74,
+                "end": 75
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9585,
+        "title": "[Gradle] Produce base and project import models in KGP",
+        "discussionMessages": [
+            "I would not use this file and keep only `.txt` files as golden samples. But still check that `<file-name.bin>` file is present alongside `<file-name.txt>` file."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsGoldenFiles.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsGoldenFiles.kt\n@@ -35,7 +52,47 @@\n+    // A golden file's name is the model id, so the golden files are the expected model set\n+    val goldenModelIds = if (goldenRoot.isDirectory()) importModelIds(goldenRoot) else emptyList()\n     // Gradle prints canonical paths, so the placeholder targets the project's real path\n-    val dumpedResult = ImportModelsTextFormat.parseResult(\n-        importModelsDumpRoot(projectPath).resolve(\"$modelId.txt\").readText(),\n-    )\n-    val actual = normalizeImportModelsResultText(dumpedResult, projectPath.toRealPath().toString())\n-        .trimTrailingWhitespacesAndAddNewlineAtEOF()\n-    assertGoldenText(GOLDEN_FILES_ROOT / projectName / \"$modelId.txt\", actual)\n+    val projectDir = projectPath.toRealPath().toString()\n+    val mismatches = buildList {\n+        if (dumpedModelIds.isEmpty() && goldenModelIds.isEmpty()) {\n+            add(\"Nothing to assert: no models in the dump and no golden files\")\n+        }\n+        for (fileName in dumpEntryNames.filter { !it.endsWith(\".txt\") && !it.endsWith(\".bin\") }) {\n+            add(\"Unexpected file '$fileName' in the dump\")\n+        }\n+        for (modelId in goldenModelIds) {\n+            if (modelId !in dumpedModelIds) {\n+                add(\"Model '$modelId' has a golden file, but the dump does not contain it: delete the golden file if the model is gone\")\n+            }\n+        }\n+        for (modelId in dumpedModelIds) {\n+            if (!updateTestData && modelId !in goldenModelIds) {\n+                add(\"Model '$modelId' is in the dump but has no golden file: run with -Pkotlin.test.update.test.data=true to generate it\")\n+            }\n+            val txtFile = dumpRoot / \"$modelId.txt\"\n+            val binFile = dumpRoot / \"$modelId.bin\"\n+            if (!txtFile.isRegularFile()) add(\"The dump has no '$modelId.txt'\")\n+            if (!binFile.isRegularFile()) add(\"The dump has no '$modelId.bin' beside '$modelId.txt'\")\n+            // An incomplete pair produces no golden file on an update run\n+            if (!txtFile.isRegularFile() || !binFile.isRegularFile()) continue\n+            val fromBin = try {\n+                Result.parseFrom(binFile.readBytes())\n+            } catch (e: IOException) {\n+                add(\"The binary leg of '$modelId' does not parse: ${e.message}\")\n+                continue\n+            }\n+            val dumpedText = txtFile.readText().removeSuffix(\"\\n\")\n+            val printedText = ImportModelsTextFormat.printResult(fromBin).removeSuffix(\"\\n\")\n+            if (printedText != dumpedText) {\n+                add(\"The text leg of '$modelId' is not the printed form of its binary leg\")\n+            }\n+            val actual = normalizeImportModelsResultText(fromBin, projectDir)\n+                .trimTrailingWhitespacesAndAddNewlineAtEOF()\n+            val goldenFile = goldenRoot / \"$modelId.txt\"\n+            if (updateTestData) {\n+                goldenFile.parent.createDirectories()\n+                goldenFile.writeText(actual)\n+            } else if (modelId in goldenModelIds) {\n+                val expected = goldenFile.readText().trimTrailingWhitespacesAndAddNewlineAtEOF()\n+                if (expected != actual) {\n+                    add(\"Dumped model '$modelId' differs from its golden file $goldenFile\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9585#discussion_r4677748552"
+    },
+    "label": "NEGATIVE",
+    "description": "The dump assertion checks directly that each model's .txt and .bin files are both present, rather than relying on a checked-in filename manifest.",
+    "provenance": {
+        "workItemId": "pr-9585-8fff7b92a20bae29",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

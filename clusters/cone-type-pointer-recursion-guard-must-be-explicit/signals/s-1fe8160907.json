@@ -1,0 +1,31 @@
+{
+    "id": "s-1fe8160907",
+    "idempotencyKey": "pr-9886-8d8d8743aaec57ba|1|NEGATIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/types/KaFirClassErrorType.kt|a9aebdd5eb715806532e0d9863bbb3bfea8cde0d|97:97",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/types/KaFirClassErrorType.kt",
+        "revision": "a9aebdd5eb715806532e0d9863bbb3bfea8cde0d",
+        "expectedRanges": [
+            {
+                "start": 97,
+                "end": 97
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9886,
+        "title": "[Analysis API] KT-79041: Rework caching and recursion prevention in `ConeTypePointer`",
+        "discussionMessages": [
+            "Minor: it would be a bit less error-prone to not add the default value (it anyway has just one usage)",
+            "Removed all guard default values https://github.com/JetBrains/kotlin/pull/9886/changes/67a1193ed777fcc35699e9592dc54835425521c3"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/types/KaFirClassErrorType.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/types/KaFirClassErrorType.kt\n@@ -23,7 +23,10 @@\n import org.jetbrains.kotlin.analysis.api.lifetime.KaLifetimeToken\n import org.jetbrains.kotlin.analysis.api.lifetime.withValidityAssertion\n import org.jetbrains.kotlin.analysis.api.symbols.KaClassLikeSymbol\n-import org.jetbrains.kotlin.analysis.api.types.*\n+import org.jetbrains.kotlin.analysis.api.types.KaClassErrorType\n+import org.jetbrains.kotlin.analysis.api.types.KaClassTypeQualifier\n+import org.jetbrains.kotlin.analysis.api.types.KaTypePointer\n+import org.jetbrains.kotlin.analysis.api.types.KaUsualClassType\n import org.jetbrains.kotlin.fir.diagnostics.ConeDiagnostic\n import org.jetbrains.kotlin.fir.resolve.diagnostics.ConeUnmatchedTypeArgumentsError\n import org.jetbrains.kotlin.fir.resolve.diagnostics.ConeUnresolvedError\n@@ -83,7 +86,7 @@\n \n     @KaExperimentalApi\n     override fun createPointer(): KaTypePointer<KaClassErrorType> = withValidityAssertion {\n-        return KaFirClassErrorTypePointer(coneType, coneDiagnostic, builder)\n+        return KaFirClassErrorTypePointer(coneType, coneDiagnostic, builder, ConeTypeRecursionGuard())\n     }\n }\n \n@@ -91,7 +94,7 @@\n     coneType: ConeClassLikeType,\n     coneDiagnostic: ConeDiagnostic,\n     builder: KaSymbolByFirBuilder,\n-    guard: ConeTypeRecursionGuard = ConeTypeRecursionGuard(),\n+    guard: ConeTypeRecursionGuard,\n ) : KaTypePointer<KaClassErrorType> {\n     private val coneTypePointer: ConeTypePointer<*> = if (coneType !is ConeErrorType) {\n         val classLikeSymbol = builder.classifierBuilder.buildClassLikeSymbolByLookupTag(coneType.lookupTag)\n@@ -119,8 +122,8 @@\n         requireIsInstance<KaFirSession>(session)\n \n         val guard = ConeTypeRecursionGuard()\n-        val coneType = guard.restorePointer(coneTypePointer, session) as? ConeClassLikeType ?: return null\n-        val coneDiagnostic = coneDiagnosticPointer.restore(session, guard) ?: return null\n+        val coneType = guard.restorePointer(coneTypePointer, analysisSession = session) as? ConeClassLikeType ?: return null\n+        val coneDiagnostic = coneDiagnosticPointer.restore(analysisSession = session, guard = guard) ?: return null\n \n         return KaFirClassErrorType(coneType, coneDiagnostic, session.firSymbolBuilder)\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9886#discussion_r4601274906"
+    },
+    "label": "NEGATIVE",
+    "description": "The pointer constructor requires a recursion guard, and the top-level pointer creation call supplies a fresh one explicitly.",
+    "provenance": {
+        "workItemId": "pr-9886-8d8d8743aaec57ba",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

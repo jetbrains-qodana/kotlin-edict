@@ -72,14 +72,6 @@
         "precision": 1.0
     },
     {
-        "clusterId": "kdoc-repeats-implementation-details",
-        "digest": "0194591de09d1447f87482f3dcfcc330d81e89dcedf2b9f7005c0f72b2c0c009",
-        "path": "inspections/kdoc-repeats-implementation-details.inspection.kts",
-        "inspectionName": "KDoc appears to repeat declaration or implementation details",
-        "inspectionDescription": "<html><body>\nReports KDoc that appears to restate a function signature, spell out opposite values of a flag,\nor narrate identifiers and operations visible in the function body rather than explaining its contract.\nThese checks use wording and local source structure; review the marked passage before removing it.\n</body></html>",
-        "precision": 0.9838709677419355
-    },
-    {
         "clusterId": "syntax-id-declarations-in-overly-general-package",
         "digest": "b69b5d975f553c5ef4dced362ecdc14cca07490a97f8cdbe408604b8df62e198",
         "path": "inspections/syntax-id-declarations-in-overly-general-package.inspection.kts",
@@ -93,14 +85,6 @@
         "path": "inspections/syntax-id-holder-missing-kotlin-prefix.inspection.kts",
         "inspectionName": "Kotlin syntax token ID holder lacks the full Kotlin prefix",
         "inspectionDescription": "<html>\n<body>\n    Reports objects in the <code>org.jetbrains.kotlin</code> package namespace that store syntax token IDs\n    but whose names do not start with the full <code>Kotlin</code> prefix. The full language name distinguishes shared syntax-model\n    infrastructure from generic platform concepts and from PSI declarations conventionally\n    prefixed with <code>Kt</code>.\n</body>\n</html>",
-        "precision": 1.0
-    },
-    {
-        "clusterId": "todo-missing-concrete-issue-reference",
-        "digest": "760996a35df8f78725c4a220c0473f38be69cf14a6d0177dfb5d9d9e127ee773",
-        "path": "inspections/todo-missing-concrete-issue-reference.inspection.kts",
-        "inspectionName": "TODO without a concrete issue reference",
-        "inspectionDescription": "<html>\n<body>\nReports Kotlin TODO comments that do not contain a concrete Kotlin issue reference in the form\n<code>KT-&lt;digits&gt;</code>. Keeping the tracking issue in the TODO comment makes the intended follow-up\ntraceable; placeholders and references in separate nearby comments do not provide that link.\n</body>\n</html>",
         "precision": 1.0
     },
     {

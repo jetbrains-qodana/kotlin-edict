@@ -1,0 +1,31 @@
+{
+    "id": "s-2313e53fb4",
+    "idempotencyKey": "pr-9945-203c7216d570e653|0|POSITIVE|compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/diagnostics/native/FirNativeErrorsDefaultMessages.kt|86e7139ddc61df56f7107a6d96108af6410235b5|213:213",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/diagnostics/native/FirNativeErrorsDefaultMessages.kt",
+        "revision": "86e7139ddc61df56f7107a6d96108af6410235b5",
+        "expectedRanges": [
+            {
+                "start": 213,
+                "end": 213
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9945,
+        "title": "[K/N] Support Array.of spreads in variadic interop calls ^KT-82852",
+        "discussionMessages": [
+            "Shouldn't it also mention `*[...]`?",
+            "added ;)"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/diagnostics/native/FirNativeErrorsDefaultMessages.kt\n+++ b/compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/diagnostics/native/FirNativeErrorsDefaultMessages.kt\n@@ -22,7 +22,6 @@\n import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.FORWARD_DECLARATION_AS_CLASS_LITERAL\n import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.FORWARD_DECLARATION_AS_REIFIED_TYPE_ARGUMENT\n import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.IDENTITY_HASH_CODE_ON_VALUE_TYPE\n-import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.INAPPLICABLE_EAGER_INITIALIZATION\n import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.INAPPLICABLE_EXACT_OBJC_NAME\n import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.INAPPLICABLE_OBJC_NAME\n import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.INAPPLICABLE_OBJC_OVERRIDE\n@@ -50,6 +49,7 @@\n import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.OVERRIDING_VARIADIC_OBJECTIVE_C_METHODS_IS_NOT_SUPPORTED\n import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.PROPERTY_MUST_BE_VAR\n import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.REDUNDANT_SWIFT_REFINEMENT\n+import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT\n import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS\n import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.SUBTYPE_OF_HIDDEN_FROM_OBJC\n import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.THROWS_LIST_EMPTY\n@@ -79,7 +79,6 @@\n             \"'@ThreadLocal' is applicable only to property with backing field, to property with delegation, or to objects.\"\n         )\n         map.put(INAPPLICABLE_THREAD_LOCAL_TOP_LEVEL, \"'@ThreadLocal' is applicable only to top-level declarations.\")\n-        map.put(INAPPLICABLE_EAGER_INITIALIZATION, \"'@EagerInitialization' is only applicable to a top-level property with an initializer.\")\n         map.put(INVALID_CHARACTERS_NATIVE_ERROR, \"Name {0}.\", TO_STRING)\n         map.put(REDUNDANT_SWIFT_REFINEMENT, \"ObjC refined declarations cannot be refined in Swift.\")\n         map.put(\n@@ -206,15 +205,21 @@\n         )\n         map.put(\n             STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS,\n-            \"Passing String as variadic Objective-C argument is ambiguous; cast it to NSString or pass with '.cstr' as C string.\",\n+            \"Passing 'String' as a variadic Objective-C argument is ambiguous; \" +\n+                    \"cast it to 'NSString' or pass with '.cstr' as a C string.\",\n+        )\n+        map.put(\n+            STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT,\n+            \"Passing 'String' as a variadic C or Objective-C argument is ambiguous; \" +\n+                    \"cast it to 'NSString' or pass with '.cstr' as a C string.\",\n         )\n         map.put(\n             VARIADIC_OBJC_SPREAD_IS_SUPPORTED_ONLY_FOR_ARRAYOF,\n-            \"When calling variadic Objective-C methods, the spread operator is supported only for '*arrayOf(...)' or '*Array.of(...)'.\",\n+            \"When calling variadic Objective-C methods, the spread operator is only supported for '*[...]', '*arrayOf(...)', or '*Array.of(...)'.\",\n         )\n         map.put(\n             VARIADIC_C_SPREAD_IS_SUPPORTED_ONLY_FOR_ARRAYOF,\n-            \"When calling variadic C functions, the spread operator is supported only for '*arrayOf(...)' or '*Array.of(...)'.\",\n+            \"When calling variadic C functions, the spread operator is only supported for '*[...]', '*arrayOf(...)', or '*Array.of(...)'.\",\n         )\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9945#discussion_r4627037685"
+    },
+    "label": "POSITIVE",
+    "description": "The spread diagnostic for variadic Objective-C methods omits the supported collection-literal form from its list of alternatives.",
+    "provenance": {
+        "workItemId": "pr-9945-203c7216d570e653",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

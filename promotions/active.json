@@ -1,3 +1,15 @@
 {
-    "activePromotions": {}
+    "activePromotions": {
+        "broad-illegal-state-catch-in-argument-setter": [
+            {
+                "pullRequest": {
+                    "provider": "github",
+                    "owner": "jetbrains-qodana",
+                    "repository": "kotlin-edict",
+                    "id": "2",
+                    "url": "https://github.com/jetbrains-qodana/kotlin-edict/pull/2"
+                }
+            }
+        ]
+    }
 }

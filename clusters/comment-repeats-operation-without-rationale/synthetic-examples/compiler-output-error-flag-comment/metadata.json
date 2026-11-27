@@ -1,0 +1,11 @@
+{
+    "id": "compiler-output-error-flag-comment",
+    "fileName": "CompilerOutputErrorFlagComment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 25,
+            "end": 25
+        }
+    ]
+}

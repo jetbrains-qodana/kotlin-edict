@@ -1,0 +1,12 @@
+{
+    "id": "incremental-fir-runner-repeats-light-tree-default",
+    "fileName": "IncrementalFirRunnerRepeatsLightTreeDefault.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 13,
+            "end": 13
+        }
+    ],
+    "contextPath": "compiler/incremental-compilation-impl/testFixtures/org/jetbrains/kotlin/incremental/AbstractIncrementalJvmCompilerRunnerTest.kt"
+}

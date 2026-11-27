@@ -1,0 +1,6 @@
+{
+    "id": "compiler-output-error-flag-without-comment",
+    "fileName": "CompilerOutputErrorFlagWithoutComment.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

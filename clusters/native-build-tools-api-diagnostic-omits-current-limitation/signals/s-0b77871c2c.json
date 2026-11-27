@@ -1,0 +1,31 @@
+{
+    "id": "s-0b77871c2c",
+    "idempotencyKey": "pr-10005-63aa2e06379f51c1|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt|b28768139bce833d684055483947d46f226e7218|2613:2613",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt",
+        "revision": "b28768139bce833d684055483947d46f226e7218",
+        "expectedRanges": [
+            {
+                "start": 2613,
+                "end": 2613
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10005,
+        "title": "KT-81630 Gradle: disallow different compiler versions among the project targets",
+        "discussionMessages": [
+            "nit:\n```suggestion\n                            \"Kotlin/Native compilation currently does not run through the Build Tools API, so these targets compile \" +\n```\nto emphasize it's not supported **yet**, but it'll be supported",
+            "Fixed, thanks for the tip"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt\n@@ -2610,7 +2610,7 @@\n                 .description {\n                     \"Kotlin compiler version '$compilerVersion' set via 'kotlin.compilerVersion' cannot be applied \" +\n                             \"to Kotlin/Native targets: ${nativeTargets.joinToString { \"'$it'\" }}.\\n\" +\n-                            \"Kotlin/Native compilation does not run through the Build Tools API, so these targets compile \" +\n+                            \"Kotlin/Native compilation currently does not run through the Build Tools API, so these targets compile \" +\n                             \"with Kotlin compiler version '$pluginVersion' of the Kotlin Gradle Plugin.\"\n                 }\n                 .solution { \"Remove 'kotlin.compilerVersion' to compile all targets with the same Kotlin compiler version.\" }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10005#discussion_r4692431639"
+    },
+    "label": "NEGATIVE",
+    "description": "The compiler-version diagnostic explicitly describes Kotlin/Native's lack of Build Tools API support as a current limitation.",
+    "provenance": {
+        "workItemId": "pr-10005-63aa2e06379f51c1",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

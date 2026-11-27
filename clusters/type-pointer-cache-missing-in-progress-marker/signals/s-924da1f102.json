@@ -1,0 +1,31 @@
+{
+    "id": "s-924da1f102",
+    "idempotencyKey": "pr-9886-62639715da12ebdf|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/ConeTypePointer.kt|97c39c7f11e6d07bfa70e43efd2a330d643b9d5b|52:52",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/ConeTypePointer.kt",
+        "revision": "97c39c7f11e6d07bfa70e43efd2a330d643b9d5b",
+        "expectedRanges": [
+            {
+                "start": 52,
+                "end": 52
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9886,
+        "title": "[Analysis API] KT-79041: Rework caching and recursion prevention in `ConeTypePointer`",
+        "discussionMessages": [
+            "Minor: with types cached only after `create` returns, any cycle not going through captured constructor supertypes now ends in a `StackOverflowError`, where it previously failed with `errorWithAttachment`. Could we keep a cheap identity \"in progress\" set here that throws with an attachment if the invariant from the KDoc is ever broken?",
+            "Added `inProgressMarker` to track cycles in regular pointer creation and in supertype pointer creation https://github.com/JetBrains/kotlin/pull/9886/changes/ade68b57a53fe2faf35cbdfde37a2d88ba144e41"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/ConeTypePointer.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/ConeTypePointer.kt\n@@ -37,4 +40,5 @@\n+ * created, so the pointers form cycles only through registered captured type constructor pointers, which are restored in two steps.\n  */\n internal class ConeTypeRecursionGuard {\n-    private val typePointers = IdentityHashMap<ConeKotlinType, ConeTypePointer<*>>()\n-    private val restoredTypes = IdentityHashMap<ConeTypePointer<*>, ConeKotlinType?>()\n+    /**\n+     * The pointers created for types and type constructors, by identity. A type whose pointer is being created maps to\n@@ -49,7 +58,23 @@\n+     * reached again from an inner scope is a cycle through [ConeCapturedTypeConstructor.supertypes], which ends at the registered\n+     * constructor pointer. A type reached again within a single scope is a cycle which breaks the invariant above.\n+     */\n+    private var inProgressMarker = Any()\n \n     fun <T : ConeKotlinType> createPointer(coneType: T, create: (T) -> ConeTypePointer<T>): ConeTypePointer<T> {\n-        @Suppress(\"UNCHECKED_CAST\")\n-        return typePointers.getOrPut(coneType) { create(coneType) } as ConeTypePointer<T>\n+        val cached = pointerCache[coneType]\n+        if (cached is ConeTypePointer<*>) {\n+            @Suppress(\"UNCHECKED_CAST\")\n+            return cached as ConeTypePointer<T>\n+        }\n+\n+        if (cached === inProgressMarker) {\n+            errorWithAttachment(\"Type pointer creation cycle which does not go through captured type constructor supertypes\") {\n+                // The type itself is not rendered, as the renderer would follow the same cycle\n+                withEntry(\"typeClass\", coneType::class.simpleName)\n+            }\n+        }\n+\n+        pointerCache[coneType] = inProgressMarker\n+        return create(coneType).also { pointerCache[coneType] = it }\n     }\n \n-    fun <T : ConeKotlinType> restorePointer(pointer: ConeTypePointer<T>, session: KaFirSession): T? {\n@@ -71,6 +100,3 @@\n \n-        val pointer = ConeCapturedTypeConstructorPointer(constructor, builder, guard = this)\n-        // Register the pointer before visiting the supertypes, as they may refer back to the constructor\n-        capturedConstructorPointers[constructor] = pointer\n-        pointer.supertypePointers = constructor.supertypes?.map { it.createPointer(builder, guard = this) }\n-        return pointer\n+    /**\n+     * Registers the [pointer] of a captured type [constructor] and creates the pointers for the constructor supertypes.\n@@ -77,2 +112,12 @@\n+        pointerCache[constructor] = pointer\n+        val supertypes = constructor.supertypes ?: return null\n+\n+        val outerMarker = inProgressMarker\n+        inProgressMarker = Any()\n+        try {\n+            return supertypes.map { it.createPointer(builder, guard = this) }\n+        } finally {\n+            inProgressMarker = outerMarker\n+        }\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9886#discussion_r4601388344"
+    },
+    "label": "POSITIVE",
+    "description": "The identity cache records a type pointer only after creation returns, so unexpected re-entry on the same type recurses without detecting the cycle.",
+    "provenance": {
+        "workItemId": "pr-9886-62639715da12ebdf",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

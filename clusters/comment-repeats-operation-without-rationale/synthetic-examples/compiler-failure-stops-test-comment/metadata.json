@@ -1,0 +1,6 @@
+{
+    "id": "compiler-failure-stops-test-comment",
+    "fileName": "CompilerFailureStopsTestComment.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

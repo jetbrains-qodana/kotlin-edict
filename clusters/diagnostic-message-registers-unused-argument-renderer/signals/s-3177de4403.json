@@ -1,0 +1,30 @@
+{
+    "id": "s-3177de4403",
+    "idempotencyKey": "pr-10103-1caba1b481587060|1|NEGATIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt|3c3423be0457eb17c6743d64b48149aa1b53b339|2573:2573",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt",
+        "revision": "3c3423be0457eb17c6743d64b48149aa1b53b339",
+        "expectedRanges": [
+            {
+                "start": 2573,
+                "end": 2573
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10103,
+        "title": "[FIR] Align a couple of WILL_BECOME_VALUE checks with the rest",
+        "discussionMessages": [
+            "But why then you need STRING here?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt\n@@ -2560,7 +2570,7 @@\n \n         // Value classes\n         map.put(VALUE_CLASS_NOT_TOP_LEVEL, \"Value class cannot be local or inner.\")\n-        map.put(VALUE_CLASS_NOT_FINAL, \"Inline value class can only be final.\", STRING)\n+        map.put(VALUE_CLASS_NOT_FINAL, \"Inline value class can only be final.\")\n         map.put(VALUE_CLASS_OPEN, \"Value class cannot be open.\")\n         map.put(ABSENCE_OF_PRIMARY_CONSTRUCTOR_FOR_VALUE_CLASS, \"Primary constructor is required for {0} classes.\", STRING)\n         map.put(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10103#discussion_r4679045903"
+    },
+    "label": "NEGATIVE",
+    "description": "A FIR diagnostic message with no format placeholders is registered without an argument renderer.",
+    "provenance": {
+        "workItemId": "pr-10103-1caba1b481587060",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

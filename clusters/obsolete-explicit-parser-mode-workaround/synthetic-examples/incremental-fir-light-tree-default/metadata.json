@@ -1,0 +1,11 @@
+{
+    "id": "incremental-fir-light-tree-default",
+    "fileName": "IncrementalFirLightTreeDefault.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 12,
+            "end": 12
+        }
+    ]
+}

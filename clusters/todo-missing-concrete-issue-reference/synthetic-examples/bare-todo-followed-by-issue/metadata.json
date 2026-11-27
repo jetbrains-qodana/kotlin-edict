@@ -1,0 +1,6 @@
+{
+    "id": "bare-todo-followed-by-issue",
+    "fileName": "BareTodoFollowedByIssue.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

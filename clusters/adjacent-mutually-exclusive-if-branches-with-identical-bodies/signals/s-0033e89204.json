@@ -1,0 +1,31 @@
+{
+    "id": "s-0033e89204",
+    "idempotencyKey": "pr-10110-53cc40b494fb2527|1|NEGATIVE|compiler/fir/tree/src/org/jetbrains/kotlin/fir/renderer/FirAllModifierRenderer.kt|1bea9d948f493f2ce1d20e8246349d17c671a739|61:61",
+    "fileRevision": {
+        "path": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/renderer/FirAllModifierRenderer.kt",
+        "revision": "1bea9d948f493f2ce1d20e8246349d17c671a739",
+        "expectedRanges": [
+            {
+                "start": 61,
+                "end": 61
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10110,
+        "title": "KT-91201: Migrate and split FirDeclarationStatus with deprecation of old methods for compatibility",
+        "discussionMessages": [
+            "/final",
+            "Shouldn't it be merged into a single `if`?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/tree/src/org/jetbrains/kotlin/fir/renderer/FirAllModifierRenderer.kt\n+++ b/compiler/fir/tree/src/org/jetbrains/kotlin/fir/renderer/FirAllModifierRenderer.kt\n@@ -58,10 +58,7 @@\n             renderModifier(\"error\")\n         }\n \n-        if (memberDeclaration is FirCallableDeclaration && memberDeclaration.isInline) {\n-            renderModifier(\"inline\")\n-        }\n-        if (memberDeclaration is FirClass && memberDeclaration.isInline) {\n+        if (memberDeclaration is FirCallableDeclaration && memberDeclaration.isInline || memberDeclaration is FirClass && memberDeclaration.isInline) {\n             renderModifier(\"inline\")\n         }\n         if (memberDeclaration is FirClass && memberDeclaration.isValue) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10110#discussion_r4684061940"
+    },
+    "label": "NEGATIVE",
+    "description": "One branch combines the two declaration-specific inline checks and renders the inline modifier through a single call.",
+    "provenance": {
+        "workItemId": "pr-10110-53cc40b494fb2527",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

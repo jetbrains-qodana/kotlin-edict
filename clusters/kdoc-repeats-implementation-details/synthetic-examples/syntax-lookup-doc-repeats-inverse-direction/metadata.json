@@ -1,0 +1,11 @@
+{
+    "id": "syntax-lookup-doc-repeats-inverse-direction",
+    "fileName": "PsiSyntaxIds.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 16,
+            "end": 16
+        }
+    ]
+}

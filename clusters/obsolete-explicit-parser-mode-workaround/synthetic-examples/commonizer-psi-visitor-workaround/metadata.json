@@ -1,0 +1,11 @@
+{
+    "id": "commonizer-psi-visitor-workaround",
+    "fileName": "CommonizerPsiVisitorWorkaround.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 32,
+            "end": 32
+        }
+    ]
+}

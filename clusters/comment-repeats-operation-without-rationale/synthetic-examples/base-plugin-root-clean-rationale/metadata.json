@@ -1,0 +1,6 @@
+{
+    "id": "base-plugin-root-clean-rationale",
+    "fileName": "KotlinSharedNpmProjectPlugin.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

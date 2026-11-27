@@ -1,0 +1,30 @@
+{
+    "id": "s-df0653c8da",
+    "idempotencyKey": "pr-10103-1caba1b481587060|0|POSITIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt|0963540f7a41e8c83491c337991ba0c96378dbcb|2563:2563",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt",
+        "revision": "0963540f7a41e8c83491c337991ba0c96378dbcb",
+        "expectedRanges": [
+            {
+                "start": 2563,
+                "end": 2563
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10103,
+        "title": "[FIR] Align a couple of WILL_BECOME_VALUE checks with the rest",
+        "discussionMessages": [
+            "But why then you need STRING here?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt\n@@ -2560,7 +2570,7 @@\n \n         // Value classes\n         map.put(VALUE_CLASS_NOT_TOP_LEVEL, \"Value class cannot be local or inner.\")\n-        map.put(VALUE_CLASS_NOT_FINAL, \"Inline value class can only be final.\", STRING)\n+        map.put(VALUE_CLASS_NOT_FINAL, \"Inline value class can only be final.\")\n         map.put(VALUE_CLASS_OPEN, \"Value class cannot be open.\")\n         map.put(ABSENCE_OF_PRIMARY_CONSTRUCTOR_FOR_VALUE_CLASS, \"Primary constructor is required for {0} classes.\", STRING)\n         map.put(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10103#discussion_r4679045903"
+    },
+    "label": "POSITIVE",
+    "description": "A FIR diagnostic message with no format placeholders registers an unused STRING argument renderer.",
+    "provenance": {
+        "workItemId": "pr-10103-1caba1b481587060",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "compiler-failure-log-throw-comment",
+    "fileName": "CompilerFailureLogThrowComment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 26,
+            "end": 26
+        }
+    ]
+}

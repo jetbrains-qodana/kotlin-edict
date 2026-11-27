@@ -1,0 +1,32 @@
+{
+    "id": "s-054fcc2a4e",
+    "idempotencyKey": "pr-10110-5205e29031845e30|0|POSITIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/compile/CodeFragmentScopeProvider.kt|8b819a38eb65a48d8b86cc886ce222d8d2776a34|84:84",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/compile/CodeFragmentScopeProvider.kt",
+        "revision": "8b819a38eb65a48d8b86cc886ce222d8d2776a34",
+        "expectedRanges": [
+            {
+                "start": 84,
+                "end": 84
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10110,
+        "title": "KT-91201: Migrate and split FirDeclarationStatus with deprecation of old methods for compatibility",
+        "discussionMessages": [
+            "/final",
+            "Minor: I'd prefer to have the old `Modality.FINAL, EffectiveVisibility.Local` convention",
+            "As far as I can see it's a side effect of IDE implementation of context-sensitive resolution.\n\nRolled back in fixup."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/compile/CodeFragmentScopeProvider.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/compile/CodeFragmentScopeProvider.kt\n@@ -11,6 +11,8 @@\n import org.jetbrains.kotlin.analysis.api.KaImplementationDetail\n import org.jetbrains.kotlin.analysis.api.platform.declarations.KotlinForeignValueProviderService\n import org.jetbrains.kotlin.analysis.low.level.api.fir.LLFirInternals\n+import org.jetbrains.kotlin.descriptors.EffectiveVisibility\n+import org.jetbrains.kotlin.descriptors.Modality\n import org.jetbrains.kotlin.descriptors.Visibilities\n import org.jetbrains.kotlin.fir.FirSession\n import org.jetbrains.kotlin.fir.FirSessionComponent\n@@ -81,7 +83,7 @@\n                 resolvePhase = FirResolvePhase.BODY_RESOLVE\n                 moduleData = session.moduleData\n                 origin = FirDeclarationOrigin.ForeignValue\n-                status = FirResolvedCallableDeclarationStatusImpl(Visibilities.Local, FINAL, Local)\n+                status = FirResolvedCallableDeclarationStatusImpl(Visibilities.Local, Modality.FINAL, EffectiveVisibility.Local)\n                 isLocal = true\n                 returnTypeRef = typeCache.getValue(typeDescriptor, ktCodeFragment)\n                 deprecationsProvider = EmptyDeprecationsProvider\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10110#discussion_r4683988019"
+    },
+    "label": "POSITIVE",
+    "description": "The foreign-value property status uses bare FINAL and Local for its modality and effective visibility, obscuring their declaring types.",
+    "provenance": {
+        "workItemId": "pr-10110-5205e29031845e30",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

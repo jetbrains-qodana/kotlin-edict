@@ -1,0 +1,30 @@
+{
+    "id": "s-8d1013bc6a",
+    "idempotencyKey": "pr-10019-ff6304a401dc3fb1|0|POSITIVE|kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/lower/TestsInitializer.kt|e60bbfac85211c5a64a36cec3e87e52ba0b477c8|43:43",
+    "fileRevision": {
+        "path": "kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/lower/TestsInitializer.kt",
+        "revision": "e60bbfac85211c5a64a36cec3e87e52ba0b477c8",
+        "expectedRanges": [
+            {
+                "start": 43,
+                "end": 43
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10019,
+        "title": "[K/N] Skip tests from dependencies",
+        "discussionMessages": [
+            "Maybe outside `for` as well?"
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/lower/TestsInitializer.kt\n+++ b/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/lower/TestsInitializer.kt\n@@ -39,8 +39,9 @@\n     private val symbols = context.symbols\n \n     override fun lower(irFile: IrFile) {\n+        if (!context.shouldProcessFileWithTests(irFile)) return\n+\n         for (idx in irFile.declarations.indices) {\n-            if (!context.shouldProcessFileWithTests(irFile)) return\n             val function = irFile.declarations[idx] as? IrSimpleFunction ?: continue\n             if (!function.hasAnnotation(symbols.testInitializer)) continue\n             irFile.declarations[idx] = context.irFactory.buildField {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10019#discussion_r4708004424"
+    },
+    "label": "POSITIVE",
+    "description": "The declaration loop repeats an eligibility check that depends only on the enclosing IR file, not on the current declaration.",
+    "provenance": {
+        "workItemId": "pr-10019-ff6304a401dc3fb1",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

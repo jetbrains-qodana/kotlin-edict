@@ -1,0 +1,30 @@
+{
+    "id": "s-5933e6ff92",
+    "idempotencyKey": "pr-10115-f7305b8ebfd1855c|5|NEGATIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/serializeModuleIntoKlib.kt|cd2d96eee9e55719383b721c3b02b7090ba8c0d2|158:158",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/serializeModuleIntoKlib.kt",
+        "revision": "cd2d96eee9e55719383b721c3b02b7090ba8c0d2",
+        "expectedRanges": [
+            {
+                "start": 158,
+                "end": 158
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10115,
+        "title": "Support IC of signature indices in klib",
+        "discussionMessages": [
+            "Isn't this quadratic in number of files? "
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/serializeModuleIntoKlib.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/serializeModuleIntoKlib.kt\n@@ -129,4 +127,3 @@\n-    val serializedDirtyFiles = serializedIrFromDirtySources?.files?.toList()\n-    val serializedDirtyInlineFiles = serializedIrFromDirtySources?.filesWithPreparedInlinableFunctions?.toList()\n-\n-    val callableIdsOfInlineFunByFile: Map<IrFile, List<CallableId>> = extractCallableIdsFromInlineFuns(irModuleFragment)\n+    val globalImportedSignatures: MutableSet<IdSignature> =\n+        serializedIrFromDirtySources.orEmpty().flatMapTo(mutableSetOf()) { it.importedSignatures }\n+    val globalExportedSignatures: MutableSet<IdSignature> =\n@@ -139,32 +135,27 @@\n+            val protoBuf = metadataSerializer.serializeSingleFileMetadata(sourceFile)\n+            val metadata = protoBuf.toByteArray()\n+\n+            val serializedIr = serializedIrFromDirtySources?.get(i)\n+            val compiledKotlinFile = if (serializedIr == null) {\n+                KotlinFileSerializedData(metadata, ktSourceFile?.path, packageFqName.asString())\n+            } else {\n+                require(ktSourceFile == null || ktSourceFile.path == serializedIr.irData.path) {\n                     \"\"\"The Kt and Ir files are put in different order\n                     Kt: ${ktSourceFile?.path}\n-                    Ir: ${it.path}\n+                    Ir: ${serializedIr.irData.path}\n                     \"\"\".trimMargin()\n                 }\n-            }\n \n-            val exportedSignatures = moduleSerializer.signaturesOfPublicTopLevelDeclarations.entries\n-                .firstOrNull { it.key.fileEntry.name == binaryFile?.path }?.value ?: emptySet()\n-            val referencedSignatures = moduleSerializer.signaturesOfTopLevelReferencedDeclarations.entries\n-                .firstOrNull { it.key.fileEntry.name == binaryFile?.path }?.value ?: emptySet()\n-            val imported = referencedSignatures - exportedSignatures\n-            val serializedSignatureIndex = serializeSignatures(\n-                exportedSignatures = exportedSignatures,\n-                importedSignatures = imported,\n-            ).writeIntoMemory()\n-\n-            val inlineBinaryFile = serializedDirtyInlineFiles?.firstOrNull { it.path == binaryFile?.path && it.fqName == binaryFile.fqName }\n+                val serializedSignatureIndex = serializeSignaturesIndex(\n+                    exportedSignatures = serializedIr.exportedSignatures,\n+                    importedSignatures = serializedIr.importedSignatures,\n+                )\n \n-            val protoBuf = metadataSerializer.serializeSingleFileMetadata(sourceFile)\n-            val metadata = protoBuf.toByteArray()\n-            val compiledKotlinFile = if (binaryFile == null)\n-                KotlinFileSerializedData(metadata, ktSourceFile?.path, packageFqName.asString())\n-            else\n-                KotlinFileSerializedData(metadata, binaryFile, inlineBinaryFile, serializedSignatureIndex)\n+                KotlinFileSerializedData(metadata, serializedIr.irData, serializedIr.irInlineData, serializedSignatureIndex)\n+            }\n \n             if (processCompiledFileData != null) {\n-                val callableIds = callableIdsOfInlineFunByFile.entries\n-                    .firstOrNull { Path(it.key.fileEntry.name).pathString == ioFile.path }?.value ?: emptyList()\n+                val callableIds = serializedIr?.callableIdsOfInlineFuns.orEmpty()\n                 processCompiledFileData(ioFile, compiledKotlinFile, callableIds)\n             }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10115#discussion_r4679853995"
+    },
+    "label": "NEGATIVE",
+    "description": "The per-file KLIB callback reads inline callable IDs from the corresponding IR result without a path-based scan of callable-ID entries.",
+    "provenance": {
+        "workItemId": "pr-10115-f7305b8ebfd1855c",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

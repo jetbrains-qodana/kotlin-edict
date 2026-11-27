@@ -1,0 +1,23 @@
+{
+    "id": "s-894c02a1dc",
+    "idempotencyKey": "github.com/JetBrains/kotlin|obsolete-explicit-parser-mode-workaround|commit-a4ddcffbfd53baee|0|POSITIVE|compiler/incremental-compilation-impl/testFixtures/org/jetbrains/kotlin/incremental/AbstractIncrementalK2FirICJvmCompilerRunnerTest.kt|402e090c25575792870a8ab932633b03bfba80fe|17:17",
+    "fileRevision": {
+        "path": "compiler/incremental-compilation-impl/testFixtures/org/jetbrains/kotlin/incremental/AbstractIncrementalK2FirICJvmCompilerRunnerTest.kt",
+        "revision": "402e090c25575792870a8ab932633b03bfba80fe",
+        "expectedRanges": [
+            {
+                "start": 17,
+                "end": 17
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "a4ddcffbfd53baee19f07240fde724494916cc68"
+    },
+    "label": "POSITIVE",
+    "description": "The incremental FIR test runner forces LightTree even though the inherited compiler argument already defaults to LightTree.",
+    "provenance": {
+        "workItemId": "commit-a4ddcffbfd53baee"
+    }
+}

@@ -1,0 +1,36 @@
+{
+    "id": "s-2b51a10dbd",
+    "idempotencyKey": "pr-10110-4641176512adbd04|0|POSITIVE|compiler/fir/tree/src/org/jetbrains/kotlin/fir/symbols/impl/Utils.kt|8b819a38eb65a48d8b86cc886ce222d8d2776a34|35:39,46:50",
+    "fileRevision": {
+        "path": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/symbols/impl/Utils.kt",
+        "revision": "8b819a38eb65a48d8b86cc886ce222d8d2776a34",
+        "expectedRanges": [
+            {
+                "start": 35,
+                "end": 39
+            },
+            {
+                "start": 46,
+                "end": 50
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10110,
+        "title": "KT-91201: Migrate and split FirDeclarationStatus with deprecation of old methods for compatibility",
+        "discussionMessages": [
+            "/final",
+            "It's unused now, but can be transformed into something useful\n```patch\nIndex: compiler/fir/tree/src/org/jetbrains/kotlin/fir/symbols/impl/Utils.kt\nIDEA additional info:\nSubsystem: com.intellij.openapi.diff.impl.patch.CharsetEP\n<+>UTF-8\n===================================================================\ndiff --git a/compiler/fir/tree/src/org/jetbrains/kotlin/fir/symbols/impl/Utils.kt b/compiler/fir/tree/src/org/jetbrains/kotlin/fir/symbols/impl/Utils.kt\n--- a/compiler/fir/tree/src/org/jetbrains/kotlin/fir/symbols/impl/Utils.kt\t(revision f9ff3f1873ccfe9b4d821a962d17c0aec124d882)\n+++ b/compiler/fir/tree/src/org/jetbrains/kotlin/fir/symbols/impl/Utils.kt\t(date 1795542034940)\n@@ -20,35 +20,21 @@\n     }\n }\n \n-internal fun FirMemberDeclaration.resolvedStatus(): FirResolvedDeclarationStatus {\n+internal inline fun <reified T : FirResolvedDeclarationStatus> FirMemberDeclaration.resolvedStatus(): T {\n     lazyResolveToPhase(FirResolvePhase.STATUS)\n \n     val status = status\n-    if (status !is FirResolvedDeclarationStatus) {\n-        symbol.errorInLazyResolve(\"status\", status::class, FirResolvedDeclarationStatus::class)\n+    if (status !is T) {\n+        symbol.errorInLazyResolve(\"status\", status::class, T::class)\n     }\n \n     return status\n }\n \n internal fun FirCallableDeclaration.resolvedStatus(): FirResolvedCallableDeclarationStatus {\n-    lazyResolveToPhase(FirResolvePhase.STATUS)\n-\n-    val status = status\n-    if (status !is FirResolvedCallableDeclarationStatus) {\n-        symbol.errorInLazyResolve(\"status\", status::class, FirResolvedCallableDeclarationStatus::class)\n-    }\n-\n-    return status\n+    return resolvedStatus<FirResolvedCallableDeclarationStatus>()\n }\n \n internal fun FirClassLikeDeclaration.resolvedStatus(): FirResolvedClassLikeDeclarationStatus {\n-    lazyResolveToPhase(FirResolvePhase.STATUS)\n-\n-    val status = status\n-    if (status !is FirResolvedClassLikeDeclarationStatus) {\n-        symbol.errorInLazyResolve(\"status\", status::class, FirResolvedClassLikeDeclarationStatus::class)\n-    }\n-\n-    return status\n+    return resolvedStatus<FirResolvedClassLikeDeclarationStatus>()\n }\n```",
+            "Thank you. Applied the patch, but made generic function private."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/tree/src/org/jetbrains/kotlin/fir/symbols/impl/Utils.kt\n+++ b/compiler/fir/tree/src/org/jetbrains/kotlin/fir/symbols/impl/Utils.kt\n@@ -20,35 +20,21 @@\n     }\n }\n \n-internal fun FirMemberDeclaration.resolvedStatus(): FirResolvedDeclarationStatus {\n+private inline fun <reified T : FirResolvedDeclarationStatus> FirMemberDeclaration.resolvedStatus(): T {\n     lazyResolveToPhase(FirResolvePhase.STATUS)\n \n     val status = status\n-    if (status !is FirResolvedDeclarationStatus) {\n-        symbol.errorInLazyResolve(\"status\", status::class, FirResolvedDeclarationStatus::class)\n+    if (status !is T) {\n+        symbol.errorInLazyResolve(\"status\", status::class, T::class)\n     }\n \n     return status\n }\n \n internal fun FirCallableDeclaration.resolvedStatus(): FirResolvedCallableDeclarationStatus {\n-    lazyResolveToPhase(FirResolvePhase.STATUS)\n-\n-    val status = status\n-    if (status !is FirResolvedCallableDeclarationStatus) {\n-        symbol.errorInLazyResolve(\"status\", status::class, FirResolvedCallableDeclarationStatus::class)\n-    }\n-\n-    return status\n+    return resolvedStatus<FirResolvedCallableDeclarationStatus>()\n }\n \n internal fun FirClassLikeDeclaration.resolvedStatus(): FirResolvedClassLikeDeclarationStatus {\n-    lazyResolveToPhase(FirResolvePhase.STATUS)\n-\n-    val status = status\n-    if (status !is FirResolvedClassLikeDeclarationStatus) {\n-        symbol.errorInLazyResolve(\"status\", status::class, FirResolvedClassLikeDeclarationStatus::class)\n-    }\n-\n-    return status\n+    return resolvedStatus<FirResolvedClassLikeDeclarationStatus>()\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10110#discussion_r4684099149"
+    },
+    "label": "POSITIVE",
+    "description": "The callable and class-like status accessors repeat lazy STATUS resolution, the subtype check, and its error reporting instead of sharing that logic.",
+    "provenance": {
+        "workItemId": "pr-10110-4641176512adbd04",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

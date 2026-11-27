@@ -1,0 +1,33 @@
+{
+    "id": "s-19f6f2ff41",
+    "idempotencyKey": "pr-10115-92ef7dee4986149a|2|POSITIVE|compiler/incremental-compilation-klib/api/src/main/kotlin/org/jetbrains/kotlin/incremental/js/TranslationResultValue.kt|ed1a33e4e32270cecbea2044eb62207e5eedfe03|38:38",
+    "fileRevision": {
+        "path": "compiler/incremental-compilation-klib/api/src/main/kotlin/org/jetbrains/kotlin/incremental/js/TranslationResultValue.kt",
+        "revision": "ed1a33e4e32270cecbea2044eb62207e5eedfe03",
+        "expectedRanges": [
+            {
+                "start": 38,
+                "end": 38
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10115,
+        "title": "Support IC of signature indices in klib",
+        "discussionMessages": [
+            "/final",
+            "nit: Remove the `data`; with `ByteArray` inside it, it does not matter anyway.\nnit: What about making the class inline since it has just one property?",
+            "nit: I don't like the \"forIc\" suffix in the name. What about naming it `FileSignatureIndex` or maybe `SignatureIndexValue` to follow  `TranslationResultValue` / `IrTranslationResultValue`.",
+            "> nit: What about making the class inline since it has just one property?\r\n\r\nI don't know. My personal approach with inline classes is to avoid it unless I can measure performance diff. Also marking this class as value (with JvmInline) gives me the same warning as with data class: \"Property with 'Array' type in a 'value class': it is recommended to override 'equals()' and 'hashCode()'\"."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/incremental-compilation-klib/api/src/main/kotlin/org/jetbrains/kotlin/incremental/js/TranslationResultValue.kt\n+++ b/compiler/incremental-compilation-klib/api/src/main/kotlin/org/jetbrains/kotlin/incremental/js/TranslationResultValue.kt\n@@ -20,7 +20,7 @@\n \n class TranslationResultValue(val metadata: ByteArray)\n \n-data class IrTranslationResultValue(\n+class IrTranslationResultValue(\n     val fileData: ByteArray,\n     val types: ByteArray,\n     val signatures: ByteArray,\n@@ -35,4 +35,4 @@\n // We store List of hashes because one callableId can represent multiple overloads of an inline function\n data class IrInlineFunctionRepresentation(val callableId: CallableId, val hashes: List<Long>)\n \n-data class SerializedSignatureIndexForIC(val signatureIndex: ByteArray)\n+class FileSignatureIndex(val signatureIndex: ByteArray)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10115#discussion_r4706576975"
+    },
+    "label": "POSITIVE",
+    "description": "The signature-index wrapper's ForIC suffix names the consumer rather than identifying that the index belongs to a file.",
+    "provenance": {
+        "workItemId": "pr-10115-92ef7dee4986149a",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-1033c1803d",
+    "idempotencyKey": "pr-9585-2b1d485a1aeccc96|4|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsGoldenFiles.kt|7de7e04f79c8adb1efb40eac3c8915dda7b7f898|34:34",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsGoldenFiles.kt",
+        "revision": "7de7e04f79c8adb1efb40eac3c8915dda7b7f898",
+        "expectedRanges": [
+            {
+                "start": 34,
+                "end": 34
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9585,
+        "title": "[Gradle] Produce base and project import models in KGP",
+        "discussionMessages": [
+            "I would simplify it even further and combine this check with `assertImportModelsGolden`. The latter check could collect all diffs into some list and fail the test only if such list is not empty. \n\n`modelId` could be derived from the golden file name.\n",
+            "Done, it's now one helper which walks golden files"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsGoldenFiles.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsGoldenFiles.kt\n@@ -33,2 +36,6 @@\n+ * nothing without a golden file. All mismatches are reported in one failure, and the\n+ * `-Pkotlin.test.update.test.data=true` flag regenerates the golden files instead of failing.\n  */\n-internal fun assertImportModelsGolden(projectPath: Path, projectName: String, modelId: String) {\n+internal fun assertExpectedImportModelsPresentInDump(\n+    projectPath: Path,\n+    projectName: String,\n@@ -35,3 +50,5 @@\n+        .distinct()\n+        .sorted()\n+    // A golden file's name is the model id, so the golden files are the expected model set\n+    val goldenModelIds = if (goldenRoot.isDirectory()) importModelIds(goldenRoot) else emptyList()\n     // Gradle prints canonical paths, so the placeholder targets the project's real path\n-    val dumpedResult = ImportModelsTextFormat.parseResult(\n-        importModelsDumpRoot(projectPath).resolve(\"$modelId.txt\").readText(),\n@@ -53,6 +106,3 @@\n-        .joinToString(\"\\n\").trimTrailingWhitespacesAndAddNewlineAtEOF()\n-    assertGoldenText(GOLDEN_FILES_ROOT / projectName / \"dumpFiles.txt\", actual)\n-}\n+private fun importModelIds(directory: Path): List<String> =\n+    directory.listDirectoryEntries(\"*.txt\").map { it.name.removeSuffix(\".txt\") }.sorted()\n \n-/**\n- * Compares [actual] with the checked-in golden [goldenFile], regenerating it with the\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9585#discussion_r4677725930"
+    },
+    "label": "POSITIVE",
+    "description": "The per-model golden assertion requires callers to pass each model ID explicitly instead of obtaining the expected IDs from the checked-in golden files.",
+    "provenance": {
+        "workItemId": "pr-9585-2b1d485a1aeccc96",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

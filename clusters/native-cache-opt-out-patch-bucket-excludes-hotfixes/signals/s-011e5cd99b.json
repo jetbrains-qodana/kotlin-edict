@@ -1,0 +1,31 @@
+{
+    "id": "s-011e5cd99b",
+    "idempotencyKey": "pr-9882-6814fb54eabdfbc0|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/DisableNativeCacheSettings.kt|665aafb32b649938d52a78eabea0320521b35f06|35:35",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/DisableNativeCacheSettings.kt",
+        "revision": "665aafb32b649938d52a78eabea0320521b35f06",
+        "expectedRanges": [
+            {
+                "start": 35,
+                "end": 35
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9882,
+        "title": "KT-91696 disableNativeCache: DisableCacheInKotlinVersion constant does not cover hotfix releases",
+        "discussionMessages": [
+            "`2.4.0` should cover as well `2.4.10` (hotfix for 2.4.0) release. Also please note that we may have more than one hotfix releases, for example `2.4.11`, `2.4.12`. Please adjust the logic accordingly",
+            "Adjusted"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/DisableNativeCacheSettings.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/DisableNativeCacheSettings.kt\n@@ -23,13 +23,13 @@\n /**\n  * Checks whether this entry disables the cache for [nativeVersion].\n  *\n- * [DisableCacheInKotlinVersion] has no constants for bug-fix releases, so a constant also covers the bug-fix releases\n- * of its version: `2_4_0` covers 2.4.1 and 2.4.2, and `2_4_20` covers 2.4.21. Kotlin releases are 10 patch numbers apart\n- * (2.4.0, 2.4.10, 2.4.20), so `2_4_0` covers neither 2.4.10 nor 2.4.20.\n+ * [DisableCacheInKotlinVersion] has constants only for the `X.Y.0` and `X.Y.20` releases, so a constant also covers\n+ * the bug-fix releases of its version: `2_4_0` covers 2.4.10, 2.4.11 and 2.4.12, and `2_4_20` covers 2.4.21 and 2.4.22.\n+ * A constant covers the patch numbers up to the next release, so `2_4_0` does not cover 2.4.20.\n  */\n internal fun DisableNativeCacheSettings.appliesTo(nativeVersion: KotlinToolingVersion): Boolean =\n     version.major == nativeVersion.major &&\n             version.minor == nativeVersion.minor &&\n             version.patch / RELEASE_PATCH_STEP == nativeVersion.patch / RELEASE_PATCH_STEP\n \n-private const val RELEASE_PATCH_STEP = 10\n+private const val RELEASE_PATCH_STEP = 20\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9882#discussion_r4605576150"
+    },
+    "label": "NEGATIVE",
+    "description": "The native-cache opt-out groups patch numbers in steps of twenty, so the 2.4.0 setting covers its 2.4.10–2.4.12 hotfixes without matching 2.4.20.",
+    "provenance": {
+        "workItemId": "pr-9882-6814fb54eabdfbc0",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

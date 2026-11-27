@@ -1,0 +1,11 @@
+{
+    "id": "commonizer-test-forces-psi",
+    "fileName": "CommonizerTestForcesPsi.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 24,
+            "end": 24
+        }
+    ]
+}

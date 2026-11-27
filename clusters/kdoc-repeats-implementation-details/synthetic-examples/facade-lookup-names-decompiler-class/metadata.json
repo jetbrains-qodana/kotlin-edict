@@ -1,0 +1,11 @@
+{
+    "id": "facade-lookup-names-decompiler-class",
+    "fileName": "KotlinDeclarationProvider.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 11
+        }
+    ]
+}

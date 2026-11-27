@@ -1,0 +1,23 @@
+{
+    "id": "s-392c4954f4",
+    "idempotencyKey": "github.com/JetBrains/kotlin|deprecation-suppression-lacks-rationale|commit-2c98384df43b6c18|1|NEGATIVE|analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/SymbolLightClassForClassLike.kt|2c98384df43b6c180388bd700af7ef3315b44cc8|164:164",
+    "fileRevision": {
+        "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/SymbolLightClassForClassLike.kt",
+        "revision": "2c98384df43b6c180388bd700af7ef3315b44cc8",
+        "expectedRanges": [
+            {
+                "start": 164,
+                "end": 164
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "2c98384df43b6c180388bd700af7ef3315b44cc8"
+    },
+    "label": "NEGATIVE",
+    "description": "The suppression is accompanied by documentation explaining why the deprecated accessor still delegates to produce the platform diagnostic.",
+    "provenance": {
+        "workItemId": "commit-2c98384df43b6c18"
+    }
+}

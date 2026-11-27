@@ -1,0 +1,33 @@
+{
+    "id": "s-1ef80479aa",
+    "idempotencyKey": "pr-9945-e469c2844b8847b2|1|NEGATIVE|compiler/testData/diagnostics/nativeTests/specialBackendChecks/objCInterop/t7.kt|8b5d28fbf12eb558b985ec7763e60ab42576f1c8|15:15",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/nativeTests/specialBackendChecks/objCInterop/t7.kt",
+        "revision": "8b5d28fbf12eb558b985ec7763e60ab42576f1c8",
+        "expectedRanges": [
+            {
+                "start": 15,
+                "end": 15
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9945,
+        "title": "[K/N] Support Array.of spreads in variadic interop calls ^KT-82852",
+        "discussionMessages": [
+            "LGTM, just a couple of comments",
+            "I believe the tests t6 and t7 and their reference output in `compiler/testData/diagnostics/nativeTests/specialBackendChecks/objCInterop` should be updated, please refer to `compiler/testData/diagnostics/nativeTests/specialBackendChecks/README.md`",
+            "I've updated tests and README, but please check if this change is exactly what you meant. I've added new test cases for `*Array.of(*s...)` that should also fail in correct place.",
+            "Yes, it's correct"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/nativeTests/specialBackendChecks/objCInterop/t7.kt\n+++ b/compiler/testData/diagnostics/nativeTests/specialBackendChecks/objCInterop/t7.kt\n@@ -1,8 +1,15 @@\n // RUN_PIPELINE_TILL: FRONTEND\n // WITH_PLATFORM_LIBS\n+// Remove this flag once companion blocks are enabled by default.\n+// LANGUAGE: +CompanionBlocks\n+\n+// Remove this opt-in once Array.of is stable.\n+@file:OptIn(kotlin.ExperimentalCollectionLiteralsApi::class)\n+\n import platform.darwin.*\n import platform.Foundation.*\n \n fun baz(s: Array<Any?>) = NSLog(\"zzz\")\n fun foo(s: Array<Any?>) = NSLog(\"zzz\", <!VARIADIC_C_SPREAD_IS_SUPPORTED_ONLY_FOR_ARRAYOF!>*s<!>)\n fun bar(s: Array<Any?>) = NSLog(\"zzz\", *arrayOf(*arrayOf(<!VARIADIC_C_SPREAD_IS_SUPPORTED_ONLY_FOR_ARRAYOF!>*s<!>)))\n+fun arrayDotOf(s: Array<Any?>) = NSLog(\"zzz\", *Array.of(<!VARIADIC_C_SPREAD_IS_SUPPORTED_ONLY_FOR_ARRAYOF!>*s<!>))\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9945#discussion_r4614024431"
+    },
+    "label": "NEGATIVE",
+    "description": "A variadic C diagnostic test checks that an unsupported nested spread inside Array.of is reported at the inner spread.",
+    "provenance": {
+        "workItemId": "pr-9945-e469c2844b8847b2",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

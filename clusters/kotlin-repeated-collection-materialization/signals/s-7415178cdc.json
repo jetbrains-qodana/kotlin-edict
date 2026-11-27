@@ -1,0 +1,30 @@
+{
+    "id": "s-7415178cdc",
+    "idempotencyKey": "pr-10115-ce550d87e724ad42|1|NEGATIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleSerializer.kt|cd2d96eee9e55719383b721c3b02b7090ba8c0d2|93:94",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleSerializer.kt",
+        "revision": "cd2d96eee9e55719383b721c3b02b7090ba8c0d2",
+        "expectedRanges": [
+            {
+                "start": 93,
+                "end": 94
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10115,
+        "title": "Support IC of signature indices in klib",
+        "discussionMessages": [
+            "You are calling `signaturesOfPublicTopLevelDeclarations.getFlatValues()` twice here."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleSerializer.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleSerializer.kt\n@@ -59,32 +70,37 @@\n+            ?.mapValues {\n+                it.value.map { func ->\n+                    val original = func.originalOfPreparedInlineFunctionCopy!!\n+                    original.correspondingPropertySymbol?.owner?.callableId ?: original.callableId\n+                }\n+            } ?: emptyMap()\n+    }\n+\n+    fun serializedIrModule(module: IrModuleFragment): List<SerializedIrFiles> {\n+        val inlinableFunctionsFiles = module.preparedInlineFunctionCopies?.groupBy { it.file }?.mapValues {\n+            serializePreparedInlinableFunctions(it.key, it.value)\n+        }.orEmpty()\n+\n+        val callableIdsOfInlineFunByFile = extractCallableIdsFromInlineFuns(module)\n+\n-    fun serializedIrModule(module: IrModuleFragment): SerializedIrModule {\n         val serializedFiles = module.files.asSequence()\n             .filter { it.packageFragmentDescriptor !is FunctionInterfacePackageFragment }\n             .filter(this::backendSpecificFileFilter)\n-            .map(this::serializeIrFile)\n+            .map {\n+                val (irData, declaredSignatures, referencedSignatures) = serializeIrFile(it)\n+                SerializedIrFiles(\n+                    irData,\n+                    inlinableFunctionsFiles[it],\n+                    declaredSignatures,\n+                    referencedSignatures - declaredSignatures,\n+                    callableIdsOfInlineFunByFile[it] ?: emptyList(),\n+                )\n+            }\n             .toList()\n \n         if (settings.shouldCheckSignaturesOnUniqueness) {\n             globalDeclarationTable.clashDetector.reportErrorsTo(diagnosticReporter)\n         }\n \n-        fun HashMap<IrFile, Set<IdSignature>>.getFlatValues(): HashSet<IdSignature> =\n-            values.flatMapTo(hashSetOf()) { it }\n-\n-        val serializedSignatureIndex = runIf(settings.collectDataForSignatureIndex) {\n-            KlibSignatureIndexComponentWriterImpl(\n-                exportedTopLevelSignatures = signaturesOfPublicTopLevelDeclarations.getFlatValues(),\n-                importedTopLevelSignatures = signaturesOfTopLevelReferencedDeclarations.getFlatValues() - signaturesOfPublicTopLevelDeclarations.getFlatValues(),\n-            ).serializedSignatureIndex\n-        }\n-\n-        val inlinableFunctionsFiles = module.preparedInlineFunctionCopies?.groupBy { it.file }?.map {\n-            serializePreparedInlinableFunctions(it.key, it.value)\n-        }\n-\n-        return SerializedIrModule(\n-            signatureIndex = serializedSignatureIndex,\n-            files = serializedFiles,\n-            filesWithPreparedInlinableFunctions = inlinableFunctionsFiles ?: emptyList(),\n-        )\n+        return serializedFiles\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10115#discussion_r4681527095"
+    },
+    "label": "NEGATIVE",
+    "description": "The serializer reuses the per-file declared-signature set as exports and when subtracting local declarations from references.",
+    "provenance": {
+        "workItemId": "pr-10115-ce550d87e724ad42",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

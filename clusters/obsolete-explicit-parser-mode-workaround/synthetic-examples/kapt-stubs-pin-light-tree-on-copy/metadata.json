@@ -1,0 +1,11 @@
+{
+    "id": "kapt-stubs-pin-light-tree-on-copy",
+    "fileName": "FirKaptAnalysisHandlerExtensionReduction.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 16,
+            "end": 16
+        }
+    ]
+}

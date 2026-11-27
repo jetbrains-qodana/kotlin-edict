@@ -1,0 +1,6 @@
+{
+    "id": "compiler-log-error-flag-no-comment",
+    "fileName": "NativeCompilerSecondStageFacade.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,11 @@
+{
+    "id": "compiler-log-error-flag-comment",
+    "fileName": "NativeCompilerSecondStageFacade.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 25,
+            "end": 25
+        }
+    ]
+}

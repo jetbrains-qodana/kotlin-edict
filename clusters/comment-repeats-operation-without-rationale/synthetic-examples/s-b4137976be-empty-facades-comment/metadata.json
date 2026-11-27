@@ -1,0 +1,11 @@
+{
+    "id": "s-b4137976be-empty-facades-comment",
+    "fileName": "GenerateMultifileFacadesExample.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 22,
+            "end": 22
+        }
+    ]
+}

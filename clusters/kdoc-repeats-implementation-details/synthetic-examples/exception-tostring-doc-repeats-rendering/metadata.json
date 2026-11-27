@@ -1,0 +1,11 @@
+{
+    "id": "exception-tostring-doc-repeats-rendering",
+    "fileName": "CustomKlibCompilerException.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 15
+        }
+    ]
+}

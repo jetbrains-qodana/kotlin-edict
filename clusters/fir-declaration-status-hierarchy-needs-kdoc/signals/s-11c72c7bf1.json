@@ -1,0 +1,31 @@
+{
+    "id": "s-11c72c7bf1",
+    "idempotencyKey": "pr-10110-9223971e2329eb05|0|NEGATIVE|compiler/fir/tree/gen/org/jetbrains/kotlin/fir/declarations/FirDeclarationStatus.kt|1bea9d948f493f2ce1d20e8246349d17c671a739|19:28",
+    "fileRevision": {
+        "path": "compiler/fir/tree/gen/org/jetbrains/kotlin/fir/declarations/FirDeclarationStatus.kt",
+        "revision": "1bea9d948f493f2ce1d20e8246349d17c671a739",
+        "expectedRanges": [
+            {
+                "start": 19,
+                "end": 28
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10110,
+        "title": "KT-91201: Migrate and split FirDeclarationStatus with deprecation of old methods for compatibility",
+        "discussionMessages": [
+            "/final",
+            "I think it's a good time to add some basic KDocs for base status and its hierarchy"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/tree/gen/org/jetbrains/kotlin/fir/declarations/FirDeclarationStatus.kt\n+++ b/compiler/fir/tree/gen/org/jetbrains/kotlin/fir/declarations/FirDeclarationStatus.kt\n@@ -16,6 +16,17 @@\n import org.jetbrains.kotlin.fir.visitors.FirVisitor\n \n /**\n+ * [FirDeclarationStatus] represents a storage of various modifers which are applicable to declarations.\n+ * It includes such information as visibility, modality, expect/actual flags and so on.\n+ *\n+ * This class has two inheritors, [FirCallableDeclarationStatus] and [FirClassLikeDeclarationStatus], which \n+ * contain modifiers which are specific to callable declarations (e.g. `operator`) and class-like\n+ * declarations (e.g. `data`), respectively.\n+ *\n+ * [FirMemberDeclaration] has a property of type [FirDeclarationStatus], but its inheritors ([FirCallableDeclaration]\n+ * and [FirClassLikeDeclaration]) override it with more specific status type, so none of actual FIR declarations\n+ * exposes raw [FirDeclarationStatus].\n+ *\n  * Generated from: [org.jetbrains.kotlin.fir.tree.generator.FirTree.declarationStatus]\n  */\n interface FirDeclarationStatus : FirElement {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10110#discussion_r4683906204"
+    },
+    "label": "NEGATIVE",
+    "description": "The base FIR declaration-status interface documents the modifiers it stores, its specialized subtypes, and which declarations expose those subtypes.",
+    "provenance": {
+        "workItemId": "pr-10110-9223971e2329eb05",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-c42296bc58",
+    "idempotencyKey": "pr-9585-dbd854568aaaad56|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/importmodel/KotlinImportModelProducer.kt|fa2d9e23aba11dde17867dd6426189db87ff8ac0|114:118",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/importmodel/KotlinImportModelProducer.kt",
+        "revision": "fa2d9e23aba11dde17867dd6426189db87ff8ac0",
+        "expectedRanges": [
+            {
+                "start": 114,
+                "end": 118
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9585,
+        "title": "[Gradle] Produce base and project import models in KGP",
+        "discussionMessages": [
+            "Better to rename it to `checkRequestIsParameterless()` to have more understandable name"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/importmodel/KotlinImportModelProducer.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/importmodel/KotlinImportModelProducer.kt\n@@ -48,13 +48,11 @@\n     fun serveRequest(modelId: String?, parameters: ByteArray?): ByteArray = try {\n         when (modelId) {\n             null -> errorResult(Error.Type.ERROR_TYPE_UNKNOWN_MODEL_ID, \"Kotlin import model ID is required\")\n-            KotlinImportModelIds.BASE -> serveParameterless(modelId, parameters) {\n-                KotlinImportModelSerialization.modelResult(baseInformation())\n-            }\n+            KotlinImportModelIds.BASE -> checkRequestIsParameterless(modelId, parameters)\n+                ?: KotlinImportModelSerialization.modelResult(baseInformation())\n             KotlinImportModelIds.PROJECT_INFORMATION -> if (servesJvmProjectInformation()) {\n-                serveParameterless(modelId, parameters) {\n-                    KotlinImportModelSerialization.modelResult(projectInformation())\n-                }\n+                checkRequestIsParameterless(modelId, parameters)\n+                    ?: KotlinImportModelSerialization.modelResult(projectInformation())\n             } else {\n                 errorResult(\n                     Error.Type.ERROR_TYPE_UNSUPPORTED_MODEL_ID,\n@@ -111,14 +109,11 @@\n \n     private fun servesJvmProjectInformation(): Boolean = project.kotlinExtensionOrNull is KotlinJvmProjectExtension\n \n-    private fun serveParameterless(\n-        modelId: String,\n-        parameters: ByteArray?,\n-        produce: () -> ByteArray,\n-    ): ByteArray = if (parameters == null) produce() else errorResult(\n-        Error.Type.ERROR_TYPE_UNSUPPORTED_MODEL_PARAMS,\n-        \"Kotlin import model '$modelId' does not accept parameters\",\n-    )\n+    private fun checkRequestIsParameterless(modelId: String, parameters: ByteArray?): ByteArray? =\n+        if (parameters == null) null else errorResult(\n+            Error.Type.ERROR_TYPE_UNSUPPORTED_MODEL_PARAMS,\n+            \"Kotlin import model '$modelId' does not accept parameters\",\n+        )\n \n     /**\n      * One request the producer serves: the model id and, for parameterized models, its serialized parameters.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9585#discussion_r4612151442"
+    },
+    "label": "POSITIVE",
+    "description": "The parameterless-request helper's name obscures the parameter check and its callback folds model production into validation.",
+    "provenance": {
+        "workItemId": "pr-9585-dbd854568aaaad56",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

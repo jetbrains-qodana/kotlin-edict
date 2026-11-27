@@ -1,0 +1,39 @@
+{
+    "id": "s-630a68104c",
+    "idempotencyKey": "pr-9886-11dd538f1f5bed18|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/ConeTypePointer.kt|97c39c7f11e6d07bfa70e43efd2a330d643b9d5b|39:40,42:43,45:48",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/ConeTypePointer.kt",
+        "revision": "97c39c7f11e6d07bfa70e43efd2a330d643b9d5b",
+        "expectedRanges": [
+            {
+                "start": 39,
+                "end": 40
+            },
+            {
+                "start": 42,
+                "end": 43
+            },
+            {
+                "start": 45,
+                "end": 48
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9886,
+        "title": "[Analysis API] KT-79041: Rework caching and recursion prevention in `ConeTypePointer`",
+        "discussionMessages": [
+            "Each guard now eagerly allocates six `IdentityHashMap`s (64-slot tables each), and a guard is created for every top-level `createPointer`/`restore`, including trivial types. Creation and restoration keys are disjoint, so one map per direction (or lazy maps) would be enough. Do you have numbers for pointer creation and restoration before and after?",
+            "Reduced the number to two maps. In general, it could even be a single map, but I'd prefer having some separation https://github.com/JetBrains/kotlin/pull/9886/changes/ade68b57a53fe2faf35cbdfde37a2d88ba144e41"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/ConeTypePointer.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/ConeTypePointer.kt\n@@ -37,12 +40,17 @@\n+ * created, so the pointers form cycles only through registered captured type constructor pointers, which are restored in two steps.\n  */\n internal class ConeTypeRecursionGuard {\n-    private val typePointers = IdentityHashMap<ConeKotlinType, ConeTypePointer<*>>()\n-    private val restoredTypes = IdentityHashMap<ConeTypePointer<*>, ConeKotlinType?>()\n+    /**\n+     * The pointers created for types and type constructors, by identity. A type whose pointer is being created maps to\n+     * [inProgressMarker] instead.\n+     */\n+    private val pointerCache = IdentityHashMap<Any, Any>()\n \n-    private val capturedConstructorPointers = IdentityHashMap<ConeCapturedTypeConstructor, ConeCapturedTypeConstructorPointer>()\n-    private val restoredCapturedConstructors = IdentityHashMap<ConeCapturedTypeConstructorPointer, ConeCapturedTypeConstructor?>()\n+    /**\n+     * The types and type constructors restored from pointers, by pointer identity. A value may be `null` if the restoration failed.\n+     */\n+    private val restorationCache = IdentityHashMap<Any, Any?>()\n \n-    private val typeVariableConstructorPointers =\n-        IdentityHashMap<ConeTypeVariableTypeConstructor, ConeTypeVariableTypeConstructorPointer>()\n-    private val restoredTypeVariableConstructors =\n-        IdentityHashMap<ConeTypeVariableTypeConstructorPointer, ConeTypeVariableTypeConstructor?>()\n+    /**\n+     * Marks the types in [pointerCache] whose pointers are being created in the current scope.\n+     *\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9886#discussion_r4601370515"
+    },
+    "label": "POSITIVE",
+    "description": "Each recursion guard eagerly allocates six identity maps, with separate creation and restoration maps for each of three disjoint key types.",
+    "provenance": {
+        "workItemId": "pr-9886-11dd538f1f5bed18",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

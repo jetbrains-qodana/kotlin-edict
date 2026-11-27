@@ -1,0 +1,11 @@
+{
+    "id": "gradle-fir-runner-reenables-light-tree",
+    "fileName": "KotlinCompileExample.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 24,
+            "end": 24
+        }
+    ]
+}

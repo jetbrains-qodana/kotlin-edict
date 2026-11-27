@@ -1,0 +1,31 @@
+{
+    "id": "s-d7da0d71ae",
+    "idempotencyKey": "pr-9886-d9ff7566408a28f4|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/ConeTypePointer.kt|97c39c7f11e6d07bfa70e43efd2a330d643b9d5b|271:271",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/ConeTypePointer.kt",
+        "revision": "97c39c7f11e6d07bfa70e43efd2a330d643b9d5b",
+        "expectedRanges": [
+            {
+                "start": 271,
+                "end": 271
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9886,
+        "title": "[Analysis API] KT-79041: Rework caching and recursion prevention in `ConeTypePointer`",
+        "discussionMessages": [
+            "`supertypePointers` could become a `val` if the pointer registers itself with the guard in an `init` block before this property is initialized. That removes the mutable public field and keeps it final ",
+            "Made them `val`, the pointer is registered in `createSupertypePointers` (to make it more explicit) https://github.com/JetBrains/kotlin/commit/ade68b57a53fe2faf35cbdfde37a2d88ba144e41"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/ConeTypePointer.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/ConeTypePointer.kt\n@@ -71,6 +98,5 @@\n+            ?: ConeCapturedTypeConstructorPointer(constructor, builder, guard = this)\n+    }\n \n-        val pointer = ConeCapturedTypeConstructorPointer(constructor, builder, guard = this)\n-        // Register the pointer before visiting the supertypes, as they may refer back to the constructor\n-        capturedConstructorPointers[constructor] = pointer\n-        pointer.supertypePointers = constructor.supertypes?.map { it.createPointer(builder, guard = this) }\n-        return pointer\n+    /**\n+     * Registers the [pointer] of a captured type [constructor] and creates the pointers for the constructor supertypes.\n@@ -76,0 +109,13 @@\n+        pointer: ConeCapturedTypeConstructorPointer,\n+        builder: KaSymbolByFirBuilder,\n+    ): List<ConeTypePointer<*>>? {\n+        pointerCache[constructor] = pointer\n+        val supertypes = constructor.supertypes ?: return null\n+\n+        val outerMarker = inProgressMarker\n+        inProgressMarker = Any()\n+        try {\n+            return supertypes.map { it.createPointer(builder, guard = this) }\n+        } finally {\n+            inProgressMarker = outerMarker\n+        }\n@@ -268,7 +328,5 @@\n     private val lowerTypePointer = constructor.lowerType?.createPointer(builder, guard)\n     private val projectionPointer = ConeTypeProjectionPointer(constructor.projection, builder, guard)\n \n-    var supertypePointers: List<ConeTypePointer<*>>? = null\n-\n     private val typeParameterSymbolPointer: KaSymbolPointer<KaTypeParameterSymbol>? = run {\n         val typeParameterLookupTag = constructor.typeParameterMarker as? ConeTypeParameterLookupTag\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9886#discussion_r4601407872"
+    },
+    "label": "POSITIVE",
+    "description": "The captured-constructor pointer exposes a mutable supertype-pointer list that the guard fills after constructing the pointer.",
+    "provenance": {
+        "workItemId": "pr-9886-d9ff7566408a28f4",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

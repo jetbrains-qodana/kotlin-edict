@@ -1,0 +1,11 @@
+{
+    "id": "compiler-exception-log-comment",
+    "fileName": "NativeCompilerSecondStageFacade.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 23,
+            "end": 23
+        }
+    ]
+}

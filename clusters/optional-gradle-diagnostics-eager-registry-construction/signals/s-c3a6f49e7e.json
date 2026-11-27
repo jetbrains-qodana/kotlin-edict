@@ -1,0 +1,31 @@
+{
+    "id": "s-c3a6f49e7e",
+    "idempotencyKey": "pr-9585-164ac6396dd13180|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/importmodel/KotlinImportModelsDumpTask.kt|fa2d9e23aba11dde17867dd6426189db87ff8ac0|31:33",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/importmodel/KotlinImportModelsDumpTask.kt",
+        "revision": "fa2d9e23aba11dde17867dd6426189db87ff8ac0",
+        "expectedRanges": [
+            {
+                "start": 31,
+                "end": 33
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9585,
+        "title": "[Gradle] Produce base and project import models in KGP",
+        "discussionMessages": [
+            "will gradle initialize this property even if model dump was not requested? maybe add \"by lazy\" initialization here?",
+            "Good catch, fixed, thanks!"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/importmodel/KotlinImportModelsDumpTask.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/importmodel/KotlinImportModelsDumpTask.kt\n@@ -28,9 +28,11 @@\n private const val DUMP_KOTLIN_IMPORT_MODELS_TASK_NAME = \"dumpKotlinImportModels\"\n \n // The registry lets TextFormat expand the google.protobuf.Any payload of a Result into readable fields\n-private val textFormatRegistry = TypeRegistry.newBuilder()\n-    .add(KotlinImportModels.getDescriptor().messageTypes)\n-    .build()\n+private val textFormatRegistry: TypeRegistry by lazy {\n+    TypeRegistry.newBuilder()\n+        .add(KotlinImportModels.getDescriptor().messageTypes)\n+        .build()\n+}\n \n // The dump is a diagnostic, so the task exists only when the internal property asks for it\n internal val KotlinImportModelsDumpTaskSetupAction = KotlinProjectSetupAction {\n@@ -52,7 +54,7 @@\n     @get:Inject\n     abstract val fileSystem: FileSystemOperations\n \n-    private val outputDirectory = project.layout.buildDirectory.dir(\"kotlin-import-models\")\n+    private val outputDirectory = project.layout.buildDirectory.dir(\"kotlin/import-models\")\n     private val producer = KotlinImportModelProducer(project)\n \n     @TaskAction\n@@ -62,8 +64,6 @@\n \n         producer.enumerateRequests().forEach { request ->\n             val resultBytes = producer.serveRequest(request.modelId, request.parameters)\n-            // TextFormat prints a readable form of the same bytes; ProtoJSON would take\n-            // protobuf-java-util, with its guava and gson, onto every KGP user's classpath\n             val resultText = TextFormat.printer().usingTypeRegistry(textFormatRegistry)\n                 .printToString(Result.parseFrom(resultBytes))\n             write(outputRoot.resolve(\"${request.modelId}.bin\")) { it.writeBytes(resultBytes) }\n@@ -71,7 +71,6 @@\n         }\n     }\n \n-    // Internal for the write-failure test\n     internal fun write(file: Path, writeBody: (Path) -> Unit) = try {\n         file.parent.createDirectories()\n         writeBody(file)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9585#discussion_r4641626005"
+    },
+    "label": "POSITIVE",
+    "description": "The top-level Protobuf text-format registry builds eagerly even when the diagnostic import-model dump is not requested.",
+    "provenance": {
+        "workItemId": "pr-9585-164ac6396dd13180",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

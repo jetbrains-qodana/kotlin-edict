@@ -1,0 +1,23 @@
+{
+    "id": "s-d5b7895ad7",
+    "idempotencyKey": "github.com/JetBrains/kotlin|deprecation-suppression-lacks-rationale|commit-2c98384df43b6c18|0|POSITIVE|analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/SymbolLightClassForClassLike.kt|8af03e377661cfcf99afa3a3bca81e140ecf6698|160:160",
+    "fileRevision": {
+        "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/SymbolLightClassForClassLike.kt",
+        "revision": "8af03e377661cfcf99afa3a3bca81e140ecf6698",
+        "expectedRanges": [
+            {
+                "start": 160,
+                "end": 160
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "2c98384df43b6c180388bd700af7ef3315b44cc8"
+    },
+    "label": "POSITIVE",
+    "description": "The deprecation suppression cites a tracker issue but does not explain why the accessor still delegates to the deprecated API.",
+    "provenance": {
+        "workItemId": "commit-2c98384df43b6c18"
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "id": "s-d8ee913420",
+    "idempotencyKey": "github.com/JetBrains/kotlin|obsolete-explicit-parser-mode-workaround|commit-a4ddcffbfd53baee|1|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/tasks/KotlinCompile.kt|402e090c25575792870a8ab932633b03bfba80fe|246:246",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/tasks/KotlinCompile.kt",
+        "revision": "402e090c25575792870a8ab932633b03bfba80fe",
+        "expectedRanges": [
+            {
+                "start": 246,
+                "end": 246
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "a4ddcffbfd53baee19f07240fde724494916cc68"
+    },
+    "label": "POSITIVE",
+    "description": "The Gradle FIR runner explicitly enables LightTree on fresh compiler arguments that already default to LightTree.",
+    "provenance": {
+        "workItemId": "commit-a4ddcffbfd53baee"
+    }
+}

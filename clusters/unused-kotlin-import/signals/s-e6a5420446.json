@@ -1,0 +1,30 @@
+{
+    "id": "s-e6a5420446",
+    "idempotencyKey": "pr-10083-8aa243e036485927|0|POSITIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/K2JSCompilerArgumentsConfigurator.kt|40e6d9e6520d4d0bb11729ff7019b5992d549c6f|14:14",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/K2JSCompilerArgumentsConfigurator.kt",
+        "revision": "40e6d9e6520d4d0bb11729ff7019b5992d549c6f",
+        "expectedRanges": [
+            {
+                "start": 14,
+                "end": 14
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10083,
+        "title": "[K/JS] Show per-file granularity error even with ES2015 if the module…",
+        "discussionMessages": [
+            "The `supportsPerFileGranularity` seems to become unused after this change, could you please delete it?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/K2JSCompilerArgumentsConfigurator.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/K2JSCompilerArgumentsConfigurator.kt\n@@ -5,13 +5,10 @@\n \n package org.jetbrains.kotlin.cli.common.arguments\n \n-import org.jetbrains.kotlin.cli.common.arguments.K2JsArgumentConstants.MODULE_ES\n-import org.jetbrains.kotlin.cli.js.targetVersion\n import org.jetbrains.kotlin.config.AnalysisFlag\n import org.jetbrains.kotlin.config.AnalysisFlags.allowFullyQualifiedNameInKClass\n import org.jetbrains.kotlin.config.LanguageFeature\n import org.jetbrains.kotlin.config.LanguageVersion\n-import org.jetbrains.kotlin.js.config.supportsPerFileGranularity\n \n class K2JSCompilerArgumentsConfigurator : CommonKlibBasedCompilerArgumentsConfigurator() {\n     override fun configureAnalysisFlags(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10083#discussion_r4694405426"
+    },
+    "label": "POSITIVE",
+    "description": "The analysis-flag configurator still imports supportsPerFileGranularity after it stops checking the target there.",
+    "provenance": {
+        "workItemId": "pr-10083-8aa243e036485927",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

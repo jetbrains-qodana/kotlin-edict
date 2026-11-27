@@ -1,0 +1,39 @@
+{
+    "id": "s-1f1dad13d3",
+    "idempotencyKey": "pr-10013-eee3113b0bc59926|0|POSITIVE|libraries/tools/kotlin-ic-event-report/src/test/kotlin/org/jetbrains/kotlin/buildtools/icevents/IcEventReportingTest.kt|10dfe03b5a4d4d627f59c1482eb596110d9bdd74|58:58,85:85,106:106",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-ic-event-report/src/test/kotlin/org/jetbrains/kotlin/buildtools/icevents/IcEventReportingTest.kt",
+        "revision": "10dfe03b5a4d4d627f59c1482eb596110d9bdd74",
+        "expectedRanges": [
+            {
+                "start": 58,
+                "end": 58
+            },
+            {
+                "start": 85,
+                "end": 85
+            },
+            {
+                "start": 106,
+                "end": 106
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10013,
+        "title": "Typed Incremental Compilation Events Reporting – KGP",
+        "discussionMessages": [
+            "/final",
+            "who writes this?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-ic-event-report/src/test/kotlin/org/jetbrains/kotlin/buildtools/icevents/IcEventReportingTest.kt\n+++ b/libraries/tools/kotlin-ic-event-report/src/test/kotlin/org/jetbrains/kotlin/buildtools/icevents/IcEventReportingTest.kt\n@@ -55,8 +55,7 @@\n     fun newField() {\n         @Language(\"JSON\") val event = \"\"\"\n             {\n-            \"formatVersion\": 1,\n-            \"events\": [\n+                \"events\": [\n                     {\n                         \"isIncremental\": true,\n                         \"reason\": null,\n@@ -82,8 +81,7 @@\n     fun newType() {\n         @Language(\"JSON\") val event = \"\"\"\n             {\n-            \"formatVersion\": 1,\n-            \"events\": [\n+                \"events\": [\n                     {\n                         \"isIncremental\": true,\n                         \"reason\": null,\n@@ -103,8 +101,7 @@\n     fun newReason() {\n         @Language(\"JSON\") val event = \"\"\"\n             {\n-            \"formatVersion\": 1,\n-            \"events\": [\n+                \"events\": [\n                     {\n                         \"reasons\": {\n                             \"KotlinFile.kt\": [\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10013#discussion_r4671617991"
+    },
+    "label": "POSITIVE",
+    "description": "Hand-written incremental-compilation event fixtures include an extraneous top-level formatVersion field.",
+    "provenance": {
+        "workItemId": "pr-10013-eee3113b0bc59926",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

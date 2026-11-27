@@ -1,0 +1,31 @@
+{
+    "id": "s-e4d2046e51",
+    "idempotencyKey": "pr-9945-bc312ee3841c0c5b|0|POSITIVE|compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/ir/ArrayOfUtils.kt|86a16eb0361e89cb1a49fc8ca29cbbbdfb8311a5|38:38",
+    "fileRevision": {
+        "path": "compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/ir/ArrayOfUtils.kt",
+        "revision": "86a16eb0361e89cb1a49fc8ca29cbbbdfb8311a5",
+        "expectedRanges": [
+            {
+                "start": 38,
+                "end": 38
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9945,
+        "title": "[K/N] Support Array.of spreads in variadic interop calls ^KT-82852",
+        "discussionMessages": [
+            "So if I understand correctly we now have two types of this check:\n- the name-based one - `klass.name.asString().let { it in PRIMITIVE_ARRAY_NAMES || it == ARRAY_NAME }`\n- the identity-based one powered by IR Builtins - `parent == arrayClass.owner`\n\nDo we really need both? I mean, can we use `IrFunction.isArrayOfOrArrayDotOf()` (the name-based one) in `SpecialBackendChecksTraversal.kt‎` without consulting with `irBuiltIns`?\n```\n-  if (expression is IrCall && expression.isVariadicSpreadArrayFactory(irBuiltIns))\n+  if (expression is IrCall && expression.symbol.owner.isArrayOfOrArrayDotOf())\n```\ncc @SvyatoslavScherbina \n\nIn case we do need both, I'd add KDocs explaining the difference, and/or maybe refactor `fun IrFunction.isArrayDotOf(arrayClass: IrClassSymbol): Boolean` as an extension of `IrBuiltins`",
+            "I think that we do not need both. Yes, `isArrayOfOrArrayDotOf()` accepts `IntArray` for example, but looks like it doesn't matter here: FIR will reject such code here anyway. I remove native specific check and added commentaries about this case. Please take a look."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/ir/ArrayOfUtils.kt\n+++ b/compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/ir/ArrayOfUtils.kt\n@@ -11,10 +11,8 @@\n import org.jetbrains.kotlin.ir.declarations.IrClass\n import org.jetbrains.kotlin.ir.declarations.IrFunction\n import org.jetbrains.kotlin.ir.declarations.IrPackageFragment\n-import org.jetbrains.kotlin.ir.symbols.IrClassSymbol\n import org.jetbrains.kotlin.ir.util.getPackageFragment\n import org.jetbrains.kotlin.ir.util.hasShape\n-import org.jetbrains.kotlin.ir.util.isStatic\n import org.jetbrains.kotlin.ir.util.isVararg\n import org.jetbrains.kotlin.ir.util.packageFqName\n import org.jetbrains.kotlin.util.OperatorNameConventions\n@@ -34,9 +32,6 @@\n \n fun IrFunction.isArrayOfOrArrayDotOf(): Boolean = isArrayOf() || isArrayDotOf()\n \n-fun IrFunction.isArrayDotOf(arrayClass: IrClassSymbol): Boolean =\n-    name == OperatorNameConventions.OF && parent == arrayClass.owner && isStatic && hasSingleVarargParameter()\n-\n private fun IrFunction.isArrayOf(): Boolean {\n     val parent = when (val directParent = parent) {\n         is IrClass -> directParent.getPackageFragment()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9945#discussion_r4645448093"
+    },
+    "label": "POSITIVE",
+    "description": "The array-factory utilities maintain a symbol-identity overload for Array.of recognition alongside a shared predicate that already suffices for validated interop spreads.",
+    "provenance": {
+        "workItemId": "pr-9945-bc312ee3841c0c5b",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

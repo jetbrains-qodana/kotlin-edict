@@ -1,0 +1,5 @@
+{
+    "id": "variadic-string-checker-skips-array-dot-of-spreads",
+    "language": "Kotlin",
+    "status": "Pending"
+}

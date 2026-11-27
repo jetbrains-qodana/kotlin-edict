@@ -1,0 +1,30 @@
+{
+    "id": "s-a42ec320c8",
+    "idempotencyKey": "pr-10161-9bfb53f4fdc79b88|1|NEGATIVE|compiler/fir/raw-fir/psi2fir/src/org/jetbrains/kotlin/fir/syntax/FirPsiSyntaxComponent.kt|2ad41a8d576387ef1e3fd20189ae8c60aacee27f|226:227",
+    "fileRevision": {
+        "path": "compiler/fir/raw-fir/psi2fir/src/org/jetbrains/kotlin/fir/syntax/FirPsiSyntaxComponent.kt",
+        "revision": "2ad41a8d576387ef1e3fd20189ae8c60aacee27f",
+        "expectedRanges": [
+            {
+                "start": 226,
+                "end": 227
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10161,
+        "title": "[FIR] Parse tree agnostic syntax checkers",
+        "discussionMessages": [
+            "It should be moved inside to `sytnaxId`."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/raw-fir/psi2fir/src/org/jetbrains/kotlin/fir/syntax/FirPsiSyntaxComponent.kt\n+++ b/compiler/fir/raw-fir/psi2fir/src/org/jetbrains/kotlin/fir/syntax/FirPsiSyntaxComponent.kt\n@@ -16,7 +16,6 @@\n import org.jetbrains.kotlin.KtPsiSourceElement\n import org.jetbrains.kotlin.KtRealPsiSourceElement\n import org.jetbrains.kotlin.KtSourceElement\n-import org.jetbrains.kotlin.config.ParserMode\n import org.jetbrains.kotlin.fir.NoMutableState\n import org.jetbrains.kotlin.lexer.KtModifierKeywordToken\n import org.jetbrains.kotlin.lexer.KtTokens\n@@ -33,6 +32,8 @@\n import org.jetbrains.kotlin.psi.psiUtil.prevLeaf\n import org.jetbrains.kotlin.syntax.BasicSyntaxElementTypeIds\n import org.jetbrains.kotlin.syntax.KotlinSyntaxNodeTypeIds\n+import org.jetbrains.kotlin.syntax.ParseTreeKind\n+import org.jetbrains.kotlin.syntax.PsiParseTreeKind\n import org.jetbrains.kotlin.syntax.SyntaxId\n import org.jetbrains.kotlin.syntax.elementType\n import org.jetbrains.kotlin.syntax.syntaxId\n@@ -43,8 +44,8 @@\n \n @NoMutableState\n object FirPsiSyntaxComponent : FirSyntaxComponent<KtPsiSourceElement>() {\n-    override val parserMode: ParserMode\n-        get() = Psi\n+    override val parseTreeKind: ParseTreeKind\n+        get() = PsiParseTreeKind\n \n     override fun KtSourceElement.unwrap(): KtPsiSourceElement {\n         return this as? KtPsiSourceElement ?: unwrapError(this@unwrap)\n@@ -208,7 +209,6 @@\n         return (unwrap().psi.parent as? KtDelegatedSuperTypeEntry)?.toKtPsiSourceElement()\n     }\n \n-    @OptIn(KtImplementationDetail::class)\n     override fun KtSourceElement.forEachWhenConditionOperation(process: (expression: KtSourceElement, operation: SyntaxId) -> Unit) {\n         val whenExpression = unwrap().psi as? KtWhenExpression ?: return\n         if (whenExpression.subjectExpression == null && whenExpression.subjectVariable == null) return\n@@ -222,7 +222,10 @@\n                 if (rawExpression is KtParenthesizedExpression) continue\n                 val operation = when (val expression = KtPsiUtil.safeDeparenthesize(rawExpression)) {\n                     is KtIsExpression -> KotlinSyntaxNodeTypeIds.IS_EXPRESSION\n-                    is KtBinaryExpression -> expression.operationToken.syntaxId()\n+                    is KtBinaryExpression -> {\n+                        @OptIn(KtImplementationDetail::class)\n+                        expression.operationToken.syntaxId()\n+                    }\n                     else -> continue\n                 }\n                 process(rawExpression.toKtPsiSourceElement(), operation)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10161#discussion_r4707877236"
+    },
+    "label": "NEGATIVE",
+    "description": "The implementation-detail opt-in applies only to the binary-expression syntaxId call, not to the enclosing function.",
+    "provenance": {
+        "workItemId": "pr-10161-9bfb53f4fdc79b88",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

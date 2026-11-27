@@ -1,0 +1,11 @@
+{
+    "id": "base-plugin-clean-task-comment",
+    "fileName": "KotlinSharedNpmProjectPlugin.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 15,
+            "end": 15
+        }
+    ]
+}

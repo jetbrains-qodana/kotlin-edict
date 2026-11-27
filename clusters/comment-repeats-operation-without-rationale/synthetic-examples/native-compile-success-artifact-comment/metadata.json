@@ -1,0 +1,6 @@
+{
+    "id": "native-compile-success-artifact-comment",
+    "fileName": "NativeCompilerSecondStageFacade.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

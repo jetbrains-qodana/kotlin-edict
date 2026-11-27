@@ -1,0 +1,32 @@
+{
+    "id": "s-3e6de6c2ac",
+    "idempotencyKey": "pr-10154-593801a1c0bda26a|1|NEGATIVE|compiler/AGENTS.md|f6f385019811623aa0e11235c2e51808268274b7|24:24",
+    "fileRevision": {
+        "path": "compiler/AGENTS.md",
+        "revision": "f6f385019811623aa0e11235c2e51808268274b7",
+        "expectedRanges": [
+            {
+                "start": 24,
+                "end": 24
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10154,
+        "title": "[Agents] Improve agent guidelines for FIR",
+        "discussionMessages": [
+            "/final",
+            "It seems the link now is broken, it should be `../docs/diagnostic_message_style_guide.md`.",
+            "yup"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/AGENTS.md\n+++ b/compiler/AGENTS.md\n@@ -21,7 +21,7 @@\n \n ## Diagnostic Messages\n \n-When adding or changing diagnostic messages, follow the [Diagnostic Message Style Guide](../../docs/diagnostic_message_style_guide.md).\n+When adding or changing diagnostic messages, follow the [Diagnostic Message Style Guide](../docs/diagnostic_message_style_guide.md).\n \n ## Commit Guidelines\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10154#discussion_r4708414563"
+    },
+    "label": "NEGATIVE",
+    "description": "The relative link to the diagnostic style guide climbs one directory from the compiler guide and points to the repository's docs directory.",
+    "provenance": {
+        "workItemId": "pr-10154-593801a1c0bda26a",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

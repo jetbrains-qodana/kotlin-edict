@@ -1,0 +1,32 @@
+{
+    "id": "s-cb04ba20eb",
+    "idempotencyKey": "pr-9975-ff30c295c47f3e27|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt|d24735d7f36126352bea6b218dd773cdd70273c9|2642:2643",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt",
+        "revision": "d24735d7f36126352bea6b218dd773cdd70273c9",
+        "expectedRanges": [
+            {
+                "start": 2642,
+                "end": 2643
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9975,
+        "title": "KT-87012 KGP should report diagnostic on unsupported BTA toolchains",
+        "discussionMessages": [
+            "Waiting for your opinion on the given comments. ",
+            "Is there any doc or link we can attach here ? ",
+            "Yes, we have. Added a short-link"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt\n@@ -447,8 +447,11 @@\n                     \"The Kotlin/Native distribution used in this build does not provide the standard library.\"\n                 }\n                 .solution {\n-                    \"Make sure that the '$changedKotlinNativeHomeProperty' property points to a valid Kotlin/Native distribution.\"\n-                        .takeIf { changedKotlinNativeHomeProperty != null }.orEmpty()\n+                    if (changedKotlinNativeHomeProperty != null) {\n+                        \"Make sure that the '$changedKotlinNativeHomeProperty' property points to a valid Kotlin/Native distribution.\"\n+                    } else {\n+                        \"Make sure the Kotlin/Native distribution is installed and provides the standard library.\"\n+                    }\n                 }\n         }\n     }\n@@ -2604,6 +2607,22 @@\n         }\n     }\n \n+    internal object KotlinCompilerVersionNotAppliedToNativeTargets : ToolingDiagnosticFactory(ERROR, DiagnosticGroup.Kgp.Misconfiguration) {\n+        operator fun invoke(compilerVersion: String, pluginVersion: String, nativeTargets: List<String>) = build {\n+            title { \"Kotlin compiler version cannot be applied to all targets\" }\n+                .description {\n+                    \"Kotlin compiler version '$compilerVersion' set via 'kotlin.compilerVersion' cannot be applied \" +\n+                            \"to Kotlin/Native targets: ${nativeTargets.joinToString { \"'$it'\" }}.\\n\" +\n+                            \"Kotlin/Native compilation currently does not run through the Build Tools API, so these targets compile \" +\n+                            \"with Kotlin compiler version '$pluginVersion' of the Kotlin Gradle Plugin.\"\n+                }\n+                .solution { \"Remove 'kotlin.compilerVersion' to compile all targets with the same Kotlin compiler version.\" }\n+                .documentationLink(URI(\"https://kotl.in/build-tools-api-compiler-versions\")) { url ->\n+                    \"Learn more about using a different Kotlin compiler version: $url\"\n+                }\n+        }\n+    }\n+\n     internal object KotlinCompilerPlatformUnsupported : ToolingDiagnosticFactory(FATAL, DiagnosticGroup.Kgp.Misconfiguration) {\n         operator fun invoke(\n             taskPath: String,\n@@ -2620,6 +2639,9 @@\n                             \"for 'kotlin-build-tools-impl'. By default, it is Kotlin Gradle Plugin version '$pluginVersion'.\"\n                 }\n                 .solution { \"Use a Kotlin compiler version that supports $platform compilation.\" }\n+                .documentationLink(URI(\"https://kotl.in/build-tools-api-compiler-versions\")) { url ->\n+                    \"Learn more about using a different Kotlin compiler version: $url\"\n+                }\n         }\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9975#discussion_r4629984140"
+    },
+    "label": "NEGATIVE",
+    "description": "The unsupported compiler platform diagnostic links directly to documentation on selecting a different Kotlin compiler version.",
+    "provenance": {
+        "workItemId": "pr-9975-ff30c295c47f3e27",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

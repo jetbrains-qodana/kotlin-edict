@@ -1,0 +1,30 @@
+{
+    "id": "s-48c63533fe",
+    "idempotencyKey": "pr-10115-46e7fb132d61bbf3|0|POSITIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleSerializer.kt|e9a1c473f7ca48ec01781f2785ab35c51f499098|70:71",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleSerializer.kt",
+        "revision": "e9a1c473f7ca48ec01781f2785ab35c51f499098",
+        "expectedRanges": [
+            {
+                "start": 70,
+                "end": 71
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10115,
+        "title": "Support IC of signature indices in klib",
+        "discussionMessages": [
+            "Please make this function private. Or inline it, it's trivial."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleSerializer.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleSerializer.kt\n@@ -67,13 +101,3 @@\n             globalDeclarationTable.clashDetector.reportErrorsTo(diagnosticReporter)\n         }\n \n-        fun HashMap<IrFile, Set<IdSignature>>.getFlatValues(): HashSet<IdSignature> =\n-            values.flatMapTo(hashSetOf()) { it }\n-\n-        val serializedSignatureIndex = runIf(settings.collectDataForSignatureIndex) {\n-            KlibSignatureIndexComponentWriterImpl(\n-                exportedTopLevelSignatures = signaturesOfPublicTopLevelDeclarations.getFlatValues(),\n-                importedTopLevelSignatures = signaturesOfTopLevelReferencedDeclarations.getFlatValues() - signaturesOfPublicTopLevelDeclarations.getFlatValues(),\n-            ).serializedSignatureIndex\n-        }\n-\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10115#discussion_r4681521564"
+    },
+    "label": "POSITIVE",
+    "description": "A local HashMap extension in module serialization does nothing beyond flattening its values into a set with flatMapTo.",
+    "provenance": {
+        "workItemId": "pr-10115-46e7fb132d61bbf3",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

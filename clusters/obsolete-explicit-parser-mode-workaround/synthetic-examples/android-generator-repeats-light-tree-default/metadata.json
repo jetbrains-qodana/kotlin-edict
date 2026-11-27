@@ -1,0 +1,11 @@
+{
+    "id": "android-generator-repeats-light-tree-default",
+    "fileName": "AndroidGeneratorRepeatsLightTreeDefault.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 19,
+            "end": 19
+        }
+    ]
+}

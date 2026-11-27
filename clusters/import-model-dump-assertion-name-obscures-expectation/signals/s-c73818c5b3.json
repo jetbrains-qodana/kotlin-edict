@@ -1,0 +1,30 @@
+{
+    "id": "s-c73818c5b3",
+    "idempotencyKey": "pr-9585-bbdb61af4c23aea7|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsGoldenFiles.kt|7de7e04f79c8adb1efb40eac3c8915dda7b7f898|47:47",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsGoldenFiles.kt",
+        "revision": "7de7e04f79c8adb1efb40eac3c8915dda7b7f898",
+        "expectedRanges": [
+            {
+                "start": 47,
+                "end": 47
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9585,
+        "title": "[Gradle] Produce base and project import models in KGP",
+        "discussionMessages": [
+            "Nit: I would rename it to `assertExpectedImportModelsPresentInDump` to make the expected check more clear"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsGoldenFiles.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsGoldenFiles.kt\n@@ -33,2 +37,6 @@\n+ * `-Pkotlin.test.update.test.data=true` flag regenerates the golden files instead of failing.\n  */\n-internal fun assertImportModelsGolden(projectPath: Path, projectName: String, modelId: String) {\n+internal fun assertExpectedImportModelsPresentInDump(\n+    projectPath: Path,\n+    projectName: String,\n+    goldenRoot: Path = GOLDEN_FILES_ROOT / projectName,\n@@ -44,7 +105,0 @@\n-/**\n- * Compares the files the dump wrote for [projectName] with the checked-in expected listing.\n- */\n-internal fun assertImportModelsDumpListing(projectPath: Path, projectName: String) {\n-    // listDirectoryEntries fails on a missing directory, so an update run cannot overwrite the listing with an empty one\n-    val actual = importModelsDumpRoot(projectPath)\n-        .listDirectoryEntries()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9585#discussion_r4677681005"
+    },
+    "label": "POSITIVE",
+    "description": "The import-model dump assertion name describes a listing rather than stating that it verifies which models are expected in the dump.",
+    "provenance": {
+        "workItemId": "pr-9585-bbdb61af4c23aea7",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

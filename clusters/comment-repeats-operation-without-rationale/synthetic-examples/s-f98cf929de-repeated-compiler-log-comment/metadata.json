@@ -1,0 +1,11 @@
+{
+    "id": "s-f98cf929de-repeated-compiler-log-comment",
+    "fileName": "NativeCompilerSecondStageFacadeExample.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 75,
+            "end": 75
+        }
+    ]
+}

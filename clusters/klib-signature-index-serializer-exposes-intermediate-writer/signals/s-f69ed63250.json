@@ -1,0 +1,30 @@
+{
+    "id": "s-f69ed63250",
+    "idempotencyKey": "pr-10115-f82aa34835bc6a1f|0|POSITIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/loadSignatureUtils.kt|2b47b01c6b9e221b71f25ed078f157ba6f0351b5|24:24",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/loadSignatureUtils.kt",
+        "revision": "2b47b01c6b9e221b71f25ed078f157ba6f0351b5",
+        "expectedRanges": [
+            {
+                "start": 24,
+                "end": 24
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10115,
+        "title": "Support IC of signature indices in klib",
+        "discussionMessages": [
+            "All call sites of `serializeSignatures()` are followed by an additional `.writeIntoMemory()` call. Does it make sense to include this call into `serializeSignatures()` and change the return type to `ByteArray`?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/loadSignatureUtils.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/loadSignatureUtils.kt\n@@ -18,10 +18,10 @@\n import org.jetbrains.kotlin.utils.newHashSetWithExpectedSize\n import org.jetbrains.kotlin.backend.common.serialization.proto.CommonIdSignature as ProtoCommonIdSignature\n \n-fun serializeSignatures(\n+fun serializeSignaturesIndex(\n     exportedSignatures: Set<IdSignature>,\n     importedSignatures: Set<IdSignature>,\n-): IrArrayWriter {\n+): ByteArray {\n     val stringSerializer = IrStringSerializer()\n     val signatureSerializer = CommonSignatureSerializer(stringSerializer, debugInfoSerializer = null)\n \n@@ -54,10 +54,10 @@\n             IrArrayWriter(serializedImportedSignatures, useVarInt = true).writeIntoMemory(),\n         ),\n         useVarInt = true,\n-    )\n+    ).writeIntoMemory()\n }\n \n-fun deserializeSignatures(bytes: ByteArray): Pair<Set<IdSignature>, Set<IdSignature>> {\n+fun deserializeSignaturesIndex(bytes: ByteArray): Pair<Set<IdSignature>, Set<IdSignature>> {\n     val multiReader = IrMultiArrayReader(bytes)\n \n     when (val rowCount = multiReader.rowCount()) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10115#discussion_r4681405449"
+    },
+    "label": "POSITIVE",
+    "description": "The signature-index serializer exposes an intermediate writer even though callers immediately materialize it as bytes.",
+    "provenance": {
+        "workItemId": "pr-10115-f82aa34835bc6a1f",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

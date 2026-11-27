@@ -1,0 +1,11 @@
+{
+    "id": "android-generator-light-tree-default",
+    "fileName": "AndroidGeneratorLightTreeDefault.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 31,
+            "end": 31
+        }
+    ]
+}

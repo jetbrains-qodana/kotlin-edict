@@ -1,0 +1,31 @@
+{
+    "id": "s-c18e47a553",
+    "idempotencyKey": "pr-10122-67a9513cd31f1e61|0|POSITIVE|kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/CacheStorage.kt|2fac59264a2fbac7eb41f37ae3b68ec296c9a75a|187:188",
+    "fileRevision": {
+        "path": "kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/CacheStorage.kt",
+        "revision": "2fac59264a2fbac7eb41f37ae3b68ec296c9a75a",
+        "expectedRanges": [
+            {
+                "start": 187,
+                "end": 188
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10122,
+        "title": "[K/N] KT-92105: Support partial build caches for batches",
+        "discussionMessages": [
+            "This changes behaviour for monolithic caches. Is this deliberate?",
+            "Oh good point. Let me fix this!"
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/CacheStorage.kt\n+++ b/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/CacheStorage.kt\n@@ -137,7 +137,7 @@\n      * - An issue reported for one of the files being cached is stored in the cache of that very file. Whatever\n      *   fixes such an issue - an edit of the file itself or of a declaration it references - makes that file dirty.\n      * - An issue reported for anything else (e.g. for an inline function of a dependency, whose body is\n-     *   deserialized lazily, or for a missing declaration) is stored only if this compilation caches a single file,\n+     *   deserialized lazily, or for a missing declaration) is stored only if this compilation caches a single cache unit,\n      *   which is then the only code that could have triggered the issue. When several files are cached at once,\n      *   there is no way to tell which of them is responsible: keeping the issue in the caches of all of them would\n      *   make the issue survive in the caches of the innocent files, so it is not stored at all.\n@@ -169,7 +169,7 @@\n                 isFromCachedModule && memberStrategy?.contains(issue.filePath) == true -> false\n                 // The issue belongs to another library compiled in this very compilation.\n                 issue.moduleName in otherModuleNamesBeingCached -> false\n-                else -> config.isCompilingSingleFile\n+                else -> config.isCompilingSingleCacheUnit\n             }\n         }\n \n@@ -179,15 +179,16 @@\n         outputFiles.partialLinkageIssuesFile!!.writeBytes(PartialLinkageIssuesSerializer.serialize(issues))\n     }\n \n-    private val NativeSecondStageCompilationConfig.isCompilingSingleFile: Boolean\n+    private val NativeSecondStageCompilationConfig.isCompilingSingleCacheUnit: Boolean\n         get() = librariesToCache.values.singleOrNull()?.let { partialCacheInfo ->\n             when (val strategy = partialCacheInfo.strategy) {\n                 is CacheDeserializationStrategy.SingleFile -> true\n                 is CacheDeserializationStrategy.MultipleFiles -> strategy.filePaths.size == 1\n-                CacheDeserializationStrategy.WholeModule ->\n-                    producePerFileCache && generationState.context.irLinker\n+                CacheDeserializationStrategy.WholeModule if producePerFileCache ->\n+                    generationState.context.irLinker\n                             .findKonanModuleDeserializer(partialCacheInfo.klib)?.files?.size == 1\n-                else -> false\n+                CacheDeserializationStrategy.WholeModule -> true\n+                CacheDeserializationStrategy.Nothing -> false\n             }\n         } == true\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10122#discussion_r4706856873"
+    },
+    "label": "POSITIVE",
+    "description": "The whole-module cache branch requires per-file caching, so even a single monolithic cache drops partial-linkage issues not attributed to a file in the current compilation.",
+    "provenance": {
+        "workItemId": "pr-10122-67a9513cd31f1e61",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

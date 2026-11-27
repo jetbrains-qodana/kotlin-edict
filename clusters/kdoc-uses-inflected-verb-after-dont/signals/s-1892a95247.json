@@ -1,0 +1,31 @@
+{
+    "id": "s-1892a95247",
+    "idempotencyKey": "pr-10110-e003021814727f7b|1|NEGATIVE|compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/extensions/FirStatusTransformerExtension.kt|1bea9d948f493f2ce1d20e8246349d17c671a739|42:42",
+    "fileRevision": {
+        "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/extensions/FirStatusTransformerExtension.kt",
+        "revision": "1bea9d948f493f2ce1d20e8246349d17c671a739",
+        "expectedRanges": [
+            {
+                "start": 42,
+                "end": 42
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10110,
+        "title": "KT-91201: Migrate and split FirDeclarationStatus with deprecation of old methods for compatibility",
+        "discussionMessages": [
+            "/final",
+            "```suggestion\n * So, if you're migrating your extension to the new API, make sure you don't leave any overrides of deprecated functions,\n * as they won't be invoked if new functions are overridden.\n```"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/extensions/FirStatusTransformerExtension.kt\n+++ b/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/extensions/FirStatusTransformerExtension.kt\n@@ -20,7 +20,7 @@\n  * It contains two generic functions, which are invoked on all kinds of declarations:\n  * - [transformCallableStatus]\n  * - [transformClassLikeStatus]\n- * And a bunch of specific [transformStatus] for specific declarations, which could be overridden for more\n+ * And a bunch of specific [transformXXXStatus] for specific declarations, which could be overridden for more\n  * granular execution.\n  *\n  * The compiler itself invokes these specific functions, and by default they delegate to corresponding generic functions.\n@@ -39,8 +39,8 @@\n  * (new) transformCallable/ClassLikeStatus(status, declaration) ->\n  * (old, deprecated) transformStatus(status, declaration)\n  *\n- * So, if you're migrating your extension to the new API, make sure you don't left any overrides of deprecated functions,\n- * as they wouldn't be invoked if new functions were overridden.\n+ * So, if you're migrating your extension to the new API, make sure you don't leave any overrides of deprecated functions,\n+ * as they won't be invoked if new functions are overridden.\n  *\n  * !!! Deprecation period !!!\n  */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10110#discussion_r4679540585"
+    },
+    "label": "NEGATIVE",
+    "description": "The extension migration KDoc uses the base verb in the instruction “don't leave any overrides.”",
+    "provenance": {
+        "workItemId": "pr-10110-e003021814727f7b",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

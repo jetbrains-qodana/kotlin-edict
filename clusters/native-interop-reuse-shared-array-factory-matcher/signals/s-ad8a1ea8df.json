@@ -1,0 +1,31 @@
+{
+    "id": "s-ad8a1ea8df",
+    "idempotencyKey": "pr-9945-bc312ee3841c0c5b|1|POSITIVE|compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/lower/SpecialBackendChecksTraversal.kt|86a16eb0361e89cb1a49fc8ca29cbbbdfb8311a5|711:711",
+    "fileRevision": {
+        "path": "compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/lower/SpecialBackendChecksTraversal.kt",
+        "revision": "86a16eb0361e89cb1a49fc8ca29cbbbdfb8311a5",
+        "expectedRanges": [
+            {
+                "start": 711,
+                "end": 711
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9945,
+        "title": "[K/N] Support Array.of spreads in variadic interop calls ^KT-82852",
+        "discussionMessages": [
+            "So if I understand correctly we now have two types of this check:\n- the name-based one - `klass.name.asString().let { it in PRIMITIVE_ARRAY_NAMES || it == ARRAY_NAME }`\n- the identity-based one powered by IR Builtins - `parent == arrayClass.owner`\n\nDo we really need both? I mean, can we use `IrFunction.isArrayOfOrArrayDotOf()` (the name-based one) in `SpecialBackendChecksTraversal.kt‎` without consulting with `irBuiltIns`?\n```\n-  if (expression is IrCall && expression.isVariadicSpreadArrayFactory(irBuiltIns))\n+  if (expression is IrCall && expression.symbol.owner.isArrayOfOrArrayDotOf())\n```\ncc @SvyatoslavScherbina \n\nIn case we do need both, I'd add KDocs explaining the difference, and/or maybe refactor `fun IrFunction.isArrayDotOf(arrayClass: IrClassSymbol): Boolean` as an extension of `IrBuiltins`",
+            "I think that we do not need both. Yes, `isArrayOfOrArrayDotOf()` accepts `IntArray` for example, but looks like it doesn't matter here: FIR will reject such code here anyway. I remove native specific check and added commentaries about this case. Please take a look."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/lower/SpecialBackendChecksTraversal.kt\n+++ b/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/lower/SpecialBackendChecksTraversal.kt\n@@ -7,6 +7,7 @@\n \n import org.jetbrains.kotlin.backend.common.*\n import org.jetbrains.kotlin.backend.common.ir.PreSerializationNativeSymbols\n+import org.jetbrains.kotlin.backend.common.ir.isArrayOfOrArrayDotOf\n import org.jetbrains.kotlin.ir.util.isTypeOfIntrinsic\n import org.jetbrains.kotlin.backend.common.lower.Closure\n import org.jetbrains.kotlin.backend.common.lower.ClosureAnnotator\n@@ -708,12 +709,14 @@\n             checkCanMapCalleeFunctionParameter(element.type, isObjCMethod, variadic = true, parameter = null, argument = element)\n         is IrSpreadElement -> {\n             val expression = element.expression\n-            if (expression is IrCall && expression.isVariadicSpreadArrayFactory(irBuiltIns))\n+            // The isArrayOfOrArrayDotOf() predicate also accepts primitive array factories.\n+            // But FIR rejects primitive arrays as spreads for interop varargs, so we are good to use this predicate.\n+            if (expression is IrCall && expression.symbol.owner.isArrayOfOrArrayDotOf())\n                 checkCanHandleArgumentForVarargParameter(expression.arguments[0], isObjCMethod)\n             else\n                 reportError(element, \"When calling variadic \" +\n                         (if (isObjCMethod) \"Objective-C methods, \" else \"C functions, \") +\n-                        \"the spread operator is supported only for '*[...]', '*arrayOf(...)', or '*Array.of(...)'.\")\n+                        \"the spread operator is only supported for '*[...]', '*arrayOf(...)', or '*Array.of(...)'.\")\n         }\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9945#discussion_r4645448093"
+    },
+    "label": "POSITIVE",
+    "description": "The Native IR variadic spread check depends on a separate built-ins-based predicate instead of reusing the shared array-factory recognition.",
+    "provenance": {
+        "workItemId": "pr-9945-bc312ee3841c0c5b",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

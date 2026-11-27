@@ -1,0 +1,30 @@
+{
+    "id": "s-c9d0f2fe8c",
+    "idempotencyKey": "pr-10122-3660a48303ac0c40|0|POSITIVE|kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/CacheSupport.kt|2fac59264a2fbac7eb41f37ae3b68ec296c9a75a|165:165",
+    "fileRevision": {
+        "path": "kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/CacheSupport.kt",
+        "revision": "2fac59264a2fbac7eb41f37ae3b68ec296c9a75a",
+        "expectedRanges": [
+            {
+                "start": 165,
+                "end": 165
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10122,
+        "title": "[K/N] KT-92105: Support partial build caches for batches",
+        "discussionMessages": [
+            "I would rename this to `filePaths` as `fileId` usually refers to the cache format where it's some hash of the file path"
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/CacheSupport.kt\n+++ b/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/CacheSupport.kt\n@@ -162,10 +162,10 @@\n \n     internal val librariesToCache: Map<KotlinLibrary, PartialCacheInfo> = buildMap {\n         val isBatch = configuration[CACHE_BATCH] != null\n-        for ([kotlinLibrary, fileIds] in requestedFilesToCache) {\n+        for ([kotlinLibrary, filesToCache] in requestedFilesToCache) {\n             val libraryCache = cachedLibraries.getLibraryCache(kotlinLibrary, allowIncomplete = true)\n             if (isBatch) {\n-                if (fileIds.isEmpty()) {\n+                if (filesToCache.isEmpty()) {\n                     require(libraryCache == null) {\n                         \"Cache batch contains an already cached library: ${kotlinLibrary.path}\"\n                     }\n@@ -174,8 +174,8 @@\n                 continue\n             }\n             val strategy = when {\n-                fileIds.isEmpty() -> CacheDeserializationStrategy.WholeModule\n-                else -> CacheDeserializationStrategy.MultipleFiles(fileIds, kotlinLibrary.getFileFqNames(fileIds))\n+                filesToCache.isEmpty() -> CacheDeserializationStrategy.WholeModule\n+                else -> CacheDeserializationStrategy.MultipleFiles(filesToCache, kotlinLibrary.getFileFqNames(filesToCache))\n             }\n             put(kotlinLibrary, PartialCacheInfo(kotlinLibrary, strategy))\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10122#discussion_r4710663721"
+    },
+    "label": "POSITIVE",
+    "description": "The cache request's file-path collection is named fileIds, misleadingly suggesting the generated IDs used by the cache format.",
+    "provenance": {
+        "workItemId": "pr-10122-3660a48303ac0c40",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

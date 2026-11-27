@@ -1,0 +1,32 @@
+{
+    "id": "s-df9fe0f129",
+    "idempotencyKey": "pr-9981-d59963bc6af0638d|0|NEGATIVE|compiler/arguments/src/org/jetbrains/kotlin/arguments/dsl/types/CompilerOutputKind.kt|835ce3e76556f729c15983ad1844107076545c46|70:70",
+    "fileRevision": {
+        "path": "compiler/arguments/src/org/jetbrains/kotlin/arguments/dsl/types/CompilerOutputKind.kt",
+        "revision": "835ce3e76556f729c15983ad1844107076545c46",
+        "expectedRanges": [
+            {
+                "start": 70,
+                "end": 70
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9981,
+        "title": "Split K/N compiler arguments by phase and enhance some of the types",
+        "discussionMessages": [
+            "Looks good to me. Thank you for your changes! The only thing to address is the deprecation of `bitcode` as `CompilerOutputKind`.",
+            "We should mark this `CompilerOutputKind` as deprecated",
+            "Thanks, I've addressed this in new commits"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/arguments/src/org/jetbrains/kotlin/arguments/dsl/types/CompilerOutputKind.kt\n+++ b/compiler/arguments/src/org/jetbrains/kotlin/arguments/dsl/types/CompilerOutputKind.kt\n@@ -67,6 +67,7 @@\n         releaseVersionsMetadata = KotlinReleaseVersionLifecycle(\n             introducedVersion = KotlinReleaseVersion.v1_5_20,\n             stabilizedVersion = KotlinReleaseVersion.v1_5_20,\n+            deprecatedVersion = KotlinReleaseVersion.v1_8_20,\n         )\n     );\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9981#discussion_r4641672640"
+    },
+    "label": "NEGATIVE",
+    "description": "The bitcode compiler output kind records its deprecation in Kotlin 1.8.20 in its release lifecycle metadata.",
+    "provenance": {
+        "workItemId": "pr-9981-d59963bc6af0638d",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

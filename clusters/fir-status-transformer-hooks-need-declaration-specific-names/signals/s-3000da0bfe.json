@@ -1,0 +1,32 @@
+{
+    "id": "s-3000da0bfe",
+    "idempotencyKey": "pr-10110-d19f4bcdf27efded|1|NEGATIVE|compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/extensions/FirStatusTransformerExtension.kt|1bea9d948f493f2ce1d20e8246349d17c671a739|76:78",
+    "fileRevision": {
+        "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/extensions/FirStatusTransformerExtension.kt",
+        "revision": "1bea9d948f493f2ce1d20e8246349d17c671a739",
+        "expectedRanges": [
+            {
+                "start": 76,
+                "end": 78
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10110,
+        "title": "KT-91201: Migrate and split FirDeclarationStatus with deprecation of old methods for compatibility",
+        "discussionMessages": [
+            "I'm curious how the KotlinConf user project will handle this change. We build a custom version of Metro for that user project, and I wonder if it will be able to handle the change.\n\n/final",
+            "My only nit on the API here is that we have named `transformCallableStatus` and `transformClassLikeStatus` for the base functions, but unnamed `transformStatus` functions for all the specific declarations. I think a consistent pattern like `transform(Element)Status` for all of them would match our visitor/transformer naming and might help disambiguate function calls.",
+            "Good idea, will do."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/extensions/FirStatusTransformerExtension.kt\n+++ b/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/extensions/FirStatusTransformerExtension.kt\n@@ -73,9 +73,9 @@\n         return transformStatus(status, declaration) as FirClassLikeDeclarationStatus\n     }\n \n-    open fun transformStatus(\n+    open fun transformPropertyStatus(\n         status: FirCallableDeclarationStatus,\n         property: FirProperty,\n         containingClass: FirClassLikeSymbol<*>?,\n         isLocal: Boolean\n     ): FirCallableDeclarationStatus {\n@@ -83,7 +83,7 @@\n         return transformStatus(status as FirDeclarationStatus, property, containingClass, isLocal) as FirCallableDeclarationStatus\n     }\n \n-    open fun transformStatus(\n+    open fun transformFunctionStatus(\n         status: FirCallableDeclarationStatus,\n         function: FirNamedFunction,\n         containingClass: FirClassLikeSymbol<*>?,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10110#discussion_r4680456139"
+    },
+    "label": "NEGATIVE",
+    "description": "The FIR property status hook is named transformPropertyStatus, distinguishing it from other declaration hooks.",
+    "provenance": {
+        "workItemId": "pr-10110-d19f4bcdf27efded",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

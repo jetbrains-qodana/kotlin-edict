@@ -1,0 +1,31 @@
+{
+    "id": "s-366a5aeddc",
+    "idempotencyKey": "pr-9945-517913d3008bc72e|1|NEGATIVE|compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/diagnostics/native/FirNativeErrorsDefaultMessages.kt|8b5d28fbf12eb558b985ec7763e60ab42576f1c8|222:222",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/diagnostics/native/FirNativeErrorsDefaultMessages.kt",
+        "revision": "8b5d28fbf12eb558b985ec7763e60ab42576f1c8",
+        "expectedRanges": [
+            {
+                "start": 222,
+                "end": 222
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9945,
+        "title": "[K/N] Support Array.of spreads in variadic interop calls ^KT-82852",
+        "discussionMessages": [
+            "```suggestion\n            \"When calling variadic C functions, the spread operator is only supported for '*[...]', '*arrayOf(...)', or '*Array.of(...)'.\",\n```",
+            "fixed, other messages are also aligned"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/diagnostics/native/FirNativeErrorsDefaultMessages.kt\n+++ b/compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/diagnostics/native/FirNativeErrorsDefaultMessages.kt\n@@ -215,11 +215,11 @@\n         )\n         map.put(\n             VARIADIC_OBJC_SPREAD_IS_SUPPORTED_ONLY_FOR_ARRAYOF,\n-            \"When calling variadic Objective-C methods, the spread operator is supported only for '*[...]', '*arrayOf(...)', or '*Array.of(...)'.\",\n+            \"When calling variadic Objective-C methods, the spread operator is only supported for '*[...]', '*arrayOf(...)', or '*Array.of(...)'.\",\n         )\n         map.put(\n             VARIADIC_C_SPREAD_IS_SUPPORTED_ONLY_FOR_ARRAYOF,\n-            \"When calling variadic C functions, the spread operator is supported only for '*[...]', '*arrayOf(...)', or '*Array.of(...)'.\",\n+            \"When calling variadic C functions, the spread operator is only supported for '*[...]', '*arrayOf(...)', or '*Array.of(...)'.\",\n         )\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9945#discussion_r4665423590"
+    },
+    "label": "NEGATIVE",
+    "description": "The FIR diagnostic for C variadic spreads places 'only' before 'supported' without changing the listed spread forms.",
+    "provenance": {
+        "workItemId": "pr-9945-517913d3008bc72e",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

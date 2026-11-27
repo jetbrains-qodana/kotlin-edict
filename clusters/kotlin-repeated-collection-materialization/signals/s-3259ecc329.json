@@ -1,0 +1,30 @@
+{
+    "id": "s-3259ecc329",
+    "idempotencyKey": "pr-10115-ce550d87e724ad42|0|POSITIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleSerializer.kt|e9a1c473f7ca48ec01781f2785ab35c51f499098|75:76",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleSerializer.kt",
+        "revision": "e9a1c473f7ca48ec01781f2785ab35c51f499098",
+        "expectedRanges": [
+            {
+                "start": 75,
+                "end": 76
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10115,
+        "title": "Support IC of signature indices in klib",
+        "discussionMessages": [
+            "You are calling `signaturesOfPublicTopLevelDeclarations.getFlatValues()` twice here."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleSerializer.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleSerializer.kt\n@@ -56,35 +64,43 @@\n         return createFileSerializer().serializeIrFileWithPreparedInlineFunctions(file, preparedInlineFunctionCopies)\n     }\n \n+    private fun extractCallableIdsFromInlineFuns(irModuleFragment: IrModuleFragment?): Map<IrFile, List<CallableId>> {\n+        return irModuleFragment?.preparedInlineFunctionCopies\n+            ?.groupBy { it.file }\n+            ?.mapValues {\n+                it.value.map { func ->\n+                    val original = func.originalOfPreparedInlineFunctionCopy!!\n+                    original.correspondingPropertySymbol?.owner?.callableId ?: original.callableId\n+                }\n+            } ?: emptyMap()\n+    }\n+\n+    fun serializedIrModule(module: IrModuleFragment): List<SerializedIrFiles> {\n+        val inlinableFunctionsFiles = module.preparedInlineFunctionCopies?.groupBy { it.file }?.mapValues {\n+            serializePreparedInlinableFunctions(it.key, it.value)\n+        }.orEmpty()\n+\n+        val callableIdsOfInlineFunByFile = extractCallableIdsFromInlineFuns(module)\n+\n-    fun serializedIrModule(module: IrModuleFragment): SerializedIrModule {\n         val serializedFiles = module.files.asSequence()\n             .filter { it.packageFragmentDescriptor !is FunctionInterfacePackageFragment }\n             .filter(this::backendSpecificFileFilter)\n-            .map(this::serializeIrFile)\n+            .map {\n+                val (irData, declaredSignatures, referencedSignatures) = serializeIrFile(it)\n+                SerializedIrFiles(\n+                    irData,\n+                    inlinableFunctionsFiles[it],\n+                    declaredSignatures,\n+                    referencedSignatures - declaredSignatures,\n+                    callableIdsOfInlineFunByFile[it] ?: emptyList(),\n+                )\n+            }\n             .toList()\n \n         if (settings.shouldCheckSignaturesOnUniqueness) {\n             globalDeclarationTable.clashDetector.reportErrorsTo(diagnosticReporter)\n         }\n \n-        fun HashMap<IrFile, Set<IdSignature>>.getFlatValues(): HashSet<IdSignature> =\n-            values.flatMapTo(hashSetOf()) { it }\n-\n-        val serializedSignatureIndex = runIf(settings.collectDataForSignatureIndex) {\n-            KlibSignatureIndexComponentWriterImpl(\n-                exportedTopLevelSignatures = signaturesOfPublicTopLevelDeclarations.getFlatValues(),\n-                importedTopLevelSignatures = signaturesOfTopLevelReferencedDeclarations.getFlatValues() - signaturesOfPublicTopLevelDeclarations.getFlatValues(),\n-            ).serializedSignatureIndex\n-        }\n-\n-        val inlinableFunctionsFiles = module.preparedInlineFunctionCopies?.groupBy { it.file }?.map {\n-            serializePreparedInlinableFunctions(it.key, it.value)\n-        }\n-\n-        return SerializedIrModule(\n-            signatureIndex = serializedSignatureIndex,\n-            files = serializedFiles,\n-            filesWithPreparedInlinableFunctions = inlinableFunctionsFiles ?: emptyList(),\n-        )\n+        return serializedFiles\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10115#discussion_r4681527095"
+    },
+    "label": "POSITIVE",
+    "description": "Module serialization flattens the same exported-signature map twice, once for exports and again to subtract them from references.",
+    "provenance": {
+        "workItemId": "pr-10115-ce550d87e724ad42",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

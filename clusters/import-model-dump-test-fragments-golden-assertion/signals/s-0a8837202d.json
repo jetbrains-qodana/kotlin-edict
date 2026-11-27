@@ -1,0 +1,38 @@
+{
+    "id": "s-0a8837202d",
+    "idempotencyKey": "pr-9585-7e14b0408f03c8fe|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinImportModelsDumpIT.kt|fa2d9e23aba11dde17867dd6426189db87ff8ac0|48:51,54:55,59:62",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinImportModelsDumpIT.kt",
+        "revision": "fa2d9e23aba11dde17867dd6426189db87ff8ac0",
+        "expectedRanges": [
+            {
+                "start": 48,
+                "end": 51
+            },
+            {
+                "start": 54,
+                "end": 55
+            },
+            {
+                "start": 59,
+                "end": 62
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9585,
+        "title": "[Gradle] Produce base and project import models in KGP",
+        "discussionMessages": [
+            " quite complex checks. I would simplify it to have some by-test-name expected dump and assert that dumped state is equals to it. Otherwise - fail the test.\n \nIt will be also to maintain on changes in models."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinImportModelsDumpIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinImportModelsDumpIT.kt\n@@ -8,19 +8,16 @@\n import org.gradle.util.GradleVersion\n import org.jetbrains.kotlin.gradle.plugin.diagnostics.KotlinToolingDiagnostics\n import org.jetbrains.kotlin.gradle.testbase.GradleTest\n-import org.jetbrains.kotlin.gradle.testbase.ImportModelsTextFormat\n import org.jetbrains.kotlin.gradle.testbase.JvmGradlePluginTests\n import org.jetbrains.kotlin.gradle.testbase.KGPBaseTest\n+import org.jetbrains.kotlin.gradle.testbase.assertExpectedImportModelsPresentInDump\n import org.jetbrains.kotlin.gradle.testbase.assertHasDiagnostic\n-import org.jetbrains.kotlin.gradle.testbase.assertImportModelsGolden\n import org.jetbrains.kotlin.gradle.testbase.assertTasksExecuted\n import org.jetbrains.kotlin.gradle.testbase.build\n import org.jetbrains.kotlin.gradle.testbase.project\n-import org.jetbrains.kotlin.importmodels.KotlinImportModelIds\n-import org.jetbrains.kotlin.importmodels.proto.Result\n+import org.jetbrains.kotlin.testFederation.MustRunOnChangesInGradle\n import java.nio.file.Files\n import kotlin.io.path.readBytes\n-import kotlin.io.path.readText\n import kotlin.io.path.writeText\n import kotlin.test.assertContentEquals\n import kotlin.test.assertEquals\n@@ -30,6 +27,7 @@\n private const val DUMP_TASK_ARGUMENT = \"-Pkotlin.internal.dumpKotlinImportModels=true\"\n \n @JvmGradlePluginTests\n+@MustRunOnChangesInGradle\n class KotlinImportModelsDumpIT : KGPBaseTest() {\n     @GradleTest\n     fun `dump writes golden-comparable models without compiling`(gradleVersion: GradleVersion) {\n@@ -44,22 +42,9 @@\n                 )\n             }\n \n-            val dumpRoot = projectPath.resolve(\"build/kotlin-import-models\")\n-            assertEquals(\n-                setOf(\"base.bin\", \"base.txt\", \"projectInformation.bin\", \"projectInformation.txt\"),\n-                dumpRoot.toFile().listFiles().orEmpty().map { it.name }.toSet(),\n-            )\n-\n+            val dumpRoot = projectPath.resolve(\"build/kotlin/import-models\")\n+            assertExpectedImportModelsPresentInDump(projectPath, \"simpleProject\")\n             val baseBytes = dumpRoot.resolve(\"base.bin\").readBytes()\n-            assertImportModelsGolden(projectPath, \"simpleProject\", KotlinImportModelIds.BASE)\n-            assertImportModelsGolden(projectPath, \"simpleProject\", KotlinImportModelIds.PROJECT_INFORMATION)\n-\n-            // The text dump carries the same message as the bytes, printed in the expanded readable\n-            // form: a dump that left the Any payload as escaped bytes would re-print differently\n-            val baseText = dumpRoot.resolve(\"base.txt\").readText()\n-            val reparsed = ImportModelsTextFormat.parseResult(baseText)\n-            assertEquals(Result.parseFrom(baseBytes), reparsed)\n-            assertEquals(ImportModelsTextFormat.printResult(reparsed), baseText)\n \n             val staleFile = dumpRoot.resolve(\"unexpected.txt\")\n             staleFile.writeText(\"stale\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9585#discussion_r4612326501"
+    },
+    "label": "POSITIVE",
+    "description": "The dump integration test hardcodes the output file inventory and spreads its expected-dump check across per-model golden assertions and manual round-trip checks.",
+    "provenance": {
+        "workItemId": "pr-9585-7e14b0408f03c8fe",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

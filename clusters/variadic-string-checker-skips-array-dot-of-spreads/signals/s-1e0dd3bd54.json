@@ -1,0 +1,32 @@
+{
+    "id": "s-1e0dd3bd54",
+    "idempotencyKey": "pr-9945-be189b7e7640aa2f|1|NEGATIVE|compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/native/checkers/FirNativeObjCStringAsVariadicChecker.kt|8b5d28fbf12eb558b985ec7763e60ab42576f1c8|49:49",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/native/checkers/FirNativeObjCStringAsVariadicChecker.kt",
+        "revision": "8b5d28fbf12eb558b985ec7763e60ab42576f1c8",
+        "expectedRanges": [
+            {
+                "start": 49,
+                "end": 49
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9945,
+        "title": "[K/N] Support Array.of spreads in variadic interop calls ^KT-82852",
+        "discussionMessages": [
+            "Since #9896 is probably going to be merged first, you'll need to expand the warnings covering `*arrayOf(...)` to the new functions 😅 ",
+            "😅\n\nNo problem :) ",
+            "I rebased a branch and fixed [/FirNativeObjCStringAsVariadicChecker.kt‎](https://github.com/JetBrains/kotlin/pull/9945/changes/597289a4b30818b9d2cdf697916424b2d8e33b93#diff-4b9066c4ce8da6241e251a2eb5ede06195012839a4328d01b64caa1361360897) as well as tests, please take a look"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/native/checkers/FirNativeObjCStringAsVariadicChecker.kt\n+++ b/compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/native/checkers/FirNativeObjCStringAsVariadicChecker.kt\n@@ -13,7 +13,7 @@\n import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors\n import org.jetbrains.kotlin.fir.backend.native.interop.isCFunctionOrGlobalAccessor\n import org.jetbrains.kotlin.fir.backend.native.interop.isObjCMethod\n-import org.jetbrains.kotlin.fir.declarations.isArrayOfCall\n+import org.jetbrains.kotlin.fir.declarations.isArrayOfOrArrayDotOfCall\n import org.jetbrains.kotlin.fir.expressions.FirFunctionCall\n import org.jetbrains.kotlin.fir.expressions.FirSpreadArgumentExpression\n import org.jetbrains.kotlin.fir.expressions.FirVarargArgumentsExpression\n@@ -46,7 +46,7 @@\n             for (element in argument.arguments) {\n                 if (element is FirSpreadArgumentExpression) {\n                     val spreadExpression = element.expression\n-                    if (spreadExpression is FirFunctionCall && spreadExpression.isArrayOfCall()) {\n+                    if (spreadExpression is FirFunctionCall && spreadExpression.isArrayOfOrArrayDotOfCall()) {\n                         checkVarargArguments(spreadExpression, reportStringAsError = false)\n                     }\n                     continue\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9945#discussion_r4643301443"
+    },
+    "label": "NEGATIVE",
+    "description": "The interop variadic string checker recurses into both arrayOf and Array.of spreads, including collection literals resolved to Array.of.",
+    "provenance": {
+        "workItemId": "pr-9945-be189b7e7640aa2f",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

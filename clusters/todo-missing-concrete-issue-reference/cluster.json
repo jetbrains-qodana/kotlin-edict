@@ -1,7 +1,7 @@
 {
     "id": "todo-missing-concrete-issue-reference",
     "language": "Kotlin",
-    "status": "Pending",
+    "status": "Invalid",
     "predecessorId": "todo-missing-concrete-issue-reference",
     "processedSignalIds": [
         "s-0e67f62115",

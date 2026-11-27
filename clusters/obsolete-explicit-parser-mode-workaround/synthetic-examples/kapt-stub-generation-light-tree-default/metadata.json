@@ -1,0 +1,11 @@
+{
+    "id": "kapt-stub-generation-light-tree-default",
+    "fileName": "KaptStubGenerationLightTreeDefault.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 48,
+            "end": 48
+        }
+    ]
+}

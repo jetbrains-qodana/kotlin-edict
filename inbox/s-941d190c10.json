@@ -1,0 +1,35 @@
+{
+    "id": "s-941d190c10",
+    "idempotencyKey": "pr-10145-43b3cb82e2f21fbc|0|POSITIVE|scripts/upgrade-lock-files.sh|a80cc3d6a2bfc10788578efdab4b4ad884761a83|11:11,13:13",
+    "fileRevision": {
+        "path": "scripts/upgrade-lock-files.sh",
+        "revision": "a80cc3d6a2bfc10788578efdab4b4ad884761a83",
+        "expectedRanges": [
+            {
+                "start": 11,
+                "end": 11
+            },
+            {
+                "start": 13,
+                "end": 13
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10145,
+        "title": "[Wasm] Use NPM package instead of Yarn for kotlin repo",
+        "discussionMessages": [
+            "nit: inconsistent message, wasm is only mentioned in the comment. Maybe the comment could be dropped after adding wasm to the `echo`",
+            "Good catch, fixed, thanks"
+        ],
+        "diffPositiveToNegative": "--- a/scripts/upgrade-lock-files.sh\n+++ b/scripts/upgrade-lock-files.sh\n@@ -8,9 +8,9 @@\n find . -name \".npmrc\" -type f -delete\n \n # Upgrade kotlin-js-store/package-lock.json and kotlin-js-store/wasm/package-lock.json\n-echo \"Start upgrade 'kotlin-js-store/package-lock.json'\"\n+echo \"Start upgrade 'kotlin-js-store/package-lock.json' and 'kotlin-js-store/wasm/package-lock.json'\"\n rm -rf kotlin-js-store build/js build/wasm && ./gradlew :kotlinUpgradePackageLock :kotlinWasmUpgradePackageLock\n-echo \"End upgrade 'kotlin-js-store/package-lock.json'\"\n+echo \"End upgrade 'kotlin-js-store/package-lock.json' and 'kotlin-js-store/wasm/package-lock.json'\"\n \n # Upgrade js/js.translator/testData/package-lock.json\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10145#discussion_r4701295114"
+    },
+    "label": "POSITIVE",
+    "description": "The start and end progress messages name only the JS lockfile, although the command upgrades both the JS and Wasm lockfiles.",
+    "provenance": {
+        "workItemId": "pr-10145-43b3cb82e2f21fbc",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

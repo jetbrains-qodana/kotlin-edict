@@ -1,0 +1,34 @@
+{
+    "id": "s-3fb58f6528",
+    "idempotencyKey": "pr-10163-24892a26c86568cf|0|POSITIVE|core/language.version-settings/src/org/jetbrains/kotlin/config/LanguageVersionSettings.kt|bd97e48f0ba7d43d13b593dacfabcddf976652ce|594:594",
+    "fileRevision": {
+        "path": "core/language.version-settings/src/org/jetbrains/kotlin/config/LanguageVersionSettings.kt",
+        "revision": "bd97e48f0ba7d43d13b593dacfabcddf976652ce",
+        "expectedRanges": [
+            {
+                "start": 594,
+                "end": 594
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10163,
+        "title": "[FIR] Report deprecated SAM constructor calls and references",
+        "discussionMessages": [
+            "/final",
+            "Maybe link to the fresh KTLC-433? And also add KUP impact once it's merged to master?",
+            "I don't see any new errors (aka `DEPRECATION_ERROR_MIGRATION_PERIOD_WARNING`s), but there are probably a bunch of new warnings (like this last commit in this MR), it might be a little bit tricky to extract them",
+            "A suggestion: maybe we could run with `+ReportDeprecationsOnSamConstructorCalls` and with `-ReportDeprecationsOnSamConstructorCalls` on the otherwise same compiler and just diff the counts of diagnostics?",
+            "Yep, I was thinking about comparing the number of `DEPRECATION`s on the first build with these commits in master. The tricky part is that some important KUPs might be red at that point 😅 "
+        ],
+        "diffPositiveToNegative": "--- a/core/language.version-settings/src/org/jetbrains/kotlin/config/LanguageVersionSettings.kt\n+++ b/core/language.version-settings/src/org/jetbrains/kotlin/config/LanguageVersionSettings.kt\n@@ -591,7 +591,7 @@\n     ForbidUselessTypeArgumentsIn26(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, \"KTLC-390\"),\n     EnforceMissingNamedArgumentsOnJavaAnnotation(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, \"KTLC-418\"),\n     JsIntegerDivisionCheck(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, issue = \"KT-17719\"),\n-    ReportDeprecationsOnSamConstructorCalls(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, issue = \"KT-86428\"),\n+    ReportDeprecationsOnSamConstructorCalls(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, issue = \"KTLC-433\"),\n     ReportMissingErrorsOnForLoopOperatorCalls(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, issue = \"KTLC-432\"),\n     ProhibitVarInJsModuleFile(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, issue = \"KT-88343\"),\n     ProhibitJsQualifierOnMembersAndNonExternals(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, issue = \"KT-90277\"),\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10163#discussion_r4698765401"
+    },
+    "label": "POSITIVE",
+    "description": "The language feature for reporting deprecated SAM constructor calls still cites the implementation issue rather than the designated language-change tracking issue.",
+    "provenance": {
+        "workItemId": "pr-10163-24892a26c86568cf",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

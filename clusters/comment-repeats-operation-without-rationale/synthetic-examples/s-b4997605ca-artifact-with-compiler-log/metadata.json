@@ -1,0 +1,6 @@
+{
+    "id": "s-b4997605ca-artifact-with-compiler-log",
+    "fileName": "NativeCompilerSecondStageFacadeExample.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

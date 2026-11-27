@@ -1,0 +1,31 @@
+{
+    "id": "s-7d02d90e25",
+    "idempotencyKey": "pr-10013-17f0c858b895691e|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/compilerRunner/btapi/BuildToolsApiCompilationWork.kt|e226e80f1a1ef78d582f2343ed952d95e0a0c500|330:333",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/compilerRunner/btapi/BuildToolsApiCompilationWork.kt",
+        "revision": "e226e80f1a1ef78d582f2343ed952d95e0a0c500",
+        "expectedRanges": [
+            {
+                "start": 330,
+                "end": 333
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10013,
+        "title": "Typed Incremental Compilation Events Reporting – KGP",
+        "discussionMessages": [
+            "/final",
+            "what is clean up policy?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/compilerRunner/btapi/BuildToolsApiCompilationWork.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/compilerRunner/btapi/BuildToolsApiCompilationWork.kt\n@@ -286,15 +319,22 @@\n \n     private fun writeIcEvents(events: List<IcEvent>, log: KotlinLogger) {\n         if (events.isEmpty()) return\n-        val outputDir = workArguments.incrementalCompilationEnvironment?.buildDir?.resolve(\"json\") ?: return\n+        val outputDir = workArguments.incrementalCompilationEnvironment?.buildDir?.resolve(\"json\")?.toPath() ?: return\n \n         runCatching {\n-            val fileName = \"${parameters.buildIdService.get().buildId}.${taskPath.substringAfterLast(':')}.ic-events.json\"\n-            outputDir.mkdirs()\n-            File(outputDir, fileName).writeText(encodeIcEvents(events))\n+            val fileName = \"${System.currentTimeMillis()}.${taskPath.substringAfterLast(':')}.ic-events.json\"\n+            outputDir.createDirectories()\n+            val targetFile = outputDir.resolve(fileName)\n+            val tempFile = outputDir.resolve(\"$fileName.tmp\")\n+            try {\n+                tempFile.writeText(encodeIcEvents(events))\n+                Files.move(tempFile, targetFile, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)\n+            } finally {\n+                tempFile.deleteIfExists()\n+            }\n         }.onFailure { e ->\n             log.warn(\n-                \"Failed to write IC event files to '${outputDir.absolutePath}': ${e.stackTraceToString()}\"\n+                \"Failed to write IC event files to '${outputDir.absolutePathString()}': ${e.stackTraceToString()}\"\n             )\n         }\n     }\n@@ -310,11 +350,6 @@\n         )\n     }\n \n-    private fun compilerLogsArgumentErrors(buildSession: KotlinToolchains.BuildSession): Boolean {\n-        val compiler = buildSession.kotlinToolchains.getCompilerVersion().toToolingVersionOrNull() ?: return false\n-        return compiler >= KotlinToolingVersion(2, 4, 20, \"snapshot\") // Below all 2.4.20\n-    }\n-\n     private fun String.toToolingVersionOrNull(): KotlinToolingVersion? = runCatching { KotlinToolingVersion(this) }.getOrNull()\n \n     private fun obtainBuildSession(): KotlinToolchains.BuildSession = parameters.buildSessionService.get().getOrCreateBuildSession(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10013#discussion_r4671685744"
+    },
+    "label": "NEGATIVE",
+    "description": "The compilation event writer publishes a completed JSON report with an atomic move and deletes the temporary file in finally.",
+    "provenance": {
+        "workItemId": "pr-10013-17f0c858b895691e",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}

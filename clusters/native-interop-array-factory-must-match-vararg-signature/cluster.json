@@ -1,0 +1,5 @@
+{
+    "id": "native-interop-array-factory-must-match-vararg-signature",
+    "language": "Kotlin",
+    "status": "Pending"
+}

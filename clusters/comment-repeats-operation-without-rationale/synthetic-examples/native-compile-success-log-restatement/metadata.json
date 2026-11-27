@@ -1,0 +1,11 @@
+{
+    "id": "native-compile-success-log-restatement",
+    "fileName": "NativeCompilerSecondStageFacade.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 93,
+            "end": 93
+        }
+    ]
+}

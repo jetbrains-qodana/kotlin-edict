@@ -1,0 +1,11 @@
+{
+    "id": "kapt-stub-generation-forces-light-tree",
+    "fileName": "KaptStubGenerationForcesLightTree.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 37,
+            "end": 37
+        }
+    ]
+}

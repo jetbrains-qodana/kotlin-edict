@@ -1,0 +1,31 @@
+{
+    "id": "s-a8b1e2cb7e",
+    "idempotencyKey": "pr-10110-9975c3780cc7cd9c|1|NEGATIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/stubBased/deserialization/StubBasedClassDeserialization.kt|1bea9d948f493f2ce1d20e8246349d17c671a739|394:394",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/stubBased/deserialization/StubBasedClassDeserialization.kt",
+        "revision": "1bea9d948f493f2ce1d20e8246349d17c671a739",
+        "expectedRanges": [
+            {
+                "start": 394,
+                "end": 394
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10110,
+        "title": "KT-91201: Migrate and split FirDeclarationStatus with deprecation of old methods for compatibility",
+        "discussionMessages": [
+            "/final",
+            "Minor: the same `Modality.FINAL` here"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/stubBased/deserialization/StubBasedClassDeserialization.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/stubBased/deserialization/StubBasedClassDeserialization.kt\n@@ -260,12 +260,10 @@\n         if (classKind == ClassKind.ENUM_CLASS) {\n             generateValuesFunction(\n                 moduleData,\n-                classId.packageFqName,\n-                classId.relativeClassName,\n                 origin = initialOrigin\n             )\n-            generateValueOfFunction(moduleData, classId.packageFqName, classId.relativeClassName, origin = initialOrigin)\n-            generateEntriesGetter(moduleData, classId.packageFqName, classId.relativeClassName, origin = initialOrigin)\n+            generateValueOfFunction(moduleData, origin = initialOrigin)\n+            generateEntriesGetter(moduleData, origin = initialOrigin)\n         }\n \n         addCloneForArrayIfNeeded(classId, context.dispatchReceiver, session)\n@@ -393,7 +391,7 @@\n \n         status = FirResolvedCallableDeclarationStatusImpl(\n             Visibilities.Protected,\n-            FINAL,\n+            Modality.FINAL,\n             EffectiveVisibility.Protected(anyLookupId)\n         )\n         isLocal = false\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10110#discussion_r4684006740"
+    },
+    "label": "NEGATIVE",
+    "description": "The synthesized enum clone's callable status explicitly uses Modality.FINAL for its modality.",
+    "provenance": {
+        "workItemId": "pr-10110-9975c3780cc7cd9c",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    }
+}
