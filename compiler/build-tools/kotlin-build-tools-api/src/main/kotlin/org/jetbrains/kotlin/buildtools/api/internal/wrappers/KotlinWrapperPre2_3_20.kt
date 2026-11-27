@@ -66,13 +66,15 @@ internal class KotlinWrapperPre2_3_20(
                     ExecutionPolicy.WithDaemon.Option::class.java
                 )
             }.forEach { field ->
-                try {
-                    @Suppress("UNCHECKED_CAST")
-                    newPolicy[field.get(ExecutionPolicy.WithDaemon.Companion) as ExecutionPolicy.WithDaemon.Option<Any?>] =
-                        this[field.get(ExecutionPolicy.WithDaemon.Companion) as ExecutionPolicy.WithDaemon.Option<*>]
+                @Suppress("UNCHECKED_CAST")
+                val option = field.get(ExecutionPolicy.WithDaemon.Companion) as ExecutionPolicy.WithDaemon.Option<Any?>
+                val value = try {
+                    this[option]
                 } catch (_: IllegalStateException) {
                     // this field was not set and has no default
+                    return@forEach
                 }
+                newPolicy[option] = value
             }
         }
     }
@@ -138,13 +140,15 @@ internal class KotlinWrapperPre2_3_20(
                             JvmClasspathSnapshottingOperation.Option::class.java
                         )
                     }.forEach { field ->
-                        try {
-                            @Suppress("UNCHECKED_CAST")
-                            newOperation[field.get(JvmClasspathSnapshottingOperation.Companion) as JvmClasspathSnapshottingOperation.Option<Any?>] =
-                                this[field.get(JvmClasspathSnapshottingOperation.Companion) as JvmClasspathSnapshottingOperation.Option<*>]
+                        @Suppress("UNCHECKED_CAST")
+                        val option = field.get(JvmClasspathSnapshottingOperation.Companion) as JvmClasspathSnapshottingOperation.Option<Any?>
+                        val value = try {
+                            this[option]
                         } catch (_: IllegalStateException) {
                             // this field was not set and has no default
+                            return@forEach
                         }
+                        newOperation[option] = value
                     }
                 }
 
@@ -264,13 +268,16 @@ internal class KotlinWrapperPre2_3_20(
                                     JvmSnapshotBasedIncrementalCompilationOptions.Option::class.java
                                 )
                             }.forEach { field ->
-                                try {
-                                    @Suppress("UNCHECKED_CAST")
-                                    newOptions[field.get(JvmSnapshotBasedIncrementalCompilationOptions.Companion) as JvmSnapshotBasedIncrementalCompilationOptions.Option<Any?>] =
-                                        options[field.get(JvmSnapshotBasedIncrementalCompilationOptions.Companion) as JvmSnapshotBasedIncrementalCompilationOptions.Option<*>]
+                                @Suppress("UNCHECKED_CAST")
+                                val option = field.get(JvmSnapshotBasedIncrementalCompilationOptions.Companion)
+                                        as JvmSnapshotBasedIncrementalCompilationOptions.Option<Any?>
+                                val value = try {
+                                    options[option]
                                 } catch (_: IllegalStateException) {
                                     // this field was not set and has no default
+                                    return@forEach
                                 }
+                                newOptions[option] = value
                             }
                         }
                     )
@@ -288,13 +295,15 @@ internal class KotlinWrapperPre2_3_20(
                         newOperation.copyBuildOperationOptions(this)
                         JvmCompilationOperation::class.java.declaredFields.filter { it.type.isAssignableFrom(JvmCompilationOperation.Option::class.java) }
                             .forEach { field ->
-                                try {
-                                    @Suppress("UNCHECKED_CAST")
-                                    newOperation[field.get(JvmCompilationOperation.Companion) as JvmCompilationOperation.Option<Any?>] =
-                                        this[field.get(JvmCompilationOperation.Companion) as JvmCompilationOperation.Option<*>]
+                                @Suppress("UNCHECKED_CAST")
+                                val option = field.get(JvmCompilationOperation.Companion) as JvmCompilationOperation.Option<Any?>
+                                val value = try {
+                                    this[option]
                                 } catch (_: IllegalStateException) {
                                     // this field was not set and has no default
+                                    return@forEach
                                 }
+                                newOperation[option] = value
                             }
                         newOperation.compilerArguments.applyArgumentStrings(this.compilerArguments.toArgumentStrings())
                     }
@@ -313,13 +322,15 @@ internal class KotlinWrapperPre2_3_20(
         private fun BuildOperationWrapper<*>.copyBuildOperationOptions(from: BuildOperation<*>) {
             BuildOperation::class.java.declaredFields.filter { it.type.isAssignableFrom(BuildOperation.Option::class.java) }
                 .forEach { field ->
-                    try {
-                        @Suppress("UNCHECKED_CAST")
-                        this[field.get(BuildOperation.Companion) as BuildOperation.Option<Any?>] =
-                            from[field.get(BuildOperation.Companion) as BuildOperation.Option<*>]
+                    @Suppress("UNCHECKED_CAST")
+                    val option = field.get(BuildOperation.Companion) as BuildOperation.Option<Any?>
+                    val value = try {
+                        from[option]
                     } catch (_: IllegalStateException) {
                         // this field was not set and has no default
+                        return@forEach
                     }
+                    this[option] = value
                 }
         }
     }
@@ -468,4 +479,3 @@ internal inline fun <T> unwrapInvocationTargetException(action: () -> T): T {
         throw e.cause ?: e
     }
 }
-
