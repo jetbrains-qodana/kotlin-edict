@@ -28,7 +28,7 @@ permissions:
 
 jobs:
   routine:
-    runs-on: ubuntu-latest-4-cores-x64
+    runs-on: ubuntu-latest-8-cores-x64
     # The longest a job on a GitHub-hosted runner may run.
     timeout-minutes: 360
     env:
