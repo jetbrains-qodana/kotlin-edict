@@ -1,0 +1,5 @@
+{
+    "id": "redundant-type-alias-expansion-in-union-resolution",
+    "language": "Kotlin",
+    "status": "Pending"
+}

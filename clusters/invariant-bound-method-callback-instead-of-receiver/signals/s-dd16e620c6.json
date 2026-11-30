@@ -1,0 +1,31 @@
+{
+    "id": "s-dd16e620c6",
+    "idempotencyKey": "pr-9365-fd38be629dda3489|0|POSITIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/modules/CliJavaModuleFinder.kt|389473d560d76e47da38b5be84c870a2c1a8be49|43:43",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/modules/CliJavaModuleFinder.kt",
+        "revision": "389473d560d76e47da38b5be84c870a2c1a8be49",
+        "expectedRanges": [
+            {
+                "start": 43,
+                "end": 43
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9365,
+        "title": "KT-90201, KT-90203: abstracting away the uses of VirtualFiles in the binary class reading code",
+        "discussionMessages": [
+            "Same observation about the callback here. At all call-sites it's either `KotlinCliJavaFileManagerImpl.findClassOnClasspath` or `{ null }`. So why don't pass nullable file manager?",
+            "done as well"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/modules/CliJavaModuleFinder.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/modules/CliJavaModuleFinder.kt\n@@ -23,10 +23,10 @@\n import com.intellij.util.io.URLUtil\n import org.jetbrains.kotlin.analyzer.CompilationErrorException\n import org.jetbrains.kotlin.cli.CliDiagnostics\n+import org.jetbrains.kotlin.cli.jvm.compiler.KotlinCliJavaFileManagerImpl\n import org.jetbrains.kotlin.cli.report\n import org.jetbrains.kotlin.config.CompilerConfiguration\n import org.jetbrains.kotlin.jvm.environment.JvmClasspathRootId\n-import org.jetbrains.kotlin.load.java.structure.impl.classFiles.ClassIdToJavaClass\n import org.jetbrains.kotlin.resolve.jvm.modules.JavaModule\n import org.jetbrains.kotlin.resolve.jvm.modules.JavaModuleFinder\n import org.jetbrains.kotlin.resolve.jvm.modules.JavaModuleInfo\n@@ -34,13 +34,14 @@\n import java.io.File\n \n /**\n- * @param findClassOnClasspath Resolves the annotation classes of a `module-info` anywhere on the classpath, lazily: the\n- *  classpath index is built after the modules are, so the lookup must not run while a module is being read.\n+ * @param javaFileManager Resolves the annotation classes of a `module-info` anywhere on the classpath, lazily: the\n+ *  classpath index is built after the modules are, so the lookup must not run while a module is being read. `null` leaves\n+ *  the annotation classes unresolved.\n  */\n class CliJavaModuleFinder(\n     private val jdkHome: File?,\n     private val configuration: CompilerConfiguration,\n-    private val findClassOnClasspath: ClassIdToJavaClass,\n+    private val javaFileManager: KotlinCliJavaFileManagerImpl?,\n     private val jdkRelease: Int?\n ) : JavaModuleFinder {\n \n@@ -122,7 +123,7 @@\n         val file = moduleRoot.findChild(if (useSig) PsiJavaModule.MODULE_INFO_CLASS + \".sig\" else PsiJavaModule.MODULE_INFO_CLS_FILE)\n             ?: return null\n         val moduleInfo = try {\n-            readJavaModuleInfo(file, findClassOnClasspath) ?: return null\n+            readJavaModuleInfo(file) { javaFileManager?.findClassOnClasspath(it) } ?: return null\n         } catch (e: FileReadingException) {\n             reportError(e.message + \"\\nCaused by: ${e.cause::class.java.name}: ${e.cause.message}\")\n             throw CompilationErrorException()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9365#discussion_r4561254598"
+    },
+    "label": "POSITIVE",
+    "description": "The module finder requires a lookup callback when its callers only delegate to the Java file manager or supply a lambda that always returns null.",
+    "provenance": {
+        "workItemId": "pr-9365-fd38be629dda3489",
+        "analysisBatchId": "c4235d7cad363b47fd06f5a4"
+    }
+}

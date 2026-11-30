@@ -1,0 +1,33 @@
+{
+    "id": "s-4665362010",
+    "idempotencyKey": "pr-9896-5ece627dd31d05fe|0|POSITIVE|compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/native/checkers/FirNativeObjCStringAsVariadicChecker.kt|c13187f5f6e229a7b1044299c357585870086789|48:49",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/native/checkers/FirNativeObjCStringAsVariadicChecker.kt",
+        "revision": "c13187f5f6e229a7b1044299c357585870086789",
+        "expectedRanges": [
+            {
+                "start": 48,
+                "end": 49
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9896,
+        "title": "[FIR] Warn about Kotlin strings passed to C varargs",
+        "discussionMessages": [
+            "> Up to you to decide, in the first turn.\n\nI don't have any conceptual objections.",
+            "I guess for `isObjC` case we could emit a warning as well.",
+            "A test for this specific case would be nice.",
+            "Added tests"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/native/checkers/FirNativeObjCStringAsVariadicChecker.kt\n+++ b/compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/native/checkers/FirNativeObjCStringAsVariadicChecker.kt\n@@ -34,37 +34,33 @@\n         val isObjC = symbol.isObjCMethod(context.session)\n         if (!isObjC && !symbol.isCFunctionOrGlobalAccessor(context.session)) return\n \n-        checkVarargArguments(expression, isObjC)\n+        checkVarargArguments(expression, reportStringAsError = isObjC)\n     }\n \n     context(context: CheckerContext, reporter: DiagnosticReporter)\n-    private fun checkVarargArguments(expression: FirFunctionCall, isObjC: Boolean) {\n+    private fun checkVarargArguments(expression: FirFunctionCall, reportStringAsError: Boolean) {\n         val argumentMapping = expression.resolvedArgumentMapping ?: return\n         for ([argument, parameter] in argumentMapping) {\n-            if (parameter.isVararg && argument is FirVarargArgumentsExpression) {\n-                for (element in argument.arguments) {\n-                    if (element is FirSpreadArgumentExpression) {\n-                        val spreadExpression = element.expression\n-                        if (!isObjC && spreadExpression is FirFunctionCall && spreadExpression.isArrayOfCall()) {\n-                            checkVarargArguments(spreadExpression, isObjC)\n-                        }\n-                        continue\n+            if (!parameter.isVararg || argument !is FirVarargArgumentsExpression) continue\n+\n+            for (element in argument.arguments) {\n+                if (element is FirSpreadArgumentExpression) {\n+                    val spreadExpression = element.expression\n+                    if (spreadExpression is FirFunctionCall && spreadExpression.isArrayOfCall()) {\n+                        checkVarargArguments(spreadExpression, reportStringAsError = false)\n                     }\n+                    continue\n+                }\n+\n+                val type = element.resolvedType.fullyExpandedType()\n+                if (!type.isString && !type.isNullableString) continue\n \n-                    val type = element.resolvedType.fullyExpandedType()\n-                    if (type.isString || type.isNullableString) {\n-                        val diagnostic = if (isObjC) {\n-                            FirNativeErrors.STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS\n-                        } else {\n-                            FirNativeErrors.STRING_AS_VARIADIC_C_ARGUMENT\n-                        }\n-                        reporter.reportOn(\n-                            element.source,\n-                            diagnostic,\n-                            context\n-                        )\n-                    }\n+                val diagnostic = if (reportStringAsError && element.resolvedType.isString) {\n+                    FirNativeErrors.STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS\n+                } else {\n+                    FirNativeErrors.STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT\n                 }\n+                reporter.reportOn(element.source, diagnostic, context)\n             }\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9896#discussion_r4603241484"
+    },
+    "label": "POSITIVE",
+    "description": "The vararg checker traverses spread arrayOf calls only for C calls, silently skipping strings in Objective-C spreads.",
+    "provenance": {
+        "workItemId": "pr-9896-5ece627dd31d05fe",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

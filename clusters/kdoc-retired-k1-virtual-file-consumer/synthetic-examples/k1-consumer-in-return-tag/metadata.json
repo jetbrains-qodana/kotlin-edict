@@ -1,0 +1,11 @@
+{
+    "id": "k1-consumer-in-return-tag",
+    "fileName": "K1ConsumerInReturnTag.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 6
+        }
+    ]
+}

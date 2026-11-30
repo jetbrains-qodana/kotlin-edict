@@ -1,0 +1,31 @@
+{
+    "id": "s-9c7cfa0679",
+    "idempotencyKey": "pr-9481-55580cd4c42cb30c|1|NEGATIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt|8f49ad6141a8c4a691848f749a8428a534972b02|654:659",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt",
+        "revision": "8f49ad6141a8c4a691848f749a8428a534972b02",
+        "expectedRanges": [
+            {
+                "start": 654,
+                "end": 659
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "Feels like here we could use usual expansion, because `expandTypeAliases` should not be true during supertypes resolution.",
+            "true"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n@@ -647,14 +647,21 @@\n                 }\n             }\n             is FirUnionTypeRef -> {\n-                val coneTypes = typeRef.types.mapTo(mutableListOf()) {\n-                    if (expandTypeAliases) it.coneType.fullyExpandedWith(supertypeSupplier) else it.coneType\n+                val coneTypes = typeRef.types.mapTo(mutableListOf()) { component ->\n+                    // Unless aliasedTypeExpansionGloballyDisabled, components were already expanded in the `is FirUserTypeRef` branch.\n+                    // Here, we need to expand the components even if aliasedTypeExpansionGloballyDisabled, so that we correctly\n+                    // report diagnostics like NULLABLE_ERROR_COMPONENT_IN_UNION_TYPE.\n+                    if (expandTypeAliases && aliasedTypeExpansionGloballyDisabled) {\n+                        component.coneType.fullyExpandedType(session) {\n+                            supertypeSupplier.expansionForTypeAlias(it, it.symbol.sessionForExpansionOrNull(true)!!)\n+                        }\n+                    } else {\n+                        component.coneType\n+                    }\n                 }\n \n                 val firstType = coneTypes.first()\n-                val primaryType = if (\n-                    firstType.isNonRichError(supertypeSupplier) || firstType.fullyExpandedWith(supertypeSupplier) is ConeUnionType\n-                ) {\n+                val primaryType = if (!firstType.isBoundedByRichError()) {\n                     coneTypes.removeAt(0)\n                     firstType.applyIf(typeRef.isMarkedNullable) {\n                         withNullability(true, session.typeContext)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4471199873"
+    },
+    "label": "NEGATIVE",
+    "description": "Union component resolution uses the shared full-expansion routine only when expansion is requested but normal alias expansion is disabled.",
+    "provenance": {
+        "workItemId": "pr-9481-55580cd4c42cb30c",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

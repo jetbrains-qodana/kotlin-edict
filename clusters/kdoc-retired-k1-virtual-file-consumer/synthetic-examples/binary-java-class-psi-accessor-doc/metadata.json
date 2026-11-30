@@ -1,0 +1,6 @@
+{
+    "id": "binary-java-class-psi-accessor-doc",
+    "fileName": "BinaryJavaClass.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

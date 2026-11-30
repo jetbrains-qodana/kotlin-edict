@@ -1,0 +1,6 @@
+{
+    "id": "kdoc-fenced-todo-call-is-not-marker",
+    "fileName": "KdocFencedTodoCallIsNotMarker.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

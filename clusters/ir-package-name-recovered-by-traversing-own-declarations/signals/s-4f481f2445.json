@@ -1,0 +1,32 @@
+{
+    "id": "s-4f481f2445",
+    "idempotencyKey": "pr-9912-c86bab68d1ecf917|1|NEGATIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleDeserializer.kt|5f6eca5de7b3a9fdfdba28e19944b5e439524007|166:166",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleDeserializer.kt",
+        "revision": "5f6eca5de7b3a9fdfdba28e19944b5e439524007",
+        "expectedRanges": [
+            {
+                "start": 166,
+                "end": 166
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9912,
+        "title": "[IR] Simplify the KotlinIrLinker API for completing IR linkage",
+        "discussionMessages": [
+            "Minor comments left.",
+            "Can be replaced with `add(syntheticProvider.operatorsPackageFragment.packageFqName)`",
+            "Fixed"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleDeserializer.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleDeserializer.kt\n@@ -163,7 +163,7 @@\n     }\n \n     override val contributedPackageNames: Set<FqName> = buildSet {\n-        syntheticProvider.operatorsPackageFragment.declarations.mapTo(this) { it.getPackageFragment().packageFqName }\n+        this += syntheticProvider.operatorsPackageFragment.packageFqName\n         delegate.contributedPackageNames?.let { addAll(it) }\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9912#discussion_r4614054113"
+    },
+    "label": "NEGATIVE",
+    "description": "The contributed-package set takes the synthetic operators' package name directly from their shared package fragment without traversing declarations.",
+    "provenance": {
+        "workItemId": "pr-9912-c86bab68d1ecf917",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

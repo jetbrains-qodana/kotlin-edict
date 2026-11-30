@@ -1,0 +1,31 @@
+{
+    "id": "s-05b68844f5",
+    "idempotencyKey": "pr-9481-e6ca419afc826a78|3|NEGATIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt|8f49ad6141a8c4a691848f749a8428a534972b02|664:664",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt",
+        "revision": "8f49ad6141a8c4a691848f749a8428a534972b02",
+        "expectedRanges": [
+            {
+                "start": 664,
+                "end": 664
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "It feels like we would do a lot of non-cached expansions of the same type in a worst case (in a `map` above, at `isNonRichError` and here).",
+            "The `map` is fixed. Apart from that, do you see a possible fix?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n@@ -647,14 +647,21 @@\n                 }\n             }\n             is FirUnionTypeRef -> {\n-                val coneTypes = typeRef.types.mapTo(mutableListOf()) {\n-                    if (expandTypeAliases) it.coneType.fullyExpandedWith(supertypeSupplier) else it.coneType\n+                val coneTypes = typeRef.types.mapTo(mutableListOf()) { component ->\n+                    // Unless aliasedTypeExpansionGloballyDisabled, components were already expanded in the `is FirUserTypeRef` branch.\n+                    // Here, we need to expand the components even if aliasedTypeExpansionGloballyDisabled, so that we correctly\n+                    // report diagnostics like NULLABLE_ERROR_COMPONENT_IN_UNION_TYPE.\n+                    if (expandTypeAliases && aliasedTypeExpansionGloballyDisabled) {\n+                        component.coneType.fullyExpandedType(session) {\n+                            supertypeSupplier.expansionForTypeAlias(it, it.symbol.sessionForExpansionOrNull(true)!!)\n+                        }\n+                    } else {\n+                        component.coneType\n+                    }\n                 }\n \n                 val firstType = coneTypes.first()\n-                val primaryType = if (\n-                    firstType.isNonRichError(supertypeSupplier) || firstType.fullyExpandedWith(supertypeSupplier) is ConeUnionType\n-                ) {\n+                val primaryType = if (!firstType.isBoundedByRichError()) {\n                     coneTypes.removeAt(0)\n                     firstType.applyIf(typeRef.isMarkedNullable) {\n                         withNullability(true, session.typeContext)\n@@ -670,19 +677,10 @@\n                     allowExtensionFunctionType = false,\n                 )\n                 val unionType = ConeTypeUnifier.unify(primaryType, coneTypes, attributes, session.typeContext)\n+                val diagnostic = (unionType as? ConeErrorType)?.diagnostic\n+                    ?: coneTypes.firstNotNullOfOrNull { it.errorComponentDiagnosticOrNull() }\n                 FirTypeResolutionResult(\n-                    if (coneTypes.any { it.isNonRichError(supertypeSupplier) }) {\n-                        ConeErrorType(\n-                            ConeSimpleDiagnostic(\n-                                \"Non-error component must appear first\",\n-                                NonErrorComponentWrongPositionInUnionType\n-                            ),\n-                            delegatedType = unionType,\n-                            attributes = attributes,\n-                        )\n-                    } else {\n-                        unionType\n-                    },\n+                    diagnostic?.let { ConeErrorType(it, delegatedType = unionType, attributes = attributes) } ?: unionType,\n                     null,\n                 )\n             }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4479587662"
+    },
+    "label": "NEGATIVE",
+    "description": "The primary-type test classifies the first mapped component by its rich-error bound without separately expanding that component to test for a union.",
+    "provenance": {
+        "workItemId": "pr-9481-e6ca419afc826a78",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

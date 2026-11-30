@@ -1,0 +1,11 @@
+{
+    "id": "abstract-file-deserializer-with-one-implementation",
+    "fileName": "IrFileDeserializer.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 15
+        }
+    ]
+}

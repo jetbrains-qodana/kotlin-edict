@@ -1,0 +1,32 @@
+{
+    "id": "s-23b3bee49e",
+    "idempotencyKey": "pr-9481-21ae032b08f782cd|0|POSITIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/transformers/LLFirSupertypeLazyResolver.kt|b67f2f688857bc622d48cab040822840e059cef3|114:114",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/transformers/LLFirSupertypeLazyResolver.kt",
+        "revision": "b67f2f688857bc622d48cab040822840e059cef3",
+        "expectedRanges": [
+            {
+                "start": 114,
+                "end": 114
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "I didn't get why the whole function is needed here. `performResolve` is supposed to be the only way to traverse the hierarchy. There are no \"forward\" declarations – all of them are resolved on demand (the types themselves first and then recursively)",
+            "Ah, should be computed eagerly... Is it only necessary to report a \"non-error component in the wrong position\"? Why not just postpone it till the loop search part? \nThe current approach seems quite hacky in this regard and, potentially, it won't be needed at all once (if) we decide to lift this \"wrong position\" limitation.\n```kotlin\nerror class E1\n\n// `TB` is declared later, so it has to be resolved on demand to detect the non-error component in the wrong position\ntypealias Resolve<caret>Me = E1 | TB\ntypealias TB = String\n```",
+            "Not sure whether the current implementation will work correctly in all concurrent/preresolved cases"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/transformers/LLFirSupertypeLazyResolver.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/transformers/LLFirSupertypeLazyResolver.kt\n@@ -96,23 +96,6 @@\n                 LLFirSupertypeLazyResolver.checkIsResolved(outerClass)\n             }\n         }\n-\n-        override fun resolveTypeAliasOnDemand(typeAlias: FirTypeAlias) {\n-            // Only the supertypes of [typeAlias] are computed here, without the loop detection and the publication,\n-            // because the declaration which requested the expansion is not computed yet, so the loop detection would fail on it.\n-            // The type alias is published later by [crawlSupertype] during the resolution of the requesting declaration\n-            typeAlias.lazyResolveToPhase(resolverPhase.previous)\n-\n-            var expandedTypeRef: FirTypeRef? = null\n-            withReadLock(typeAlias) {\n-                expandedTypeRef = typeAlias.expandedTypeRef\n-            }\n-\n-            // \"null\" means that some other thread is already resolved [typeAlias] to [resolverPhase]\n-            if (expandedTypeRef == null) return\n-\n-            resolveTypeAliasSupertype(typeAlias, expandedTypeRef, resolveRecursively = false)\n-        }\n     }\n \n     @Deprecated(\"Should never be called directly, only for override purposes, please use withRegularClass\", level = DeprecationLevel.ERROR)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4494999558"
+    },
+    "label": "POSITIVE",
+    "description": "The low-level FIR resolver eagerly computes a referenced type alias's supertype through a separate on-demand path before the regular hierarchy traversal and loop search.",
+    "provenance": {
+        "workItemId": "pr-9481-21ae032b08f782cd",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

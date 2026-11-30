@@ -1,0 +1,11 @@
+{
+    "id": "consumer-claim-with-scoped-negation",
+    "fileName": "ConsumerClaimWithScopedNegation.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ]
+}

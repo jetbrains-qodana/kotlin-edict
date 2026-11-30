@@ -1,0 +1,31 @@
+{
+    "id": "s-6c0a7a48b9",
+    "idempotencyKey": "pr-9905-4b0369824f9f79e7|18|POSITIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt|628ae21fd486094c4ba85f45804e45017e584f82|1322:1322",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt",
+        "revision": "628ae21fd486094c4ba85f45804e45017e584f82",
+        "expectedRanges": [
+            {
+                "start": 1322,
+                "end": 1322
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9905,
+        "title": "Lombok: fixes around Builder & Singular in frontend (KT-91706, KT-91440, KT-89048)",
+        "discussionMessages": [
+            "Worth moving opt-in directly to places where it's needed.",
+            "This comment applies to all such opt-ins in this and other files."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n@@ -1319,7 +1397,6 @@\n      *\n      * @return a map used for remapping type parameters on a Java stack/substitutors\n      */\n-    @OptIn(SymbolInternals::class)\n     private fun FirBasedSymbol<*>.extractTypeParametersMapping(\n         newContainingDeclarationSymbol: FirBasedSymbol<*>,\n         typeResolver: PluginTypeResolver?,\n@@ -1333,7 +1410,8 @@\n         }\n         return buildMap {\n             typeParameters.forEachIndexed { index, typeParameter ->\n+                @OptIn(SymbolInternals::class)\n                 this[typeParameter] = runIf(existingDeclaration) {\n                     newContainingDeclarationSymbol.typeParameterSymbols?.getOrNull(index)?.fir\n                 } ?: buildTypeParameterCopy(typeParameter.fir) {\n                     symbol = FirTypeParameterSymbol()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9905#discussion_r4640340917"
+    },
+    "label": "POSITIVE",
+    "description": "Opts entire type-parameter mapping extraction into SymbolInternals for raw FIR accesses that occur only while building map entries.",
+    "provenance": {
+        "workItemId": "pr-9905-4b0369824f9f79e7",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-5a348b7060",
+    "idempotencyKey": "pr-9905-4b0369824f9f79e7|15|NEGATIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt|74fdd1dc9052608b077eafa63fc613a0f1048b7f|1148:1148",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt",
+        "revision": "74fdd1dc9052608b077eafa63fc613a0f1048b7f",
+        "expectedRanges": [
+            {
+                "start": 1148,
+                "end": 1148
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9905,
+        "title": "Lombok: fixes around Builder & Singular in frontend (KT-91706, KT-91440, KT-89048)",
+        "discussionMessages": [
+            "Worth moving opt-in directly to places where it's needed.",
+            "This comment applies to all such opt-ins in this and other files."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n@@ -1107,7 +1129,8 @@\n             )\n         }\n \n-        addIfNonClashing(item.name.toClearMethodName(), existingFunctionNames) {\n+        val clearMethodName = item.name.toClearMethodName()\n+        addFunctionIfNotClashingWithSources(clearMethodName, existingFunctionNames, allowGeneratedClash = false) {\n             createJavaOrKotlinMemberFunction(\n                 owner = builderSymbol,\n                 name = it,\n@@ -1121,11 +1144,28 @@\n         }\n     }\n \n-    @OptIn(SymbolInternals::class)\n-    protected fun FirCallableSymbol<*>.resolvedOrJavaTypeRef(): FirTypeRef =\n-        if (hasJavaOrigin) fir.returnTypeRef else resolvedReturnTypeRef\n+    protected fun FirCallableSymbol<*>.implicitResolvedOrJavaTypeRef(): FirTypeRef =\n+        when (val returnTypeRef = @OptIn(SymbolInternals::class) fir.returnTypeRef) {\n+            is FirImplicitTypeRef -> returnTypeRef\n+            else -> if (hasJavaOrigin) returnTypeRef else resolvedReturnTypeRef\n+        }\n \n     /**\n-     * Lombok doesn't add a generated function/field if a class already has a declaration with the same name.\n+     * Add new Lombok-generated function, if it doesn't clash with existing source functions by name,\n+     * or with existing Lombok-generated functions by parameter list.\n+     *\n+     * Lombok doesn't add a generated function if a class already has a declaration with the same name,\n+     * [existingSourceNames] is used to check this.\n      * The number and types of parameters don't matter, see https://projectlombok.org/features/Builder#overview\n-     * \"Each listed generated element will be silently skipped if that element already exists (disregarding parameter counts and looking only at names)\"\n+     * \"Each listed generated element will be silently skipped if that element already exists\n+     * (disregarding parameter counts and looking only at names)\"\n+     *\n+     * However, Lombok is allowed to add more than one generated functions with the same names\n+     * if their signatures differ, e.g. different setters in singular case (see KT-91440).\n+     * In case signatures clash, we either generate both to report conflict later (e.g. setters),\n+     * or generate only first function ignoring all next (e.g. builder), depending on [allowGeneratedClash] flag.\n+     */\n+    @JvmName(\"addIfNonClashingList\")\n+    protected inline fun MutableMap<Name, MutableList<FirNamedFunctionSymbol>>.addFunctionIfNotClashingWithSources(\n+        name: Name,\n+        existingSourceNames: Set<Name>,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9905#discussion_r4640340917"
+    },
+    "label": "NEGATIVE",
+    "description": "Limits the SymbolInternals opt-in to the raw return type reference read inside the callable type-reference helper.",
+    "provenance": {
+        "workItemId": "pr-9905-4b0369824f9f79e7",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

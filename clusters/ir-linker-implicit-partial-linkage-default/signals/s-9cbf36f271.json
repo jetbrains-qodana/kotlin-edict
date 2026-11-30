@@ -1,0 +1,31 @@
+{
+    "id": "s-9cbf36f271",
+    "idempotencyKey": "pr-9946-8c1df3ea0ad0f21c|2|NEGATIVE|kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolIrLinker.kt|e0e8a1f23c19e07c6b6bcbf164996ba531301ae9|55:55",
+    "fileRevision": {
+        "path": "kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolIrLinker.kt",
+        "revision": "e0e8a1f23c19e07c6b6bcbf164996ba531301ae9",
+        "expectedRanges": [
+            {
+                "start": 55,
+                "end": 55
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9946,
+        "title": "[IR Linker] Make the linker independent of whether PL is enabled",
+        "discussionMessages": [
+            "Minor. I would propose to do it the other way. Make `partialLinkageSupport` in linker to be abstract and force its declaration in klib tool. This way it is clear that value `partialLinkageSupport` holds (considering that js and native implementations define their own).",
+            "Fixed"
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolIrLinker.kt\n+++ b/kotlin-native/klib/src/org/jetbrains/kotlin/cli/klib/KlibToolIrLinker.kt\n@@ -52,6 +52,8 @@\n         errorCallback = output::logError,\n         friendModules = emptyMap(), // We cannot obtain the information about friend modules from Klib alone.\n ) {\n+    override val partialLinkageSupport: PartialLinkageSupportForLinker get() = PartialLinkageSupportForLinker.DISABLED\n+\n     override val irMangler: KotlinMangler.IrMangler = KonanManglerIr\n \n     override val fakeOverrideBuilder = IrLinkerFakeOverrideProvider(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9946#discussion_r4616223821"
+    },
+    "label": "NEGATIVE",
+    "description": "The klib tool linker explicitly declares that partial linkage is disabled rather than inheriting the policy from the base linker.",
+    "provenance": {
+        "workItemId": "pr-9946-8c1df3ea0ad0f21c",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-9194702fb1",
+    "idempotencyKey": "pr-9481-7436baa0478a145b|1|NEGATIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/FirSupertypesResolution.kt|8f49ad6141a8c4a691848f749a8428a534972b02|290:290",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/FirSupertypesResolution.kt",
+        "revision": "8f49ad6141a8c4a691848f749a8428a534972b02",
+        "expectedRanges": [
+            {
+                "start": 290,
+                "end": 290
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "This part is problematic – it unwraps type aliases. `componentType.abbreviatedTypeOrSelf` should be used instead. Otherwise, `A = E1 | B` effectively transforms into `A = E1 | A`, so the loop doesn't have `B` in the loop chain (that why the reversed is different in the Analysis API)\n```kotlin\ntypealias B = A\ntypealias A = E1 | B\n```",
+            "In the compiler it works just by luck: `newClassifiersForBreakingLoops` effectively puts the type alias before the union type",
+            "Fixed, thanks"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/FirSupertypesResolution.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/FirSupertypesResolution.kt\n@@ -375,7 +287,7 @@\n \n         supertypeComputationSession.startComputingSupertypes(classLikeDeclaration)\n \n-        val resolvedTypesRefs = useSpecificTypeResolverOn(classLikeDeclaration, resolveSuperTypeRefs)\n+        val resolvedTypesRefs = useSpecificTypeResolverOn(classLikeDeclaration, expandUnionComponents = false, resolveSuperTypeRefs)\n \n         supertypeComputationSession.storeSupertypes(classLikeDeclaration, resolvedTypesRefs)\n         return resolvedTypesRefs\n@@ -392,7 +305,6 @@\n             session,\n             supertypeSupplier = supertypeComputationSession.supertypesSupplier,\n-            // They will be unwrapped later during this phase.\n-            expandTypeAliases = false,\n+            expandTypeAliases = expandUnionComponents,\n         )\n \n         val newUseSiteFile =\n@@ -821,11 +869,12 @@\n \n                 // A type alias may expand to a union type, and each of its components is a separate edge\n                 supertypeRef.coneType.forEachUnionComponentOrSelf { supertypeComponent ->\n-                    val componentType = supertypeComponent.lowerBoundIfFlexible() as? ConeClassLikeType ?: return@forEachUnionComponentOrSelf\n+                    val componentType =\n+                        supertypeComponent.lowerBoundIfFlexible() as? ConeClassLikeType ?: return@forEachUnionComponentOrSelf\n                     // rhs value is required only for the Analysis API, as in the CLI mode there are no invisible dependencies\n                     val supertypeFir = componentType.lookupTag.toSymbol(session)?.fir\n                         ?: componentType.lookupTag.toSymbol(classLikeDeclaration.moduleData.session)?.fir\n                     checkIsInLoop(supertypeFir, isSubtypingInvolved, wereTypeArgumentsInvolved)\n                 }\n \n                 // This is an optimization that prevents collecting\n@@ -873,6 +922,9 @@\n                         if (originalTypeRef !is FirResolvedTypeRef) {\n                             superTypeNeedsUpdate = true\n-                            supertypeResolver.useSpecificTypeResolverOn(classLikeDeclaration) { transformer, configuration ->\n+                            supertypeResolver.useSpecificTypeResolverOn(\n+                                classLikeDeclaration,\n+                                expandUnionComponents = true\n+                            ) { transformer, configuration ->\n                                 // Unresolve nested type refs because arguments in `List<String | TA>` are resolved by FirSpecificTypeResolverTransformer.\n                                 val unresolvedTypeRef = FirUnresolveTypeRefsTransformer.transformTypeRef(originalTypeRef, null)\n                                 transformer.transformTypeRef(unresolvedTypeRef, configuration)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4553119423"
+    },
+    "label": "NEGATIVE",
+    "description": "Supertype resolution keeps union-component aliases intact for cycle detection and enables expansion only when re-resolving a non-cyclic union.",
+    "provenance": {
+        "workItemId": "pr-9481-7436baa0478a145b",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

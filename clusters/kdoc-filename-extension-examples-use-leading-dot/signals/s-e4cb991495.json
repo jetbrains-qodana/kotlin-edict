@@ -1,0 +1,31 @@
+{
+    "id": "s-e4cb991495",
+    "idempotencyKey": "pr-9365-a76d0ba13be8e5ea|0|POSITIVE|compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/java/structure/impl/classFiles/BinaryClassFileIndex.kt|afdfc994eb4fc43f564fce29f2313098c5bb9f8b|49:49",
+    "fileRevision": {
+        "path": "compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/java/structure/impl/classFiles/BinaryClassFileIndex.kt",
+        "revision": "afdfc994eb4fc43f564fce29f2313098c5bb9f8b",
+        "expectedRanges": [
+            {
+                "start": 49,
+                "end": 49
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9365,
+        "title": "KT-90201, KT-90203: abstracting away the uses of VirtualFiles in the binary class reading code",
+        "discussionMessages": [
+            "Minor: `.class`, `.sig` reads better as extensions.",
+            "fixed"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/java/structure/impl/classFiles/BinaryClassFileIndex.kt\n+++ b/compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/java/structure/impl/classFiles/BinaryClassFileIndex.kt\n@@ -46,7 +46,7 @@\n interface BinaryClassFileHandle {\n     val nameWithoutExtension: String\n \n-    /** `class`, `sig`, ... */\n+    /** `.class`, `.sig`, ... */\n     val extension: String\n \n     /** The classpath root this file was found in, as the index assigned it: not inferred from the file's path. */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9365#discussion_r4560916540"
+    },
+    "label": "POSITIVE",
+    "description": "The extension property's KDoc lists bare tokens that do not visually read as filename suffixes.",
+    "provenance": {
+        "workItemId": "pr-9365-a76d0ba13be8e5ea",
+        "analysisBatchId": "c4235d7cad363b47fd06f5a4"
+    }
+}

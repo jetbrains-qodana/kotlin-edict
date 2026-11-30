@@ -1,0 +1,31 @@
+{
+    "id": "s-422dffad71",
+    "idempotencyKey": "pr-9870-2087aeb08829f583|0|POSITIVE|compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/types/IrType.kt|04e4e6e79d831eb2eaf7f50e7fa3923362c8b088|88:88",
+    "fileRevision": {
+        "path": "compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/types/IrType.kt",
+        "revision": "04e4e6e79d831eb2eaf7f50e7fa3923362c8b088",
+        "expectedRanges": [
+            {
+                "start": 88,
+                "end": 88
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9870,
+        "title": "[IR] add rich error data to IrSimpleType",
+        "discussionMessages": [
+            "There are three subclasses of `sealed class IrType`.\n1. `IrSimpleType`\n2. `IrErrorType`\n3. `IrDynamicType`\n\nI am against having `IrErrorType` as one of the components of the union type. If that happens in Fir2Ir, better would be to emit `IrErrorType` for the whole union type.\n\nAlso, I am not sure that JS dynamic types can co-exist with union types. But that can be checked with the LE.\n\nIn the end, I hope, we can make `errorUnionElements` to keep a list of `IrSimpleType` to make it much more simplier. WDYT?",
+            "Seems that `dynamic` should not be allowed (KT-91759), and \"propagating\" error type makes sense to me. So keeping a list of `IrSimpleType` is very reasonable :)"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/types/IrType.kt\n+++ b/compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/types/IrType.kt\n@@ -85,7 +85,7 @@\n      * If this type represents an error union, this list must contain the primary type followed by the error variants.\n      * If this type is not an error union, this is an empty list.\n      */\n-    open val errorUnionElements: List<IrType> get() = emptyList()\n+    open val errorUnionElements: List<IrSimpleType> get() = emptyList()\n \n     override val variance: Variance\n         get() = Variance.INVARIANT\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9870#discussion_r4600162356"
+    },
+    "label": "POSITIVE",
+    "description": "The IR error-union element list accepts every IrType subtype, including error and dynamic types, even though union elements must be simple types.",
+    "provenance": {
+        "workItemId": "pr-9870-2087aeb08829f583",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

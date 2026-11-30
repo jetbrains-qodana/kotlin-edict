@@ -1,0 +1,11 @@
+{
+    "id": "abstract-api-with-nested-option-enum",
+    "fileName": "LabelFormatter.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 1,
+            "end": 1
+        }
+    ]
+}

@@ -26,5 +26,6 @@
     "provenance": {
         "workItemId": "pr-9388-31ce0eb5499a3bb3",
         "analysisBatchId": "2db796d7b75cc56f0edca959"
-    }
+    },
+    "syntheticExampleId": "todo-with-kt-91604-plugin-resolver-abstraction"
 }

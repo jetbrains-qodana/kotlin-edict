@@ -1,0 +1,31 @@
+{
+    "id": "s-83af709287",
+    "idempotencyKey": "pr-9481-282cbadd377540bc|0|POSITIVE|compiler/testData/diagnostics/tests/richErrors/diagnostics/typealiasToUnionLocal.kt|2b93fed7ce1bf9808637129d0fcae8366922d521|9:10",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/richErrors/diagnostics/typealiasToUnionLocal.kt",
+        "revision": "2b93fed7ce1bf9808637129d0fcae8366922d521",
+        "expectedRanges": [
+            {
+                "start": 9,
+                "end": 10
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "Test data on local type aliases are not very useful because they will be removed soon: https://youtrack.jetbrains.com/issue/KT-89120/Remove-local-type-aliases-\n\nI suggest removing such test data (compiler and analysis).",
+            "Sure 👍 "
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/tests/richErrors/diagnostics/typealiasToUnionLocal.kt\n+++ /dev/null\n@@ -1,19 +0,0 @@\n-// RUN_PIPELINE_TILL: FRONTEND\n-// LANGUAGE: +LocalTypeAliases\n-error class E1\n-error class E2\n-\n-fun test() {\n-    // The non-local type aliases are already resolved when the local type aliases are resolved,\n-    // even though they are declared later.\n-    typealias Loc = TA | E2\n-    typealias Loc2 = <!NON_ERROR_COMPONENT_WRONG_POSITION_IN_UNION_TYPE!>E1 | TS<!>\n-\n-    val a: Loc = E1()\n-    val a1: E1 | E2 = a\n-}\n-\n-typealias TA = E1\n-typealias TS = String\n-\n-/* GENERATED_FIR_TAGS: classDeclaration, functionDeclaration, localProperty, propertyDeclaration, typeAliasDeclaration */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4536980113"
+    },
+    "label": "POSITIVE",
+    "description": "The union-type diagnostic test adds cases for local type aliases through a language feature already slated for removal.",
+    "provenance": {
+        "workItemId": "pr-9481-282cbadd377540bc",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

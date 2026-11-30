@@ -1,0 +1,33 @@
+{
+    "id": "s-49a974d4ad",
+    "idempotencyKey": "pr-9896-4ec3c4300a0f6646|0|POSITIVE|compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/native/checkers/FirNativeObjCStringAsVariadicChecker.kt|070b41f61e1f34bd4bb20571fd7ed4dc2acf07fc|58:58",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/native/checkers/FirNativeObjCStringAsVariadicChecker.kt",
+        "revision": "070b41f61e1f34bd4bb20571fd7ed4dc2acf07fc",
+        "expectedRanges": [
+            {
+                "start": 58,
+                "end": 58
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9896,
+        "title": "[FIR] Warn about Kotlin strings passed to C varargs",
+        "discussionMessages": [
+            "Let's replace `type.isString` with `element.resolvedType.isString`?\n\nMotivation: otherwise we introduce an error to code that had no warnings before. I guess:\n```kotlin\ntypealias MyString = String\nval myString: MyString = \"abc\"\nobjcObject.objcMethod(myString)\n```",
+            "`resolvedType.isString` is also `true` for aliases, so I used `abbreviatedTypeOrSelf.isString` to keep them as warnings",
+            "Ah, I didn't notice that. Does that mean that the code I posted above did cause a compiler error?\n```kotlin\ntypealias MyString = String\nval myString: MyString = \"abc\"\nobjcObject.objcMethod(myString)\n```\n\nIn that case, making them warnings is not necessary. Sorry for the confusion.",
+            "Yes, the original checker already reported an error"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/native/checkers/FirNativeObjCStringAsVariadicChecker.kt\n+++ b/compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/native/checkers/FirNativeObjCStringAsVariadicChecker.kt\n@@ -34,11 +34,11 @@\n         val isObjC = symbol.isObjCMethod(context.session)\n         if (!isObjC && !symbol.isCFunctionOrGlobalAccessor(context.session)) return\n \n-        checkVarargArguments(expression, isObjC)\n+        checkVarargArguments(expression, reportStringAsError = isObjC)\n     }\n \n     context(context: CheckerContext, reporter: DiagnosticReporter)\n-    private fun checkVarargArguments(expression: FirFunctionCall, isObjC: Boolean) {\n+    private fun checkVarargArguments(expression: FirFunctionCall, reportStringAsError: Boolean) {\n         val argumentMapping = expression.resolvedArgumentMapping ?: return\n         for ([argument, parameter] in argumentMapping) {\n             if (!parameter.isVararg || argument !is FirVarargArgumentsExpression) continue\n@@ -47,7 +47,7 @@\n                 if (element is FirSpreadArgumentExpression) {\n                     val spreadExpression = element.expression\n                     if (spreadExpression is FirFunctionCall && spreadExpression.isArrayOfCall()) {\n-                        checkVarargArguments(spreadExpression, isObjC)\n+                        checkVarargArguments(spreadExpression, reportStringAsError = false)\n                     }\n                     continue\n                 }\n@@ -55,10 +55,10 @@\n                 val type = element.resolvedType.fullyExpandedType()\n                 if (!type.isString && !type.isNullableString) continue\n \n-                val diagnostic = if (isObjC && type.isString) {\n+                val diagnostic = if (reportStringAsError && element.resolvedType.isString) {\n                     FirNativeErrors.STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS\n                 } else {\n-                    FirNativeErrors.STRING_AS_VARIADIC_ARGUMENT\n+                    FirNativeErrors.STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT\n                 }\n                 reporter.reportOn(element.source, diagnostic, context)\n             }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9896#discussion_r4627382310"
+    },
+    "label": "POSITIVE",
+    "description": "The Objective-C vararg error branch tests the fully expanded type rather than testing String on the argument's resolved type directly.",
+    "provenance": {
+        "workItemId": "pr-9896-4ec3c4300a0f6646",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "class-id-after-general-alias-expansion",
+    "fileName": "ClassIdAfterGeneralAliasExpansion.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 12,
+            "end": 12
+        }
+    ]
+}

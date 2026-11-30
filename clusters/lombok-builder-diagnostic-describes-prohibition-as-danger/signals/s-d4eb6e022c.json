@@ -1,0 +1,32 @@
+{
+    "id": "s-d4eb6e022c",
+    "idempotencyKey": "pr-9905-be40a798c204bb04|0|POSITIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/LombokDiagnostics.kt|302492bb73d8e9408b1bb0436e2fe309f8613429|337:337",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/LombokDiagnostics.kt",
+        "revision": "302492bb73d8e9408b1bb0436e2fe309f8613429",
+        "expectedRanges": [
+            {
+                "start": 337,
+                "end": 337
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9905,
+        "title": "Lombok: fixes around Builder & Singular in frontend (KT-91706, KT-91440, KT-89048)",
+        "discussionMessages": [
+            "/final",
+            "I would say it's not dangerous, but prohibited.",
+            "Ok, will change."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/LombokDiagnostics.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/LombokDiagnostics.kt\n@@ -334,7 +334,7 @@\n         )\n         map.put(\n             BUILDER_REQUIRES_EXPLICIT_RETURN_TYPE,\n-            \"It's dangerous to use '@Builder' on functions without explicitly given return type. \" +\n+            \"It's prohibited to use '@Builder' on functions without explicitly given return type. \" +\n                     \"Specify the return type explicitly.\"\n         )\n         map.put(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9905#discussion_r4642296612"
+    },
+    "label": "POSITIVE",
+    "description": "The explicit-return-type diagnostic describes using @Builder on a function with an inferred return type as dangerous rather than prohibited.",
+    "provenance": {
+        "workItemId": "pr-9905-be40a798c204bb04",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

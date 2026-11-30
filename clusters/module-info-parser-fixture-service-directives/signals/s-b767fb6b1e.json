@@ -1,0 +1,32 @@
+{
+    "id": "s-b767fb6b1e",
+    "idempotencyKey": "pr-9365-e22434ff44408a8e|0|NEGATIVE|compiler/tests-integration/testData/javaModules/sourceModuleInfoClauses/main/module-info.java|c3de32e3b0e4350498e45e5e36d7f7646dd60a12|9:9",
+    "fileRevision": {
+        "path": "compiler/tests-integration/testData/javaModules/sourceModuleInfoClauses/main/module-info.java",
+        "revision": "c3de32e3b0e4350498e45e5e36d7f7646dd60a12",
+        "expectedRanges": [
+            {
+                "start": 9,
+                "end": 9
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9365,
+        "title": "KT-90201, KT-90203: abstracting away the uses of VirtualFiles in the binary class reading code",
+        "discussionMessages": [
+            "/final",
+            "Maybe also add `provides` and `uses` directives? They aren't used of course, but just to check that parser handles them fine.",
+            "Added in the fixup."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/tests-integration/testData/javaModules/sourceModuleInfoClauses/main/module-info.java\n+++ b/compiler/tests-integration/testData/javaModules/sourceModuleInfoClauses/main/module-info.java\n@@ -5,4 +5,7 @@\n     requires kotlin.stdlib;\n \n     exports main.api to some.other.module, /* a comment */ another.module;\n+\n+    uses main.api.Service;\n+    provides main.api.Service with main.impl.ServiceImpl;\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9365#discussion_r4640899348"
+    },
+    "label": "NEGATIVE",
+    "description": "The module-info parser fixture includes a uses directive to exercise parsing a service-consumer declaration.",
+    "provenance": {
+        "workItemId": "pr-9365-e22434ff44408a8e",
+        "analysisBatchId": "c4235d7cad363b47fd06f5a4"
+    }
+}

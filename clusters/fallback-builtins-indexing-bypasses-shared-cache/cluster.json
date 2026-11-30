@@ -1,0 +1,5 @@
+{
+    "id": "fallback-builtins-indexing-bypasses-shared-cache",
+    "language": "Kotlin",
+    "status": "Pending"
+}

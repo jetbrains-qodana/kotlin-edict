@@ -1,0 +1,12 @@
+{
+    "id": "cloneable-supertype-generic-class-id",
+    "fileName": "FirValueClassDeclarationChecker.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 24,
+            "end": 24
+        }
+    ],
+    "contextPath": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt"
+}

@@ -1,0 +1,7 @@
+{
+    "id": "custom-expansion-supplier-safe-cast",
+    "fileName": "CustomExpansionSupplierSafeCast.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/LookupTagUtils.kt"
+}

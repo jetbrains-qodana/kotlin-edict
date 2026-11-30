@@ -1,0 +1,32 @@
+{
+    "id": "s-5d2a5dfbbc",
+    "idempotencyKey": "pr-9863-434a04c7c6f8eee9|0|POSITIVE|analysis/analysis-test-framework/testFixtures/org/jetbrains/kotlin/analysis/test/framework/services/KotlinCoreApplicationEnvironmentForAnalysisApiTests.kt|42628bc1c4ea61acc551cebb29e182a6ed00d91b|18:18",
+    "fileRevision": {
+        "path": "analysis/analysis-test-framework/testFixtures/org/jetbrains/kotlin/analysis/test/framework/services/KotlinCoreApplicationEnvironmentForAnalysisApiTests.kt",
+        "revision": "42628bc1c4ea61acc551cebb29e182a6ed00d91b",
+        "expectedRanges": [
+            {
+                "start": 18,
+                "end": 18
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9863,
+        "title": "KT-90205: Refactor KotlinCoreEnvironment by removing unused code and redundant extensions",
+        "discussionMessages": [
+            "Very nice changes overall. I have two small comments, see below.\n\nPlease also wait for @BlaBlaHuman's review.",
+            "Shouldn't this be `true`?",
+            "Yep, fixed."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-test-framework/testFixtures/org/jetbrains/kotlin/analysis/test/framework/services/KotlinCoreApplicationEnvironmentForAnalysisApiTests.kt\n+++ /dev/null\n@@ -1,73 +0,0 @@\n-/*\n- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.\n- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n- */\n-\n-@file:Suppress(\"UnstableApiUsage\")\n-\n-package org.jetbrains.kotlin.analysis.test.framework.services\n-\n-import com.intellij.mock.MockApplication\n-import com.intellij.openapi.Disposable\n-import com.intellij.openapi.util.Computable\n-import com.intellij.openapi.util.ThrowableComputable\n-import org.jetbrains.kotlin.cli.jvm.compiler.KotlinCoreApplicationEnvironment\n-\n-internal class KotlinCoreApplicationEnvironmentForAnalysisApiTests(parentDisposable: Disposable) : KotlinCoreApplicationEnvironment(\n-    parentDisposable,\n-    unitTestMode = false\n-) {\n-    override fun createApplication(parentDisposable: Disposable): MockApplication {\n-        return KotlinCoreUnitTestApplication(parentDisposable)\n-    }\n-}\n-\n-/**\n- * A [MockApplication] which allows write actions only in [runWriteAction] blocks.\n- *\n- * The Analysis API is usually not allowed to be used from a write action. To properly support Analysis API tests, the application should\n- * not return `true` for [isWriteAccessAllowed] indiscriminately like [MockApplication]. On the other hand, we have some tests which require\n- * write access, but don't access the Analysis API. Hence, we remember which threads have started a write action with [runWriteAction].\n- */\n-private class KotlinCoreUnitTestApplication(parentDisposable: Disposable) : MockApplication(parentDisposable) {\n-    override fun isUnitTestMode(): Boolean = true\n-\n-    override fun isWriteAccessAllowed(): Boolean = PlatformWriteAccessSupport.isWriteAccessAllowed()\n-\n-    override fun runWriteAction(action: Runnable) {\n-        withWriteAccessAllowedInThread {\n-            action.run()\n-        }\n-    }\n-\n-    override fun <T> runWriteAction(computation: Computable<T?>): T? =\n-        withWriteAccessAllowedInThread { computation.compute() }\n-\n-    override fun <T, E : Throwable?> runWriteAction(computation: ThrowableComputable<T?, E?>): T? =\n-        withWriteAccessAllowedInThread { computation.compute() }\n-\n-    private inline fun <A> withWriteAccessAllowedInThread(action: () -> A): A = PlatformWriteAccessSupport.withWriteAccessAllowedInThread(action)\n-}\n-\n-/**\n- * This object is required because write access may be requested during the entire tree disposal.\n- * Thus, if at that moment the application was already disposed, the information about requested write access may be lost.\n- */\n-private object PlatformWriteAccessSupport {\n-    /**\n-     * We need to remember whether write access is allowed per thread because the application can be shared between multiple concurrent test\n-     * runs.\n-     */\n-    private val isWriteAccessAllowedInThread: ThreadLocal<Boolean> = ThreadLocal.withInitial { false }\n-\n-    fun isWriteAccessAllowed(): Boolean = isWriteAccessAllowedInThread.get()\n-\n-    inline fun <A> withWriteAccessAllowedInThread(action: () -> A): A {\n-        isWriteAccessAllowedInThread.set(true)\n-        try {\n-            return action()\n-        } finally {\n-            isWriteAccessAllowedInThread.set(false)\n-        }\n-    }\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9863#discussion_r4600877300"
+    },
+    "label": "POSITIVE",
+    "description": "The Analysis API test environment passes false for unit test mode when constructing its core application environment.",
+    "provenance": {
+        "workItemId": "pr-9863-434a04c7c6f8eee9",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

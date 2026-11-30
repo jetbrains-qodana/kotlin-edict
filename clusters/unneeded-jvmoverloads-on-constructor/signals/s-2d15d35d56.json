@@ -1,0 +1,31 @@
+{
+    "id": "s-2d15d35d56",
+    "idempotencyKey": "pr-9365-cfc8519fc557f6e6|0|POSITIVE|compiler/fir/fir-jvm/src/org/jetbrains/kotlin/fir/java/VirtualFileBasedSourceElement.kt|ba59aa5db1a2fb750f0ab7c20f9e7e2e4adbe2cc|17:17",
+    "fileRevision": {
+        "path": "compiler/fir/fir-jvm/src/org/jetbrains/kotlin/fir/java/VirtualFileBasedSourceElement.kt",
+        "revision": "ba59aa5db1a2fb750f0ab7c20f9e7e2e4adbe2cc",
+        "expectedRanges": [
+            {
+                "start": 17,
+                "end": 17
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9365,
+        "title": "KT-90201, KT-90203: abstracting away the uses of VirtualFiles in the binary class reading code",
+        "discussionMessages": [
+            "Why `@JvmOverloads`?",
+            "A leftover. Removed."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/fir-jvm/src/org/jetbrains/kotlin/fir/java/VirtualFileBasedSourceElement.kt\n+++ b/compiler/fir/fir-jvm/src/org/jetbrains/kotlin/fir/java/VirtualFileBasedSourceElement.kt\n@@ -8,15 +8,7 @@\n import com.intellij.openapi.vfs.VirtualFile\n import org.jetbrains.kotlin.descriptors.SourceElement\n import org.jetbrains.kotlin.descriptors.SourceFile\n-import org.jetbrains.kotlin.load.java.structure.impl.classFiles.BinaryClassFileHandle\n \n-/**\n- * The source element of a Java class read from [virtualFile]. For a class read from a binary class file, [classFile] is the\n- * handle it was read from, which also knows the classpath root the file was found in.\n- */\n-class VirtualFileBasedSourceElement @JvmOverloads constructor(\n-    val virtualFile: VirtualFile,\n-    val classFile: BinaryClassFileHandle? = null,\n-) : SourceElement {\n+class VirtualFileBasedSourceElement(val virtualFile: VirtualFile) : SourceElement {\n     override fun getContainingFile(): SourceFile = SourceFile.NO_SOURCE_FILE\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9365#discussion_r4561082892"
+    },
+    "label": "POSITIVE",
+    "description": "VirtualFileBasedSourceElement retains an unneeded @JvmOverloads constructor annotation that generates a Java overload for the defaulted argument.",
+    "provenance": {
+        "workItemId": "pr-9365-cfc8519fc557f6e6",
+        "analysisBatchId": "c4235d7cad363b47fd06f5a4"
+    }
+}

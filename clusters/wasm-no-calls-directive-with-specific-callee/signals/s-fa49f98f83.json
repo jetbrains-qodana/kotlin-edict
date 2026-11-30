@@ -1,0 +1,32 @@
+{
+    "id": "s-fa49f98f83",
+    "idempotencyKey": "pr-9713-a9e8a7b782c14da3|1|NEGATIVE|compiler/testData/codegen/wasmIrChecks/wasmIrDefaultsAndEqualityPrimitiveBoxing.kt|09b7afd5cd87011ea81ab865b8d36ddadc53e7d8|5:7",
+    "fileRevision": {
+        "path": "compiler/testData/codegen/wasmIrChecks/wasmIrDefaultsAndEqualityPrimitiveBoxing.kt",
+        "revision": "09b7afd5cd87011ea81ab865b8d36ddadc53e7d8",
+        "expectedRanges": [
+            {
+                "start": 5,
+                "end": 7
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9713,
+        "title": "Implement some boxing-avoidance optimisations",
+        "discussionMessages": [
+            "Shouldn't it be `WASM_CHECK_NOT_CALLED_IN_FUNCTION` instead?",
+            "I just tested it with`InlineClass1$<<init>-impl` call, and it seems `FUNCTION_CONTAINS_NO_CALLS` does not work, but `WASM_CHECK_NOT_CALLED_IN_FUNCTION` does\n\n```\n    (func $check1___fun_4016 (type $____type_1340)\n        (param $0_value1 i32) (result i32)\n        (local $1_value2 i32)\n        i32.const 42\n        call $InlineClass1$<<init>-impl>___fun_3984\n        local.set $1_value2\n        local.get $0_value1  ;; type: <root>.InlineClass1\n        local.get $1_value2  ;; type: <root>.InlineClass1\n        i32.eq\n        return)\n```",
+            "I could also recommend creating tests with integers/doubles; wouldn't be superfluous"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/codegen/wasmIrChecks/wasmIrDefaultsAndEqualityPrimitiveBoxing.kt\n+++ b/compiler/testData/codegen/wasmIrChecks/wasmIrDefaultsAndEqualityPrimitiveBoxing.kt\n@@ -2,7 +2,29 @@\n \n // Please verify that test has at least one verification of Int boxing, owtherwise we cannot ensure that boxing check is still works\n \n-// FUNCTION_CONTAINS_NO_CALLS: shouldBeCalled=getOrBoxInt inFunction=check1\n-// FUNCTION_CONTAINS_NO_CALLS: shouldBeCalled=getOrBoxInt inFunction=check2\n-// FUNCTION_CONTAINS_NO_CALLS: shouldBeCalled=getOrBoxInt inFunction=check3\n-// WASM_CHECK_CALLED_IN_FUNCTION: shouldBeCalled=getOrBoxInt inFunction=check4 count=1\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=getOrBoxInt inFunction=check1\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=getOrBoxInt inFunction=check2\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=getOrBoxInt inFunction=check3\n+// WASM_CHECK_CALLED_IN_FUNCTION: shouldBeCalled=getOrBoxInt inFunction=check4\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=InlineClass1.equals inFunction=check1\n+// WASM_CHECK_INSTRUCTION_NOT_IN_FUNCTION: instruction=struct.new inFunction=check1$default\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=InlineClass2.equals inFunction=check2\n+// WASM_CHECK_INSTRUCTION_NOT_IN_FUNCTION: instruction=struct.new inFunction=check2$default\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=InlineClass3.equals inFunction=check3\n+// WASM_CHECK_INSTRUCTION_NOT_IN_FUNCTION: instruction=struct.new inFunction=check3$default\n+\n+// Primitive parameters with defaults stay unboxed, both in the stub and at a call site that passes some of them.\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=getOrBoxInt inFunction=primitives$default\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=getOrBoxLong inFunction=primitives$default\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=getOrBoxChar inFunction=primitives$default\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=getOrBoxBoolean inFunction=primitives$default\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=getOrBoxByte inFunction=primitives$default\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=getOrBoxShort inFunction=primitives$default\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=getOrBoxInt inFunction=callPrimitivesPartially\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=getOrBoxLong inFunction=callPrimitivesPartially\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=getOrBoxChar inFunction=callPrimitivesPartially\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=getOrBoxBoolean inFunction=callPrimitivesPartially\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=getOrBoxByte inFunction=callPrimitivesPartially\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=getOrBoxShort inFunction=callPrimitivesPartially\n+// Float and Double are not cached, so their boxes are a plain `struct.new`.\n+// WASM_CHECK_INSTRUCTION_NOT_IN_FUNCTION: instruction=struct.new inFunction=floatingPoint$default\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9713#discussion_r4640403686"
+    },
+    "label": "NEGATIVE",
+    "description": "The Wasm test uses a callee-specific Wasm directive to assert that the equality functions do not call getOrBoxInt, without forbidding unrelated calls.",
+    "provenance": {
+        "workItemId": "pr-9713-a9e8a7b782c14da3",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

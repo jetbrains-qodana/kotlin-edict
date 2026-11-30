@@ -1,0 +1,35 @@
+{
+    "id": "s-6608aad5ed",
+    "idempotencyKey": "pr-9481-ca8d6217d13e52a8|0|POSITIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/FirUpperBoundViolatedHelpers.kt|a601992516348d87ac5c1ed2caad309b90907023|43:44,237:240",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/FirUpperBoundViolatedHelpers.kt",
+        "revision": "a601992516348d87ac5c1ed2caad309b90907023",
+        "expectedRanges": [
+            {
+                "start": 43,
+                "end": 44
+            },
+            {
+                "start": 237,
+                "end": 240
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "Why wouldn't we just apply `abbreviatedType` to coneType unconditionally, once `checkUpperBoundViolated` expects notExpandedType anyway?",
+            "Yes, this was unnecessarily complicated. I inlined this method into its only callsite and simplified the similar code further down."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/FirUpperBoundViolatedHelpers.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/FirUpperBoundViolatedHelpers.kt\n@@ -29,25 +29,10 @@\n import org.jetbrains.kotlin.utils.addToStdlib.shouldNotBeCalled\n import kotlin.reflect.KClass\n \n-/**\n- * Recursively analyzes type parameters and reports the diagnostic on the given source calculated using typeRef\n- */\n-context(context: CheckerContext, reporter: DiagnosticReporter)\n-fun checkUpperBoundViolated(\n-    typeRef: FirTypeRef?,\n-    isIgnoreTypeParameters: Boolean = false,\n-    isInsideTypeOperatorOrParameterBounds: Boolean = false,\n-) {\n-    val coneType = typeRef?.coneType?.lowerBoundIfFlexible() ?: return\n-    // For a type alias expanding to a union type, the bounds in the expansion are checked through the abbreviation\n-    val type = coneType as? ConeClassLikeType ?: (coneType as? ConeUnionType)?.abbreviatedType as? ConeClassLikeType ?: return\n-    checkUpperBoundViolated(typeRef, type, isIgnoreTypeParameters, typeRef.source, isInsideTypeOperatorOrParameterBounds)\n-}\n-\n context(context: CheckerContext, reporter: DiagnosticReporter)\n internal fun checkUpperBoundViolated(\n     typeRef: FirTypeRef?,\n-    notExpandedType: ConeClassLikeType,\n+    notExpandedType: ConeRigidType,\n     isIgnoreTypeParameters: Boolean = false,\n     fallbackSource: KtSourceElement?,\n     isInsideTypeOperatorOrParameterBounds: Boolean = false,\n@@ -55,7 +40,8 @@\n ) {\n     // If we have FirTypeRef information, add KtSourceElement information to each argument of the type and fully expand.\n     val expandedType = if (typeRef != null) {\n+        // If the type is an unabbreviated union type, we'll check it through FirUpperBoundViolatedTypeChecker.\n         (notExpandedType.abbreviatedTypeOrSelf as? ConeClassLikeType)?.fullyExpandedTypeWithSource(typeRef, context.session) ?: return\n     } else {\n         notExpandedType.fullyExpandedType()\n     }\n@@ -233,11 +219,9 @@\n                 }\n             }\n \n-            // For a type alias expanding to a union type, the bounds in the expansion are checked through the abbreviation\n-            val argumentClassLikeType = argumentType as? ConeClassLikeType\n-                ?: (argumentType as? ConeUnionType)?.abbreviatedType as? ConeClassLikeType\n-            if (argumentClassLikeType != null) {\n-                checkUpperBoundViolated(argumentTypeRef, argumentClassLikeType, isIgnoreTypeParameters, fallbackSource)\n+            val argumentTypeAbbreviated = argumentType.abbreviatedTypeOrSelf\n+            if (argumentTypeAbbreviated is ConeRigidType) {\n+                checkUpperBoundViolated(argumentTypeRef, argumentTypeAbbreviated, isIgnoreTypeParameters, fallbackSource)\n             }\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4466877398"
+    },
+    "label": "POSITIVE",
+    "description": "Upper-bound checking duplicates class-like casts and extracts an abbreviation only for union types before delegating to a checker that already handles abbreviations.",
+    "provenance": {
+        "workItemId": "pr-9481-ca8d6217d13e52a8",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "id": "s-8231f9e564",
+    "idempotencyKey": "pr-9365-35de6dc687f9ef9d|1|NEGATIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/CliVirtualFileFinder.kt|c3de32e3b0e4350498e45e5e36d7f7646dd60a12|43:44,46:46",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/CliVirtualFileFinder.kt",
+        "revision": "c3de32e3b0e4350498e45e5e36d7f7646dd60a12",
+        "expectedRanges": [
+            {
+                "start": 43,
+                "end": 44
+            },
+            {
+                "start": 46,
+                "end": 46
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9365,
+        "title": "KT-90201, KT-90203: abstracting away the uses of VirtualFiles in the binary class reading code",
+        "discussionMessages": [
+            "~~K1~~"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/CliVirtualFileFinder.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/CliVirtualFileFinder.kt\n@@ -20,6 +20,7 @@\n import org.jetbrains.kotlin.load.java.structure.JavaClass\n import org.jetbrains.kotlin.load.java.structure.impl.classFiles.BinaryClassFileHandle\n import org.jetbrains.kotlin.load.java.structure.impl.classFiles.BinaryJavaClass\n+import org.jetbrains.kotlin.load.java.structure.impl.classFiles.VirtualFileBasedApi\n import org.jetbrains.kotlin.load.kotlin.ClassFileHandleKotlinClass\n import org.jetbrains.kotlin.load.kotlin.KotlinClassFinder\n import org.jetbrains.kotlin.load.kotlin.VirtualFileFinder\n@@ -39,11 +40,11 @@\n  * Finds Kotlin binary classes in [index], applying [filter] during index traversal.\n  *\n  * Compiler code uses the [JvmClasspath] constructor, which reads Kotlin classes through [BinaryClassFileHandle]s\n- * ([ClassFileHandleKotlinClass]). Finders over a file filter (Analysis API or K1 adapters over `GlobalSearchScope`) keep the\n- * [VirtualFile]-based Kotlin classes of [VirtualFileFinder], which K1 and the decompiler still inspect.\n+ * ([ClassFileHandleKotlinClass]). Finders over a file filter (Analysis API adapters over `GlobalSearchScope`) keep the\n+ * [VirtualFile]-based Kotlin classes of [VirtualFileFinder], which the decompiler still inspects.\n  *\n- * TODO(KT-90203): drop the file filter constructor once K1 and the Analysis API adapters are gone or read handles; the\n- *  finder then becomes handle-only and should be renamed.\n+ * TODO(KT-90203): drop the file filter constructor once the Analysis API adapters read handles; the finder then becomes\n+ *  handle-only and should be renamed.\n  */\n class CliVirtualFileFinder private constructor(\n     private val index: JvmDependenciesIndex,\n@@ -52,6 +53,7 @@\n     private val kotlinClassesFromHandles: Boolean,\n     private val perfManager: PerformanceManager?,\n ) : VirtualFileFinder(perfManager) {\n+    @VirtualFileBasedApi\n     constructor(\n         index: JvmDependenciesIndex,\n         accepts: (VirtualFile) -> Boolean,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9365#discussion_r4561124136"
+    },
+    "label": "NEGATIVE",
+    "description": "CliVirtualFileFinder documentation identifies the remaining Analysis API and decompiler uses without treating K1 as a consumer or a blocker for migrating the file-filter constructor.",
+    "provenance": {
+        "workItemId": "pr-9365-35de6dc687f9ef9d",
+        "analysisBatchId": "c4235d7cad363b47fd06f5a4"
+    },
+    "syntheticExampleId": "cli-finder-analysis-api-decompiler-kdoc"
+}

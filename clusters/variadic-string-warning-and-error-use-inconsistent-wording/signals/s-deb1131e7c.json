@@ -1,0 +1,41 @@
+{
+    "id": "s-deb1131e7c",
+    "idempotencyKey": "pr-9896-a297f89f83ca3867|1|NEGATIVE|compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/diagnostics/native/FirNativeErrorsDefaultMessages.kt|6d6353bba31c93dfa7113101a54457e673e56a39|210:211,215:216",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/diagnostics/native/FirNativeErrorsDefaultMessages.kt",
+        "revision": "6d6353bba31c93dfa7113101a54457e673e56a39",
+        "expectedRanges": [
+            {
+                "start": 210,
+                "end": 211
+            },
+            {
+                "start": 215,
+                "end": 216
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9896,
+        "title": "[FIR] Warn about Kotlin strings passed to C varargs",
+        "discussionMessages": [
+            "> Up to you to decide, in the first turn.\n\nI don't have any conceptual objections.",
+            "Are there reasons to use different messages for `STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS` and `STRING_AS_VARIADIC_C_ARGUMENT`?",
+            "Right. I can make this a single warning with a unified message for both. Does that sound good for you?",
+            "I thought about that, and that doesn't sound right: `STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS` is an error already, we shouldn't make it a warning – the reported code is prohibited for a reason.\nOn the other hand, we can't introduce a new check as an error – that would break our compatibility guarantees ([e.g.](https://kotlinfoundation.org/language-committee-guidelines/#incompatible-changes-to-the-language)); it should be a warning first.\n\nSo we do need an error diagnostic and a warning diagnostic. No idea whether it is possible with a single diagnostic data/factory.",
+            "It's possible. You need to use `by deprecationError` and introduce a `LanguageFeature` entry with appropriate `sinceVersion`. In addition, you'd need a KTLC ticket for approval of the breaking change. See https://github.com/JetBrains/kotlin/pull/9929 for an example.",
+            "Got it. So I’ll leave the current error/warning split for now, right?",
+            "@SvyatoslavScherbina should decided if we just want to add a warning for now or go all the way with the deprecation.\n\nThere is a also a middle ground: add a `LanguageFeature` with `sinceVersion = null`, create a follow-up ticket to enable the feature and handle the KTLC ticket as part of the follow-up work.",
+            "Right.\n> go all the way with the deprecation\n\nI don't think we should. Let's take it slowly. For example, the prohibition may turn out to be too harsh for some cases we didn't consider important, and I don't want this to create any time-bound work.\n\n> add a warning for now\n\n> There is a also a middle ground: add a `LanguageFeature` with `sinceVersion = null`, create a follow-up ticket to enable the feature and handle the KTLC ticket as part of the follow-up work.\n\nBoth options sound fine to me. From aesthetic point of view, I have a slight preference towards the first one: right now the set of new warnings that might become errors at some point can't be described reasonably in any way other than \"C String vararg cases that we forgot about\". I mean, it includes nullable strings in Obj-C methods, all strings in C functions, and also `typealias`es; how do we even call such a language feature?\n\nIn any case, please don't forget to align the diagnostic messages."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/diagnostics/native/FirNativeErrorsDefaultMessages.kt\n+++ b/compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/diagnostics/native/FirNativeErrorsDefaultMessages.kt\n@@ -50,7 +50,7 @@\n import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.OVERRIDING_VARIADIC_OBJECTIVE_C_METHODS_IS_NOT_SUPPORTED\n import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.PROPERTY_MUST_BE_VAR\n import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.REDUNDANT_SWIFT_REFINEMENT\n-import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.STRING_AS_VARIADIC_C_ARGUMENT\n+import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT\n import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS\n import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.SUBTYPE_OF_HIDDEN_FROM_OBJC\n import org.jetbrains.kotlin.fir.analysis.diagnostics.native.FirNativeErrors.THROWS_LIST_EMPTY\n@@ -207,12 +207,13 @@\n         )\n         map.put(\n             STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS,\n-            \"Passing String as variadic Objective-C argument is ambiguous; cast it to NSString or pass with '.cstr' as C string.\",\n+            \"Passing 'String' as a variadic Objective-C argument is ambiguous; \" +\n+                    \"cast it to 'NSString' or pass with '.cstr' as a C string.\",\n         )\n         map.put(\n-            STRING_AS_VARIADIC_C_ARGUMENT,\n-            \"Passing Kotlin 'String' as variadic C argument implicitly converts it to C string. \" +\n-                    \"Use '.cstr' to pass C string explicitly or cast to 'NSString' to pass Objective-C object.\",\n+            STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT,\n+            \"Passing 'String' as a variadic C or Objective-C argument is ambiguous; \" +\n+                    \"cast it to 'NSString' or pass with '.cstr' as a C string.\",\n         )\n         map.put(\n             VARIADIC_OBJC_SPREAD_IS_SUPPORTED_ONLY_FOR_ARRAYOF,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9896#discussion_r4603198825"
+    },
+    "label": "NEGATIVE",
+    "description": "The separate variadic interop error and warning use parallel wording and identical explicit-conversion guidance while naming their respective scopes.",
+    "provenance": {
+        "workItemId": "pr-9896-a297f89f83ca3867",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

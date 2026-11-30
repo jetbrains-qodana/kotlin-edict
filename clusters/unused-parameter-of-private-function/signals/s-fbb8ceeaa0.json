@@ -1,0 +1,30 @@
+{
+    "id": "s-fbb8ceeaa0",
+    "idempotencyKey": "pr-9481-3318140f9cdc0262|0|POSITIVE|compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/types/ConeTypeUnifier.kt|a601992516348d87ac5c1ed2caad309b90907023|61:61",
+    "fileRevision": {
+        "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/types/ConeTypeUnifier.kt",
+        "revision": "a601992516348d87ac5c1ed2caad309b90907023",
+        "expectedRanges": [
+            {
+                "start": 61,
+                "end": 61
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "`typeContext` became unused."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/types/ConeTypeUnifier.kt\n+++ b/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/types/ConeTypeUnifier.kt\n@@ -35,7 +35,7 @@\n             return unify(flexiblePrimaryType, lowerBound.richErrorTypes, attributes, typeContext)\n         }\n \n-        return unifyWithoutFlatteningPrimary(primaryType, attributes, richErrorTypes, typeContext)\n+        return unifyWithoutFlatteningPrimary(primaryType, attributes, richErrorTypes)\n     }\n \n     private fun unify(\n@@ -50,7 +50,7 @@\n             return unify(primaryType.primaryType, primaryType.richErrorTypes + richErrorTypes, attributes, typeContext)\n         }\n \n-        return unifyWithoutFlatteningPrimary(primaryType, attributes, richErrorTypes, typeContext)\n+        return unifyWithoutFlatteningPrimary(primaryType, attributes, richErrorTypes)\n     }\n \n     @OptIn(DelicateUnionConstructor::class)\n@@ -58,25 +58,20 @@\n         primaryType: ConeKotlinType,\n         attributes: ConeAttributes,\n         richErrorTypes: List<ConeKotlinType>,\n-        typeContext: ConeTypeContext,\n     ): ConeKotlinType {\n         require(primaryType !is ConeUnionType) { \"Primary type must not be a union type\" }\n \n         val flattenedErrorTypes = richErrorTypes.flatMap { it.flattenRecursively() }\n \n         if (flattenedErrorTypes.size == 1 && primaryType.isNothing) {\n-            return flattenedErrorTypes.single()\n+            return flattenedErrorTypes.single().withAttributes(attributes)\n         }\n \n         val unionType = ConeUnionType(primaryType, flattenedErrorTypes.distinctBy { it.lookupTagIfAny }, attributes)\n \n         for (richError in flattenedErrorTypes) {\n             if (richError is ConeErrorType) return ConeErrorType(richError.diagnostic, delegatedType = unionType)\n-            if (richError.isMarkedNullable)\n-                return ConeErrorType(\n-                    ConeSimpleDiagnostic(\"Nullable error component\", NullableErrorComponentInUnionType),\n-                    delegatedType = unionType\n-                )\n+            if (richError.isMarkedNullable) return ConeErrorType(NullableErrorComponentInUnionTypeDiagnostic, delegatedType = unionType)\n         }\n \n         return unionType\n@@ -86,8 +81,8 @@\n         return if (this is ConeUnionType) {\n             if (!primaryType.isNothing) {\n                 val diagnostic = when {\n-                    primaryType.isNullableNothing -> ConeSimpleDiagnostic(\"Nullable nested union type\", NullableNestedUnionType)\n-                    else -> ConeSimpleDiagnostic(\"Non-error component in nested union type\", NonErrorComponentInNestedUnionType)\n+                    primaryType.isNullableNothing -> NullableNestedUnionTypeDiagnostic\n+                    else -> NonErrorComponentInNestedUnionTypeDiagnostic\n                 }\n                 return [ConeErrorType(diagnostic, delegatedType = this)]\n             }\n@@ -96,4 +91,13 @@\n             [this]\n         }\n     }\n+\n+    val NullableErrorComponentInUnionTypeDiagnostic: ConeSimpleDiagnostic =\n+        ConeSimpleDiagnostic(\"Nullable error component\", NullableErrorComponentInUnionType)\n+    val NullableNestedUnionTypeDiagnostic: ConeSimpleDiagnostic =\n+        ConeSimpleDiagnostic(\"Nullable nested union type\", NullableNestedUnionType)\n+    val NonErrorComponentInNestedUnionTypeDiagnostic: ConeSimpleDiagnostic =\n+        ConeSimpleDiagnostic(\"Non-error component in nested union type\", NonErrorComponentInNestedUnionType)\n+    val NonErrorComponentWrongPositionInUnionTypeDiagnostic: ConeSimpleDiagnostic =\n+        ConeSimpleDiagnostic(\"Non-error component must appear first\", NonErrorComponentWrongPositionInUnionType)\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4457652162"
+    },
+    "label": "POSITIVE",
+    "description": "The private helper for unifying without flattening the primary type declares a type context parameter that it never reads.",
+    "provenance": {
+        "workItemId": "pr-9481-3318140f9cdc0262",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

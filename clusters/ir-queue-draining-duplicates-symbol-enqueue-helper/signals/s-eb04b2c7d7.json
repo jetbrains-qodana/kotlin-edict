@@ -1,0 +1,33 @@
+{
+    "id": "s-eb04b2c7d7",
+    "idempotencyKey": "pr-9912-aa2fda78fc62e664|0|POSITIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt|5446b109d1ce280ea1c20ad78f08216dddda7878|266:267",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt",
+        "revision": "5446b109d1ce280ea1c20ad78f08216dddda7878",
+        "expectedRanges": [
+            {
+                "start": 266,
+                "end": 267
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9912,
+        "title": "[IR] Simplify the KotlinIrLinker API for completing IR linkage",
+        "discussionMessages": [
+            "It looks like this code duplicates getSymbolAndPutIntoQueue logic",
+            "Why `getSymbolAndPutIntoQueue` accepts another symbol kind: `IrDeserializer.TopLevelSymbolKind`?\r\n\r\nAnd is it necessary to be declared exactly in `IrDeserializer`?",
+            "Ok, so probably we even do not beed `IrDeserializer` interface as after the removal of `fun postProcess()` it only contains `getSymbolAndPutIntoQueue()`, which can be easily passed down to `KotlinIrLinker`.",
+            "Fixed"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt\n@@ -251,6 +256,8 @@\n     /**\n      * Deserializes declarations for all unbound symbols in [symbolTable] and everything reachable from them,\n      * repeating until the set of unbound symbols stops changing.\n+     *\n+     * Must be called before [finalizeIrLinkage], which handles the symbols that remain unbound.\n      */\n     fun drainDeserializationQueue() {\n         // Deserializing a reference may lead to new unbound references, so we loop until none are left.\n@@ -262,9 +269,7 @@\n                 // Symbol could get bound as a side effect of deserializing other symbols.\n                 if (!symbol.isBound && triedToDeserializeDeclarationForSymbol.add(symbol)) {\n                     val signature = symbol.signature ?: continue\n-                    // TODO (KT-91417): Need to make it without an excessive IrModuleDeserializer.contains() call!\n-                    firstModuleDeserializerOrNull(signature.packageFqName()) { signature in it }\n-                        ?.tryDeserializeIrSymbol(signature, symbol.kind())\n+                    getSymbolAndPutIntoQueue(signature, symbol.kind())\n                 }\n             }\n             deserializeAllReachableTopLevels()\n@@ -308,4 +313,6 @@\n         return symbol.owner as IrDeclaration\n     }\n \n-    override fun getSymbolAndPutIntoQueue(signature: IdSignature, kind: IrDeserializer.TopLevelSymbolKind): IrSymbol? {\n+    /**\n+     * Retrieves the symbol associated with the given signature and kind.\n+     *\n@@ -312,7 +324,11 @@\n+     *\n+     * @return The symbol for the given signature and kind if successfully found; otherwise, null.\n+     */\n+    fun getSymbolAndPutIntoQueue(signature: IdSignature, kind: BinarySymbolData.SymbolKind): IrSymbol? {\n+        // TODO (KT-91417): Need to make it without an excessive IrModuleDeserializer.contains() call!\n         val moduleDeserializer = resolveModuleDeserializer(signature) ?: return null\n-        return moduleDeserializer.tryDeserializeIrSymbol(signature, topLevelKindToSymbolKind(kind)).also {\n+        return moduleDeserializer.tryDeserializeIrSymbol(signature, kind).also {\n             if (finished) deserializeAllReachableTopLevels()\n         }\n     }\n \n-    fun clear() {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9912#discussion_r4602739401"
+    },
+    "label": "POSITIVE",
+    "description": "Queue draining inlines a deserializer lookup and symbol deserialization that duplicate the existing symbol-enqueuing operation.",
+    "provenance": {
+        "workItemId": "pr-9912-aa2fda78fc62e664",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

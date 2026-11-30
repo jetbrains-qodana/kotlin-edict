@@ -1,0 +1,12 @@
+{
+    "id": "explicit-supertype-expansion-manual-cast",
+    "fileName": "FirExpressionsResolveTransformer.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 44,
+            "end": 44
+        }
+    ],
+    "contextPath": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/body/resolve/FirExpressionsResolveTransformer.kt"
+}

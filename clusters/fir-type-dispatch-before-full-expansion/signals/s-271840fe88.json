@@ -1,0 +1,36 @@
+{
+    "id": "s-271840fe88",
+    "idempotencyKey": "pr-9481-4edab3f1441e847f|1|NEGATIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/FirSamResolver.kt|8f49ad6141a8c4a691848f749a8428a534972b02|57:60,79:82",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/FirSamResolver.kt",
+        "revision": "8f49ad6141a8c4a691848f749a8428a534972b02",
+        "expectedRanges": [
+            {
+                "start": 57,
+                "end": 60
+            },
+            {
+                "start": 79,
+                "end": 82
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "It feels like in a lot of places, construction like\n```kotlin\ntype.fullyExpandedTypeIfDifferent()?.let { return getSamInfoForPossibleSamType(it) }\n```\nmight be more clear, so we wouldn't need to write `is ConeClassLikeType` twice.",
+            "Or something like `inline fun <R> ConeClassLikeType.withFullExpansion(onClass, onUnion)`",
+            "The situation would be better if `fullyExpandedType` handled all types. Then we could just expand once in the when subject. Unfortunately, `fullyExpandedType` e.g. doesn't handle intersection types (I tried to fix it, it broke something)."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/FirSamResolver.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/FirSamResolver.kt\n@@ -34,7 +34,6 @@\n import org.jetbrains.kotlin.fir.symbols.impl.*\n import org.jetbrains.kotlin.fir.types.*\n import org.jetbrains.kotlin.fir.types.builder.buildResolvedTypeRef\n-import org.jetbrains.kotlin.fir.types.ConeClassLikeTypeImpl\n import org.jetbrains.kotlin.name.CallableId\n import org.jetbrains.kotlin.name.Name\n import org.jetbrains.kotlin.name.StandardClassIds\n@@ -55,19 +54,14 @@\n     private val samConversionTransformers = session.extensionService.samConversionTransformers\n \n     @Suppress(\"SuspiciousWhenOverConeKotlinType\")\n-    fun isSamType(type: ConeKotlinType): Boolean = when (type) {\n+    fun isSamType(type: ConeKotlinType): Boolean = when (val expandedType = type.fullyExpandedType()) {\n         is ConeClassLikeType -> {\n-            val expandedType = type.fullyExpandedType()\n-            if (expandedType is ConeClassLikeType) {\n-                val symbol = expandedType.lookupTag.toSymbol()\n-                symbol is FirRegularClassSymbol && resolveFunctionTypeIfSamInterface(symbol.fir) != null\n-            } else {\n-                // A type alias may expand to a union type\n-                isSamType(expandedType)\n-            }\n+            val symbol = expandedType.lookupTag.toSymbol()\n+            symbol is FirRegularClassSymbol && resolveFunctionTypeIfSamInterface(symbol.fir) != null\n         }\n \n-        is ConeFlexibleType -> isSamType(type.lowerBound) && isSamType(type.upperBound)\n+        is ConeFlexibleType -> isSamType(expandedType.lowerBound) && isSamType(expandedType.upperBound)\n+        is ConeUnionType -> isSamType(expandedType.primaryType)\n         else -> false\n     }\n \n@@ -82,29 +76,23 @@\n     data class SamConversionInfo(val functionalType: ConeKotlinType, val samType: ConeKotlinType)\n \n     fun getSamInfoForPossibleSamType(type: ConeKotlinType): SamConversionInfo? {\n-        return when (type) {\n+        return when (val expandedType = type.fullyExpandedType()) {\n             is ConeClassLikeType -> {\n-                val expandedType = type.fullyExpandedType()\n-                if (expandedType is ConeClassLikeType) {\n-                    SamConversionInfo(\n-                        functionalType = getFunctionTypeForPossibleSamType(expandedType) ?: return null,\n-                        samType = type\n-                    )\n-                } else {\n-                    // A type alias may expand to a union type\n-                    getSamInfoForPossibleSamType(expandedType)\n-                }\n+                SamConversionInfo(\n+                    functionalType = getFunctionTypeForPossibleSamType(expandedType) ?: return null,\n+                    samType = type\n+                )\n             }\n             is ConeFlexibleType -> {\n-                val lowerType = getSamInfoForPossibleSamType(type.lowerBound)?.functionalType ?: return null\n+                val lowerType = getSamInfoForPossibleSamType(expandedType.lowerBound)?.functionalType ?: return null\n \n-                if (type.isTrivial) {\n+                if (expandedType.isTrivial) {\n                     SamConversionInfo(\n                         functionalType = lowerType.lowerBoundIfFlexible().toTrivialFlexibleType(session.typeContext),\n                         samType = type\n                     )\n                 } else {\n-                    val upperType = getSamInfoForPossibleSamType(type.upperBound)?.functionalType ?: return null\n+                    val upperType = getSamInfoForPossibleSamType(expandedType.upperBound)?.functionalType ?: return null\n                     SamConversionInfo(\n                         functionalType = ConeFlexibleType(\n                             lowerType.lowerBoundIfFlexible(),\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4472009705"
+    },
+    "label": "NEGATIVE",
+    "description": "SAM resolution expands the input in the when subject and dispatches on the expanded type without a nested class-like type test.",
+    "provenance": {
+        "workItemId": "pr-9481-4edab3f1441e847f",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

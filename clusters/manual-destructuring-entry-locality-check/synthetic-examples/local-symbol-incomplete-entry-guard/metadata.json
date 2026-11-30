@@ -1,0 +1,12 @@
+{
+    "id": "local-symbol-incomplete-entry-guard",
+    "fileName": "IncompleteLocalSymbolGuard.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 18,
+            "end": 20
+        }
+    ],
+    "contextPath": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirLocalVariableSymbol.kt"
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-2281902c1b",
+    "idempotencyKey": "pr-9365-bac89d151bed2161|0|POSITIVE|compiler/tests/org/jetbrains/kotlin/jvm/compiler/CustomGeneratedClassesTest.kt|afdfc994eb4fc43f564fce29f2313098c5bb9f8b|64:67",
+    "fileRevision": {
+        "path": "compiler/tests/org/jetbrains/kotlin/jvm/compiler/CustomGeneratedClassesTest.kt",
+        "revision": "afdfc994eb4fc43f564fce29f2313098c5bb9f8b",
+        "expectedRanges": [
+            {
+                "start": 64,
+                "end": 67
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9365,
+        "title": "KT-90201, KT-90203: abstracting away the uses of VirtualFiles in the binary class reading code",
+        "discussionMessages": [
+            "Having the second class named `InMemoryClassFileHandleForTests` is a little confusing when searching for implementations of `BinaryClassFileHandle`. It doesn't break anything, as both these classes are private in tests, but maybe it makes sense to name them differently.",
+            "I specifically named them the same, since I think it shall reduce the confusion, when looking for the implementations :)\nAlternative would be to share the test implementation, but it looked a bit weird to me. But I'll look into it again.",
+            "I decided to move one of the tests to share the implementation in one module. See the last commit."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/tests/org/jetbrains/kotlin/jvm/compiler/CustomGeneratedClassesTest.kt\n+++ /dev/null\n@@ -1,75 +0,0 @@\n-/*\n- * Copyright 2010-2021 JetBrains s.r.o. and Kotlin Programming Language contributors.\n- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n- */\n-\n-package org.jetbrains.kotlin.jvm.compiler\n-\n-import org.jetbrains.kotlin.jvm.environment.JvmClasspathRootId\n-import org.jetbrains.kotlin.load.java.structure.impl.classFiles.BinaryClassFileHandle\n-import org.jetbrains.kotlin.load.java.structure.impl.classFiles.BinaryClassSignatureParser\n-import org.jetbrains.kotlin.load.java.structure.impl.classFiles.BinaryJavaClass\n-import org.jetbrains.kotlin.load.java.structure.impl.classFiles.ClassifierResolutionContext\n-import org.jetbrains.kotlin.name.FqName\n-import org.jetbrains.org.objectweb.asm.ClassWriter\n-import org.jetbrains.org.objectweb.asm.Opcodes\n-import org.jetbrains.org.objectweb.asm.tree.ClassNode\n-import org.jetbrains.org.objectweb.asm.tree.MethodNode\n-import org.junit.jupiter.api.Test\n-import java.nio.file.Path\n-\n-class CustomGeneratedClassesTest {\n-\n-    @Test\n-    fun testEmulatedScalaStdlibSyntheticMethodLoading() {\n-        // #KT-38325 and #KT-39799\n-        val classFqn = \"org/jetbrains/kotlin/compiler/test/GeneratedScalalikeTraversableOncePart\"\n-\n-        val classNode = ClassNode(Opcodes.API_VERSION).apply {\n-            version = Opcodes.V1_6\n-            access = Opcodes.ACC_PUBLIC\n-            name = classFqn\n-            signature = \"L$classFqn;\"\n-            superName = \"java/lang/Object\"\n-            methods.add(\n-                // The root of the problem described in the #KT-38325 and #KT-39799 is the presence of a method with signature and descriptor\n-                // disagreeing on the number of parameters. Here the method with the similar structure is created\n-                MethodNode(\n-                    Opcodes.API_VERSION,\n-                    Opcodes.ACC_PRIVATE,\n-                    \"reverser\\$2\",\n-                    \"(Ljava/lang/Object;)L$classFqn\\$reverser\\$1\\$;\",\n-                    \"()L$classFqn\\$reverser\\$1\\$;\",\n-                    null\n-                ).apply {\n-                    visitParameter(\"a\", 0)\n-                }\n-            )\n-        }\n-\n-        val classWriter = ClassWriter(0).also {\n-            classNode.accept(it)\n-        }\n-\n-        // This is the actual test. Without the relevant fix, this call throws \"No parameter with index 0-0\" error\n-        BinaryJavaClass(\n-            InMemoryClassFileHandleForTests(classFqn.substringAfterLast('/'), classWriter.toByteArray()),\n-            FqName(classFqn.replace('/', '.')),\n-            ClassifierResolutionContext { null },\n-            BinaryClassSignatureParser(),\n-            outerClass = null\n-        )\n-    }\n-\n-    private class InMemoryClassFileHandleForTests(\n-        override val nameWithoutExtension: String,\n-        private val content: ByteArray,\n-    ) : BinaryClassFileHandle {\n-        override val extension: String get() = \"class\"\n-        override val rootId: JvmClasspathRootId get() = JvmClasspathRootId(\"/in-memory\")\n-        override val rootPath: Path? get() = null\n-        override val pathForDiagnostics: String get() = \"/in-memory/$nameWithoutExtension.$extension\"\n-        override fun readBytes(): ByteArray = content\n-        override fun sibling(nameWithExtension: String): BinaryClassFileHandle? = null\n-    }\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9365#discussion_r4561009030"
+    },
+    "label": "POSITIVE",
+    "description": "The test declares a second private in-memory class-file handle with the same name as another test implementation, making implementation searches ambiguous.",
+    "provenance": {
+        "workItemId": "pr-9365-bac89d151bed2161",
+        "analysisBatchId": "c4235d7cad363b47fd06f5a4"
+    }
+}

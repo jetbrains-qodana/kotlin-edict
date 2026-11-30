@@ -1,0 +1,12 @@
+{
+    "id": "provider-subject-when-locality",
+    "fileName": "SubjectWhenLocality.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 13,
+            "end": 13
+        }
+    ],
+    "contextPath": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirSymbolProvider.kt"
+}

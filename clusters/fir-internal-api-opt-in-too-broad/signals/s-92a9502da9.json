@@ -1,0 +1,35 @@
+{
+    "id": "s-92a9502da9",
+    "idempotencyKey": "pr-9905-4b0369824f9f79e7|9|NEGATIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt|74fdd1dc9052608b077eafa63fc613a0f1048b7f|767:768,773:774",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt",
+        "revision": "74fdd1dc9052608b077eafa63fc613a0f1048b7f",
+        "expectedRanges": [
+            {
+                "start": 767,
+                "end": 768
+            },
+            {
+                "start": 773,
+                "end": 774
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9905,
+        "title": "Lombok: fixes around Builder & Singular in frontend (KT-91706, KT-91440, KT-89048)",
+        "discussionMessages": [
+            "Worth moving opt-in directly to places where it's needed.",
+            "This comment applies to all such opt-ins in this and other files."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n@@ -735,7 +751,6 @@\n         }\n     }\n \n-    @OptIn(SymbolInternals::class, DirectDeclarationsAccess::class)\n     protected fun FirClassSymbol<*>.existingNestedClassifierNames(): Collection<Name> {\n         /**\n          * Existing classifier names are extracted differently for Java and Kotlin:\n@@ -749,12 +764,14 @@\n          *    is bound to its subclass, leading to incorrect scope resolution.\n          *  - It does not account for declarations already explicitly defined in source.\n          */\n+        @OptIn(SymbolInternals::class)\n         val classFir = fir\n         return if (classFir is FirJavaClass) {\n             classFir.existingNestedClassifierNames\n         } else {\n             buildSet {\n-                fir.declarations.mapNotNullTo(this) { (it as? FirClassLikeDeclaration)?.nameOrSpecialName }\n+                @OptIn(DirectDeclarationsAccess::class)\n+                classFir.declarations.mapNotNullTo(this) { (it as? FirClassLikeDeclaration)?.nameOrSpecialName }\n             }\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9905#discussion_r4640340917"
+    },
+    "label": "NEGATIVE",
+    "description": "Separately opts in to retrieving the class FIR and scanning Kotlin raw declarations for nested classifier names.",
+    "provenance": {
+        "workItemId": "pr-9905-4b0369824f9f79e7",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

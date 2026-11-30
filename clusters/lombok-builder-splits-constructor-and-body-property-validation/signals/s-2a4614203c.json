@@ -1,0 +1,33 @@
+{
+    "id": "s-2a4614203c",
+    "idempotencyKey": "pr-9906-687336caf7066cf4|0|POSITIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/checkers/FirLombokBuilderPropertyChecker.kt|157da2ce393e3f6f881539aa11573a1e7b7ffcfd|34:34",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/checkers/FirLombokBuilderPropertyChecker.kt",
+        "revision": "157da2ce393e3f6f881539aa11573a1e7b7ffcfd",
+        "expectedRanges": [
+            {
+                "start": 34,
+                "end": 34
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9906,
+        "title": "Lombok: fixes around Singular (KT-90709)",
+        "discussionMessages": [
+            "While I agree extracting the property checking to its own checker is preferable, not also extracting the constructor property checking here makes it almost worse? Yes, much of the shared stuff got moved to `BuilderCheckerUtils.kt`, but it seems like checker updates to one type of property will now have a greater chance to miss updating the other (if required). Can the logic of `checkPrimaryConstructorParameters()` also be moved to this checker?",
+            "I had this idea in mind, will try.",
+            "Finally I managed to get rid of this part of the class checker, and even moved function-based checks to a newly introduced function checker. A kind of disadvantage: it provoked a bit complex logic inside `checkFunctionParameters`. But I hope, in general situation should become easier to understand.",
+            "This is much better. Thanks for doing that refactoring."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/checkers/FirLombokBuilderPropertyChecker.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/checkers/FirLombokBuilderPropertyChecker.kt\n@@ -11,11 +12,13 @@\n import org.jetbrains.kotlin.fir.analysis.checkers.context.CheckerContext\n import org.jetbrains.kotlin.fir.analysis.checkers.declaration.FirPropertyChecker\n import org.jetbrains.kotlin.fir.declarations.FirProperty\n-import org.jetbrains.kotlin.fir.declarations.getCompilerRequiredAnnotationByClassId\n import org.jetbrains.kotlin.fir.declarations.primaryConstructorIfAny\n import org.jetbrains.kotlin.fir.declarations.utils.fromPrimaryConstructor\n+import org.jetbrains.kotlin.fir.expressions.FirExpression\n+import org.jetbrains.kotlin.fir.expressions.FirThisReceiverExpression\n import org.jetbrains.kotlin.fir.resolve.getContainingClassSymbol\n import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol\n+import org.jetbrains.kotlin.fir.visitors.FirVisitorVoid\n import org.jetbrains.kotlin.lombok.LombokFirDiagnostics\n import org.jetbrains.kotlin.lombok.LombokFirDiagnostics.NotIncludedReason\n import org.jetbrains.kotlin.lombok.LombokFirDiagnostics.NotIncludedReason.HAS_IMPLICIT_RETURN_TYPE\n@@ -23,6 +26,7 @@\n import org.jetbrains.kotlin.lombok.config.lombokService\n import org.jetbrains.kotlin.lombok.generators.AbstractBuilderGenerator\n import org.jetbrains.kotlin.lombok.generators.kotlin.findAnnotationOnPropertyOrField\n+import org.jetbrains.kotlin.utils.addToStdlib.runIf\n \n object FirLombokBuilderPropertyChecker : FirPropertyChecker(MppCheckerKind.Platform) {\n     private val BUILDER_FIELD_ANNOTATION_IDS = listOf(LombokNames.BUILDER_DEFAULT_ID, LombokNames.SINGULAR_ID)\n@@ -31,7 +35,18 @@\n     override fun check(declaration: FirProperty) {\n         val containingClassSymbol = declaration.getContainingClassSymbol() as? FirRegularClassSymbol ?: return\n         if (!containingClassSymbol.isBuilderCapableClass) return\n-        if (declaration.fromPrimaryConstructor == true) return\n+        val name = declaration.name.takeUnless { it.isSpecial } ?: return\n+\n+        val fromPrimaryConstructor = declaration.fromPrimaryConstructor == true\n+        val primaryConstructor = containingClassSymbol.primaryConstructorIfAny(context.session)\n+        val parameter = runIf(fromPrimaryConstructor) {\n+            primaryConstructor?.valueParameterSymbols?.find {\n+                it.name == declaration.name\n+            }\n+        }\n+        checkDefaultAndSingular(parameter, declaration.symbol)\n+\n+        if (fromPrimaryConstructor) return\n         if (declaration.isVal) {\n             // `@Builder.Default` and `@Singular` shape a builder field,\n             // and a Kotlin class's builder fields are the value parameters of the constructor or function that `build()` calls,\n@@ -50,13 +65,3 @@\n         val lombokService = context.session.lombokService\n         if (lombokService.getBuilder(containingClassSymbol) == null && lombokService.getSuperBuilder(containingClassSymbol) == null) return\n \n-        val name = declaration.name.takeUnless { it.isSpecial } ?: return\n-\n-        val singularAnnotation = declaration.backingField?.symbol?.getCompilerRequiredAnnotationByClassId(LombokNames.SINGULAR_ID)\n-        val defaultAnnotation = declaration.symbol.findAnnotationOnPropertyOrField(LombokNames.BUILDER_DEFAULT_ID)\n-\n-        if (singularAnnotation != null) {\n-            checkSingular(declaration.symbol, singularAnnotation, lombokService)\n-\n-            if (defaultAnnotation != null) {\n-                reporter.reportOn(defaultAnnotation.source, LombokFirDiagnostics.BUILDER_DEFAULT_AND_SINGULAR_MIXED, context)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9906#discussion_r4615804940"
+    },
+    "label": "POSITIVE",
+    "description": "The builder property checker returns before validating primary-constructor properties, splitting their annotation checks from those for body properties.",
+    "provenance": {
+        "workItemId": "pr-9906-687336caf7066cf4",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

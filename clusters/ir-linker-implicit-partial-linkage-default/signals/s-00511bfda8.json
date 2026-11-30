@@ -1,0 +1,31 @@
+{
+    "id": "s-00511bfda8",
+    "idempotencyKey": "pr-9946-8c1df3ea0ad0f21c|0|POSITIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt|e909a843d709e2d20465833f7593e4b4fe1a81ab|119:119",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt",
+        "revision": "e909a843d709e2d20465833f7593e4b4fe1a81ab",
+        "expectedRanges": [
+            {
+                "start": 119,
+                "end": 119
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9946,
+        "title": "[IR Linker] Make the linker independent of whether PL is enabled",
+        "discussionMessages": [
+            "Minor. I would propose to do it the other way. Make `partialLinkageSupport` in linker to be abstract and force its declaration in klib tool. This way it is clear that value `partialLinkageSupport` holds (considering that js and native implementations define their own).",
+            "Fixed"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt\n@@ -116,7 +116,7 @@\n \n     private val triedToDeserializeDeclarationForSymbol = hashSetOf<IrSymbol>()\n \n-    open val partialLinkageSupport: PartialLinkageSupportForLinker get() = PartialLinkageSupportForLinker.DISABLED\n+    abstract val partialLinkageSupport: PartialLinkageSupportForLinker\n \n     open val moduleDependencyTracker: IrModuleDependencyTracker get() = IrModuleDependencyTracker.DISABLED\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9946#discussion_r4616223821"
+    },
+    "label": "POSITIVE",
+    "description": "The base IR linker silently defaults partial linkage to disabled, so a concrete linker can inherit the policy without declaring its choice.",
+    "provenance": {
+        "workItemId": "pr-9946-8c1df3ea0ad0f21c",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

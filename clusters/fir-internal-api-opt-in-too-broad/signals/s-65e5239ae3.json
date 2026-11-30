@@ -1,0 +1,31 @@
+{
+    "id": "s-65e5239ae3",
+    "idempotencyKey": "pr-9905-4b0369824f9f79e7|0|POSITIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt|628ae21fd486094c4ba85f45804e45017e584f82|136:136",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt",
+        "revision": "628ae21fd486094c4ba85f45804e45017e584f82",
+        "expectedRanges": [
+            {
+                "start": 136,
+                "end": 136
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9905,
+        "title": "Lombok: fixes around Builder & Singular in frontend (KT-91706, KT-91440, KT-89048)",
+        "discussionMessages": [
+            "Worth moving opt-in directly to places where it's needed.",
+            "This comment applies to all such opt-ins in this and other files."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n@@ -133,7 +133,6 @@\n \n         // We use this function both for filtering properties in resolve (in this context only null/non-null is important),\n         // and for reporting diagnostics in checkers.\n-        @OptIn(SymbolInternals::class)\n         internal fun FirPropertySymbol.whyNotIncludedInBuilder(\n             parameterNames: Set<Name>,\n             resolveInProcess: Boolean,\n@@ -153,7 +152,7 @@\n             isVal -> NotIncludedReason.VAL_BODY_PROPERTY\n             // Both next situations are errors (it's assumed that the type should be added and properties will be included),\n             // but during resolve we may check only first one.\n-            fir.returnTypeRef is FirImplicitTypeRef -> NotIncludedReason.HAS_IMPLICIT_RETURN_TYPE\n+            @OptIn(SymbolInternals::class) fir.returnTypeRef is FirImplicitTypeRef -> NotIncludedReason.HAS_IMPLICIT_RETURN_TYPE\n             !resolveInProcess && !hasExplicitReturnType -> NotIncludedReason.HAS_IMPLICIT_RETURN_TYPE\n             else -> null\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9905#discussion_r4640340917"
+    },
+    "label": "POSITIVE",
+    "description": "Opts the entire builder property inclusion function into SymbolInternals even though only the raw return type check requires it.",
+    "provenance": {
+        "workItemId": "pr-9905-4b0369824f9f79e7",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

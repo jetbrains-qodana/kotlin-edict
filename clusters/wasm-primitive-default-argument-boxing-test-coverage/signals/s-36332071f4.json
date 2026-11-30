@@ -1,0 +1,32 @@
+{
+    "id": "s-36332071f4",
+    "idempotencyKey": "pr-9713-a9e8a7b782c14da3|2|NEGATIVE|compiler/testData/codegen/wasmIrChecks/wasmIrDefaultsAndEqualityPrimitiveBoxing.kt|09b7afd5cd87011ea81ab865b8d36ddadc53e7d8|125:126",
+    "fileRevision": {
+        "path": "compiler/testData/codegen/wasmIrChecks/wasmIrDefaultsAndEqualityPrimitiveBoxing.kt",
+        "revision": "09b7afd5cd87011ea81ab865b8d36ddadc53e7d8",
+        "expectedRanges": [
+            {
+                "start": 125,
+                "end": 126
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9713,
+        "title": "Implement some boxing-avoidance optimisations",
+        "discussionMessages": [
+            "Shouldn't it be `WASM_CHECK_NOT_CALLED_IN_FUNCTION` instead?",
+            "I just tested it with`InlineClass1$<<init>-impl` call, and it seems `FUNCTION_CONTAINS_NO_CALLS` does not work, but `WASM_CHECK_NOT_CALLED_IN_FUNCTION` does\n\n```\n    (func $check1___fun_4016 (type $____type_1340)\n        (param $0_value1 i32) (result i32)\n        (local $1_value2 i32)\n        i32.const 42\n        call $InlineClass1$<<init>-impl>___fun_3984\n        local.set $1_value2\n        local.get $0_value1  ;; type: <root>.InlineClass1\n        local.get $1_value2  ;; type: <root>.InlineClass1\n        i32.eq\n        return)\n```",
+            "I could also recommend creating tests with integers/doubles; wouldn't be superfluous"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/codegen/wasmIrChecks/wasmIrDefaultsAndEqualityPrimitiveBoxing.kt\n+++ b/compiler/testData/codegen/wasmIrChecks/wasmIrDefaultsAndEqualityPrimitiveBoxing.kt\n@@ -8,0 +39,7 @@\n+// WASM_CHECK_CALLED_IN_FUNCTION: shouldBeCalled=getOrBoxShort inFunction=nullableShort$default\n+// WASM_CHECK_INSTRUCTION_IN_FUNCTION: instruction=struct.new inFunction=nullableFloat$default\n+// WASM_CHECK_INSTRUCTION_IN_FUNCTION: instruction=struct.new inFunction=nullableDouble$default\n+// Functions with a single primitive parameter that has a default.\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=getOrBoxInt inFunction=intWithDefault$default\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=getOrBoxBoolean inFunction=booleanWithDefault$default\n+// WASM_CHECK_NOT_CALLED_IN_FUNCTION: shouldNotBeCalled=getOrBoxChar inFunction=charWithDefault$default\n@@ -38,7 +101,49 @@\n+\n+fun nullableDouble(x: Double? = 5.5): Double? = x\n+\n+fun intWithDefault(x: Int = 7): Int = x\n+\n+fun booleanWithDefault(x: Boolean = true): Boolean = x\n+\n+fun charWithDefault(x: Char = 'q'): Char = x\n+\n+fun valueClassOverString(value: StringClass = StringClass(\"default\")): String = value.value\n+\n fun box(): String {\n     if (!check1()) return \"FAIL1\"\n     if (!check2()) return \"FAIL2\"\n     if (!check3()) return \"FAIL3\"\n     if (!check4()) return \"FAIL4\"\n+\n+    if (primitives() != 114L) return \"FAIL5: ${primitives()}\"\n+    if (callPrimitivesPartially(0, false) != 112L) return \"FAIL6: ${callPrimitivesPartially(0, false)}\"\n+    if (primitives(i = 10, c = 'z', s = 0) != 140L) return \"FAIL7: ${primitives(i = 10, c = 'z', s = 0)}\"\n+    if (floatingPoint() != 4.0) return \"FAIL8: ${floatingPoint()}\"\n+    if (callFloatingPointPartially(0.0) != 1.5) return \"FAIL9: ${callFloatingPointPartially(0.0)}\"\n+\n+    // An explicitly passed value equal to the placeholder of an omitted one must not be replaced by the default.\n+    if (intWithDefault(0) != 0) return \"FAIL10\"\n+    if (intWithDefault() != 7) return \"FAIL11\"\n+    if (booleanWithDefault(false)) return \"FAIL12\"\n+    if (!booleanWithDefault()) return \"FAIL13\"\n+    if (charWithDefault('\\u0000') != '\\u0000') return \"FAIL14\"\n+    if (charWithDefault() != 'q') return \"FAIL15\"\n+    if (floatingPoint(0.0f, 0.0) != 0.0) return \"FAIL16\"\n+\n+    if (nullablePrimitive(null) != null) return \"FAIL17\"\n+    if (nullablePrimitive() != 5) return \"FAIL18\"\n+    if (nullablePrimitive(0) != 0) return \"FAIL19\"\n+\n+    if (nullableLong() != 5L || nullableLong(null) != null) return \"FAIL22\"\n+    if (nullableChar() != 'n' || nullableChar(null) != null) return \"FAIL23\"\n+    if (nullableBoolean() != true || nullableBoolean(null) != null) return \"FAIL24\"\n+    if (nullableByte() != 5.toByte() || nullableByte(null) != null) return \"FAIL25\"\n+    if (nullableShort() != 5.toShort() || nullableShort(null) != null) return \"FAIL26\"\n+    if (nullableFloat() != 5.5f || nullableFloat(null) != null) return \"FAIL27\"\n+    if (nullableDouble() != 5.5 || nullableDouble(null) != null) return \"FAIL28\"\n+\n+    if (valueClassOverString() != \"default\") return \"FAIL20\"\n+    if (valueClassOverString(StringClass(\"\")) != \"\") return \"FAIL21\"\n+\n     return \"OK\"\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9713#discussion_r4640403686"
+    },
+    "label": "NEGATIVE",
+    "description": "The Wasm regression test covers a primitive Int default, distinguishing an explicitly passed zero from an omitted argument and checking that the default stub does not box it.",
+    "provenance": {
+        "workItemId": "pr-9713-a9e8a7b782c14da3",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

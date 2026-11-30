@@ -1,0 +1,32 @@
+{
+    "id": "s-3eca1b7219",
+    "idempotencyKey": "pr-9481-ed72c4091ae00d77|1|NEGATIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt|8f49ad6141a8c4a691848f749a8428a534972b02|538:538",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt",
+        "revision": "8f49ad6141a8c4a691848f749a8428a534972b02",
+        "expectedRanges": [
+            {
+                "start": 538,
+                "end": 538
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "Maybe it's just me, but I'm not a fan of the generic `classId`.\nFor example, it doesn't seem to work for DNN.\nOf course, it's not applicable here, but I'd generally avoid new usages.\nMaybe an extension on a new sealed interface might work.",
+            "Agreed. We can think about it at some point."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt\n@@ -28,6 +28,7 @@\n import org.jetbrains.kotlin.fir.isEnabled\n import org.jetbrains.kotlin.fir.isPlatformValueClass\n import org.jetbrains.kotlin.fir.resolve.defaultType\n+import org.jetbrains.kotlin.fir.resolve.fullyExpandedClassLikeType\n import org.jetbrains.kotlin.fir.resolve.fullyExpandedType\n import org.jetbrains.kotlin.fir.resolve.getContainingClassSymbol\n import org.jetbrains.kotlin.fir.resolve.lookupSuperTypes\n@@ -38,6 +39,7 @@\n import org.jetbrains.kotlin.fir.types.impl.FirImplicitAnyTypeRef\n import org.jetbrains.kotlin.fir.unwrapFakeOverrides\n import org.jetbrains.kotlin.lexer.KtTokens\n+import org.jetbrains.kotlin.lexer.KtTokens.INLINE_KEYWORD\n import org.jetbrains.kotlin.lexer.KtTokens.VALUE_KEYWORD\n import org.jetbrains.kotlin.name.ClassId\n import org.jetbrains.kotlin.name.FqName\n@@ -72,8 +74,8 @@\n \n     context(context: CheckerContext, reporter: DiagnosticReporter)\n     override fun check(declaration: FirRegularClass) {\n-        val isWillBecomeValueClass = !declaration.symbol.isInlineOrValue && declaration.symbol.willBecomeKotlinValueClass(context.session)\n-        if (!declaration.symbol.isInlineOrValue && !isWillBecomeValueClass) {\n+        val isWillBecomeValueClass = !declaration.symbol.isValue && declaration.symbol.willBecomeKotlinValueClass(context.session)\n+        if (!declaration.symbol.isValue && !isWillBecomeValueClass) {\n             return\n         }\n         val supportsFullValueClasses = LanguageFeature.FullValueClasses.isEnabled()\n@@ -325,11 +327,12 @@\n                     return false\n                 }\n             } else if (primaryConstructorParametersByName.size != 1) {\n-                val jvmInlineAnnotation = context.session.annotationPlatformSupport.jvmInlineAnnotationClassId\n-                val hasJvmInlineAnnotation = jvmInlineAnnotation != null && declaration.hasAnnotation(jvmInlineAnnotation, context.session)\n+                val jvmInlineAnnotation = StandardClassIds.Annotations.JvmInline\n+                val hasJvmInlineAnnotation = declaration.hasAnnotation(jvmInlineAnnotation, context.session)\n                 val valueModifier = declaration.getModifier(VALUE_KEYWORD)\n+                val hasInlineModifier = declaration.hasModifier(INLINE_KEYWORD)\n                 if (\n-                    primaryConstructorParametersByName.size > 1 && !hasJvmInlineAnnotation && valueModifier != null && !declaration.isInline\n+                    primaryConstructorParametersByName.size > 1 && !hasJvmInlineAnnotation && valueModifier != null && !hasInlineModifier\n                 ) {\n                     reporter.reportOn(\n                         valueModifier.source, FirErrors.UNSUPPORTED_FEATURE, LanguageFeature.FullValueClasses to context.languageVersionSettings\n@@ -532,7 +535,7 @@\n \n         return lookupSuperTypes(this, lookupInterfaces = true, deep = true, session, substituteTypes = false).any { superType ->\n             // Note: We check just classId here, so type substitution isn't needed   ^ (we aren't interested in type arguments)\n-            superType.fullyExpandedType(session).classId?.isCloneableId() == true\n+            superType.fullyExpandedClassLikeType(session)?.classId?.isCloneableId() == true\n         }\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4458134393"
+    },
+    "label": "NEGATIVE",
+    "description": "The Cloneable supertype check reads classId only from a successful class-like expansion.",
+    "provenance": {
+        "workItemId": "pr-9481-ed72c4091ae00d77",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    },
+    "syntheticExampleId": "cloneable-supertype-class-like-class-id"
+}

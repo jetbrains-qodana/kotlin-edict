@@ -1,0 +1,32 @@
+{
+    "id": "s-d2730a0980",
+    "idempotencyKey": "pr-10020-fb2b7c1a89fc9778|1|NEGATIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirSymbolRelationProvider.kt|a7f98c635e29ac6776b05e8f5e97737139568b5b|81:81",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirSymbolRelationProvider.kt",
+        "revision": "a7f98c635e29ac6776b05e8f5e97737139568b5b",
+        "expectedRanges": [
+            {
+                "start": 81,
+                "end": 81
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10020,
+        "title": "KT-91766 [Analysis API] `KaSamConstructorSymbol.functionalInterface` crashes for local SAM interfaces",
+        "discussionMessages": [
+            "/final",
+            "`symbol.firSymbol.resolvedReturnType.classLikeLookupTagIfAny`",
+            "Replaced: https://github.com/JetBrains/kotlin/pull/10020/changes/a7f98c635e29ac6776b05e8f5e97737139568b5b#diff-66dd80e5344d068d8d278e3dc74cd7e44a619a512cf1d61ece18beba20f51123R81"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirSymbolRelationProvider.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirSymbolRelationProvider.kt\n@@ -78,8 +78,7 @@\n     }\n \n     override fun functionalInterface(symbol: KaSamConstructorSymbol): KaClassLikeSymbol = withValidityAssertion {\n-        // The lookup tag of the type is used as is: for local classes, it holds the class symbol, and their `ClassId` cannot be resolved\n-        symbol.firSymbol.fir.returnTypeRef.coneType.classLikeLookupTagIfAny?.let {\n+        symbol.firSymbol.resolvedReturnType.classLikeLookupTagIfAny?.let {\n             analysisSession.firSymbolBuilder.classifierBuilder.buildClassLikeSymbolByLookupTag(it)\n         } ?: errorWithAttachment(\"Cannot retrieve functional interface for KaSamConstructorSymbol\") {\n             withSymbolAttachment(\"KaSamConstructorSymbol\", analysisSession, symbol)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10020#discussion_r4642282462"
+    },
+    "label": "NEGATIVE",
+    "description": "Retrieves the class-like lookup tag from the SAM constructor symbol's resolved return type directly.",
+    "provenance": {
+        "workItemId": "pr-10020-fb2b7c1a89fc9778",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

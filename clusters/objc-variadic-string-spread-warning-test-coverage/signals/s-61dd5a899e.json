@@ -1,0 +1,33 @@
+{
+    "id": "s-61dd5a899e",
+    "idempotencyKey": "pr-9896-5ece627dd31d05fe|2|NEGATIVE|compiler/testData/diagnostics/nativeTests/specialBackendChecks/objCInterop/t5.kt|6d6353bba31c93dfa7113101a54457e673e56a39|28:29",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/nativeTests/specialBackendChecks/objCInterop/t5.kt",
+        "revision": "6d6353bba31c93dfa7113101a54457e673e56a39",
+        "expectedRanges": [
+            {
+                "start": 28,
+                "end": 29
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9896,
+        "title": "[FIR] Warn about Kotlin strings passed to C varargs",
+        "discussionMessages": [
+            "> Up to you to decide, in the first turn.\n\nI don't have any conceptual objections.",
+            "I guess for `isObjC` case we could emit a warning as well.",
+            "A test for this specific case would be nice.",
+            "Added tests"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/nativeTests/specialBackendChecks/objCInterop/t5.kt\n+++ b/compiler/testData/diagnostics/nativeTests/specialBackendChecks/objCInterop/t5.kt\n@@ -4,0 +5,48 @@\n+@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)\n+\n+import kotlinx.cinterop.*\n+import platform.Foundation.NSAssertionHandler\n+import platform.Foundation.NSLog\n+import platform.Foundation.NSString\n+import platform.posix.printf\n+\n+fun cArguments(detail: String, nullableDetail: String?) {\n+    NSLog(\"%@\", <!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>\"literal\"<!>)\n+    NSLog(\"%@\", <!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)\n+    NSLog(\"%@\", <!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>nullableDetail<!>)\n+    NSLog(\"%@\", *arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>))\n+    NSLog(\"%@\", *arrayOf(*arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)))\n+\n+    printf(\"%s\", <!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)\n+    printf(\"%s\", *arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>))\n+}\n+\n+fun objCArguments(handler: NSAssertionHandler, detail: String) {\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null)\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, <!STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS!>\"literal\"<!>)\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, <!STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS!>detail<!>)\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, *arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>))\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, *arrayOf(*arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)))\n+}\n+\n+fun nullableObjCArguments(handler: NSAssertionHandler, detail: String?) {\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, <!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, *arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>))\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, *arrayOf(*arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)))\n+}\n+\n+typealias MyString = String\n+typealias MyNullableString = String?\n+\n+fun typeAliasedArguments(handler: NSAssertionHandler, detail: MyString, nullableDetail: MyNullableString) {\n+    NSLog(\"%@\", <!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)\n+    NSLog(\"%@\", <!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>nullableDetail<!>)\n+    NSLog(\"%@\", *arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>))\n+    printf(\"%s\", <!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)\n+\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, <!STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS!>detail<!>)\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, <!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>nullableDetail<!>)\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, *arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>))\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, *arrayOf(*arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)))\n+\n+    val myString: MyString = \"abc\"\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9896#discussion_r4603241484"
+    },
+    "label": "NEGATIVE",
+    "description": "The interop diagnostic test checks that a string in an Objective-C vararg spread is warned about, including through nested arrayOf calls.",
+    "provenance": {
+        "workItemId": "pr-9896-5ece627dd31d05fe",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

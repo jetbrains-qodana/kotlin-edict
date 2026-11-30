@@ -1,0 +1,11 @@
+{
+    "id": "provider-subject-when-with-early-null-return",
+    "fileName": "SubjectWhenWithEarlyNullReturn.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 15,
+            "end": 15
+        }
+    ]
+}

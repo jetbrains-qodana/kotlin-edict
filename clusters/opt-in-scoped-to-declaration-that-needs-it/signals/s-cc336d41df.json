@@ -1,0 +1,30 @@
+{
+    "id": "s-cc336d41df",
+    "idempotencyKey": "pr-9905-1d72c02a3bc83a63|0|POSITIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt|6e83b253bc2553fa9150a3578743c4911b7b1397|1142:1142",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt",
+        "revision": "6e83b253bc2553fa9150a3578743c4911b7b1397",
+        "expectedRanges": [
+            {
+                "start": 1142,
+                "end": 1142
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9905,
+        "title": "Lombok: fixes around Builder & Singular in frontend (KT-91706, KT-91440, KT-89048)",
+        "discussionMessages": [
+            "Again, put opt-ins directly to use-site."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n@@ -1141,4 +1165,5 @@\n+     * In case signatures clash, we either generate both to report conflict later (e.g. setters),\n+     * or generate only first function ignoring all next (e.g. builder), depending on [allowGeneratedClash] flag.\n      */\n-    @OptIn(SymbolInternals::class)\n     @JvmName(\"addIfNonClashingList\")\n-    protected inline fun MutableMap<Name, MutableList<FirNamedFunctionSymbol>>.addFunctionIfNotClashing(\n+    protected inline fun MutableMap<Name, MutableList<FirNamedFunctionSymbol>>.addFunctionIfNotClashingWithSources(\n@@ -1152,8 +1177,0 @@\n-                if (none {\n-                        it.valueParameterSymbols.size == functionSymbol.valueParameterSymbols.size &&\n-                                it.valueParameterSymbols.zip(functionSymbol.valueParameterSymbols).all { [oldSymbol, newSymbol] ->\n-                                    val oldType = oldSymbol.fir.returnTypeRef\n-                                    val newType = newSymbol.fir.returnTypeRef\n-                                    when (oldType) {\n-                                        is FirResolvedTypeRef if newType is FirResolvedTypeRef -> {\n-                                            AbstractTypeChecker.equalTypes(session.typeContext, oldType.coneType, newType.coneType)\n@@ -1170,5 +1178,5 @@\n-                                    }\n-                                }\n+                if (allowGeneratedClash || none {\n+                        it.clashesByParametersWith(session, functionSymbol)\n                     }\n                 ) {\n                     add(functionSymbol)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9905#discussion_r4640588377"
+    },
+    "label": "POSITIVE",
+    "description": "The generated-function insertion helper opts its entire declaration into symbol internals even though only the parameter type reads need that access.",
+    "provenance": {
+        "workItemId": "pr-9905-1d72c02a3bc83a63",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

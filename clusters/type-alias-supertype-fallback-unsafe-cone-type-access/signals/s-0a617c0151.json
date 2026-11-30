@@ -1,0 +1,31 @@
+{
+    "id": "s-0a617c0151",
+    "idempotencyKey": "pr-9481-5b3424328b163e20|0|POSITIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/FirSupertypesResolution.kt|b67f2f688857bc622d48cab040822840e059cef3|671:671",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/FirSupertypesResolution.kt",
+        "revision": "b67f2f688857bc622d48cab040822840e059cef3",
+        "expectedRanges": [
+            {
+                "start": 671,
+                "end": 671
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "Is `coneType` safe? `coneTypeSafe` was used before",
+            "Not sure if it was previously used to cast to `ConeClassLikeType` or to protect against nulls. I'll return to `coneTypeSafe`."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/FirSupertypesResolution.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/FirSupertypesResolution.kt\n@@ -668,12 +694,12 @@\n \n             val typeRefsFromSession = (getSupertypesComputationStatus(typeAlias) as? SupertypeComputationStatus.Computed)?.supertypeRefs\n             val typeRefsToReturn = (typeRefsFromSession ?: getResolvedSuperTypeRefsForOutOfSessionDeclaration(typeAlias, useSiteSession))\n-            return typeRefsToReturn.firstOrNull()?.coneType?.asTypeAliasExpansionOrNull()\n+            return typeRefsToReturn.firstOrNull()?.coneTypeSafe<ConeKotlinType>()?.asTypeAliasExpansionOrNull()\n         }\n     }\n \n     fun getSupertypesComputationStatus(classLikeDeclaration: FirClassLikeDeclaration): SupertypeComputationStatus =\n-        supertypeStatusMap[classLikeDeclaration] ?: SupertypeComputationStatus.NotComputed\n+        supertypeStatusMap[classLikeDeclaration] ?: NotComputed\n \n     fun getOrPutFileScope(file: FirFile, scope: () -> ScopePersistentList): ScopePersistentList =\n         fileScopesMap.getOrPut(file) { scope() }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4494883887"
+    },
+    "label": "POSITIVE",
+    "description": "The fallback type-alias expansion uses the direct coneType accessor on the first available type reference instead of checking for a cone type safely.",
+    "provenance": {
+        "workItemId": "pr-9481-5b3424328b163e20",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

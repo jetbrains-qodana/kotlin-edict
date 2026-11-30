@@ -1,0 +1,86 @@
+{
+    "inspectionHash": "5227974b67080e4fb8ed454ab0cfc628963133a5989bb337919fbdacabfdae2f",
+    "exampleSetDigest": "34f118d81266290fe6b39fa3a93071c8f199abc50a19225018bd3390c5565789",
+    "examples": {
+        "entry-constructor-containing-file-validation": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "entry-constructor-throw-guard": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "local-symbol-incomplete-entry-guard": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "provider-early-return-locality": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "provider-inline-locality-test": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "provider-lambda-locality-returns": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "provider-local-block-container-test": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "provider-shared-locality-predicate": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "provider-subject-when-locality": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "provider-subject-when-with-early-null-return": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "provider-subject-when-with-error-arm": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ca0673314f579bd28e6914337024b558eb4f9d28",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/DgOXxx"
+    },
+    "inspectionName": "Manual destructuring-entry locality check",
+    "inspectionDescription": "<html><body>\nReports manual PSI-container type tests in conditions that choose the FIR property or local-variable symbol\nfor a destructuring entry, and in validation guards in the FIR local-variable symbol's entry constructor.\nPrefer <code>hasNonLocalEntries</code> so file, class, script, and code-fragment locality is handled consistently.\n</body></html>",
+    "tp": 8,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.8888888888888888,
+    "f1": 0.9411764705882353
+}

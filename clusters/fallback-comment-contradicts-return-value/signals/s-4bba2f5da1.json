@@ -1,0 +1,31 @@
+{
+    "id": "s-4bba2f5da1",
+    "idempotencyKey": "pr-9481-753dace899826e12|0|POSITIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt|9404c0dfeda0ea55bccf4b847d948085849dad0a|743:743",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt",
+        "revision": "9404c0dfeda0ea55bccf4b847d948085849dad0a",
+        "expectedRanges": [
+            {
+                "start": 743,
+                "end": 743
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "But we return `BoundedByRichError`, don't we?",
+            "Yes"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n@@ -738,9 +734,0 @@\n-                    // We can only encounter unresolved bounds during the first round of type parameter bound resolution,\n-                    // and even in the second round in red code like `T : T | RichError`.\n-                    // When the bound is unresolved,\n-                    // we return `NonError` so that we don't produce error types (Non-rich error component must appear first).\n-                    // Otherwise, the topological sort could be incorrect as we'd miss dependencies in error types.\n-                    val coneType = it.coneTypeOrNull?.fullyExpandedWith(supertypeSupplier) ?: return@richErrorness BoundedByRichError\n-                    coneType.richErrorness(supertypeSupplier) == BoundedByRichError\n-                }) BoundedByRichError else NonError\n-            is FirAnonymousObjectSymbol -> NonError\n@@ -746,0 +736,7 @@\n+                // We can only encounter unresolved bounds during the first round of type parameter bound resolution,\n+                // and even in the second round in red code like `T : T | RichError`.\n+                // When the bound is unresolved,\n+                // we return true so that we don't produce error types (Non-rich error component must appear first).\n+                // Otherwise, the topological sort could be incorrect as we'd miss dependencies in error types.\n+                val coneType = it.coneTypeOrNull?.fullyExpandedType(session) ?: return@isBoundedByRichError true\n+                coneType.isBoundedByRichError()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4588474223"
+    },
+    "label": "POSITIVE",
+    "description": "The unresolved-bound fallback returns BoundedByRichError, but its comment describes the opposite outcome, NonError.",
+    "provenance": {
+        "workItemId": "pr-9481-753dace899826e12",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-ac21cd2f9c",
+    "idempotencyKey": "pr-9481-43b80ca70b47ff4b|0|POSITIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt|9404c0dfeda0ea55bccf4b847d948085849dad0a|714:716",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt",
+        "revision": "9404c0dfeda0ea55bccf4b847d948085849dad0a",
+        "expectedRanges": [
+            {
+                "start": 714,
+                "end": 716
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "IMO, the entries would benefit from some elaboration."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n@@ -692,7 +699,7 @@\n         if (resolvedTypeSymbol !is FirTypeAliasSymbol) return resolvedType\n \n         val session = resolvedTypeSymbol.sessionForExpansionOrNull(expandNonLibraryTypeAlias) ?: return resolvedType\n-        return resolvedType.fullyExpandedType(session)\n+        return resolvedType.fullyExpandedType(session) { supertypeSupplier.expansionForTypeAlias(it, session) }\n     }\n \n     private fun FirTypeAliasSymbol.sessionForExpansionOrNull(expandNonLibraryTypeAlias: Boolean): FirSession? {\n@@ -710,28 +717,18 @@\n         }\n     }\n \n-    private enum class RichErrorness(val nonFirstComponentDiagnostic: ConeSimpleDiagnostic?) {\n-        NonError(ConeTypeUnifier.NonErrorComponentWrongPositionInUnionTypeDiagnostic),\n-        NestedUnionNonError(ConeTypeUnifier.NonErrorComponentInNestedUnionTypeDiagnostic),\n-        BoundedByRichError(null),\n-    }\n-\n-    private fun ConeKotlinType.richErrorness(supertypeSupplier: SupertypeSupplier): RichErrorness {\n-        if (this is ConeUnionType) return if (this.primaryType.isNothing) BoundedByRichError else NestedUnionNonError\n-        val symbol = unwrapToSimpleTypeUsingLowerBound().toSymbol(session) ?: return BoundedByRichError\n-        return symbol.richErrorness(supertypeSupplier)\n+    private fun ConeKotlinType.isBoundedByRichError(): Boolean {\n+        if (this is ConeUnionType) return this.primaryType.isNothing\n+        val symbol = unwrapToSimpleTypeUsingLowerBound().toSymbol(session) ?: return false\n+        return symbol.isBoundedByRichError()\n     }\n \n-    private fun FirClassifierSymbol<*>.richErrorness(supertypeSupplier: SupertypeSupplier): RichErrorness {\n+    private fun FirClassifierSymbol<*>.isBoundedByRichError(): Boolean {\n         return when (this) {\n-            is FirRegularClassSymbol -> if (isRichError || classId == StandardClassIds.RichError) BoundedByRichError else NonError\n-            is FirTypeAliasSymbol -> {\n-                val expansionSession = sessionForExpansionOrNull(expandNonLibraryTypeAlias = true)!!\n-                // supertypeSupplier.expansionForTypeAlias returns null for recursive type aliases.\n-                // We want to return `BoundedByRichError` in this case, so that we don't report bogus\n-                // NON_ERROR_COMPONENT_WRONG_POSITION_IN_UNION_TYPE.\n-                supertypeSupplier.expansionForTypeAlias(fir, expansionSession)?.richErrorness(supertypeSupplier) ?: BoundedByRichError\n-            }\n+            is FirRegularClassSymbol -> isRichError || classId == StandardClassIds.RichError\n+            // Typealias should only be encountered during first round of supertype resolution.\n+            // We return true to not produce bogus errors. If the typealias expansion is not bounded by RichError,\n+            // we'll produce the errors during the second round in breakLoops.\n+            is FirTypeAliasSymbol -> true\n             // It's safe to access fir because own type parameters and containing class type parameter bounds are guaranteed to be resolved\n             // before resolving the rest of callable signatures.\n-            is FirTypeParameterSymbol -> if (fir.bounds.any {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4588314871"
+    },
+    "label": "POSITIVE",
+    "description": "The enum maps rich-error classifications to diagnostics without showing the predicates that distinguish an ordinary invalid component from an invalid nested union.",
+    "provenance": {
+        "workItemId": "pr-9481-43b80ca70b47ff4b",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

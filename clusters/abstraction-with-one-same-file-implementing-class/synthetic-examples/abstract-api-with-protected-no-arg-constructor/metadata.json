@@ -1,0 +1,11 @@
+{
+    "id": "abstract-api-with-protected-no-arg-constructor",
+    "fileName": "TextValidator.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 1,
+            "end": 1
+        }
+    ]
+}

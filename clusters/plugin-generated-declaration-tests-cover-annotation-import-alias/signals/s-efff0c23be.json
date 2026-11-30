@@ -1,0 +1,31 @@
+{
+    "id": "s-efff0c23be",
+    "idempotencyKey": "pr-9848-3153d18451acb73a|1|NEGATIVE|plugins/plugin-sandbox/testData/diagnostics/memberGen/topLevelCallables_importAlias.kt|21656c3bd6788ff24143c34b18085b8cff19f103|9:10",
+    "fileRevision": {
+        "path": "plugins/plugin-sandbox/testData/diagnostics/memberGen/topLevelCallables_importAlias.kt",
+        "revision": "21656c3bd6788ff24143c34b18085b8cff19f103",
+        "expectedRanges": [
+            {
+                "start": 9,
+                "end": 10
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9848,
+        "title": "KT-91614 [Analysis API] `KotlinAnnotationsResolver` ignores import aliases",
+        "discussionMessages": [
+            "Ideally, it should be covered by `plugins/plugin-sandbox/testData/diagnostics` tests if possible to ensure that the Analysis API is aligned with the compiler (like in https://github.com/JetBrains/kotlin/commit/51f8db935874c0cd1afd7b9c57c61fe192d259ae)",
+            "Added two tests https://github.com/JetBrains/kotlin/pull/9848/changes/cac3cf711009d1389cb059ff064965c0ed770db6"
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/plugins/plugin-sandbox/testData/diagnostics/memberGen/topLevelCallables_importAlias.kt\n@@ -0,0 +1,16 @@\n+// RUN_PIPELINE_TILL: CODEGEN\n+package foo\n+\n+import org.jetbrains.kotlin.plugin.sandbox.DummyFunction as Dummy\n+\n+@Dummy\n+class MySuperClass {\n+    fun test() {\n+        val s = dummyMySuperClass(this)\n+        takeString(s)\n+    }\n+}\n+\n+fun takeString(s: String) {}\n+\n+/* GENERATED_FIR_TAGS: classDeclaration, functionDeclaration, localProperty, propertyDeclaration, thisExpression */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9848#discussion_r4598871757"
+    },
+    "label": "NEGATIVE",
+    "description": "A compiler diagnostics test calls the generated top-level function and checks its return type when the generating annotation is imported under an alias.",
+    "provenance": {
+        "workItemId": "pr-9848-3153d18451acb73a",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

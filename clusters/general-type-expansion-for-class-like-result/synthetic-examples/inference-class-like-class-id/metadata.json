@@ -1,0 +1,7 @@
+{
+    "id": "inference-class-like-class-id",
+    "fileName": "InferenceUtils.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/types/InferenceUtils.kt"
+}

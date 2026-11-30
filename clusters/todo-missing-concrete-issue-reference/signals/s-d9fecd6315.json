@@ -1,0 +1,36 @@
+{
+    "id": "s-d9fecd6315",
+    "idempotencyKey": "pr-9969-a43c2267912bc273|0|POSITIVE|compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/scopes/impl/FirGeneratedScopes.kt|0ad82fb26107d66b84631301dfa162235876d88b|42:42",
+    "fileRevision": {
+        "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/scopes/impl/FirGeneratedScopes.kt",
+        "revision": "0ad82fb26107d66b84631301dfa162235876d88b",
+        "expectedRanges": [
+            {
+                "start": 42,
+                "end": 42
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9969,
+        "title": "[Lombok] Resolve user type parameter bounds when possible",
+        "discussionMessages": [
+            "I have this idea that we could update `getTypeResolver` to accept an additional `FirScope` parameter and add it to the calculated `prepareOuterScopes` list when present. This would allow the provided `PluginTypeResolver` to resolve to ***declared*** nested classifiers, creating a more complete scope for the resolver yet still avoiding recursion. Thoughts? I'll remove these comments either way and write up a ticket if we like the idea.\n\ncc: @demiurg906 \n\n~~For example, this doesn't work even with the changes of this PR:~~\n```kotlin\n@Builder\nclass Tree<T : <!UNRESOLVED_REFERENCE!>Node<!>>(val root: T) {\n  interface Node\n}\n```\n~~(`UNRESOLVED_REFERENCE` is reported where it is because the fake source for the `Tree.TreeBuilder` type parameter bound points at the original bound location.)~~\n\n~~But if we included `regularDeclaredScope`/`regularNestedClassifierScope` in `PluginTypeResolver`, this should work.~~\n\nWhoops. `UNRESOLVED_REFERENCE` is reported because nested classifiers are not in scope when resolving type parameter bounds. Error is reported even without the `@Builder` annotation. `Tree.Node` resolves just fine with and without Lombok annotation.\n\nSo maybe it's better not to include the context scopes? Maybe we need a `PluginTypeResolver.withScope(...)` function so plugin authors can do this themselves?",
+            "I'd probably create an issue with the title like \"consider including ... \" to the plugin API subsystem. I feel that currently we don't have enough time to handle it properly... but we may discuss it in 1-1-1 mode tomorrow or on Friday if you like. The idea itself is probably reasonable, as some plugin authors at some time may require it :)",
+            "It could be dangerous, as declarations from this scope would be visible, but their supertypes could be not resolved yet. And I'm not sure how to properly guard plugins from accessing them.",
+            "[KT-91849](https://youtrack.jetbrains.com/issue/KT-91849) Plugin API: Provide API to use `DeclarationGenerationContext`'s `declaredScope` to enhance `typeResolver`",
+            "> but their supertypes could be not resolved yet.\n\nBit of a tangent, but why is this important?\n\n```\nclass Tree<T : Tree.Node>(val root: T) : Comparable<Tree> {\n  interface Node : Comparable<Node>\n}\n```\n\nWhen generating a declaration within `Tree`, `context.declaredScope` should only contain the `Node` classifier. I don't think it's required that `Comparable` be resolved here to include `Node` in scope? We can't include the nested scopes of `Node` itself, nor can we include supertype scopes for `Tree`, but we should be able to safely add the `FirNestedClassifierScopeImpl` for `Tree`, right?\n\n> And I'm not sure how to properly guard plugins from accessing them.\n\nPlugins can already attempt to access them through `context.declaredScope` right now. I'm not sure it introduces any additional danger to allow resolving types from this scope if desired?",
+            "> why is this important?\n\nI'm not sure, just gut feeling. I could be wrong.\n\n> We can't include the nested scopes of Node itself, nor can we include supertype scopes for Tree, but we should be able to safely add the FirNestedClassifierScopeImpl for Tree, right?\n\nYou're right.\n\n> I'm not sure it introduces any additional danger to allow resolving types from this scope if desired?\n\nTrue."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/scopes/impl/FirGeneratedScopes.kt\n+++ b/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/scopes/impl/FirGeneratedScopes.kt\n@@ -39,7 +39,6 @@\n             regularDeclaredScope: FirClassDeclaredMemberScope?,\n             scopeForGeneratedClass: Boolean\n         ): FirGeneratedClassDeclaredMemberScope? {\n-            // TODO(KT-?): include 'regularDeclaredScope' in type resolver.\n             @OptIn(FirExtensionApiInternals::class)\n             val typeResolver = useSiteSession.pluginTypeResolverFactory.getTypeResolver(classSymbol)\n \n@@ -122,7 +121,6 @@\n             classSymbol: FirClassSymbol<*>,\n             regularNestedClassifierScope: FirNestedClassifierScope?,\n         ): FirGeneratedClassNestedClassifierScope? {\n-            // TODO(KT-?): include 'regularNestedClassifierScope' in type resolver.\n             @OptIn(FirExtensionApiInternals::class)\n             val typeResolver = useSiteSession.pluginTypeResolverFactory.getTypeResolver(classSymbol)\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9969#discussion_r4616448274"
+    },
+    "label": "POSITIVE",
+    "description": "A placeholder TODO next to resolver creation presents a deferred scope change as planned and has no real tracking issue.",
+    "provenance": {
+        "workItemId": "pr-9969-a43c2267912bc273",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    },
+    "syntheticExampleId": "todo-placeholder-issue-id"
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-c6d69147f4",
+    "idempotencyKey": "pr-9365-32a12a3da3118d5f|1|NEGATIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/modules/CliJavaModuleResolver.kt|c3de32e3b0e4350498e45e5e36d7f7646dd60a12|42:42",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/modules/CliJavaModuleResolver.kt",
+        "revision": "c3de32e3b0e4350498e45e5e36d7f7646dd60a12",
+        "expectedRanges": [
+            {
+                "start": 42,
+                "end": 42
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9365,
+        "title": "KT-90201, KT-90203: abstracting away the uses of VirtualFiles in the binary class reading code",
+        "discussionMessages": [
+            "On all call-sites you pass the same reference to `CliVirtualFileFinder.findSourceOrBinaryClassFile`, just on different receivers. It would make more sense, if you pass the `finder: CliVirtualFileFinder` here instead of callback and call the function directly inside the resolver.",
+            "ok, done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/modules/CliJavaModuleResolver.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/modules/CliJavaModuleResolver.kt\n@@ -21,6 +21,7 @@\n import com.intellij.openapi.vfs.StandardFileSystems\n import com.intellij.openapi.vfs.VfsUtilCore\n import com.intellij.openapi.vfs.VirtualFile\n+import org.jetbrains.kotlin.cli.jvm.compiler.CliVirtualFileFinder\n import org.jetbrains.kotlin.idea.KotlinFileType\n import org.jetbrains.kotlin.jvm.environment.JvmClasspathRootId\n import org.jetbrains.kotlin.load.java.structure.JavaAnnotation\n@@ -32,28 +33,33 @@\n \n \n /**\n- * @param findSourceOrBinaryClassFile Finds the `.class`/`.sig` or `.java` file declaring a class anywhere on the classpath, to tell\n- *  which module owns the class (see `CliVirtualFileFinder.findSourceOrBinaryClassFile`).\n+ * @param classpathFinder Finds the file declaring a class anywhere on the classpath, to tell which module owns the class.\n  */\n class CliJavaModuleResolver(\n     private val moduleGraph: JavaModuleGraph,\n     private val userModules: List<JavaModule>,\n     private val systemModules: List<JavaModule.Explicit>,\n-    private val findSourceOrBinaryClassFile: (ClassId) -> BinaryClassFileHandle?,\n+    private val classpathFinder: CliVirtualFileFinder,\n ) : JavaModuleResolver {\n     init {\n         assert(userModules.count(JavaModule::isSourceModule) <= 1) {\n             \"Modules computed by ClasspathRootsResolver cannot have more than one source module: $userModules\"\n         }\n-        // `findJavaModule(rootId)` looks in the system modules first, which is only correct if no root belongs to both.\n-        val systemRootIds = systemModules.flatMapTo(HashSet()) { module -> module.moduleRoots.map { root -> root.id } }\n-        assert(userModules.none { module -> module.moduleRoots.any { root -> root.id in systemRootIds } }) {\n-            \"A classpath root cannot belong to both a system module and a user module: $userModules\"\n+        // `findJavaModule(rootId)` takes the first module owning a root, which is only correct if the modules sharing a root have\n+        // the same name: one module which is both a system and a user module.\n+        val systemModuleNames = systemModules.flatMap { module -> module.moduleRoots.map { root -> root.id to module.name } }.toMap()\n+        for (module in userModules) {\n+            for (root in module.moduleRoots) {\n+                val systemModuleName = systemModuleNames[root.id] ?: continue\n+                check(systemModuleName == module.name) {\n+                    \"The classpath root ${root.file} belongs to the system module $systemModuleName and the user module ${module.name}\"\n+                }\n+            }\n         }\n     }\n \n     override fun getAnnotationsForModuleOwnerOfClass(classId: ClassId): List<JavaAnnotation>? {\n-        val classFile = findSourceOrBinaryClassFile(classId) ?: return null\n+        val classFile = classpathFinder.findSourceOrBinaryClassFile(classId) ?: return null\n         // Every Java source root being compiled belongs to the source module, whichever of them holds `module-info.java`.\n         val module = if (classFile.extension == JavaFileType.DEFAULT_EXTENSION) sourceModule else findJavaModule(classFile.rootId)\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9365#discussion_r4561220734"
+    },
+    "label": "NEGATIVE",
+    "description": "The module resolver takes the classpath finder and invokes its class-lookup method directly, so callers supply only the receiver that varies.",
+    "provenance": {
+        "workItemId": "pr-9365-32a12a3da3118d5f",
+        "analysisBatchId": "c4235d7cad363b47fd06f5a4"
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "id": "s-adadcd9c3d",
+    "idempotencyKey": "pr-9905-4b0369824f9f79e7|5|NEGATIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt|74fdd1dc9052608b077eafa63fc613a0f1048b7f|462:463,505:506",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt",
+        "revision": "74fdd1dc9052608b077eafa63fc613a0f1048b7f",
+        "expectedRanges": [
+            {
+                "start": 462,
+                "end": 463
+            },
+            {
+                "start": 505,
+                "end": 506
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9905,
+        "title": "Lombok: fixes around Builder & Singular in frontend (KT-91706, KT-91440, KT-89048)",
+        "discussionMessages": [
+            "Worth moving opt-in directly to places where it's needed.",
+            "This comment applies to all such opt-ins in this and other files."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n@@ -451,18 +449,26 @@\n         }\n     }\n \n-    @OptIn(SymbolInternals::class)\n-    context(generatedFunctions: MutableMap<Name, FirNamedFunctionSymbol>, generatedVariables: MutableMap<Name, FirVariableSymbol<*>>)\n+    context(\n+        generatedFunctions: MutableMap<Name, MutableList<FirNamedFunctionSymbol>>,\n+        generatedVariables: MutableMap<Name, MutableList<FirVariableSymbol<*>>>\n+    )\n     private fun addBuilderCallables(\n         builderSymbol: FirClassSymbol<*>,\n         existingFunctionNames: Set<Name>,\n         existingVariableNames: Set<Name>,\n         typeResolver: PluginTypeResolver?,\n     ) {\n+        @OptIn(SymbolInternals::class)\n         val builderFir = builderSymbol.fir as? FirRegularClass\n         val isExplicitBuilder = builderSymbol.generatedBuilderClassKey == null\n+        val builderClassNames = hashSetOf<String>()\n \n         for ((builder, ownerDeclarationSymbol, items) in builderSymbol.getDescriptionsOfBuilderClass()) {\n+            val builderClassName = builder.builderClassName ?: session.lombokService.config.builderClassName\n+            val allowSetterClashes = builderClassName !in builderClassNames\n+            builderClassNames += builderClassName\n+\n             val typeParametersMapping = ownerDeclarationSymbol.extractTypeParametersMapping(\n                 newContainingDeclarationSymbol = builderSymbol, typeResolver, existingDeclaration = true\n             )\n@@ -482,7 +488,7 @@\n                 val singular = item.singular\n                 val newSource = item.variable.source?.fakeElement(KtFakeSourceElementKind.PluginGenerated.Default)\n \n-                generatedVariables.addIfNonClashing(itemName, existingVariableNames) {\n+                generatedVariables.addVariableIfNonClashingWithSources(itemName, existingVariableNames) {\n                     val key = BuilderGeneratorKey(BuilderDeclarationType.Field)\n                     if (builderSymbol.hasJavaOrigin) {\n                         buildJavaField {\n@@ -496,7 +502,8 @@\n                                 Visibilities.Private, Modality.OPEN, Visibilities.Private.toEffectiveVisibility(builderSymbol)\n                             )\n                             isLocal = false\n+                            @OptIn(SymbolInternals::class)\n                             returnTypeRef = item.variable.fir.returnTypeRef\n                             name = it\n                             isVar = false\n                             symbol = FirFieldSymbol(CallableId(builderSymbol.classId, it))\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9905#discussion_r4640340917"
+    },
+    "label": "NEGATIVE",
+    "description": "Limits the builder-callable SymbolInternals opt-ins to the raw builder declaration read and the Java field return type assignment.",
+    "provenance": {
+        "workItemId": "pr-9905-4b0369824f9f79e7",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

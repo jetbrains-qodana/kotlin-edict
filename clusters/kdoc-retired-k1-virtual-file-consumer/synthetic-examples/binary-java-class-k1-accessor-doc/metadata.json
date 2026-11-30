@@ -1,0 +1,11 @@
+{
+    "id": "binary-java-class-k1-accessor-doc",
+    "fileName": "BinaryJavaClass.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 17,
+            "end": 17
+        }
+    ]
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-bdfac26381",
+    "idempotencyKey": "pr-9365-52bf26dfacdd2783|0|POSITIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/KotlinCoreEnvironment.kt|52d5c0629ca863353bedbcd0f98e583e823c1124|279:279",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/KotlinCoreEnvironment.kt",
+        "revision": "52d5c0629ca863353bedbcd0f98e583e823c1124",
+        "expectedRanges": [
+            {
+                "start": 279,
+                "end": 279
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9365,
+        "title": "KT-90201, KT-90203: abstracting away the uses of VirtualFiles in the binary class reading code",
+        "discussionMessages": [
+            "`enableSearchInCtSym = releaseTarget != null`",
+            "done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/KotlinCoreEnvironment.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/KotlinCoreEnvironment.kt\n@@ -276,12 +225,12 @@\n             perfManager,\n         )\n \n-        val fileFinderFactory = CliVirtualFileFinderFactory(rootsIndex, releaseTarget != null, perfManager)\n+        val fileFinderFactory = CliVirtualFileFinderFactory(rootsIndex, enableSearchInCtSym = releaseTarget != null, perfManager)\n         project.registerService(\n             JavaModuleResolver::class.java,\n             CliJavaModuleResolver(\n                 classpathRootsResolver.javaModuleGraph, javaModules, javaModuleFinder.systemModules.toList(),\n-                fileFinderFactory.create(JvmClasspath.ProjectLibraries())::findSourceOrBinaryClassFile,\n+                fileFinderFactory.create(JvmClasspath.ProjectLibraries()),\n             )\n         )\n \n@@ -295,8 +244,3 @@\n         project.setupHighestLanguageLevel()\n     }\n \n-    private fun collectAdditionalSources(project: MockProject) {\n-        var unprocessedSources: Collection<KtFile> = sourceFiles\n-        val processedSources = HashSet<KtFile>()\n-        val processedSourcesByExtension = HashMap<CollectAdditionalSourcesExtension, Collection<KtFile>>()\n-        // repeat feeding extensions with sources while new sources a being added\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9365#discussion_r4561198476"
+    },
+    "label": "POSITIVE",
+    "description": "The virtual file finder factory receives the ct.sym search toggle positionally, leaving the purpose of the release-target check implicit.",
+    "provenance": {
+        "workItemId": "pr-9365-52bf26dfacdd2783",
+        "analysisBatchId": "c4235d7cad363b47fd06f5a4"
+    }
+}

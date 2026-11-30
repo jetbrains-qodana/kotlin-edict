@@ -1,0 +1,31 @@
+{
+    "id": "s-64ed03d687",
+    "idempotencyKey": "pr-9808-148968c7994f4fa9|0|NEGATIVE|analysis/analysis-api-standalone/analysis-api-standalone-fir/src/org/jetbrains/kotlin/analysis/api/standalone/fir/projectStructure/BuiltinsVirtualFileProviderCliImpl.kt|dbb1d0234e01d8938a93082764c646a23208c87e|33:34",
+    "fileRevision": {
+        "path": "analysis/analysis-api-standalone/analysis-api-standalone-fir/src/org/jetbrains/kotlin/analysis/api/standalone/fir/projectStructure/BuiltinsVirtualFileProviderCliImpl.kt",
+        "revision": "dbb1d0234e01d8938a93082764c646a23208c87e",
+        "expectedRanges": [
+            {
+                "start": 33,
+                "end": 34
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9808,
+        "title": "Detach fallback built-ins in Standalone",
+        "discussionMessages": [
+            "This could definitely use a comment explaining that we are creating in-memory files to avoid duplicates with the regular stdlib builtins.",
+            "Added the comment in https://github.com/JetBrains/kotlin/pull/9808/commits/6accb05003da2b3428a15523e67eabfe76766d6e."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-standalone/analysis-api-standalone-fir/src/org/jetbrains/kotlin/analysis/api/standalone/fir/projectStructure/BuiltinsVirtualFileProviderCliImpl.kt\n+++ b/analysis/analysis-api-standalone/analysis-api-standalone-fir/src/org/jetbrains/kotlin/analysis/api/standalone/fir/projectStructure/BuiltinsVirtualFileProviderCliImpl.kt\n@@ -29,6 +29,10 @@\n     }\n }\n \n+/**\n+ * Holds in-memory copies of built-in files, so that they don't clash with regular virtual files of the same `kotlin-stdlib` JAR\n+ * when it is also a library of the analyzed project. This typically only happens in the Analysis API tests.\n+ */\n private class BuiltinVirtualFileSystem(filesFactory: () -> Set<VirtualFile>) : DeprecatedVirtualFileSystem(), NonPhysicalFileSystem {\n     private val filesByPath by lazy(LazyThreadSafetyMode.PUBLICATION) { filesFactory().associateBy { it.path } }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9808#discussion_r4603394384"
+    },
+    "label": "NEGATIVE",
+    "description": "The in-memory built-ins file system documents that detached copies avoid collisions with the same standard-library resources when that JAR is also a project dependency.",
+    "provenance": {
+        "workItemId": "pr-9808-148968c7994f4fa9",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-70645d705e",
+    "idempotencyKey": "pr-9481-4a9f9b880df7732e|0|NEGATIVE|compiler/testData/diagnostics/tests/richErrors/typealiasToUnionGeneric.kt|8f49ad6141a8c4a691848f749a8428a534972b02|11:11",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/richErrors/typealiasToUnionGeneric.kt",
+        "revision": "8f49ad6141a8c4a691848f749a8428a534972b02",
+        "expectedRanges": [
+            {
+                "start": 11,
+                "end": 11
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "Do you have a test with `ListRes<MyError>` and another one where it's defined as `List<T | E>`?",
+            "Good call, `List<T | E>` uncovered a bug.",
+            "[KT-91566](https://youtrack.jetbrains.com/issue/KT-91566)"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/tests/richErrors/typealiasToUnionGeneric.kt\n+++ b/compiler/testData/diagnostics/tests/richErrors/typealiasToUnionGeneric.kt\n@@ -1,4 +1,4 @@\n-// RUN_PIPELINE_TILL: FRONTEND\n+// RUN_PIPELINE_TILL: CODEGEN\n // FIR_DUMP\n // WITH_STDLIB\n error class E\n@@ -8,11 +8,12 @@\n fun resString(): ListRes<String> = listOf(\"\")\n fun resNullableString(): ListRes<String?> = listOf(null)\n fun listRes(l: List<Int>): ListRes<Int> = l\n-fun nestedListRes(): ListRes<ListRes<Int>> = <!RETURN_TYPE_MISMATCH!>listOf(listOf(\"\"))<!>\n+fun listResOfE(l: List<E>): ListRes<E> = l\n+fun nestedListRes(): ListRes<ListRes<Int>> = listOf(listOf(1))\n fun <T> id(x: ListRes<T>): ListRes<T> = x\n fun star(x: ListRes<*>) { }\n fun inProjection(x: ListRes<in Int>) {}\n-fun mapOfListRes(m: Map<String, <!UNRESOLVED_REFERENCE!>Res<!><Int>>) {}\n+fun mapOfListRes(m: Map<String, ListRes<Int>>) {}\n \n /* GENERATED_FIR_TAGS: classDeclaration, functionDeclaration, nullableType, stringLiteral, typeAliasDeclaration,\n typeAliasDeclarationWithTypeParameter, typeParameter */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4541160375"
+    },
+    "label": "NEGATIVE",
+    "description": "The generic union-alias test checks that a list of the error type is accepted as the normal list component when that same error type is also the alias's type argument.",
+    "provenance": {
+        "workItemId": "pr-9481-4a9f9b880df7732e",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

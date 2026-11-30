@@ -1,0 +1,32 @@
+{
+    "id": "s-7839494a1c",
+    "idempotencyKey": "pr-9742-ed7921fb10d94fb8|1|NEGATIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/util/ContextCollector.kt|10fd52d43b4b1b59b650c4790e91ecdd147936e3|697:698",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/util/ContextCollector.kt",
+        "revision": "10fd52d43b4b1b59b650c4790e91ecdd147936e3",
+        "expectedRanges": [
+            {
+                "start": 697,
+                "end": 698
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9742,
+        "title": "KT-91484 [AA FIR] ContextCollector: fix various differences from compiler behavior",
+        "discussionMessages": [
+            "/final",
+            "The change itself is OK, but this KDoc looks more like a comment near `if (regularClass.isLocal) {`.",
+            "Done: b32594a51403"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/util/ContextCollector.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/util/ContextCollector.kt\n@@ -691,14 +691,11 @@\n         dumpContext(propertyAccessExpression, ContextKind.SELF, hasBodyContext = false)\n     }\n \n-    /**\n-     * Stores a local [regularClass] in the enclosing local scope before processing its annotations and header, as\n-     * [runAllPhasesForLocalClassLikeDeclarations][org.jetbrains.kotlin.fir.resolve.transformers.body.resolve.runAllPhasesForLocalClassLikeDeclarations]\n-     * does, so that the class is visible in its own annotations, type parameters and supertypes.\n-     */\n     override fun visitRegularClass(regularClass: FirRegularClass) = withProcessor(regularClass) {\n         dumpContext(regularClass, ContextKind.SELF)\n \n+        // Like `runAllPhasesForLocalClassLikeDeclarations`, store a local class before its annotations and header,\n+        // so that the class is visible in its own annotations, type parameters and supertypes.\n         if (regularClass.isLocal) {\n             context.storeClassOrTypealiasIfNotNested(regularClass, regularClass.moduleData.session)\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9742#discussion_r4626474241"
+    },
+    "label": "NEGATIVE",
+    "description": "An inline comment by the local-class branch explains why registration precedes visiting annotations and the class header.",
+    "provenance": {
+        "workItemId": "pr-9742-ed7921fb10d94fb8",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

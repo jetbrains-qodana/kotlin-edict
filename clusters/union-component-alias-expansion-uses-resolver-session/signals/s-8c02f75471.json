@@ -1,0 +1,31 @@
+{
+    "id": "s-8c02f75471",
+    "idempotencyKey": "pr-9481-253a4be20b22b073|2|POSITIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt|5ffa23aea01a51b2348586d283160b64bb97aecb|652:652",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt",
+        "revision": "5ffa23aea01a51b2348586d283160b64bb97aecb",
+        "expectedRanges": [
+            {
+                "start": 652,
+                "end": 652
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "I feel like during the first round (`expandTypeAliases = false`) we don't need expansion at all.\n\nAnd on the second one we might just call a regular `fullyExpandedType` like `it.coneType.fullyExpandedType(session) { supertypeSupplier.expansionForTypeAlias(it, session) }`.\nAnd we shouldn't be afraid of caching this time.",
+            "I was able to make it work by changing `expandTypeAliases` from a boolean to a tri-state enum.\r\n\r\nIn the process, I somehow ended up rewriting `isNonRichError` and `isBoundedByRichError` and I think they're much more understandable now."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n@@ -647,16 +647,21 @@\n                 }\n             }\n             is FirUnionTypeRef -> {\n-                val coneTypes = typeRef.types.mapTo(mutableListOf()) {\n-                    if (expandTypeAliases) {\n-                        it.coneType.fullyExpandedType(session)\n+                val coneTypes = typeRef.types.mapTo(mutableListOf()) { component ->\n+                    // Unless aliasedTypeExpansionGloballyDisabled, components were already expanded in the `is FirUserTypeRef` branch.\n+                    // Here, we need to expand the components even if aliasedTypeExpansionGloballyDisabled, so that we correctly\n+                    // report diagnostics like NULLABLE_ERROR_COMPONENT_IN_UNION_TYPE.\n+                    if (expandTypeAliases && aliasedTypeExpansionGloballyDisabled) {\n+                        component.coneType.fullyExpandedType(session) {\n+                            supertypeSupplier.expansionForTypeAlias(it, it.symbol.sessionForExpansionOrNull(true)!!)\n+                        }\n                     } else {\n-                        it.coneType.fullyExpandedWith(supertypeSupplier)\n+                        component.coneType\n                     }\n                 }\n \n                 val firstType = coneTypes.first()\n-                val primaryType = if (firstType.isNonRichError(supertypeSupplier)) {\n+                val primaryType = if (!firstType.isBoundedByRichError()) {\n                     coneTypes.removeAt(0)\n                     firstType.applyIf(typeRef.isMarkedNullable) {\n                         withNullability(true, session.typeContext)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4541034570"
+    },
+    "label": "POSITIVE",
+    "description": "The union branch's enabled alias-expansion path invokes the standard expander without the active supertype supplier.",
+    "provenance": {
+        "workItemId": "pr-9481-253a4be20b22b073",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

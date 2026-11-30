@@ -1,0 +1,35 @@
+{
+    "id": "s-02da6fc197",
+    "idempotencyKey": "pr-9905-4b0369824f9f79e7|7|NEGATIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt|74fdd1dc9052608b077eafa63fc613a0f1048b7f|697:698,711:712",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt",
+        "revision": "74fdd1dc9052608b077eafa63fc613a0f1048b7f",
+        "expectedRanges": [
+            {
+                "start": 697,
+                "end": 698
+            },
+            {
+                "start": 711,
+                "end": 712
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9905,
+        "title": "Lombok: fixes around Builder & Singular in frontend (KT-91706, KT-91440, KT-89048)",
+        "discussionMessages": [
+            "Worth moving opt-in directly to places where it's needed.",
+            "This comment applies to all such opt-ins in this and other files."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n@@ -672,7 +687,6 @@\n         }\n     }\n \n-    @OptIn(DirectDeclarationsAccess::class, SymbolInternals::class)\n     protected fun FirClassSymbol<*>.existingBuilder(builderClassName: Name): FirClassSymbol<*>? {\n         var existingBuilder: FirClassSymbol<*>? = null\n         /**\n@@ -680,6 +694,8 @@\n          * Conversely, Java FIR declarations do not include nested classes, while Kotlin FIR declarations do.\n          * Thus, different strategies are required to check if a builder already exists.\n          */\n+        @OptIn(SymbolInternals::class)\n+        val fir = fir\n         if (fir is FirJavaClass) {\n             val nestedClassifierScope = fir.scopeProvider.getNestedClassifierScope(fir, session, ScopeSession())\n             nestedClassifierScope?.processClassifiersByName(builderClassName) {\n@@ -692,7 +708,8 @@\n             // Matched by name rather than \"first nested class\" because the entity may also have an\n             // unrelated nested class declared first — e.g. an explicit companion object hosting the\n             // `@Builder`-annotated factory function itself.\n+            @OptIn(DirectDeclarationsAccess::class)\n             existingBuilder = fir.declarations.firstNotNullOfOrNull {\n                 runIf(it is FirRegularClass && it.name == builderClassName) {\n                     it.symbol\n                 }\n@@ -706,14 +723,13 @@\n      * [ownerDeclarationSymbol], or `null` if it gets none.\n      */\n     private fun T.getBuilderFactoryName(ownerDeclarationSymbol: FirBasedSymbol<*>, containingClassSymbol: FirClassSymbol<*>): Name? {\n-        // Where the `builder()` factory belongs: for a static builder it has to be callable without an\n-        // instance, which in Kotlin means the entity's companion object and in Java a static method on the\n-        // entity; for a `@Builder` method it is an instance method on the entity, since the builder it\n-        // returns captures that very instance.\n         val shouldAddBuilderFactory = when {\n+            // inside Java, we always generate the factory in a containing Java class\n             containingClassSymbol.hasJavaOrigin -> true\n-            ownerDeclarationSymbol.isStaticOrCompanionMemberDeclaration -> containingClassSymbol.isCompanion\n-            else -> !containingClassSymbol.isCompanion\n+            // if a regular named function is annotated, we generate the factory outside the companion (non-\"static\" case)\n+            ownerDeclarationSymbol.isNamedNeitherStaticNorCompanionFunction -> !containingClassSymbol.isCompanion\n+            // if a class or a static / companion function is annotated, we generate the factory inside the companion (\"static\" case)\n+            else -> containingClassSymbol.isCompanion\n         }\n \n         // A `null` name is `builderMethodName = \"\"`, which Lombok documents as suppressing the factory:\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9905#discussion_r4640340917"
+    },
+    "label": "NEGATIVE",
+    "description": "Opts in to SymbolInternals only when obtaining the class FIR and to DirectDeclarationsAccess only when searching raw declarations for an existing builder.",
+    "provenance": {
+        "workItemId": "pr-9905-4b0369824f9f79e7",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

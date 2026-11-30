@@ -1,0 +1,5 @@
+{
+    "id": "bare-type-parameter-substitution-in-unsupported-union-aliases",
+    "language": "Kotlin",
+    "status": "Pending"
+}

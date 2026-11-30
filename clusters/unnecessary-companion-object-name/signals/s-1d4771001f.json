@@ -1,0 +1,31 @@
+{
+    "id": "s-1d4771001f",
+    "idempotencyKey": "pr-9365-3cb653cfe3aac372|1|NEGATIVE|compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/kotlin/ClassFileHandleKotlinClass.kt|c3de32e3b0e4350498e45e5e36d7f7646dd60a12|57:57",
+    "fileRevision": {
+        "path": "compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/kotlin/ClassFileHandleKotlinClass.kt",
+        "revision": "c3de32e3b0e4350498e45e5e36d7f7646dd60a12",
+        "expectedRanges": [
+            {
+                "start": 57,
+                "end": 57
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9365,
+        "title": "KT-90201, KT-90203: abstracting away the uses of VirtualFiles in the binary class reading code",
+        "discussionMessages": [
+            "Do you really need named companion object here?",
+            "No, a leftover. Made anonymous."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/kotlin/ClassFileHandleKotlinClass.kt\n+++ b/compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/kotlin/ClassFileHandleKotlinClass.kt\n@@ -54,7 +54,7 @@\n     override fun hashCode() = classFile.hashCode()\n     override fun toString() = \"${this::class.java.simpleName}: $classFile\"\n \n-    companion object Factory {\n+    companion object {\n         /**\n          * Reads [classFile], returning the Kotlin class, or the content of a\n          * class file without Kotlin metadata, or `null` for a file which cannot be read anymore (a jar deleted during the compilation).\n@@ -80,7 +80,8 @@\n                     // Valid situation. User can delete jar file.\n                 } catch (_: NoSuchFileException) {\n                     // Same (see FL-32618 as an exception example)\n-                } catch (e: Throwable) {\n+                } catch (e: Exception) {\n+                    // `ControlFlowException` is a marker interface, so it cannot have a `catch` branch of its own.\n                     if (e is ControlFlowException) throw e\n                     throw fileReadingError(e, classFile)\n                 }\n@@ -88,7 +89,7 @@\n             }\n         }\n \n-        private fun fileReadingError(e: Throwable, classFile: BinaryClassFileHandle): Throwable =\n+        private fun fileReadingError(e: Exception, classFile: BinaryClassFileHandle): Throwable =\n             IllegalStateException(\"Could not read file: ${classFile.pathForDiagnostics}\", e)\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9365#discussion_r4561147166"
+    },
+    "label": "NEGATIVE",
+    "description": "The companion object groups class-file construction methods without introducing an unnecessary explicit name.",
+    "provenance": {
+        "workItemId": "pr-9365-3cb653cfe3aac372",
+        "analysisBatchId": "c4235d7cad363b47fd06f5a4"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-9a1c74565c",
+    "idempotencyKey": "pr-9481-b48fe455da1d0902|1|NEGATIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/calls/stages/ArgumentCheckingProcessor.kt|8f49ad6141a8c4a691848f749a8428a534972b02|352:352",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/calls/stages/ArgumentCheckingProcessor.kt",
+        "revision": "8f49ad6141a8c4a691848f749a8428a534972b02",
+        "expectedRanges": [
+            {
+                "start": 352,
+                "end": 352
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "I feel like `primaryTypeOrSelfForUnion` or something like that might be useful",
+            "Introduced `ConeKotlinType.primaryTypeIfUnion`"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/calls/stages/ArgumentCheckingProcessor.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/calls/stages/ArgumentCheckingProcessor.kt\n@@ -349,7 +349,7 @@\n                 val nullableExpectedType = expectedType.withNullability(nullable = true, session.typeContext)\n \n                 if (csBuilder.addSubtypeConstraintIfCompatible(\n-                        argumentType.fullyExpandedType().let { if (it is ConeUnionType) it.primaryType else it },\n+                        argumentType.fullyExpandedType().primaryTypeIfUnion(),\n                         nullableExpectedType,\n                         position,\n                     )\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4540363973"
+    },
+    "label": "NEGATIVE",
+    "description": "The nullable receiver subtype check uses primaryTypeIfUnion to select the union's primary type or preserve the expanded non-union type.",
+    "provenance": {
+        "workItemId": "pr-9481-b48fe455da1d0902",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

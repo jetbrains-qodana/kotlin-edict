@@ -1,0 +1,12 @@
+{
+    "id": "provider-early-return-locality",
+    "fileName": "EarlyReturnLocality.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 12,
+            "end": 12
+        }
+    ],
+    "contextPath": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirSymbolProvider.kt"
+}

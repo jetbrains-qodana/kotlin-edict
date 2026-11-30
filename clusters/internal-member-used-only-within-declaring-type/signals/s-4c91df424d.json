@@ -1,0 +1,31 @@
+{
+    "id": "s-4c91df424d",
+    "idempotencyKey": "pr-9365-a957749e4fdad33e|0|POSITIVE|compiler/fir/checkers/checkers.jvm/src/org/jetbrains/kotlin/fir/analysis/jvm/checkers/expression/FirJvmModuleAccessibilityQualifiedAccessChecker.kt|ba59aa5db1a2fb750f0ab7c20f9e7e2e4adbe2cc|87:87",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.jvm/src/org/jetbrains/kotlin/fir/analysis/jvm/checkers/expression/FirJvmModuleAccessibilityQualifiedAccessChecker.kt",
+        "revision": "ba59aa5db1a2fb750f0ab7c20f9e7e2e4adbe2cc",
+        "expectedRanges": [
+            {
+                "start": 87,
+                "end": 87
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9365,
+        "title": "KT-90201, KT-90203: abstracting away the uses of VirtualFiles in the binary class reading code",
+        "discussionMessages": [
+            "`internal` -> `private`",
+            "fixed"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.jvm/src/org/jetbrains/kotlin/fir/analysis/jvm/checkers/expression/FirJvmModuleAccessibilityQualifiedAccessChecker.kt\n+++ b/compiler/fir/checkers/checkers.jvm/src/org/jetbrains/kotlin/fir/analysis/jvm/checkers/expression/FirJvmModuleAccessibilityQualifiedAccessChecker.kt\n@@ -65,18 +63,21 @@\n+        when (val sourceElement = symbol.sourceElement) {\n             is BinaryClassSourceElement -> checkPackageAccess(sourceElement.classFile, packageFqName, element)\n-            is VirtualFileBasedSourceElement -> {\n-                val classFile = sourceElement.classFile\n-                if (classFile != null) checkPackageAccess(classFile, packageFqName, element)\n-                else checkPackageAccess(sourceElement.virtualFile, packageFqName, element)\n-            }\n-            is KotlinJvmBinarySourceElement -> {\n-                val virtualFile = (sourceElement.binaryClass as? VirtualFileKotlinClass)?.file ?: return\n-                checkPackageAccess(virtualFile, packageFqName, element)\n-            }\n+            is VirtualFileBasedSourceElement -> checkPackageAccess(sourceElement.virtualFile, packageFqName, element)\n+            is KotlinJvmBinarySourceElement -> checkPackageAccess(sourceElement.binaryClass, packageFqName, element)\n             else -> return\n         }\n     }\n \n     context(context: CheckerContext, reporter: DiagnosticReporter)\n+    private fun checkPackageAccess(binaryClass: KotlinJvmBinaryClass, referencedPackageFqName: FqName, element: FirElement) {\n+        when (binaryClass) {\n+            is ClassFileHandleKotlinClass -> checkPackageAccess(binaryClass.classFile, referencedPackageFqName, element)\n+            // The Analysis API and K1 still read Kotlin classes from virtual files.\n+            is VirtualFileKotlinClass -> checkPackageAccess(binaryClass.file, referencedPackageFqName, element)\n+        }\n+    }\n+\n+    context(context: CheckerContext, reporter: DiagnosticReporter)\n     private fun checkPackageAccess(classFile: BinaryClassFileHandle, referencedPackageFqName: FqName, element: FirElement) {\n         checkPackageAccess(referencedPackageFqName, element) { ourFile, resolver ->\n             resolver.checkAccessibility(ourFile, classFile, referencedPackageFqName)\n@@ -84,7 +85,7 @@\n     }\n \n     context(context: CheckerContext, reporter: DiagnosticReporter)\n-    internal fun checkPackageAccess(\n+    private fun checkPackageAccess(\n         fileFromPackage: VirtualFile,\n         referencedPackageFqName: FqName,\n         element: FirElement,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9365#discussion_r4561050821"
+    },
+    "label": "POSITIVE",
+    "description": "The VirtualFile overload of the package-access helper is exposed throughout the module despite being an implementation detail of the checker.",
+    "provenance": {
+        "workItemId": "pr-9365-a957749e4fdad33e",
+        "analysisBatchId": "c4235d7cad363b47fd06f5a4"
+    }
+}

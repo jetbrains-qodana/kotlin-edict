@@ -1,0 +1,31 @@
+{
+    "id": "s-803b45ee42",
+    "idempotencyKey": "pr-9481-4783db1b5affef25|2|POSITIVE|compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/ScopeUtils.kt|5ffa23aea01a51b2348586d283160b64bb97aecb|107:107",
+    "fileRevision": {
+        "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/ScopeUtils.kt",
+        "revision": "5ffa23aea01a51b2348586d283160b64bb97aecb",
+        "expectedRanges": [
+            {
+                "start": 107,
+                "end": 107
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "Is it ok that we ignore `memberOwner*` parameters here?",
+            "Yes, the arguments were always `this.lookupTag` and `null`. I've inlined the parameters to make it clearer."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/ScopeUtils.kt\n+++ b/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/ScopeUtils.kt\n@@ -103,8 +103,6 @@\n             useSiteSession,\n             scopeSession,\n             requiredMembersPhase,\n-            memberOwnerLookupTag = lookupTag,\n-            memberOwnerClass = null\n         )\n     }\n     is ConeTypeParameterType -> {\n@@ -157,8 +155,6 @@\n     useSiteSession: FirSession,\n     scopeSession: ScopeSession,\n     requiredMembersPhase: FirResolvePhase?,\n-    memberOwnerLookupTag: ConeClassLikeLookupTag,\n-    memberOwnerClass: FirClassSymbol<*>?,\n ): FirTypeScope? {\n     val fullyExpandedType = fullyExpandedType(useSiteSession)\n     // A type alias may expand to a union type\n@@ -172,7 +168,14 @@\n         )\n     }\n \n-    return fir.scopeForClass(substitutor, useSiteSession, scopeSession, memberOwnerClass, memberOwnerLookupTag, requiredMembersPhase)\n+    return fir.scopeForClass(\n+        substitutor,\n+        useSiteSession,\n+        scopeSession,\n+        memberOwnerClass = null,\n+        memberOwnerLookupTag = lookupTag,\n+        requiredMembersPhase,\n+    )\n }\n \n fun FirClassLikeSymbol<*>.defaultType(): ConeClassLikeType = fir.defaultType()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4540439261"
+    },
+    "label": "POSITIVE",
+    "description": "The class-scope caller supplies null through a redundant memberOwnerClass parameter that makes it look as though callers choose a class owner.",
+    "provenance": {
+        "workItemId": "pr-9481-4783db1b5affef25",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

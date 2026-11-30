@@ -1,0 +1,31 @@
+{
+    "id": "s-81a126ba03",
+    "idempotencyKey": "pr-9481-6dee9ced412e3d50|0|POSITIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt|9404c0dfeda0ea55bccf4b847d948085849dad0a|727:727",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt",
+        "revision": "9404c0dfeda0ea55bccf4b847d948085849dad0a",
+        "expectedRanges": [
+            {
+                "start": 727,
+                "end": 727
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "I cannot insist here, but I find nested whens much more readable then whens+one-line-ifs.",
+            "Sure"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n@@ -725,6 +726,2 @@\n-    private fun FirClassifierSymbol<*>.richErrorness(supertypeSupplier: SupertypeSupplier): RichErrorness {\n+    private fun FirClassifierSymbol<*>.isBoundedByRichError(): Boolean {\n         return when (this) {\n-            is FirRegularClassSymbol -> if (isRichError || classId == StandardClassIds.RichError) BoundedByRichError else NonError\n-            is FirTypeAliasSymbol -> {\n-                val expansionSession = sessionForExpansionOrNull(expandNonLibraryTypeAlias = true)!!\n-                // supertypeSupplier.expansionForTypeAlias returns null for recursive type aliases.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4588584619"
+    },
+    "label": "POSITIVE",
+    "description": "The regular-class branch of the classifier when embeds a one-line if to encode a single predicate as two enum values.",
+    "provenance": {
+        "workItemId": "pr-9481-6dee9ced412e3d50",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

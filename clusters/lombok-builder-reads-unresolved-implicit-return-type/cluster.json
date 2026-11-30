@@ -1,0 +1,5 @@
+{
+    "id": "lombok-builder-reads-unresolved-implicit-return-type",
+    "language": "Kotlin",
+    "status": "Pending"
+}

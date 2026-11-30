@@ -1,7 +1,8 @@
 {
     "id": "opt-in-scoped-to-declaration-that-needs-it",
     "language": "Kotlin",
-    "status": "Generated",
+    "status": "Pending",
+    "predecessorId": "opt-in-scoped-to-declaration-that-needs-it",
     "promotions": [
         {
             "id": "p-6661bba85f6eaeff25b74143",

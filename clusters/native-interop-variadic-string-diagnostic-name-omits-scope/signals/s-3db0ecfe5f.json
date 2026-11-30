@@ -1,0 +1,30 @@
+{
+    "id": "s-3db0ecfe5f",
+    "idempotencyKey": "pr-9896-5e1b058c51925d16|0|POSITIVE|compiler/fir/checkers/checkers-component-generator/src/org/jetbrains/kotlin/fir/checkers/generator/diagnostics/FirNativeDiagnosticsList.kt|070b41f61e1f34bd4bb20571fd7ed4dc2acf07fc|129:129",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers-component-generator/src/org/jetbrains/kotlin/fir/checkers/generator/diagnostics/FirNativeDiagnosticsList.kt",
+        "revision": "070b41f61e1f34bd4bb20571fd7ed4dc2acf07fc",
+        "expectedRanges": [
+            {
+                "start": 129,
+                "end": 129
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9896,
+        "title": "[FIR] Warn about Kotlin strings passed to C varargs",
+        "discussionMessages": [
+            "The diagnostic name should indicate that it is specific to interop, I think.\n\nMaybe `STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT`?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers-component-generator/src/org/jetbrains/kotlin/fir/checkers/generator/diagnostics/FirNativeDiagnosticsList.kt\n+++ b/compiler/fir/checkers/checkers-component-generator/src/org/jetbrains/kotlin/fir/checkers/generator/diagnostics/FirNativeDiagnosticsList.kt\n@@ -126,7 +126,7 @@\n             parameter<FirBasedSymbol<*>>(\"function\")\n         }\n         val STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS by error<KtElement> {}\n-        val STRING_AS_VARIADIC_ARGUMENT by warning<KtElement> {}\n+        val STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT by warning<KtElement> {}\n         val VARIADIC_OBJC_SPREAD_IS_SUPPORTED_ONLY_FOR_ARRAYOF by error<KtElement> {}\n         val VARIADIC_C_SPREAD_IS_SUPPORTED_ONLY_FOR_ARRAYOF by error<KtElement> {}\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9896#discussion_r4627195287"
+    },
+    "label": "POSITIVE",
+    "description": "The name of the native warning suggests that passing a string to any variadic parameter is in scope, although the warning is specific to interop calls.",
+    "provenance": {
+        "workItemId": "pr-9896-5e1b058c51925d16",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

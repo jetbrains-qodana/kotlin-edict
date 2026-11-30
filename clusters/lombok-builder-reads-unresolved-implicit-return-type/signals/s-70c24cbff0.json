@@ -1,0 +1,33 @@
+{
+    "id": "s-70c24cbff0",
+    "idempotencyKey": "pr-9905-eb80775ff0b7c551|0|POSITIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/BuilderGenerator.kt|628ae21fd486094c4ba85f45804e45017e584f82|77:77",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/BuilderGenerator.kt",
+        "revision": "628ae21fd486094c4ba85f45804e45017e584f82",
+        "expectedRanges": [
+            {
+                "start": 77,
+                "end": 77
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9905,
+        "title": "Lombok: fixes around Builder & Singular in frontend (KT-91706, KT-91440, KT-89048)",
+        "discussionMessages": [
+            "It's actually unsafe to call `resolvedReturnTypeRef` on callables during any kind of declaration generation, as any source function could have an implicit type, which would be unresolved at this point. ",
+            "I had to apply stricter `BUILDER_REQUIRES_EXPLICIT_RETURN_TYPE` checks (probably it's possible to detect if we have some recursion, but just don't want to struggle with, it seems quite logical just to require an explicit type in all cases).",
+            "`functionSymbol.resolvedReturnTypeRef` performs hard cast under the hood, so you'll get a compiler crash.",
+            "(discussed in DM) in fact, after my change it's not so"
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/BuilderGenerator.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/BuilderGenerator.kt\n@@ -62,7 +63,7 @@\n         return builderSymbol.defaultType()\n     }\n \n-    override fun MutableMap<Name, FirNamedFunctionSymbol>.addSpecialBuilderMethods(\n+    override fun MutableMap<Name, MutableList<FirNamedFunctionSymbol>>.addSpecialBuilderMethods(\n         builder: Builder,\n         builderSymbol: FirClassSymbol<*>,\n         ownerDeclarationSymbol: FirBasedSymbol<*>,\n@@ -71,21 +72,22 @@\n     ) {\n         val visibility = builder.builderFunctionsVisibility(builderSymbol) ?: return\n \n-        addIfNonClashing(Name.identifier(builder.buildMethodName), existingFunctionNames) { name ->\n-            val declaredReturnTypeRef = when (ownerDeclarationSymbol) {\n-                is FirRegularClassSymbol -> ownerDeclarationSymbol.defaultType().toFirResolvedTypeRef()\n-                is FirNamedFunctionSymbol -> ownerDeclarationSymbol.resolvedOrJavaTypeRef()\n-                is FirConstructorSymbol -> ownerDeclarationSymbol.resolvedOrJavaTypeRef()\n-                else -> buildErrorTypeRef {\n-                    source = ownerDeclarationSymbol.source\n-                    diagnostic =\n-                        ConeUnsupported(\n-                            \"Unsupported builder declaration ${ownerDeclarationSymbol::class.simpleName}\",\n-                            ownerDeclarationSymbol.source\n-                        )\n-                }\n+        val buildMethodName = Name.identifier(builder.buildMethodName)\n+        val declaredReturnTypeRef = when (ownerDeclarationSymbol) {\n+            is FirRegularClassSymbol -> ownerDeclarationSymbol.defaultType().toFirResolvedTypeRef()\n+            is FirNamedFunctionSymbol -> ownerDeclarationSymbol.implicitResolvedOrJavaTypeRef()\n+            is FirConstructorSymbol -> ownerDeclarationSymbol.implicitResolvedOrJavaTypeRef()\n+            else -> buildErrorTypeRef {\n+                source = ownerDeclarationSymbol.source\n+                diagnostic =\n+                    ConeUnsupported(\n+                        \"Unsupported builder declaration ${ownerDeclarationSymbol::class.simpleName}\",\n+                        ownerDeclarationSymbol.source\n+                    )\n             }\n-\n+        }\n+        if (declaredReturnTypeRef is FirImplicitTypeRef) return\n+        addFunctionIfNotClashingWithSources(buildMethodName, existingFunctionNames, allowGeneratedClash = false) { name ->\n             // Rebind the type to the builder class's own type parameters, which are fresh copies of the annotated\n             // declaration's ones (see `extractTypeParametersMapping`), instead of the originals.\n             // Java type refs need no substitution: their type variables are resolved by name through the owning\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9905#discussion_r4640450063"
+    },
+    "label": "POSITIVE",
+    "description": "Lombok builder generation requests the resolved return type of a source function without first accounting for an implicit type that may still be unresolved.",
+    "provenance": {
+        "workItemId": "pr-9905-eb80775ff0b7c551",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

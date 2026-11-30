@@ -1,0 +1,11 @@
+{
+    "id": "todo-after-kdoc-summary",
+    "fileName": "TodoAfterKdocSummary.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ]
+}

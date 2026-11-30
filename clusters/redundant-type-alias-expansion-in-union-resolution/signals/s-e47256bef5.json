@@ -1,0 +1,31 @@
+{
+    "id": "s-e47256bef5",
+    "idempotencyKey": "pr-9481-2b0f4a824db1ef4d|0|POSITIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt|a601992516348d87ac5c1ed2caad309b90907023|656:656",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt",
+        "revision": "a601992516348d87ac5c1ed2caad309b90907023",
+        "expectedRanges": [
+            {
+                "start": 656,
+                "end": 656
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "I feel like it might be better to do the same trick as we already did for type parameters. Namely, just having a second round, which might fearlessly expand types as usual.\nAnd on the first round, we might just assume all aliases as errors-only, but it doesn't really matter.\n\nOtherwise, I'm concerned we had to change the logic inside supertype resolution in a non-trivial way, like making extra jumps.\n",
+            "The problem is that the trick in bounds resolution is local to a single declaration. In the SUPER_TYPES case, wouldn't we need to double-resolve the whole file, actually the whole module because references could be cross-file?\r\n\r\nApart from that, it feels like a waste because the problem looks solvable (SUPER_TYPES is already jumping)."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n@@ -653,6 +662,4 @@\n \n                 val firstType = coneTypes.first()\n-                val primaryType = if (\n-                    firstType.isNonRichError(supertypeSupplier) || firstType.fullyExpandedWith(supertypeSupplier) is ConeUnionType\n-                ) {\n+                val primaryType = if (!firstType.isBoundedByRichError()) {\n                     coneTypes.removeAt(0)\n@@ -737,6 +729,7 @@\n-                // which resolves the type alias on demand if necessary\n-                supertypeSupplier.expansionForTypeAlias(fir, expansionSession)?.isNonRichError(supertypeSupplier) != false\n-            }\n+            // Typealias should only be encountered during first round of supertype resolution.\n+            // We return true to not produce bogus errors. If the typealias expansion is not bounded by RichError,\n+            // we'll produce the errors during the second round in breakLoops.\n+            is FirTypeAliasSymbol -> true\n             // It's safe to access fir because own type parameters and containing class type parameter bounds are guaranteed to be resolved\n             // before resolving the rest of callable signatures.\n             is FirTypeParameterSymbol -> fir.bounds.any {\n@@ -756,14 +745,6 @@\n         }\n     }\n \n-    private fun ConeKotlinType.fullyExpandedWith(supertypeSupplier: SupertypeSupplier): ConeKotlinType {\n-        val classLikeType = unwrapToSimpleTypeUsingLowerBound() as? ConeClassLikeType ?: return this\n-        val typeAliasSymbol = classLikeType.lookupTag.toSymbol(session) as? FirTypeAliasSymbol ?: return this\n-        val expansionSession = typeAliasSymbol.sessionForExpansionOrNull(expandNonLibraryTypeAlias = true)!!\n-        // During the SUPER_TYPES phase, the expanded type of the alias is only available through the supplier.\n-        // `fullyExpandedType` isn't used, as it would cache an expansion that may be incomplete at this point.\n-        val directExpansionType = classLikeType.directExpansionType(expansionSession) {\n-            supertypeSupplier.expansionForTypeAlias(it, expansionSession)\n-        } ?: return this\n-        val expandedType = directExpansionType.fullyExpandedWith(supertypeSupplier)\n-        return expandedType.withAbbreviation(AbbreviatedTypeAttribute(classLikeType))\n+    private fun ConeKotlinType.errorComponentDiagnosticOrNull(): ConeSimpleDiagnostic? {\n+        return when {\n+            this is ConeUnionType -> when {\n@@ -770,4 +754,7 @@\n+            !isBoundedByRichError() -> ConeTypeUnifier.NonErrorComponentWrongPositionInUnionTypeDiagnostic\n+            else -> null\n+        }\n     }\n \n     private fun TypeResolutionConfiguration.iterateScopesWithSubstitution(\n         name: Name,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4471969634"
+    },
+    "label": "POSITIVE",
+    "description": "Primary union-component classification explicitly expands an alias through the supertype supplier instead of deferring validation until the alias is ready.",
+    "provenance": {
+        "workItemId": "pr-9481-2b0f4a824db1ef4d",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

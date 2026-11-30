@@ -1,0 +1,32 @@
+{
+    "id": "s-1ddf5b1c34",
+    "idempotencyKey": "pr-9481-d279658911a68697|0|POSITIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/calls/stages/ArgumentCheckingProcessor.kt|a601992516348d87ac5c1ed2caad309b90907023|352:352",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/calls/stages/ArgumentCheckingProcessor.kt",
+        "revision": "a601992516348d87ac5c1ed2caad309b90907023",
+        "expectedRanges": [
+            {
+                "start": 352,
+                "end": 352
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "Can't it be flexible, too?",
+            "Also, did you mean checking that the expansion result is union?",
+            "If it's flexible, we probably wouldn't get an `UNSAFE_CALL` here. Can you construct an example? As a reminder, this code reports `UNSAFE_CALL` on extension calls.\r\n\r\n> Also, did you mean checking that the expansion result is union?\r\n\r\nYes, this was a bug (but only reproducing in `FirLightTreeDiagnosticsWithoutAliasExpansionTestGenerated`). I'm adding a test.\r\n"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/calls/stages/ArgumentCheckingProcessor.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/calls/stages/ArgumentCheckingProcessor.kt\n@@ -314,7 +314,7 @@\n         when {\n             isReceiver && isDispatch -> {\n                 if (!expectedType.isMarkedOrFlexiblyNullable && argumentType.isMarkedNullable) {\n-                    reportDiagnostic(InapplicableWrongReceiver(expectedType, argumentType))\n+                    reportDiagnostic(InapplicableWrongReceiver())\n                 }\n             }\n \n@@ -349,7 +349,7 @@\n                 val nullableExpectedType = expectedType.withNullability(nullable = true, session.typeContext)\n \n                 if (csBuilder.addSubtypeConstraintIfCompatible(\n-                        argumentType.fullyExpandedType().applyIf(argumentType is ConeUnionType) { argumentType.primaryType },\n+                        argumentType.fullyExpandedType().primaryTypeIfUnion(),\n                         nullableExpectedType,\n                         position,\n                     )\n@@ -360,7 +360,7 @@\n                     reportDiagnostic(InapplicableUnsafeReceiver(actualType))\n                 } else {\n                     csBuilder.addSubtypeConstraint(argumentType, expectedType, position)\n-                    reportDiagnostic(InapplicableWrongReceiver(expectedType, argumentType))\n+                    reportDiagnostic(InapplicableWrongReceiver())\n                 }\n             }\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4467031344"
+    },
+    "label": "POSITIVE",
+    "description": "The nullable receiver subtype check tests the original argument for a union after expanding it, so it misses the primary type when an alias expands to a union.",
+    "provenance": {
+        "workItemId": "pr-9481-d279658911a68697",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

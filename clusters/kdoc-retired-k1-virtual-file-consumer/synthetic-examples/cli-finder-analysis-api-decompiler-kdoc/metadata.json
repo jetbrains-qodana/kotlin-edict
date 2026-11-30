@@ -1,0 +1,6 @@
+{
+    "id": "cli-finder-analysis-api-decompiler-kdoc",
+    "fileName": "CliVirtualFileFinder.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

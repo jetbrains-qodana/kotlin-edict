@@ -1,0 +1,32 @@
+{
+    "id": "s-63168b7b32",
+    "idempotencyKey": "pr-9481-21ae032b08f782cd|1|NEGATIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/FirSupertypesResolution.kt|8f49ad6141a8c4a691848f749a8428a534972b02|922:930",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/FirSupertypesResolution.kt",
+        "revision": "8f49ad6141a8c4a691848f749a8428a534972b02",
+        "expectedRanges": [
+            {
+                "start": 922,
+                "end": 930
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "I didn't get why the whole function is needed here. `performResolve` is supposed to be the only way to traverse the hierarchy. There are no \"forward\" declarations – all of them are resolved on demand (the types themselves first and then recursively)",
+            "Ah, should be computed eagerly... Is it only necessary to report a \"non-error component in the wrong position\"? Why not just postpone it till the loop search part? \nThe current approach seems quite hacky in this regard and, potentially, it won't be needed at all once (if) we decide to lift this \"wrong position\" limitation.\n```kotlin\nerror class E1\n\n// `TB` is declared later, so it has to be resolved on demand to detect the non-error component in the wrong position\ntypealias Resolve<caret>Me = E1 | TB\ntypealias TB = String\n```",
+            "Not sure whether the current implementation will work correctly in all concurrent/preresolved cases"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/FirSupertypesResolution.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/FirSupertypesResolution.kt\n@@ -876,21 +904,43 @@\n \n                 resultSupertypeRefs.add(\n                     if (classLikeDeclaration in looped && supertypeRef !is FirImplicitBuiltinTypeRef) {\n-                        isErrorInSupertypesFound = true\n+                        superTypeNeedsUpdate = true\n                         createErrorTypeRef(\n                             supertypeRef.source,\n                             // A loop may have been caused by the outer declaration, not necessarily `supertypeRef`\n                             \"Loop in supertypes involving ${classLikeDeclaration.symbol.classId}\",\n                             if (isTypeAlias) DiagnosticKind.RecursiveTypealiasExpansion else DiagnosticKind.LoopInSupertype\n                         )\n+                    } else if (supertypeRef.coneType.contains { it is ConeUnionType }) {\n+                        // During the first resolution round, referenced type aliases might not have been resolved yet,\n+                        // so unions like `A | B` were optimistically resolved as `Nothing | A | B`.\n+                        // Now, `A` is expandable, and we know if it's actually bounded by `RichError` so we can rerun type resolution.\n+                        val originalTypeRef = when (classLikeDeclaration) {\n+                            is FirTypeAlias -> classLikeDeclaration.expandedTypeRef\n+                            is FirClass -> classLikeDeclaration.superTypeRefs[index]\n+                        }\n+                        if (originalTypeRef !is FirResolvedTypeRef) {\n+                            superTypeNeedsUpdate = true\n+                            supertypeResolver.useSpecificTypeResolverOn(\n+                                classLikeDeclaration,\n+                                expandUnionComponents = true\n+                            ) { transformer, configuration ->\n+                                // Unresolve nested type refs because arguments in `List<String | TA>` are resolved by FirSpecificTypeResolverTransformer.\n+                                val unresolvedTypeRef = FirUnresolveTypeRefsTransformer.transformTypeRef(originalTypeRef, null)\n+                                transformer.transformTypeRef(unresolvedTypeRef, configuration)\n+                            }\n+                        } else {\n+                            supertypeRef\n+                        }\n+\n                     } else {\n                         supertypeRef\n                     }\n                 )\n             }\n \n-            if (isErrorInSupertypesFound) {\n-                reportLoopErrorRefs(classLikeDeclaration, resultSupertypeRefs)\n+            if (superTypeNeedsUpdate) {\n+                updateSuperType(classLikeDeclaration, resultSupertypeRefs)\n             }\n \n             pathOrderedSet.remove(classLikeDeclaration)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4494999558"
+    },
+    "label": "NEGATIVE",
+    "description": "The supertype loop search resolves union components again after referenced aliases are available, deferring expansion-dependent checks until that traversal.",
+    "provenance": {
+        "workItemId": "pr-9481-21ae032b08f782cd",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

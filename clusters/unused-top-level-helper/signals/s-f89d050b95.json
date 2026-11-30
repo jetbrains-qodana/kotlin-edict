@@ -1,0 +1,30 @@
+{
+    "id": "s-f89d050b95",
+    "idempotencyKey": "pr-9896-7a956a864f3949f1|0|POSITIVE|compiler/fir/fir-native/src/org/jetbrains/kotlin/fir/backend/native/interop/FirObjCInterop.kt|070b41f61e1f34bd4bb20571fd7ed4dc2acf07fc|162:163",
+    "fileRevision": {
+        "path": "compiler/fir/fir-native/src/org/jetbrains/kotlin/fir/backend/native/interop/FirObjCInterop.kt",
+        "revision": "070b41f61e1f34bd4bb20571fd7ed4dc2acf07fc",
+        "expectedRanges": [
+            {
+                "start": 162,
+                "end": 163
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9896,
+        "title": "[FIR] Warn about Kotlin strings passed to C varargs",
+        "discussionMessages": [
+            "As I understand, this was the only usage of `isVariadicObjCMethod`. Let's remove it then?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/fir-native/src/org/jetbrains/kotlin/fir/backend/native/interop/FirObjCInterop.kt\n+++ b/compiler/fir/fir-native/src/org/jetbrains/kotlin/fir/backend/native/interop/FirObjCInterop.kt\n@@ -159,9 +159,6 @@\n             hasAnnotation(cGlobalAccessClassId, session)\n }\n \n-fun FirFunctionSymbol<*>.isVariadicObjCMethod(session: FirSession): Boolean =\n-    valueParameterSymbols.any { it.isVararg } && isObjCMethod(session)\n-\n fun FirFunctionSymbol<*>.isObjCMethod(session: FirSession): Boolean {\n     if (this is FirConstructorSymbol && isObjCConstructor(session)) {\n         val initMethod = getObjCInitMethod(session)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9896#discussion_r4627316611"
+    },
+    "label": "POSITIVE",
+    "description": "The helper that combines the Objective-C method predicate with a variadic-parameter check remains declared after its sole caller stopped using it.",
+    "provenance": {
+        "workItemId": "pr-9896-7a956a864f3949f1",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

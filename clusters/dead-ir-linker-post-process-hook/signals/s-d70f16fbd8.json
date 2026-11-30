@@ -1,0 +1,31 @@
+{
+    "id": "s-d70f16fbd8",
+    "idempotencyKey": "pr-9912-ccf2d2e5158032fc|0|POSITIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt|21d238a876c78ed857f78b0e33c61ce33b4e58fe|347:348",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt",
+        "revision": "21d238a876c78ed857f78b0e33c61ce33b4e58fe",
+        "expectedRanges": [
+            {
+                "start": 347,
+                "end": 348
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9912,
+        "title": "[IR] Simplify the KotlinIrLinker API for completing IR linkage",
+        "discussionMessages": [
+            "Actually, I would suggest dropping this right now. IrPluginContextImpl is the only one who still need this, and no one creates it, so it could be just deleted. ",
+            "Done."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt\n@@ -338,23 +364,8 @@\n         // Finally, generate stubs for the remaining unbound symbols and patch every usage of any unbound symbol inside the IR tree.\n         partialLinkageSupport.generateStubsAndPatchUsages(irBuiltIns, symbolTable)\n         allModuleDeserializers.forEach { if (it is IrModuleDeserializerWithBuiltIns) it.finish(irBuiltIns) }\n-    }\n \n-    override fun postProcess(irBuiltIns: IrBuiltIns, inOrAfterLinkageStep: Boolean) {\n-        require(!inOrAfterLinkageStep) { \"Call finalizeIrLinkage() instead of postProcess(..., inOrAfterLinkageStep = true)\" }\n-\n-        // Fake override generator creates new IR declarations. This may have effect of binding for certain symbols.\n-        fakeOverrideBuilder.provideFakeOverrides(createTypeSystemContext(irBuiltIns))\n-        triedToDeserializeDeclarationForSymbol.clear()\n-    }\n-\n-    private fun topLevelKindToSymbolKind(kind: IrDeserializer.TopLevelSymbolKind): BinarySymbolData.SymbolKind {\n-        return when (kind) {\n-            IrDeserializer.TopLevelSymbolKind.CLASS_SYMBOL -> BinarySymbolData.SymbolKind.CLASS_SYMBOL\n-            IrDeserializer.TopLevelSymbolKind.PROPERTY_SYMBOL -> BinarySymbolData.SymbolKind.PROPERTY_SYMBOL\n-            IrDeserializer.TopLevelSymbolKind.FUNCTION_SYMBOL -> BinarySymbolData.SymbolKind.FUNCTION_SYMBOL\n-            IrDeserializer.TopLevelSymbolKind.TYPEALIAS_SYMBOL -> BinarySymbolData.SymbolKind.TYPEALIAS_SYMBOL\n-        }\n+        checkNoUnboundSymbols(\"at the end of IR linkage process\")\n     }\n \n     fun createAndRegisterModuleDeserializer(\n@@ -364,6 +375,8 @@\n     ): IrModuleDeserializer {\n         val moduleFragment = IrModuleFragmentImpl(moduleDescriptor)\n         moduleFragment.kotlinLibrary = kotlinLibrary\n+        moduleFragment.friendLibraries = friendModules[kotlinLibrary]?.toSet().orEmpty()\n+        moduleFragment.moduleVisibilityProvider = IrLinkerModuleVisibilityProvider\n \n         val deserializer = maybeWrapWithBuiltIn(\n             createModuleDeserializer(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9912#discussion_r4602821815"
+    },
+    "label": "POSITIVE",
+    "description": "The linker retains a separate fake-override post-processing hook after introducing final linkage, even though its only remaining consumer is not instantiated.",
+    "provenance": {
+        "workItemId": "pr-9912-ccf2d2e5158032fc",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

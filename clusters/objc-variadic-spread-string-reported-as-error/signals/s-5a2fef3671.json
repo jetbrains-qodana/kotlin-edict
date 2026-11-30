@@ -1,0 +1,30 @@
+{
+    "id": "s-5a2fef3671",
+    "idempotencyKey": "pr-9896-3ffd0b305470f52d|1|NEGATIVE|compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/native/checkers/FirNativeObjCStringAsVariadicChecker.kt|6d6353bba31c93dfa7113101a54457e673e56a39|50:50",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/native/checkers/FirNativeObjCStringAsVariadicChecker.kt",
+        "revision": "6d6353bba31c93dfa7113101a54457e673e56a39",
+        "expectedRanges": [
+            {
+                "start": 50,
+                "end": 50
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9896,
+        "title": "[FIR] Warn about Kotlin strings passed to C varargs",
+        "discussionMessages": [
+            "I guess this also introduces error to code that had no warnings before:\n```kotlin\nhandler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, *arrayOf(<!STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS!>detail<!>))\n```\n\nShould be a warning then."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/native/checkers/FirNativeObjCStringAsVariadicChecker.kt\n+++ b/compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/native/checkers/FirNativeObjCStringAsVariadicChecker.kt\n@@ -34,11 +34,11 @@\n         val isObjC = symbol.isObjCMethod(context.session)\n         if (!isObjC && !symbol.isCFunctionOrGlobalAccessor(context.session)) return\n \n-        checkVarargArguments(expression, isObjC)\n+        checkVarargArguments(expression, reportStringAsError = isObjC)\n     }\n \n     context(context: CheckerContext, reporter: DiagnosticReporter)\n-    private fun checkVarargArguments(expression: FirFunctionCall, isObjC: Boolean) {\n+    private fun checkVarargArguments(expression: FirFunctionCall, reportStringAsError: Boolean) {\n         val argumentMapping = expression.resolvedArgumentMapping ?: return\n         for ([argument, parameter] in argumentMapping) {\n             if (!parameter.isVararg || argument !is FirVarargArgumentsExpression) continue\n@@ -47,7 +47,7 @@\n                 if (element is FirSpreadArgumentExpression) {\n                     val spreadExpression = element.expression\n                     if (spreadExpression is FirFunctionCall && spreadExpression.isArrayOfCall()) {\n-                        checkVarargArguments(spreadExpression, isObjC)\n+                        checkVarargArguments(spreadExpression, reportStringAsError = false)\n                     }\n                     continue\n                 }\n@@ -55,10 +55,10 @@\n                 val type = element.resolvedType.fullyExpandedType()\n                 if (!type.isString && !type.isNullableString) continue\n \n-                val diagnostic = if (isObjC && type.isString) {\n+                val diagnostic = if (reportStringAsError && element.resolvedType.isString) {\n                     FirNativeErrors.STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS\n                 } else {\n-                    FirNativeErrors.STRING_AS_VARIADIC_ARGUMENT\n+                    FirNativeErrors.STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT\n                 }\n                 reporter.reportOn(element.source, diagnostic, context)\n             }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9896#discussion_r4627365240"
+    },
+    "label": "NEGATIVE",
+    "description": "Checks String elements in spread arrayOf varargs in warning mode without downgrading errors for direct Objective-C String arguments.",
+    "provenance": {
+        "workItemId": "pr-9896-3ffd0b305470f52d",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

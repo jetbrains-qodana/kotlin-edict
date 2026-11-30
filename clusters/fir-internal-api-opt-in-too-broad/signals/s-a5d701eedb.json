@@ -1,0 +1,31 @@
+{
+    "id": "s-a5d701eedb",
+    "idempotencyKey": "pr-9905-4b0369824f9f79e7|12|POSITIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt|628ae21fd486094c4ba85f45804e45017e584f82|909:909",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt",
+        "revision": "628ae21fd486094c4ba85f45804e45017e584f82",
+        "expectedRanges": [
+            {
+                "start": 909,
+                "end": 909
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9905,
+        "title": "Lombok: fixes around Builder & Singular in frontend (KT-91706, KT-91440, KT-89048)",
+        "discussionMessages": [
+            "Worth moving opt-in directly to places where it's needed.",
+            "This comment applies to all such opt-ins in this and other files."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n@@ -893,20 +912,20 @@\n             !builderSymbol.hasJavaOrigin && hasBuilderDefault && singular == null\n     }\n \n-    private fun MutableMap<Name, FirNamedFunctionSymbol>.addSetterMethod(\n+    private fun MutableMap<Name, MutableList<FirNamedFunctionSymbol>>.addSetterMethod(\n         builder: AbstractBuilder,\n         item: FirVariableSymbol<*>,\n         substitutor: ConeSubstitutor,\n         builderSymbol: FirClassSymbol<*>,\n         existingFunctionNames: Set<Name>,\n+        allowSetterClashes: Boolean,\n     ) {\n         val fieldName = item.name\n         val setterName = fieldName.toMethodName(builder)\n         val builderType = getBuilderType(builderSymbol) ?: return\n         val visibility = builder.builderFunctionsVisibility(builderSymbol) ?: return\n \n-        addIfNonClashing(setterName, existingFunctionNames) {\n-            @OptIn(SymbolInternals::class)\n+        addFunctionIfNotClashingWithSources(setterName, existingFunctionNames, allowGeneratedClash = allowSetterClashes) {\n             createJavaOrKotlinMemberFunction(\n                 owner = builderSymbol,\n                 name = it,\n@@ -920,7 +939,7 @@\n                         // by name via the owning declaration's `javaTypeParameterStack`, which is populated with the\n                         // builder's copied type parameters (see `populateTypeParametersMapping`), so no substitution is needed.\n                         typeRef = if (builderSymbol.hasJavaOrigin)\n-                            item.fir.returnTypeRef\n+                            @OptIn(SymbolInternals::class) item.fir.returnTypeRef\n                         else\n                             substitutor.substituteOrSelf(item.resolvedReturnType).toFirResolvedTypeRef()\n                     )\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9905#discussion_r4640340917"
+    },
+    "label": "POSITIVE",
+    "description": "Opts the full generated setter construction into SymbolInternals even though only the Java return type branch uses a raw FIR reference.",
+    "provenance": {
+        "workItemId": "pr-9905-4b0369824f9f79e7",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

@@ -1,5 +1,13 @@
 [
     {
+        "clusterId": "abstraction-with-one-same-file-implementing-class",
+        "digest": "64af082094687a79b16f8dc6dbdeb8d3b2143ff74ad4a56cf3a1e2d80890aab1",
+        "path": "inspections/abstraction-with-one-same-file-implementing-class.inspection.kts",
+        "inspectionName": "Abstraction with one implementing class in the same file",
+        "inspectionDescription": "<html><body>\n<p>Reports a Kotlin interface or abstract API class when its only direct subtype in the same file is a sibling\nclass that explicitly implements all the abstract members declared by the abstraction.</p>\n<p>If the separate contract is not needed, consider exposing the operations on the implementing class.\nCheck callers and subtypes in other files before changing the API; this inspection does not search for them.</p>\n</body></html>",
+        "precision": 1.0
+    },
+    {
         "clusterId": "annotation-enum-static-import-resolution",
         "digest": "aecbab798879bacc285261ed7f5ec20e5d344e8bf6f847255070a05bf142032f",
         "path": "inspections/annotation-enum-static-import-resolution.inspection.kts",
@@ -88,6 +96,14 @@
         "precision": 1.0
     },
     {
+        "clusterId": "general-type-expansion-for-class-like-result",
+        "digest": "48fe0024045bfd40e3acd04a76a7b5c866e2f43ca22340ab209b77dcb8e32492",
+        "path": "inspections/general-type-expansion-for-class-like-result.inspection.kts",
+        "inspectionName": "General FIR type expansion for a class-like result",
+        "inspectionDescription": "<html><body>\nReports calls to FIR's <code>fullyExpandedType</code> with the standard expansion logic when the result\nis immediately safely cast to <code>ConeClassLikeType</code>, or when a rigid result is used only to\nread <code>ConeKotlinType.classId</code>. Use <code>fullyExpandedClassLikeType</code> to make the\nclass-like requirement explicit, and use <code>?.classId</code> when reading the resulting ID.\nOmitting the expansion callback or explicitly referencing the standard callback is equivalent here.\nThe generic <code>classId</code> lookup on a potentially flexible result is not reported because it\ncan read the ID from the lower bound of a flexible type.\n</body></html>",
+        "precision": 1.0
+    },
+    {
         "clusterId": "hard-coded-partial-linkage-log-level",
         "digest": "b404954d1cf9249f63b361a3cee565e8050ee953d54fc593309d09dcbc0fa5b1",
         "path": "inspections/hard-coded-partial-linkage-log-level.inspection.kts",
@@ -109,6 +125,22 @@
         "path": "inspections/js-specific-name-for-shared-klib-cache.inspection.kts",
         "inspectionName": "JavaScript-specific name for a shared Klib cache",
         "inspectionDescription": "<html><body>\nReports JavaScript-qualified names in the shared incremental Klib cache, manager, and runner.\nThe inspection checks variables initialized directly from the shared cache API, and variables\npassed directly as paths to the shared cache constructor. Use platform-neutral names in shared\ncode so that these caches and paths do not appear exclusive to JavaScript.\n</body></html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "kdoc-retired-k1-virtual-file-consumer",
+        "digest": "64e57de077d098afc69905bae94c15fd2496c2bc95ae731058f3607a1bdf5590",
+        "path": "inspections/kdoc-retired-k1-virtual-file-consumer.inspection.kts",
+        "inspectionName": "Retired K1 frontend named as a VirtualFile consumer",
+        "inspectionDescription": "Reports KDoc prose on declarations with IntelliJ <code>VirtualFile</code> in an explicit signature\n(including a class's own member signatures) that describes the retired K1 frontend as a current\nconsumer or a prerequisite for removing an API. Keep current consumer lists and migration\nconditions aligned with the supported frontend. Historical references are not the target of this check.",
+        "precision": 0.875
+    },
+    {
+        "clusterId": "manual-destructuring-entry-locality-check",
+        "digest": "5227974b67080e4fb8ed454ab0cfc628963133a5989bb337919fbdacabfdae2f",
+        "path": "inspections/manual-destructuring-entry-locality-check.inspection.kts",
+        "inspectionName": "Manual destructuring-entry locality check",
+        "inspectionDescription": "<html><body>\nReports manual PSI-container type tests in conditions that choose the FIR property or local-variable symbol\nfor a destructuring entry, and in validation guards in the FIR local-variable symbol's entry constructor.\nPrefer <code>hasNonLocalEntries</code> so file, class, script, and code-fragment locality is handled consistently.\n</body></html>",
         "precision": 1.0
     },
     {

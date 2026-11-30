@@ -1,0 +1,31 @@
+{
+    "id": "s-f737e77a87",
+    "idempotencyKey": "pr-9365-52bf26dfacdd2783|1|NEGATIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/KotlinCoreEnvironment.kt|c3de32e3b0e4350498e45e5e36d7f7646dd60a12|228:228",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/KotlinCoreEnvironment.kt",
+        "revision": "c3de32e3b0e4350498e45e5e36d7f7646dd60a12",
+        "expectedRanges": [
+            {
+                "start": 228,
+                "end": 228
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9365,
+        "title": "KT-90201, KT-90203: abstracting away the uses of VirtualFiles in the binary class reading code",
+        "discussionMessages": [
+            "`enableSearchInCtSym = releaseTarget != null`",
+            "done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/KotlinCoreEnvironment.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/KotlinCoreEnvironment.kt\n@@ -276,12 +225,12 @@\n             perfManager,\n         )\n \n-        val fileFinderFactory = CliVirtualFileFinderFactory(rootsIndex, releaseTarget != null, perfManager)\n+        val fileFinderFactory = CliVirtualFileFinderFactory(rootsIndex, enableSearchInCtSym = releaseTarget != null, perfManager)\n         project.registerService(\n             JavaModuleResolver::class.java,\n             CliJavaModuleResolver(\n                 classpathRootsResolver.javaModuleGraph, javaModules, javaModuleFinder.systemModules.toList(),\n-                fileFinderFactory.create(JvmClasspath.ProjectLibraries())::findSourceOrBinaryClassFile,\n+                fileFinderFactory.create(JvmClasspath.ProjectLibraries()),\n             )\n         )\n \n@@ -295,46 +244,6 @@\n         project.setupHighestLanguageLevel()\n     }\n \n-    private fun collectAdditionalSources(project: MockProject) {\n-        var unprocessedSources: Collection<KtFile> = sourceFiles\n-        val processedSources = HashSet<KtFile>()\n-        val processedSourcesByExtension = HashMap<CollectAdditionalSourcesExtension, Collection<KtFile>>()\n-        // repeat feeding extensions with sources while new sources a being added\n-        var sourceCollectionIterations = 0\n-        while (unprocessedSources.isNotEmpty()) {\n-            if (sourceCollectionIterations++ > 10) { // TODO: consider using some appropriate global constant\n-                throw IllegalStateException(\"Unable to collect additional sources in reasonable number of iterations\")\n-            }\n-            processedSources.addAll(unprocessedSources)\n-            val allNewSources = ArrayList<KtFile>()\n-            for (extension in CollectAdditionalSourcesExtension.getInstances(project)) {\n-                // do not feed the extension with the sources it returned on the previous iteration\n-                val sourcesToProcess = unprocessedSources - (processedSourcesByExtension[extension] ?: emptyList())\n-                val newSources = extension.collectAdditionalSourcesAndUpdateConfiguration(sourcesToProcess, configuration, project)\n-                if (newSources.isNotEmpty()) {\n-                    allNewSources.addAll(newSources)\n-                    processedSourcesByExtension[extension] = newSources\n-                }\n-            }\n-            unprocessedSources = allNewSources.filterNot { processedSources.contains(it) }.distinct()\n-            sourceFiles += unprocessedSources\n-        }\n-    }\n-\n-    fun addKotlinSourceRoots(rootDirs: List<File>) {\n-        val roots = rootDirs.map { KotlinSourceRoot(it.absolutePath, isCommon = false, hmppModuleName = null) }\n-        sourceFiles += createSourceFilesFromSourceRoots(configuration, project, roots).toSet() - sourceFiles\n-    }\n-\n-    /** Scope-based factory for the K1 analysis entry points only; K2 code uses the [JvmClasspath] overload. */\n-    @K1Deprecation\n-    fun createPackagePartProvider(scope: GlobalSearchScope): JvmPackagePartProvider {\n-        return JvmPackagePartProvider(configuration.languageVersionSettings) { it in scope }.apply {\n-            addRoots(initialRoots, configuration)\n-            packagePartProviders += this\n-        }\n-    }\n-\n     fun createPackagePartProvider(classpath: JvmClasspath): JvmPackagePartProvider {\n         return JvmPackagePartProvider(configuration.languageVersionSettings, classpath).apply {\n             addRoots(initialRoots, configuration)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9365#discussion_r4561198476"
+    },
+    "label": "NEGATIVE",
+    "description": "Naming the enableSearchInCtSym argument makes the purpose of the release-target check explicit at the factory call.",
+    "provenance": {
+        "workItemId": "pr-9365-52bf26dfacdd2783",
+        "analysisBatchId": "c4235d7cad363b47fd06f5a4"
+    }
+}

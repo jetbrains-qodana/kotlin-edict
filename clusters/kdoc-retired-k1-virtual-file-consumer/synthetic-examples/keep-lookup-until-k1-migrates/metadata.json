@@ -1,0 +1,11 @@
+{
+    "id": "keep-lookup-until-k1-migrates",
+    "fileName": "KeepLookupUntilK1Migrates.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ]
+}

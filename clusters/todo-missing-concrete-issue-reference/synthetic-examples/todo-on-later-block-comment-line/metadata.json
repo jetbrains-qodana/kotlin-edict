@@ -1,0 +1,11 @@
+{
+    "id": "todo-on-later-block-comment-line",
+    "fileName": "TodoOnLaterBlockCommentLine.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-3ddd6e1981",
+    "idempotencyKey": "pr-9481-43b80ca70b47ff4b|1|NEGATIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt|8f49ad6141a8c4a691848f749a8428a534972b02|750:755",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt",
+        "revision": "8f49ad6141a8c4a691848f749a8428a534972b02",
+        "expectedRanges": [
+            {
+                "start": 750,
+                "end": 755
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "IMO, the entries would benefit from some elaboration."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n@@ -717,6 +720,3 @@\n-    }\n-\n-    private fun ConeKotlinType.richErrorness(supertypeSupplier: SupertypeSupplier): RichErrorness {\n-        if (this is ConeUnionType) return if (this.primaryType.isNothing) BoundedByRichError else NestedUnionNonError\n-        val symbol = unwrapToSimpleTypeUsingLowerBound().toSymbol(session) ?: return BoundedByRichError\n-        return symbol.richErrorness(supertypeSupplier)\n+    private fun ConeKotlinType.isBoundedByRichError(): Boolean {\n+        if (this is ConeUnionType) return this.primaryType.isNothing\n+        val symbol = unwrapToSimpleTypeUsingLowerBound().toSymbol(session) ?: return false\n@@ -760,3 +748,11 @@\n-        return expandedType.withAbbreviation(AbbreviatedTypeAttribute(classLikeType))\n+    private fun ConeKotlinType.errorComponentDiagnosticOrNull(): ConeSimpleDiagnostic? {\n+        return when {\n+            this is ConeUnionType -> when {\n+                !primaryType.isNothing -> ConeTypeUnifier.NonErrorComponentInNestedUnionTypeDiagnostic\n+                else -> null\n+            }\n+            !isBoundedByRichError() -> ConeTypeUnifier.NonErrorComponentWrongPositionInUnionTypeDiagnostic\n+            else -> null\n+        }\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4588314871"
+    },
+    "label": "NEGATIVE",
+    "description": "The diagnostic helper places each diagnostic next to its predicate, distinguishing a nested union with a non-Nothing primary type from an ordinary component not bounded by RichError.",
+    "provenance": {
+        "workItemId": "pr-9481-43b80ca70b47ff4b",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

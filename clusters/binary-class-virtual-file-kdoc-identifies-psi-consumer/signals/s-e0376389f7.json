@@ -1,0 +1,32 @@
+{
+    "id": "s-e0376389f7",
+    "idempotencyKey": "pr-9365-635325a75bf67575|0|POSITIVE|compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/java/structure/impl/classFiles/VirtualFileBackedClassFileHandle.kt|afdfc994eb4fc43f564fce29f2313098c5bb9f8b|13:14",
+    "fileRevision": {
+        "path": "compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/java/structure/impl/classFiles/VirtualFileBackedClassFileHandle.kt",
+        "revision": "afdfc994eb4fc43f564fce29f2313098c5bb9f8b",
+        "expectedRanges": [
+            {
+                "start": 13,
+                "end": 14
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9365,
+        "title": "KT-90201, KT-90203: abstracting away the uses of VirtualFiles in the binary class reading code",
+        "discussionMessages": [
+            "The comment is quite cryptic.\n> Only the PSI Java view and K1 reach the file through a binary class (see [BinaryJavaClass.virtualFile]);\n\nThis line could be reformulated as `[virtualFile] is used only by [BinaryJavaClass] in the PSI Java view.`\n\n> the K2 CLI path never does.\n\nThis line I don't understand.",
+            "If the `virtualFile` usage is something which should be avoided (and I assume it is), it makes sense to add some opt-in annotation on it to avoid accidental usages.",
+            "Simplified comment, added `VirtualFileBasedApi` opt-in."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/java/structure/impl/classFiles/VirtualFileBackedClassFileHandle.kt\n+++ b/compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/java/structure/impl/classFiles/VirtualFileBackedClassFileHandle.kt\n@@ -10,9 +10,9 @@\n /**\n  * A [BinaryClassFileHandle] over a [VirtualFile].\n  *\n- * Only the PSI Java view and K1 reach the file through a binary class (see [BinaryJavaClass.virtualFile]); the K2 CLI\n- * path never does.\n+ * [virtualFile] is used only by [BinaryJavaClass] in the PSI Java view.\n  */\n interface VirtualFileBackedClassFileHandle : BinaryClassFileHandle {\n+    @VirtualFileBasedApi\n     val virtualFile: VirtualFile\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9365#discussion_r4560982017"
+    },
+    "label": "POSITIVE",
+    "description": "The virtual-file handle's KDoc obscures the property's intended consumer by describing which compiler paths reach the underlying file.",
+    "provenance": {
+        "workItemId": "pr-9365-635325a75bf67575",
+        "analysisBatchId": "c4235d7cad363b47fd06f5a4"
+    }
+}

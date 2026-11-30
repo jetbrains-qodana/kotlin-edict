@@ -1,0 +1,31 @@
+{
+    "id": "s-b9aa80b42c",
+    "idempotencyKey": "pr-9481-2cae145e7b34ffcc|0|POSITIVE|compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/types/InferenceUtils.kt|5ffa23aea01a51b2348586d283160b64bb97aecb|23:23",
+    "fileRevision": {
+        "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/types/InferenceUtils.kt",
+        "revision": "5ffa23aea01a51b2348586d283160b64bb97aecb",
+        "expectedRanges": [
+            {
+                "start": 23,
+                "end": 23
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "fullyExpandedClassLikeType?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/types/InferenceUtils.kt\n+++ b/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/types/InferenceUtils.kt\n@@ -7,7 +7,7 @@\n \n import org.jetbrains.kotlin.fir.FirSession\n import org.jetbrains.kotlin.fir.declarations.FirAnonymousFunction\n-import org.jetbrains.kotlin.fir.resolve.fullyExpandedType\n+import org.jetbrains.kotlin.fir.resolve.fullyExpandedClassLikeType\n import org.jetbrains.kotlin.name.ClassId\n import org.jetbrains.kotlin.name.StandardClassIds\n import org.jetbrains.kotlin.types.AbstractTypeChecker\n@@ -20,7 +20,7 @@\n         returnsNotNull() implies (this@classId is ConeClassLikeType)\n     }\n     if (this !is ConeClassLikeType) return null\n-    return fullyExpandedType(session).classId\n+    return fullyExpandedClassLikeType(session)?.classId\n }\n \n fun ConeKotlinType.isKProperty(session: FirSession): Boolean {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4540643345"
+    },
+    "label": "POSITIVE",
+    "description": "The class-ID lookup uses general type-alias expansion even though it only needs an expansion that is class-like.",
+    "provenance": {
+        "workItemId": "pr-9481-2cae145e7b34ffcc",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    },
+    "syntheticExampleId": "class-id-after-general-alias-expansion"
+}

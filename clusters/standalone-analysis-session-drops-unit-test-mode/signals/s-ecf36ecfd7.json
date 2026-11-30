@@ -1,0 +1,34 @@
+{
+    "id": "s-ecf36ecfd7",
+    "idempotencyKey": "pr-9863-30aa8eb61b3484de|1|NEGATIVE|analysis/analysis-api-standalone/analysis-api-standalone-fir/src/org/jetbrains/kotlin/analysis/api/standalone/fir/KaInternalsProviderImpl.kt|bcbdaff515e49d5ac78f582eb300a3493c8314e3|23:23",
+    "fileRevision": {
+        "path": "analysis/analysis-api-standalone/analysis-api-standalone-fir/src/org/jetbrains/kotlin/analysis/api/standalone/fir/KaInternalsProviderImpl.kt",
+        "revision": "bcbdaff515e49d5ac78f582eb300a3493c8314e3",
+        "expectedRanges": [
+            {
+                "start": 23,
+                "end": 23
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9863,
+        "title": "KT-90205: Refactor KotlinCoreEnvironment by removing unused code and redundant extensions",
+        "discussionMessages": [
+            "Very nice changes overall. I have two small comments, see below.\n\nPlease also wait for @BlaBlaHuman's review.",
+            "Now `unitTestMode` is simply ignored. `buildStandaloneAnalysisAPISession` still exposes it as a parameter.\n\nTo keep feature parity, we should probably build a `KotlinCoreApplicationEnvironmentForAnalysisApiTests` in `StandaloneAnalysisAPISessionBuilderImpl` when `unitTestMode` is `true`.\n\nI cannot say if this flag is actually used right now. At least not in our codebase. But its removal is out of scope of this PR, I'd say.\n\nWe are currently in the process of revamping the Standalone API, so we'll take it into account during that work.\n\ncc @BlaBlaHuman ",
+            "This flag is not really used by our customers (I believe there is only one usage in production (??) [here](https://github.com/eilinwis/kotlin-code-analyzer/blob/06f731545b1ed6a5e16b2075e49e60e9d8dfeeac/infrastructure/analysis/src/main/kotlin/dev/kotlin/analyzer/analysis/StandaloneAnalysisSessionFactory.kt#L32)), and it really does little except for a couple of additional checks, so I was planning on removing it in the new API. Additionally, the mode is also set for the whole application, which is quite dangerous for the \"stable\" underlying application we were just discussing",
+            "But that's true that the behaviour must stay the same even if no one needs it at the moment",
+            "I moved `KotlinCoreApplicationEnvironmentForAnalysisApiTests` to `:analysis-api-standalone-fir.main` and `unitTestMode` parameter to `StandaloneProjectFactory.createProjectEnvironment`."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-standalone/analysis-api-standalone-fir/src/org/jetbrains/kotlin/analysis/api/standalone/fir/KaInternalsProviderImpl.kt\n+++ b/analysis/analysis-api-standalone/analysis-api-standalone-fir/src/org/jetbrains/kotlin/analysis/api/standalone/fir/KaInternalsProviderImpl.kt\n@@ -20,7 +20,7 @@\n         projectDisposable: Disposable,\n         unitTestMode: Boolean,\n     ): StandaloneAnalysisAPISessionBuilder {\n-        return StandaloneAnalysisAPISessionBuilderImpl(projectDisposable)\n+        return StandaloneAnalysisAPISessionBuilderImpl(projectDisposable, unitTestMode)\n     }\n \n     override fun getSourceModuleBuilder(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9863#discussion_r4601143361"
+    },
+    "label": "NEGATIVE",
+    "description": "The standalone session factory forwards the caller's test-mode flag to the session builder.",
+    "provenance": {
+        "workItemId": "pr-9863-30aa8eb61b3484de",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

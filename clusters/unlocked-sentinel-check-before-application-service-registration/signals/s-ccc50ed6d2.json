@@ -1,0 +1,32 @@
+{
+    "id": "s-ccc50ed6d2",
+    "idempotencyKey": "pr-9808-f4002681847fc032|0|POSITIVE|analysis/analysis-api-standalone/analysis-api-standalone-fir/src/org/jetbrains/kotlin/analysis/api/standalone/fir/projectStructure/StandaloneProjectFactory.kt|ba7e5de32dadcfe8122718cfd48811c73c0212c1|126:128",
+    "fileRevision": {
+        "path": "analysis/analysis-api-standalone/analysis-api-standalone-fir/src/org/jetbrains/kotlin/analysis/api/standalone/fir/projectStructure/StandaloneProjectFactory.kt",
+        "revision": "ba7e5de32dadcfe8122718cfd48811c73c0212c1",
+        "expectedRanges": [
+            {
+                "start": 126,
+                "end": 128
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9808,
+        "title": "Detach fallback built-ins in Standalone",
+        "discussionMessages": [
+            "How would this miss a service, except if the thread that registered `KotlinStandaloneIndexCache` terminates halfway through with an exception?",
+            "Ah, do you mean the following sequence?\n\n1. Thread 1 starts application service registration and registers `KotlinStandaloneIndexCache`.\n2. Thread 2 skips the registration and *continues* with the setup and then client code.\n3. Thread 2 hits a missing application service, producing incorrect results or an exception.\n4. Thread 1 only now registers the other services.",
+            "Yes, that's the problem. It's unlikely to occur, but fundamentally, the old code introduced a subtle problem without a clear performance impact. I'll add a more specific problem description to the commit message."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-standalone/analysis-api-standalone-fir/src/org/jetbrains/kotlin/analysis/api/standalone/fir/projectStructure/StandaloneProjectFactory.kt\n+++ b/analysis/analysis-api-standalone/analysis-api-standalone-fir/src/org/jetbrains/kotlin/analysis/api/standalone/fir/projectStructure/StandaloneProjectFactory.kt\n@@ -17,7 +17,6 @@\n import com.intellij.openapi.roots.PackageIndex\n import com.intellij.openapi.util.Disposer\n import com.intellij.openapi.util.io.FileUtil\n-import com.intellij.openapi.vfs.VfsUtilCore\n import com.intellij.openapi.vfs.VirtualFile\n import com.intellij.openapi.vfs.VirtualFileManager\n import com.intellij.openapi.vfs.impl.ZipHandler\n@@ -64,7 +63,7 @@\n import org.jetbrains.kotlin.cli.jvm.modules.JavaModuleGraph\n import org.jetbrains.kotlin.config.*\n import org.jetbrains.kotlin.diagnostics.impl.BaseDiagnosticsCollector\n-import org.jetbrains.kotlin.library.KlibConstants.KLIB_FILE_EXTENSION_WITH_DOT\n+import org.jetbrains.kotlin.library.KlibConstants.KLIB_FILE_EXTENSION\n import org.jetbrains.kotlin.load.kotlin.MetadataFinderFactory\n import org.jetbrains.kotlin.load.kotlin.VirtualFileFinderFactory\n import org.jetbrains.kotlin.psi.KtPlatformInterface\n@@ -72,7 +71,6 @@\n import org.picocontainer.PicoContainer\n import java.nio.file.Path\n import java.nio.file.Paths\n-import kotlin.io.path.isDirectory\n \n @OptIn(StandaloneWorkaroundApi::class)\n @KaImplementationDetail\n@@ -123,10 +121,6 @@\n     @OptIn(KtPlatformInterface::class)\n     private fun registerApplicationServices(applicationEnvironment: KotlinCoreApplicationEnvironment) {\n         val application = applicationEnvironment.application\n-        if (application.getServiceIfCreated(KotlinStandaloneIndexCache::class.java) != null) {\n-            // application services already registered by som other threads, tests\n-            return\n-        }\n         KotlinCoreEnvironment.underApplicationLock {\n             if (application.getServiceIfCreated(KotlinStandaloneIndexCache::class.java) != null) {\n                 // application services already registered by som other threads, tests\n@@ -359,12 +353,7 @@\n             }\n             javaDir?.let { result += it }\n         }\n-\n-        val rootFiles = result.mapTo(HashSet()) { it.virtualFile }\n-        return result.filter { root ->\n-            val parent = root.virtualFile.parent\n-            parent == null || !VfsUtilCore.isUnder(parent, rootFiles)\n-        }\n+        return result.toList()\n     }\n \n     fun getAllBinaryRoots(modules: List<KaModule>, environment: CoreApplicationEnvironment): List<JavaRoot> {\n@@ -433,12 +422,6 @@\n     ): GlobalSearchScope =\n         createTrieLibrarySearchScope(binaryRoots, binaryVirtualFiles, environment, project)\n \n-    /**\n-     * Finds the virtual files of the library [roots]: a JAR or KLIB archive in the JAR file system, a JDK module given as\n-     * `<JDK home>!/<module name>` in the JRT file system, and any other root, such as a directory with class files or an unpacked KLIB,\n-     * in the local file system. An archive is recognized by the `.jar` or `.klib` extension, but a directory with such a name, e.g. an\n-     * unpacked KLIB in `library.klib`, is not an archive. Roots that can't be found are skipped.\n-     */\n     fun getVirtualFilesForLibraryRoots(\n         roots: Collection<Path>,\n         environment: CoreApplicationEnvironment,\n@@ -446,7 +429,7 @@\n         return roots.mapNotNull { path ->\n             val pathString = FileUtil.toSystemIndependentName(path.toAbsolutePath().toString())\n             when {\n-                (pathString.endsWith(\".$JAR_PROTOCOL\") || pathString.endsWith(KLIB_FILE_EXTENSION_WITH_DOT)) && !path.isDirectory() -> {\n+                pathString.endsWith(JAR_PROTOCOL) || pathString.endsWith(KLIB_FILE_EXTENSION) -> {\n                     environment.jarFileSystem.findFileByPath(pathString + JAR_SEPARATOR)\n                 }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9808#discussion_r4602851321"
+    },
+    "label": "POSITIVE",
+    "description": "An unlocked early return treats the first registered application service as proof that the entire batch is ready, letting a concurrent caller proceed before the remaining services are registered.",
+    "provenance": {
+        "workItemId": "pr-9808-f4002681847fc032",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

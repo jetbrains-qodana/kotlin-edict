@@ -1,0 +1,5 @@
+{
+    "id": "internal-member-used-only-within-declaring-type",
+    "language": "Kotlin",
+    "status": "Pending"
+}

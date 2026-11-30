@@ -1,0 +1,31 @@
+{
+    "id": "s-5618bad901",
+    "idempotencyKey": "pr-9481-aba708ea3cef7430|0|NEGATIVE|compiler/testData/diagnostics/tests/richErrors/diagnostics/typealiasToUnionQualifier.kt|8f49ad6141a8c4a691848f749a8428a534972b02|36:36",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/richErrors/diagnostics/typealiasToUnionQualifier.kt",
+        "revision": "8f49ad6141a8c4a691848f749a8428a534972b02",
+        "expectedRanges": [
+            {
+                "start": 36,
+                "end": 36
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "Do you think there should be an error like this?\n```kotlin\n    val f: (CR) -> Unit = <!TYPEALIAS_TO_UNION_TYPE_AS_QUALIFIER!>CR<!>::ext\n```",
+            "No, it should be supported. Fixed."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/tests/richErrors/diagnostics/typealiasToUnionQualifier.kt\n+++ b/compiler/testData/diagnostics/tests/richErrors/diagnostics/typealiasToUnionQualifier.kt\n@@ -33,6 +33,7 @@\n     <!TYPEALIAS_TO_UNION_TYPE_AS_QUALIFIER!>JR<!>.<!UNRESOLVED_REFERENCE!>FIELD<!>\n     x.ext()\n     x.extProp\n+    val f: (CR) -> Unit = CR::ext\n }\n \n /* GENERATED_FIR_TAGS: classDeclaration, companionObject, funWithExtensionReceiver, functionDeclaration, getter,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4479478156"
+    },
+    "label": "NEGATIVE",
+    "description": "An unbound reference to an extension declared on a union type can use the union's type alias as the receiver qualifier.",
+    "provenance": {
+        "workItemId": "pr-9481-aba708ea3cef7430",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

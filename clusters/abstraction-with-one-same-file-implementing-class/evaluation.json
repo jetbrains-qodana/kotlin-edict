@@ -1,0 +1,74 @@
+{
+    "inspectionHash": "64af082094687a79b16f8dc6dbdeb8d3b2143ff74ad4a56cf3a1e2d80890aab1",
+    "exampleSetDigest": "181b8f508286cdf52608b8291486d90102a09607226167fe6bba5499fdb80479",
+    "examples": {
+        "abstract-api-with-nested-option-enum": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "abstract-api-with-protected-no-arg-constructor": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "abstract-file-deserializer-with-one-implementation": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 2,
+            "weight": 2
+        },
+        "concrete-file-deserializer-without-abstraction": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "interface-with-two-sibling-implementations": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "ir-deserializer-extends-ir-provider": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 38,
+            "weight": 38
+        },
+        "linker-implements-ir-deserializer": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "linker-implements-ir-provider-directly": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "sibling-class-reabstracts-interface-member": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ca0673314f579bd28e6914337024b558eb4f9d28",
+        "totalFindings": 176,
+        "reviewedFindings": 40,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/88VNgk"
+    },
+    "inspectionName": "Abstraction with one implementing class in the same file",
+    "inspectionDescription": "<html><body>\n<p>Reports a Kotlin interface or abstract API class when its only direct subtype in the same file is a sibling\nclass that explicitly implements all the abstract members declared by the abstraction.</p>\n<p>If the separate contract is not needed, consider exposing the operations on the implementing class.\nCheck callers and subtypes in other files before changing the API; this inspection does not search for them.</p>\n</body></html>",
+    "tp": 42,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9767441860465116,
+    "f1": 0.988235294117647
+}

@@ -1,0 +1,34 @@
+{
+    "id": "s-d92b3e1fdf",
+    "idempotencyKey": "pr-9958-70c906c4750a0dd1|0|NEGATIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FileStructureElement.kt|29e80e33b9ef7e642a13e27b3ee2ecf255338e35|325:326",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FileStructureElement.kt",
+        "revision": "29e80e33b9ef7e642a13e27b3ee2ecf255338e35",
+        "expectedRanges": [
+            {
+                "start": 325,
+                "end": 326
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9958,
+        "title": "KT-58563: [FIR] Report non-local destructuring declarations from a checker",
+        "discussionMessages": [
+            "I've left a few comments inline. The `isValid` one is the one I'd fix before merging; the rest are cleanups.\n\nThere's one more place outside the diff. `KtToFirMapping` in `FileStructureElement.kt` (around line 316) still has:\n\n```kotlin\nis PsiErrorElement -> {\n    val parent = current.parent\n    if (parent is KtDestructuringDeclaration) mapping[parent] else null\n}\n```\n\nIt looks like it was there for the error element that used to wrap non-local entries. Now it can only match an error element that is a direct child of a destructuring declaration for some other reason. Is it still needed? If it is, a comment on what it's for would help. If not, it could go together with the other workarounds this PR removes.\n",
+            "`NON_LOCAL_DESTRUCTURING_DECLARATION` disappears while the initializer is incomplete. This strategy keeps the default `isValid`, which is `!hasSyntaxErrors(element)` and follows the last-child chain of the whole declaration. For `val (a, b) = foo(` the diagnostic is marked invalid and dropped, both in the IDE and in diagnostic tests, even though only the brackets are highlighted. It already shows in `topLevelDestructuring.kt`: `val (e) =` lost the error the parser used to report on `(e)`.\n\nThe marked range doesn't depend on the initializer, so the diagnostic can stay valid, as `COMMAS` does:\n\n```suggestion\n            }\n\n            @OptIn(DiagnosticLossRisk::class)\n            override fun isValid(element: KtDestructuringDeclaration): Boolean = true\n```\n\n`topLevelDestructuring.kt` and its `.latestLV.kt` would then need regenerating.\n",
+            "The commit message explicitly describes this case – no diagnostics are lost",
+            "Ah, then please ignore",
+            "I don't have a strong opinion here: we can wait for @cypressious on this"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FileStructureElement.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FileStructureElement.kt\n@@ -306,13 +319,11 @@\n                         mapping[current] ?: fakeReferenceToBuiltInSuspendOrNull(element, session)\n                     }\n                 }\n-                is KtParenthesizedExpression -> checkStringLiteralFolderExpression(element, session, mapping)\n                 is KtBinaryExpression -> checkStringLiteralFolderExpression(element, session, mapping)\n                 // Here there is no separate FIR node for partial operator calls (like for a[i] = 1, there is no separate node for a[i])\n                     ?: if (element is KtArrayAccessExpression || element is KtOperationReferenceExpression) mapping[current] else null\n-                is KtBlockExpression ->\n-                    // For script initializers, we need to return FIR element for script itself\n-                    if (element is KtScriptInitializer) mapping[current.parent as KtScript] else null\n+                // Syntax not allowed on a destructuring declaration is wrapped in an error element,\n+                // as a receiver in `val Int.(a, b) = ...` or a type annotation in `val (a, b): Int = ...`\n                 is PsiErrorElement -> {\n                     val parent = current.parent\n                     if (parent is KtDestructuringDeclaration) mapping[parent] else null\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9958#discussion_r4618872741"
+    },
+    "label": "NEGATIVE",
+    "description": "The destructuring error-element mapping documents why the fallback still exists: unsupported receiver and type-annotation syntax can produce an error element directly inside a destructuring declaration.",
+    "provenance": {
+        "workItemId": "pr-9958-70c906c4750a0dd1",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

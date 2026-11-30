@@ -1,0 +1,31 @@
+{
+    "id": "s-f5e18b7d7a",
+    "idempotencyKey": "pr-9481-6dee9ced412e3d50|1|NEGATIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt|8f49ad6141a8c4a691848f749a8428a534972b02|728:728",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt",
+        "revision": "8f49ad6141a8c4a691848f749a8428a534972b02",
+        "expectedRanges": [
+            {
+                "start": 728,
+                "end": 728
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "I cannot insist here, but I find nested whens much more readable then whens+one-line-ifs.",
+            "Sure"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n@@ -725,10 +726,6 @@\n-    private fun FirClassifierSymbol<*>.richErrorness(supertypeSupplier: SupertypeSupplier): RichErrorness {\n+    private fun FirClassifierSymbol<*>.isBoundedByRichError(): Boolean {\n         return when (this) {\n-            is FirRegularClassSymbol -> if (isRichError || classId == StandardClassIds.RichError) BoundedByRichError else NonError\n-            is FirTypeAliasSymbol -> {\n-                val expansionSession = sessionForExpansionOrNull(expandNonLibraryTypeAlias = true)!!\n-                // supertypeSupplier.expansionForTypeAlias returns null for recursive type aliases.\n-                // We want to return `BoundedByRichError` in this case, so that we don't report bogus\n-                // NON_ERROR_COMPONENT_WRONG_POSITION_IN_UNION_TYPE.\n-                supertypeSupplier.expansionForTypeAlias(fir, expansionSession)?.richErrorness(supertypeSupplier) ?: BoundedByRichError\n-            }\n+            is FirRegularClassSymbol -> isRichError || classId == StandardClassIds.RichError\n+            // Typealias should only be encountered during first round of supertype resolution.\n+            // We return true to not produce bogus errors. If the typealias expansion is not bounded by RichError,\n+            // we'll produce the errors during the second round in breakLoops.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4588584619"
+    },
+    "label": "NEGATIVE",
+    "description": "The regular-class branch of the classifier when returns the predicate directly, without an embedded one-line if.",
+    "provenance": {
+        "workItemId": "pr-9481-6dee9ced412e3d50",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

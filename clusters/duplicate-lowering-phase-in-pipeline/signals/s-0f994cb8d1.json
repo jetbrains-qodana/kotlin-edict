@@ -1,0 +1,31 @@
+{
+    "id": "s-0f994cb8d1",
+    "idempotencyKey": "pr-9713-810781114ff2c7ef|1|POSITIVE|compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/WasmLoweringPhases.kt|89337298c66980bb03aab3c404c3a4e1b0346c79|196:196",
+    "fileRevision": {
+        "path": "compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/WasmLoweringPhases.kt",
+        "revision": "89337298c66980bb03aab3c404c3a4e1b0346c79",
+        "expectedRanges": [
+            {
+                "start": 196,
+                "end": 196
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9713,
+        "title": "Implement some boxing-avoidance optimisations",
+        "discussionMessages": [
+            "Why do we run this twice? The DefaultParameterinjector I mean. Once here and once later?",
+            "Sure. I removed the last ones and reran dry-run"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/WasmLoweringPhases.kt\n+++ b/compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/WasmLoweringPhases.kt\n@@ -161,7 +161,7 @@\n     ::JsInteropFunctionsLowering,\n \n     ::WasmDefaultParameterInjector,\n     ::createDefaultParameterCleanerPhase,\n \n     ::ObjectDeclarationLowering, // Also depends on `WasmCallableReferenceLowering`, but it is hard to represent in the common phase\n     ::WasmStaticInitializersDeclarationLowering,\n@@ -193,9 +193,6 @@\n \n     ::WasmForLoopsLowering,\n \n-    ::WasmDefaultParameterInjector,\n-    ::createDefaultParameterCleanerPhase,\n-\n     ::WasmPropertyLazyInitLowering,\n     ::RemoveInitializersForLazyProperties,\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9713#discussion_r4600091984"
+    },
+    "label": "POSITIVE",
+    "description": "The Wasm lowering pipeline schedules default-parameter cleanup twice, repeating the cleanup phase already listed earlier in the same pipeline.",
+    "provenance": {
+        "workItemId": "pr-9713-810781114ff2c7ef",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

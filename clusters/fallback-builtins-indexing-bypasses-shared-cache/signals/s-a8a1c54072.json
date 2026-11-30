@@ -1,0 +1,33 @@
+{
+    "id": "s-a8a1c54072",
+    "idempotencyKey": "pr-9808-c43394029348a5e4|0|POSITIVE|analysis/analysis-api-standalone/analysis-api-standalone-fir/src/org/jetbrains/kotlin/analysis/api/standalone/fir/declarations/KotlinStandaloneIndexBuilder.kt|311c7c825bf93c212c472089e682e5bae7b14680|303:303",
+    "fileRevision": {
+        "path": "analysis/analysis-api-standalone/analysis-api-standalone-fir/src/org/jetbrains/kotlin/analysis/api/standalone/fir/declarations/KotlinStandaloneIndexBuilder.kt",
+        "revision": "311c7c825bf93c212c472089e682e5bae7b14680",
+        "expectedRanges": [
+            {
+                "start": 303,
+                "end": 303
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9808,
+        "title": "Detach fallback built-ins in Standalone",
+        "discussionMessages": [
+            "Do we need the `cacheService` to call `materializeSharedDecompiledFile`? Seeing as the removed `if` previously checked for it.",
+            "Previously, the cache optimized the `findSharedDecompiledFile()` call, which finds a decompiler for the given `virtualFile` and builds its PSI using it. Now, the implementation is simpler.\r\nBut on the other hand, there's still a substantial piece of logic inside `materializeSharedDecompiledFile()`. I think I'll return the caching to keep the change focused.",
+            "Right, so now the cache effectively optimises the `hasStub` call?\r\n\r\nAnd just to clarify, the reason I asked this is that the original code didn't call `materializeSharedDecompiledFile` in the no-cache branch. But I suppose that is because the call was simply not necessary: we only have to materialise new PSI if it's shared. Otherwise we can use the `ktFile` returned by `findSharedDecompiledFile`.\r\n\r\nNow we don't get a `KtFile` from `findSharedBuiltinFile`, so calling `materializeSharedDecompiledFile` in the no-cache branch also makes sense. So it looks fine to me now.",
+            "Yes, that's exactly the case. As we already had a `KtFile`, we didn't need another one."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-standalone/analysis-api-standalone-fir/src/org/jetbrains/kotlin/analysis/api/standalone/fir/declarations/KotlinStandaloneIndexBuilder.kt\n+++ b/analysis/analysis-api-standalone/analysis-api-standalone-fir/src/org/jetbrains/kotlin/analysis/api/standalone/fir/declarations/KotlinStandaloneIndexBuilder.kt\n@@ -300,10 +300,25 @@\n         val decompilers = ClassFileDecompilers.getInstance().EP_NAME.extensionList\n         val decompiler = decompilers.firstIsInstanceOrNull<KotlinBuiltInDecompiler>() ?: return\n         for (virtualFile in BuiltinsVirtualFileProvider.getInstance().getBuiltinVirtualFiles()) {\n-            decompiledFilesFromBuiltins += materializeSharedDecompiledFile(SharedIndexableDecompiledFile(virtualFile, decompiler))\n+            if (cacheService != null) {\n+                val sharedFiles = cacheService.getOrProcessBinaryRoot(virtualFile) { root ->\n+                    setOfNotNull(findSharedBuiltinFile(root, decompiler))\n+                }\n+\n+                sharedFiles.mapTo(decompiledFilesFromBuiltins, this::materializeSharedDecompiledFile)\n+            } else {\n+                val sharedFile = findSharedBuiltinFile(virtualFile, decompiler) ?: continue\n+                decompiledFilesFromBuiltins += materializeSharedDecompiledFile(sharedFile)\n+            }\n         }\n     }\n \n+    /**\n+     * The counterpart of [findSharedDecompiledFile] for a built-in file. It checks that the file can be decompiled without creating PSI.\n+     */\n+    private fun findSharedBuiltinFile(virtualFile: VirtualFile, decompiler: KotlinBuiltInDecompiler): SharedIndexableDecompiledFile? =\n+        if (decompiler.stubBuilder.hasStub(virtualFile)) SharedIndexableDecompiledFile(virtualFile, decompiler) else null\n+\n     private val providedSourceFiles = mutableSetOf<KtFile>()\n \n     fun collectSourceFiles(sourceFiles: Collection<KtFile>) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9808#discussion_r4603276320"
+    },
+    "label": "POSITIVE",
+    "description": "Fallback built-in indexing bypasses the available shared index cache and goes straight to materialization for every project.",
+    "provenance": {
+        "workItemId": "pr-9808-c43394029348a5e4",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

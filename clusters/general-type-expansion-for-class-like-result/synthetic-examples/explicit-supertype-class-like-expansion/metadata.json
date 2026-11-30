@@ -1,0 +1,7 @@
+{
+    "id": "explicit-supertype-class-like-expansion",
+    "fileName": "FirExpressionsResolveTransformer.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/body/resolve/FirExpressionsResolveTransformer.kt"
+}

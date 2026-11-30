@@ -1,0 +1,31 @@
+{
+    "id": "s-b8c0497178",
+    "idempotencyKey": "pr-9481-2ecb4b863a885178|0|POSITIVE|compiler/testData/diagnostics/tests/richErrors/diagnostics/typealiasToUnionRecursiveForwardReference.kt|5ffa23aea01a51b2348586d283160b64bb97aecb|2:2",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/richErrors/diagnostics/typealiasToUnionRecursiveForwardReference.kt",
+        "revision": "5ffa23aea01a51b2348586d283160b64bb97aecb",
+        "expectedRanges": [
+            {
+                "start": 2,
+                "end": 2
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "You shouldn't ignore tests that can be dumped",
+            "The divergence is gone after the latest fixup."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/tests/richErrors/diagnostics/typealiasToUnionRecursiveForwardReference.kt\n+++ b/compiler/testData/diagnostics/tests/richErrors/diagnostics/typealiasToUnionRecursiveForwardReference.kt\n@@ -1,6 +1,4 @@\n // RUN_PIPELINE_TILL: FRONTEND\n-// IGNORE_REVERSED_RESOLVE\n-// ^Missing RECURSIVE_TYPEALIAS_EXPANSION on H\n error class E1\n error class E2\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4552654458"
+    },
+    "label": "POSITIVE",
+    "description": "The recursive type-alias diagnostic test opts out of reversed resolution even though the corrected resolver can run the test in that order.",
+    "provenance": {
+        "workItemId": "pr-9481-2ecb4b863a885178",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

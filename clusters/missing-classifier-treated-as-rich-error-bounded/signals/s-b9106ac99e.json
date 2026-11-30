@@ -1,0 +1,31 @@
+{
+    "id": "s-b9106ac99e",
+    "idempotencyKey": "pr-9481-f7675688074849c2|1|NEGATIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt|8f49ad6141a8c4a691848f749a8428a534972b02|722:722",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt",
+        "revision": "8f49ad6141a8c4a691848f749a8428a534972b02",
+        "expectedRanges": [
+            {
+                "start": 722,
+                "end": 722
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "Why not `NonError`? It would generally make more sense for types which we're not sure about.",
+            "Yes, it makes sense."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n@@ -722,3 +720,6 @@\n-        return symbol.richErrorness(supertypeSupplier)\n+    private fun ConeKotlinType.isBoundedByRichError(): Boolean {\n+        if (this is ConeUnionType) return this.primaryType.isNothing\n+        val symbol = unwrapToSimpleTypeUsingLowerBound().toSymbol(session) ?: return false\n+        return symbol.isBoundedByRichError()\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4588353075"
+    },
+    "label": "NEGATIVE",
+    "description": "The rich-error bound predicate returns false when the type has no resolvable classifier symbol.",
+    "provenance": {
+        "workItemId": "pr-9481-f7675688074849c2",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

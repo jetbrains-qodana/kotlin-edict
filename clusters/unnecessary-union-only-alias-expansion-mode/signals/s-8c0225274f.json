@@ -1,0 +1,31 @@
+{
+    "id": "s-8c0225274f",
+    "idempotencyKey": "pr-9481-03c8eb880a0e4bf9|1|NEGATIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/FirTypeResolver.kt|8f49ad6141a8c4a691848f749a8428a534972b02|31:31",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/FirTypeResolver.kt",
+        "revision": "8f49ad6141a8c4a691848f749a8428a534972b02",
+        "expectedRanges": [
+            {
+                "start": 31,
+                "end": 31
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "Do you think it would be incorrect to use `All` instead? I feel like at the stage when we use `UnionComponentsOnly`, all the aliases are safe to expand.",
+            "Do you mean in supertypes resolution during breakLoops?\n\nIt seems possible by using `supertypeSupplier` in `FirTypeResolverImpl#expandIfTypeAlias`."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/FirTypeResolver.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/FirTypeResolver.kt\n@@ -20,12 +20,6 @@\n import org.jetbrains.kotlin.fir.types.FirTypeRef\n \n abstract class FirTypeResolver : FirSessionComponent {\n-    enum class TypeExpansionMode {\n-        None,\n-        UnionComponentsOnly,\n-        All,\n-    }\n-\n     abstract fun resolveType(\n         typeRef: FirTypeRef,\n         configuration: TypeResolutionConfiguration,\n@@ -34,7 +28,7 @@\n         isOperandOfIsOperator: Boolean,\n         resolveDeprecations: Boolean,\n         supertypeSupplier: SupertypeSupplier,\n-        expandTypeAliases: TypeExpansionMode = All,\n+        expandTypeAliases: Boolean = true,\n     ): FirTypeResolutionResult\n \n     abstract fun resolveTypeOnDoubleColonLhs(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4589656027"
+    },
+    "label": "NEGATIVE",
+    "description": "The type resolver exposes alias expansion as a Boolean setting rather than retaining a separate union-components-only mode.",
+    "provenance": {
+        "workItemId": "pr-9481-03c8eb880a0e4bf9",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

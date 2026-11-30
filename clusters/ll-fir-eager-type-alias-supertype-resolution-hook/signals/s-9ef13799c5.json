@@ -1,0 +1,30 @@
+{
+    "id": "s-9ef13799c5",
+    "idempotencyKey": "pr-9481-0b4167767ea20480|0|POSITIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/transformers/LLFirSupertypeLazyResolver.kt|a601992516348d87ac5c1ed2caad309b90907023|114:114",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/transformers/LLFirSupertypeLazyResolver.kt",
+        "revision": "a601992516348d87ac5c1ed2caad309b90907023",
+        "expectedRanges": [
+            {
+                "start": 114,
+                "end": 114
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "It feels suspicious, that we may start resolving a type alias in a dependency module with a dependent session in hand.\nFor me, it feels like another coin into the idea of avoiding eager full expansion for unions."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/transformers/LLFirSupertypeLazyResolver.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/transformers/LLFirSupertypeLazyResolver.kt\n@@ -96,23 +96,6 @@\n                 LLFirSupertypeLazyResolver.checkIsResolved(outerClass)\n             }\n         }\n-\n-        override fun resolveTypeAliasOnDemand(typeAlias: FirTypeAlias) {\n-            // Only the supertypes of [typeAlias] are computed here, without the loop detection and the publication,\n-            // because the declaration which requested the expansion is not computed yet, so the loop detection would fail on it.\n-            // The type alias is published later by [crawlSupertype] during the resolution of the requesting declaration\n-            typeAlias.lazyResolveToPhase(resolverPhase.previous)\n-\n-            var expandedTypeRef: FirTypeRef? = null\n-            withReadLock(typeAlias) {\n-                expandedTypeRef = typeAlias.expandedTypeRef\n-            }\n-\n-            // \"null\" means that some other thread is already resolved [typeAlias] to [resolverPhase]\n-            if (expandedTypeRef == null) return\n-\n-            resolveTypeAliasSupertype(typeAlias, expandedTypeRef, resolveRecursively = false)\n-        }\n     }\n \n     @Deprecated(\"Should never be called directly, only for override purposes, please use withRegularClass\", level = DeprecationLevel.ERROR)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4479284072"
+    },
+    "label": "POSITIVE",
+    "description": "An on-demand type-alias hook resolves the alias supertype in the requesting resolver, even when the alias may belong to a dependency module.",
+    "provenance": {
+        "workItemId": "pr-9481-0b4167767ea20480",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

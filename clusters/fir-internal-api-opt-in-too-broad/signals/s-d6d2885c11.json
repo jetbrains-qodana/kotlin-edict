@@ -1,0 +1,31 @@
+{
+    "id": "s-d6d2885c11",
+    "idempotencyKey": "pr-9905-4b0369824f9f79e7|20|POSITIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt|628ae21fd486094c4ba85f45804e45017e584f82|1355:1355",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt",
+        "revision": "628ae21fd486094c4ba85f45804e45017e584f82",
+        "expectedRanges": [
+            {
+                "start": 1355,
+                "end": 1355
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9905,
+        "title": "Lombok: fixes around Builder & Singular in frontend (KT-91706, KT-91440, KT-89048)",
+        "discussionMessages": [
+            "Worth moving opt-in directly to places where it's needed.",
+            "This comment applies to all such opt-ins in this and other files."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n@@ -1333,6 +1410,7 @@\n         }\n         return buildMap {\n             typeParameters.forEachIndexed { index, typeParameter ->\n+                @OptIn(SymbolInternals::class)\n                 this[typeParameter] = runIf(existingDeclaration) {\n                     newContainingDeclarationSymbol.typeParameterSymbols?.getOrNull(index)?.fir\n                 } ?: buildTypeParameterCopy(typeParameter.fir) {\n@@ -1352,7 +1430,6 @@\n      * The short name of the builder class to generate for [ownerDeclarationSymbol], or `null` if it cannot be\n      * inferred at all — in which case no builder is generated.\n      */\n-    @OptIn(SymbolInternals::class)\n     private fun T.getBuilderClassShortName(ownerDeclarationSymbol: FirBasedSymbol<*>): String? {\n         val refinedBuilderClassName = builderClassName ?: session.lombokService.config.builderClassName\n \n@@ -1374,6 +1451,6 @@\n                 // the same name — otherwise `builder()` would reference a builder class that was never generated under\n                 // that name.\n-                when (val returnTypeRef = ownerDeclarationSymbol.fir.returnTypeRef) {\n+                when (@OptIn(SymbolInternals::class) val returnTypeRef = ownerDeclarationSymbol.fir.returnTypeRef) {\n                     is FirJavaTypeRef -> when (val returnType = returnTypeRef.type) {\n                         is JavaPrimitiveType -> returnType.type?.typeName?.identifier ?: \"Void\"\n                         is JavaClassifierType -> returnType.classifier?.name?.asString() ?: returnType.presentableText\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9905#discussion_r4640340917"
+    },
+    "label": "POSITIVE",
+    "description": "Opts all builder class name inference into SymbolInternals even though only the named-function branch obtains a raw return type reference.",
+    "provenance": {
+        "workItemId": "pr-9905-4b0369824f9f79e7",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

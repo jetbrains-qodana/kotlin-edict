@@ -1,0 +1,31 @@
+{
+    "id": "s-b8b5c4be24",
+    "idempotencyKey": "pr-9481-16ed93159e41bc8a|1|NEGATIVE|compiler/fir/fir-serialization/src/org/jetbrains/kotlin/fir/serialization/FirElementSerializer.kt|8f49ad6141a8c4a691848f749a8428a534972b02|1010:1010",
+    "fileRevision": {
+        "path": "compiler/fir/fir-serialization/src/org/jetbrains/kotlin/fir/serialization/FirElementSerializer.kt",
+        "revision": "8f49ad6141a8c4a691848f749a8428a534972b02",
+        "expectedRanges": [
+            {
+                "start": 1010,
+                "end": 1010
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "Shouldn't it be `mainType is ConeUnionType`?\nSorry, I feel completely lost in those concepts of this function.",
+            "I'm just as lost but I think I was able to convince myself that `mainType` is correct here."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/fir-serialization/src/org/jetbrains/kotlin/fir/serialization/FirElementSerializer.kt\n+++ b/compiler/fir/fir-serialization/src/org/jetbrains/kotlin/fir/serialization/FirElementSerializer.kt\n@@ -168,10 +168,11 @@\n             regularClass?.isData == true,\n             regularClass?.isExternal == true,\n             regularClass?.isExpect == true,\n-            regularClass?.isInlineOrValue == true,\n+            regularClass?.isValue == true,\n             regularClass?.isFun == true,\n             hasEnumEntries,\n             regularClass?.isRichError == true,\n+            regularClass?.isFullValueClass == true,\n         )\n         if (flags != builder.flags) {\n             builder.flags = flags\n@@ -344,6 +345,7 @@\n             /* isFun = */ false,\n             /* hasEnumEntries = */ false,\n             /* isRichError = */ false,\n+            /* isFullValue = */ false,\n         )\n         if (flags != builder.flags) {\n             builder.flags = flags\n@@ -456,7 +458,7 @@\n                 val dispatchReceiverLookupTag = declaration.dispatchReceiverClassLookupTagOrNull()\n                 // Special case for data/value class equals/hashCode/toString, see KT-57510\n                 val isFakeOverrideOfAnyFunctionInDataOrValueClass = this@collectDeclarations is FirRegularClass &&\n-                        (this@collectDeclarations.isData || this@collectDeclarations.isInlineOrValue && this@collectDeclarations.isFinal) &&\n+                        (this@collectDeclarations.isData || this@collectDeclarations.isValue && this@collectDeclarations.isFinal) &&\n                         dispatchReceiverLookupTag?.classId == StandardClassIds.Any && !declaration.isFinal\n                 // Related: https://youtrack.jetbrains.com/issue/KT-20427#focus=Comments-27-8652759.0-0\n                 if (isFakeOverrideOfAnyFunctionInDataOrValueClass && !this@collectDeclarations.isExpect ||\n@@ -1005,7 +1007,7 @@\n         // Note that in case of an `expect typealias`, the second expansion will\n         // erase `AbbreviatedTypeAttribute` of `type`.\n         // In case of a union type, we do have a separate attribute, so we proceed.\n-        if (abbreviation != mainType && (type is ConeUnionType || !mainTypeProto.hasAbbreviatedType()) && !abbreviation.containsCapturedTypes) {\n+        if (abbreviation != mainType && (mainType is ConeUnionType || !mainTypeProto.hasAbbreviatedType()) && !abbreviation.containsCapturedTypes) {\n             val abbreviationProto = typeOrTypealiasProto(\n                 abbreviation, toSuper, correspondingTypeRef, isDefinitelyNotNullType,\n                 abbreviationOnly = false,\n@@ -1108,6 +1110,13 @@\n                 return typeProto(approximatedType)\n             }\n             is ConeUnionType -> {\n+                // Union types share the same slot as the primary type.\n+                // Rich errors are serialized in the respective repeated field.\n+                // Both, union types and their primary type can be annotated and can have abbreviations.\n+                // The primary type uses abbreviated_type/abbreviated_type_id and annotation while\n+                // the union type uses union_abbreviated_type/union_abbreviated_type_id and union_type_annotation.\n+                // Example: @A {X =} (@B {Y =} String) | E1 is serialized with\n+                // union_type_annotation=A, union_abbreviated_type=X, annotation=B, abbreviated_type=Y\n                 return typeProto(type.primaryType).apply {\n                     val useTypeTable = useTypeTable()\n                     type.richErrorTypes.forEach {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4479465690"
+    },
+    "label": "NEGATIVE",
+    "description": "The abbreviation guard applies the union exception based on the main type actually passed to the metadata builder.",
+    "provenance": {
+        "workItemId": "pr-9481-16ed93159e41bc8a",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

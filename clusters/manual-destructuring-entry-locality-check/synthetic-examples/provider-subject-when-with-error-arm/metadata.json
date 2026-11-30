@@ -1,0 +1,11 @@
+{
+    "id": "provider-subject-when-with-error-arm",
+    "fileName": "SubjectWhenWithErrorArm.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 14,
+            "end": 14
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "id": "cli-finder-stale-k1-kdoc",
+    "fileName": "CliVirtualFileFinder.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 33,
+            "end": 36
+        }
+    ]
+}

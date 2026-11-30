@@ -1,0 +1,12 @@
+{
+    "id": "provider-local-block-container-test",
+    "fileName": "LocalBlockContainerTest.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 12,
+            "end": 12
+        }
+    ],
+    "contextPath": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirSymbolProvider.kt"
+}

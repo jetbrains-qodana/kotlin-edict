@@ -1,0 +1,31 @@
+{
+    "id": "s-c6fe255bc9",
+    "idempotencyKey": "pr-9481-8fba19a296309a22|0|POSITIVE|compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/TypeExpansionUtils.kt|a601992516348d87ac5c1ed2caad309b90907023|243:251",
+    "fileRevision": {
+        "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/TypeExpansionUtils.kt",
+        "revision": "a601992516348d87ac5c1ed2caad309b90907023",
+        "expectedRanges": [
+            {
+                "start": 243,
+                "end": 251
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "But should we do it once it's not allowed?",
+            "Right, this can be reverted."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/TypeExpansionUtils.kt\n+++ b/compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/TypeExpansionUtils.kt\n@@ -7,7 +7,6 @@\n \n import org.jetbrains.kotlin.fir.FirSession\n import org.jetbrains.kotlin.fir.SessionHolder\n-import org.jetbrains.kotlin.fir.StandardTypes\n import org.jetbrains.kotlin.fir.declarations.FirClassLikeDeclaration\n import org.jetbrains.kotlin.fir.declarations.FirResolvePhase\n import org.jetbrains.kotlin.fir.declarations.FirTypeAlias\n@@ -191,6 +190,8 @@\n     if (!isAnyComponentExpanded) return this\n \n     val unifiedType = ConeTypeUnifier.unify(expandedPrimary, expandedRichErrorTypes, attributes, useSiteSession.typeContext)\n+    // Cast should be safe as the only way the result of `unify` is not a `ConeSimpleKotlinType`\n+    // is when passing `Nothing` and a single flexible error component to `unify` which shouldn't ever happen.\n     return unifiedType as ConeSimpleKotlinType\n }\n \n@@ -238,17 +239,7 @@\n     typeAliasMap: Map<FirTypeParameterSymbol, ConeTypeProjection>,\n ): ConeSubstitutor = object : AbstractConeSubstitutor(useSiteSession.typeContext) {\n     override fun substituteType(type: ConeKotlinType): ConeKotlinType? {\n-        // The components of a union type are not type arguments, so a type parameter of the alias used directly as a component\n-        // (`typealias Res<T> = T | E`) has to be substituted here. Type parameters in arguments are handled by `substituteArgument`.\n-        val symbol = (type as? ConeTypeParameterType)?.lookupTag?.symbol ?: return null\n-        val mappedProjection = typeAliasMap[symbol] ?: return null\n-        val mappedType = when (mappedProjection) {\n-            is ConeKotlinTypeProjection -> mappedProjection.type\n-            is ConeStarProjection -> StandardTypes.NullableAny\n-        }\n-        return mappedType\n-            .updateNullabilityIfNeeded(type)\n-            .let { it.withAttributes(type.attributes.add(it.attributes)) }\n+        return null\n     }\n \n     override fun substituteArgument(projection: ConeTypeProjection, index: Int): ConeTypeProjection? {\n@@ -342,3 +333,12 @@\n inline fun ConeKotlinType.forEachExpandedType(session: FirSession, action: (ConeKotlinType) -> Unit) {\n     forEachType(prepareType = { it.fullyExpandedType(session) }, action = action)\n }\n+\n+fun ConeKotlinType.fullyExpandedClassLikeType(session: FirSession): ConeClassLikeType? {\n+    return fullyExpandedType(session) as? ConeClassLikeType\n+}\n+\n+context(holder: SessionHolder)\n+fun ConeKotlinType.fullyExpandedClassLikeType(): ConeClassLikeType? {\n+    return fullyExpandedClassLikeType(holder.session)\n+}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4478810770"
+    },
+    "label": "POSITIVE",
+    "description": "The type-alias substitutor implements direct replacement of a bare type parameter used as a union component, although that component form is not allowed.",
+    "provenance": {
+        "workItemId": "pr-9481-8fba19a296309a22",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

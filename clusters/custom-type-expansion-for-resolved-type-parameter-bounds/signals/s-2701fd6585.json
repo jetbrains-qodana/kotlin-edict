@@ -1,0 +1,31 @@
+{
+    "id": "s-2701fd6585",
+    "idempotencyKey": "pr-9481-1f5affaebbf5962b|1|NEGATIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt|8f49ad6141a8c4a691848f749a8428a534972b02|741:741",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt",
+        "revision": "8f49ad6141a8c4a691848f749a8428a534972b02",
+        "expectedRanges": [
+            {
+                "start": 741,
+                "end": 741
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "But since we resolve type parameters' bounds strictly after supertypes phase, can't we just use `fullyExpandedType()`?",
+            "In fact, the whole `fullyExpandedWith` can be dropped."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n@@ -746,0 +738,7 @@\n+                // When the bound is unresolved,\n+                // we return true so that we don't produce error types (Non-rich error component must appear first).\n+                // Otherwise, the topological sort could be incorrect as we'd miss dependencies in error types.\n+                val coneType = it.coneTypeOrNull?.fullyExpandedType(session) ?: return@isBoundedByRichError true\n+                coneType.isBoundedByRichError()\n+            }\n+            is FirAnonymousObjectSymbol -> false\n@@ -748,13 +746,5 @@\n     }\n \n-    private fun ConeKotlinType.fullyExpandedWith(supertypeSupplier: SupertypeSupplier): ConeKotlinType {\n-        val classLikeType = unwrapToSimpleTypeUsingLowerBound() as? ConeClassLikeType ?: return this\n-        val typeAliasSymbol = classLikeType.lookupTag.toSymbol(session) as? FirTypeAliasSymbol ?: return this\n-        val expansionSession = typeAliasSymbol.sessionForExpansionOrNull(expandNonLibraryTypeAlias = true)!!\n-        // During the SUPER_TYPES phase, the expanded type of the alias is only available through the supplier.\n-        // `fullyExpandedType` isn't used, as it would cache an expansion that may be incomplete at this point.\n-        val directExpansionType = classLikeType.directExpansionType(expansionSession) {\n-            supertypeSupplier.expansionForTypeAlias(it, expansionSession)\n-        } ?: return this\n-        val expandedType = directExpansionType.fullyExpandedWith(supertypeSupplier)\n-        return expandedType.withAbbreviation(AbbreviatedTypeAttribute(classLikeType))\n+    private fun ConeKotlinType.errorComponentDiagnosticOrNull(): ConeSimpleDiagnostic? {\n+        return when {\n+            this is ConeUnionType -> when {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4588508849"
+    },
+    "label": "NEGATIVE",
+    "description": "Expansion of an available type-parameter bound uses the standard full type expansion directly, without a custom recursive helper.",
+    "provenance": {
+        "workItemId": "pr-9481-1f5affaebbf5962b",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

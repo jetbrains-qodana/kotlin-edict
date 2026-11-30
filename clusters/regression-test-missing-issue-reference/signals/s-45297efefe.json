@@ -1,0 +1,30 @@
+{
+    "id": "s-45297efefe",
+    "idempotencyKey": "pr-9969-ecfcf888f59d4af6|0|NEGATIVE|plugins/lombok/testData/diagnostics/builders/builderWithBoundedTypeParameter_kotlin.kt|26fad1fd319ba786cf572aa24c480313c3e54210|3:3",
+    "fileRevision": {
+        "path": "plugins/lombok/testData/diagnostics/builders/builderWithBoundedTypeParameter_kotlin.kt",
+        "revision": "26fad1fd319ba786cf572aa24c480313c3e54210",
+        "expectedRanges": [
+            {
+                "start": 3,
+                "end": 3
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9969,
+        "title": "[Lombok] Resolve user type parameter bounds when possible",
+        "discussionMessages": [
+            "Minor: maybe add `// ISSUE: KT-90824` directive"
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/testData/diagnostics/builders/builderWithBoundedTypeParameter_kotlin.kt\n+++ b/plugins/lombok/testData/diagnostics/builders/builderWithBoundedTypeParameter_kotlin.kt\n@@ -1,5 +1,6 @@\n // RUN_PIPELINE_TILL: FRONTEND\n // WITH_STDLIB\n+// ISSUES: KT-90824\n \n import lombok.Builder\n \n@@ -7,22 +8,22 @@\n class BoundedTypeParameter<T : CharSequence>(val value: T)\n \n // Force 'BoundedTypeParameterBuilder' symbol to be generated during SUPER_TYPES phase.\n-// This forces the type parameter bounds to be resolved by the Lombok plugin.\n-class BoundedTypeParameterBuilderSubclass : BoundedTypeParameter.BoundedTypeParameterBuilder<String>()\n+// This forces the type parameter bounds to be resolved by the Lombok plugin (KT-90824).\n+class BoundedTypeParameterBuilderSubclass : BoundedTypeParameter.BoundedTypeParameterBuilder<<!UPPER_BOUND_VIOLATED!>Int<!>>()\n \n @Builder\n class SelfBoundedTypeParameter<T : Comparable<T>>(val value: T)\n \n // Force 'SelfBoundedTypeParameterBuilder' symbol to be generated during SUPER_TYPES phase.\n-// This forces the type parameter bounds to be resolved by the Lombok plugin.\n-class SelfBoundedTypeParameterBuilderSubclass : SelfBoundedTypeParameter.SelfBoundedTypeParameterBuilder<String>()\n+// This forces the type parameter bounds to be resolved by the Lombok plugin (KT-90824).\n+class SelfBoundedTypeParameterBuilderSubclass : SelfBoundedTypeParameter.SelfBoundedTypeParameterBuilder<<!UPPER_BOUND_VIOLATED!>Any<!>>()\n \n @Builder\n class ForwardBoundedTypeParameter<A : Comparable<B>, B>(val first: A, val second: B)\n \n // Force 'ForwardBoundedTypeParameterBuilder' symbol to be generated during SUPER_TYPES phase.\n-// This forces the type parameter bounds to be resolved by the Lombok plugin.\n-class ForwardBoundedTypeParameterBuilderSubclass : ForwardBoundedTypeParameter.ForwardBoundedTypeParameterBuilder<String, String>()\n+// This forces the type parameter bounds to be resolved by the Lombok plugin (KT-90824).\n+class ForwardBoundedTypeParameterBuilderSubclass : ForwardBoundedTypeParameter.ForwardBoundedTypeParameterBuilder<<!UPPER_BOUND_VIOLATED!>Int<!>, String>()\n \n fun test() {\n     BoundedTypeParameter.builder<<!UPPER_BOUND_VIOLATED!>Int<!>>().value(1).build()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9969#discussion_r4617515230"
+    },
+    "label": "NEGATIVE",
+    "description": "The bounded-builder diagnostics regression test records the issue it covers in its ISSUES directive.",
+    "provenance": {
+        "workItemId": "pr-9969-ecfcf888f59d4af6",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

@@ -35,5 +35,6 @@
     "provenance": {
         "workItemId": "pr-9280-8aaef173c355a045",
         "analysisBatchId": "15da8d6cfcd43c341e74bb57"
-    }
+    },
+    "syntheticExampleId": "bare-todo-without-issue"
 }

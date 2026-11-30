@@ -1,0 +1,32 @@
+{
+    "id": "s-a9c3d0fb6f",
+    "idempotencyKey": "pr-9912-bf2b6b40448ee2b3|1|NEGATIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt|5f6eca5de7b3a9fdfdba28e19944b5e439524007|343:343",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt",
+        "revision": "5f6eca5de7b3a9fdfdba28e19944b5e439524007",
+        "expectedRanges": [
+            {
+                "start": 343,
+                "end": 343
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9912,
+        "title": "[IR] Simplify the KotlinIrLinker API for completing IR linkage",
+        "discussionMessages": [
+            "What about declarations deserialized after linker is done (e.g. as inline functions dependencies in native, or as side effect of cinterop bodies generation?)",
+            "You are right. I'll change it.",
+            "Still there is a question how to dispose the interner after `NativeAllFunctionInlining` phase in Native's 2nd stage."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt\n@@ -314,9 +320,29 @@\n+     * The returned symbol may be unbound (and put in the deserialization queue to be deserialized later).\n+     *\n+     * However, it is guaranteed that the returned symbol is always bound if [getSymbolAndPutIntoQueue] is called after the\n+     * main part of the deserialization process has been finished, i.e. after [finalizeIrLinkage] was called.\n+     *\n+     * @return The symbol for the given signature and kind if successfully found; otherwise, null.\n+     */\n+    fun getSymbolAndPutIntoQueue(signature: IdSignature, kind: BinarySymbolData.SymbolKind): IrSymbol? {\n+        // TODO (KT-91417): Need to make it without an excessive IrModuleDeserializer.contains() call!\n         val moduleDeserializer = resolveModuleDeserializer(signature) ?: return null\n-        return moduleDeserializer.tryDeserializeIrSymbol(signature, topLevelKindToSymbolKind(kind)).also {\n+        return moduleDeserializer.tryDeserializeIrSymbol(signature, kind).also {\n             if (finished) deserializeAllReachableTopLevels()\n         }\n     }\n \n+\n+    /**\n+     * Drops everything interned by [irInterner] during IR deserialization to free memory.\n+     *\n+     * Call it only when deserialization is over: instances interned afterwards are not deduplicated\n+     * against the ones interned before.\n+     */\n+    fun clearInternedData() {\n+        irInterner.reset()\n+    }\n+\n     /**\n      * Completes IR linkage: builds fake overrides, lets the partial linkage replace the symbols that remain unbound\n      * with stubs, and checks that no unbound symbols are left.\n@@ -341,7 +367,2 @@\n \n         checkNoUnboundSymbols(\"at the end of IR linkage process\")\n-\n-        irInterner.reset()\n-    }\n-\n-    override fun postProcess(irBuiltIns: IrBuiltIns, inOrAfterLinkageStep: Boolean) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9912#discussion_r4602860988"
+    },
+    "label": "NEGATIVE",
+    "description": "The interner reset is a separate cleanup operation that callers can defer until deserialization is finished rather than running it at linkage finalization.",
+    "provenance": {
+        "workItemId": "pr-9912-bf2b6b40448ee2b3",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

@@ -1,0 +1,34 @@
+{
+    "id": "s-172e288101",
+    "idempotencyKey": "pr-9912-aa2fda78fc62e664|4|POSITIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt|5446b109d1ce280ea1c20ad78f08216dddda7878|42:42",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt",
+        "revision": "5446b109d1ce280ea1c20ad78f08216dddda7878",
+        "expectedRanges": [
+            {
+                "start": 42,
+                "end": 42
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9912,
+        "title": "[IR] Simplify the KotlinIrLinker API for completing IR linkage",
+        "discussionMessages": [
+            "It looks like this code duplicates getSymbolAndPutIntoQueue logic",
+            "Why `getSymbolAndPutIntoQueue` accepts another symbol kind: `IrDeserializer.TopLevelSymbolKind`?\r\n\r\nAnd is it necessary to be declared exactly in `IrDeserializer`?",
+            "Ok, so probably we even do not beed `IrDeserializer` interface as after the removal of `fun postProcess()` it only contains `getSymbolAndPutIntoQueue()`, which can be easily passed down to `KotlinIrLinker`.",
+            "Fixed"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt\n@@ -5,7 +5,6 @@\n \n package org.jetbrains.kotlin.backend.common.serialization\n \n-import org.jetbrains.kotlin.backend.common.linkage.IrDeserializer\n import org.jetbrains.kotlin.backend.common.linkage.issues.*\n import org.jetbrains.kotlin.backend.common.linkage.partial.PartialLinkageDiagnostics\n import org.jetbrains.kotlin.backend.common.linkage.partial.PartialLinkageSupportForLinker\n@@ -16,16 +15,19 @@\n import org.jetbrains.kotlin.config.CompilerConfiguration\n import org.jetbrains.kotlin.descriptors.ModuleDescriptor\n import org.jetbrains.kotlin.ir.IrBuiltIns\n+import org.jetbrains.kotlin.ir.IrProvider\n import org.jetbrains.kotlin.ir.declarations.IrDeclaration\n import org.jetbrains.kotlin.ir.declarations.IrFile\n import org.jetbrains.kotlin.ir.declarations.IrModuleFragment\n import org.jetbrains.kotlin.ir.declarations.impl.IrModuleFragmentImpl\n import org.jetbrains.kotlin.ir.irAttribute\n+import org.jetbrains.kotlin.ir.moduleVisibilityProvider\n import org.jetbrains.kotlin.ir.symbols.*\n import org.jetbrains.kotlin.ir.types.IrTypeSystemContext\n import org.jetbrains.kotlin.ir.types.IrTypeSystemContextImpl\n import org.jetbrains.kotlin.ir.util.IdSignature\n import org.jetbrains.kotlin.ir.util.KotlinMangler\n+import org.jetbrains.kotlin.ir.util.ModuleVisibilityProvider\n import org.jetbrains.kotlin.ir.util.SymbolTable\n import org.jetbrains.kotlin.ir.util.render\n import org.jetbrains.kotlin.ir.util.toIdSignature\n@@ -37,15 +39,18 @@\n \n abstract class KotlinIrLinker(\n     val symbolTable: SymbolTable,\n+    private val friendModules: Map<KotlinLibrary, Collection<KotlinLibrary>>,\n     val errorCallback: (String) -> Unit,\n     val deserializedSymbolPostProcessor: (IrSymbol, IdSignature, IrFileSymbol) -> IrSymbol = { s, _, _ -> s },\n-) : IrDeserializer {\n+) : IrProvider {\n     constructor(\n         configuration: CompilerConfiguration,\n         symbolTable: SymbolTable,\n+        friendModules: Map<KotlinLibrary, Collection<KotlinLibrary>>,\n         deserializedSymbolPostProcessor: (IrSymbol, IdSignature, IrFileSymbol) -> IrSymbol = { s, _, _ -> s },\n     ) : this(\n         symbolTable,\n+        friendModules,\n         errorCallback = { configuration.report(PartialLinkageDiagnostics.IR_LINKER_ERROR, it) },\n         deserializedSymbolPostProcessor\n     )\n@@ -308,4 +313,6 @@\n         return symbol.owner as IrDeclaration\n     }\n \n-    override fun getSymbolAndPutIntoQueue(signature: IdSignature, kind: IrDeserializer.TopLevelSymbolKind): IrSymbol? {\n+    /**\n+     * Retrieves the symbol associated with the given signature and kind.\n+     *\n@@ -312,2 +324,6 @@\n+     *\n+     * @return The symbol for the given signature and kind if successfully found; otherwise, null.\n+     */\n+    fun getSymbolAndPutIntoQueue(signature: IdSignature, kind: BinarySymbolData.SymbolKind): IrSymbol? {\n+        // TODO (KT-91417): Need to make it without an excessive IrModuleDeserializer.contains() call!\n         val moduleDeserializer = resolveModuleDeserializer(signature) ?: return null\n-        return moduleDeserializer.tryDeserializeIrSymbol(signature, topLevelKindToSymbolKind(kind)).also {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9912#discussion_r4602739401"
+    },
+    "label": "POSITIVE",
+    "description": "The linker uses the extra IrDeserializer abstraction to expose the symbol-enqueuing operation even though it can expose that operation directly.",
+    "provenance": {
+        "workItemId": "pr-9912-aa2fda78fc62e664",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    },
+    "syntheticExampleId": "linker-implements-ir-deserializer"
+}

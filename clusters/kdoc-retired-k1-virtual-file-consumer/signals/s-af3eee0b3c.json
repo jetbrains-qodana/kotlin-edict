@@ -1,0 +1,32 @@
+{
+    "id": "s-af3eee0b3c",
+    "idempotencyKey": "pr-9365-eedfb158e05145f8|1|NEGATIVE|compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/java/structure/impl/classFiles/BinaryJavaClass.kt|c3de32e3b0e4350498e45e5e36d7f7646dd60a12|36:36",
+    "fileRevision": {
+        "path": "compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/java/structure/impl/classFiles/BinaryJavaClass.kt",
+        "revision": "c3de32e3b0e4350498e45e5e36d7f7646dd60a12",
+        "expectedRanges": [
+            {
+                "start": 36,
+                "end": 36
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9365,
+        "title": "KT-90201, KT-90203: abstracting away the uses of VirtualFiles in the binary class reading code",
+        "discussionMessages": [
+            "Mention of K1 could be removed.",
+            "removed"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/java/structure/impl/classFiles/BinaryJavaClass.kt\n+++ b/compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/java/structure/impl/classFiles/BinaryJavaClass.kt\n@@ -33,7 +33,8 @@\n     override val outerClass: JavaClass?,\n     classContent: ByteArray? = null\n ) : ClassVisitor(ASM_API_VERSION_FOR_CLASS_READING), VirtualFileBoundJavaClass, BinaryJavaModifierListOwner, MutableJavaAnnotationOwner {\n-    /** Only the PSI Java view and K1 reach the file of a binary class; `null` when [classFile] is not backed by one. */\n+    /** Used only by the PSI Java view; `null` when [classFile] is not backed by a virtual file. */\n+    @OptIn(VirtualFileBasedApi::class)\n     override val virtualFile: VirtualFile?\n         get() = (classFile as? VirtualFileBackedClassFileHandle)?.virtualFile\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9365#discussion_r4560963617"
+    },
+    "label": "NEGATIVE",
+    "description": "The virtual-file accessor documentation identifies the PSI Java view as its consumer and explains when it returns null, without the extraneous K1 reference.",
+    "provenance": {
+        "workItemId": "pr-9365-eedfb158e05145f8",
+        "analysisBatchId": "c4235d7cad363b47fd06f5a4"
+    },
+    "syntheticExampleId": "binary-java-class-psi-accessor-doc"
+}

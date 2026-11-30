@@ -1,0 +1,31 @@
+{
+    "id": "s-31057a9bf8",
+    "idempotencyKey": "pr-9905-4b0369824f9f79e7|2|POSITIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt|628ae21fd486094c4ba85f45804e45017e584f82|274:274",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt",
+        "revision": "628ae21fd486094c4ba85f45804e45017e584f82",
+        "expectedRanges": [
+            {
+                "start": 274,
+                "end": 274
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9905,
+        "title": "Lombok: fixes around Builder & Singular in frontend (KT-91706, KT-91440, KT-89048)",
+        "discussionMessages": [
+            "Worth moving opt-in directly to places where it's needed.",
+            "This comment applies to all such opt-ins in this and other files."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n@@ -271,15 +270,16 @@\n         }\n     }\n \n-    @OptIn(DirectDeclarationsAccess::class)\n     private fun calculateBuilderVariables(entityClass: FirRegularClass, declaration: FirBasedSymbol<*>): List<FirVariableSymbol<*>> {\n         return when (declaration) {\n             is FirRegularClassSymbol -> {\n                 // Only a plain Java class builds from its fields, the way real Lombok does. A record has none\n                 // to speak of, and a Kotlin class is built from its primary constructor's value parameters:\n                 // `build()` has that constructor to call and nothing else (no body vals and vars).\n+                @OptIn(DirectDeclarationsAccess::class)\n+                val declarations = entityClass.declarations\n                 if (entityClass is FirJavaClass && !entityClass.isRecord) {\n-                    entityClass.declarations.mapNotNull { declaration ->\n+                    declarations.mapNotNull { declaration ->\n                         // A `static` field is never a builder field, which real Lombok leaves out just the same.\n                         (declaration as? FirJavaField)?.takeIf { !it.isStatic }?.symbol\n                     }\n@@ -287,7 +287,7 @@\n                     // Looked up among the raw declarations, not via `primaryConstructorIfAny`: the latter builds the\n                     // declared member scope, running every extension's constructor generation for the entity, which is\n                     // not allowed while the builder class is still in SUPER_TYPES. No extension generates a primary one.\n-                    val primaryConstructor = entityClass.declarations.firstNotNullOfOrNull { declaration ->\n+                    val primaryConstructor = declarations.firstNotNullOfOrNull { declaration ->\n                         (declaration as? FirConstructor)?.takeIf { it.isPrimary }\n                     }\n                     val valueParameterSymbols = primaryConstructor?.symbol?.valueParameterSymbols.orEmpty()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9905#discussion_r4640340917"
+    },
+    "label": "POSITIVE",
+    "description": "Opts the entire builder-variable calculation into DirectDeclarationsAccess even though only the class-symbol branch reads raw declarations.",
+    "provenance": {
+        "workItemId": "pr-9905-4b0369824f9f79e7",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

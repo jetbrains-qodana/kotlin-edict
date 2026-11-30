@@ -1,0 +1,12 @@
+{
+    "id": "provider-inline-locality-test",
+    "fileName": "InlineLocalityProvider.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 27,
+            "end": 29
+        }
+    ],
+    "contextPath": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirSymbolProvider.kt"
+}

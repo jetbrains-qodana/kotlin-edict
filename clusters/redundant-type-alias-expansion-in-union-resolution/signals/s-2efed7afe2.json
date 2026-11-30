@@ -1,0 +1,31 @@
+{
+    "id": "s-2efed7afe2",
+    "idempotencyKey": "pr-9481-e6ca419afc826a78|0|POSITIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt|a601992516348d87ac5c1ed2caad309b90907023|651:651",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt",
+        "revision": "a601992516348d87ac5c1ed2caad309b90907023",
+        "expectedRanges": [
+            {
+                "start": 651,
+                "end": 651
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "It feels like we would do a lot of non-cached expansions of the same type in a worst case (in a `map` above, at `isNonRichError` and here).",
+            "The `map` is fixed. Apart from that, do you see a possible fix?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n@@ -647,14 +647,21 @@\n                 }\n             }\n             is FirUnionTypeRef -> {\n-                val coneTypes = typeRef.types.mapTo(mutableListOf()) {\n-                    if (expandTypeAliases) it.coneType.fullyExpandedWith(supertypeSupplier) else it.coneType\n+                val coneTypes = typeRef.types.mapTo(mutableListOf()) { component ->\n+                    // Unless aliasedTypeExpansionGloballyDisabled, components were already expanded in the `is FirUserTypeRef` branch.\n+                    // Here, we need to expand the components even if aliasedTypeExpansionGloballyDisabled, so that we correctly\n+                    // report diagnostics like NULLABLE_ERROR_COMPONENT_IN_UNION_TYPE.\n+                    if (expandTypeAliases && aliasedTypeExpansionGloballyDisabled) {\n+                        component.coneType.fullyExpandedType(session) {\n+                            supertypeSupplier.expansionForTypeAlias(it, it.symbol.sessionForExpansionOrNull(true)!!)\n+                        }\n+                    } else {\n+                        component.coneType\n+                    }\n                 }\n \n                 val firstType = coneTypes.first()\n-                val primaryType = if (\n-                    firstType.isNonRichError(supertypeSupplier) || firstType.fullyExpandedWith(supertypeSupplier) is ConeUnionType\n-                ) {\n+                val primaryType = if (!firstType.isBoundedByRichError()) {\n                     coneTypes.removeAt(0)\n                     firstType.applyIf(typeRef.isMarkedNullable) {\n                         withNullability(true, session.typeContext)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4479587662"
+    },
+    "label": "POSITIVE",
+    "description": "Mapping union components requests non-cached full alias expansion whenever local expansion is enabled, even if component resolution already expanded them.",
+    "provenance": {
+        "workItemId": "pr-9481-e6ca419afc826a78",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

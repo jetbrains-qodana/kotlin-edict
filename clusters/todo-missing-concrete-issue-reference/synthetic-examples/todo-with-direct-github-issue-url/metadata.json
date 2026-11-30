@@ -1,0 +1,6 @@
+{
+    "id": "todo-with-direct-github-issue-url",
+    "fileName": "TodoWithDirectGithubIssueUrl.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

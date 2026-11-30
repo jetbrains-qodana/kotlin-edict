@@ -1,0 +1,31 @@
+{
+    "id": "s-3ca7b770f0",
+    "idempotencyKey": "pr-9905-4b0369824f9f79e7|14|POSITIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt|628ae21fd486094c4ba85f45804e45017e584f82|1124:1124",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt",
+        "revision": "628ae21fd486094c4ba85f45804e45017e584f82",
+        "expectedRanges": [
+            {
+                "start": 1124,
+                "end": 1124
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9905,
+        "title": "Lombok: fixes around Builder & Singular in frontend (KT-91706, KT-91440, KT-89048)",
+        "discussionMessages": [
+            "Worth moving opt-in directly to places where it's needed.",
+            "This comment applies to all such opt-ins in this and other files."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n@@ -1121,6 +1144,8 @@\n         }\n     }\n \n-    @OptIn(SymbolInternals::class)\n-    protected fun FirCallableSymbol<*>.resolvedOrJavaTypeRef(): FirTypeRef =\n-        if (hasJavaOrigin) fir.returnTypeRef else resolvedReturnTypeRef\n+    protected fun FirCallableSymbol<*>.implicitResolvedOrJavaTypeRef(): FirTypeRef =\n+        when (val returnTypeRef = @OptIn(SymbolInternals::class) fir.returnTypeRef) {\n+            is FirImplicitTypeRef -> returnTypeRef\n+            else -> if (hasJavaOrigin) returnTypeRef else resolvedReturnTypeRef\n+        }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9905#discussion_r4640340917"
+    },
+    "label": "POSITIVE",
+    "description": "Opts the entire callable type-reference helper into SymbolInternals even though only reading the raw FIR type reference requires it.",
+    "provenance": {
+        "workItemId": "pr-9905-4b0369824f9f79e7",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

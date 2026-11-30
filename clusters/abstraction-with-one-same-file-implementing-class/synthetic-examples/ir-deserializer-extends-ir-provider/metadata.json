@@ -1,0 +1,12 @@
+{
+    "id": "ir-deserializer-extends-ir-provider",
+    "fileName": "IrDeserializer.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 14,
+            "end": 14
+        }
+    ],
+    "contextPath": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt"
+}

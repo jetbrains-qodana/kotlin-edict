@@ -1,0 +1,31 @@
+{
+    "id": "s-920af1fc69",
+    "idempotencyKey": "pr-9905-4b0369824f9f79e7|10|POSITIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt|628ae21fd486094c4ba85f45804e45017e584f82|815:815",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt",
+        "revision": "628ae21fd486094c4ba85f45804e45017e584f82",
+        "expectedRanges": [
+            {
+                "start": 815,
+                "end": 815
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9905,
+        "title": "Lombok: fixes around Builder & Singular in frontend (KT-91706, KT-91440, KT-89048)",
+        "discussionMessages": [
+            "Worth moving opt-in directly to places where it's needed.",
+            "This comment applies to all such opt-ins in this and other files."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n@@ -812,7 +829,6 @@\n      *\n      * Lightweight enough to be called as early as SUPER_TYPES.\n      */\n-    @OptIn(SymbolInternals::class)\n     private fun extractBuilderDescriptions(classSymbol: FirClassSymbol<*>): List<BuilderDescription<T>>? {\n         // A companion object is never an entity in its own right: the Builder class always nests under the\n         // containing entity class, never under its companion, so the companion's own `@Builder`-annotated\n@@ -827,7 +843,9 @@\n         // `@Builder` on a local class either, a builder requiring a static class.\n         if (classSymbol.isLocal) return null\n         if (classSymbol !is FirRegularClassSymbol) return null\n+\n+        @OptIn(SymbolInternals::class)\n         val entityClass = classSymbol.fir\n \n         return buildList {\n             if (classSymbol.canHostClassLevelBuilder) {\n@@ -850,7 +868,8 @@\n             // FIR's lazy-resolve contract forbids (`FirLazyResolveContractViolationException`). An explicitly\n             // source-declared companion (the only kind relevant here — we never generate one) already has its\n             // raw symbol populated well before this phase, so the fast path suffices.\n+            @OptIn(SymbolInternals::class)\n             classSymbol.companionObjectSymbol?.let { addAnnotatedCallables(it) }\n         }.takeIf { it.isNotEmpty() }\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9905#discussion_r4640340917"
+    },
+    "label": "POSITIVE",
+    "description": "Opts the entire extraction of builder descriptions into SymbolInternals for the raw class and companion symbol accesses.",
+    "provenance": {
+        "workItemId": "pr-9905-4b0369824f9f79e7",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "id": "sibling-class-reabstracts-interface-member",
+    "fileName": "ReportWriter.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

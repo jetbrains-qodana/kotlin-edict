@@ -1,0 +1,31 @@
+{
+    "id": "s-70cd5dde24",
+    "idempotencyKey": "pr-9365-551ac7e7c3ee4c76|1|NEGATIVE|compiler/fir/checkers/checkers.jvm/src/org/jetbrains/kotlin/fir/analysis/jvm/checkers/expression/FirJvmModuleAccessibilityQualifiedAccessChecker.kt|c3de32e3b0e4350498e45e5e36d7f7646dd60a12|63:63",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.jvm/src/org/jetbrains/kotlin/fir/analysis/jvm/checkers/expression/FirJvmModuleAccessibilityQualifiedAccessChecker.kt",
+        "revision": "c3de32e3b0e4350498e45e5e36d7f7646dd60a12",
+        "expectedRanges": [
+            {
+                "start": 63,
+                "end": 63
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9365,
+        "title": "KT-90201, KT-90203: abstracting away the uses of VirtualFiles in the binary class reading code",
+        "discussionMessages": [
+            "It's kinda unrelated, but `symbol.fir.sourceElement` could be replaced with `symbol.sourceElement` with opt-in removal.",
+            "done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.jvm/src/org/jetbrains/kotlin/fir/analysis/jvm/checkers/expression/FirJvmModuleAccessibilityQualifiedAccessChecker.kt\n+++ b/compiler/fir/checkers/checkers.jvm/src/org/jetbrains/kotlin/fir/analysis/jvm/checkers/expression/FirJvmModuleAccessibilityQualifiedAccessChecker.kt\n@@ -24,6 +24,6 @@\n import org.jetbrains.kotlin.fir.packageFqName\n import org.jetbrains.kotlin.fir.references.toResolvedCallableSymbol\n import org.jetbrains.kotlin.fir.resolve.toRegularClassSymbol\n-import org.jetbrains.kotlin.fir.symbols.SymbolInternals\n import org.jetbrains.kotlin.fir.symbols.impl.FirClassSymbol\n import org.jetbrains.kotlin.load.java.structure.impl.classFiles.BinaryClassFileHandle\n+import org.jetbrains.kotlin.load.kotlin.ClassFileHandleKotlinClass\n@@ -46,8 +47,8 @@\n             checkClassAccess(containingClassSymbol, expression)\n         } else {\n             val containerSource = callableSymbol.containerSource as? JvmPackagePartSource ?: return\n-            val virtualFile = (containerSource.knownJvmBinaryClass as? VirtualFileKotlinClass)?.file ?: return\n-            checkPackageAccess(virtualFile, containerSource.className.packageFqName, expression)\n+            val binaryClass = containerSource.knownJvmBinaryClass ?: return\n+            checkPackageAccess(binaryClass, containerSource.className.packageFqName, expression)\n         }\n     }\n \n@@ -58,25 +59,25 @@\n     ) {\n         if (symbol.origin.fromSource) return\n \n-        @OptIn(SymbolInternals::class)\n-        val sourceElement = symbol.fir.sourceElement\n         val packageFqName = symbol.packageFqName()\n-        when (sourceElement) {\n+        when (val sourceElement = symbol.sourceElement) {\n             is BinaryClassSourceElement -> checkPackageAccess(sourceElement.classFile, packageFqName, element)\n-            is VirtualFileBasedSourceElement -> {\n-                val classFile = sourceElement.classFile\n-                if (classFile != null) checkPackageAccess(classFile, packageFqName, element)\n-                else checkPackageAccess(sourceElement.virtualFile, packageFqName, element)\n-            }\n-            is KotlinJvmBinarySourceElement -> {\n-                val virtualFile = (sourceElement.binaryClass as? VirtualFileKotlinClass)?.file ?: return\n-                checkPackageAccess(virtualFile, packageFqName, element)\n-            }\n+            is VirtualFileBasedSourceElement -> checkPackageAccess(sourceElement.virtualFile, packageFqName, element)\n+            is KotlinJvmBinarySourceElement -> checkPackageAccess(sourceElement.binaryClass, packageFqName, element)\n             else -> return\n         }\n     }\n \n     context(context: CheckerContext, reporter: DiagnosticReporter)\n+    private fun checkPackageAccess(binaryClass: KotlinJvmBinaryClass, referencedPackageFqName: FqName, element: FirElement) {\n+        when (binaryClass) {\n+            is ClassFileHandleKotlinClass -> checkPackageAccess(binaryClass.classFile, referencedPackageFqName, element)\n+            // The Analysis API and K1 still read Kotlin classes from virtual files.\n+            is VirtualFileKotlinClass -> checkPackageAccess(binaryClass.file, referencedPackageFqName, element)\n+        }\n+    }\n+\n+    context(context: CheckerContext, reporter: DiagnosticReporter)\n     private fun checkPackageAccess(classFile: BinaryClassFileHandle, referencedPackageFqName: FqName, element: FirElement) {\n         checkPackageAccess(referencedPackageFqName, element) { ourFile, resolver ->\n             resolver.checkAccessibility(ourFile, classFile, referencedPackageFqName)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9365#discussion_r4561043270"
+    },
+    "label": "NEGATIVE",
+    "description": "Reading the source element from the class symbol directly avoids accessing its internal FIR declaration and needing an opt-in.",
+    "provenance": {
+        "workItemId": "pr-9365-551ac7e7c3ee4c76",
+        "analysisBatchId": "c4235d7cad363b47fd06f5a4"
+    }
+}

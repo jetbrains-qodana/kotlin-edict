@@ -1,0 +1,32 @@
+{
+    "id": "s-9055201789",
+    "idempotencyKey": "pr-9912-c86bab68d1ecf917|0|POSITIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleDeserializer.kt|c90829414ed89ad34d7aff2779eb7c8b9452103c|166:166",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleDeserializer.kt",
+        "revision": "c90829414ed89ad34d7aff2779eb7c8b9452103c",
+        "expectedRanges": [
+            {
+                "start": 166,
+                "end": 166
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9912,
+        "title": "[IR] Simplify the KotlinIrLinker API for completing IR linkage",
+        "discussionMessages": [
+            "Minor comments left.",
+            "Can be replaced with `add(syntheticProvider.operatorsPackageFragment.packageFqName)`",
+            "Fixed"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleDeserializer.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleDeserializer.kt\n@@ -163,7 +163,7 @@\n     }\n \n     override val contributedPackageNames: Set<FqName> = buildSet {\n-        syntheticProvider.operatorsPackageFragment.declarations.mapTo(this) { it.getPackageFragment().packageFqName }\n+        this += syntheticProvider.operatorsPackageFragment.packageFqName\n         delegate.contributedPackageNames?.let { addAll(it) }\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9912#discussion_r4614054113"
+    },
+    "label": "POSITIVE",
+    "description": "Populating the contributed-package set walks every synthetic operator declaration to recover its containing fragment's package name, even though the shared fragment is already available.",
+    "provenance": {
+        "workItemId": "pr-9912-c86bab68d1ecf917",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

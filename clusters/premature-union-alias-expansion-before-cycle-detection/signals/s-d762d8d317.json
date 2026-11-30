@@ -1,0 +1,32 @@
+{
+    "id": "s-d762d8d317",
+    "idempotencyKey": "pr-9481-f338b7ba643e675d|1|NEGATIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt|8f49ad6141a8c4a691848f749a8428a534972b02|731:731",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt",
+        "revision": "8f49ad6141a8c4a691848f749a8428a534972b02",
+        "expectedRanges": [
+            {
+                "start": 731,
+                "end": 731
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "Feels like this branch shouldn't be really necessary after multiple expansions.",
+            "It's necessary for type parameter bounds.",
+            "Not sure, as we just called full expansion for all bounds explicitly."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n@@ -742,3 +729,6 @@\n-            }\n+            // Typealias should only be encountered during first round of supertype resolution.\n+            // We return true to not produce bogus errors. If the typealias expansion is not bounded by RichError,\n+            // we'll produce the errors during the second round in breakLoops.\n+            is FirTypeAliasSymbol -> true\n             // It's safe to access fir because own type parameters and containing class type parameter bounds are guaranteed to be resolved\n             // before resolving the rest of callable signatures.\n@@ -747,12 +737,8 @@\n                 // and even in the second round in red code like `T : T | RichError`.\n                 // When the bound is unresolved,\n                 // we return true so that we don't produce error types (Non-rich error component must appear first).\n                 // Otherwise, the topological sort could be incorrect as we'd miss dependencies in error types.\n-                val coneType = it.coneTypeOrNull ?: return@any true\n-                if (coneType is ConeUnionType) {\n-                    coneType.primaryType.isNothing\n-                } else {\n-                    !coneType.isNonRichError(supertypeSupplier)\n-                }\n+                val coneType = it.coneTypeOrNull?.fullyExpandedType(session) ?: return@isBoundedByRichError true\n+                coneType.isBoundedByRichError()\n             }\n             is FirAnonymousObjectSymbol -> false\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4541102451"
+    },
+    "label": "NEGATIVE",
+    "description": "The rich-error classifier provisionally accepts aliases that remain unexpanded in the first pass, leaving validation of their expansions to the second pass.",
+    "provenance": {
+        "workItemId": "pr-9481-f338b7ba643e675d",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-e3b93acecd",
+    "idempotencyKey": "pr-9896-161c612af601a25b|1|NEGATIVE|compiler/testData/diagnostics/nativeTests/specialBackendChecks/objCInterop/t5.kt|6d6353bba31c93dfa7113101a54457e673e56a39|33:33",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/nativeTests/specialBackendChecks/objCInterop/t5.kt",
+        "revision": "6d6353bba31c93dfa7113101a54457e673e56a39",
+        "expectedRanges": [
+            {
+                "start": 33,
+                "end": 33
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9896,
+        "title": "[FIR] Warn about Kotlin strings passed to C varargs",
+        "discussionMessages": [
+            "Now that I look at it again, I see a problem: the compiler now reports an error for the code that caused no warnings or errors before. This is a breaking change. Which means that we can only report a warning for nullable strings.",
+            "Changed nullable strings to use the same warning as C vararg arguments. Non-null strings still produce the existing error"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/nativeTests/specialBackendChecks/objCInterop/t5.kt\n+++ b/compiler/testData/diagnostics/nativeTests/specialBackendChecks/objCInterop/t5.kt\n@@ -4,0 +10,47 @@\n+import platform.Foundation.NSString\n+import platform.posix.printf\n+\n+fun cArguments(detail: String, nullableDetail: String?) {\n+    NSLog(\"%@\", <!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>\"literal\"<!>)\n+    NSLog(\"%@\", <!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)\n+    NSLog(\"%@\", <!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>nullableDetail<!>)\n+    NSLog(\"%@\", *arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>))\n+    NSLog(\"%@\", *arrayOf(*arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)))\n+\n+    printf(\"%s\", <!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)\n+    printf(\"%s\", *arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>))\n+}\n+\n+fun objCArguments(handler: NSAssertionHandler, detail: String) {\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null)\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, <!STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS!>\"literal\"<!>)\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, <!STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS!>detail<!>)\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, *arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>))\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, *arrayOf(*arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)))\n+}\n+\n+fun nullableObjCArguments(handler: NSAssertionHandler, detail: String?) {\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, <!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, *arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>))\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, *arrayOf(*arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)))\n+}\n+\n+typealias MyString = String\n+typealias MyNullableString = String?\n+\n+fun typeAliasedArguments(handler: NSAssertionHandler, detail: MyString, nullableDetail: MyNullableString) {\n+    NSLog(\"%@\", <!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)\n+    NSLog(\"%@\", <!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>nullableDetail<!>)\n+    NSLog(\"%@\", *arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>))\n+    printf(\"%s\", <!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)\n+\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, <!STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS!>detail<!>)\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, <!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>nullableDetail<!>)\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, *arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>))\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, *arrayOf(*arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)))\n+\n+    val myString: MyString = \"abc\"\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, <!STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS!>myString<!>)\n+}\n+\n+fun explicitConversions(detail: String, nsString: NSString) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9896#discussion_r4614312549"
+    },
+    "label": "NEGATIVE",
+    "description": "The diagnostic test expects a compatibility-preserving warning for a directly passed nullable Kotlin string in an Objective-C vararg, while direct non-null cases still expect the existing error.",
+    "provenance": {
+        "workItemId": "pr-9896-161c612af601a25b",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

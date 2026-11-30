@@ -1,0 +1,31 @@
+{
+    "id": "s-72c0d5fc8b",
+    "idempotencyKey": "pr-9365-af0106ace82cf261|0|POSITIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/modules/CliJavaModuleResolver.kt|ba59aa5db1a2fb750f0ab7c20f9e7e2e4adbe2cc|48:48",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/modules/CliJavaModuleResolver.kt",
+        "revision": "ba59aa5db1a2fb750f0ab7c20f9e7e2e4adbe2cc",
+        "expectedRanges": [
+            {
+                "start": 48,
+                "end": 48
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9365,
+        "title": "KT-90201, KT-90203: abstracting away the uses of VirtualFiles in the binary class reading code",
+        "discussionMessages": [
+            "Use `check` or `require` for checks in the production code. Asserts could be omitted.",
+            "fixed"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/modules/CliJavaModuleResolver.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/modules/CliJavaModuleResolver.kt\n@@ -26,36 +26,44 @@\n import org.jetbrains.kotlin.jvm.environment.JvmClasspathRootId\n import org.jetbrains.kotlin.load.java.structure.JavaAnnotation\n import org.jetbrains.kotlin.load.java.structure.impl.classFiles.BinaryClassFileHandle\n-import org.jetbrains.kotlin.load.kotlin.VirtualFileFinder\n import org.jetbrains.kotlin.name.ClassId\n import org.jetbrains.kotlin.name.FqName\n import org.jetbrains.kotlin.resolve.jvm.modules.JavaModule\n import org.jetbrains.kotlin.resolve.jvm.modules.JavaModuleResolver\n \n \n+/**\n+ * @param classpathFinder Finds the file declaring a class anywhere on the classpath, to tell which module owns the class.\n+ */\n class CliJavaModuleResolver(\n     private val moduleGraph: JavaModuleGraph,\n     private val userModules: List<JavaModule>,\n     private val systemModules: List<JavaModule.Explicit>,\n-    private val project: Project\n+    private val classpathFinder: CliVirtualFileFinder,\n ) : JavaModuleResolver {\n     init {\n         assert(userModules.count(JavaModule::isSourceModule) <= 1) {\n             \"Modules computed by ClasspathRootsResolver cannot have more than one source module: $userModules\"\n         }\n-        // `findJavaModule(rootId)` looks in the system modules first, which is only correct if no root belongs to both.\n-        val systemRootIds = systemModules.flatMapTo(HashSet()) { module -> module.moduleRoots.map { root -> root.id } }\n-        assert(userModules.none { module -> module.moduleRoots.any { root -> root.id in systemRootIds } }) {\n-            \"A classpath root cannot belong to both a system module and a user module: $userModules\"\n+        // `findJavaModule(rootId)` takes the first module owning a root, which is only correct if the modules sharing a root have\n+        // the same name: one module which is both a system and a user module.\n+        val systemModuleNames = systemModules.flatMap { module -> module.moduleRoots.map { root -> root.id to module.name } }.toMap()\n+        for (module in userModules) {\n+            for (root in module.moduleRoots) {\n+                val systemModuleName = systemModuleNames[root.id] ?: continue\n+                check(systemModuleName == module.name) {\n+                    \"The classpath root ${root.file} belongs to the system module $systemModuleName and the user module ${module.name}\"\n+                }\n+            }\n         }\n     }\n \n-    private val virtualFileFinder by lazy { VirtualFileFinder.getInstance(project) }\n-\n     override fun getAnnotationsForModuleOwnerOfClass(classId: ClassId): List<JavaAnnotation>? {\n-        val virtualFile = virtualFileFinder.findSourceOrBinaryVirtualFile(classId) ?: return null\n+        val classFile = classpathFinder.findSourceOrBinaryClassFile(classId) ?: return null\n+        // Every Java source root being compiled belongs to the source module, whichever of them holds `module-info.java`.\n+        val module = if (classFile.extension == JavaFileType.DEFAULT_EXTENSION) sourceModule else findJavaModule(classFile.rootId)\n \n-        return (findJavaModule(virtualFile) as? JavaModule.Explicit)?.moduleInfo?.annotations\n+        return (module as? JavaModule.Explicit)?.moduleInfo?.annotations\n     }\n \n     private val sourceModule: JavaModule? = userModules.firstOrNull(JavaModule::isSourceModule)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9365#discussion_r4561022016"
+    },
+    "label": "POSITIVE",
+    "description": "The production module resolver enforces a classpath-root ownership invariant with an assertion that can be disabled.",
+    "provenance": {
+        "workItemId": "pr-9365-af0106ace82cf261",
+        "analysisBatchId": "c4235d7cad363b47fd06f5a4"
+    }
+}

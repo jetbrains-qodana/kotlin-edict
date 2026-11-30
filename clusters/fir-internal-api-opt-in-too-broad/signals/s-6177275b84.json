@@ -1,0 +1,31 @@
+{
+    "id": "s-6177275b84",
+    "idempotencyKey": "pr-9905-4b0369824f9f79e7|3|NEGATIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt|74fdd1dc9052608b077eafa63fc613a0f1048b7f|279:280",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt",
+        "revision": "74fdd1dc9052608b077eafa63fc613a0f1048b7f",
+        "expectedRanges": [
+            {
+                "start": 279,
+                "end": 280
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9905,
+        "title": "Lombok: fixes around Builder & Singular in frontend (KT-91706, KT-91440, KT-89048)",
+        "discussionMessages": [
+            "Worth moving opt-in directly to places where it's needed.",
+            "This comment applies to all such opt-ins in this and other files."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n@@ -271,15 +270,16 @@\n         }\n     }\n \n-    @OptIn(DirectDeclarationsAccess::class)\n     private fun calculateBuilderVariables(entityClass: FirRegularClass, declaration: FirBasedSymbol<*>): List<FirVariableSymbol<*>> {\n         return when (declaration) {\n             is FirRegularClassSymbol -> {\n                 // Only a plain Java class builds from its fields, the way real Lombok does. A record has none\n                 // to speak of, and a Kotlin class is built from its primary constructor's value parameters:\n                 // `build()` has that constructor to call and nothing else (no body vals and vars).\n+                @OptIn(DirectDeclarationsAccess::class)\n+                val declarations = entityClass.declarations\n                 if (entityClass is FirJavaClass && !entityClass.isRecord) {\n-                    entityClass.declarations.mapNotNull { declaration ->\n+                    declarations.mapNotNull { declaration ->\n                         // A `static` field is never a builder field, which real Lombok leaves out just the same.\n                         (declaration as? FirJavaField)?.takeIf { !it.isStatic }?.symbol\n                     }\n@@ -287,13 +287,13 @@\n                     // Looked up among the raw declarations, not via `primaryConstructorIfAny`: the latter builds the\n                     // declared member scope, running every extension's constructor generation for the entity, which is\n                     // not allowed while the builder class is still in SUPER_TYPES. No extension generates a primary one.\n-                    val primaryConstructor = entityClass.declarations.firstNotNullOfOrNull { declaration ->\n+                    val primaryConstructor = declarations.firstNotNullOfOrNull { declaration ->\n                         (declaration as? FirConstructor)?.takeIf { it.isPrimary }\n                     }\n                     val valueParameterSymbols = primaryConstructor?.symbol?.valueParameterSymbols.orEmpty()\n                     val parameterNames = valueParameterSymbols.mapTo(mutableSetOf()) { it.name }\n \n-                    valueParameterSymbols + entityClass.declarations.mapNotNull { declaration ->\n+                    valueParameterSymbols + declarations.mapNotNull { declaration ->\n                         (declaration as? FirProperty)?.takeIf {\n                             it.symbol.whyNotIncludedInBuilder(parameterNames, resolveInProcess = true) == null\n                         }?.symbol\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9905#discussion_r4640340917"
+    },
+    "label": "NEGATIVE",
+    "description": "Limits DirectDeclarationsAccess to the local variable that reads the class's raw declarations, leaving other branches outside the opt-in.",
+    "provenance": {
+        "workItemId": "pr-9905-4b0369824f9f79e7",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

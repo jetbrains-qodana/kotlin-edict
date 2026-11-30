@@ -1,0 +1,32 @@
+{
+    "id": "s-1d3ba20a5c",
+    "idempotencyKey": "pr-9583-5f883db8223636c5|1|NEGATIVE|analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/filters/TestDataPaths.kt|c359a7b73a50bc5f3fcc513230e9da5f0bd24ef8|90:90",
+    "fileRevision": {
+        "path": "analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/filters/TestDataPaths.kt",
+        "revision": "c359a7b73a50bc5f3fcc513230e9da5f0bd24ef8",
+        "expectedRanges": [
+            {
+                "start": 90,
+                "end": 90
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9583,
+        "title": "KT-91267: Refactor test data manager wrapper and improve documentation and reporting features",
+        "discussionMessages": [
+            "If we had typed errors, it would be possible to compare them against expected errors and avoid error message comparison, e.g.:\n\n```\nvalue/data class TestDataPathMissingError(val path: String, val projectRoot: String) {\n    fun toString() = \"testDataPath $path does not exist; paths are relative to...\"\n}\n```",
+            "Or, we can even extract `projectRoot` from the error itself and inject the context from the outside, e.g.:\n\n```\nfun render(context: TestDataManagerContext): String = TODO()\n```",
+            "[539802552885](https://github.com/JetBrains/kotlin/pull/9583/commits/539802552885d4953e3b9e935513bbafb893b886)"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/filters/TestDataPaths.kt\n+++ b/analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/filters/TestDataPaths.kt\n@@ -18,2 +41,15 @@\n+    /**\n+     * @property suggestion the repository-relative form of [path] if it exists relative to the module directory\n+     */\n+    data class Missing(override val path: String, val suggestion: TestMetadataPath?) : TestDataPathError {\n+        override fun render(repositoryRoot: Path): String = buildString {\n+            append(\"testDataPath '$path' does not exist; paths are relative to the repository root \")\n+            append(repositoryRoot.toAbsolutePath().normalize())\n+            if (suggestion != null) {\n+                append(\". Did you mean '$suggestion'?\")\n+            }\n+        }\n+    }\n+}\n \n /** Splits the comma-separated `testDataPath` option, dropping blank entries. */\n@@ -32,30 +72,28 @@\n  */\n internal fun resolveTestDataPaths(option: String, repositoryRoot: Path, projectDir: Path?): ResolvedTestDataPaths {\n     val root = repositoryRoot.toAbsolutePath().normalize()\n-    val paths = mutableListOf<String>()\n-    val errors = mutableListOf<String>()\n+    val paths = mutableListOf<TestMetadataPath>()\n+    val errors = mutableListOf<TestDataPathError>()\n \n     for (rawPath in splitTestDataPaths(option)) {\n         val path = Path(rawPath)\n         val absolutePath = root.resolve(path).normalize()\n         if (!absolutePath.startsWith(root)) {\n-            errors += \"testDataPath '$rawPath' is outside the repository root $root\"\n+            errors += TestDataPathError.OutsideRepository(rawPath)\n             continue\n         }\n \n         if (!absolutePath.existsAsTestDataPath()) {\n-            errors += buildString {\n-                append(\"testDataPath '$rawPath' does not exist; paths are relative to the repository root $root\")\n-                val projectRelative = projectDir?.toAbsolutePath()?.resolve(path)?.normalize()\n-                if (projectRelative != null && projectRelative.startsWith(root) && projectRelative.existsAsTestDataPath()) {\n-                    append(\". Did you mean '${root.relativize(projectRelative).invariantSeparatorsPathString}'?\")\n-                }\n-            }\n+            val projectRelative = projectDir?.toAbsolutePath()?.resolve(path)?.normalize()\n+            val suggestion = projectRelative\n+                ?.takeIf { it.startsWith(root) && it.existsAsTestDataPath() }\n+                ?.let { TestMetadataPath(root.relativize(it).invariantSeparatorsPathString) }\n+            errors += TestDataPathError.Missing(rawPath, suggestion)\n             continue\n         }\n \n         val relativePath = root.relativize(absolutePath).invariantSeparatorsPathString\n-        paths += if (rawPath.endsWith('/') && relativePath.isNotEmpty()) \"$relativePath/\" else relativePath\n+        paths += TestMetadataPath(if (rawPath.endsWith('/') && relativePath.isNotEmpty()) \"$relativePath/\" else relativePath)\n     }\n \n     return ResolvedTestDataPaths(paths, errors)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9583#discussion_r4611701145"
+    },
+    "label": "NEGATIVE",
+    "description": "Path validation records a typed missing-path error carrying the input and optional suggestion; message rendering receives the repository root separately.",
+    "provenance": {
+        "workItemId": "pr-9583-5f883db8223636c5",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

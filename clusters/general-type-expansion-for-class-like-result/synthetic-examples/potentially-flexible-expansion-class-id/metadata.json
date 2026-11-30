@@ -1,0 +1,7 @@
+{
+    "id": "potentially-flexible-expansion-class-id",
+    "fileName": "PotentiallyFlexibleExpansionClassId.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/mpp/FirExpectActualMatchingContextImpl.kt"
+}

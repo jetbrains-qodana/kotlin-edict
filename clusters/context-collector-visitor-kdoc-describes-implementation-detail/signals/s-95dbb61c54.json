@@ -1,0 +1,32 @@
+{
+    "id": "s-95dbb61c54",
+    "idempotencyKey": "pr-9742-18b90b84e5054fbb|6|POSITIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/util/ContextCollector.kt|f174473c1e2e0e2c75157c30b746535f0c071aab|1117:1119",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/util/ContextCollector.kt",
+        "revision": "f174473c1e2e0e2c75157c30b746535f0c071aab",
+        "expectedRanges": [
+            {
+                "start": 1117,
+                "end": 1119
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9742,
+        "title": "KT-91484 [AA FIR] ContextCollector: fix various differences from compiler behavior",
+        "discussionMessages": [
+            "/final",
+            "Here as well: the KDoc looks more like a comment that should be inside the function.",
+            "Done: 03142a6358e9 (and the same for the `when`/`catch` and accessor KDocs: 633bc7ea8b47, 7a40bfdf79be)"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/util/ContextCollector.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/util/ContextCollector.kt\n@@ -1113,11 +1101,6 @@\n         }\n     }\n \n-    /**\n-     * Processes [propertyAccessor] without the backing field in scope if the property type is inferred from it:\n-     * [FirDeclarationsResolveTransformer][org.jetbrains.kotlin.fir.resolve.transformers.body.resolve.FirDeclarationsResolveTransformer]\n-     * resolves such a getter while the property type is still implicit, so without the backing field.\n-     */\n     override fun visitPropertyAccessor(propertyAccessor: FirPropertyAccessor) = withProcessor(propertyAccessor) {\n         dumpContext(propertyAccessor, ContextKind.SELF)\n \n@@ -1129,6 +1112,8 @@\n             context.withPropertyAccessor(\n                 property = propertyAccessor.propertySymbol.fir,\n                 accessor = propertyAccessor,\n+                // `FirDeclarationsResolveTransformer` resolves a getter that provides the property type while that\n+                // type is still implicit, so without the backing field.\n                 hideBackingField = propertyAccessor.providesPropertyType,\n                 holder = holder,\n             ) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9742#discussion_r4626478574"
+    },
+    "label": "POSITIVE",
+    "description": "KDoc on the property-accessor visitor explains why one scope-configuration argument hides the backing field during getter-based type inference.",
+    "provenance": {
+        "workItemId": "pr-9742-18b90b84e5054fbb",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

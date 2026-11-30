@@ -1,0 +1,32 @@
+{
+    "id": "s-0e4788458a",
+    "idempotencyKey": "pr-9958-c18269f773b27148|0|POSITIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirDestructuringDeclarationChecker.kt|015a468deb5978f1699c8b660065f39b19094dc3|71:72",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirDestructuringDeclarationChecker.kt",
+        "revision": "015a468deb5978f1699c8b660065f39b19094dc3",
+        "expectedRanges": [
+            {
+                "start": 71,
+                "end": 72
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9958,
+        "title": "KT-58563: [FIR] Report non-local destructuring declarations from a checker",
+        "discussionMessages": [
+            "I've left a few comments inline. The `isValid` one is the one I'd fix before merging; the rest are cleanups.\n\nThere's one more place outside the diff. `KtToFirMapping` in `FileStructureElement.kt` (around line 316) still has:\n\n```kotlin\nis PsiErrorElement -> {\n    val parent = current.parent\n    if (parent is KtDestructuringDeclaration) mapping[parent] else null\n}\n```\n\nIt looks like it was there for the error element that used to wrap non-local entries. Now it can only match an error element that is a direct child of a destructuring declaration for some other reason. Is it still needed? If it is, a comment on what it's for would help. If not, it could go together with the other workarounds this PR removes.\n",
+            "The symbol check alone decides this. In this branch, every container is either local or built by `buildNonLocalDestructuringDeclarationContainer`:\n\n- Local containers use `FirLocalPropertySymbol`. That covers local declarations with the `Source` origin, and script top-level and REPL ones from `generateTemporaryVariable`.\n- `buildNonLocalDestructuringDeclarationContainer` is the only builder that uses a `FirRegularPropertySymbol`.\n\nThe origin check only excludes local containers, which the symbol check already excludes:\n\n```suggestion\n            // Only top-level and member containers outside of scripts are regular properties,\n            // local and script top-level containers are local variables\n            if (declaration.symbol !is FirLocalPropertySymbol) {\n```\n\nThe `FirDeclarationOrigin` import then becomes unused.\n",
+            "Agreed, done in https://github.com/JetBrains/kotlin/pull/9958/commits/f547256ddb095f737759898a8e4bc62bbce49c30"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirDestructuringDeclarationChecker.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirDestructuringDeclarationChecker.kt\n@@ -22,7 +22,6 @@\n import org.jetbrains.kotlin.fir.analysis.diagnostics.toFirDiagnostics\n import org.jetbrains.kotlin.fir.analysis.diagnostics.toInvisibleReferenceDiagnostic\n import org.jetbrains.kotlin.fir.analysis.getChild\n-import org.jetbrains.kotlin.fir.declarations.FirDeclarationOrigin\n import org.jetbrains.kotlin.fir.declarations.FirProperty\n import org.jetbrains.kotlin.fir.declarations.FirResolvePhase\n import org.jetbrains.kotlin.fir.declarations.FirValueParameter\n@@ -67,10 +66,9 @@\n         val source = declaration.source ?: return\n         // val (...) = `destructuring_declaration`\n         if (source.syntaxId == KotlinSyntaxNodeTypeIds.DESTRUCTURING_DECLARATION) {\n-            // Script top-level containers are local variables of the script\n-            if (declaration.origin == FirDeclarationOrigin.Synthetic.DestructuringDeclarationContainer &&\n-                declaration.symbol !is FirLocalPropertySymbol\n-            ) {\n+            // Only top-level and member containers outside of scripts are regular properties,\n+            // local and script top-level containers are local variables\n+            if (declaration.symbol !is FirLocalPropertySymbol) {\n                 reporter.reportOn(source, FirErrors.NON_LOCAL_DESTRUCTURING_DECLARATION)\n             }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9958#discussion_r4618872838"
+    },
+    "label": "POSITIVE",
+    "description": "The non-local destructuring check redundantly tests the declaration origin after the kind of property symbol already distinguishes local and non-local containers.",
+    "provenance": {
+        "workItemId": "pr-9958-c18269f773b27148",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

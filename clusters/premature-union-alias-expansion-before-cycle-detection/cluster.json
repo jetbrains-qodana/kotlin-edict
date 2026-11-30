@@ -1,0 +1,5 @@
+{
+    "id": "premature-union-alias-expansion-before-cycle-detection",
+    "language": "Kotlin",
+    "status": "Pending"
+}

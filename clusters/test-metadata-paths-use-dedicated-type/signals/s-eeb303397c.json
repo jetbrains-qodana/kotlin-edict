@@ -1,0 +1,31 @@
+{
+    "id": "s-eeb303397c",
+    "idempotencyKey": "pr-9583-6ec1b5fa5627395b|0|POSITIVE|analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/filters/TestDataPaths.kt|62e04723b0fe31399981d587cdba9f3e660559fe|35:35",
+    "fileRevision": {
+        "path": "analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/filters/TestDataPaths.kt",
+        "revision": "62e04723b0fe31399981d587cdba9f3e660559fe",
+        "expectedRanges": [
+            {
+                "start": 35,
+                "end": 35
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9583,
+        "title": "KT-91267: Refactor test data manager wrapper and improve documentation and reporting features",
+        "discussionMessages": [
+            "In some cases, the path is `Path`; in others, it's `String`. I would prefer a `value class` wrapper over strings with some clear semantics (a relative path based on the repository root, or something similar).",
+            "[e8c20c281156](https://github.com/JetBrains/kotlin/pull/9583/commits/e8c20c281156e6a6fe64c6f6054282dbedaa8831)"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/filters/TestDataPaths.kt\n+++ b/analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/filters/TestDataPaths.kt\n@@ -12,1 +13,10 @@\n+ * As a [TestMetadataFilter] path, a trailing `/` limits it to the directory; without a repository root to resolve the\n+ * option against (a direct launch, see [unresolvedTestDataPaths]), it is the option entry as given.\n+ */\n+@JvmInline\n+internal value class TestMetadataPath(val path: String) {\n+    override fun toString(): String = path\n+}\n+\n+/**\n  * The `testDataPath` option resolved against the repository root.\n@@ -16,2 +24,7 @@\n+ * @property paths the paths for [TestMetadataFilter]\n+ * @property errors one per path that can't be used; the run must not start if there are any\n  */\n-internal class ResolvedTestDataPaths(val paths: List<String>, val errors: List<String>)\n+internal class ResolvedTestDataPaths(val paths: List<TestMetadataPath>, val errors: List<TestDataPathError>)\n+\n+/** A `testDataPath` entry that can't be used, with [path] as given in the option. */\n+internal sealed interface TestDataPathError {\n@@ -32,5 +72,5 @@\n  */\n internal fun resolveTestDataPaths(option: String, repositoryRoot: Path, projectDir: Path?): ResolvedTestDataPaths {\n     val root = repositoryRoot.toAbsolutePath().normalize()\n-    val paths = mutableListOf<String>()\n-    val errors = mutableListOf<String>()\n+    val paths = mutableListOf<TestMetadataPath>()\n+    val errors = mutableListOf<TestDataPathError>()\n@@ -54,7 +91,8 @@\n+            errors += TestDataPathError.Missing(rawPath, suggestion)\n             continue\n         }\n \n         val relativePath = root.relativize(absolutePath).invariantSeparatorsPathString\n-        paths += if (rawPath.endsWith('/') && relativePath.isNotEmpty()) \"$relativePath/\" else relativePath\n+        paths += TestMetadataPath(if (rawPath.endsWith('/') && relativePath.isNotEmpty()) \"$relativePath/\" else relativePath)\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9583#discussion_r4611739918"
+    },
+    "label": "POSITIVE",
+    "description": "Resolved test-metadata paths are kept as generic strings, so their type does not distinguish them from unprocessed path options.",
+    "provenance": {
+        "workItemId": "pr-9583-6ec1b5fa5627395b",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

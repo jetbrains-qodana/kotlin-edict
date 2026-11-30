@@ -1,0 +1,31 @@
+{
+    "id": "s-3b3daf32e8",
+    "idempotencyKey": "pr-9929-87682c78dbc7f54b|1|NEGATIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/expression/FirForLoopChecker.kt|5c8c2b78d1d797b28305edf62682ffe17d160e89|129:133",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/expression/FirForLoopChecker.kt",
+        "revision": "5c8c2b78d1d797b28305edf62682ffe17d160e89",
+        "expectedRanges": [
+            {
+                "start": 129,
+                "end": 133
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9929,
+        "title": "[FIR] Implement deprecation for KT-91430",
+        "discussionMessages": [
+            "Should we still be reporting all of the fallback diagnostics like in the other branch? Now we have missing warnings, and if there are multiple errors, only the first is reported. Maybe this should loop over fallback diagnostics, report warnings as usual, and report errors as `FirErrors.FOR_LOOP_OPERATOR_WILL_BECOME_ERROR`?\n\nOr is this intentional because we don't want to report all the warnings/errors until 2.6.0?",
+            "Good idea."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/expression/FirForLoopChecker.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/expression/FirForLoopChecker.kt\n@@ -124,15 +124,13 @@\n                 } else {\n                     val fallbackDiagnostics =\n                         calleeReference.diagnostic.toFirDiagnostics(context.session, reportSource, callOrAssignmentSource = null)\n-                    if (LanguageFeature.ReportMissingErrorsOnForLoopOperatorCalls.isDisabled() && fallbackDiagnostics.any { it.severity == ERROR }) {\n-                        reporter.reportOn(\n-                            reportSource,\n-                            FirErrors.FOR_LOOP_OPERATOR_WILL_BECOME_ERROR,\n-                            fallbackDiagnostics.first { it.severity == ERROR }.renderMessage(),\n-                        )\n-                    } else {\n-                        for (ktDiagnostic in fallbackDiagnostics) {\n+                    val missingErrorsDisabled = LanguageFeature.ReportMissingErrorsOnForLoopOperatorCalls.isDisabled()\n+\n+                    for (ktDiagnostic in fallbackDiagnostics) {\n+                        if (ktDiagnostic.severity == ERROR && missingErrorsDisabled) {\n+                            reporter.reportOn(reportSource, FirErrors.FOR_LOOP_OPERATOR_WILL_BECOME_ERROR, ktDiagnostic.renderMessage())\n+                        } else {\n                             reporter.report(ktDiagnostic, context)\n                         }\n                     }\n                 }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9929#discussion_r4615947486"
+    },
+    "label": "NEGATIVE",
+    "description": "The fallback loop reports existing warnings unchanged even when it converts errors into future-error diagnostics.",
+    "provenance": {
+        "workItemId": "pr-9929-87682c78dbc7f54b",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

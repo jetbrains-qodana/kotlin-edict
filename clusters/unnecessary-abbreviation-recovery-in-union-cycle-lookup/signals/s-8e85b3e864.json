@@ -1,0 +1,31 @@
+{
+    "id": "s-8e85b3e864",
+    "idempotencyKey": "pr-9481-cd37624a98f0a92c|0|POSITIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/FirSupertypesResolution.kt|84a1c8b1e5b41f72f9f451769c9c46fb262624d3|827:828",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/FirSupertypesResolution.kt",
+        "revision": "84a1c8b1e5b41f72f9f451769c9c46fb262624d3",
+        "expectedRanges": [
+            {
+                "start": 827,
+                "end": 828
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "Have you checked other `checkIsInLoop` use sites? Maybe they should also be adjusted to `abbreviatedTypeOrSelf`",
+            "Actually, `abbreviatedTypeOrSelf` isn't required anymore here because union type components aren't expanded before breaking loops, anymore."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/FirSupertypesResolution.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/FirSupertypesResolution.kt\n@@ -375,7 +287,7 @@\n \n         supertypeComputationSession.startComputingSupertypes(classLikeDeclaration)\n \n         val resolvedTypesRefs = useSpecificTypeResolverOn(classLikeDeclaration, expandUnionComponents = false, resolveSuperTypeRefs)\n \n         supertypeComputationSession.storeSupertypes(classLikeDeclaration, resolvedTypesRefs)\n         return resolvedTypesRefs\n@@ -393,6 +305,6 @@\n             session,\n             supertypeSupplier = supertypeComputationSession.supertypesSupplier,\n-            expandTypeAliases = if (expandUnionComponents) UnionComponentsOnly else None,\n+            expandTypeAliases = expandUnionComponents,\n         )\n \n         val newUseSiteFile =\n@@ -824,8 +872,8 @@\n                     val componentType =\n                         supertypeComponent.lowerBoundIfFlexible() as? ConeClassLikeType ?: return@forEachUnionComponentOrSelf\n                     // rhs value is required only for the Analysis API, as in the CLI mode there are no invisible dependencies\n-                    val supertypeFir = componentType.abbreviatedTypeOrSelf.toClassLikeSymbol(session)?.fir\n-                        ?: componentType.abbreviatedTypeOrSelf.toClassLikeSymbol(classLikeDeclaration.moduleData.session)?.fir\n+                    val supertypeFir = componentType.lookupTag.toSymbol(session)?.fir\n+                        ?: componentType.lookupTag.toSymbol(classLikeDeclaration.moduleData.session)?.fir\n                     checkIsInLoop(supertypeFir, isSubtypingInvolved, wereTypeArgumentsInvolved)\n                 }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4585617074"
+    },
+    "label": "POSITIVE",
+    "description": "Union-component cycle detection uses an abbreviation-recovery workaround in both lookup sessions even though the cycle pass can instead receive unexpanded components.",
+    "provenance": {
+        "workItemId": "pr-9481-cd37624a98f0a92c",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

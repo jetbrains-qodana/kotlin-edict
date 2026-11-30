@@ -1,0 +1,30 @@
+{
+    "id": "s-3ed6eb0387",
+    "idempotencyKey": "pr-9905-f4f21908e4934d7b|0|POSITIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt|6e83b253bc2553fa9150a3578743c4911b7b1397|1153:1170",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt",
+        "revision": "6e83b253bc2553fa9150a3578743c4911b7b1397",
+        "expectedRanges": [
+            {
+                "start": 1153,
+                "end": 1170
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9905,
+        "title": "Lombok: fixes around Builder & Singular in frontend (KT-91706, KT-91440, KT-89048)",
+        "discussionMessages": [
+            "It's worth extract this monstrosity into a separate function directly in this commit where it's introduced, not in the following. "
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n@@ -1150,22 +1176,4 @@\n             getOrPut(name) { mutableListOf() }.apply {\n                 val functionSymbol = createCallable(name)\n-                if (none {\n-                        it.valueParameterSymbols.size == functionSymbol.valueParameterSymbols.size &&\n-                                it.valueParameterSymbols.zip(functionSymbol.valueParameterSymbols).all { [oldSymbol, newSymbol] ->\n-                                    val oldType = oldSymbol.fir.returnTypeRef\n-                                    val newType = newSymbol.fir.returnTypeRef\n-                                    when (oldType) {\n-                                        is FirResolvedTypeRef if newType is FirResolvedTypeRef -> {\n-                                            AbstractTypeChecker.equalTypes(session.typeContext, oldType.coneType, newType.coneType)\n-                                        }\n-                                        is FirJavaTypeRef if newType is FirJavaTypeRef -> {\n-                                            val stack = MutableJavaTypeParameterStack()\n-                                            AbstractTypeChecker.equalTypes(\n-                                                session.typeContext,\n-                                                oldType.resolveIfJavaType(session, stack, null).coneType,\n-                                                newType.resolveIfJavaType(session, stack, null).coneType\n-                                            )\n-                                        }\n-                                        else -> false\n-                                    }\n-                                }\n+                if (allowGeneratedClash || none {\n+                        it.clashesByParametersWith(session, functionSymbol)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9905#discussion_r4640597489"
+    },
+    "label": "POSITIVE",
+    "description": "The generated-function insertion helper inlines parameter-count, parameter-pair, and Kotlin-versus-Java type comparisons inside a deeply nested clash predicate.",
+    "provenance": {
+        "workItemId": "pr-9905-f4f21908e4934d7b",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "id": "interface-with-two-sibling-implementations",
+    "fileName": "NameFormatter.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

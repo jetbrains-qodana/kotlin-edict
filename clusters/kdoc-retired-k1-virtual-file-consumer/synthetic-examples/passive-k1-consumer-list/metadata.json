@@ -1,0 +1,11 @@
+{
+    "id": "passive-k1-consumer-list",
+    "fileName": "PassiveK1ConsumerList.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-c219da1909",
+    "idempotencyKey": "pr-9645-591be3cf29ae3387|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/build.gradle.kts|7290cb46583954f035d6e47ddc4038d124d710c8|283:285",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/build.gradle.kts",
+        "revision": "7290cb46583954f035d6e47ddc4038d124d710c8",
+        "expectedRanges": [
+            {
+                "start": 283,
+                "end": 285
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9645,
+        "title": "Share declaration of Gradle versions between KGP-IT tests and build script",
+        "discussionMessages": [
+            "@Tapchicoma, this PR is not ready because we also have the `gradle.integration.tests.gradle.versions` and `gradle.integration.tests.gradle.version.filter` which influence which Gradle versions will be seen by the IT, but I think I want to share the source that declares the list of Gradle versions between the build script and the IT compilation. So jfyi"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/build.gradle.kts\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/build.gradle.kts\n@@ -6,9 +6,13 @@\n import org.jetbrains.kotlin.gradle.tasks.AbstractKotlinCompile\n import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile\n+import org.jetbrains.kotlin.gradle.testbase.GRADLE_VERSION_FILTER_PROPERTY\n+import org.jetbrains.kotlin.gradle.testbase.TestVersions\n import org.jetbrains.kotlin.konan.target.HostManager\n import java.nio.file.Paths\n \n plugins {\n+    // For src/integrationTestingVersions/TestVersions.kt sharing\n+    id(\"gradle-integration-tests-common-configuration\") apply false\n     id(\"common-configuration\")\n     id(\"com.autonomousapps.dependency-analysis\")\n     kotlin(\"jvm\")\n@@ -267,22 +261,11 @@\n \n val KGP_TEST_TASKS_GROUP = \"Kotlin Gradle Plugin Verification\"\n \n-if (!project.kotlinBuildProperties.hideExtraTestTasksInGradleIntegrationTests.get()) {\n-    // Disabling test task as it does nothing\n-    tasks.test {\n-        enabled = false\n-        group = null\n-        description = \"Disabled - use KGP specific tasks in the '$KGP_TEST_TASKS_GROUP' group instead.\"\n-    }\n-}\n-\n val memoryPerGradleTestWorkerMb = 6000\n val maxParallelTestForks =\n     (totalMaxMemoryForTestsMb / memoryPerGradleTestWorkerMb).coerceIn(1, Runtime.getRuntime().availableProcessors())\n \n-val gradleVersions = if (kotlinBuildProperties.booleanProperty(\"kotlin.gradle.onlyMaxGradleVersion\", false).get()) {\n-    listOf(org.jetbrains.kotlin.gradle.testbase.TestGradleVersion.MAX_SUPPORTED)\n-} else org.jetbrains.kotlin.gradle.testbase.TestGradleVersion.all\n+val gradleVersions = TestVersions.Gradle.entries.map { it.version }.distinct()\n \n // Keep in sync with testTags.kt\n enum class JunitTag(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9645#discussion_r4527514043"
+    },
+    "label": "POSITIVE",
+    "description": "The integration-test build script derives its Gradle version catalog through a build-property branch instead of enumerating the version declarations shared with the test compilation.",
+    "provenance": {
+        "workItemId": "pr-9645-591be3cf29ae3387",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

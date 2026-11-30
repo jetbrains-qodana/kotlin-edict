@@ -1,0 +1,6 @@
+{
+    "id": "todo-in-kdoc-with-issue",
+    "fileName": "TodoInKdocWithIssue.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

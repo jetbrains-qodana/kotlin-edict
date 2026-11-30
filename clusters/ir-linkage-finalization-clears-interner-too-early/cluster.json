@@ -1,0 +1,5 @@
+{
+    "id": "ir-linkage-finalization-clears-interner-too-early",
+    "language": "Kotlin",
+    "status": "Pending"
+}

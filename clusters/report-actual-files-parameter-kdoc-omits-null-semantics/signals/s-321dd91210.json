@@ -1,0 +1,31 @@
+{
+    "id": "s-321dd91210",
+    "idempotencyKey": "pr-9583-26e24445c192e717|0|POSITIVE|analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/report/TestDataManagerReport.kt|bf9c0eeed1df49895c4ad40ba46001d73fe34708|105:105",
+    "fileRevision": {
+        "path": "analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/report/TestDataManagerReport.kt",
+        "revision": "bf9c0eeed1df49895c4ad40ba46001d73fe34708",
+        "expectedRanges": [
+            {
+                "start": 105,
+                "end": 105
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9583,
+        "title": "KT-91267: Refactor test data manager wrapper and improve documentation and reporting features",
+        "discussionMessages": [
+            "I would write a proper a KDoc for `actualFiles`.",
+            "[4407cd5f1ce3](https://github.com/JetBrains/kotlin/pull/9583/commits/4407cd5f1ce325f1ec41c309cdd0189b0e160a5b)"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/report/TestDataManagerReport.kt\n+++ b/analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/report/TestDataManagerReport.kt\n@@ -97,12 +97,16 @@\n \n         val reportFile = reportDirectory.resolve(\"$runId.json\")\n         reportFile.writeText(toJson(rootDir, actualFiles))\n-        deleteOldRuns(reportDirectory, keptRuns)\n+        deleteOldRuns(reportDirectory, keptRuns, keptRunId)\n         return reportFile\n     }\n \n     /**\n-     * Renders the report; paths inside [rootDir] are relative to it, [actualFiles] are absolute.\n+     * Renders the report as JSON. Paths inside [rootDir] are written relative to it, the others as they are.\n+     *\n+     * @param actualFiles the file [write] saved the actual output of each problem to, written as the problem's\n+     *                    `actualFile` with an absolute path even inside [rootDir]; a problem without an entry, or with\n+     *                    a `null` one because it has no actual output, gets a `null` `actualFile`\n      */\n     internal fun toJson(rootDir: Path?, actualFiles: Map<TestDataProblem, Path?> = emptyMap()): String {\n         val json = linkedMapOf(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9583#discussion_r4612044327"
+    },
+    "label": "POSITIVE",
+    "description": "The serializer's KDoc mentions absolute paths but leaves the actualFiles map's per-problem meaning and the behavior for missing or null entries undocumented.",
+    "provenance": {
+        "workItemId": "pr-9583-26e24445c192e717",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

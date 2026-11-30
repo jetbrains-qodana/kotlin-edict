@@ -1,0 +1,32 @@
+{
+    "id": "s-638feaeb12",
+    "idempotencyKey": "pr-9365-d9387a974b34a66e|0|POSITIVE|compiler/fir/fir-jvm/src/org/jetbrains/kotlin/fir/java/BinaryClassSourceElement.kt|ba59aa5db1a2fb750f0ab7c20f9e7e2e4adbe2cc|19:20",
+    "fileRevision": {
+        "path": "compiler/fir/fir-jvm/src/org/jetbrains/kotlin/fir/java/BinaryClassSourceElement.kt",
+        "revision": "ba59aa5db1a2fb750f0ab7c20f9e7e2e4adbe2cc",
+        "expectedRanges": [
+            {
+                "start": 19,
+                "end": 20
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9365,
+        "title": "KT-90201, KT-90203: abstracting away the uses of VirtualFiles in the binary class reading code",
+        "discussionMessages": [
+            "> compiler plugins inspect `IrClass.source` by that type\n\nI see only one usage in plugin-sandbox, which is not a real plugin.",
+            "Could we always create `BinaryClassSourceElement` here and adjust `FirJvmModuleAccessibilityQualifiedAccessChecker` accordingly (where the only meaningful `is` check for this type happens)?",
+            "Yes. That is tidier. Done."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/fir-jvm/src/org/jetbrains/kotlin/fir/java/BinaryClassSourceElement.kt\n+++ b/compiler/fir/fir-jvm/src/org/jetbrains/kotlin/fir/java/BinaryClassSourceElement.kt\n@@ -8,18 +8,8 @@\n import org.jetbrains.kotlin.descriptors.SourceElement\n import org.jetbrains.kotlin.descriptors.SourceFile\n import org.jetbrains.kotlin.load.java.structure.impl.classFiles.BinaryClassFileHandle\n-import org.jetbrains.kotlin.load.java.structure.impl.classFiles.VirtualFileBackedClassFileHandle\n \n-/**\n- * The source element of a Java class read from [classFile]. While class files are virtual files, this is a\n- * [VirtualFileBasedSourceElement] (compiler plugins inspect `IrClass.source` by that type); a [BinaryClassSourceElement]\n- * otherwise.\n- */\n-fun binaryClassSourceElement(classFile: BinaryClassFileHandle): SourceElement =\n-    if (classFile is VirtualFileBackedClassFileHandle) VirtualFileBasedSourceElement(classFile.virtualFile, classFile)\n-    else BinaryClassSourceElement(classFile)\n-\n-/** The source element of a Java class read from a binary class file which is not a virtual file: the class file it was read from. */\n+/** The source element of a Java class read from a binary class file: the class file it was read from. */\n class BinaryClassSourceElement(val classFile: BinaryClassFileHandle) : SourceElement {\n     override fun getContainingFile(): SourceFile = SourceFile.NO_SOURCE_FILE\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9365#discussion_r4561063294"
+    },
+    "label": "POSITIVE",
+    "description": "The FIR binary Java class source-element factory chooses a different source-element type solely when the class-file handle is backed by a VirtualFile.",
+    "provenance": {
+        "workItemId": "pr-9365-d9387a974b34a66e",
+        "analysisBatchId": "c4235d7cad363b47fd06f5a4"
+    }
+}

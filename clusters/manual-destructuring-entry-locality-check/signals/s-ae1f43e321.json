@@ -1,0 +1,33 @@
+{
+    "id": "s-ae1f43e321",
+    "idempotencyKey": "pr-9958-17aeaea13f974e03|1|NEGATIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirSymbolProvider.kt|29e80e33b9ef7e642a13e27b3ee2ecf255338e35|170:170",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirSymbolProvider.kt",
+        "revision": "29e80e33b9ef7e642a13e27b3ee2ecf255338e35",
+        "expectedRanges": [
+            {
+                "start": 170,
+                "end": 170
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9958,
+        "title": "KT-58563: [FIR] Report non-local destructuring declarations from a checker",
+        "discussionMessages": [
+            "I've left a few comments inline. The `isValid` one is the one I'd fix before merging; the rest are cleanups.\n\nThere's one more place outside the diff. `KtToFirMapping` in `FileStructureElement.kt` (around line 316) still has:\n\n```kotlin\nis PsiErrorElement -> {\n    val parent = current.parent\n    if (parent is KtDestructuringDeclaration) mapping[parent] else null\n}\n```\n\nIt looks like it was there for the error element that used to wrap non-local entries. Now it can only match an error element that is a direct child of a destructuring declaration for some other reason. Is it still needed? If it is, a comment on what it's for would help. If not, it could go together with the other workarounds this PR removes.\n",
+            "This adds another copy of the \"entries are properties\" rule. The same rule is already in `KtDestructuringDeclarationStubSerializingElementFactory.shouldCreateStub` (`FILE` / `CLASS_BODY` / `BLOCK` under `SCRIPT`).\n\n`KaFirLocalVariableSymbol(KtDestructuringDeclarationEntry)` should check this rule too. Its first assertion, `parent is KtDestructuringDeclaration`, was what rejected non-local entries while they were wrapped in the error element. After this PR it always passes, and its KDoc still describes the `PsiErrorElement` parent.\n\nA shared helper would cover both places:\n\n```kotlin\n/**\n * Whether the entries of this destructuring declaration are properties rather than local variables:\n * top-level and member declarations (not allowed, but desugared like script ones) and script top-level declarations.\n *\n * Keep in sync with `KtDestructuringDeclarationStubSerializingElementFactory.shouldCreateStub`.\n */\ninternal val KtDestructuringDeclaration.hasNonLocalEntries: Boolean\n    get() = when (val container = parent) {\n        // The content of an expression code fragment is local, though it is a direct child of the fragment file\n        is KtCodeFragment -> false\n        is KtFile, is KtClassBody -> true\n        else -> container?.parent is KtScript\n    }\n```\n\n```suggestion\n                if (parent.hasNonLocalEntries) {\n```\n\nand in `KaFirLocalVariableSymbol`:\n\n```kotlin\nconstructor(declaration: KtDestructuringDeclarationEntry, session: KaFirSession) : super(declaration, session) {\n    // Entries of top-level, member, and script top-level destructuring declarations are properties,\n    // so [KaFirKotlinPropertySymbol.create] should be used for them instead\n    assert(!declaration.destructuringDeclaration.hasNonLocalEntries)\n}\n```\n",
+            "Agreed, done in https://github.com/JetBrains/kotlin/pull/9958/commits/f547256ddb095f737759898a8e4bc62bbce49c30"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirSymbolProvider.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirSymbolProvider.kt\n@@ -10,6 +10,7 @@\n import org.jetbrains.kotlin.analysis.api.fir.components.firSymbolBuilder\n import org.jetbrains.kotlin.analysis.api.fir.components.resolutionFacade\n import org.jetbrains.kotlin.analysis.api.fir.components.withPsiValidityAssertion\n+import org.jetbrains.kotlin.analysis.api.fir.hasNonLocalEntries\n import org.jetbrains.kotlin.analysis.api.internals.KaInternalsSymbolProvider\n import org.jetbrains.kotlin.analysis.api.lifetime.withValidityAssertion\n import org.jetbrains.kotlin.analysis.api.symbols.*\n@@ -166,11 +167,7 @@\n     override fun symbol(entry: KtDestructuringDeclarationEntry): KaVariableSymbol = withPsiValidityAssertion(entry) {\n         when (val parent = entry.parent) {\n             is KtDestructuringDeclaration -> {\n-                // Top-level and member destructuring declarations are not allowed, but their entries are properties as in scripts.\n-                // The content of an expression code fragment is local, though it is a direct child of the fragment file.\n-                val container = parent.parent\n-                val isNonLocal = container is KtFile && container !is KtCodeFragment || container is KtClassBody\n-                if (isNonLocal || container?.parent is KtScript) {\n+                if (parent.hasNonLocalEntries) {\n                     KaFirKotlinPropertySymbol.create(entry, analysisSession)\n                 } else {\n                     KaFirLocalVariableSymbol(entry, analysisSession)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9958#discussion_r4618872858"
+    },
+    "label": "NEGATIVE",
+    "description": "Destructuring-entry symbol creation uses the shared non-local entry predicate to choose between a property symbol and a local-variable symbol.",
+    "provenance": {
+        "workItemId": "pr-9958-17aeaea13f974e03",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    },
+    "syntheticExampleId": "provider-shared-locality-predicate"
+}

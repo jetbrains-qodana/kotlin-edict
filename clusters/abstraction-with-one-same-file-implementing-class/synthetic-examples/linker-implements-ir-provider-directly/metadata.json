@@ -1,0 +1,6 @@
+{
+    "id": "linker-implements-ir-provider-directly",
+    "fileName": "KotlinIrLinker.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

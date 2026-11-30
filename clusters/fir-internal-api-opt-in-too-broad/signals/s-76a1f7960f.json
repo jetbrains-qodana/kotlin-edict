@@ -1,0 +1,31 @@
+{
+    "id": "s-76a1f7960f",
+    "idempotencyKey": "pr-9905-4b0369824f9f79e7|6|POSITIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt|628ae21fd486094c4ba85f45804e45017e584f82|675:675",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt",
+        "revision": "628ae21fd486094c4ba85f45804e45017e584f82",
+        "expectedRanges": [
+            {
+                "start": 675,
+                "end": 675
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9905,
+        "title": "Lombok: fixes around Builder & Singular in frontend (KT-91706, KT-91440, KT-89048)",
+        "discussionMessages": [
+            "Worth moving opt-in directly to places where it's needed.",
+            "This comment applies to all such opt-ins in this and other files."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractBuilderGenerator.kt\n@@ -654,7 +669,7 @@\n             }\n \n             if (builder.generatesToBuilder(containingClassSymbol)) {\n-                addIfNonClashing(TO_BUILDER, existingFunctionNames) { name ->\n+                addFunctionIfNotClashingWithSources(TO_BUILDER, existingFunctionNames, allowGeneratedClash = false) { name ->\n                     // toBuilder() is always an instance method, so the class type parameters are\n                     // already provided by the dispatch receiver. The method must not introduce its\n                     // own independent type parameters — otherwise call-site inference would fail.\n@@ -672,7 +687,6 @@\n         }\n     }\n \n-    @OptIn(DirectDeclarationsAccess::class, SymbolInternals::class)\n     protected fun FirClassSymbol<*>.existingBuilder(builderClassName: Name): FirClassSymbol<*>? {\n         var existingBuilder: FirClassSymbol<*>? = null\n         /**\n@@ -680,6 +694,8 @@\n          * Conversely, Java FIR declarations do not include nested classes, while Kotlin FIR declarations do.\n          * Thus, different strategies are required to check if a builder already exists.\n          */\n+        @OptIn(SymbolInternals::class)\n+        val fir = fir\n         if (fir is FirJavaClass) {\n             val nestedClassifierScope = fir.scopeProvider.getNestedClassifierScope(fir, session, ScopeSession())\n             nestedClassifierScope?.processClassifiersByName(builderClassName) {\n@@ -692,7 +708,8 @@\n             // Matched by name rather than \"first nested class\" because the entity may also have an\n             // unrelated nested class declared first — e.g. an explicit companion object hosting the\n             // `@Builder`-annotated factory function itself.\n+            @OptIn(DirectDeclarationsAccess::class)\n             existingBuilder = fir.declarations.firstNotNullOfOrNull {\n                 runIf(it is FirRegularClass && it.name == builderClassName) {\n                     it.symbol\n                 }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9905#discussion_r4640340917"
+    },
+    "label": "POSITIVE",
+    "description": "Opts the entire existing-builder lookup into both SymbolInternals and DirectDeclarationsAccess instead of isolating the FIR retrieval and raw declaration search.",
+    "provenance": {
+        "workItemId": "pr-9905-4b0369824f9f79e7",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

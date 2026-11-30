@@ -1,0 +1,32 @@
+{
+    "id": "s-97f5d43070",
+    "idempotencyKey": "pr-9481-6d0698eafaf08edb|1|NEGATIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/body/resolve/FirExpressionsResolveTransformer.kt|8f49ad6141a8c4a691848f749a8428a534972b02|596:596",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/body/resolve/FirExpressionsResolveTransformer.kt",
+        "revision": "8f49ad6141a8c4a691848f749a8428a534972b02",
+        "expectedRanges": [
+            {
+                "start": 596,
+                "end": 596
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "I'd consider having a helper which run expansion and returns nullable class-like-type.",
+            "Added."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/body/resolve/FirExpressionsResolveTransformer.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/body/resolve/FirExpressionsResolveTransformer.kt\n@@ -592,7 +593,7 @@\n                 }\n \n                 val actualSuperType =\n-                    ((superReference.superTypeRef.coneType as? ConeClassLikeType)?.fullyExpandedType() as? ConeClassLikeType)?.let { superType ->\n+                    (superReference.superTypeRef.coneType as? ConeClassLikeType)?.fullyExpandedClassLikeType()?.let { superType ->\n                         val classId = superType.lookupTag.classId\n                         val correspondingDeclaredSuperType = superTypeRefs.firstOrNull {\n                             it.coneType.fullyExpandedType().classId == classId\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4468000097"
+    },
+    "label": "NEGATIVE",
+    "description": "Explicit supertype resolution delegates expansion and the nullable class-like result check to fullyExpandedClassLikeType.",
+    "provenance": {
+        "workItemId": "pr-9481-6d0698eafaf08edb",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    },
+    "syntheticExampleId": "explicit-supertype-class-like-expansion"
+}

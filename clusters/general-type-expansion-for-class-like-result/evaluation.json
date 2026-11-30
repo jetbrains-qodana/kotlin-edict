@@ -1,0 +1,74 @@
+{
+    "inspectionHash": "48fe0024045bfd40e3acd04a76a7b5c866e2f43ca22340ab209b77dcb8e32492",
+    "exampleSetDigest": "b624f223f21c2ec907048953982e2b5b8b4310e227f24898cc6d9a949bd78dad",
+    "examples": {
+        "class-id-after-general-alias-expansion": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "cloneable-supertype-class-like-class-id": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "cloneable-supertype-generic-class-id": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 3,
+            "weight": 3
+        },
+        "custom-expansion-supplier-safe-cast": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "explicit-standard-expansion-callback": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "explicit-supertype-class-like-expansion": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "explicit-supertype-expansion-manual-cast": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "inference-class-like-class-id": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "potentially-flexible-expansion-class-id": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ca0673314f579bd28e6914337024b558eb4f9d28",
+        "totalFindings": 3,
+        "reviewedFindings": 3,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/vPYgJ8"
+    },
+    "inspectionName": "General FIR type expansion for a class-like result",
+    "inspectionDescription": "<html><body>\nReports calls to FIR's <code>fullyExpandedType</code> with the standard expansion logic when the result\nis immediately safely cast to <code>ConeClassLikeType</code>, or when a rigid result is used only to\nread <code>ConeKotlinType.classId</code>. Use <code>fullyExpandedClassLikeType</code> to make the\nclass-like requirement explicit, and use <code>?.classId</code> when reading the resulting ID.\nOmitting the expansion callback or explicitly referencing the standard callback is equivalent here.\nThe generic <code>classId</code> lookup on a potentially flexible result is not reported because it\ncan read the ID from the lower bound of a flexible type.\n</body></html>",
+    "tp": 5,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.8333333333333334,
+    "f1": 0.9090909090909091
+}

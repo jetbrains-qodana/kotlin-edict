@@ -1,0 +1,32 @@
+{
+    "id": "s-8f17cada44",
+    "idempotencyKey": "pr-9742-18b90b84e5054fbb|0|POSITIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/util/ContextCollector.kt|f174473c1e2e0e2c75157c30b746535f0c071aab|983:985",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/util/ContextCollector.kt",
+        "revision": "f174473c1e2e0e2c75157c30b746535f0c071aab",
+        "expectedRanges": [
+            {
+                "start": 983,
+                "end": 985
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9742,
+        "title": "KT-91484 [AA FIR] ContextCollector: fix various differences from compiler behavior",
+        "discussionMessages": [
+            "/final",
+            "Here as well: the KDoc looks more like a comment that should be inside the function.",
+            "Done: 03142a6358e9 (and the same for the `when`/`catch` and accessor KDocs: 633bc7ea8b47, 7a40bfdf79be)"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/util/ContextCollector.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/util/ContextCollector.kt\n@@ -979,11 +970,6 @@\n         }\n     }\n \n-    /**\n-     * Processes the contract description of [namedFunction] in the scope of the function body, as\n-     * [FirContractResolveTransformer][org.jetbrains.kotlin.fir.resolve.transformers.contracts.FirContractResolveTransformer]\n-     * does, so that the parameters are visible in a contract that is declared outside the body.\n-     */\n     override fun visitNamedFunction(namedFunction: FirNamedFunction) = withProcessor(namedFunction) {\n         dumpContext(namedFunction, ContextKind.SELF)\n \n@@ -1008,6 +994,8 @@\n                             processBody(namedFunction)\n                         }\n \n+                        // Like `FirContractResolveTransformer`, process the contract in the scope of the function body,\n+                        // so that the parameters are visible in a contract that is declared outside the body.\n                         process(namedFunction.contractDescription)\n                     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9742#discussion_r4626478574"
+    },
+    "label": "POSITIVE",
+    "description": "KDoc on the named-function visitor explains the body scope of contract processing, an implementation detail of one call deep inside the visitor.",
+    "provenance": {
+        "workItemId": "pr-9742-18b90b84e5054fbb",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

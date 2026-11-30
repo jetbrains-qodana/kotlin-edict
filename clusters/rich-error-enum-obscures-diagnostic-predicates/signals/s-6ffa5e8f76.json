@@ -1,0 +1,33 @@
+{
+    "id": "s-6ffa5e8f76",
+    "idempotencyKey": "pr-9481-e6d0c028670a7647|1|NEGATIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt|8f49ad6141a8c4a691848f749a8428a534972b02|751:754",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt",
+        "revision": "8f49ad6141a8c4a691848f749a8428a534972b02",
+        "expectedRanges": [
+            {
+                "start": 751,
+                "end": 754
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9481,
+        "title": "Rich Errors: Typealias to Union Type",
+        "discussionMessages": [
+            "IMO, since this entry is only used for choosing the diagnostic, I'd prefer to distinguish the cases explicitly and make `richErrorness` boolean again.",
+            "Unfortunately, just checking for union type with nothing as primary is not enough, we'd need to duplicate the transitive typealias expansion logic. Considering this, I'd prefer to keep the combined approach.",
+            "Sorry, for being tedious here, but expanding type aliases looks only relevant to type parameters bounds, for which we might eagerly use regular type expansion.",
+            "... and the first round of supertypes resolution but it seems to not matter because we'll overwrite the resulting types in breakLoops.\n\nOk, I made `richErrorness` return `Boolean` now."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt\n@@ -717,9 +720,6 @@\n-    }\n-\n-    private fun ConeKotlinType.richErrorness(supertypeSupplier: SupertypeSupplier): RichErrorness {\n-        if (this is ConeUnionType) return if (this.primaryType.isNothing) BoundedByRichError else NestedUnionNonError\n-        val symbol = unwrapToSimpleTypeUsingLowerBound().toSymbol(session) ?: return BoundedByRichError\n-        return symbol.richErrorness(supertypeSupplier)\n+    private fun ConeKotlinType.isBoundedByRichError(): Boolean {\n+        if (this is ConeUnionType) return this.primaryType.isNothing\n+        val symbol = unwrapToSimpleTypeUsingLowerBound().toSymbol(session) ?: return false\n+        return symbol.isBoundedByRichError()\n     }\n \n-    private fun FirClassifierSymbol<*>.richErrorness(supertypeSupplier: SupertypeSupplier): RichErrorness {\n@@ -761,1 +748,10 @@\n+    private fun ConeKotlinType.errorComponentDiagnosticOrNull(): ConeSimpleDiagnostic? {\n+        return when {\n+            this is ConeUnionType -> when {\n+                !primaryType.isNothing -> ConeTypeUnifier.NonErrorComponentInNestedUnionTypeDiagnostic\n+                else -> null\n+            }\n+            !isBoundedByRichError() -> ConeTypeUnifier.NonErrorComponentWrongPositionInUnionTypeDiagnostic\n+            else -> null\n+        }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9481#discussion_r4588654856"
+    },
+    "label": "NEGATIVE",
+    "description": "The classifier returns a Boolean for rich-error boundedness, and a separate diagnostic helper explicitly distinguishes nested unions from other non-error components.",
+    "provenance": {
+        "workItemId": "pr-9481-e6d0c028670a7647",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

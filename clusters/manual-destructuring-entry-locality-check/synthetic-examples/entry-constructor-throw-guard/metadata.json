@@ -1,0 +1,12 @@
+{
+    "id": "entry-constructor-throw-guard",
+    "fileName": "EntryConstructorThrowGuard.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 10,
+            "end": 10
+        }
+    ],
+    "contextPath": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirLocalVariableSymbol.kt"
+}

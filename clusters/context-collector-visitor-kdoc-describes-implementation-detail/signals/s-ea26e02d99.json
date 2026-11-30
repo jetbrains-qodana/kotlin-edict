@@ -1,0 +1,32 @@
+{
+    "id": "s-ea26e02d99",
+    "idempotencyKey": "pr-9742-18b90b84e5054fbb|2|POSITIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/util/ContextCollector.kt|f174473c1e2e0e2c75157c30b746535f0c071aab|777:779",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/util/ContextCollector.kt",
+        "revision": "f174473c1e2e0e2c75157c30b746535f0c071aab",
+        "expectedRanges": [
+            {
+                "start": 777,
+                "end": 779
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9742,
+        "title": "KT-91484 [AA FIR] ContextCollector: fix various differences from compiler behavior",
+        "discussionMessages": [
+            "/final",
+            "Here as well: the KDoc looks more like a comment that should be inside the function.",
+            "Done: 03142a6358e9 (and the same for the `when`/`catch` and accessor KDocs: 633bc7ea8b47, 7a40bfdf79be)"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/util/ContextCollector.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/util/ContextCollector.kt\n@@ -773,11 +770,6 @@\n         }\n     }\n \n-    /**\n-     * Processes [whenExpression] with its subject variable in a separate local scope, as\n-     * [FirControlFlowStatementsResolveTransformer][org.jetbrains.kotlin.fir.resolve.transformers.body.resolve.FirControlFlowStatementsResolveTransformer]\n-     * does, so that the variable isn't visible after the `when`.\n-     */\n     override fun visitWhenExpression(whenExpression: FirWhenExpression) {\n         withProcessor(whenExpression) {\n             dumpContext(whenExpression, ContextKind.SELF)\n@@ -785,6 +777,8 @@\n             onActive {\n                 processList(whenExpression.annotations)\n \n+                // Like `FirControlFlowStatementsResolveTransformer`, keep the subject variable in a separate scope,\n+                // so that it isn't visible after the `when`.\n                 context.withWhenExpression(whenExpression, bodyHolder.session) {\n                     dumpContext(whenExpression, ContextKind.BODY)\n                     processChildren(whenExpression)\n@@ -793,10 +787,5 @@\n         }\n     }\n \n-    /**\n-     * Processes [catch] with its parameter in a separate local scope, as\n-     * [FirControlFlowStatementsResolveTransformer][org.jetbrains.kotlin.fir.resolve.transformers.body.resolve.FirControlFlowStatementsResolveTransformer]\n-     * does, so that the parameter isn't visible after the `try` expression.\n-     */\n     override fun visitCatch(catch: FirCatch) {\n         withProcessor(catch) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9742#discussion_r4626478574"
+    },
+    "label": "POSITIVE",
+    "description": "KDoc on the whole when-expression visitor explains the implementation detail of isolating the subject variable in its own scope.",
+    "provenance": {
+        "workItemId": "pr-9742-18b90b84e5054fbb",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

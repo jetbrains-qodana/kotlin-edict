@@ -1,0 +1,31 @@
+{
+    "id": "s-2a9b8e99cc",
+    "idempotencyKey": "pr-9848-3153d18451acb73a|0|NEGATIVE|plugins/plugin-sandbox/testData/diagnostics/checkers/importsWithGeneratedDeclarations_importAlias.kt|21656c3bd6788ff24143c34b18085b8cff19f103|17:17",
+    "fileRevision": {
+        "path": "plugins/plugin-sandbox/testData/diagnostics/checkers/importsWithGeneratedDeclarations_importAlias.kt",
+        "revision": "21656c3bd6788ff24143c34b18085b8cff19f103",
+        "expectedRanges": [
+            {
+                "start": 17,
+                "end": 17
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9848,
+        "title": "KT-91614 [Analysis API] `KotlinAnnotationsResolver` ignores import aliases",
+        "discussionMessages": [
+            "Ideally, it should be covered by `plugins/plugin-sandbox/testData/diagnostics` tests if possible to ensure that the Analysis API is aligned with the compiler (like in https://github.com/JetBrains/kotlin/commit/51f8db935874c0cd1afd7b9c57c61fe192d259ae)",
+            "Added two tests https://github.com/JetBrains/kotlin/pull/9848/changes/cac3cf711009d1389cb059ff064965c0ed770db6"
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/plugins/plugin-sandbox/testData/diagnostics/checkers/importsWithGeneratedDeclarations_importAlias.kt\n@@ -0,0 +1,21 @@\n+// RUN_PIPELINE_TILL: FRONTEND\n+package test\n+\n+import org.jetbrains.kotlin.plugin.sandbox.NestedClassAndMaterializeMember as Generate\n+\n+import test.MyClassWithNested.*\n+\n+import test.MyClassWithNested.Nested\n+import test.MyClassWithNested.Nested.*\n+\n+// does not exist\n+import test.MyClassWithNested.<!UNRESOLVED_IMPORT!>FakeNested<!>\n+import test.MyClassWithNested.<!UNRESOLVED_IMPORT!>FakeNested<!>.*\n+\n+// cannot import member\n+import test.MyClassWithNested.<!CANNOT_BE_IMPORTED!>materialize<!>\n+\n+@Generate\n+class MyClassWithNested\n+\n+/* GENERATED_FIR_TAGS: classDeclaration */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9848#discussion_r4598871757"
+    },
+    "label": "NEGATIVE",
+    "description": "A compiler diagnostics test exercises imports of plugin-generated nested declarations when the generating annotation is imported under an alias.",
+    "provenance": {
+        "workItemId": "pr-9848-3153d18451acb73a",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

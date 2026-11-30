@@ -1,0 +1,31 @@
+{
+    "id": "s-0ea43b7aeb",
+    "idempotencyKey": "pr-9935-a421427b596ca5ab|0|POSITIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractConstructorGeneratorPart.kt|a601e77dc450927113e90e6a0d6b153f6c2095fd|411:411",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractConstructorGeneratorPart.kt",
+        "revision": "a601e77dc450927113e90e6a0d6b153f6c2095fd",
+        "expectedRanges": [
+            {
+                "start": 411,
+                "end": 411
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9935,
+        "title": "KT-91762: [Lombok] Keep the Kotlin static factory a member of its companion",
+        "discussionMessages": [
+            "I'd prefer to have here the condition `isStatic || this is FirConstructor` instead, as it's more clear (checked the Lombok tests, they all pass with modified condition). Please remove comment at 409-410, this function already has too much AI-generated comments. If you wish, better add a comment to the declaration-site of `containingClassForStaticMemberAttr` instead (with description like we set it for static callables and for constructors, but not for non-static callables).",
+            "https://github.com/JetBrains/kotlin/commit/17ff554b3a44fffffad3829fe2480c33778494a4"
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractConstructorGeneratorPart.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/AbstractConstructorGeneratorPart.kt\n@@ -20,6 +20,7 @@\n import org.jetbrains.kotlin.fir.declarations.impl.FirResolvedDeclarationStatusImpl\n import org.jetbrains.kotlin.fir.declarations.utils.isCompanion\n import org.jetbrains.kotlin.fir.declarations.utils.isInner\n+import org.jetbrains.kotlin.fir.declarations.utils.isStatic\n import org.jetbrains.kotlin.fir.declarations.utils.isValue\n import org.jetbrains.kotlin.fir.java.declarations.*\n import org.jetbrains.kotlin.fir.plugin.tryGeneratingNoArgDelegatingConstructorCall\n@@ -277,7 +278,6 @@\n                 return\n             }\n \n-            // The class the factory is generated into: the Java class itself, or the companion object of a Kotlin one.\n             val methodSymbol = FirNamedFunctionSymbol(CallableId(classSymbol.classId, staticName))\n             constructorOrFactorySymbol = methodSymbol\n \n@@ -406,9 +406,7 @@\n         }\n \n         add(builder.build().apply {\n-            // A Kotlin factory is an ordinary member of its companion object, so it must not be bound to the outer\n-            // class: `containingClassLookupTag()` prefers this attribute over the dispatch receiver.\n-            if (this !is FirNamedFunction || hasJavaOrigin) {\n+            if (isStatic || this is FirConstructor) {\n                 containingClassForStaticMemberAttr = targetClassSymbol.toLookupTag()\n             }\n         })\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9935#discussion_r4612257304"
+    },
+    "label": "POSITIVE",
+    "description": "The Lombok generator guards the containing-class attribute with an indirect named-function and Java-origin test instead of expressing the static-callable and constructor cases directly.",
+    "provenance": {
+        "workItemId": "pr-9935-a421427b596ca5ab",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

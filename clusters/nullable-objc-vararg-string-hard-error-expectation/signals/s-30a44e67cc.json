@@ -1,0 +1,31 @@
+{
+    "id": "s-30a44e67cc",
+    "idempotencyKey": "pr-9896-161c612af601a25b|0|POSITIVE|compiler/testData/diagnostics/nativeTests/specialBackendChecks/objCInterop/t5.kt|2b20f6d145a50a8ebb4283fff2a662327f1b5546|8:8",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/nativeTests/specialBackendChecks/objCInterop/t5.kt",
+        "revision": "2b20f6d145a50a8ebb4283fff2a662327f1b5546",
+        "expectedRanges": [
+            {
+                "start": 8,
+                "end": 8
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9896,
+        "title": "[FIR] Warn about Kotlin strings passed to C varargs",
+        "discussionMessages": [
+            "Now that I look at it again, I see a problem: the compiler now reports an error for the code that caused no warnings or errors before. This is a breaking change. Which means that we can only report a warning for nullable strings.",
+            "Changed nullable strings to use the same warning as C vararg arguments. Non-null strings still produce the existing error"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/nativeTests/specialBackendChecks/objCInterop/t5.kt\n+++ b/compiler/testData/diagnostics/nativeTests/specialBackendChecks/objCInterop/t5.kt\n@@ -4,0 +23,13 @@\n+\n+fun objCArguments(handler: NSAssertionHandler, detail: String) {\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null)\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, <!STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS!>\"literal\"<!>)\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, <!STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS!>detail<!>)\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, *arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>))\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, *arrayOf(*arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)))\n+}\n+\n+fun nullableObjCArguments(handler: NSAssertionHandler, detail: String?) {\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, <!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, *arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>))\n+    handler.handleFailureInFunction(\"zzz\", \"zzz\", 0, null, *arrayOf(*arrayOf(<!STRING_AS_C_OR_OBJC_VARIADIC_ARGUMENT!>detail<!>)))\n@@ -5,4 +64,4 @@\n \n-fun baz() = NSAssertionHandler().handleFailureInFunction(\"zzz\", \"zzz\", 0, null)\n-fun foo() = NSAssertionHandler().handleFailureInFunction(\"zzz\", \"zzz\", 0, null, <!STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS!>\"qzz\"<!>)\n-fun bar(s: String?) = NSAssertionHandler().handleFailureInFunction(\"zzz\", \"zzz\", 0, null, <!STRING_AS_VARIADIC_OBJC_PARAM_IS_AMBIGUOUS!>s<!>)\n+fun kotlinCall(detail: String) {\n+    kotlinVararg(\"%@\", detail)\n+}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9896#discussion_r4614312549"
+    },
+    "label": "POSITIVE",
+    "description": "The diagnostic test expects a hard error for a directly passed nullable Kotlin string in an Objective-C vararg, making a previously accepted case an error.",
+    "provenance": {
+        "workItemId": "pr-9896-161c612af601a25b",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "id": "concrete-file-deserializer-without-abstraction",
+    "fileName": "IrFileDeserializer.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

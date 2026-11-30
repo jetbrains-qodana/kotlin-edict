@@ -1,0 +1,34 @@
+{
+    "id": "s-68cf4e5271",
+    "idempotencyKey": "pr-9958-36a63f78e4cf9d41|1|NEGATIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt|29e80e33b9ef7e642a13e27b3ee2ecf255338e35|3343:3343",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt",
+        "revision": "29e80e33b9ef7e642a13e27b3ee2ecf255338e35",
+        "expectedRanges": [
+            {
+                "start": 3343,
+                "end": 3343
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9958,
+        "title": "KT-58563: [FIR] Report non-local destructuring declarations from a checker",
+        "discussionMessages": [
+            "What does `values` mean here?",
+            "The text was just moved from the parser: https://github.com/JetBrains/kotlin/pull/9958/changes#diff-f1695dfa78945254ac205a6535d9d4210f7cc03daf9eca6d4b73bfb0a533a9bcL1674.\nA wild guess: either it's the way destructuring in lambda parameters is called, or just a legacy meaning that no one can recall",
+            "The introduction from 2012: https://github.com/JetBrains/kotlin/commit/86e40073c59d4d9215be9ffe113d8f4fba869f6a#diff-9f0193bca4a4f00e8d516078a610d7e2117ed0185386a37d36df832f08d73468R855",
+            "Ah, probably \"variable\" refers to `var` and \"value\" refers to `val`. I don't think we really use this distinction anymore. Please remove the \"/values\" part.",
+            "Done in https://github.com/JetBrains/kotlin/pull/9958/changes/7b59c597dcbc32a7bb6f26cebf1e3805fc5dbfef"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt\n@@ -3340,7 +3340,7 @@\n             },\n         )\n         map.put(NAME_BASED_DESTRUCTURING_UNDERSCORE_WITHOUT_RENAMING, \"Underscore in name-based destructuring without renaming is forbidden.\")\n-        map.put(NON_LOCAL_DESTRUCTURING_DECLARATION, \"Destructuring declarations are only allowed for local variables/values.\")\n+        map.put(NON_LOCAL_DESTRUCTURING_DECLARATION, \"Destructuring declarations are only allowed for local variables.\")\n \n         map.put(CONST_VAL_NOT_TOP_LEVEL_OR_OBJECT, \"Const 'val' is only allowed on top level, in named objects, in companion objects or companion blocks.\")\n         map.put(CONST_VAL_WITH_GETTER, \"Const 'val' cannot have a getter.\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9958#discussion_r4626051906"
+    },
+    "label": "NEGATIVE",
+    "description": "The non-local destructuring diagnostic uses 'local variables' without implying a separate category of local values.",
+    "provenance": {
+        "workItemId": "pr-9958-36a63f78e4cf9d41",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "provider-lambda-locality-returns",
+    "fileName": "LambdaLocalityReturns.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 12,
+            "end": 12
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-cbaef5e851",
+    "idempotencyKey": "pr-9365-189d94d5e4b8cb66|0|NEGATIVE|compiler/frontend.common.jvm/src/org/jetbrains/kotlin/resolve/jvm/modules/JavaModuleResolver.kt|c3de32e3b0e4350498e45e5e36d7f7646dd60a12|24:24",
+    "fileRevision": {
+        "path": "compiler/frontend.common.jvm/src/org/jetbrains/kotlin/resolve/jvm/modules/JavaModuleResolver.kt",
+        "revision": "c3de32e3b0e4350498e45e5e36d7f7646dd60a12",
+        "expectedRanges": [
+            {
+                "start": 24,
+                "end": 24
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9365,
+        "title": "KT-90201, KT-90203: abstracting away the uses of VirtualFiles in the binary class reading code",
+        "discussionMessages": [
+            "Is it tracked somewhere to support other handle types here (and eventually change the whole signature of `JavaModuleResolver` to work with handles, not virtual files)?",
+            "KT-90203. Todo added"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/frontend.common.jvm/src/org/jetbrains/kotlin/resolve/jvm/modules/JavaModuleResolver.kt\n+++ b/compiler/frontend.common.jvm/src/org/jetbrains/kotlin/resolve/jvm/modules/JavaModuleResolver.kt\n@@ -10,6 +10,7 @@\n import org.jetbrains.kotlin.load.java.JavaModuleAnnotationsProvider\n import org.jetbrains.kotlin.load.java.structure.impl.classFiles.BinaryClassFileHandle\n import org.jetbrains.kotlin.load.java.structure.impl.classFiles.VirtualFileBackedClassFileHandle\n+import org.jetbrains.kotlin.load.java.structure.impl.classFiles.VirtualFileBasedApi\n import org.jetbrains.kotlin.name.FqName\n \n interface JavaModuleResolver : JavaModuleAnnotationsProvider {\n@@ -19,7 +20,10 @@\n      * [checkAccessibility] for a class read from a binary class file: the module of [referencedClassFile] is the module owning\n      * the classpath root the file was found in ([BinaryClassFileHandle.rootId]). The default only covers resolvers which know\n      * their modules by virtual files, and fails for a class file which is not one rather than skipping the check.\n+     *\n+     * TODO(KT-90203): move [JavaModuleResolver] to class file handles altogether, then this default goes away.\n      */\n+    @OptIn(VirtualFileBasedApi::class)\n     fun checkAccessibility(fileFromOurModule: VirtualFile?, referencedClassFile: BinaryClassFileHandle, referencedPackage: FqName?): AccessError? {\n         val referencedFile = (referencedClassFile as? VirtualFileBackedClassFileHandle)?.virtualFile\n             ?: error(\"${this::class.java.name} cannot check Java module accessibility of ${referencedClassFile.pathForDiagnostics}\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9365#discussion_r4561098062"
+    },
+    "label": "NEGATIVE",
+    "description": "The JavaModuleResolver compatibility overload documents which tracked follow-up will migrate it to class-file handles and remove the temporary default.",
+    "provenance": {
+        "workItemId": "pr-9365-189d94d5e4b8cb66",
+        "analysisBatchId": "c4235d7cad363b47fd06f5a4"
+    },
+    "syntheticExampleId": "todo-in-kdoc-with-issue"
+}

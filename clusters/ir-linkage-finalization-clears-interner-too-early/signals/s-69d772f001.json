@@ -1,0 +1,32 @@
+{
+    "id": "s-69d772f001",
+    "idempotencyKey": "pr-9912-bf2b6b40448ee2b3|0|POSITIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt|d242701f71b01184ffeda52cfa59e85554c668a6|344:344",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt",
+        "revision": "d242701f71b01184ffeda52cfa59e85554c668a6",
+        "expectedRanges": [
+            {
+                "start": 344,
+                "end": 344
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9912,
+        "title": "[IR] Simplify the KotlinIrLinker API for completing IR linkage",
+        "discussionMessages": [
+            "What about declarations deserialized after linker is done (e.g. as inline functions dependencies in native, or as side effect of cinterop bodies generation?)",
+            "You are right. I'll change it.",
+            "Still there is a question how to dispose the interner after `NativeAllFunctionInlining` phase in Native's 2nd stage."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt\n@@ -320,1 +339,8 @@\n+     * Call it only when deserialization is over: instances interned afterwards are not deduplicated\n+     * against the ones interned before.\n+     */\n+    fun clearInternedData() {\n+        irInterner.reset()\n+    }\n+\n     /**\n@@ -340,25 +366,6 @@\n         allModuleDeserializers.forEach { if (it is IrModuleDeserializerWithBuiltIns) it.finish(irBuiltIns) }\n \n         checkNoUnboundSymbols(\"at the end of IR linkage process\")\n-\n-        irInterner.reset()\n-    }\n-\n-    override fun postProcess(irBuiltIns: IrBuiltIns, inOrAfterLinkageStep: Boolean) {\n-        require(!inOrAfterLinkageStep) { \"Call finalizeIrLinkage() instead of postProcess(..., inOrAfterLinkageStep = true)\" }\n-\n-        // Fake override generator creates new IR declarations. This may have effect of binding for certain symbols.\n-        fakeOverrideBuilder.provideFakeOverrides(createTypeSystemContext(irBuiltIns))\n-        triedToDeserializeDeclarationForSymbol.clear()\n-    }\n-\n-    private fun topLevelKindToSymbolKind(kind: IrDeserializer.TopLevelSymbolKind): BinarySymbolData.SymbolKind {\n-        return when (kind) {\n-            IrDeserializer.TopLevelSymbolKind.CLASS_SYMBOL -> BinarySymbolData.SymbolKind.CLASS_SYMBOL\n-            IrDeserializer.TopLevelSymbolKind.PROPERTY_SYMBOL -> BinarySymbolData.SymbolKind.PROPERTY_SYMBOL\n-            IrDeserializer.TopLevelSymbolKind.FUNCTION_SYMBOL -> BinarySymbolData.SymbolKind.FUNCTION_SYMBOL\n-            IrDeserializer.TopLevelSymbolKind.TYPEALIAS_SYMBOL -> BinarySymbolData.SymbolKind.TYPEALIAS_SYMBOL\n-        }\n     }\n \n     fun createAndRegisterModuleDeserializer(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9912#discussion_r4602860988"
+    },
+    "label": "POSITIVE",
+    "description": "Finalizing IR linkage resets the interner even though later compiler stages can still deserialize declarations.",
+    "provenance": {
+        "workItemId": "pr-9912-bf2b6b40448ee2b3",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

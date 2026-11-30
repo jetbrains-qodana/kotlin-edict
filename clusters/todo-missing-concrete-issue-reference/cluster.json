@@ -1,20 +1,46 @@
 {
     "id": "todo-missing-concrete-issue-reference",
     "language": "Kotlin",
-    "status": "Invalid",
-    "predecessorId": "todo-missing-concrete-issue-reference",
+    "status": "Generated",
+    "promotions": [
+        {
+            "id": "p-beca43ad82d5b927ddf175d7",
+            "inspectionDigest": "8fd0d0f395f4cd6de30319acf85caa7441f7630b42f080f00f95bb0509e4de8b",
+            "targetBranch": "main",
+            "targetPath": "inspections/todo-missing-concrete-issue-reference.inspection.kts",
+            "pullRequest": {
+                "provider": "github",
+                "owner": "jetbrains-qodana",
+                "repository": "kotlin-edict",
+                "id": "7",
+                "url": "https://github.com/jetbrains-qodana/kotlin-edict/pull/7"
+            },
+            "state": "ON_REVIEW",
+            "createdAt": "2026-11-30T22:02:39.454242446Z",
+            "updatedAt": "2026-11-30T22:02:39.454242446Z"
+        }
+    ],
     "processedSignalIds": [
+        "s-0a77745472",
         "s-0e67f62115",
         "s-170df0c75d",
         "s-1991cd4470",
         "s-227eebcb24",
         "s-24d3b40e2a",
+        "s-4db55666c3",
+        "s-5024ed2405",
         "s-53f804098a",
         "s-7252ed9260",
+        "s-72ac2939dc",
         "s-854070e5ac",
+        "s-9933fc09a3",
         "s-a40e65c99c",
         "s-b4e6a2e951",
+        "s-c1f8772a68",
+        "s-cbaef5e851",
         "s-d0c4ef25e2",
+        "s-d9fecd6315",
+        "s-da1fffaaf6",
         "s-e2e3d230da"
     ]
 }

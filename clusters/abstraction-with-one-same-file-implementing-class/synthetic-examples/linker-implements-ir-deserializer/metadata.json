@@ -1,0 +1,11 @@
+{
+    "id": "linker-implements-ir-deserializer",
+    "fileName": "KotlinIrLinker.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 16,
+            "end": 16
+        }
+    ]
+}

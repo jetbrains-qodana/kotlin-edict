@@ -1,0 +1,31 @@
+{
+    "id": "s-98219beb43",
+    "idempotencyKey": "pr-9583-55f3281180d850a7|1|NEGATIVE|analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/listeners/FileUpdateTrackingListener.kt|c359a7b73a50bc5f3fcc513230e9da5f0bd24ef8|94:97",
+    "fileRevision": {
+        "path": "analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/listeners/FileUpdateTrackingListener.kt",
+        "revision": "c359a7b73a50bc5f3fcc513230e9da5f0bd24ef8",
+        "expectedRanges": [
+            {
+                "start": 94,
+                "end": 97
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9583,
+        "title": "KT-91267: Refactor test data manager wrapper and improve documentation and reporting features",
+        "discussionMessages": [
+            "Just in case, we ignore errors that occurred before test execution (e.g., potential issues with `@BeforeAll`).",
+            "Good catch: the tests of a class whose `@BeforeAll` failed counted as passed and the run succeeded. [b736c11c5104](https://github.com/JetBrains/kotlin/pull/9583/commits/b736c11c510434486bd2c1bcb827ad66b1bbd80e), [399aa44514a1](https://github.com/JetBrains/kotlin/pull/9583/commits/399aa44514a1b85822d7c0ce4361212bf7c22b28)"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/listeners/FileUpdateTrackingListener.kt\n+++ b/analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/listeners/FileUpdateTrackingListener.kt\n@@ -41,16 +73,41 @@\n+    private val mismatchesByPath = ConcurrentHashMap<TestMetadataPath, MutableSet<TestVariantChain>>()\n \n     /**\n-     * Test data files that didn't match, for the CHECK mode summary.\n+     * Test data files that didn't match, by test unique ID.\n      */\n-    private val testDataProblems = ConcurrentHashMap.newKeySet<TestDataProblem>()\n+    private val testDataProblems = ConcurrentHashMap<String, List<TestDataProblem>>()\n \n     /**\n-     * Test errors with formatted names for CHECK mode summary.\n+     * Other test failures, by test unique ID, or by container unique ID for the failures of a container.\n      */\n-    private val testErrors = ConcurrentHashMap.newKeySet<TestError>()\n+    private val testErrors = ConcurrentHashMap<String, List<TestError>>()\n+\n+    override fun testPlanExecutionStarted(testPlan: TestPlan) {\n+        this.testPlan = testPlan\n+    }\n+\n+    override fun executionSkipped(testIdentifier: TestIdentifier, reason: String?) {\n+        skippedIds.add(testIdentifier.uniqueId)\n+    }\n \n     override fun executionFinished(testIdentifier: TestIdentifier, testExecutionResult: TestExecutionResult) {\n-        if (!testIdentifier.isTest) return\n+        if (!testIdentifier.isTest) {\n+            when (testExecutionResult.status) {\n+                TestExecutionResult.Status.FAILED ->\n+                    testExecutionResult.throwable.orElse(null)?.let { recordContainerFailure(testIdentifier, it) }\n+\n+                // Like a skipped container, e.g., on a failed assumption in `@BeforeAll`\n+                TestExecutionResult.Status.ABORTED -> skippedIds.add(testIdentifier.uniqueId)\n+                else -> {}\n+            }\n+\n+            return\n+        }\n+\n+        executedTests.add(testIdentifier.uniqueId)\n+        if (testExecutionResult.status == TestExecutionResult.Status.ABORTED) {\n+            abortedTests.add(testIdentifier.uniqueId)\n+        }\n \n         // Track failures\n         if (testExecutionResult.status == TestExecutionResult.Status.FAILED) {\n@@ -84,0 +139,16 @@\n+     * itself if there are none. The descendants of a container finish before it, so the unfinished ones never ran;\n+     * those blocked by a nested container already have its failure.\n+     */\n+    private fun recordContainerFailure(container: TestIdentifier, throwable: Throwable) {\n+        val plan = testPlan\n+        val descendants = plan?.getDescendants(container).orEmpty()\n+        val blockedTests = descendants.filter {\n+            it.isTest && it.uniqueId !in executedTests && it.uniqueId !in testsWithErrors && plan?.isSkipped(it) != true\n+        }\n+        for (test in blockedTests) {\n+            testsWithErrors.add(test.uniqueId)\n+            recordError(test, test.testDataPath, test.knownVariantChain, throwable)\n+        }\n+\n+        if (blockedTests.isEmpty()) {\n+            val variantChain = descendants.firstNotNullOfOrNull { variantChains[it.uniqueId] }.orEmpty()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9583#discussion_r4611929895"
+    },
+    "label": "NEGATIVE",
+    "description": "The JUnit listener handles failed container completion events before returning and records the failure for descendant tests blocked by setup.",
+    "provenance": {
+        "workItemId": "pr-9583-55f3281180d850a7",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    }
+}

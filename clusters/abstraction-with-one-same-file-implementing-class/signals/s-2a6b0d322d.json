@@ -1,0 +1,34 @@
+{
+    "id": "s-2a6b0d322d",
+    "idempotencyKey": "pr-9912-6a64d0e9af174efa|0|POSITIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/linkage/IrDeserializer.kt|cfa47d44d19eb4d6b826e1a31de09780d3e75e32|13:13",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/linkage/IrDeserializer.kt",
+        "revision": "cfa47d44d19eb4d6b826e1a31de09780d3e75e32",
+        "expectedRanges": [
+            {
+                "start": 13,
+                "end": 13
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9912,
+        "title": "[IR] Simplify the KotlinIrLinker API for completing IR linkage",
+        "discussionMessages": [
+            "Minor comments left.",
+            "Minor. We can remove IrDeserializer now, but I would like to have a clear abstract class/interface for linker in the future ([KT-84839](https://youtrack.jetbrains.com/issue/KT-84839)). My reasons. Right now the linker is quite huge, and it is hard to understand its contracts. With a clear interface, it must be simpler.",
+            "We can try to use `IrProvider` for that. Anyway I don't see the need in having both `IrDeserializer` and `IrProvider`.",
+            "I am not against KT-84839 per se. But I would suggest to come back to it later, when the major part of the work in the IR linker is already done."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/linkage/IrDeserializer.kt\n+++ /dev/null\n@@ -1,54 +0,0 @@\n-/*\n- * Copyright 2010-2025 JetBrains s.r.o. and Kotlin Programming Language contributors.\n- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n- */\n-\n-package org.jetbrains.kotlin.backend.common.linkage\n-\n-import org.jetbrains.kotlin.ir.IrBuiltIns\n-import org.jetbrains.kotlin.ir.IrProvider\n-import org.jetbrains.kotlin.ir.symbols.IrSymbol\n-import org.jetbrains.kotlin.ir.util.IdSignature\n-\n-interface IrDeserializer : IrProvider {\n-    enum class TopLevelSymbolKind {\n-        FUNCTION_SYMBOL,\n-        CLASS_SYMBOL,\n-        PROPERTY_SYMBOL,\n-        TYPEALIAS_SYMBOL;\n-    }\n-\n-    /**\n-     * Retrieves the symbol associated with the given signature and kind.\n-     *\n-     * It is guaranteed that the returned symbol is not null if such a symbol belongs to the module represented by the current deserializer.\n-     * The returned symbol may be unbound (and put in the deserialization queue to be deserialized later).\n-     *\n-     * However, it is guaranteed that the returned symbol is always bound if [getSymbolAndPutIntoQueue] is called after the\n-     * main part of the deserialization process has been finished, i.e. after `postProcess(inOrAfterLinkageStep = true)` was called.\n-     *\n-     * @return The symbol for the given signature and kind if successfully found; otherwise, null.\n-     */\n-    fun getSymbolAndPutIntoQueue(signature: IdSignature, kind: TopLevelSymbolKind): IrSymbol?\n-\n-    /**\n-     * [postProcess] has two usages with different expectations:\n-     * - IR plugin API: actualize expects/actuals, generate fake overrides\n-     * - Linker(s): the same + run partial linkage\n-     *\n-     * In the future, this function should be split into several functions with different semantics for more precise use.\n-     */\n-    @Deprecated(\n-        \"Use postProcess(irBuiltIns, inOrAfterLinkageStep) instead\",\n-        level = DeprecationLevel.ERROR\n-    )\n-    fun postProcess(): Nothing = error(\"Use postProcess(irBuiltIns, inOrAfterLinkageStep) instead\")\n-\n-    @Deprecated(\n-        \"Use postProcess(irBuiltIns, inOrAfterLinkageStep) instead\",\n-        level = DeprecationLevel.ERROR\n-    )\n-    fun postProcess(inOrAfterLinkageStep: Boolean): Nothing = error(\"Use postProcess(irBuiltIns, inOrAfterLinkageStep) instead\")\n-\n-    fun postProcess(irBuiltIns: IrBuiltIns, inOrAfterLinkageStep: Boolean)\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9912#discussion_r4614541735"
+    },
+    "label": "POSITIVE",
+    "description": "The linker exposes a separate IrDeserializer interface alongside IrProvider even though the review found no need to keep both abstractions here.",
+    "provenance": {
+        "workItemId": "pr-9912-6a64d0e9af174efa",
+        "analysisBatchId": "92200247e87a1c3acabe2d94"
+    },
+    "syntheticExampleId": "ir-deserializer-extends-ir-provider"
+}

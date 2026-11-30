@@ -1,0 +1,31 @@
+{
+    "id": "s-a2cb8d45dd",
+    "idempotencyKey": "pr-10006-ea442946d14997ea|0|POSITIVE|compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/lower/WasmStringConcatenationLowering.kt|f9793d918e7e2186bba8ca02f9df7d2f20402bd7|62:63",
+    "fileRevision": {
+        "path": "compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/lower/WasmStringConcatenationLowering.kt",
+        "revision": "f9793d918e7e2186bba8ca02f9df7d2f20402bd7",
+        "expectedRanges": [
+            {
+                "start": 62,
+                "end": 63
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10006,
+        "title": "[Wasm] Use temporary accumulator for string concatenation lowering",
+        "discussionMessages": [
+            "nit: it could be `for (i in 1 until arguments.size)` not to have an additional check / improve readability?",
+            "done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/lower/WasmStringConcatenationLowering.kt\n+++ b/compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/lower/WasmStringConcatenationLowering.kt\n@@ -50,26 +50,25 @@\n             firstArgument = arguments[0]\n         }\n \n-        if (arguments.size == 2) {\n-            return builder.irCall(symbols.memberStringPlus).also {\n+        return when (arguments.size) {\n+            1 -> firstArgument\n+            2 -> builder.irCall(symbols.memberStringPlus).also {\n                 it.arguments[0] = firstArgument\n                 it.arguments[1] = arguments[1]\n             }\n-        }\n-\n-        return builder.irComposite {\n-            val temporary = irTemporary(firstArgument, \"concat_acc\", context.irBuiltIns.stringType)\n-            arguments.forEachIndexed { index, nextArgument ->\n-                if (index == 0) return@forEachIndexed\n-                +irSet(\n-                    temporary,\n-                    builder.irCall(symbols.memberStringPlus).also {\n-                        it.arguments[0] = irGet(temporary)\n-                        it.arguments[1] = nextArgument\n-                    }\n-                )\n+            else -> builder.irComposite {\n+                val temporary = irTemporary(firstArgument, \"concat_acc\", context.irBuiltIns.stringType)\n+                for (index in 1 until arguments.size) {\n+                    +irSet(\n+                        temporary,\n+                        builder.irCall(symbols.memberStringPlus).also {\n+                            it.arguments[0] = irGet(temporary)\n+                            it.arguments[1] = arguments[index]\n+                        }\n+                    )\n+                }\n+                +irGet(temporary)\n             }\n-            +irGet(temporary)\n         }\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10006#discussion_r4630774635"
+    },
+    "label": "POSITIVE",
+    "description": "After consuming the first concatenation argument separately, the lowering iterates over every argument and skips index zero with a per-iteration conditional.",
+    "provenance": {
+        "workItemId": "pr-10006-ea442946d14997ea",
+        "analysisBatchId": "6dfc0b1e2c04a894755a3707"
+    }
+}

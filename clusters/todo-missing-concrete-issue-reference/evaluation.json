@@ -1,9 +1,33 @@
 {
-    "inspectionHash": "760996a35df8f78725c4a220c0473f38be69cf14a6d0177dfb5d9d9e127ee773",
-    "exampleSetDigest": "f99216296ae8eb192834d40d525553220861db610d00c0245adacd1bf07d4cd4",
+    "inspectionHash": "8fd0d0f395f4cd6de30319acf85caa7441f7630b42f080f00f95bb0509e4de8b",
+    "exampleSetDigest": "4c3003519da49b5fe16c40f2261d5cb46aae5543dc516f5f4c78736d568b6d54",
     "examples": {
+        "bare-todo-followed-by-issue": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "bare-todo-without-issue": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 3,
+            "weight": 3
+        },
+        "kdoc-fenced-todo-call-is-not-marker": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
         "plural-todos-is-not-marker": {
             "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "todo-after-kdoc-summary": {
+            "label": "POSITIVE",
             "satisfied": true,
             "projectFindings": 0,
             "weight": 1
@@ -17,20 +41,32 @@
         "todo-default-script-context-bindings": {
             "label": "POSITIVE",
             "satisfied": true,
-            "projectFindings": 12,
-            "weight": 12
+            "projectFindings": 13,
+            "weight": 13
+        },
+        "todo-in-kdoc-with-issue": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
         },
         "todo-in-kdoc-without-issue": {
             "label": "POSITIVE",
             "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "todo-on-later-block-comment-line": {
+            "label": "POSITIVE",
+            "satisfied": false,
             "projectFindings": 0,
             "weight": 1
         },
         "todo-placeholder-issue-id": {
             "label": "POSITIVE",
             "satisfied": true,
-            "projectFindings": 2,
-            "weight": 2
+            "projectFindings": 0,
+            "weight": 1
         },
         "todo-replace-java-serialization": {
             "label": "POSITIVE",
@@ -41,8 +77,14 @@
         "todo-ticket-only-in-continuation": {
             "label": "POSITIVE",
             "satisfied": true,
-            "projectFindings": 2,
-            "weight": 2
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "todo-with-direct-github-issue-url": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
         },
         "todo-with-issue-kt-89570-e2e3d230da": {
             "label": "NEGATIVE",
@@ -80,11 +122,17 @@
             "projectFindings": 0,
             "weight": 1
         },
+        "todo-with-parenthesized-task-text": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
         "todo-without-issue-no-id-d0c4ef25e2": {
             "label": "POSITIVE",
             "satisfied": true,
-            "projectFindings": 4,
-            "weight": 4
+            "projectFindings": 3,
+            "weight": 3
         },
         "todo-without-issue-runner-root-id": {
             "label": "POSITIVE",
@@ -94,319 +142,17 @@
         }
     },
     "projectReview": {
-        "projectRevision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-        "totalFindings": 1411,
+        "projectRevision": "ca0673314f579bd28e6914337024b558eb4f9d28",
+        "totalFindings": 1263,
         "reviewedFindings": 20,
-        "truePositiveFindings": [
-            {
-                "fileRevision": {
-                    "path": "compiler/backend/src/org/jetbrains/kotlin/codegen/inline/AsmTypeRemapper.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 32,
-                            "end": 32
-                        }
-                    ]
-                },
-                "message": "TODO comment should contain a concrete KT- issue reference",
-                "contextSnippet": "/*TODO try to erase absent type variable*/",
-                "contextStartLine": 32
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/daemon/src/org/jetbrains/kotlin/daemon/CompileServiceImpl.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 327,
-                            "end": 327
-                        }
-                    ]
-                },
-                "message": "TODO comment should contain a concrete KT- issue reference",
-                "contextSnippet": "// TODO: Report `IrGeneration` (FIR2IR) time",
-                "contextStartLine": 327
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/fir/checkers/checkers-component-generator/src/org/jetbrains/kotlin/fir/checkers/generator/diagnostics/FirDiagnosticsList.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 890,
-                            "end": 890
-                        }
-                    ]
-                },
-                "message": "TODO comment should contain a concrete KT- issue reference",
-                "contextSnippet": "// TODO: reset to KtExpression after fixing lambda argument sources",
-                "contextStartLine": 890
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/fir/raw-fir/light-tree2fir/src/org/jetbrains/kotlin/fir/lightTree/converter/TreeRawFirDeclarationBuilderProxy.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 176,
-                            "end": 176
-                        }
-                    ]
-                },
-                "message": "TODO comment should contain a concrete KT- issue reference",
-                "contextSnippet": "//TODO throw error",
-                "contextStartLine": 176
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/body/resolve/FirDeclarationsResolveTransformer.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 381,
-                            "end": 381
-                        }
-                    ]
-                },
-                "message": "TODO comment should contain a concrete KT- issue reference",
-                "contextSnippet": "// TODO(???): Can this logic be merged with `transformReplPropertyWithDelegate()` somehow?",
-                "contextStartLine": 381
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/FirVisibilityChecker.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 456,
-                            "end": 456
-                        }
-                    ]
-                },
-                "message": "TODO comment should contain a concrete KT- issue reference",
-                "contextSnippet": "// TODO: what if there is an intersection type from smartcast?",
-                "contextStartLine": 456
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/java/structure/impl/classFiles/Annotations.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 202,
-                            "end": 202
-                        }
-                    ]
-                },
-                "message": "TODO comment should contain a concrete KT- issue reference",
-                "contextSnippet": "// TODO: process inner types and apply an annotation to the corresponding type component",
-                "contextStartLine": 202
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/frontend.common.jvm/src/org/jetbrains/kotlin/load/java/structure/impl/classFiles/Types.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 57,
-                            "end": 57
-                        }
-                    ]
-                },
-                "message": "TODO comment should contain a concrete KT- issue reference",
-                "contextSnippet": "// TODO: render arguments for presentable text",
-                "contextStartLine": 57
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/frontend/src/org/jetbrains/kotlin/resolve/calls/GenericCandidateResolver.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 77,
-                            "end": 77
-                        }
-                    ]
-                },
-                "message": "TODO comment should contain a concrete KT- issue reference",
-                "contextSnippet": "// TODO : more attempts, with different expected types",
-                "contextStartLine": 77
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalJvmCompilerRunnerBase.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 270,
-                            "end": 270
-                        }
-                    ]
-                },
-                "message": "TODO comment should contain a concrete KT- issue reference",
-                "contextSnippet": "// TODO write better tests for this case",
-                "contextStartLine": 270
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/lower/AutoboxingTransformer.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 54,
-                            "end": 54
-                        }
-                    ]
-                },
-                "message": "TODO comment should contain a concrete KT- issue reference",
-                "contextSnippet": "// TODO: Track & insert parents for temporary variables",
-                "contextStartLine": 54
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/ir/backend.jvm/codegen/src/org/jetbrains/kotlin/backend/jvm/codegen/ExpressionCodegen.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 1166,
-                            "end": 1166
-                        }
-                    ]
-                },
-                "message": "TODO comment should contain a concrete KT- issue reference",
-                "contextSnippet": "// TODO consider adding special intrinsics for loop body markers instead of generating them manually",
-                "contextStartLine": 1166
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/ir/backend.jvm/lower/src/org/jetbrains/kotlin/backend/jvm/lower/indy/LambdaMetafactoryArguments.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 106,
-                            "end": 106
-                        }
-                    ]
-                },
-                "message": "TODO comment should contain a concrete KT- issue reference",
-                "contextSnippet": "// TODO special mode that would generate indy everywhere?",
-                "contextStartLine": 106
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/cgen/InteropIrUtils.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 120,
-                            "end": 120
-                        }
-                    ]
-                },
-                "message": "TODO comment should contain a concrete KT- issue reference",
-                "contextSnippet": "// TODO: rework Boolean support.",
-                "contextStartLine": 120
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/ir2wasm/codegenGenerators/DeclarationGenerator.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 370,
-                            "end": 370
-                        }
-                    ]
-                },
-                "message": "TODO comment should contain a concrete KT- issue reference",
-                "contextSnippet": "// TODO: Use map",
-                "contextStartLine": 370
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/util-klib-metadata/src/org/jetbrains/kotlin/library/metadata/KlibDeserializedContainerSource.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 49,
-                            "end": 49
-                        }
-                    ]
-                },
-                "message": "TODO comment should contain a concrete KT- issue reference",
-                "contextSnippet": "// TODO: move [CallableMemberDescriptor.findSourceFile] here.",
-                "contextStartLine": 49
-            },
-            {
-                "fileRevision": {
-                    "path": "kotlin-native/build-tools/src/main/kotlin/org/jetbrains/kotlin/cpp/RunGTest.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 42,
-                            "end": 42
-                        }
-                    ]
-                },
-                "message": "TODO comment should contain a concrete KT- issue reference",
-                "contextSnippet": "// TODO: Try to make it like other gradle test tasks: report progress in a way gradle understands in",
-                "contextStartLine": 42
-            },
-            {
-                "fileRevision": {
-                    "path": "kotlin-native/runtime/src/main/kotlin/kotlin/native/ref/WeakPrivate.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 43,
-                            "end": 43
-                        }
-                    ]
-                },
-                "message": "TODO comment should contain a concrete KT- issue reference",
-                "contextSnippet": "// TODO: This exists only for the ExtraObjectData's sake. Refactor and remove.",
-                "contextStartLine": 43
-            },
-            {
-                "fileRevision": {
-                    "path": "libraries/stdlib/wasm/js/internal/ExternalWrapper.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 161,
-                            "end": 161
-                        }
-                    ]
-                },
-                "message": "TODO comment should contain a concrete KT- issue reference",
-                "contextSnippet": "// TODO rewrite it so to get something like:",
-                "contextStartLine": 161
-            },
-            {
-                "fileRevision": {
-                    "path": "plugins/compose/compiler-hosted/src/main/java/androidx/compose/compiler/plugins/kotlin/lower/ComposableFunctionBodyTransformer.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 2114,
-                            "end": 2114
-                        }
-                    ]
-                },
-                "message": "TODO comment should contain a concrete KT- issue reference",
-                "contextSnippet": "// TODO(174715171) decide on what to log",
-                "contextStartLine": 2114
-            }
-        ],
-        "reportUrl": "https://qodana.cloud/projects/kwPym/reports/k9EOKJ"
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/2W7qBd"
     },
-    "inspectionName": "TODO without a concrete issue reference",
-    "inspectionDescription": "<html>\n<body>\nReports Kotlin TODO comments that do not contain a concrete Kotlin issue reference in the form\n<code>KT-&lt;digits&gt;</code>. Keeping the tracking issue in the TODO comment makes the intended follow-up\ntraceable; placeholders and references in separate nearby comments do not provide that link.\n</body>\n</html>",
-    "tp": 23,
+    "inspectionName": "TODO without an issue reference on the same line",
+    "inspectionDescription": "Reports TODO markers that start a line of a Kotlin comment or KDoc prose without a concrete tracking\nreference later on that line. Fenced KDoc code blocks are ignored. Use a numeric Kotlin or IntelliJ tracker ID\nor a direct YouTrack or GitHub issue link.\nIDs on adjacent lines and placeholder IDs such as <code>KT-?</code> do not count.",
+    "tp": 26,
     "fp": 0,
-    "fn": 0,
+    "fn": 1,
     "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0
+    "recall": 0.9629629629629629,
+    "f1": 0.9811320754716981
 }
