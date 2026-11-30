@@ -1,0 +1,31 @@
+{
+    "id": "s-41a687583c",
+    "idempotencyKey": "pr-9914-26f6306c85dbffd1|1|NEGATIVE|compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/ir2wasm/codegenGenerators/DeclarationGenerator.kt|f450b3193b1aa05f05aba332931e837e128fc38b|402:405",
+    "fileRevision": {
+        "path": "compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/ir2wasm/codegenGenerators/DeclarationGenerator.kt",
+        "revision": "f450b3193b1aa05f05aba332931e837e128fc38b",
+        "expectedRanges": [
+            {
+                "start": 402,
+                "end": 405
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9914,
+        "title": "Fix KT-91402",
+        "discussionMessages": [
+            "Perhaps, adjust this comment - it does not emit names, because lambdas shouldn't get them?",
+            "Good tip, fixed."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/ir2wasm/codegenGenerators/DeclarationGenerator.kt\n+++ b/compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/ir2wasm/codegenGenerators/DeclarationGenerator.kt\n@@ -399,8 +399,10 @@\n         // compiler instantiates them as runtime carriers for `::property` references.\n         val isPropertyImplementationClass = klass.symbol in backendContext.wasmSymbols.propertyReferenceImplClasses\n \n-        // For callable reference and merged suspend lambda classes, do not use the FQN to ensure\n-        // deterministic names across files during link-time deduplication.\n+        // Lambda, callable reference, and merged suspend lambda classes get no qualified names\n+        // since compiler-generated classes should not be exposed by reflection (see the anonymous\n+        // class flag below). Emitting only the plain deduplication key also keeps their names\n+        // deterministic across files, which link-time deduplication relies on.\n         val fqnShouldBeEmitted = (backendContext.configuration.languageVersionSettings.getFlag(allowFullyQualifiedNameInKClass) &&\n                                       !isSyntheticFunctionImplementationClass)\n         val originalFqName = klass.originalFqName\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9914#discussion_r4677413791"
+    },
+    "label": "NEGATIVE",
+    "description": "The comment explains why generated callable classes get no reflection-visible qualified names and separately explains the deduplication benefit.",
+    "provenance": {
+        "workItemId": "pr-9914-26f6306c85dbffd1",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

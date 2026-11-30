@@ -1,0 +1,12 @@
+{
+    "id": "supertype-deprecation-suppression-without-rationale",
+    "fileName": "SupertypeDeprecationSuppressionWithoutRationale.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 10,
+            "end": 10
+        }
+    ],
+    "contextPath": "jps/jps-common/src/org/jetbrains/kotlin/config/KotlinFacetSettings.kt"
+}

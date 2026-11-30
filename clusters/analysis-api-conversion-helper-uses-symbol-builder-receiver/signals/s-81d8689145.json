@@ -1,0 +1,31 @@
+{
+    "id": "s-81d8689145",
+    "idempotencyKey": "pr-10177-ebe168b102928b16|1|NEGATIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/typeUtils.kt|1f84f48e268935b996482ac184b4db979561a81d|66:67",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/typeUtils.kt",
+        "revision": "1f84f48e268935b996482ac184b4db979561a81d",
+        "expectedRanges": [
+            {
+                "start": 66,
+                "end": 67
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10177,
+        "title": "KT-92016: [Analysis API] Keep the session instead of KaSymbolByFirBuilder",
+        "discussionMessages": [
+            "Minor: `org.jetbrains.kotlin.analysis.api.fir.utils.TypeUtilsKt#buildAbbreviatedType` could have a session context parameter instead of using `KaSymbolByFirBuilder` as a receiver",
+            "Done: https://github.com/JetBrains/kotlin/pull/10177/commits/200a4ce429d17cc70b5518cae31da8994acc30ae"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/typeUtils.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/typeUtils.kt\n@@ -10,7 +10,6 @@\n import org.jetbrains.kotlin.analysis.api.KaSession\n import org.jetbrains.kotlin.analysis.api.diagnostics.KaDiagnosticWithPsi\n import org.jetbrains.kotlin.analysis.api.fir.KaFirSession\n-import org.jetbrains.kotlin.analysis.api.fir.KaSymbolByFirBuilder\n import org.jetbrains.kotlin.analysis.api.fir.asKaDiagnostic\n import org.jetbrains.kotlin.analysis.api.fir.types.KaFirType\n import org.jetbrains.kotlin.analysis.api.types.*\n@@ -64,12 +63,13 @@\n \n /**\n  * @see org.jetbrains.kotlin.analysis.api.types.KaType.abbreviation\n  */\n-internal fun KaSymbolByFirBuilder.buildAbbreviatedType(coneType: ConeClassLikeType): KaUsualClassType? {\n+context(analysisSession: KaFirSession)\n+internal fun buildAbbreviatedType(coneType: ConeClassLikeType): KaUsualClassType? {\n     return coneType.abbreviatedType?.let { abbreviatedConeType ->\n         // If the resulting type is an error type, the abbreviated type couldn't be resolved. As per the contract of\n         // `KaType.abbreviatedType`, we should return `null` in such cases. The user can then fall back to the expanded type.\n-        typeBuilder.buildKtType(abbreviatedConeType) as? KaUsualClassType\n+        abbreviatedConeType.asKaType() as? KaUsualClassType\n     }\n }\n \n@@ -250,7 +250,7 @@\n     coneType: C,\n     typeFactory: (C, KaFirSession) -> T?,\n ): KaTypePointer<T> {\n-    val coneTypePointer = coneType.createPointer()\n+    val coneTypePointer = coneType.createPointer(ConeTypeRecursionGuard())\n     return KaGenericTypePointer(coneTypePointer, typeFactory)\n }\n \n@@ -261,7 +261,7 @@\n     override fun restore(session: KaSession): T? {\n         requireIsInstance<KaFirSession>(session)\n \n-        val coneType = coneTypePointer.restore(analysisSession = session) ?: return null\n+        val coneType = coneTypePointer.restore(analysisSession = session, guard = ConeTypeRecursionGuard()) ?: return null\n         return typeFactory(coneType, session)\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10177#discussion_r4712426763"
+    },
+    "label": "NEGATIVE",
+    "description": "The abbreviated-type helper takes a KaFirSession context parameter and converts the type through the session-scoped API.",
+    "provenance": {
+        "workItemId": "pr-10177-ebe168b102928b16",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

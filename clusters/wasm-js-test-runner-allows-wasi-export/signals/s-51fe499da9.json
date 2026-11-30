@@ -1,0 +1,35 @@
+{
+    "id": "s-51fe499da9",
+    "idempotencyKey": "pr-9627-b8218183de9165cb|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/testing/KotlinWasmNode.kt|b1f9aa64913d05dd25055b9a34776a7b0f08a4c9|51:54",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/testing/KotlinWasmNode.kt",
+        "revision": "b1f9aa64913d05dd25055b9a34776a7b0f08a4c9",
+        "expectedRanges": [
+            {
+                "start": 51,
+                "end": 54
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9627,
+        "title": "[Wasm, WASIp2, Tests] Export the WASI unit test runner as startunittests",
+        "discussionMessages": [
+            "Wasm compiles via BTA by default, so `kotlin.compilerVersion` can select a compiler that still exports `startUnitTests`.\n\nIs there another way to align with the compiler?",
+            "I'm not sure about that. In the end, it is an unavoidable breaking change, so there will always be a way to break things by using incompatible versions of the KGP and compiler.\r\n\r\nI am not sure it's worth forcing ourselves to support that niche case; @ilgonmic do you have any thoughts on this, is there a better way to align the versions?",
+            "I'm looking at it from this perspective: generally we're trying to decouple KGP from the compiler through efforts like BTA. When logic is duplicated between KGP and the compiler it's harder for us and for users. If we can do anything to avoid adding more implicit links, we should do it.\n\nThinking about options... `startUnitTests` vs `startunittests` needs to be determined during task execution, right? Does the compiler produce any metadata that can specify the right output? Or can KGP parse the output?",
+            "I am not even sure that we need this variability in `KotlinWasmNode` while `node.js` will be supposed to work only with `wasm-js`. For `wasm-wasi` it is already deprecated and anyway will not work with component model.",
+            "> If we can do anything to avoid adding more implicit links, we should do it.\r\n\r\nI totally agree with that, though in this case it's just changing an existing link that just happened to be immutable until now (i.e., `startUnitTests` has never been changed).\r\n\r\nI think the best thing is Ilya's solution, in that we can probably get rid of the link entirely, by just acknowledging that Node will not be able to deal with Wasm/WASI from 2.5.20 anymore, which we will also reenforce by switching the deprecation level of Node for WASI to ERROR in 2.5.20.\r\n\r\nSo I'll just remove this `when` entirely. Thank you both!",
+            "Done in 7ec1fb9044081e93730120b9e70a31c3be63ad8e"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/testing/KotlinWasmNode.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/testing/KotlinWasmNode.kt\n@@ -9,16 +9,11 @@\n import org.gradle.api.provider.Provider\n import org.jetbrains.kotlin.gradle.internal.testing.TCServiceMessagesClientSettings\n import org.jetbrains.kotlin.gradle.internal.testing.TCServiceMessagesTestExecutionSpec\n-import org.jetbrains.kotlin.gradle.targets.js.KotlinWasmTargetType\n-import org.jetbrains.kotlin.gradle.targets.js.RequiredKotlinJsDependency\n-import org.jetbrains.kotlin.gradle.targets.js.WASM_JS_START_UNIT_TESTS_EXPORT\n-import org.jetbrains.kotlin.gradle.targets.js.WASM_WASI_START_UNIT_TESTS_EXPORT\n+import org.jetbrains.kotlin.gradle.targets.js.*\n import org.jetbrains.kotlin.gradle.targets.js.internal.parseNodeJsStackTraceAsJvm\n import org.jetbrains.kotlin.gradle.targets.js.ir.KotlinJsIrCompilation\n import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsPlugin.Companion.kotlinNodeJsEnvSpec\n import org.jetbrains.kotlin.gradle.targets.js.npm.npmProject\n-import org.jetbrains.kotlin.gradle.targets.js.webTargetVariant\n-import org.jetbrains.kotlin.gradle.targets.js.writeWasmUnitTestRunner\n import org.jetbrains.kotlin.gradle.utils.getFile\n import org.jetbrains.kotlin.gradle.utils.processes.ProcessLaunchOptions\n import org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmNodeJsPlugin.Companion.kotlinNodeJsEnvSpec as wasmKotlinNodeJsEnvSpec\n@@ -48,12 +43,6 @@\n             projectLayout.dir(kotlinJsTest.inputFileProperty.asFile.map { it.parentFile })\n         }\n \n-    private val startUnitTestsExport: String = when (compilation.target.wasmTargetType) {\n-        KotlinWasmTargetType.WASI -> WASM_WASI_START_UNIT_TESTS_EXPORT\n-        KotlinWasmTargetType.JS -> WASM_JS_START_UNIT_TESTS_EXPORT\n-        null -> throw IllegalStateException(\"Wasm target type is not set\")\n-    }\n-\n     override val executable: Provider<String> = nodeJsEnvSpec.executable\n \n     override fun createTestExecutionSpec(\n@@ -62,10 +51,9 @@\n         nodeJsArgs: MutableList<String>,\n         debug: Boolean,\n     ): TCServiceMessagesTestExecutionSpec {\n-        val testRunnerFile = writeWasmUnitTestRunner(\n+        val testRunnerFile = writeWasmJsUnitTestRunner(\n             workingDir = launchOpts.workingDir.getFile(),\n             compiledFile = task.inputFileProperty.get().asFile,\n-            startUnitTestsExport = startUnitTestsExport,\n         )\n \n         val clientSettings = TCServiceMessagesClientSettings(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9627#discussion_r4511901083"
+    },
+    "label": "POSITIVE",
+    "description": "The Node test runner branches on the Wasm target to pass either a WASI or a Wasm/JS compiler export name to its generated launcher.",
+    "provenance": {
+        "workItemId": "pr-9627-b8218183de9165cb",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

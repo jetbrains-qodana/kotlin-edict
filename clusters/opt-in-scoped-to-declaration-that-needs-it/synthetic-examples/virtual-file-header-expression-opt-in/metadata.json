@@ -1,0 +1,6 @@
+{
+    "id": "virtual-file-header-expression-opt-in",
+    "fileName": "CliVirtualFileFinder.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

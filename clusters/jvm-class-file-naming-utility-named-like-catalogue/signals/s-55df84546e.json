@@ -1,0 +1,31 @@
+{
+    "id": "s-55df84546e",
+    "idempotencyKey": "pr-10138-66a819aff3820e94|0|POSITIVE|core/compiler.common.jvm/src/org/jetbrains/kotlin/resolve/jvm/JvmClassFileNames.kt|d5a2e4439f65125e6725da784ffeb19ed264acc6|11:11",
+    "fileRevision": {
+        "path": "core/compiler.common.jvm/src/org/jetbrains/kotlin/resolve/jvm/JvmClassFileNames.kt",
+        "revision": "d5a2e4439f65125e6725da784ffeb19ed264acc6",
+        "expectedRanges": [
+            {
+                "start": 11,
+                "end": 11
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10138,
+        "title": "Preparations for VFS-free index implementation",
+        "discussionMessages": [
+            "`JvmClassFileNames` -> `JvmClassFileNameUtil(s)`.\n\nObject named `...Names` makes an expectation that it contains some names, like `StandardClassIds` contains a lot of different class IDs.",
+            "renamed"
+        ],
+        "diffPositiveToNegative": "--- a/core/compiler.common.jvm/src/org/jetbrains/kotlin/resolve/jvm/JvmClassFileNames.kt\n+++ b/core/compiler.common.jvm/src/org/jetbrains/kotlin/resolve/jvm/JvmClassFileNameUtils.kt\n@@ -8,7 +8,7 @@\n import org.jetbrains.kotlin.name.FqName\n import org.jetbrains.kotlin.name.Name\n \n-object JvmClassFileNames {\n+object JvmClassFileNameUtils {\n     const val CLASS_FILE_EXTENSION: String = \"class\"\n \n     /** The name of the file of the class [relativeClassName] in its package directory, without extension, e.g. `A$B` for `A.B`. */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10138#discussion_r4692515802"
+    },
+    "label": "POSITIVE",
+    "description": "JvmClassFileNames sounds like a catalogue of predefined names, but the object primarily computes file and directory names.",
+    "provenance": {
+        "workItemId": "pr-10138-66a819aff3820e94",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "id": "legacy-java-source-set-provider-configuration",
+    "fileName": "LegacyJavaSourceSetProviderConfiguration.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/jvm/KotlinJvmTarget.kt"
+}

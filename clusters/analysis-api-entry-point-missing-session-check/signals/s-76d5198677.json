@@ -1,0 +1,24 @@
+{
+    "id": "s-76d5198677",
+    "idempotencyKey": "git-history-v1|github.com/JetBrains/kotlin|analysis-api-entry-point-missing-session-check|commit-693a2eb6a58dbb9a|693a2eb6a58dbb9a0914252ff038c5eaf37f41d0|1|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/impl/base/components/KaBaseTypeCreatorProvider.kt|3a3a90676ea3a8d15c53a6619235d6e1c3cecbfe|24-24",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/impl/base/components/KaBaseTypeCreatorProvider.kt",
+        "revision": "3a3a90676ea3a8d15c53a6619235d6e1c3cecbfe",
+        "expectedRanges": [
+            {
+                "start": 24,
+                "end": 24
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "693a2eb6a58dbb9a0914252ff038c5eaf37f41d0"
+    },
+    "label": "POSITIVE",
+    "description": "The session-bound KaClassType.copy implementation enters the session context without first checking whether that session is valid and accessible.",
+    "provenance": {
+        "workItemId": "commit-693a2eb6a58dbb9a"
+    },
+    "syntheticExampleId": "class-type-copy-without-validity-assertion"
+}

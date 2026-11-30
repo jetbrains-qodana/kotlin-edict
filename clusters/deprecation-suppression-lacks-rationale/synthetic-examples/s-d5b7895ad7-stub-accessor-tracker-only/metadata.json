@@ -1,0 +1,11 @@
+{
+    "id": "s-d5b7895ad7-stub-accessor-tracker-only",
+    "fileName": "SymbolLightClassForClassLike.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 22,
+            "end": 22
+        }
+    ]
+}

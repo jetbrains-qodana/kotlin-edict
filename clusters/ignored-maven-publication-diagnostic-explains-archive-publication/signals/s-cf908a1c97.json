@@ -1,0 +1,30 @@
+{
+    "id": "s-cf908a1c97",
+    "idempotencyKey": "pr-10127-d59e55c8509fe78a|3|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt|b8732a62208581900b6cc9062277ddd97fba235f|462:462",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt",
+        "revision": "b8732a62208581900b6cc9062277ddd97fba235f",
+        "expectedRanges": [
+            {
+                "start": 462,
+                "end": 462
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10127,
+        "title": "[Gradle] Warn on ignored mavenPublication call",
+        "discussionMessages": [
+            "Target is published as part of Kotlin Archvie (.kar).\nKotlin Gradle Plugin doesn't create a  Maven publication for this target."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt\n@@ -457,9 +457,11 @@\n         operator fun invoke(targetName: String, trace: Throwable) = build(throwable = trace) {\n             title(\"Target Maven Publication Configuration Is Ignored\")\n                 .description(\n-                    \"Target '$targetName' is stored in the Kotlin archive (.kar). KGP does not create a Maven publication for this target. \" +\n-                            \"Thus, the 'mavenPublication {}' call for this target has no effect. \" +\n-                            \"Use '--stacktrace' to see the location of the call.\"\n+                    \"\"\"\n+                            |Target '$targetName' is published as part of Kotlin archive (.kar). \n+                            |Kotlin Gradle Plugin does not create a dedicated Maven publication for this target.\n+                            |The 'mavenPublication {}' call for this target has no effect. \n+                            \"\"\".trimMargin()\n                 )\n                 .solution(\"Configure the root 'kotlinMultiplatform' publication, or remove the 'mavenPublication {}' call.\")\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10127#discussion_r4706766882"
+    },
+    "label": "NEGATIVE",
+    "description": "The diagnostic spells out Kotlin Gradle Plugin and states that it does not create a dedicated Maven publication for the target.",
+    "provenance": {
+        "workItemId": "pr-10127-d59e55c8509fe78a",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

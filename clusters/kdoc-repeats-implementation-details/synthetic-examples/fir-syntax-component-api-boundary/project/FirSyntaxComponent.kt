@@ -1,7 +1,6 @@
 package org.jetbrains.kotlin.fir.syntax
 
 import org.jetbrains.kotlin.KtSourceElement
-import org.jetbrains.kotlin.config.ParserMode
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.FirSessionComponent
 import org.jetbrains.kotlin.fir.NoMutableState
@@ -42,3 +41,9 @@ abstract class FirSyntaxComponent<T> : FirSessionComponent {
 }
 
 val FirSession.syntaxComponent: FirSyntaxComponent<*> by FirSession.Companion.sessionComponentAccessor()
+
+enum class ParserMode(val treeBased: Boolean) {
+    Psi(treeBased = false),
+    LightTree(treeBased = true),
+    KmpTree(treeBased = true);
+}

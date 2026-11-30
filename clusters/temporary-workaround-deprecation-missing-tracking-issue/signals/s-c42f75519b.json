@@ -1,0 +1,32 @@
+{
+    "id": "s-c42f75519b",
+    "idempotencyKey": "pr-10050-3e574ee241618f2f|1|NEGATIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/sessions/cache/LLFirSessionCache.kt|6c94202aecde658d77b4047adec450d68ab56f5c|189:189",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/sessions/cache/LLFirSessionCache.kt",
+        "revision": "6c94202aecde658d77b4047adec450d68ab56f5c",
+        "expectedRanges": [
+            {
+                "start": 189,
+                "end": 189
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10050,
+        "title": "KT-91834 [Analysis API] `LLStandaloneFirElementByPsiElementChooser` crashes on createEmptySession()",
+        "discussionMessages": [
+            "Maybe it's time to create an issue for this architectural problem?\n\nThe problem with a lack of tests notwithstanding (which definitely exacerbated the issue), there will always be a risk of bugs, present or future, with a hacky session like this.",
+            "Created [KT-92074](https://youtrack.jetbrains.com/issue/KT-92074), there is also [KT-91917](https://youtrack.jetbrains.com/issue/KT-91917). Will add the issue link to the code",
+            "Added https://github.com/JetBrains/kotlin/pull/10050/changes/dcea0ddd1bbfd96841641f18b62484f7b91c66eb"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/sessions/cache/LLFirSessionCache.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/sessions/cache/LLFirSessionCache.kt\n@@ -186,7 +186,7 @@\n \n @KaImplementationDetail\n @Deprecated(\n-    \"This is a dirty hack used only for one usage (building fir for psi from stubs) and it should be removed after fix of that usage\",\n+    \"This is a dirty hack used only for one usage (building fir for psi from stubs) and it should be removed after fix of that usage, see KT-92074\",\n     level = DeprecationLevel.ERROR\n )\n @OptIn(PrivateSessionConstructor::class, SessionConfiguration::class)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10050#discussion_r4698440449"
+    },
+    "label": "NEGATIVE",
+    "description": "The deprecation message names the issue tracking removal of the temporary empty-session workaround.",
+    "provenance": {
+        "workItemId": "pr-10050-3e574ee241618f2f",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

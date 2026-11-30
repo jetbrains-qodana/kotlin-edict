@@ -1,0 +1,30 @@
+{
+    "id": "s-3043c364ed",
+    "idempotencyKey": "pr-10172-8be0d45e6ea5d23c|1|NEGATIVE|compiler/fir/raw-fir/mp-parsing2fir/src/org/jetbrains/kotlin/diagnostics/KmpPositioningStrategies.kt|6b9fe1d24a8e1e48bd858f88a52d9274dc64b7f8|16:16",
+    "fileRevision": {
+        "path": "compiler/fir/raw-fir/mp-parsing2fir/src/org/jetbrains/kotlin/diagnostics/KmpPositioningStrategies.kt",
+        "revision": "6b9fe1d24a8e1e48bd858f88a52d9274dc64b7f8",
+        "expectedRanges": [
+            {
+                "start": 16,
+                "end": 16
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10172,
+        "title": "[FIR] Parse tree agnostic positioning strategies (implementation)",
+        "discussionMessages": [
+            "It can be removed (the strategies can be orginized in a better way since git hisotry doesn't matter here)."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/raw-fir/mp-parsing2fir/src/org/jetbrains/kotlin/fir/syntax/KmpPositioningStrategies.kt\n+++ b/compiler/fir/raw-fir/mp-parsing2fir/src/org/jetbrains/kotlin/diagnostics/KmpPositioningStrategies.kt\n@@ -3,10 +3,7 @@\n  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n  */\n \n-package org.jetbrains.kotlin.fir.syntax\n-\n-import org.jetbrains.kotlin.diagnostics.PositioningStrategyKinds\n-import org.jetbrains.kotlin.diagnostics.PositioningStrategyRegistry\n+package org.jetbrains.kotlin.diagnostics\n \n /**\n  * Stubs of the KMP parse tree implementations of all [PositioningStrategyKinds],\n@@ -14,40 +11,27 @@\n  *\n  * TODO: implement the strategies based on LightTreePositioningStrategies, KT-91322\n  */\n-@Suppress(\"UNUSED\") // Most strategies are only accessed via `kindToStrategy`, where they are registered by `registerAs`\n object KmpPositioningStrategies : PositioningStrategyRegistry<KmpPositioningStrategy>() {\n-    val DEFAULT: KmpPositioningStrategy = KmpPositioningStrategy()\n-        .registerAs(PositioningStrategyKinds.DEFAULT)\n+    init {\n+        KmpPositioningStrategy().registerAs(PositioningStrategyKinds.DEFAULT)\n \n-    val SYNTAX_ERROR: KmpPositioningStrategy = KmpPositioningStrategy()\n-        .registerAs(PositioningStrategyKinds.SYNTAX_ERROR)\n+        KmpPositioningStrategy().registerAs(PositioningStrategyKinds.SYNTAX_ERROR)\n \n-    val SUPERTYPES_LIST: KmpPositioningStrategy = KmpPositioningStrategy()\n-        .registerAs(PositioningStrategyKinds.SUPERTYPES_LIST)\n+        KmpPositioningStrategy().registerAs(PositioningStrategyKinds.SUPERTYPES_LIST)\n \n-    val VAL_OR_VAR_NODE: KmpPositioningStrategy = KmpPositioningStrategy()\n-        .registerAs(PositioningStrategyKinds.VAL_OR_VAR_NODE)\n+        KmpPositioningStrategy().registerAs(PositioningStrategyKinds.VAL_OR_VAR_NODE)\n \n-    val COMPANION_OBJECT: KmpPositioningStrategy = KmpPositioningStrategy()\n-        .registerAs(PositioningStrategyKinds.COMPANION_OBJECT)\n+        KmpPositioningStrategy().registerAs(PositioningStrategyKinds.COMPANION_OBJECT)\n \n-    val SECONDARY_CONSTRUCTOR_DELEGATION_CALL: KmpPositioningStrategy = KmpPositioningStrategy()\n-        .registerAs(PositioningStrategyKinds.SECONDARY_CONSTRUCTOR_DELEGATION_CALL)\n+        KmpPositioningStrategy().registerAs(PositioningStrategyKinds.SECONDARY_CONSTRUCTOR_DELEGATION_CALL)\n \n-    val DECLARATION_RETURN_TYPE: KmpPositioningStrategy = KmpPositioningStrategy()\n-        .registerAs(PositioningStrategyKinds.DECLARATION_RETURN_TYPE)\n+        KmpPositioningStrategy().registerAs(PositioningStrategyKinds.DECLARATION_RETURN_TYPE)\n \n-    val DECLARATION_START_TO_NAME: KmpPositioningStrategy = KmpPositioningStrategy()\n-        .registerAs(PositioningStrategyKinds.DECLARATION_START_TO_NAME)\n+        KmpPositioningStrategy().registerAs(PositioningStrategyKinds.DECLARATION_START_TO_NAME)\n \n-    val DECLARATION_NAME: KmpPositioningStrategy = KmpPositioningStrategy()\n-        .registerAs(PositioningStrategyKinds.DECLARATION_NAME)\n+        KmpPositioningStrategy().registerAs(PositioningStrategyKinds.DECLARATION_NAME)\n \n-    val DECLARATION_NAME_ONLY: KmpPositioningStrategy = KmpPositioningStrategy()\n-        .registerAs(PositioningStrategyKinds.DECLARATION_NAME_ONLY)\n+        KmpPositioningStrategy().registerAs(PositioningStrategyKinds.DECLARATION_NAME_ONLY)\n \n-    val ACTUAL_DECLARATION_NAME: KmpPositioningStrategy = KmpPositioningStrategy()\n-        .registerAs(PositioningStrategyKinds.ACTUAL_DECLARATION_NAME)\n+        KmpPositioningStrategy().registerAs(PositioningStrategyKinds.ACTUAL_DECLARATION_NAME)\n \n-    val CONTEXT_KEYWORD: KmpPositioningStrategy = KmpPositioningStrategy()\n-        .registerAs(PositioningStrategyKinds.CONTEXT_KEYWORD)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10172#discussion_r4706893739"
+    },
+    "label": "NEGATIVE",
+    "description": "The registry registers strategies directly in its initializer, avoiding unused properties and an object-wide suppression.",
+    "provenance": {
+        "workItemId": "pr-10172-8be0d45e6ea5d23c",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

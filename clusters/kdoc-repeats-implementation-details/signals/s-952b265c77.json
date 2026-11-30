@@ -1,0 +1,24 @@
+{
+    "id": "s-952b265c77",
+    "idempotencyKey": "github.com/JetBrains/kotlin|kdoc-repeats-implementation-details|commit-fc56978446e5bc36|fc56978446e5bc3681a0a87918a2e48761ed4a0f|2|POSITIVE|compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtPsiFactory.kt|7e64337b852fbcdc0c193a2a2f3a990e3902733e|517-517",
+    "fileRevision": {
+        "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtPsiFactory.kt",
+        "revision": "7e64337b852fbcdc0c193a2a2f3a990e3902733e",
+        "expectedRanges": [
+            {
+                "start": 517,
+                "end": 517
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "fc56978446e5bc3681a0a87918a2e48761ed4a0f"
+    },
+    "label": "POSITIVE",
+    "description": "The simple-name entry KDoc merely calls prefixLength the interpolation prefix length, restating the parameter name.",
+    "provenance": {
+        "workItemId": "commit-fc56978446e5bc36"
+    },
+    "syntheticExampleId": "multi-dollar-simple-name-prefix-param"
+}

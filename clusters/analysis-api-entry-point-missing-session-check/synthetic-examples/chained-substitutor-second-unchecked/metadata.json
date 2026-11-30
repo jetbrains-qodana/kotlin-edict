@@ -1,0 +1,11 @@
+{
+    "id": "chained-substitutor-second-unchecked",
+    "fileName": "KaFirSubstitutor.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 19,
+            "end": 20
+        }
+    ]
+}

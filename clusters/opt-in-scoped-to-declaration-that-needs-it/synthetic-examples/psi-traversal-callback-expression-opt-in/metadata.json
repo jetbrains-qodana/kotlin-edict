@@ -1,0 +1,6 @@
+{
+    "id": "psi-traversal-callback-expression-opt-in",
+    "fileName": "PsiTraversalCallbackExpressionOptIn.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-945adfcb7d",
+    "idempotencyKey": "pr-10177-0e20194f08069c92|6|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/types/KaFirSubstitutor.kt|cd35e7d4e73c169ef10772d2934384c8e27d3e97|64:65",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/types/KaFirSubstitutor.kt",
+        "revision": "cd35e7d4e73c169ef10772d2934384c8e27d3e97",
+        "expectedRanges": [
+            {
+                "start": 64,
+                "end": 65
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10177,
+        "title": "KT-92016: [Analysis API] Keep the session instead of KaSymbolByFirBuilder",
+        "discussionMessages": [
+            "Any reason why some endpoints still don't have any assertion?\n\nSome examples:\n- `KaFirKDocProvider.findKDoc`\n- `KaFirTypeInformationProvider.builtinFunctionTypeFamilies`\n- `KaFirJavaInteroperabilityComponent.mapToJvmTypeDescriptor`\n- `KaFirChainedSubstitutor.first/second`",
+            "The earlier pass only caught implementations that reopened the session; ones that never needed it slipped through. I went through all session-bound owners, and six were left. They assert now: https://github.com/JetBrains/kotlin/pull/10177/commits/22ea3ce2e216420b45d6f5464e96c86de0d5bc20. `findKDoc(KtDeclaration)` checks only the session, since the declaration may come from library sources outside the analysis scope."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/types/KaFirSubstitutor.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/types/KaFirSubstitutor.kt\n@@ -11,6 +11,7 @@\n import org.jetbrains.kotlin.analysis.api.fir.KaMapBackedSubstitutor\n import org.jetbrains.kotlin.analysis.api.fir.components.firSymbolBuilder\n import org.jetbrains.kotlin.analysis.api.fir.entryPointImplementation\n+import org.jetbrains.kotlin.analysis.api.fir.utils.toKaSubstitutor\n import org.jetbrains.kotlin.analysis.api.lifetime.KaLifetimeToken\n import org.jetbrains.kotlin.analysis.api.lifetime.withValidityAssertion\n import org.jetbrains.kotlin.analysis.api.symbols.KaTypeParameterSymbol\n@@ -60,13 +61,9 @@\n     substitutor: ChainedSubstitutor,\n     analysisSession: KaFirSession,\n ) : AbstractKaFirSubstitutor<ChainedSubstitutor>(substitutor, analysisSession), KaChainedSubstitutor {\n-    override val first\n-        get(): KaSubstitutor {\n-            return analysisSession.firSymbolBuilder.typeBuilder.buildSubstitutor(substitutor.first)\n-        }\n+    override val first: KaSubstitutor\n+        get() = entryPointImplementation { substitutor.first.toKaSubstitutor() }\n \n-    override val second\n-        get(): KaSubstitutor {\n-            return analysisSession.firSymbolBuilder.typeBuilder.buildSubstitutor(substitutor.second)\n-        }\n+    override val second: KaSubstitutor\n+        get() = entryPointImplementation { substitutor.second.toKaSubstitutor() }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10177#discussion_r4712519175"
+    },
+    "label": "POSITIVE",
+    "description": "The first getter of the session-bound chained substitutor converts its component without validating the analysis session.",
+    "provenance": {
+        "workItemId": "pr-10177-0e20194f08069c92",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    },
+    "syntheticExampleId": "chained-substitutor-second-unchecked"
+}

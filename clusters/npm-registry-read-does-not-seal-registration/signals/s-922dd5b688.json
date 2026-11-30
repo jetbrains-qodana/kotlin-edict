@@ -1,0 +1,31 @@
+{
+    "id": "s-922dd5b688",
+    "idempotencyKey": "pr-9899-53940251bfaf25b8|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedNpmProjectsRegistry.kt|8a336ecfe1a2a192314cb4608293e4358cbebf73|64:65",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedNpmProjectsRegistry.kt",
+        "revision": "8a336ecfe1a2a192314cb4608293e4358cbebf73",
+        "expectedRanges": [
+            {
+                "start": 64,
+                "end": 65
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9899,
+        "title": "KT-91654: Collect shared npm projects with BuildService registry for JS and WasmJS targets",
+        "discussionMessages": [
+            "can we add some runtime checks to enforce this?",
+            "I guess we can use \n* https://docs.gradle.org/current/javadoc/org/gradle/tooling/events/FinishEvent.html\n* https://docs.gradle.org/current/userguide/build_services.html#operation_listener"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedNpmProjectsRegistry.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedNpmProjectsRegistry.kt\n@@ -52,7 +70,0 @@\n-     */\n-    @Synchronized\n-    fun register(projectPath: String, platform: KotlinWebPlatformType) {\n-        registeredProjects.maybeCreate(projectPath).targets.add(platform)\n-    }\n-\n-    /**\n@@ -62,4 +72,5 @@\n+     * @return `false` if the registered projects were already read, so this project is not collected.\n      */\n-    fun projectPaths(platform: KotlinWebPlatformType): Provider<Set<String>> {\n-        return providers.provider {\n-            registeredProjects.filter { platform in it.targets }.map { it.projectPath }.toSet()\n+    fun register(projectPath: String, platform: KotlinWebPlatformType): Boolean {\n+        val updated = state.updateAndGet { current ->\n+            requireNotNull(current) { \"KotlinSharedNpmProjectsRegistry state is null.\" }\n@@ -66,6 +80,10 @@\n+                    current.copy(\n+                        projects = current.projects.plus(projectPath to platforms.plus(platform))\n+                    )\n+                }\n+                is State.Sealed -> {\n+                    current\n+                }\n+            }\n         }\n-    }\n \n-    private val sharedNpmProjects: DomainObjectSet<String> = objects.domainObjectSet(String::class.java)\n-\n-    /**\n@@ -85,0 +100,11 @@\n+    ): Set<String> {\n+        val updated = state.updateAndGet { current ->\n+            requireNotNull(current) { \"KotlinSharedNpmProjectsRegistry state is null.\" }\n+            when (current) {\n+                is State.Collecting -> {\n+                    val snapshot = current.projects.mapValues { (_, platforms) -> platforms.toSet() }\n+                    State.Sealed(snapshot)\n+                }\n+                is State.Sealed -> current\n+            }\n+        }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9899#discussion_r4614785495"
+    },
+    "label": "POSITIVE",
+    "description": "Resolving paths reads the currently registered projects without sealing the registry, so later registrations are still accepted despite the required configuration order.",
+    "provenance": {
+        "workItemId": "pr-9899-53940251bfaf25b8",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

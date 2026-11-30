@@ -1,0 +1,11 @@
+{
+    "id": "multi-dollar-block-entry-redundant-prefix-kdoc",
+    "fileName": "KtPsiFactory.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 22,
+            "end": 22
+        }
+    ]
+}

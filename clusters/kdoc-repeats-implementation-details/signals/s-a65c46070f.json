@@ -1,0 +1,24 @@
+{
+    "id": "s-a65c46070f",
+    "idempotencyKey": "github.com/JetBrains/kotlin|kdoc-repeats-implementation-details|commit-fc56978446e5bc36|fc56978446e5bc3681a0a87918a2e48761ed4a0f|1|NEGATIVE|compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtPsiFactory.kt|fc56978446e5bc3681a0a87918a2e48761ed4a0f|622-622",
+    "fileRevision": {
+        "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtPsiFactory.kt",
+        "revision": "fc56978446e5bc3681a0a87918a2e48761ed4a0f",
+        "expectedRanges": [
+            {
+                "start": 622,
+                "end": 622
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "fc56978446e5bc3681a0a87918a2e48761ed4a0f"
+    },
+    "label": "NEGATIVE",
+    "description": "The block-entry KDoc specifies that prefixLength counts dollar signs and illustrates the resulting syntax.",
+    "provenance": {
+        "workItemId": "commit-fc56978446e5bc36"
+    },
+    "syntheticExampleId": "multi-dollar-simple-name-entry-kdoc"
+}

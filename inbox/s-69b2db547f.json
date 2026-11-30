@@ -1,0 +1,32 @@
+{
+    "id": "s-69b2db547f",
+    "idempotencyKey": "pr-10147-9f2a469c43c15386|0|POSITIVE|libraries/tools/kotlin-maven-plugin/ReadMe.md|9ddc4b36982852b13866dd1c535e5269f10a854c|12:12",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-maven-plugin/ReadMe.md",
+        "revision": "9ddc4b36982852b13866dd1c535e5269f10a854c",
+        "expectedRanges": [
+            {
+                "start": 12,
+                "end": 12
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10147,
+        "title": "Move Maven-specific instructions to kotlin-maven-plugin/ReadMe.md",
+        "discussionMessages": [
+            "/final",
+            "`gradlew.bat`?",
+            "Good catch! 52b898156272f776802a638b22bb389bffecfe42"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-maven-plugin/ReadMe.md\n+++ b/libraries/tools/kotlin-maven-plugin/ReadMe.md\n@@ -9,7 +9,7 @@\n \n     ./gradlew install publish\n \n-> Note: on Windows type `gradlew` without the leading `./`\n+> Note: on Windows type `gradlew.bat` without the leading `./`\n \n This command assembles and puts the artifacts to the local maven repository to be used by the subsequent maven build. \n And it publishes artifacts to local dir `<repo-root>/build/repo` repository, that is necessary for running Maven Integration Tests.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10147#discussion_r4698282578"
+    },
+    "label": "POSITIVE",
+    "description": "The Windows build instructions name the Gradle wrapper without its Windows batch-file extension.",
+    "provenance": {
+        "workItemId": "pr-10147-9f2a469c43c15386",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

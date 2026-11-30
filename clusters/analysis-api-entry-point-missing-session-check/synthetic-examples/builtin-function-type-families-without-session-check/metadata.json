@@ -1,0 +1,11 @@
+{
+    "id": "builtin-function-type-families-without-session-check",
+    "fileName": "KaFirTypeInformationProvider.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 13,
+            "end": 13
+        }
+    ]
+}

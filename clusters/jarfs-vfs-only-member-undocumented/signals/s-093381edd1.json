@@ -1,0 +1,32 @@
+{
+    "id": "s-093381edd1",
+    "idempotencyKey": "pr-10138-0912002d90bec754|1|POSITIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/jarfs/JarArchive.kt|388ef6442b8b2a3645fab24d65d539ab937d9616|19:19",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/jarfs/JarArchive.kt",
+        "revision": "388ef6442b8b2a3645fab24d65d539ab937d9616",
+        "expectedRanges": [
+            {
+                "start": 19,
+                "end": 19
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10138,
+        "title": "Preparations for VFS-free index implementation",
+        "discussionMessages": [
+            "/final",
+            "Maybe it's worth marking somehow the member which are only used for VS implementation (like both this one and `archive.path` being public)",
+            "Marked with a KDoc. I think that making another opt-in would be too much here."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/jarfs/JarArchive.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/jarfs/JarArchive.kt\n@@ -15,8 +15,11 @@\n  * The archive [path] with its parsed central directory and manifest.\n  */\n class JarArchive(\n-    /** The path of the archive in the default file system, as only its files can be mapped. */\n-    val path: Path,\n+    /**\n+     * The path of the archive in the default file system, as only its files can be mapped.\n+     * Read outside this class only by the VFS-based implementation [FastJarVirtualFile].\n+     */\n+    internal val path: Path,\n     unmapBuffer: MappedByteBuffer.() -> Unit,\n     onInvalidArchive: (Path, Exception) -> Unit,\n     private val readContents: (Path, ZipEntryDescription) -> ByteArray,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10138#discussion_r4697614508"
+    },
+    "label": "POSITIVE",
+    "description": "JarArchive exposes its path publicly without indicating that external reads are specific to the VFS implementation.",
+    "provenance": {
+        "workItemId": "pr-10138-0912002d90bec754",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

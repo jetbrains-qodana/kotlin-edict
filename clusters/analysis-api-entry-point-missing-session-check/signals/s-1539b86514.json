@@ -1,0 +1,24 @@
+{
+    "id": "s-1539b86514",
+    "idempotencyKey": "git-history-v1|github.com/JetBrains/kotlin|analysis-api-entry-point-missing-session-check|commit-693a2eb6a58dbb9a|693a2eb6a58dbb9a0914252ff038c5eaf37f41d0|1|NEGATIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/impl/base/components/KaBaseTypeCreatorProvider.kt|693a2eb6a58dbb9a0914252ff038c5eaf37f41d0|24-24",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/impl/base/components/KaBaseTypeCreatorProvider.kt",
+        "revision": "693a2eb6a58dbb9a0914252ff038c5eaf37f41d0",
+        "expectedRanges": [
+            {
+                "start": 24,
+                "end": 24
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "693a2eb6a58dbb9a0914252ff038c5eaf37f41d0"
+    },
+    "label": "NEGATIVE",
+    "description": "The session-bound KaClassType.copy implementation checks session validity and accessibility before using the source type.",
+    "provenance": {
+        "workItemId": "commit-693a2eb6a58dbb9a"
+    },
+    "syntheticExampleId": "class-type-copy-with-session-check"
+}

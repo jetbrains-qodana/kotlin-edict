@@ -1,0 +1,32 @@
+{
+    "id": "s-0769b2ad7d",
+    "idempotencyKey": "pr-10177-0e20194f08069c92|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirKDocProvider.kt|cd35e7d4e73c169ef10772d2934384c8e27d3e97|32:33",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirKDocProvider.kt",
+        "revision": "cd35e7d4e73c169ef10772d2934384c8e27d3e97",
+        "expectedRanges": [
+            {
+                "start": 32,
+                "end": 33
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10177,
+        "title": "KT-92016: [Analysis API] Keep the session instead of KaSymbolByFirBuilder",
+        "discussionMessages": [
+            "Any reason why some endpoints still don't have any assertion?\n\nSome examples:\n- `KaFirKDocProvider.findKDoc`\n- `KaFirTypeInformationProvider.builtinFunctionTypeFamilies`\n- `KaFirJavaInteroperabilityComponent.mapToJvmTypeDescriptor`\n- `KaFirChainedSubstitutor.first/second`",
+            "The earlier pass only caught implementations that reopened the session; ones that never needed it slipped through. I went through all session-bound owners, and six were left. They assert now: https://github.com/JetBrains/kotlin/pull/10177/commits/22ea3ce2e216420b45d6f5464e96c86de0d5bc20. `findKDoc(KtDeclaration)` checks only the session, since the declaration may come from library sources outside the analysis scope."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirKDocProvider.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirKDocProvider.kt\n@@ -29,8 +29,9 @@\n internal class KaFirKDocProvider(\n     override val analysisSessionProvider: () -> KaFirSession,\n ) : KaFirSessionComponent(), KaInternalsKDocProvider {\n-    override fun findKDoc(declaration: KtDeclaration): KDocCommentDescriptor? =\n+    override fun findKDoc(declaration: KtDeclaration): KDocCommentDescriptor? = entryPointImplementation {\n         declaration.lookupOwnedKDoc() ?: declaration.lookupKDocInParent()\n+    }\n \n     override fun findKDoc(symbol: KaDeclarationSymbol): KDocCommentDescriptor? = entryPointImplementation {\n         val ktElement = symbol.psi?.navigationElement as? KtDeclaration\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10177#discussion_r4712519175"
+    },
+    "label": "POSITIVE",
+    "description": "The declaration overload of findKDoc performs the lookup without checking that its analysis session is valid and accessible.",
+    "provenance": {
+        "workItemId": "pr-10177-0e20194f08069c92",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    },
+    "syntheticExampleId": "find-kdoc-declaration-without-session-check"
+}

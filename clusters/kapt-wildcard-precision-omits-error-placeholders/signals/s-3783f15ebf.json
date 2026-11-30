@@ -1,0 +1,30 @@
+{
+    "id": "s-3783f15ebf",
+    "idempotencyKey": "pr-9790-8adfbda67c227ea9|0|POSITIVE|core/compiler.common/src/org/jetbrains/kotlin/types/TypeSystemCommonBackendContext.kt|832884d9a5082048629149c4c814890bb0bfca0d|88:88",
+    "fileRevision": {
+        "path": "core/compiler.common/src/org/jetbrains/kotlin/types/TypeSystemCommonBackendContext.kt",
+        "revision": "832884d9a5082048629149c4c814890bb0bfca0d",
+        "expectedRanges": [
+            {
+                "start": 88,
+                "end": 88
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9790,
+        "title": "[Kapt] Emit type annotations in generated stubs",
+        "discussionMessages": [
+            "Same as the previous comment - `List<error.NonExistentClass>` becomes `List<? extends error.NonExistentClass>`."
+        ],
+        "diffPositiveToNegative": "--- a/core/compiler.common/src/org/jetbrains/kotlin/types/TypeSystemCommonBackendContext.kt\n+++ b/core/compiler.common/src/org/jetbrains/kotlin/types/TypeSystemCommonBackendContext.kt\n@@ -80,12 +80,16 @@\n     fun KotlinTypeMarker.getNameForErrorType(): String?\n }\n \n+// Error types are explicitly considered \"most precise\" here to make FIR and IR type system agree\n+// about them - in IR error-class stubs are final.\n+// The only current practical use of it is Kapt handling of the missing (AP-generated) classes,\n+// that shall be treated as final for compatibility with APs like Dagger\n+\n fun TypeSystemCommonBackendContext.isMostPreciseContravariantArgument(type: KotlinTypeMarker): Boolean =\n-    type.typeConstructor().isAnyConstructor()\n+    type.isError() || type.typeConstructor().isAnyConstructor()\n \n fun TypeSystemCommonBackendContext.isMostPreciseCovariantArgument(type: KotlinTypeMarker): Boolean =\n-    // An error placeholder's finality does not establish whether the unresolved type can have subtypes.\n-    !type.isError() && !canHaveSubtypesIgnoringNullability(type)\n+    type.isError() || !canHaveSubtypesIgnoringNullability(type)\n \n private fun TypeSystemCommonBackendContext.canHaveSubtypesIgnoringNullability(kotlinType: KotlinTypeMarker): Boolean {\n     val constructor = kotlinType.typeConstructor()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9790#discussion_r4589499907"
+    },
+    "label": "POSITIVE",
+    "description": "The covariant precision check rejects unresolved class placeholders, introducing extends wildcards in Kapt stub type arguments where annotation processors previously saw the bare type.",
+    "provenance": {
+        "workItemId": "pr-9790-8adfbda67c227ea9",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

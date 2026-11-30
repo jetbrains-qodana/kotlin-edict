@@ -1,0 +1,6 @@
+{
+    "id": "jvm-type-descriptor-checked",
+    "fileName": "KaFirJavaInteroperabilityComponent.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

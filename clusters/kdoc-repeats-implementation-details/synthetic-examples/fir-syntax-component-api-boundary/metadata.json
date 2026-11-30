@@ -4,8 +4,8 @@
     "label": "POSITIVE",
     "expectedRanges": [
         {
-            "start": 18,
-            "end": 19
+            "start": 17,
+            "end": 18
         }
     ],
     "contextPath": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/FirSessionComponent.kt"

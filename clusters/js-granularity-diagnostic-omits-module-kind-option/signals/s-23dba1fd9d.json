@@ -1,0 +1,30 @@
+{
+    "id": "s-23dba1fd9d",
+    "idempotencyKey": "pr-9845-ad93cda970e0b004|1|NEGATIVE|compiler/cli/cli-js/src/org/jetbrains/kotlin/cli/js/Helpers.kt|9150765a964d8ef4ea90e75b6bf723f4c835b6b2|119:119",
+    "fileRevision": {
+        "path": "compiler/cli/cli-js/src/org/jetbrains/kotlin/cli/js/Helpers.kt",
+        "revision": "9150765a964d8ef4ea90e75b6bf723f4c835b6b2",
+        "expectedRanges": [
+            {
+                "start": 119,
+                "end": 119
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9845,
+        "title": "[JS] Add -Xir-per-class compiler argument",
+        "discussionMessages": [
+            "```suggestion\n                \"Per-class compilation can only be used with `-module-kind es` (ECMAScript Modules).\"\n```"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-js/src/org/jetbrains/kotlin/cli/js/Helpers.kt\n+++ b/compiler/cli/cli-js/src/org/jetbrains/kotlin/cli/js/Helpers.kt\n@@ -7,6 +7,7 @@\n \n import com.intellij.util.ExceptionUtil\n import org.jetbrains.kotlin.cli.CliDiagnostics\n+import org.jetbrains.kotlin.cli.CliDiagnostics.WEB_ARGUMENT_ERROR\n import org.jetbrains.kotlin.cli.common.arguments.CommonJsAndWasmCompilerArguments\n import org.jetbrains.kotlin.cli.common.arguments.K2JSCompilerArguments\n import org.jetbrains.kotlin.cli.common.arguments.K2JsArgumentConstants\n@@ -101,10 +102,29 @@\n     get() = if (wasmCompilation) KlibPlatformChecker.Wasm(wasmTarget.alias) else KlibPlatformChecker.JS\n \n internal fun initializeFinalArtifactConfiguration(configuration: CompilerConfiguration, arguments: CommonJsAndWasmCompilerArguments) {\n+    val isPerFile = arguments is K2JSCompilerArguments && arguments.irPerFile\n+    val isPerClass = arguments is K2JSCompilerArguments && arguments.irPerClass\n+\n+    if (isPerFile && configuration.moduleKind != ModuleKind.ES) {\n+        configuration.report(\n+            WEB_ARGUMENT_ERROR,\n+            \"Per-file compilation can only be used with `-module-kind es` (ECMAScript Modules).\"\n+        )\n+        return\n+    }\n+\n+    if (isPerClass && configuration.moduleKind != ModuleKind.ES) {\n+        configuration.report(\n+            WEB_ARGUMENT_ERROR,\n+            \"Per-class compilation can only be used with `-module-kind es` (ECMAScript Modules).\"\n+        )\n+        return\n+    }\n+\n     val artifactConfiguration = WebArtifactConfiguration.fromFlags(\n         configuration,\n-        isPerFile = arguments is K2JSCompilerArguments && arguments.irPerFile,\n-        isPerClass = arguments is K2JSCompilerArguments && arguments.irPerClass,\n+        isPerFile = isPerFile,\n+        isPerClass = isPerClass,\n         isPerModule = arguments is K2JSCompilerArguments && arguments.irPerModule,\n         generateDts = arguments.generateDts,\n     ) ?: return\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9845#discussion_r4693136698"
+    },
+    "label": "NEGATIVE",
+    "description": "The per-class compilation diagnostic gives the exact command-line option and value required for ECMAScript modules.",
+    "provenance": {
+        "workItemId": "pr-9845-ad93cda970e0b004",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

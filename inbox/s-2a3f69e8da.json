@@ -1,0 +1,31 @@
+{
+    "id": "s-2a3f69e8da",
+    "idempotencyKey": "pr-9790-b846676dd5bcf073|0|POSITIVE|plugins/kapt/kapt-compiler/testData/converter/jvmRecordErrorTypes.txt|832884d9a5082048629149c4c814890bb0bfca0d|307:307",
+    "fileRevision": {
+        "path": "plugins/kapt/kapt-compiler/testData/converter/jvmRecordErrorTypes.txt",
+        "revision": "832884d9a5082048629149c4c814890bb0bfca0d",
+        "expectedRanges": [
+            {
+                "start": 307,
+                "end": 307
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9790,
+        "title": "[Kapt] Emit type annotations in generated stubs",
+        "discussionMessages": [
+            "Shouldn't we return an array here?",
+            "Funny thing: varargs are prohibited in data (and record) classes! The test initially passed just because the FE errors are ignored in Kapt. I see no reason in keeping such tests (and support) in Kapt and will drop them. Please let me know in case of any objections"
+        ],
+        "diffPositiveToNegative": "--- a/plugins/kapt/kapt-compiler/testData/converter/jvmRecordErrorTypes.txt\n+++ b/plugins/kapt/kapt-compiler/testData/converter/jvmRecordErrorTypes.txt\n@@ -284,46 +86,4 @@\n- *   // signature: equals(Ljava/lang/Object;)Z\n- *   // must-use return value\n- *   public open (* synthesized *) operator fun equals(other: kotlin/Any?): kotlin/Boolean\n- *\n- *   // signature: hashCode()I\n- *   // must-use return value\n- *   public open (* synthesized *) fun hashCode(): kotlin/Int\n- *\n- *   // signature: toString()Ljava/lang/String;\n- *   // must-use return value\n- *   public open (* synthesized *) fun toString(): kotlin/String\n- *\n- *   // field: xs:[Lerror/NonExistentClass;\n- *   // getter: xs()[Lerror/NonExistentClass;\n- *   public final val xs: kotlin/Array<out error/NonExistentClass>\n- *     public final get\n- *\n- *   // module name: main\n- * }\n- */\n-@kotlin.Metadata()\n-@kotlin.jvm.JvmRecord()\n-public final record VarargRecord(@org.jetbrains.annotations.NotNull()\n-Unresolved... xs) {\n-\n-    public VarargRecord(@org.jetbrains.annotations.NotNull()\n-    Unresolved... xs) {\n-        this.xs = xs;\n-    }\n-\n-    @org.jetbrains.annotations.NotNull()\n-    public final Unresolved xs() {\n-        return null;\n-    }\n-\n-    @org.jetbrains.annotations.NotNull()\n-    public final Unresolved component1() {\n-        return null;\n-    }\n-\n-    @org.jetbrains.annotations.NotNull()\n-    public final test.VarargRecord copy(@org.jetbrains.annotations.NotNull()\n-    Unresolved... xs) {\n+    java.util.List<Unresolved2> y) {\n         return null;\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9790#discussion_r4589158321"
+    },
+    "label": "POSITIVE",
+    "description": "The Kapt golden output expects a vararg Kotlin record component from an invalid data-class constructor that only reaches stub generation because frontend errors are ignored.",
+    "provenance": {
+        "workItemId": "pr-9790-b846676dd5bcf073",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

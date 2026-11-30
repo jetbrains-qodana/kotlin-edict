@@ -1,0 +1,32 @@
+{
+    "id": "s-3bdfab63de",
+    "idempotencyKey": "pr-10177-0e20194f08069c92|11|NEGATIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirTypeCreator.kt|1f84f48e268935b996482ac184b4db979561a81d|34:34",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirTypeCreator.kt",
+        "revision": "1f84f48e268935b996482ac184b4db979561a81d",
+        "expectedRanges": [
+            {
+                "start": 34,
+                "end": 34
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10177,
+        "title": "KT-92016: [Analysis API] Keep the session instead of KaSymbolByFirBuilder",
+        "discussionMessages": [
+            "Any reason why some endpoints still don't have any assertion?\n\nSome examples:\n- `KaFirKDocProvider.findKDoc`\n- `KaFirTypeInformationProvider.builtinFunctionTypeFamilies`\n- `KaFirJavaInteroperabilityComponent.mapToJvmTypeDescriptor`\n- `KaFirChainedSubstitutor.first/second`",
+            "The earlier pass only caught implementations that reopened the session; ones that never needed it slipped through. I went through all session-bound owners, and six were left. They assert now: https://github.com/JetBrains/kotlin/pull/10177/commits/22ea3ce2e216420b45d6f5464e96c86de0d5bc20. `findKDoc(KtDeclaration)` checks only the session, since the declaration may come from library sources outside the analysis scope."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirTypeCreator.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirTypeCreator.kt\n@@ -31,7 +31,7 @@\n internal class KaFirTypeCreator(\n     override val analysisSessionProvider: () -> KaFirSession,\n ) : KaFirSessionComponent(), KaInternalsTypeCreator {\n-    override fun buildStarTypeProjection(): KaStarTypeProjection = KaFirStarTypeProjection(token)\n+    override fun buildStarTypeProjection(): KaStarTypeProjection = entryPointImplementation { KaFirStarTypeProjection(token) }\n \n     override fun buildArrayType(elementType: KaType, init: KaArrayTypeBuilder.() -> Unit): KaType = entryPointImplementation {\n         val builder = KaFirArrayTypeBuilder.ByElementType(elementType, token).apply(init)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10177#discussion_r4712519175"
+    },
+    "label": "NEGATIVE",
+    "description": "The buildStarTypeProjection endpoint validates the analysis session before constructing the projection.",
+    "provenance": {
+        "workItemId": "pr-10177-0e20194f08069c92",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    },
+    "syntheticExampleId": "star-type-projection-checked"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "following-call-comment-explains-next-statement",
+    "fileName": "FollowingCallCommentExplainsNextStatement.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

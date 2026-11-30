@@ -1,0 +1,31 @@
+{
+    "id": "s-3feb5cc05b",
+    "idempotencyKey": "pr-9627-dc19f06a2427d0fd|2|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/utils.kt|a858c3a6623cd798bc25c4547cd22651486173b9|39:39",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/utils.kt",
+        "revision": "a858c3a6623cd798bc25c4547cd22651486173b9",
+        "expectedRanges": [
+            {
+                "start": 39,
+                "end": 39
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9627,
+        "title": "[Wasm, WASIp2, Tests] Export the WASI unit test runner as startunittests",
+        "discussionMessages": [
+            "You are not using `startUnitTestsExport` here, since you are waiting for bootstrap, right?",
+            "No, here it's because it's the WasmJs runner. But this was actually not that clear, I've improved it in 193102e23670. Thank you!"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/utils.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/utils.kt\n@@ -33,10 +33,10 @@\n const val HTML = \"html\"\n \n // The K/Wasm compiler exports the unit test runner under these names; the all lowercase WASI name is required by the Wasm component model\n+internal const val WASM_WASI_START_UNIT_TESTS_EXPORT = \"startunittests\"\n internal const val WASM_JS_START_UNIT_TESTS_EXPORT = \"startUnitTests\"\n-internal const val WASM_WASI_START_UNIT_TESTS_EXPORT = \"startunittests\"\n \n-internal fun writeWasmUnitTestRunner(workingDir: File, compiledFile: File, startUnitTestsExport: String): File {\n+internal fun writeWasmJsUnitTestRunner(workingDir: File, compiledFile: File): File {\n     val static = workingDir.resolve(\"static\").also {\n         it.mkdirs()\n     }\n@@ -45,7 +45,7 @@\n     testRunnerFile.writeText(\n         \"\"\"\n         import * as exports from './${compiledFile.relativeTo(static).invariantSeparatorsPath}';\n-        exports[\"startUnitTests\"]?.();\n+        exports[\"$WASM_JS_START_UNIT_TESTS_EXPORT\"]?.();\n         \"\"\".trimIndent()\n     )\n     return testRunnerFile\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9627#discussion_r4584835517"
+    },
+    "label": "POSITIVE",
+    "description": "The generic Wasm test-runner helper name hides that it generates a JavaScript runner and uses the JavaScript export, not the WASI export.",
+    "provenance": {
+        "workItemId": "pr-9627-dc19f06a2427d0fd",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

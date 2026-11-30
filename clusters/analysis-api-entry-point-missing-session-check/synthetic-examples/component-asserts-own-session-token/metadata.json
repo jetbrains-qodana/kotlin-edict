@@ -1,0 +1,7 @@
+{
+    "id": "component-asserts-own-session-token",
+    "fileName": "KaFirTypeInformationProvider.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirTypeInformationProvider.kt"
+}

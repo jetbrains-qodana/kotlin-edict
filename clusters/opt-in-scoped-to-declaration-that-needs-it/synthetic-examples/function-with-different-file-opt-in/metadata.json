@@ -1,0 +1,11 @@
+{
+    "id": "function-with-different-file-opt-in",
+    "fileName": "FunctionWithDifferentFileOptIn.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 17,
+            "end": 17
+        }
+    ]
+}

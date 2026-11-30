@@ -1,0 +1,30 @@
+{
+    "id": "s-8e3373a76e",
+    "idempotencyKey": "pr-9899-72424ad75ec49cd8|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/ProjectIsolationIT.kt|1a99d1677e399da590a4a70b054654bfd7858651|175:183",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/ProjectIsolationIT.kt",
+        "revision": "1a99d1677e399da590a4a70b054654bfd7858651",
+        "expectedRanges": [
+            {
+                "start": 175,
+                "end": 183
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9899,
+        "title": "KT-91654: Collect shared npm projects with BuildService registry for JS and WasmJS targets",
+        "discussionMessages": [
+            "I think we need one test that checks that build service state is survived the configuration cache serialization/deserialization phase."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/ProjectIsolationIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/ProjectIsolationIT.kt\n@@ -176,28 +165,39 @@\n                 }\n             }\n \n+            // When the configuration cache is reused, the registry is a fresh, empty instance.\n+            // Delete the outputs, so the tasks run again with the projects collected in the cached configuration.\n+            listOf(\"js\", \"wasmJs\").forEach { platform ->\n+                projectPath.resolve(\"build/$platform/shared-npm-project\").deleteRecursively()\n+            }\n             build(\"kotlinJsSetupSharedNpmProject\", \"kotlinWasmJsSetupSharedNpmProject\") {\n                 assertConfigurationCacheReused()\n+                assertTasksExecuted(\":kotlinJsSetupSharedNpmProject\", \":kotlinWasmJsSetupSharedNpmProject\")\n+                listOf(\"js\", \"wasmJs\").forEach { platform ->\n+                    val libB = projectPath.resolve(\"build/$platform/shared-npm-project/packages/emptyKts-lib-b/package.json\")\n+                    assertEquals(\n+                        \"1.0.0\",\n+                        fromSrcPackageJson(libB.toFile())?.dependencies?.get(\"is-even\"),\n+                        \"is-even from :lib-a in $libB\",\n+                    )\n+                }\n             }\n         }\n     }\n \n-    @DisplayName(\"Shared npm projects warn with project isolation when the Kotlin ecosystem plugin is not applied\")\n+    @DisplayName(\"Shared npm projects fail with project isolation when the Kotlin ecosystem plugin is not applied\")\n     @JsGradlePluginTests\n     @GradleTest\n-    @OptIn(ExperimentalKotlinGradlePluginApi::class)\n-    fun testProjectIsolationSharedNpmProjectWithoutEcosystemPlugin(gradleVersion: GradleVersion) {\n+    fun testProjectIsolationSharedNpmProjectWithoutEcosystemPluginGetsError(gradleVersion: GradleVersion) {\n         project(\"emptyKts\", gradleVersion) {\n+            enableWebIsolatedProjectsSupportPreview()\n             plugins {\n                 kotlin(\"multiplatform\")\n             }\n             buildScriptInjection {\n-                @OptIn(DelicateKotlinGradlePluginApi::class)\n-                project.plugins.apply(KotlinSharedNpmProjectPlugin::class.java)\n                 kotlinMultiplatform.js { nodejs() }\n             }\n \n-            build(\"kotlinJsSetupSharedNpmProject\") {\n+            // An error diagnostic only fails Kotlin tasks, so 'help' still runs and shows it.\n+            build(\"help\") {\n                 assertHasDiagnostic(\n-                    KotlinToolingDiagnostics.SharedNpmProjectRequiresEcosystemPlugin,\n-                    expectedSeverity = KotlinToolingDiagnosticsSeverity.WARNING,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9899#discussion_r4614919540"
+    },
+    "label": "NEGATIVE",
+    "description": "On configuration-cache reuse the test forces both shared npm setup tasks to rerun and verifies that their regenerated manifests still contain the collected cross-project dependency.",
+    "provenance": {
+        "workItemId": "pr-9899-72424ad75ec49cd8",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

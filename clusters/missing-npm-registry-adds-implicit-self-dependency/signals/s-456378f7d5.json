@@ -1,0 +1,30 @@
+{
+    "id": "s-456378f7d5",
+    "idempotencyKey": "pr-9899-df8d7039f477b7be|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedNpmProjectsRegistry.kt|1a99d1677e399da590a4a70b054654bfd7858651|263:264",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedNpmProjectsRegistry.kt",
+        "revision": "1a99d1677e399da590a4a70b054654bfd7858651",
+        "expectedRanges": [
+            {
+                "start": 263,
+                "end": 264
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9899,
+        "title": "KT-91654: Collect shared npm projects with BuildService registry for JS and WasmJS targets",
+        "discussionMessages": [
+            "i'm not sure I understant what is happening here.\n\nwhy when registry is null, we add a dependency on itself?\ni.e. projectPath comes from this.path"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedNpmProjectsRegistry.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedNpmProjectsRegistry.kt\n@@ -142,41 +242,30 @@\n-internal fun Project.registerSharedNpmProjectWithRegistry() {\n-    KotlinSharedNpmProjectsRegistry.findRegisteredBySettings(this)?.orNull?.registerSharedNpmProject(path)\n+internal fun Project.applySharedNpmProjectWithoutEcosystemPlugin() {\n+    if (webIsolatedProjectsSupport != WebIsolatedProjectsSupport.Preview) return\n+    if (hasSettingsSharedNpmProjectsRegistry()) return\n+    val isolatedProjectsEnabled = isProjectIsolationEnabled\n+    reportDiagnosticOncePerBuild(KotlinToolingDiagnostics.SharedNpmProjectEcosystemPluginMissing(isolatedProjectsEnabled))\n+    if (isolatedProjectsEnabled) return\n+\n+    // Every project with a JS or WasmJS target calls this. Applying the plugin again is a no-op.\n+    rootProject.plugins.apply(KotlinSharedNpmProjectPlugin::class.java)\n }\n \n /**\n  * Lazily adds the projects registered with a [platform] target to [sharedDependencies].\n- * The provider is only realised when the dependencies are resolved, after Isolated Projects has configured the other projects.\n  *\n- * Without the registry, only adds this project, if it has a [platform] target.\n+ * Without the registry, adds nothing, so the shared npm project only collects the projects declared on it.\n  */\n-internal fun Project.addSharedNpmProjectsFromRegistry(\n+internal fun addSharedNpmProjectsFromRegistry(\n+    project: Project,\n     sharedDependencies: Configuration,\n     platform: KotlinWebPlatformType,\n ) {\n-    val dependencies = dependencies\n-    val registry = KotlinSharedNpmProjectsRegistry.findRegisteredBySettings(this)\n-    if (registry == null) {\n-        val configurations = configurations\n-        val projectPath = path\n-        sharedDependencies.dependencies.addAllLater(\n-            providers.provider {\n-                // The report configuration is only created for a project with a [platform] target.\n-                if (configurations.findByName(platform.npmDependenciesReportConfigurationName) != null) {\n-                    listOf(dependencies.projectCompat(projectPath))\n-                } else {\n-                    emptyList()\n-                }\n-            }\n-        )\n-        return\n-    }\n-    sharedDependencies.dependencies.addAllLater(\n-        registry.flatMap { service ->\n-            service.projectPaths(platform).map { paths ->\n-                paths.map { projectPath ->\n-                    dependencies.projectCompat(projectPath)\n-                }\n-            }\n-        }\n+    val registry = project.sharedNpmProjectsRegistry()\n+        ?: return\n+    KotlinSharedNpmProjectsRegistry.addRegisteredProjects(\n+        registry = registry,\n+        sharedDependencies = sharedDependencies,\n+        platform = platform,\n+        dependencies = project.dependencies,\n     )\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9899#discussion_r4615099612"
+    },
+    "label": "NEGATIVE",
+    "description": "Dependency collection returns without adding an implicit self-dependency when the npm project registry is unavailable.",
+    "provenance": {
+        "workItemId": "pr-9899-df8d7039f477b7be",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

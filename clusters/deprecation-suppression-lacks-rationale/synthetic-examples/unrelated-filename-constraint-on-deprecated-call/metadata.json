@@ -1,0 +1,11 @@
+{
+    "id": "unrelated-filename-constraint-on-deprecated-call",
+    "fileName": "UnrelatedFilenameConstraintOnDeprecatedCall.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 4,
+            "end": 4
+        }
+    ]
+}

@@ -19,5 +19,6 @@
     "description": "The suppression is accompanied by documentation explaining why the deprecated accessor still delegates to produce the platform diagnostic.",
     "provenance": {
         "workItemId": "commit-2c98384df43b6c18"
-    }
+    },
+    "syntheticExampleId": "s-392c4954f4-stub-accessor-diagnostic"
 }

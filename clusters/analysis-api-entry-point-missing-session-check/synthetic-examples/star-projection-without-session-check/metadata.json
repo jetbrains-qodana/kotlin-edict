@@ -1,0 +1,11 @@
+{
+    "id": "star-projection-without-session-check",
+    "fileName": "KaFirTypeCreator.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 16,
+            "end": 16
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+{
+    "id": "opt-in-required-by-both-indexed-writes",
+    "fileName": "OptInRequiredByBothIndexedWrites.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

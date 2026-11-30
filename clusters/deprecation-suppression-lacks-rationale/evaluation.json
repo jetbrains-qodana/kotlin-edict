@@ -1,0 +1,212 @@
+{
+    "inspectionHash": "4a9770c528adabe35c603a397ed703f3f692c29abb180a4d0f5a8db6f9170b0a",
+    "exampleSetDigest": "72359043df96a0352eac1eb6db6ebe230671ea7df681cde0ceb01ce07593e1eb",
+    "examples": {
+        "android-unit-test-variant-suppression-with-rationale": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "annotated-return-without-deprecation-rationale": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "annotated-type-guard-without-deprecation-rationale": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "class-declaration-without-deprecation-rationale": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 2,
+            "weight": 2
+        },
+        "class-deprecation-suppression-without-rationale": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 4,
+            "weight": 4
+        },
+        "cleanup-reminder-with-rationale-cue": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "cleanup-todo-with-current-compatibility-reason": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "compatibility-rationale-in-super-constructor-argument": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "deprecated-module-name-suppression-with-rationale": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "deprecated-module-name-suppression-without-rationale": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 10,
+            "weight": 10
+        },
+        "deprecated-native-annotation-typealias-without-rationale": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "deprecation-rationale-for-super-constructor-argument": {
+            "label": "NEGATIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "deprecation-rationale-without-cue-word": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "file-deprecation-suppression-without-rationale": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 11,
+            "weight": 11
+        },
+        "following-call-comment-explains-next-statement": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 2,
+            "weight": 2
+        },
+        "generated-protobuf-file-deprecation-policy": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 2,
+            "weight": 2
+        },
+        "leading-body-comment-explains-legacy-format": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "legacy-java-source-set-provider-configuration": {
+            "label": "NEGATIVE",
+            "satisfied": false,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "non-deprecation-diagnostic-suppression": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "nondeprecated-parser-mode-suppression": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 7,
+            "weight": 7
+        },
+        "parameter-deprecation-suppression-without-rationale": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 2,
+            "weight": 2
+        },
+        "parser-mode-assignment-without-deprecation-suppression": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "preceding-rationale-followed-by-tracker": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "property-deprecation-suppression-without-rationale": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 11,
+            "weight": 11
+        },
+        "s-392c4954f4-stub-accessor-diagnostic": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "s-98d9ee943c-ios-x64-cleanup-fixme": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "s-caa16d43d3-nodejs-env-configuration": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "s-d5b7895ad7-stub-accessor-tracker-only": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "supertype-deprecation-suppression-without-rationale": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "unrelated-filename-constraint-on-deprecated-call": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unrelated-leading-body-comment": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unrelated-super-constructor-compatibility-comment": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "aefb4b2e84040afff53ddcc3798c6e2b602d3d20",
+        "totalFindings": 1030,
+        "reviewedFindings": 57,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/VY8EZ7"
+    },
+    "inspectionName": "Deprecation suppression without a nearby explanation",
+    "inspectionDescription": "<html><body>\nReports Kotlin <code>@Suppress</code> annotations for deprecation diagnostics when no nearby comment\nappears to explain why the suppression is needed. A bare issue reference or a reminder to clean up later\ndoes not explain the need for the suppression. Explain why it is still needed, or remove it if it is obsolete.\nThis inspection does not determine whether the suppressed diagnostic would still occur.\n</body></html>",
+    "tp": 59,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.9672131147540983,
+    "recall": 0.9833333333333333,
+    "f1": 0.9752066115702478
+}

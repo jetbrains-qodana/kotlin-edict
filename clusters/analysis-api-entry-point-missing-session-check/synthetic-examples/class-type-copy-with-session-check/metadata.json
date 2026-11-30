@@ -1,0 +1,7 @@
+{
+    "id": "class-type-copy-with-session-check",
+    "fileName": "KaBaseTypeCreatorProvider.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirTypeCreatorProvider.kt"
+}

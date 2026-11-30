@@ -1,0 +1,6 @@
+{
+    "id": "deprecation-rationale-for-super-constructor-argument",
+    "fileName": "DeprecationRationaleForSuperConstructorArgument.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

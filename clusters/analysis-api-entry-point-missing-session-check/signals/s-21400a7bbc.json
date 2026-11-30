@@ -1,0 +1,32 @@
+{
+    "id": "s-21400a7bbc",
+    "idempotencyKey": "pr-10177-0e20194f08069c92|4|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirJavaInteroperabilityComponent.kt|cd35e7d4e73c169ef10772d2934384c8e27d3e97|259:260",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirJavaInteroperabilityComponent.kt",
+        "revision": "cd35e7d4e73c169ef10772d2934384c8e27d3e97",
+        "expectedRanges": [
+            {
+                "start": 259,
+                "end": 260
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10177,
+        "title": "KT-92016: [Analysis API] Keep the session instead of KaSymbolByFirBuilder",
+        "discussionMessages": [
+            "Any reason why some endpoints still don't have any assertion?\n\nSome examples:\n- `KaFirKDocProvider.findKDoc`\n- `KaFirTypeInformationProvider.builtinFunctionTypeFamilies`\n- `KaFirJavaInteroperabilityComponent.mapToJvmTypeDescriptor`\n- `KaFirChainedSubstitutor.first/second`",
+            "The earlier pass only caught implementations that reopened the session; ones that never needed it slipped through. I went through all session-bound owners, and six were left. They assert now: https://github.com/JetBrains/kotlin/pull/10177/commits/22ea3ce2e216420b45d6f5464e96c86de0d5bc20. `findKDoc(KtDeclaration)` checks only the session, since the declaration may come from library sources outside the analysis scope."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirJavaInteroperabilityComponent.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirJavaInteroperabilityComponent.kt\n@@ -256,8 +256,8 @@\n         return coneKotlinType.asKaType()\n     }\n \n-    override fun mapToJvmTypeDescriptor(type: KaType): String {\n-        return jvmTypeMapper.mapType(type.coneType, TypeMappingMode.DEFAULT, sw = null, unresolvedQualifierRemapper = null).descriptor\n+    override fun mapToJvmTypeDescriptor(type: KaType): String = entryPointImplementation {\n+        jvmTypeMapper.mapType(type.coneType, TypeMappingMode.DEFAULT, sw = null, unresolvedQualifierRemapper = null).descriptor\n     }\n \n     override fun isPrimitiveBacked(type: KaType): Boolean = entryPointImplementation {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10177#discussion_r4712519175"
+    },
+    "label": "POSITIVE",
+    "description": "The session-bound mapToJvmTypeDescriptor endpoint maps the type without validating its analysis session.",
+    "provenance": {
+        "workItemId": "pr-10177-0e20194f08069c92",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    },
+    "syntheticExampleId": "jvm-type-descriptor-without-session-check"
+}

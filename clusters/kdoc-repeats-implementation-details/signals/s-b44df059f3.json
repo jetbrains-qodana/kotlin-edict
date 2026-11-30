@@ -1,0 +1,28 @@
+{
+    "id": "s-b44df059f3",
+    "idempotencyKey": "github.com/JetBrains/kotlin|kdoc-repeats-implementation-details|commit-3097acef73be192d|3097acef73be192d324d14207201dfef0e7487c0|1|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/dokka/analysis/test/api/kotlin/KotlinTestData.kt|c08eb9357586c89e042ac180cb64e94b5bdbd46b|12-12,15-15",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/dokka/analysis/test/api/kotlin/KotlinTestData.kt",
+        "revision": "c08eb9357586c89e042ac180cb64e94b5bdbd46b",
+        "expectedRanges": [
+            {
+                "start": 12,
+                "end": 12
+            },
+            {
+                "start": 15,
+                "end": 15
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "3097acef73be192d324d14207201dfef0e7487c0"
+    },
+    "label": "POSITIVE",
+    "description": "The class KDoc adds self and package links that contribute nothing to its description of the test-data container.",
+    "provenance": {
+        "workItemId": "commit-3097acef73be192d"
+    },
+    "syntheticExampleId": "kotlin-test-data-kdoc-redundant-links"
+}

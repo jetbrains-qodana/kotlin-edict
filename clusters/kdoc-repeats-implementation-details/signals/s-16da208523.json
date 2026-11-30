@@ -1,0 +1,24 @@
+{
+    "id": "s-16da208523",
+    "idempotencyKey": "github.com/JetBrains/kotlin|kdoc-repeats-implementation-details|commit-fc56978446e5bc36|fc56978446e5bc3681a0a87918a2e48761ed4a0f|4|POSITIVE|compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/psiUtil/psiUtils.kt|7e64337b852fbcdc0c193a2a2f3a990e3902733e|76-76",
+    "fileRevision": {
+        "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/psiUtil/psiUtils.kt",
+        "revision": "7e64337b852fbcdc0c193a2a2f3a990e3902733e",
+        "expectedRanges": [
+            {
+                "start": 76,
+                "end": 76
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "fc56978446e5bc3681a0a87918a2e48761ed4a0f"
+    },
+    "label": "POSITIVE",
+    "description": "The string-concatenation KDoc repeats the explicit-stack traversal mechanics already described and implemented below.",
+    "provenance": {
+        "workItemId": "commit-fc56978446e5bc36"
+    },
+    "syntheticExampleId": "flatten-concatenation-stack-kdoc"
+}

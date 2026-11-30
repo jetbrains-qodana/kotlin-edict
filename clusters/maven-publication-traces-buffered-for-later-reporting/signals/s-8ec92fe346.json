@@ -1,0 +1,30 @@
+{
+    "id": "s-8ec92fe346",
+    "idempotencyKey": "pr-10127-1abe935ff4448915|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/AbstractKotlinTarget.kt|e55519186519b8bce2dadcdb0e34d49a45387856|194:194",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/AbstractKotlinTarget.kt",
+        "revision": "e55519186519b8bce2dadcdb0e34d49a45387856",
+        "expectedRanges": [
+            {
+                "start": 194,
+                "end": 194
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10127,
+        "title": "[Gradle] Warn on ignored mavenPublication call",
+        "discussionMessages": [
+            "lets do launch here, await for kar enabled and then report trace."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/AbstractKotlinTarget.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/AbstractKotlinTarget.kt\n@@ -181,17 +181,13 @@\n     private val publicationConfigureActions: DomainObjectSet<Action<MavenPublication>> = project.objects\n         .domainObjectSet(Action::class.java) as DomainObjectSet<Action<MavenPublication>>\n \n-    private class MavenPublicationCallTrace : Throwable()\n-    private val mavenPublicationCallTraces: MutableList<MavenPublicationCallTrace> = mutableListOf()\n-\n-    internal fun reportMavenPublicationIsNoop() {\n-        for (trace in mavenPublicationCallTraces) {\n-            project.reportDiagnostic(KotlinToolingDiagnostics.MavenPublicationIgnoredForTargetInKotlinArchive(targetName, trace))\n+    override fun mavenPublication(action: Action<MavenPublication>) {\n+        val trace = Throwable()\n+        project.launchInStage(KotlinPluginLifecycle.Stage.AfterFinaliseDsl) {\n+            if (isStoredInKotlinArchive.get()) {\n+                project.reportDiagnostic(KotlinToolingDiagnostics.MavenPublicationIgnoredForTargetInKotlinArchive(targetName, trace))\n+            }\n         }\n-    }\n-\n-    override fun mavenPublication(action: Action<MavenPublication>) {\n-        mavenPublicationCallTraces.add(MavenPublicationCallTrace())\n         publicationConfigureActions.add(action)\n     }\n \n@@ -206,3 +202,4 @@\n \n internal fun KotlinTarget.disambiguateName(simpleName: String) =\n     lowerCamelCaseName(targetName, simpleName)\n+\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10127#discussion_r4695483976"
+    },
+    "label": "POSITIVE",
+    "description": "Each target publication configuration call appends its trace to mutable target state for a separate reporting pass.",
+    "provenance": {
+        "workItemId": "pr-10127-1abe935ff4448915",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

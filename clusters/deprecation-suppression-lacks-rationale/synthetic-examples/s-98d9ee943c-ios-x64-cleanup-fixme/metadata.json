@@ -1,0 +1,11 @@
+{
+    "id": "s-98d9ee943c-ios-x64-cleanup-fixme",
+    "fileName": "UklibConsumptionIT.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 24,
+            "end": 24
+        }
+    ]
+}

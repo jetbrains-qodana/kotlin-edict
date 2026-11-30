@@ -1,0 +1,12 @@
+{
+    "id": "annotated-return-without-deprecation-rationale",
+    "fileName": "AnnotatedReturnWithoutDeprecationRationale.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ],
+    "contextPath": "compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/internal/wrappers/KotlinWrapperPre2_4_0.kt"
+}

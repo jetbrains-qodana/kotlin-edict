@@ -1,0 +1,34 @@
+{
+    "id": "s-6a23cd3215",
+    "idempotencyKey": "pr-9627-a1b48074b1dad1e6|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/utils.kt|b1f9aa64913d05dd25055b9a34776a7b0f08a4c9|48:48",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/utils.kt",
+        "revision": "b1f9aa64913d05dd25055b9a34776a7b0f08a4c9",
+        "expectedRanges": [
+            {
+                "start": 48,
+                "end": 48
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9627,
+        "title": "[Wasm, WASIp2, Tests] Export the WASI unit test runner as startunittests",
+        "discussionMessages": [
+            "Is this too lenient? With a new KGP and an older compiler `exports[\"startunittests\"]?.()` is a no-op, the exit code is 0 and no tests run. Should it fail instead?",
+            "I considered this when I implemented it; in the end it seemed like the less disprutive change to keep it lenient. If we can change it to a normal call that fails if the export doesn't exist, I'm all for it, but it's not impossible that that would break some existing logic that relies on this.",
+            "Honestly, I think this method is called only in wasm-js context. For wasm-wasi we don't need to generate a loader. It loads `wasm` file directly.\nEdit: Okay, now we still can run wasm-wasi in Node.js, but it is already deprecated, and since component model stdlib will be with us, anyway it will not work. So I think we can pretend, that wasm-wasi works only on top of `wasmtime` now.\n\n> Should it fail instead?\n\nIt is already the feature in Gradle 9.\nSo we can rely on it if a user uses Gradle 9\n\nhttps://docs.gradle.org/9.7.1/userguide/upgrading_major_version_9.html#test_task_fails_when_no_tests_are_discovered",
+            "I see, then same as above, we just keep it as `startUnitTests`, because we're not supporting WASI here anymore anyway.",
+            "Done in 6b78e9fe264ad6e4729a4d892ae14cb8a4b1abf3"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/utils.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/utils.kt\n@@ -33,10 +33,10 @@\n const val HTML = \"html\"\n \n // The K/Wasm compiler exports the unit test runner under these names; the all lowercase WASI name is required by the Wasm component model\n+internal const val WASM_WASI_START_UNIT_TESTS_EXPORT = \"startunittests\"\n internal const val WASM_JS_START_UNIT_TESTS_EXPORT = \"startUnitTests\"\n-internal const val WASM_WASI_START_UNIT_TESTS_EXPORT = \"startunittests\"\n \n-internal fun writeWasmUnitTestRunner(workingDir: File, compiledFile: File, startUnitTestsExport: String): File {\n+internal fun writeWasmJsUnitTestRunner(workingDir: File, compiledFile: File): File {\n     val static = workingDir.resolve(\"static\").also {\n         it.mkdirs()\n     }\n@@ -45,7 +45,7 @@\n     testRunnerFile.writeText(\n         \"\"\"\n         import * as exports from './${compiledFile.relativeTo(static).invariantSeparatorsPath}';\n-        exports[\"$startUnitTestsExport\"]?.();\n+        exports[\"$WASM_JS_START_UNIT_TESTS_EXPORT\"]?.();\n         \"\"\".trimIndent()\n     )\n     return testRunnerFile\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9627#discussion_r4511929096"
+    },
+    "label": "POSITIVE",
+    "description": "The generated JavaScript launcher invokes an export selected by the caller, allowing it to look up a WASI entry point even though the launcher is for Wasm/JS.",
+    "provenance": {
+        "workItemId": "pr-9627-a1b48074b1dad1e6",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

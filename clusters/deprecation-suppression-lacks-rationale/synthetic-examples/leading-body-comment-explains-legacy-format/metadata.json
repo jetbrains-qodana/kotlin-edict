@@ -1,0 +1,6 @@
+{
+    "id": "leading-body-comment-explains-legacy-format",
+    "fileName": "LeadingBodyCommentExplainsLegacyFormat.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

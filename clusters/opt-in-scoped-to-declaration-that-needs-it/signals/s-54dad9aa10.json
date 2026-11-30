@@ -1,0 +1,24 @@
+{
+    "id": "s-54dad9aa10",
+    "idempotencyKey": "[\"github.com/JetBrains/kotlin\",\"opt-in-scoped-to-declaration-that-needs-it\",\"d4ca58ee2ba1c03df30ab56e8da3a543ab12662c\",\"commit-d4ca58ee2ba1c03d\",1,\"POSITIVE\",\"compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/FirSourceUtils.kt\",\"85fa139a83b13fc2ca1ebbc91c9f783aedeebdbc\",[{\"start\":62,\"end\":62}]]",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/FirSourceUtils.kt",
+        "revision": "85fa139a83b13fc2ca1ebbc91c9f783aedeebdbc",
+        "expectedRanges": [
+            {
+                "start": 62,
+                "end": 62
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "d4ca58ee2ba1c03df30ab56e8da3a543ab12662c"
+    },
+    "label": "POSITIVE",
+    "description": "The traversal helper opts its entire body into KtImplementationDetail, although only the PSI and light-tree syntaxId callback expressions need it.",
+    "provenance": {
+        "workItemId": "commit-d4ca58ee2ba1c03d"
+    },
+    "syntheticExampleId": "source-child-traversal-opt-in"
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-d314190b7e",
+    "idempotencyKey": "pr-10138-0912002d90bec754|0|NEGATIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/jarfs/FastJarHandler.kt|d0b42150ad0f02be044371e2d879e0c49bb0f4f2|13:14",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/jarfs/FastJarHandler.kt",
+        "revision": "d0b42150ad0f02be044371e2d879e0c49bb0f4f2",
+        "expectedRanges": [
+            {
+                "start": 13,
+                "end": 14
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10138,
+        "title": "Preparations for VFS-free index implementation",
+        "discussionMessages": [
+            "/final",
+            "Maybe it's worth marking somehow the member which are only used for VS implementation (like both this one and `archive.path` being public)",
+            "Marked with a KDoc. I think that making another opt-in would be too much here."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/jarfs/FastJarHandler.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/jarfs/FastJarHandler.kt\n@@ -8,9 +8,10 @@\n import java.nio.file.Path\n \n class FastJarHandler(val fileSystem: FastJarFileSystem, path: String) {\n-    internal val archive: JarArchive = fileSystem.archives.archive(path)\n+    private val archive: JarArchive = fileSystem.archives[path]\n \n+    /** The archive path only for the VFS-based implementation [FastJarVirtualFile]. */\n     internal val path: Path\n         get() = archive.path\n \n     private val myRoot: VirtualFile = archive.buildTree(VirtualFileFactory())\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10138#discussion_r4697614508"
+    },
+    "label": "NEGATIVE",
+    "description": "The handler's archive-path accessor explicitly documents that it is intended only for the VFS implementation.",
+    "provenance": {
+        "workItemId": "pr-10138-0912002d90bec754",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

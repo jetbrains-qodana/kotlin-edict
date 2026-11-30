@@ -1,0 +1,32 @@
+{
+    "id": "s-9196977149",
+    "idempotencyKey": "pr-10138-792982ade62f41c9|3|NEGATIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/CliVirtualFileFinder.kt|d0b42150ad0f02be044371e2d879e0c49bb0f4f2|44:44",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/CliVirtualFileFinder.kt",
+        "revision": "d0b42150ad0f02be044371e2d879e0c49bb0f4f2",
+        "expectedRanges": [
+            {
+                "start": 44,
+                "end": 44
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10138,
+        "title": "Preparations for VFS-free index implementation",
+        "discussionMessages": [
+            "Same, not opt-in here and at `findSourceOrBinaryVirtualFile`.",
+            "I have to change it again, moving optin to the body. Otherwise I got IJ compilation problems."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/CliVirtualFileFinder.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/CliVirtualFileFinder.kt\n@@ -72,7 +42,4 @@\n \n-    @OptIn(VirtualFileBasedApi::class)\n     override fun findSourceOrBinaryVirtualFile(classId: ClassId): VirtualFile? =\n-        findSourceOrBinaryClass(classId)?.virtualFile\n+        @OptIn(VirtualFileBasedApi::class) classFiles.findSourceOrBinaryClassFile(classId)?.virtualFile\n \n-    /** The `.class`/`.sig` file declaring [classId], if the classpath has one. */\n-    fun findBinaryClassFile(classId: ClassId): BinaryClassFileHandle? =\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10138#discussion_r4692386648"
+    },
+    "label": "NEGATIVE",
+    "description": "The findSourceOrBinaryVirtualFile override limits the opt-in to the expression that accesses the underlying VirtualFile.",
+    "provenance": {
+        "workItemId": "pr-10138-792982ade62f41c9",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    },
+    "syntheticExampleId": "source-or-binary-virtual-file-expression-opt-in"
+}

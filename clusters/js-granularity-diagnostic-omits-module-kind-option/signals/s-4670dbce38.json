@@ -1,0 +1,30 @@
+{
+    "id": "s-4670dbce38",
+    "idempotencyKey": "pr-9845-ad93cda970e0b004|0|POSITIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/K2JSCompilerArgumentsConfigurator.kt|8272c4c3ca73024db38fab2d25ce875b3d01a0ff|31:31",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/K2JSCompilerArgumentsConfigurator.kt",
+        "revision": "8272c4c3ca73024db38fab2d25ce875b3d01a0ff",
+        "expectedRanges": [
+            {
+                "start": 31,
+                "end": 31
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9845,
+        "title": "[JS] Add -Xir-per-class compiler argument",
+        "discussionMessages": [
+            "```suggestion\n                \"Per-class compilation can only be used with `-module-kind es` (ECMAScript Modules).\"\n```"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/K2JSCompilerArgumentsConfigurator.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/common/arguments/K2JSCompilerArgumentsConfigurator.kt\n@@ -6,13 +6,10 @@\n package org.jetbrains.kotlin.cli.common.arguments\n \n import org.jetbrains.kotlin.cli.CliDiagnostics\n-import org.jetbrains.kotlin.cli.common.arguments.K2JsArgumentConstants.MODULE_ES\n-import org.jetbrains.kotlin.cli.js.targetVersion\n import org.jetbrains.kotlin.config.AnalysisFlag\n import org.jetbrains.kotlin.config.AnalysisFlags.allowFullyQualifiedNameInKClass\n import org.jetbrains.kotlin.config.LanguageFeature\n import org.jetbrains.kotlin.config.LanguageVersion\n-import org.jetbrains.kotlin.js.config.supportsPerFileGranularity\n \n class K2JSCompilerArgumentsConfigurator : CommonKlibBasedCompilerArgumentsConfigurator() {\n     override fun configureAnalysisFlags(\n@@ -21,16 +18,6 @@\n         languageVersion: LanguageVersion,\n     ): MutableMap<AnalysisFlag<*>, Any> = with(arguments) {\n         require(this is K2JSCompilerArguments)\n-        if (irPerFile && (moduleKind != MODULE_ES && !targetVersion.supportsPerFileGranularity)) {\n-            reporter.reportError(\n-                \"Per-file compilation can't be used with any `moduleKind` except `es` (ECMAScript Modules)\"\n-            )\n-        }\n-        if (irPerClass && moduleKind != MODULE_ES) {\n-            reporter.reportError(\n-                \"Per-class compilation can't be used with any `moduleKind` except `es` (ECMAScript Modules)\"\n-            )\n-        }\n         val enabledGranularityFlags = listOfNotNull(\n             \"irPerFile\".takeIf { irPerFile },\n             \"irPerClass\".takeIf { irPerClass },\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9845#discussion_r4693136698"
+    },
+    "label": "POSITIVE",
+    "description": "The diagnostic for per-class compilation refers to the internal moduleKind name rather than giving the user the required command-line option and value.",
+    "provenance": {
+        "workItemId": "pr-9845-ad93cda970e0b004",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

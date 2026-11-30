@@ -19,5 +19,6 @@
     "description": "The deprecation suppression cites a tracker issue but does not explain why the accessor still delegates to the deprecated API.",
     "provenance": {
         "workItemId": "commit-2c98384df43b6c18"
-    }
+    },
+    "syntheticExampleId": "s-d5b7895ad7-stub-accessor-tracker-only"
 }

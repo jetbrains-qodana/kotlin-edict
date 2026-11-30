@@ -1,0 +1,7 @@
+{
+    "id": "compatibility-rationale-in-super-constructor-argument",
+    "fileName": "CompatibilityRationaleInSuperConstructorArgument.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/jvm/JvmSnapshotBasedIncrementalCompilationConfigurationImpl.kt"
+}

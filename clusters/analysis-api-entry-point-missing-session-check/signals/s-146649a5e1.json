@@ -1,0 +1,32 @@
+{
+    "id": "s-146649a5e1",
+    "idempotencyKey": "pr-10177-0e20194f08069c92|2|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirTypeInformationProvider.kt|cd35e7d4e73c169ef10772d2934384c8e27d3e97|90:90",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirTypeInformationProvider.kt",
+        "revision": "cd35e7d4e73c169ef10772d2934384c8e27d3e97",
+        "expectedRanges": [
+            {
+                "start": 90,
+                "end": 90
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10177,
+        "title": "KT-92016: [Analysis API] Keep the session instead of KaSymbolByFirBuilder",
+        "discussionMessages": [
+            "Any reason why some endpoints still don't have any assertion?\n\nSome examples:\n- `KaFirKDocProvider.findKDoc`\n- `KaFirTypeInformationProvider.builtinFunctionTypeFamilies`\n- `KaFirJavaInteroperabilityComponent.mapToJvmTypeDescriptor`\n- `KaFirChainedSubstitutor.first/second`",
+            "The earlier pass only caught implementations that reopened the session; ones that never needed it slipped through. I went through all session-bound owners, and six were left. They assert now: https://github.com/JetBrains/kotlin/pull/10177/commits/22ea3ce2e216420b45d6f5464e96c86de0d5bc20. `findKDoc(KtDeclaration)` checks only the session, since the declaration may come from library sources outside the analysis scope."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirTypeInformationProvider.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirTypeInformationProvider.kt\n@@ -87,7 +87,9 @@\n         }\n     }\n \n-    override fun builtinFunctionTypeFamilies(): KaBuiltinFunctionTypeFamilies = KaFirBuiltinFunctionTypeFamilies\n+    override fun builtinFunctionTypeFamilies(): KaBuiltinFunctionTypeFamilies = entryPointImplementation {\n+        KaFirBuiltinFunctionTypeFamilies\n+    }\n \n     override fun classId(type: KaType): ClassId? = entryPointImplementation {\n         when (type) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10177#discussion_r4712519175"
+    },
+    "label": "POSITIVE",
+    "description": "The session-bound builtinFunctionTypeFamilies endpoint returns its singleton without validating the analysis session.",
+    "provenance": {
+        "workItemId": "pr-10177-0e20194f08069c92",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    },
+    "syntheticExampleId": "builtin-function-type-families-without-session-check"
+}

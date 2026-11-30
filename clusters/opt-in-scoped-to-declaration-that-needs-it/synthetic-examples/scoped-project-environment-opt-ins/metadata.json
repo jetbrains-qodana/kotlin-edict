@@ -1,0 +1,7 @@
+{
+    "id": "scoped-project-environment-opt-ins",
+    "fileName": "KotlinCoreEnvironment.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/KotlinCoreEnvironment.kt"
+}

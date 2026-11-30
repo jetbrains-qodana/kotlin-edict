@@ -1,0 +1,11 @@
+{
+    "id": "enum-clone-status-contextual-final",
+    "fileName": "EnumCloneStatusContextualFinal.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 43,
+            "end": 43
+        }
+    ]
+}

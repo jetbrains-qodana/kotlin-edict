@@ -1,0 +1,6 @@
+{
+    "id": "opt-in-required-by-supertype-header",
+    "fileName": "OptInRequiredBySupertypeHeader.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

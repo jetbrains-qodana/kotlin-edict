@@ -1,0 +1,24 @@
+{
+    "id": "s-2b5f191fb5",
+    "idempotencyKey": "github.com/JetBrains/kotlin|kdoc-repeats-implementation-details|commit-3097acef73be192d|3097acef73be192d324d14207201dfef0e7487c0|1|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/dokka/analysis/test/api/kotlin/KotlinTestData.kt|3097acef73be192d324d14207201dfef0e7487c0|14-14",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/dokka/analysis/test/api/kotlin/KotlinTestData.kt",
+        "revision": "3097acef73be192d324d14207201dfef0e7487c0",
+        "expectedRanges": [
+            {
+                "start": 14,
+                "end": 14
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "3097acef73be192d324d14207201dfef0e7487c0"
+    },
+    "label": "NEGATIVE",
+    "description": "The class KDoc explains why the test-data container exists without inserting self or package links.",
+    "provenance": {
+        "workItemId": "commit-3097acef73be192d"
+    },
+    "syntheticExampleId": "kotlin-test-data-purpose-kdoc"
+}

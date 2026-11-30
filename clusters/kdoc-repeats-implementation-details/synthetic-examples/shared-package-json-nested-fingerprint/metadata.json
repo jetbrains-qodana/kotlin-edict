@@ -4,8 +4,8 @@
     "label": "POSITIVE",
     "expectedRanges": [
         {
-            "start": 17,
-            "end": 17
+            "start": 18,
+            "end": 18
         }
     ],
     "contextPath": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSetupSharedNpmProjectTask.kt"

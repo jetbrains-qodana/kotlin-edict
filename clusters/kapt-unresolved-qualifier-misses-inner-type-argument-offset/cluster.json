@@ -1,0 +1,5 @@
+{
+    "id": "kapt-unresolved-qualifier-misses-inner-type-argument-offset",
+    "language": "Kotlin",
+    "status": "Pending"
+}

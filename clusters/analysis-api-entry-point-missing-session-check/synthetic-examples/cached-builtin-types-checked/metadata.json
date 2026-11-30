@@ -1,0 +1,6 @@
+{
+    "id": "cached-builtin-types-checked",
+    "fileName": "KaFirTypeProvider.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

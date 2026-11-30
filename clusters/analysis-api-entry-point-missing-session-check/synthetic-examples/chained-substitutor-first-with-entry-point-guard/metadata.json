@@ -1,0 +1,6 @@
+{
+    "id": "chained-substitutor-first-with-entry-point-guard",
+    "fileName": "KaFirSubstitutor.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

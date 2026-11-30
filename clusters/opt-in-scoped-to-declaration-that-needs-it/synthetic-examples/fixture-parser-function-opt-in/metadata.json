@@ -1,0 +1,11 @@
+{
+    "id": "fixture-parser-function-opt-in",
+    "fileName": "TestDataDirectives.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 28,
+            "end": 28
+        }
+    ]
+}

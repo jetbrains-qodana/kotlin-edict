@@ -1,0 +1,30 @@
+{
+    "id": "s-6bfe96f6ae",
+    "idempotencyKey": "pr-9790-9405f24ce16ae021|0|NEGATIVE|plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/ErrorTypeCorrector.kt|3a3e475e790cdabf3d2f388234935a629bbb39f0|724:727",
+    "fileRevision": {
+        "path": "plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/ErrorTypeCorrector.kt",
+        "revision": "3a3e475e790cdabf3d2f388234935a629bbb39f0",
+        "expectedRanges": [
+            {
+                "start": 724,
+                "end": 727
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9790,
+        "title": "[Kapt] Emit type annotations in generated stubs",
+        "discussionMessages": [
+            "In this example\n```\n// CORRECT_ERROR_TYPES\n// NON_EXISTENT_CLASS\n@file:Suppress(\"UNRESOLVED_REFERENCE\")\n\nclass Test {\n    lateinit var a: ABC<String>.BCD<Array<String>>\n}\n```\nWithout arrays, it is still incorrect: `ABC<String>.BCD<Int>` becomes `ABC<java.lang.Integer>.BCD<java.lang.Integer>`, both before and now.\n\nProbably, the fix is to pass `argumentOffset`, as in `convertResolvedClassQualifier`."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/ErrorTypeCorrector.kt\n+++ b/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/ErrorTypeCorrector.kt\n@@ -693,8 +720,11 @@\n \n         val typeParameters =\n             coneType.classId?.let(session.symbolProvider::getClassLikeSymbolByClassId)?.typeParameterSymbols?.map { it.toLookupTag() }\n+        // skip type arguments for inner parts (FIR stores the innermost class's arguments first)\n+        val argumentOffset = parts.subList(index + 1, parts.size).sumOf { it.typeArgumentList.typeArguments.size }\n         val convertedArguments = session.typeContext.convertTypeArguments(\n             arguments, typeParameters, coneType, substitutions, TypeAnnotationCursor(emptyList()), typeMappingMode,\n+            argumentOffset,\n         )\n         return converter.makeTypeApply(baseExpression, convertedArguments)\n     }\n@@ -705,7 +735,7 @@\n     ): Expression {\n         // Arrays are handled by convertArrayType; generic-argument mapping boxes primitives and value classes,\n         // so only class types are expected here.\n-        val asmType = FirJvmTypeMapper(session).mapType(coneType, TypeMappingMode.GENERIC_ARGUMENT)\n+        val asmType = firJvmTypeMapper.mapType(coneType, TypeMappingMode.GENERIC_ARGUMENT)\n         check(asmType.sort == Type.OBJECT) { \"Expected a class type for $coneType, but mapped to $asmType\" }\n         val resolvedName = converter.treeMaker.resolveQualifiedName(asmType.internalName)\n         val classInfo = resolvedName.classInfo\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9790#discussion_r4588899029"
+    },
+    "label": "NEGATIVE",
+    "description": "Kapt skips the innermost FIR type arguments when converting an enclosing unresolved qualifier, so each nested class receives its own arguments.",
+    "provenance": {
+        "workItemId": "pr-9790-9405f24ce16ae021",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

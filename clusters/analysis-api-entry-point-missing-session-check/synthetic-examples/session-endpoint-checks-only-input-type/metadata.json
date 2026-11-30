@@ -1,0 +1,12 @@
+{
+    "id": "session-endpoint-checks-only-input-type",
+    "fileName": "KaFirTypeInformationProvider.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 14,
+            "end": 14
+        }
+    ],
+    "contextPath": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirTypeInformationProvider.kt"
+}

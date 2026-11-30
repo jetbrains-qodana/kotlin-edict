@@ -1,0 +1,12 @@
+{
+    "id": "scope-aggregates-classifier-names-without-direct-check",
+    "fileName": "KaFirDefaultStarImportingScope.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 22,
+            "end": 22
+        }
+    ],
+    "contextPath": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/scopes/KaFirDefaultStarImportingScope.kt"
+}

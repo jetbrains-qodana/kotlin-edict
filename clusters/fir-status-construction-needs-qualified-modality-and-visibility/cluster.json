@@ -1,5 +1,11 @@
 {
     "id": "fir-status-construction-needs-qualified-modality-and-visibility",
     "language": "Kotlin",
-    "status": "Pending"
+    "status": "Generated",
+    "processedSignalIds": [
+        "s-054fcc2a4e",
+        "s-5134d99a38",
+        "s-a5d6dc75e2",
+        "s-a8b1e2cb7e"
+    ]
 }

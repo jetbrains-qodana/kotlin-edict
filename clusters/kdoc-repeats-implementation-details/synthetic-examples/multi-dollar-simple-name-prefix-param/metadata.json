@@ -1,0 +1,11 @@
+{
+    "id": "multi-dollar-simple-name-prefix-param",
+    "fileName": "KtPsiFactory.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 15,
+            "end": 15
+        }
+    ]
+}

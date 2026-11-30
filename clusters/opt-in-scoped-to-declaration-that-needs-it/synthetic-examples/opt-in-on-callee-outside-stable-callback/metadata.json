@@ -1,0 +1,6 @@
+{
+    "id": "opt-in-on-callee-outside-stable-callback",
+    "fileName": "OptInOnCalleeOutsideStableCallback.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

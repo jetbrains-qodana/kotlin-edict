@@ -1,0 +1,32 @@
+{
+    "id": "s-1cb316fad9",
+    "idempotencyKey": "pr-10138-dfd8ab14c7756353|1|NEGATIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/KotlinCliJavaFileManagerImpl.kt|d0b42150ad0f02be044371e2d879e0c49bb0f4f2|102:102",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/KotlinCliJavaFileManagerImpl.kt",
+        "revision": "d0b42150ad0f02be044371e2d879e0c49bb0f4f2",
+        "expectedRanges": [
+            {
+                "start": 102,
+                "end": 102
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10138,
+        "title": "Preparations for VFS-free index implementation",
+        "discussionMessages": [
+            "Please put opt-in on specific expressions where it's required. Such an approach serves two purposes:\n1. It's easy to find all places which are not yet migrated\n2. With class-level opt-in it's easy to introduce new unwanted usages by mistake",
+            "done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/KotlinCliJavaFileManagerImpl.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/KotlinCliJavaFileManagerImpl.kt\n@@ -56,7 +56,6 @@\n // TODO: do not inherit from CoreJavaFileManager to avoid accidental usage of its methods which do not use caches/indices\n // Currently, the only relevant usage of this class as CoreJavaFileManager is at CoreJavaDirectoryService.getPackage,\n // which is indirectly invoked from PsiPackage.getSubPackages\n-@OptIn(VirtualFileBasedApi::class)\n class KotlinCliJavaFileManagerImpl(private val myPsiManager: PsiManager) : CoreJavaFileManager(myPsiManager), KotlinCliJavaFileManager {\n     private var perfManager: PerformanceManager? = null\n     private lateinit var index: JvmDependenciesIndex\n@@ -99,7 +98,8 @@\n \n     private fun findPsiClass(classId: ClassId, searchScope: GlobalSearchScope): PsiClass? {\n         return perfManager.tryMeasureSideTime(PhaseSideType.FindJavaClass) {\n-            findFileForTopLevelClass(classId, searchScope)?.virtualFile?.findPsiClassInVirtualFile(classId.relativeClassName.asString())\n+            val classFile = findFileForTopLevelClass(classId, searchScope)\n+            (@OptIn(VirtualFileBasedApi::class) classFile?.virtualFile)?.findPsiClassInVirtualFile(classId.relativeClassName.asString())\n         }\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10138#discussion_r4692402537"
+    },
+    "label": "NEGATIVE",
+    "description": "The VirtualFileBasedApi opt-in applies only to the file-handle access that requires it, not the enclosing class.",
+    "provenance": {
+        "workItemId": "pr-10138-dfd8ab14c7756353",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    },
+    "syntheticExampleId": "java-file-manager-handle-expression-opt-in"
+}

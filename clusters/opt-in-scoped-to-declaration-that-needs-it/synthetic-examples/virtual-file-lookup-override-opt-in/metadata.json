@@ -1,0 +1,11 @@
+{
+    "id": "virtual-file-lookup-override-opt-in",
+    "fileName": "VirtualFileLookupOverrideOptIn.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 19,
+            "end": 19
+        }
+    ]
+}

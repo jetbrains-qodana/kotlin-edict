@@ -1,0 +1,38 @@
+{
+    "id": "s-1d274a9053",
+    "idempotencyKey": "pr-9790-053c196bafe4492f|0|POSITIVE|plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/ErrorTypeCorrector.kt|832884d9a5082048629149c4c814890bb0bfca0d|461:461,492:492,708:708",
+    "fileRevision": {
+        "path": "plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/ErrorTypeCorrector.kt",
+        "revision": "832884d9a5082048629149c4c814890bb0bfca0d",
+        "expectedRanges": [
+            {
+                "start": 461,
+                "end": 461
+            },
+            {
+                "start": 492,
+                "end": 492
+            },
+            {
+                "start": 708,
+                "end": 708
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9790,
+        "title": "[Kapt] Emit type annotations in generated stubs",
+        "discussionMessages": [
+            "Can we reuse the already present type mapper instead of allocating a new one here and below?"
+        ],
+        "diffPositiveToNegative": "--- a/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/ErrorTypeCorrector.kt\n+++ b/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/ErrorTypeCorrector.kt\n@@ -70,4 +70,7 @@\n     private val fileSource = firFile.source\n \n+    // Correction always runs with a FIR session, so the converter's shared mapper is always available\n+    private val firJvmTypeMapper: FirJvmTypeMapper = converter.firJvmTypeMapper!!\n+\n     private val aliasedImports = mutableMapOf<String, Expression>().apply {\n         for (import in firFile.imports) {\n@@ -458,6 +466,6 @@\n         mode: TypeMappingMode,\n     ): Expression {\n         val session = converter.kaptContext.firSession!!\n-        val asmType = FirJvmTypeMapper(session).mapType(coneType, mode)\n+        val asmType = firJvmTypeMapper.mapType(coneType, mode)\n         val functionType = converter.makeClassType(asmType.internalName, typeAnnotations.annotationsHere())\n         val typeParameters = coneType.classId?.let(session.symbolProvider::getClassLikeSymbolByClassId)\n@@ -490,5 +497,5 @@\n+            return convertConeType(functionNType, TypeAnnotationCursor(typeAnnotations.annotationsHereAsRoot()), mode, false)\n         }\n \n-        val typeMapper = FirJvmTypeMapper(converter.kaptContext.firSession!!)\n         val sourceArguments = coneType.typeArguments.map { it.type ?: objectType }\n-        val runtimeType = typeMapper.buildSuspendFunctionRuntimeType(sourceArguments)\n+        val runtimeType = firJvmTypeMapper.buildSuspendFunctionRuntimeType(sourceArguments)\n@@ -705,6 +735,6 @@\n     ): Expression {\n         // Arrays are handled by convertArrayType; generic-argument mapping boxes primitives and value classes,\n         // so only class types are expected here.\n-        val asmType = FirJvmTypeMapper(session).mapType(coneType, TypeMappingMode.GENERIC_ARGUMENT)\n+        val asmType = firJvmTypeMapper.mapType(coneType, TypeMappingMode.GENERIC_ARGUMENT)\n         check(asmType.sort == Type.OBJECT) { \"Expected a class type for $coneType, but mapped to $asmType\" }\n         val resolvedName = converter.treeMaker.resolveQualifiedName(asmType.internalName)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9790#discussion_r4589401846"
+    },
+    "label": "POSITIVE",
+    "description": "The error-type corrector repeatedly allocates a FIR JVM type mapper for the same session instead of reusing the stub converter's mapper.",
+    "provenance": {
+        "workItemId": "pr-9790-053c196bafe4492f",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

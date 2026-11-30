@@ -1,0 +1,30 @@
+{
+    "id": "s-b814a40977",
+    "idempotencyKey": "pr-9845-5e7286993ae42f00|1|NEGATIVE|compiler/arguments/src/org/jetbrains/kotlin/arguments/description/JsCompilerArguments.kt|9150765a964d8ef4ea90e75b6bf723f4c835b6b2|129:129",
+    "fileRevision": {
+        "path": "compiler/arguments/src/org/jetbrains/kotlin/arguments/description/JsCompilerArguments.kt",
+        "revision": "9150765a964d8ef4ea90e75b6bf723f4c835b6b2",
+        "expectedRanges": [
+            {
+                "start": 129,
+                "end": 129
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9845,
+        "title": "[JS] Add -Xir-per-class compiler argument",
+        "discussionMessages": [
+            "2.5.20"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/arguments/src/org/jetbrains/kotlin/arguments/description/JsCompilerArguments.kt\n+++ b/compiler/arguments/src/org/jetbrains/kotlin/arguments/description/JsCompilerArguments.kt\n@@ -126,7 +126,7 @@\n         valueType = BooleanType.defaultFalse\n \n         lifecycle(\n-            introducedVersion = KotlinReleaseVersion.v2_5_0,\n+            introducedVersion = KotlinReleaseVersion.v2_5_20,\n         )\n         restrictedToCompilerPhase = KotlinCompilerPhase.BACKEND_COMPILATION\n     }\n@@ -248,6 +248,19 @@\n     }\n \n     compilerArgument {\n+        name = \"Xes-default-parameters\"\n+        compilerName = \"useEsDefaultParameters\"\n+        description =\n+            \"Compile functions with default arguments using the ES2015 default parameter syntax. Enabled by default in case of ES2015 target usage\".asReleaseDependent()\n+        valueType = BooleanType.defaultNull\n+\n+        lifecycle(\n+            introducedVersion = KotlinReleaseVersion.v2_5_20,\n+        )\n+        restrictedToCompilerPhase = KotlinCompilerPhase.BACKEND_COMPILATION\n+    }\n+\n+    compilerArgument {\n         name = \"Xes-long-as-bigint\"\n         compilerName = \"compileLongAsBigInt\"\n         description = \"Compile Long values as ES2020 bigint instead of object.\".asReleaseDependent()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9845#discussion_r4694101447"
+    },
+    "label": "NEGATIVE",
+    "description": "The compiler argument metadata declares 2.5.20 as the introduction version for -Xir-per-class.",
+    "provenance": {
+        "workItemId": "pr-9845-5e7286993ae42f00",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

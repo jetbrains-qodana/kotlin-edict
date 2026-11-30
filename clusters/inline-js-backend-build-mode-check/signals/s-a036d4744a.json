@@ -1,0 +1,30 @@
+{
+    "id": "s-a036d4744a",
+    "idempotencyKey": "pr-9978-c99091a7b66572a4|1|NEGATIVE|compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/lower/JsBlockDecomposerLowering.kt|4cac2b72df0bd0f472245fc543a8533250cab270|759:759",
+    "fileRevision": {
+        "path": "compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/lower/JsBlockDecomposerLowering.kt",
+        "revision": "4cac2b72df0bd0f472245fc543a8533250cab270",
+        "expectedRanges": [
+            {
+                "start": 759,
+                "end": 759
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9978,
+        "title": "[JS] Optimize default argument resolution into ES6 default parameter syntax",
+        "discussionMessages": [
+            "NIT. We could introduce a few properties within the context or configuration, as we have with `isIncremental`. So there will be `isOptimizedCompilation`/`isDebugFriendlyCompilation`, etc."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/lower/JsBlockDecomposerLowering.kt\n+++ b/compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/lower/JsBlockDecomposerLowering.kt\n@@ -13,7 +13,6 @@\n import org.jetbrains.kotlin.ir.IrElement\n import org.jetbrains.kotlin.ir.IrStatement\n import org.jetbrains.kotlin.ir.UNDEFINED_OFFSET\n-import org.jetbrains.kotlin.ir.backend.js.JsCommonBackendContext\n import org.jetbrains.kotlin.ir.backend.js.JsIrBackendContext\n import org.jetbrains.kotlin.ir.backend.js.ir.JsIrBuilder\n import org.jetbrains.kotlin.ir.backend.js.lower.calls.EqualityAndComparisonCallsTransformer\n@@ -102,7 +101,7 @@\n }\n \n private class BlockDecomposerTransformer(\n-    private val context: JsCommonBackendContext,\n+    private val context: JsIrBackendContext,\n     private val unreachableExpression: () -> IrExpression\n ) : IrElementTransformerVoid() {\n     private lateinit var function: IrDeclarationParent\n@@ -757,7 +756,7 @@\n \n             (newStatements.singleOrNull() as? IrExpression)?.let { expression ->\n                 // Unwrapping the block may result in worse debug info, so only do it when compiling for production.\n-                if (context.configuration.artifactConfigurations.all { it.production }) {\n+                if (!context.isDebugBuild) {\n                     return expression\n                 }\n             }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9978#discussion_r4627903172"
+    },
+    "label": "NEGATIVE",
+    "description": "The block-unwrapping guard uses the context's named debug-build property instead of inspecting production flags inline.",
+    "provenance": {
+        "workItemId": "pr-9978-c99091a7b66572a4",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

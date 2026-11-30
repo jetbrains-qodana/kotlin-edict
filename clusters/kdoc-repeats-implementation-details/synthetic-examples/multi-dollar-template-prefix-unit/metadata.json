@@ -1,0 +1,6 @@
+{
+    "id": "multi-dollar-template-prefix-unit",
+    "fileName": "KtPsiFactory.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,24 @@
+{
+    "id": "s-d00dfc82f5",
+    "idempotencyKey": "[\"github.com/JetBrains/kotlin\",\"opt-in-scoped-to-declaration-that-needs-it\",\"d4ca58ee2ba1c03df30ab56e8da3a543ab12662c\",\"commit-d4ca58ee2ba1c03d\",3,\"NEGATIVE\",\"compiler/fir/raw-fir/psi2fir/src/org/jetbrains/kotlin/fir/syntax/FirPsiSyntaxComponent.kt\",\"d4ca58ee2ba1c03df30ab56e8da3a543ab12662c\",[{\"start\":46,\"end\":46}]]",
+    "fileRevision": {
+        "path": "compiler/fir/raw-fir/psi2fir/src/org/jetbrains/kotlin/fir/syntax/FirPsiSyntaxComponent.kt",
+        "revision": "d4ca58ee2ba1c03df30ab56e8da3a543ab12662c",
+        "expectedRanges": [
+            {
+                "start": 46,
+                "end": 46
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "d4ca58ee2ba1c03df30ab56e8da3a543ab12662c"
+    },
+    "label": "NEGATIVE",
+    "description": "The PSI traversal opts in only on the expression that calls syntaxId() inside the callback.",
+    "provenance": {
+        "workItemId": "commit-d4ca58ee2ba1c03d"
+    },
+    "syntheticExampleId": "psi-traversal-callback-expression-opt-in"
+}

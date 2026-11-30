@@ -1,0 +1,24 @@
+{
+    "id": "s-caa16d43d3",
+    "idempotencyKey": "github.com/JetBrains/kotlin|deprecation-suppression-lacks-rationale|commit-593795392186cf63|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/nodejs/NodeJsPluginApplier.kt|52590de32084ed45db0f5c46a484d72a1ffc9ae0|52:52",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/nodejs/NodeJsPluginApplier.kt",
+        "revision": "52590de32084ed45db0f5c46a484d72a1ffc9ae0",
+        "expectedRanges": [
+            {
+                "start": 52,
+                "end": 52
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "593795392186cf63e13b5179ab1707a6d7801abe"
+    },
+    "label": "POSITIVE",
+    "description": "The Node.js environment setup function retains a deprecation-error suppression although its configuration calls are not deprecated.",
+    "provenance": {
+        "workItemId": "commit-593795392186cf63"
+    },
+    "syntheticExampleId": "s-caa16d43d3-nodejs-env-configuration"
+}

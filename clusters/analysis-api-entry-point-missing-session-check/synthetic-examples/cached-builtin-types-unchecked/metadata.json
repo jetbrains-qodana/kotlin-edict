@@ -1,0 +1,11 @@
+{
+    "id": "cached-builtin-types-unchecked",
+    "fileName": "KaFirTypeProvider.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 20,
+            "end": 20
+        }
+    ]
+}

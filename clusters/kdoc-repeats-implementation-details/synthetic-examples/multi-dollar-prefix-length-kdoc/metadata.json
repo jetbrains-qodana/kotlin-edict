@@ -1,0 +1,11 @@
+{
+    "id": "multi-dollar-prefix-length-kdoc",
+    "fileName": "MultiDollarPrefixLength.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 29,
+            "end": 29
+        }
+    ]
+}

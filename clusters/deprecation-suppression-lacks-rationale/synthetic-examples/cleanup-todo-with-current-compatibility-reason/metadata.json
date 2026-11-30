@@ -1,0 +1,6 @@
+{
+    "id": "cleanup-todo-with-current-compatibility-reason",
+    "fileName": "CleanupTodoWithCurrentCompatibilityReason.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

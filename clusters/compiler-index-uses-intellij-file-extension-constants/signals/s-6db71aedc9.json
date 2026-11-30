@@ -1,0 +1,31 @@
+{
+    "id": "s-6db71aedc9",
+    "idempotencyKey": "pr-10138-160751b97173150c|0|POSITIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/index/JvmDependenciesIndex.kt|d5a2e4439f65125e6725da784ffeb19ed264acc6|167:167",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/index/JvmDependenciesIndex.kt",
+        "revision": "d5a2e4439f65125e6725da784ffeb19ed264acc6",
+        "expectedRanges": [
+            {
+                "start": 167,
+                "end": 167
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10138,
+        "title": "Preparations for VFS-free index implementation",
+        "discussionMessages": [
+            "Consider not using `JavaFileType` and `JavaClassFileType` from intellij in `JavaFileExtension`. Eventually we would change them anyway, so why not now?",
+            "replaced with hardcoded stuff. Maybe we should introduce our own utilities someday."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/index/JvmDependenciesIndex.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/index/JvmDependenciesIndex.kt\n@@ -16,8 +16,6 @@\n \n package org.jetbrains.kotlin.cli.jvm.index\n \n-import com.intellij.ide.highlighter.JavaClassFileType\n-import com.intellij.ide.highlighter.JavaFileType\n import com.intellij.openapi.vfs.VirtualFile\n import com.intellij.util.io.URLUtil.JAR_SEPARATOR\n import org.jetbrains.kotlin.jvm.environment.JvmClasspathRootId\n@@ -25,6 +23,7 @@\n import org.jetbrains.kotlin.load.java.structure.impl.classFiles.BinaryClassFileHandle\n import org.jetbrains.kotlin.name.ClassId\n import org.jetbrains.kotlin.name.FqName\n+import org.jetbrains.kotlin.resolve.jvm.JvmClassFileNameUtils\n import org.jetbrains.kotlin.serialization.deserialization.METADATA_FILE_EXTENSION\n import java.nio.file.InvalidPathException\n import java.nio.file.Path\n@@ -164,8 +163,8 @@\n }\n \n enum class JavaFileExtension(val extension: String, val rootType: JavaRoot.RootType) {\n-    JAVA(JavaFileType.DEFAULT_EXTENSION, JavaRoot.RootType.SOURCE),\n-    CLASS(JavaClassFileType.DEFAULT_EXTENSION, JavaRoot.RootType.BINARY),\n+    JAVA(\"java\", JavaRoot.RootType.SOURCE),\n+    CLASS(JvmClassFileNameUtils.CLASS_FILE_EXTENSION, JavaRoot.RootType.BINARY),\n     SIG(\"sig\", JavaRoot.RootType.BINARY_SIG),\n     KOTLIN_METADATA(METADATA_FILE_EXTENSION, JavaRoot.RootType.BINARY),\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10138#discussion_r4692475956"
+    },
+    "label": "POSITIVE",
+    "description": "The compiler index depends on IntelliJ's JavaFileType just to obtain the Java source-file extension.",
+    "provenance": {
+        "workItemId": "pr-10138-160751b97173150c",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

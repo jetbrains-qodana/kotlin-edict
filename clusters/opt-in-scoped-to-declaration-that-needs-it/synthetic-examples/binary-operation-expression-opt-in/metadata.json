@@ -1,0 +1,6 @@
+{
+    "id": "binary-operation-expression-opt-in",
+    "fileName": "BinaryOperationExpressionOptIn.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

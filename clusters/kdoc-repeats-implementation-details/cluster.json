@@ -1,18 +1,54 @@
 {
     "id": "kdoc-repeats-implementation-details",
     "language": "Kotlin",
-    "status": "Invalid",
-    "predecessorId": "kdoc-repeats-implementation-details",
+    "status": "Generated",
+    "promotions": [
+        {
+            "id": "p-b13eba4696c629e137d67336",
+            "inspectionDigest": "d66b4d86e456b9145f4fa1f3db3389574330e6d7d7765c35459842e382ad675e",
+            "targetBranch": "main",
+            "targetPath": "inspections/kdoc-repeats-implementation-details.inspection.kts",
+            "pullRequest": {
+                "provider": "github",
+                "owner": "jetbrains-qodana",
+                "repository": "kotlin-edict",
+                "id": "5",
+                "url": "https://github.com/jetbrains-qodana/kotlin-edict/pull/5"
+            },
+            "state": "ON_REVIEW",
+            "createdAt": "2026-11-30T16:33:30.316680622Z",
+            "updatedAt": "2026-11-30T16:33:30.316680622Z"
+        }
+    ],
     "processedSignalIds": [
         "s-0508170397",
+        "s-16da208523",
+        "s-2523993825",
+        "s-2b5f191fb5",
         "s-30f2670008",
         "s-3531249b23",
         "s-39b6335419",
         "s-4c8085159c",
+        "s-4d018529ee",
+        "s-60487f2278",
         "s-6202eff4a4",
+        "s-66bd1b479c",
         "s-6f8784b607",
+        "s-70485ed780",
+        "s-746f5696d8",
         "s-7e997dcc83",
+        "s-952b265c77",
+        "s-97d89a142f",
+        "s-9b3d2add3d",
+        "s-a04ef5a001",
+        "s-a2fbc1779c",
+        "s-a65c46070f",
+        "s-b44df059f3",
+        "s-c906c1d3c3",
         "s-d362a200c3",
+        "s-e1f5629e46",
+        "s-e345c71e18",
+        "s-ec1c09f87a",
         "s-efdba3abe9",
         "s-f6bd7824d1"
     ]

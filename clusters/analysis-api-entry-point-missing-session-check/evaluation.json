@@ -1,0 +1,140 @@
+{
+    "inspectionHash": "f925f298b5516f4b24235fecd79c598fb0dc70a161c0cc727bf6e9ab7f3951a7",
+    "exampleSetDigest": "dc1e42cd9eaaea21dc50fcdf9d896234940457e087baa01475f4d0ff19c4d181",
+    "examples": {
+        "builtin-function-type-families-checked": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "builtin-function-type-families-without-session-check": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "cached-builtin-types-checked": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "cached-builtin-types-unchecked": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "chained-substitutor-first-with-entry-point-guard": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "chained-substitutor-second-unchecked": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 7,
+            "weight": 7
+        },
+        "class-type-copy-with-session-check": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "class-type-copy-without-validity-assertion": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 15,
+            "weight": 15
+        },
+        "component-asserts-own-session-token": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "diagnostic-interface-class-getter-without-lifetime-check": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 2,
+            "weight": 2
+        },
+        "find-kdoc-declaration-with-session-only-check": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "find-kdoc-declaration-without-session-check": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 8,
+            "weight": 8
+        },
+        "fir-only-symbol-getter-is-not-api-endpoint": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "jvm-type-descriptor-checked": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "jvm-type-descriptor-without-session-check": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "scope-aggregates-classifier-names-without-direct-check": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "session-component-guarded-by-psi-validity-assertion": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 4,
+            "weight": 4
+        },
+        "session-endpoint-checks-only-input-type": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "star-projection-without-session-check": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "star-type-projection-checked": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "aefb4b2e84040afff53ddcc3798c6e2b602d3d20",
+        "totalFindings": 409,
+        "reviewedFindings": 36,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/k9r282"
+    },
+    "inspectionName": "Analysis API entry point missing a direct lifetime check",
+    "inspectionDescription": "<html><body>\nReports explicit implementations of Analysis API functions and property accessors on lifetime-bound receivers\nthat do not directly check the receiver's validity and accessibility in the body.\nProtect the implementation with <code>withValidityAssertion</code>, <code>entryPointImplementation</code>\nwhere available, or an explicit assertion of the same lifetime.\n</body></html>",
+    "tp": 38,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

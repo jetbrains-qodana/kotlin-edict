@@ -1,0 +1,35 @@
+{
+    "id": "s-70f0049811",
+    "idempotencyKey": "pr-10225-b2c19c57056abc6e|2|NEGATIVE|analysis/analysis-api-platform-interface/src/org/jetbrains/kotlin/analysis/api/platform/projectStructure/KotlinProjectStructureProviderBase.kt|30d9b6142eaffc0ba9f26ce134962553aba47398|49:49,51:51",
+    "fileRevision": {
+        "path": "analysis/analysis-api-platform-interface/src/org/jetbrains/kotlin/analysis/api/platform/projectStructure/KotlinProjectStructureProviderBase.kt",
+        "revision": "30d9b6142eaffc0ba9f26ce134962553aba47398",
+        "expectedRanges": [
+            {
+                "start": 49,
+                "end": 49
+            },
+            {
+                "start": 51,
+                "end": 51
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10225,
+        "title": "[Analysis API] Support transparent copy origins for dangling files",
+        "discussionMessages": [
+            "This makes the getter non-null for every copy of a transparent origin, not only inside `analyzeCopy`. `K2IDEProjectStructureProvider.getModule` uses `danglingFileResolutionMode == null` to decide whether the cached module can be used, so such copies would get a new `KaDanglingFileModuleImpl` (with a new smart pointer) on every `getModule` call, i.e., in completion and inspections in injections. Could the override go into `KotlinProjectStructureProviderBase.computeSpecialModule` instead, keeping the getter for the explicitly set mode? An explicit `IGNORE_SELF` would still turn into `PREFER_SELF` there.",
+            "Good point! Moved the customization to `computeSpecialModule()` in https://github.com/JetBrains/kotlin/pull/10225/changes/ff75dab9664de83524472ef499b6a8fb2ab54a74."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-platform-interface/src/org/jetbrains/kotlin/analysis/api/platform/projectStructure/KotlinProjectStructureProviderBase.kt\n+++ b/analysis/analysis-api-platform-interface/src/org/jetbrains/kotlin/analysis/api/platform/projectStructure/KotlinProjectStructureProviderBase.kt\n@@ -36,7 +36,7 @@\n \n         if (file is KtFile && file.isDangling) {\n             val contextModule = computeContextModule(file)\n-            val resolutionMode = file.danglingFileResolutionMode ?: computeDefaultDanglingFileResolutionMode(file)\n+            val resolutionMode = computeDanglingFileResolutionMode(file)\n             return KaDanglingFileModuleImpl(listOf(file), contextModule, resolutionMode)\n         }\n \n@@ -44,6 +44,17 @@\n     }\n \n     @OptIn(KaExperimentalApi::class, KaImplementationDetail::class)\n+    private fun computeDanglingFileResolutionMode(file: KtFile): KaDanglingFileResolutionMode {\n+        val copyOrigin = file.copyOrigin\n+        if (copyOrigin is KtFile && copyOrigin.isTransparentCopyOrigin) {\n+            // 'IGNORE_SELF' takes declarations of the copy origin from the context module, which doesn't contain a transparent copy origin\n+            return KaDanglingFileResolutionMode.PREFER_SELF\n+        }\n+\n+        return file.danglingFileResolutionMode ?: computeDefaultDanglingFileResolutionMode(file)\n+    }\n+\n+    @OptIn(KaExperimentalApi::class, KaImplementationDetail::class)\n     private fun computeDefaultDanglingFileResolutionMode(file: KtFile): KaDanglingFileResolutionMode {\n         if (autoDanglingResolutionMode) {\n             return KaDanglingFileResolutionModeProvider.calculateMode(file)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10225#discussion_r4720853646"
+    },
+    "label": "NEGATIVE",
+    "description": "The project-structure provider applies PREFER_SELF for a copy of a transparent origin while computing its effective module mode, without changing the explicitly set mode.",
+    "provenance": {
+        "workItemId": "pr-10225-b2c19c57056abc6e",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

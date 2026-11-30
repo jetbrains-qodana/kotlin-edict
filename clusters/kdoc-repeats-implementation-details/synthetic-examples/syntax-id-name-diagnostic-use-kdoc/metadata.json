@@ -1,0 +1,6 @@
+{
+    "id": "syntax-id-name-diagnostic-use-kdoc",
+    "fileName": "SyntaxIdNameDiagnosticUse.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-27d8fc2301",
+    "idempotencyKey": "pr-10177-c4dd1f7f941a8d37|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirDiagnosticProvider.kt|cd35e7d4e73c169ef10772d2934384c8e27d3e97|88:88",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirDiagnosticProvider.kt",
+        "revision": "cd35e7d4e73c169ef10772d2934384c8e27d3e97",
+        "expectedRanges": [
+            {
+                "start": 88,
+                "end": 88
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10177,
+        "title": "KT-92016: [Analysis API] Keep the session instead of KaSymbolByFirBuilder",
+        "discussionMessages": [
+            "Transition to `KaFirSessionBoundOwner` receiver from just `KaLifetiimeOwner` might produce some sketchy cases... \n\n`KaFirDiagnostics` is an inner class of `KaFirDiagnosticProvider` (which is `KaFirSessionBoundOwner` now), so `entryPointImplementation` on `KaFirDiagnostics` endpoints is accessible but is taken from the outer class. ",
+            "But it is still correct behavior, just implicit. Anyway, there are no good reasons to have it as `inner` class",
+            "Done: it's a nested `KaFirSessionBoundOwner` that takes the session explicitly now, https://github.com/JetBrains/kotlin/pull/10177/commits/d6c9cddec20297a4257864445fa451680b5a0a47, and it moved to its own file, https://github.com/JetBrains/kotlin/pull/10177/commits/c8f2a04f14706555886c0ebc10ec2ee003ec9a34"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirDiagnosticProvider.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirDiagnosticProvider.kt\n@@ -10,6 +9,5 @@\n import org.jetbrains.kotlin.analysis.api.diagnostics.KaDiagnostics\n import org.jetbrains.kotlin.analysis.api.fir.KaFirSession\n-import org.jetbrains.kotlin.analysis.api.fir.asKaDiagnostic\n+import org.jetbrains.kotlin.analysis.api.fir.diagnostics.KaFirDiagnostics\n import org.jetbrains.kotlin.analysis.api.fir.entryPointImplementation\n import org.jetbrains.kotlin.analysis.api.internals.KaInternalsDiagnosticProvider\n-import org.jetbrains.kotlin.analysis.api.lifetime.KaLifetimeToken\n@@ -33,13 +24,0 @@\n-    /**\n-     * A [KaDiagnostics] query. The query is immutable: every modifier returns a new instance, so it can be safely reused and adjusted.\n-     */\n-    private inner class KaFirDiagnostics(\n-        private val element: KtElement,\n-        private val directOnly: Boolean,\n-        private val checkerKinds: Set<KaDiagnosticCheckerKind>,\n-        private val includingSuppressed: Boolean,\n-    ) : KaDiagnostics {\n-        override val token: KaLifetimeToken get() = analysisSession.token\n-\n-        override fun withCheckers(kinds: Set<KaDiagnosticCheckerKind>): KaDiagnostics = withValidityAssertion {\n-            if (kinds == checkerKinds) return this\n@@ -65,38 +25,4 @@\n-            )\n-        }\n-\n-        override fun directOnly(direct: Boolean): KaDiagnostics = withValidityAssertion {\n-            if (directOnly == direct) return this\n-\n-            KaFirDiagnostics(\n-                element = element,\n-                directOnly = direct,\n-                checkerKinds = checkerKinds,\n-                includingSuppressed = includingSuppressed,\n-            )\n-        }\n-\n-        override fun iterator(): Iterator<KaDiagnosticWithPsi<*>> = withValidityAssertion {\n-            // There is nothing to compute if no checkers were requested\n-            if (checkerKinds.isEmpty()) {\n-                emptyList<KaDiagnosticWithPsi<*>>().iterator()\n-            } else {\n-                compute().iterator()\n-            }\n-        }\n-\n-        private fun compute(): Sequence<KaDiagnosticWithPsi<*>> = entryPointImplementation(element) {\n-            val filter = checkerKinds.asLLFilter()\n-\n-            element.diagnostics(resolutionFacade = resolutionFacade, filter = filter, isRecursive = !directOnly)\n-                .filter { includingSuppressed || !it.isSuppressed }\n-                .map { it.asKaDiagnostic() }\n-        }\n-\n-        private fun Set<KaDiagnosticCheckerKind>.asLLFilter() = DiagnosticCheckerFilter(\n-            runDefaultCheckers = KaDiagnosticCheckerKind.COMMON in this,\n-            runExtraCheckers = KaDiagnosticCheckerKind.EXTENDED in this,\n-            runExperimentalCheckers = KaDiagnosticCheckerKind.EXPERIMENTAL in this,\n+            analysisSession = analysisSession,\n         )\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10177#discussion_r4712363318"
+    },
+    "label": "POSITIVE",
+    "description": "The inner diagnostic query calls entryPointImplementation with its enclosing provider as the implicit session owner.",
+    "provenance": {
+        "workItemId": "pr-10177-c4dd1f7f941a8d37",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

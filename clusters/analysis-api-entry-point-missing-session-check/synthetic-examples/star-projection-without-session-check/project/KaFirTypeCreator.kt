@@ -1,0 +1,38 @@
+@file:Suppress("DEPRECATION")
+
+package org.jetbrains.kotlin.analysis.api.fir.components
+
+import org.jetbrains.kotlin.analysis.api.KaExperimentalApi
+import org.jetbrains.kotlin.analysis.api.KaImplementationDetail
+import org.jetbrains.kotlin.analysis.api.fir.KaFirSession
+import org.jetbrains.kotlin.analysis.api.fir.types.KaFirStarTypeProjection
+import org.jetbrains.kotlin.analysis.api.lifetime.KaLifetimeOwner
+import org.jetbrains.kotlin.analysis.api.lifetime.KaLifetimeToken
+import org.jetbrains.kotlin.analysis.api.types.KaStarTypeProjection
+
+internal class KaFirTypeCreator(
+    override val analysisSessionProvider: () -> KaFirSession,
+) : KaFirSessionComponent(), KaInternalsTypeCreator {
+    override fun buildStarTypeProjection(): KaStarTypeProjection = KaFirStarTypeProjection(token)
+}
+
+@KaImplementationDetail
+@SubclassOptInRequired(KaImplementationDetail::class)
+public interface KaInternalsTypeCreator {
+    @KaExperimentalApi
+    public fun buildStarTypeProjection(): KaStarTypeProjection
+}
+
+internal abstract class KaFirSessionComponent : KaFirSessionBoundOwner {
+    abstract val analysisSessionProvider: () -> KaFirSession
+
+    final override val analysisSession: KaFirSession
+        get() = analysisSessionProvider()
+}
+
+internal interface KaFirSessionBoundOwner : KaLifetimeOwner {
+    val analysisSession: KaFirSession
+
+    override val token: KaLifetimeToken
+        get() = analysisSession.token
+}

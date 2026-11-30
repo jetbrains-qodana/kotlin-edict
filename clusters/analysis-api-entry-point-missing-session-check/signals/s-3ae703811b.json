@@ -1,0 +1,32 @@
+{
+    "id": "s-3ae703811b",
+    "idempotencyKey": "pr-10177-0e20194f08069c92|12|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirTypeProvider.kt|cd35e7d4e73c169ef10772d2934384c8e27d3e97|54:54",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirTypeProvider.kt",
+        "revision": "cd35e7d4e73c169ef10772d2934384c8e27d3e97",
+        "expectedRanges": [
+            {
+                "start": 54,
+                "end": 54
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10177,
+        "title": "KT-92016: [Analysis API] Keep the session instead of KaSymbolByFirBuilder",
+        "discussionMessages": [
+            "Any reason why some endpoints still don't have any assertion?\n\nSome examples:\n- `KaFirKDocProvider.findKDoc`\n- `KaFirTypeInformationProvider.builtinFunctionTypeFamilies`\n- `KaFirJavaInteroperabilityComponent.mapToJvmTypeDescriptor`\n- `KaFirChainedSubstitutor.first/second`",
+            "The earlier pass only caught implementations that reopened the session; ones that never needed it slipped through. I went through all session-bound owners, and six were left. They assert now: https://github.com/JetBrains/kotlin/pull/10177/commits/22ea3ce2e216420b45d6f5464e96c86de0d5bc20. `findKDoc(KtDeclaration)` checks only the session, since the declaration may come from library sources outside the analysis scope."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirTypeProvider.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirTypeProvider.kt\n@@ -51,7 +51,7 @@\n         KaFirBuiltInTypes(analysisSession.resolutionFacade.useSiteFirSession.builtinTypes, analysisSession)\n     }\n \n-    override fun builtinTypes(): KaBuiltinTypes = cachedBuiltinTypes\n+    override fun builtinTypes(): KaBuiltinTypes = entryPointImplementation { cachedBuiltinTypes }\n \n     override fun varargArrayType(symbol: KaValueParameterSymbol): KaType? = entryPointImplementation {\n         if (!symbol.isVararg) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10177#discussion_r4712519175"
+    },
+    "label": "POSITIVE",
+    "description": "The session-bound builtinTypes endpoint returns its cached value without validating the analysis session.",
+    "provenance": {
+        "workItemId": "pr-10177-0e20194f08069c92",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    },
+    "syntheticExampleId": "cached-builtin-types-unchecked"
+}

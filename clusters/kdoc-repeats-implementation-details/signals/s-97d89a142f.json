@@ -20,5 +20,6 @@
     "description": "The facade lookup KDoc states the library-only scope without referring to a concrete decompiler class.",
     "provenance": {
         "workItemId": "commit-6a77d743d4638d59"
-    }
+    },
+    "syntheticExampleId": "library-only-internal-facade-lookup"
 }

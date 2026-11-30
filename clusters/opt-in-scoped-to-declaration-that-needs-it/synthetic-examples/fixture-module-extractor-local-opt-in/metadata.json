@@ -1,0 +1,6 @@
+{
+    "id": "fixture-module-extractor-local-opt-in",
+    "fileName": "TestDataDirectives.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

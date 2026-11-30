@@ -1,0 +1,11 @@
+{
+    "id": "unrelated-super-constructor-compatibility-comment",
+    "fileName": "UnrelatedSuperConstructorCompatibilityComment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 6
+        }
+    ]
+}

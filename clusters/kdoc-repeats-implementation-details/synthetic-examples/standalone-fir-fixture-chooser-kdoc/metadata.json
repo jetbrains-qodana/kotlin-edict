@@ -1,0 +1,12 @@
+{
+    "id": "standalone-fir-fixture-chooser-kdoc",
+    "fileName": "AbstractStandaloneLibraryGetOrBuildFirTest.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 11
+        }
+    ],
+    "contextPath": "analysis/analysis-api-standalone/testFixtures/org/jetbrains/kotlin/analysis/api/standalone/fir/test/cases/lowLevelFir/AbstractStandalonePsiClassResolveToFirSymbolTest.kt"
+}

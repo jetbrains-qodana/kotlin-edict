@@ -1,0 +1,6 @@
+{
+    "id": "bare-modality-in-unrelated-constructor",
+    "fileName": "BareModalityInUnrelatedConstructor.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

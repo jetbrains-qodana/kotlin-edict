@@ -1,0 +1,32 @@
+{
+    "id": "s-e1f5629e46",
+    "idempotencyKey": "pr-10050-4166b72da8996fc3|0|POSITIVE|analysis/analysis-api-standalone/testFixtures/org/jetbrains/kotlin/analysis/api/standalone/fir/test/cases/lowLevelFir/AbstractStandaloneLibraryGetOrBuildFirTest.kt|cdc54f7f8847ca201e0069ad7e4f142e587e155b|13:15",
+    "fileRevision": {
+        "path": "analysis/analysis-api-standalone/testFixtures/org/jetbrains/kotlin/analysis/api/standalone/fir/test/cases/lowLevelFir/AbstractStandaloneLibraryGetOrBuildFirTest.kt",
+        "revision": "cdc54f7f8847ca201e0069ad7e4f142e587e155b",
+        "expectedRanges": [
+            {
+                "start": 13,
+                "end": 15
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10050,
+        "title": "KT-91834 [Analysis API] `LLStandaloneFirElementByPsiElementChooser` crashes on createEmptySession()",
+        "discussionMessages": [
+            "If we have a comment here, I would formulate it a bit more broadly. What's the general appeal for having these tests for Standalone?\n\nThis comment weighs the current context too heavily.",
+            "Made the comment more generic https://github.com/JetBrains/kotlin/pull/10050/changes/2e26aa4b18080c9b2bb2698e27defd3b50900709"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-standalone/testFixtures/org/jetbrains/kotlin/analysis/api/standalone/fir/test/cases/lowLevelFir/AbstractStandaloneLibraryGetOrBuildFirTest.kt\n+++ b/analysis/analysis-api-standalone/testFixtures/org/jetbrains/kotlin/analysis/api/standalone/fir/test/cases/lowLevelFir/AbstractStandaloneLibraryGetOrBuildFirTest.kt\n@@ -10,9 +10,15 @@\n import org.jetbrains.kotlin.analysis.test.framework.test.configurators.AnalysisApiTestConfigurator\n \n /**\n- * In Standalone mode, FIR declarations of binary libraries are deserialized from class files and have no PSI, so the FIR declaration\n- * for a decompiled declaration is found by comparing their components with\n- * [LLStandaloneFirElementByPsiElementChooser][org.jetbrains.kotlin.analysis.api.standalone.fir.services.LLStandaloneFirElementByPsiElementChooser].\n+ * Runs the library `getOrBuildFir` tests in Standalone mode, which handles binary libraries differently from the IDE mode. The FIR of\n+ * library declarations is deserialized from library files instead of being built from stubs, so it has no PSI. To find the FIR declaration\n+ * of a decompiled declaration, the IDE mode looks for the FIR declaration whose PSI is the decompiled declaration, which isn't possible\n+ * here. Instead, Standalone mode takes the deserialized FIR declarations with the same name, such as overloads, and picks the one whose\n+ * signature matches the decompiled declaration: its receiver type, parameters, type parameters and return type. The IDE mode tests don't\n+ * cover any of this.\n+ *\n+ * The tests share the test data of [AbstractLibraryGetOrBuildFirTest], and only the results that differ from the IDE mode ones are recorded\n+ * in `.standalone.fir.txt` files. This way, the test data also shows how the FIR of library declarations differs between the two modes.\n  */\n abstract class AbstractStandaloneLibraryGetOrBuildFirTest : AbstractLibraryGetOrBuildFirTest() {\n     override val configurator: AnalysisApiTestConfigurator =\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10050#discussion_r4698185053"
+    },
+    "label": "POSITIVE",
+    "description": "The Standalone test fixture's KDoc names the declaration chooser but does not explain what testing Standalone adds beyond the IDE-mode suite.",
+    "provenance": {
+        "workItemId": "pr-10050-4166b72da8996fc3",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    },
+    "syntheticExampleId": "standalone-fir-fixture-chooser-kdoc"
+}

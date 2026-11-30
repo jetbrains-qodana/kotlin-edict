@@ -72,6 +72,14 @@
         "precision": 1.0
     },
     {
+        "clusterId": "fir-status-construction-needs-qualified-modality-and-visibility",
+        "digest": "1a052311028b9bfbb3b675e6b083bdf60cefb91ca4d46d87bf234f50b68e3d6b",
+        "path": "inspections/fir-status-construction-needs-qualified-modality-and-visibility.inspection.kts",
+        "inspectionName": "Unqualified modality or effective visibility in FIR status construction",
+        "inspectionDescription": "<html><body>\nReports unqualified <code>Modality</code> entries and <code>EffectiveVisibility</code> objects\npassed directly to the corresponding parameters of FIR declaration status constructors.\nWrite the owner explicitly, such as <code>Modality.FINAL</code> or <code>EffectiveVisibility.Local</code>,\nso that the status argument is readable without inferring its type from the constructor or imports.\n</body></html>",
+        "precision": 1.0
+    },
+    {
         "clusterId": "syntax-id-declarations-in-overly-general-package",
         "digest": "b69b5d975f553c5ef4dced362ecdc14cca07490a97f8cdbe408604b8df62e198",
         "path": "inspections/syntax-id-declarations-in-overly-general-package.inspection.kts",

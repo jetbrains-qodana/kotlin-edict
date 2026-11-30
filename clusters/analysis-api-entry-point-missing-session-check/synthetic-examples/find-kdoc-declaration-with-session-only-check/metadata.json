@@ -1,0 +1,6 @@
+{
+    "id": "find-kdoc-declaration-with-session-only-check",
+    "fileName": "KaFirKDocProvider.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

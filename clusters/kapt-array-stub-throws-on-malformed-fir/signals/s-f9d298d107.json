@@ -1,0 +1,30 @@
+{
+    "id": "s-f9d298d107",
+    "idempotencyKey": "pr-9790-9e9be06dfb2fec76|0|POSITIVE|plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/ErrorTypeCorrector.kt|832884d9a5082048629149c4c814890bb0bfca0d|206:208",
+    "fileRevision": {
+        "path": "plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/ErrorTypeCorrector.kt",
+        "revision": "832884d9a5082048629149c4c814890bb0bfca0d",
+        "expectedRanges": [
+            {
+                "start": 206,
+                "end": 208
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9790,
+        "title": "[Kapt] Emit type annotations in generated stubs",
+        "discussionMessages": [
+            "Please, avoid crashing KAPT on malformed FIR. Better to use a fallback, like invariant projection here. Ditto below."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/ErrorTypeCorrector.kt\n+++ b/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/ErrorTypeCorrector.kt\n@@ -201,26 +204,31 @@\n                 }\n \n                 componentConeType.isNonPrimitiveArray -> {\n-                    val writtenRef = componentFirType.unwrapResolvedTypeRef()\n-                    // convert() normalizes aliases, so written and resolved array components must agree.\n-                    val projection = checkNotNull(\n-                        (writtenRef as? FirUserTypeRef)?.qualifier?.lastOrNull()?.typeArgumentList?.typeArguments?.singleOrNull()\n-                    ) { \"An expanded array type must have exactly one written type argument\" }\n-                    val coneProjection = checkNotNull(componentConeType.typeArguments.singleOrNull()) {\n-                        \"An expanded array type must have exactly one resolved type argument\"\n+                    fun erasedArrayType(): Expression {\n+                        // The backend can emit annotations on the erased component, but deeper paths no longer have a target.\n+                        val element = converter.makeClassType(\"java/lang/Object\", componentAnnotations.arrayElement().annotationsHere())\n+                        return converter.makeArrayType(element, dimensions, isVararg)\n                     }\n+\n+                    // Fallback for defensive checks against malformed FIR and unexpected states. No use cases have actual reproducers so far.\n+                    fun fallback(): Expression = erasedArrayType()\n+\n                     dimensions.add(componentAnnotations.annotationsHere())\n \n+                    val writtenRef = componentFirType.unwrapResolvedTypeRef()\n+                    // convert() normalizes aliases, so written and resolved array components must agree.\n+                    val projection: FirTypeProjection = (writtenRef as? FirUserTypeRef)?.qualifier?.lastOrNull()\n+                        ?.typeArgumentList?.typeArguments?.singleOrNull()\n+                        ?: return fallback() // An expanded array type must have exactly one written type argument\n+                    val coneProjection: ConeTypeProjection = componentConeType.typeArguments.singleOrNull()\n+                        ?: return fallback() // An expanded array type must have exactly one resolved type argument\n                     // Match AbstractTypeMapper.mapArrayType: in-projected and star-projected arrays erase to Object[].\n                     if (coneProjection.kind == ProjectionKind.IN || coneProjection.kind == ProjectionKind.STAR) {\n-                        // The backend can emit annotations on the erased component, but deeper paths no longer have a target.\n-                        val element = converter.makeClassType(\"java/lang/Object\", componentAnnotations.arrayElement().annotationsHere())\n-                        return converter.makeArrayType(element, dimensions, isVararg)\n+                        return erasedArrayType()\n                     }\n-                    val argumentFirType = checkNotNull((projection as? FirTypeProjectionWithVariance)?.typeRef) {\n-                        \"A non-erased array component must have a written type reference\"\n-                    }\n-                    val argumentConeType = (coneProjection as ConeKotlinTypeProjection).type\n+                    val argumentFirType: FirTypeRef = (projection as? FirTypeProjectionWithVariance)?.typeRef\n+                        ?: return fallback() // A non-erased array component must have a written type reference\n+                    val argumentConeType: ConeKotlinType = (coneProjection as ConeKotlinTypeProjection).type\n                     componentMode = componentMode.toGenericArgumentMode(\n                         with(session.typeContext) { coneProjection.getVariance().convertVariance() }, ofArray = true,\n                     )\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9790#discussion_r4588935110"
+    },
+    "label": "POSITIVE",
+    "description": "Kapt aborts reference-array stub conversion when it cannot recover exactly one written FIR type argument.",
+    "provenance": {
+        "workItemId": "pr-9790-9e9be06dfb2fec76",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

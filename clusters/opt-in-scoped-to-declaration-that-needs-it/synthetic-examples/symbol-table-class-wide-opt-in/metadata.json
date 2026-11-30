@@ -1,0 +1,12 @@
+{
+    "id": "symbol-table-class-wide-opt-in",
+    "fileName": "SymbolTableOptIn.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 15,
+            "end": 15
+        }
+    ],
+    "contextPath": "libraries/stdlib/wasm/js/builtins/kotlin/Throwable.kt"
+}

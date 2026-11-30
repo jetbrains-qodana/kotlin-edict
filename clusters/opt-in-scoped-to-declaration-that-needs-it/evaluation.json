@@ -1,0 +1,164 @@
+{
+    "inspectionHash": "68085f4dda3720c11add9b408ba8685c7747bf718fb41b06b2776dc0c7d4c794",
+    "exampleSetDigest": "c03f79683d8b141b206d24f288e1244bc38b7d8659d7a40e4752d31562ae1a5f",
+    "examples": {
+        "binary-operation-expression-opt-in": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "fixture-module-extractor-local-opt-in": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "fixture-parser-function-opt-in": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 7,
+            "weight": 7
+        },
+        "function-wide-project-environment-opt-in": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 5,
+            "weight": 5
+        },
+        "function-with-different-file-opt-in": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "java-file-manager-class-wide-virtual-file-opt-in": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "java-file-manager-handle-expression-opt-in": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "light-tree-callback-expression-opt-in": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "member-with-different-enclosing-opt-in": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "opt-in-for-indexed-operator": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "opt-in-on-callee-outside-stable-callback": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "opt-in-required-by-both-indexed-writes": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "opt-in-required-by-supertype-header": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "prepare-scopes-repl-branch-opt-in": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 5,
+            "weight": 5
+        },
+        "psi-traversal-callback-expression-opt-in": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "repl-snippet-expression-opt-in": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "scoped-project-environment-opt-ins": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "source-child-traversal-opt-in": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 6,
+            "weight": 6
+        },
+        "source-or-binary-virtual-file-expression-opt-in": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "symbol-table-class-wide-opt-in": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 8,
+            "weight": 8
+        },
+        "virtual-file-header-expression-opt-in": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "virtual-file-header-override-opt-in": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "virtual-file-lookup-override-opt-in": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 6,
+            "weight": 6
+        },
+        "when-condition-operation-function-opt-in": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 2,
+            "weight": 2
+        }
+    },
+    "projectReview": {
+        "projectRevision": "aefb4b2e84040afff53ddcc3798c6e2b602d3d20",
+        "totalFindings": 611,
+        "reviewedFindings": 39,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/Rm8qeK"
+    },
+    "inspectionName": "Declaration-wide opt-in with localized uses",
+    "inspectionDescription": "<html><body>\nReports single-marker <code>@OptIn</code> on functions and classes when resolved uses of the marker\nare in the body, not in the declaration header, and are limited to an expression body or a\nsubset of statements, callback bodies, or class members. Consider acknowledging the opt-in closer to those uses.\n</body></html>",
+    "tp": 43,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9772727272727273,
+    "f1": 0.9885057471264368
+}

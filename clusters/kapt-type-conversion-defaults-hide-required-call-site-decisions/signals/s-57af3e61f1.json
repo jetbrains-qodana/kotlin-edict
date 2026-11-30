@@ -1,0 +1,42 @@
+{
+    "id": "s-57af3e61f1",
+    "idempotencyKey": "pr-9790-e6c558d06301423d|0|POSITIVE|plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/KaptStubConverter.kt|832884d9a5082048629149c4c814890bb0bfca0d|224:224,235:235,248:248,259:259",
+    "fileRevision": {
+        "path": "plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/KaptStubConverter.kt",
+        "revision": "832884d9a5082048629149c4c814890bb0bfca0d",
+        "expectedRanges": [
+            {
+                "start": 224,
+                "end": 224
+            },
+            {
+                "start": 235,
+                "end": 235
+            },
+            {
+                "start": 248,
+                "end": 248
+            },
+            {
+                "start": 259,
+                "end": 259
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9790,
+        "title": "[Kapt] Emit type annotations in generated stubs",
+        "discussionMessages": [
+            "Please, avoid adding default parameters if the function does not have any - it is easier to review all the call sites and to check, that they are not broken."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/KaptStubConverter.kt\n+++ b/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/KaptStubConverter.kt\n@@ -211,7 +255,7 @@\n \n     private var done = false\n \n-    private val firJvmTypeMapper: FirJvmTypeMapper? = kaptContext.firSession?.let(::FirJvmTypeMapper)\n+    internal val firJvmTypeMapper: FirJvmTypeMapper? = kaptContext.firSession?.let(::FirJvmTypeMapper)\n \n     private val irTypeSystem = IrTypeSystemContextImpl(kaptContext.irBuiltIns)\n \n@@ -221,8 +265,8 @@\n     internal fun projectLegacyFunctionTypeKindsIfNeeded(\n         typeRef: FirTypeRef?,\n         typeMappingMode: TypeMappingMode,\n-        typeAnnotations: List<Pair<TypePath?, Annotation>> = emptyList(),\n-        isVararg: Boolean = false,\n+        typeAnnotations: List<Pair<TypePath?, Annotation>>,\n+        isVararg: Boolean,\n     ): Expression? {\n         val firType = typeRef?.coneTypeOrNull ?: return null\n         val projectedType = legacyFunctionTypeKindProjector?.projectIfNeeded(firType) ?: return null\n@@ -232,8 +276,8 @@\n     internal fun convertFirType(\n         type: ConeKotlinType,\n         typeMappingMode: TypeMappingMode,\n-        typeAnnotations: List<Pair<TypePath?, Annotation>> = emptyList(),\n-        isVararg: Boolean = false,\n+        typeAnnotations: List<Pair<TypePath?, Annotation>>,\n+        isVararg: Boolean,\n     ): Expression? {\n         val typeMapper = firJvmTypeMapper ?: return null\n         val signatureWriter = BothSignatureWriter(BothSignatureWriter.Mode.TYPE)\n@@ -245,8 +289,8 @@\n     private fun parseTypeSignatureOrUseAsmType(\n         signature: String?,\n         asmType: Type,\n-        typeAnnotations: List<Pair<TypePath?, Annotation>> = emptyList(),\n-        isVararg: Boolean = false,\n+        typeAnnotations: List<Pair<TypePath?, Annotation>>,\n+        isVararg: Boolean,\n     ): Expression =\n         if (signature != null) {\n             signatureParser.parseTypeSignature(signature, typeAnnotations, isVararg)\n@@ -256,8 +300,8 @@\n \n     private fun makeTypeFromAsmType(\n         asmType: Type,\n-        typeAnnotations: List<Pair<TypePath?, Annotation>> = emptyList(),\n-        isVararg: Boolean = false,\n+        typeAnnotations: List<Pair<TypePath?, Annotation>>,\n+        isVararg: Boolean,\n     ): Expression {\n         fun TypePath?.requiresGenericSignature(): Boolean =\n             this != null && (0 until length).any { index ->\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9790#discussion_r4589428242"
+    },
+    "label": "POSITIVE",
+    "description": "The new type-annotation argument silently defaults to an empty list in type-conversion helpers, so unchanged call sites need not account for whether annotations should be forwarded.",
+    "provenance": {
+        "workItemId": "pr-9790-e6c558d06301423d",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

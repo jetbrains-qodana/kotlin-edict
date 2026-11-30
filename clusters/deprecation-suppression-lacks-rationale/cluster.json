@@ -1,5 +1,34 @@
 {
     "id": "deprecation-suppression-lacks-rationale",
     "language": "Kotlin",
-    "status": "Pending"
+    "status": "Generated",
+    "promotions": [
+        {
+            "id": "p-bdd22d17f4e93f24e350d8ad",
+            "inspectionDigest": "4a9770c528adabe35c603a397ed703f3f692c29abb180a4d0f5a8db6f9170b0a",
+            "targetBranch": "main",
+            "targetPath": "inspections/deprecation-suppression-lacks-rationale.inspection.kts",
+            "pullRequest": {
+                "provider": "github",
+                "owner": "jetbrains-qodana",
+                "repository": "kotlin-edict",
+                "id": "4",
+                "url": "https://github.com/jetbrains-qodana/kotlin-edict/pull/4"
+            },
+            "state": "ON_REVIEW",
+            "createdAt": "2026-11-30T16:33:23.343567964Z",
+            "updatedAt": "2026-11-30T16:33:23.343567964Z"
+        }
+    ],
+    "processedSignalIds": [
+        "s-1186c0ba8b",
+        "s-392c4954f4",
+        "s-6bb77cad4c",
+        "s-7764af113c",
+        "s-7a68bd5b7b",
+        "s-98d9ee943c",
+        "s-b0e494bc67",
+        "s-caa16d43d3",
+        "s-d5b7895ad7"
+    ]
 }

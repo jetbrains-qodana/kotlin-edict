@@ -1,0 +1,6 @@
+{
+    "id": "foreign-value-status-qualified-arguments",
+    "fileName": "ForeignValueStatusQualifiedArguments.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

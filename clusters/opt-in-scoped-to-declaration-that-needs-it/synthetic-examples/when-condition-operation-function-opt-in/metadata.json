@@ -1,0 +1,11 @@
+{
+    "id": "when-condition-operation-function-opt-in",
+    "fileName": "WhenConditionOperationFunctionOptIn.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 33,
+            "end": 33
+        }
+    ]
+}

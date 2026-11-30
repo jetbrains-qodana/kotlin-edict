@@ -1,0 +1,30 @@
+{
+    "id": "s-8d02018a10",
+    "idempotencyKey": "pr-10138-c93387a85056ca73|1|NEGATIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/index/SingleJavaFileRootsIndex.kt|d0b42150ad0f02be044371e2d879e0c49bb0f4f2|48:48",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/index/SingleJavaFileRootsIndex.kt",
+        "revision": "d0b42150ad0f02be044371e2d879e0c49bb0f4f2",
+        "expectedRanges": [
+            {
+                "start": 48,
+                "end": 48
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10138,
+        "title": "Preparations for VFS-free index implementation",
+        "discussionMessages": [
+            "It should be `@VirtualFileBasedApi`, not opt-in."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/index/SingleJavaFileRootsIndex.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/index/SingleJavaFileRootsIndex.kt\n@@ -45,7 +45,7 @@\n     private val classesByPackage: MutableMap<FqName, MutableList<ClassId>> = Object2ObjectOpenHashMap()\n     private val allPackages: MutableSet<FqName> = ObjectOpenHashSet()\n \n-    @OptIn(VirtualFileBasedApi::class)\n+    @VirtualFileBasedApi\n     fun findJavaSourceClass(classId: ClassId): VirtualFile? = findJavaSourceClassFile(classId)?.virtualFile\n \n     fun findJavaSourceClassFile(classId: ClassId): BinaryClassFileHandle? {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10138#discussion_r4692375296"
+    },
+    "label": "NEGATIVE",
+    "description": "The VirtualFile-returning method carries VirtualFileBasedApi directly, so callers must acknowledge that requirement.",
+    "provenance": {
+        "workItemId": "pr-10138-c93387a85056ca73",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

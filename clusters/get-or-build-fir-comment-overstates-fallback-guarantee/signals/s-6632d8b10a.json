@@ -1,0 +1,32 @@
+{
+    "id": "s-6632d8b10a",
+    "idempotencyKey": "pr-10182-2866dc775aeb7a33|1|NEGATIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirEvaluator.kt|c8e7d6272f498ed573137f0a8a68b9948b212f41|48:49",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirEvaluator.kt",
+        "revision": "c8e7d6272f498ed573137f0a8a68b9948b212f41",
+        "expectedRanges": [
+            {
+                "start": 48,
+                "end": 49
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10182,
+        "title": "KT-91815 [Analysis API] Drop PSI-based `expressionType` for labels and delegation references",
+        "discussionMessages": [
+            "/final",
+            ">For invalid code without FIR, ..., `getOrBuildFir` returns the FIR of an enclosing element\n\nThere are no such guarantees. In some cases we return; in others, we don't",
+            "So `returns` should be replaced with `might return`"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirEvaluator.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirEvaluator.kt\n@@ -9,6 +9,7 @@\n import org.jetbrains.kotlin.analysis.api.base.KaConstantValue\n import org.jetbrains.kotlin.analysis.api.fir.KaErrorConstantValueImpl\n import org.jetbrains.kotlin.analysis.api.fir.KaFirSession\n+import org.jetbrains.kotlin.analysis.api.fir.entryPointImplementation\n import org.jetbrains.kotlin.analysis.api.fir.evaluate.FirAnnotationValueConverter\n import org.jetbrains.kotlin.analysis.api.fir.evaluate.FirCompileTimeConstantEvaluator\n import org.jetbrains.kotlin.analysis.api.internals.KaInternalsEvaluator\n@@ -22,13 +23,13 @@\n internal class KaFirEvaluator(\n     override val analysisSessionProvider: () -> KaFirSession\n ) : KaFirSessionComponent(), KaInternalsEvaluator {\n-    override fun evaluate(expression: KtExpression): KaConstantValue? = expression.withPsiValidityAssertion {\n+    override fun evaluate(expression: KtExpression): KaConstantValue? = entryPointImplementation(expression) {\n         return evaluateFir(expression.getOrBuildFir(resolutionFacade), expression)\n     }\n \n-    override fun evaluateAsAnnotationValue(expression: KtExpression): KaAnnotationValue? = expression.withPsiValidityAssertion {\n+    override fun evaluateAsAnnotationValue(expression: KtExpression): KaAnnotationValue? = entryPointImplementation(expression) {\n         return (expression.getOrBuildFir(resolutionFacade) as? FirExpression)?.let {\n-            FirAnnotationValueConverter.toConstantValue(it, analysisSession.firSymbolBuilder)\n+            FirAnnotationValueConverter.toConstantValue(it)\n         }\n     }\n \n@@ -44,8 +45,8 @@\n                     KaErrorConstantValueImpl(e.localizedMessage, sourcePsi)\n                 }\n             }\n-            // For invalid code without FIR, such as the default value of a function type parameter, `getOrBuildFir` returns the FIR\n-            // of an enclosing element, here `FirFunctionTypeParameter`.\n+            // For invalid code without FIR, such as the default value of a function type parameter, `getOrBuildFir` might return\n+            // the FIR of an enclosing element, here `FirFunctionTypeParameter`.\n             else -> null\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10182#discussion_r4722235120"
+    },
+    "label": "NEGATIVE",
+    "description": "The comment describes an enclosing element’s FIR as a possible, not guaranteed, result of getOrBuildFir for invalid code with no FIR of its own.",
+    "provenance": {
+        "workItemId": "pr-10182-2866dc775aeb7a33",
+        "analysisBatchId": "44654b005dc8799dfb0551ce"
+    }
+}

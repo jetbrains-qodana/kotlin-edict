@@ -33,8 +33,9 @@ private val elementTypesWithSyntaxIds: List<Pair<IElementType, SyntaxId>> = list
 private val indexToSyntaxId: IntArray = run {
     val maxIndex = elementTypesWithSyntaxIds.maxOf { it.first.index.toInt() }
     IntArray(maxIndex + 1).apply {
-        for ((elementType, id) in elementTypesWithSyntaxIds) {
-            this[elementType.index.toInt()] = id
+        for (entry in elementTypesWithSyntaxIds) {
+            val elementType: IElementType = entry.first
+            this[elementType.index.toInt()] = entry.second
         }
     }
 }

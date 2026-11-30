@@ -1,0 +1,36 @@
+{
+    "id": "s-98d9ee943c",
+    "idempotencyKey": "github.com/JetBrains/kotlin|deprecation-suppression-lacks-rationale|commit-f52e0def6d1427a6|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/uklibs/UklibConsumptionIT.kt|feb5054d819e26c639a9cf256c4a295e5e64f71d|54:54,679:679,703:703,1350:1350",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/uklibs/UklibConsumptionIT.kt",
+        "revision": "feb5054d819e26c639a9cf256c4a295e5e64f71d",
+        "expectedRanges": [
+            {
+                "start": 54,
+                "end": 54
+            },
+            {
+                "start": 679,
+                "end": 679
+            },
+            {
+                "start": 703,
+                "end": 703
+            },
+            {
+                "start": 1350,
+                "end": 1350
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "f52e0def6d1427a63d879e0efbe6f39ca7750ac3"
+    },
+    "label": "POSITIVE",
+    "description": "The test retains a deprecation-error suppression before calls to iosX64() even though the target API is not deprecated and.",
+    "provenance": {
+        "workItemId": "commit-f52e0def6d1427a6"
+    },
+    "syntheticExampleId": "s-98d9ee943c-ios-x64-cleanup-fixme"
+}

@@ -1,0 +1,6 @@
+{
+    "id": "non-deprecation-diagnostic-suppression",
+    "fileName": "NonDeprecationDiagnosticSuppression.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

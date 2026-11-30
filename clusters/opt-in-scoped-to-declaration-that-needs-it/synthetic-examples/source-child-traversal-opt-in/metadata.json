@@ -1,0 +1,11 @@
+{
+    "id": "source-child-traversal-opt-in",
+    "fileName": "FirSourceUtils.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 19,
+            "end": 19
+        }
+    ]
+}

@@ -1,5 +1,42 @@
 {
     "id": "opt-in-scoped-to-declaration-that-needs-it",
     "language": "Kotlin",
-    "status": "Pending"
+    "status": "Generated",
+    "promotions": [
+        {
+            "id": "p-6661bba85f6eaeff25b74143",
+            "inspectionDigest": "68085f4dda3720c11add9b408ba8685c7747bf718fb41b06b2776dc0c7d4c794",
+            "targetBranch": "main",
+            "targetPath": "inspections/opt-in-scoped-to-declaration-that-needs-it.inspection.kts",
+            "pullRequest": {
+                "provider": "github",
+                "owner": "jetbrains-qodana",
+                "repository": "kotlin-edict",
+                "id": "6",
+                "url": "https://github.com/jetbrains-qodana/kotlin-edict/pull/6"
+            },
+            "state": "ON_REVIEW",
+            "createdAt": "2026-11-30T16:33:37.050147928Z",
+            "updatedAt": "2026-11-30T16:33:37.050147928Z"
+        }
+    ],
+    "processedSignalIds": [
+        "s-03e2ded341",
+        "s-1cb316fad9",
+        "s-29b75adead",
+        "s-2aa7d7766f",
+        "s-41d47b8066",
+        "s-54919ce40b",
+        "s-54dad9aa10",
+        "s-663a206280",
+        "s-7411ba345e",
+        "s-9196977149",
+        "s-a42ec320c8",
+        "s-ac01692886",
+        "s-cd8fd5bcd8",
+        "s-d00dfc82f5",
+        "s-da0124794f",
+        "s-ea6be46229",
+        "s-eb253e2fa8"
+    ]
 }

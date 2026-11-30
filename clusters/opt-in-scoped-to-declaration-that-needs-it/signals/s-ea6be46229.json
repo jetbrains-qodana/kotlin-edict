@@ -1,0 +1,24 @@
+{
+    "id": "s-ea6be46229",
+    "idempotencyKey": "[\"github.com/JetBrains/kotlin\",\"opt-in-scoped-to-declaration-that-needs-it\",\"eccd5780007fb2b2e1664ff9f996d9b13a7a84dd\",\"commit-eccd5780007fb2b2\",2,\"NEGATIVE\",\"compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/FirSupertypesResolution.kt\",\"eccd5780007fb2b2e1664ff9f996d9b13a7a84dd\",[{\"start\":530,\"end\":530}]]",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/FirSupertypesResolution.kt",
+        "revision": "eccd5780007fb2b2e1664ff9f996d9b13a7a84dd",
+        "expectedRanges": [
+            {
+                "start": 530,
+                "end": 530
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "eccd5780007fb2b2e1664ff9f996d9b13a7a84dd"
+    },
+    "label": "NEGATIVE",
+    "description": "The refactored scope resolver opts in only on the return expression that reads the same annotated replSnippet property.",
+    "provenance": {
+        "workItemId": "commit-eccd5780007fb2b2"
+    },
+    "syntheticExampleId": "repl-snippet-expression-opt-in"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "flatten-concatenation-stack-kdoc",
+    "fileName": "FlattenConcatenationStack.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 19,
+            "end": 19
+        }
+    ]
+}

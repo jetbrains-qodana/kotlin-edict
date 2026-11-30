@@ -1,0 +1,31 @@
+{
+    "id": "s-5db8368a5b",
+    "idempotencyKey": "pr-10050-d6f40b290fa20024|0|POSITIVE|analysis/low-level-api-fir/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/AbstractLibraryGetOrBuildFirTest.kt|83f85933f03e458fc7d85bfc38b0d37ae3dd9275|48:48",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/AbstractLibraryGetOrBuildFirTest.kt",
+        "revision": "83f85933f03e458fc7d85bfc38b0d37ae3dd9275",
+        "expectedRanges": [
+            {
+                "start": 48,
+                "end": 48
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10050,
+        "title": "KT-91834 [Analysis API] `LLStandaloneFirElementByPsiElementChooser` crashes on createEmptySession()",
+        "discussionMessages": [
+            "I wouldn't ignore them – they show real gaps/problems. `IsNewPlaceForBodyGeneration` is rather an inconsistency (we provide it, but less aggressively than the compiler, so I'd prefer to update the compiler's deserializer to be less aggressive as well).\n`HasNoEnumEntriesKey` is also rather annoying in the compiler (there is no need to set it for non-enum classes)",
+            "Dropped the original commit, adjusted the compiler handling of those attributes: https://github.com/JetBrains/kotlin/pull/10050/commits/b42dd8fe2cb4db7805573c14667ba94e7afba5e7  + https://github.com/JetBrains/kotlin/pull/10050/commits/44cace1f9d7dd241ee17e054b82f970e5e6d06b3"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/AbstractLibraryGetOrBuildFirTest.kt\n+++ b/analysis/low-level-api-fir/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/AbstractLibraryGetOrBuildFirTest.kt\n@@ -40,13 +40,6 @@\n             // in all tests, and it's only rendered for the tests that check where library declarations come from, so that the\n             // Standalone tests share the results of the IDE mode tests otherwise.\n             renderSourceKind = false\n-\n-            // Classes deserialized from library files have these attributes, but classes built from stubs mostly don't, so they also\n-            // depend on the test mode. They don't help to check which declaration is found, so the Standalone tests ignore them to\n-            // share the results of the IDE mode tests, which still check them.\n-            if (configurator.analysisApiMode == AnalysisApiMode.Standalone) {\n-                ignoredDeclarationAttributes = setOf(\"HasNoEnumEntriesKey\", \"IsNewPlaceForBodyGeneration\")\n-            }\n         }\n \n         builder.forTestsMatching(\"*/js/*\") {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10050#discussion_r4683790588"
+    },
+    "label": "POSITIVE",
+    "description": "The Standalone library FIR test suppresses HasNoEnumEntriesKey, hiding that compiler deserialization marks non-enum classes with an enum-only attribute.",
+    "provenance": {
+        "workItemId": "pr-10050-d6f40b290fa20024",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

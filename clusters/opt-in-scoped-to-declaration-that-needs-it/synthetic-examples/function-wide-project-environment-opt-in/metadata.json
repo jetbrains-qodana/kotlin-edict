@@ -1,0 +1,12 @@
+{
+    "id": "function-wide-project-environment-opt-in",
+    "fileName": "KotlinCoreEnvironment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 8,
+            "end": 8
+        }
+    ],
+    "contextPath": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/KotlinCoreEnvironment.kt"
+}

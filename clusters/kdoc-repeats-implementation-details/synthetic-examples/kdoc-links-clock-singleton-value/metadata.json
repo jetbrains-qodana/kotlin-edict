@@ -1,0 +1,7 @@
+{
+    "id": "kdoc-links-clock-singleton-value",
+    "fileName": "ClockSingletonValueKdoc.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "libraries/stdlib/jvm/src/kotlin/time/InstantJvm.kt"
+}

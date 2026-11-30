@@ -1,0 +1,30 @@
+{
+    "id": "s-ba88357478",
+    "idempotencyKey": "pr-10127-599ae34de58cf325|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt|e55519186519b8bce2dadcdb0e34d49a45387856|462:462",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt",
+        "revision": "e55519186519b8bce2dadcdb0e34d49a45387856",
+        "expectedRanges": [
+            {
+                "start": 462,
+                "end": 462
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10127,
+        "title": "[Gradle] Warn on ignored mavenPublication call",
+        "discussionMessages": [
+            "remove this line"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt\n@@ -457,9 +457,11 @@\n         operator fun invoke(targetName: String, trace: Throwable) = build(throwable = trace) {\n             title(\"Target Maven Publication Configuration Is Ignored\")\n                 .description(\n-                    \"Target '$targetName' is stored in the Kotlin archive (.kar). KGP does not create a Maven publication for this target. \" +\n-                            \"Thus, the 'mavenPublication {}' call for this target has no effect. \" +\n-                            \"Use '--stacktrace' to see the location of the call.\"\n+                    \"\"\"\n+                            |Target '$targetName' is published as part of Kotlin archive (.kar). \n+                            |Kotlin Gradle Plugin does not create a dedicated Maven publication for this target.\n+                            |The 'mavenPublication {}' call for this target has no effect. \n+                            \"\"\".trimMargin()\n                 )\n                 .solution(\"Configure the root 'kotlinMultiplatform' publication, or remove the 'mavenPublication {}' call.\")\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10127#discussion_r4695455752"
+    },
+    "label": "POSITIVE",
+    "description": "The ignored-publication diagnostic description adds an instruction to use the stack-trace flag to find the call site.",
+    "provenance": {
+        "workItemId": "pr-10127-599ae34de58cf325",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

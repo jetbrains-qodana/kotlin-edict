@@ -1,0 +1,11 @@
+{
+    "id": "s-caa16d43d3-nodejs-env-configuration",
+    "fileName": "NodeJsPluginApplier.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 22,
+            "end": 22
+        }
+    ]
+}

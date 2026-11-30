@@ -1,0 +1,6 @@
+{
+    "id": "source-or-binary-virtual-file-expression-opt-in",
+    "fileName": "CliVirtualFileFinder.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-ac01692886",
+    "idempotencyKey": "pr-10138-792982ade62f41c9|2|POSITIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/CliVirtualFileFinder.kt|357c26e6eee7f732df0dc665387b9aa6601cb10a|73:73",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/CliVirtualFileFinder.kt",
+        "revision": "357c26e6eee7f732df0dc665387b9aa6601cb10a",
+        "expectedRanges": [
+            {
+                "start": 73,
+                "end": 73
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10138,
+        "title": "Preparations for VFS-free index implementation",
+        "discussionMessages": [
+            "Same, not opt-in here and at `findSourceOrBinaryVirtualFile`.",
+            "I have to change it again, moving optin to the body. Otherwise I got IJ compilation problems."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/CliVirtualFileFinder.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/CliVirtualFileFinder.kt\n@@ -52,45 +29,17 @@\n+    enableSearchInCtSym: Boolean,\n+    perfManager: PerformanceManager?,\n ) : VirtualFileFinder(perfManager) {\n-    @VirtualFileBasedApi\n-    constructor(\n-        index: JvmDependenciesIndex,\n-        accepts: (VirtualFile) -> Boolean,\n-        enableSearchInCtSym: Boolean,\n-        perfManager: PerformanceManager?,\n-    ) : this(index, ClassFileFilter { accepts(it.virtualFile) }, enableSearchInCtSym, kotlinClassesFromHandles = false, perfManager)\n+    @OptIn(VirtualFileBasedApi::class)\n+    private val classFiles =\n+        JvmIndexKotlinClassFinder(index, { accepts(it.virtualFile) }, enableSearchInCtSym, perfManager)\n \n-    constructor(\n-        index: JvmDependenciesIndex,\n-        classpath: JvmClasspath,\n-        enableSearchInCtSym: Boolean,\n-        perfManager: PerformanceManager?,\n-    ) : this(index, JvmClasspathRootFilter(classpath), enableSearchInCtSym, kotlinClassesFromHandles = true, perfManager)\n+    // The two `VirtualFile` lookups stay for the Analysis API and the IDE.\n+    override fun findVirtualFileWithHeader(classId: ClassId): VirtualFile? =\n+        @OptIn(VirtualFileBasedApi::class) classFiles.findBinaryClassFile(classId)?.virtualFile\n \n-    // The two `VirtualFile` lookups stay for the backend (`inlineCodegenUtils.findVirtualFile`) and the IDE.\n-    @OptIn(VirtualFileBasedApi::class)\n-    override fun findVirtualFileWithHeader(classId: ClassId): VirtualFile? =\n-        findBinaryOrSigClass(classId)?.virtualFile\n+    override fun findBinaryClassBytes(classId: ClassId): ByteArray? =\n+        classFiles.findBinaryClassFile(classId)?.readBytes()\n \n-    @OptIn(VirtualFileBasedApi::class)\n     override fun findSourceOrBinaryVirtualFile(classId: ClassId): VirtualFile? =\n-        findSourceOrBinaryClass(classId)?.virtualFile\n+        @OptIn(VirtualFileBasedApi::class) classFiles.findSourceOrBinaryClassFile(classId)?.virtualFile\n \n-    /** The `.class`/`.sig` file declaring [classId], if the classpath has one. */\n-    fun findBinaryClassFile(classId: ClassId): BinaryClassFileHandle? =\n-        findBinaryOrSigClass(classId)\n-\n-    /** [findBinaryClassFile], or else the `.java` file declaring [classId] in a Java source root. */\n-    fun findSourceOrBinaryClassFile(classId: ClassId): BinaryClassFileHandle? =\n-        findSourceOrBinaryClass(classId)\n-\n-    override fun findKotlinClassOrContent(classId: ClassId, metadataVersion: MetadataVersion): KotlinClassFinder.Result? {\n-        if (!kotlinClassesFromHandles) return super.findKotlinClassOrContent(classId, metadataVersion)\n-        val classFile = findBinaryOrSigClass(classId) ?: return null\n-        return readKotlinClass(classFile, metadataVersion)\n-    }\n-\n-    override fun findKotlinClassOrContent(javaClass: JavaClass, metadataVersion: MetadataVersion): KotlinClassFinder.Result? {\n-        if (!kotlinClassesFromHandles || javaClass !is BinaryJavaClass) return super.findKotlinClassOrContent(javaClass, metadataVersion)\n-        // A nested class read from bytecode already holds its own class file (see `BinaryJavaClass.findInnerClass`).\n-        return readKotlinClass(javaClass.classFile, metadataVersion)\n-    }\n-\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10138#discussion_r4692386648"
+    },
+    "label": "POSITIVE",
+    "description": "The findSourceOrBinaryVirtualFile override opts in on the whole declaration for the VirtualFile access in its body.",
+    "provenance": {
+        "workItemId": "pr-10138-792982ade62f41c9",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    },
+    "syntheticExampleId": "virtual-file-lookup-override-opt-in"
+}

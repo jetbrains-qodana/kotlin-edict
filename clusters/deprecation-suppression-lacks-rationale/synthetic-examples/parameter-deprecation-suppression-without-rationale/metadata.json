@@ -1,0 +1,12 @@
+{
+    "id": "parameter-deprecation-suppression-without-rationale",
+    "fileName": "ParameterDeprecationSuppressionWithoutRationale.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ],
+    "contextPath": "core/script.runtime/src/kotlin/script/templates/annotations_deprecated.kt"
+}

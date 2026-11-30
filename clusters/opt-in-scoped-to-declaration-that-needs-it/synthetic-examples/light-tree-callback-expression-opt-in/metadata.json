@@ -1,0 +1,6 @@
+{
+    "id": "light-tree-callback-expression-opt-in",
+    "fileName": "FirLightTreeSyntaxComponent.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,24 @@
+{
+    "id": "s-da0124794f",
+    "idempotencyKey": "[\"github.com/JetBrains/kotlin\",\"opt-in-scoped-to-declaration-that-needs-it\",\"eccd5780007fb2b2e1664ff9f996d9b13a7a84dd\",\"commit-eccd5780007fb2b2\",1,\"POSITIVE\",\"compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/FirSupertypesResolution.kt\",\"21ccf7e5d345a5664df58ef0dc7c8b9a73ae1313\",[{\"start\":319,\"end\":319}]]",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/transformers/FirSupertypesResolution.kt",
+        "revision": "21ccf7e5d345a5664df58ef0dc7c8b9a73ae1313",
+        "expectedRanges": [
+            {
+                "start": 319,
+                "end": 319
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "eccd5780007fb2b2e1664ff9f996d9b13a7a84dd"
+    },
+    "label": "POSITIVE",
+    "description": "The whole prepareScopes function opts into PrivateForInline even though only the REPL branch reads the annotated replSnippet property.",
+    "provenance": {
+        "workItemId": "commit-eccd5780007fb2b2"
+    },
+    "syntheticExampleId": "prepare-scopes-repl-branch-opt-in"
+}

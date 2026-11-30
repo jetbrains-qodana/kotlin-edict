@@ -1,0 +1,11 @@
+{
+    "id": "opt-in-for-indexed-operator",
+    "fileName": "OptInForIndexedOperator.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 11
+        }
+    ]
+}

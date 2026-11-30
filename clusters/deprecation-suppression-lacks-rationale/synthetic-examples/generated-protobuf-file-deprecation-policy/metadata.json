@@ -1,0 +1,7 @@
+{
+    "id": "generated-protobuf-file-deprecation-policy",
+    "fileName": "GeneratedProtobufFileDeprecationPolicy.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "libraries/tools/kotlin-import-models/src/generated/kotlin/org/jetbrains/kotlin/importmodels/proto/ResultKt.kt"
+}

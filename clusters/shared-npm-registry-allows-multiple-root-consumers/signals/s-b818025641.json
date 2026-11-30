@@ -1,0 +1,30 @@
+{
+    "id": "s-b818025641",
+    "idempotencyKey": "pr-9899-d80cd43c1d375bd4|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedNpmProjectsRegistry.kt|8a336ecfe1a2a192314cb4608293e4358cbebf73|76:76",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedNpmProjectsRegistry.kt",
+        "revision": "8a336ecfe1a2a192314cb4608293e4358cbebf73",
+        "expectedRanges": [
+            {
+                "start": 76,
+                "end": 76
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9899,
+        "title": "KT-91654: Collect shared npm projects with BuildService registry for JS and WasmJS targets",
+        "discussionMessages": [
+            "why many, not just one?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedNpmProjectsRegistry.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedNpmProjectsRegistry.kt\n@@ -53,36 +71,46 @@\n-    @Synchronized\n-    fun register(projectPath: String, platform: KotlinWebPlatformType) {\n-        registeredProjects.maybeCreate(projectPath).targets.add(platform)\n-    }\n-\n-    /**\n-     * The paths of the projects registered with a [platform] target.\n      *\n-     * Must only be called while resolving dependencies, after all projects that contribute to the shared npm project are configured.\n+     * @return `false` if the registered projects were already read, so this project is not collected.\n      */\n-    fun projectPaths(platform: KotlinWebPlatformType): Provider<Set<String>> {\n-        return providers.provider {\n-            registeredProjects.filter { platform in it.targets }.map { it.projectPath }.toSet()\n+    fun register(projectPath: String, platform: KotlinWebPlatformType): Boolean {\n+        val updated = state.updateAndGet { current ->\n+            requireNotNull(current) { \"KotlinSharedNpmProjectsRegistry state is null.\" }\n+            when (current) {\n+                is State.Collecting -> {\n+                    val platforms = current.projects.getOrElse(projectPath) { setOf() }\n+                    current.copy(\n+                        projects = current.projects.plus(projectPath to platforms.plus(platform))\n+                    )\n+                }\n+                is State.Sealed -> {\n+                    current\n+                }\n+            }\n         }\n-    }\n \n-    private val sharedNpmProjects: DomainObjectSet<String> = objects.domainObjectSet(String::class.java)\n-\n-    /**\n-     * Register the project at [projectPath] as a shared npm project, i.e. a project that applies `KotlinSharedNpmProjectPlugin`.\n-     */\n-    @Synchronized\n-    fun registerSharedNpmProject(projectPath: String) {\n-        sharedNpmProjects.add(projectPath)\n+        return updated is State.Collecting\n     }\n \n     /**\n-     * The paths of the projects registered as shared npm projects.\n+     * The paths of the projects registered with a [platform] target. Seals the registry.\n      *\n-     * Must only be called while resolving dependencies, after all shared npm projects are configured.\n+     * Must only be called by [Companion.addRegisteredProjects].\n      */\n-    fun sharedNpmProjectPaths(): Provider<Set<String>> =\n-        sharedNpmProjects.elements.map { it.toSet() }\n+    private fun readProjectPaths(\n+        platform: KotlinWebPlatformType,\n+    ): Set<String> {\n+        val updated = state.updateAndGet { current ->\n+            requireNotNull(current) { \"KotlinSharedNpmProjectsRegistry state is null.\" }\n+            when (current) {\n+                is State.Collecting -> {\n+                    val snapshot = current.projects.mapValues { (_, platforms) -> platforms.toSet() }\n+                    State.Sealed(snapshot)\n+                }\n+                is State.Sealed -> current\n+            }\n+        }\n+        require(updated is State.Sealed)\n+        return updated.projects.filterValues { platform in it }.keys\n+    }\n \n     companion object {\n         /**\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9899#discussion_r4614815270"
+    },
+    "label": "POSITIVE",
+    "description": "The registry accumulates arbitrary shared npm consumer project paths in a set even though collection is designed around one root consumer.",
+    "provenance": {
+        "workItemId": "pr-9899-d80cd43c1d375bd4",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

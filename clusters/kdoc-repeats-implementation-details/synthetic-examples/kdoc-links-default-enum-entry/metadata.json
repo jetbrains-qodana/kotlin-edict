@@ -1,0 +1,7 @@
+{
+    "id": "kdoc-links-default-enum-entry",
+    "fileName": "DefaultEnumEntryKdoc.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/components/KaTypeRelationChecker.kt"
+}

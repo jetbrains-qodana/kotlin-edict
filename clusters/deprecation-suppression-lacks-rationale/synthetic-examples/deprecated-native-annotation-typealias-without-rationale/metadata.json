@@ -1,0 +1,12 @@
+{
+    "id": "deprecated-native-annotation-typealias-without-rationale",
+    "fileName": "DeprecatedNativeAnnotationTypealiasWithoutRationale.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ],
+    "contextPath": "kotlin-native/runtime/src/main/kotlin/kotlin/native/Annotations.kt"
+}

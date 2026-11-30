@@ -1,6 +1,6 @@
 {
-    "inspectionHash": "0194591de09d1447f87482f3dcfcc330d81e89dcedf2b9f7005c0f72b2c0c009",
-    "exampleSetDigest": "7b621a7736a4ac5f3b09132f34d2809a363f759e12e703eab812d740cce50754",
+    "inspectionHash": "d66b4d86e456b9145f4fa1f3db3389574330e6d7d7765c35459842e382ad675e",
+    "exampleSetDigest": "3888b439df922c453cc5be85f84e7deead65387db90edd9d85bfaa8801081578",
     "examples": {
         "concise-fatal-diagnostic-compatibility-kdoc": {
             "label": "NEGATIVE",
@@ -20,7 +20,31 @@
             "projectFindings": 0,
             "weight": 1
         },
+        "exception-tostring-doc-repeats-rendering": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "facade-lookup-names-decompiler-class": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
         "fir-syntax-component-api-boundary": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "flatten-concatenation-result-contract": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "flatten-concatenation-stack-kdoc": {
             "label": "POSITIVE",
             "satisfied": false,
             "projectFindings": 0,
@@ -53,7 +77,13 @@
         "kdoc-documents-callable-lookup-file-scope": {
             "label": "NEGATIVE",
             "satisfied": true,
-            "projectFindings": 1,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "kdoc-documents-callback-order-and-values": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
             "weight": 1
         },
         "kdoc-documents-copy-resizing-contract": {
@@ -65,7 +95,7 @@
         "kdoc-documents-coroutine-first-suspension": {
             "label": "NEGATIVE",
             "satisfied": true,
-            "projectFindings": 1,
+            "projectFindings": 0,
             "weight": 1
         },
         "kdoc-documents-default-renderer": {
@@ -76,7 +106,7 @@
         },
         "kdoc-documents-detached-packet-snapshot": {
             "label": "NEGATIVE",
-            "satisfied": false,
+            "satisfied": true,
             "projectFindings": 0,
             "weight": 1
         },
@@ -93,6 +123,12 @@
             "weight": 1
         },
         "kdoc-documents-in-place-reversal": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "kdoc-documents-inherited-option-scope": {
             "label": "NEGATIVE",
             "satisfied": true,
             "projectFindings": 0,
@@ -179,7 +215,7 @@
         "kdoc-explains-terminal-type-qualifier": {
             "label": "NEGATIVE",
             "satisfied": true,
-            "projectFindings": 1,
+            "projectFindings": 0,
             "weight": 1
         },
         "kdoc-explains-typescript-supertype-copying": {
@@ -192,6 +228,18 @@
             "label": "NEGATIVE",
             "satisfied": true,
             "projectFindings": 0,
+            "weight": 1
+        },
+        "kdoc-links-clock-singleton-value": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "kdoc-links-default-enum-entry": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 1,
             "weight": 1
         },
         "kdoc-links-ecma-vlq-algorithm": {
@@ -218,6 +266,12 @@
             "projectFindings": 0,
             "weight": 1
         },
+        "kdoc-narrates-private-calls-without-local-bindings": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
         "kdoc-narrates-short-normalization": {
             "label": "POSITIVE",
             "satisfied": true,
@@ -230,11 +284,17 @@
             "projectFindings": 0,
             "weight": 1
         },
+        "kdoc-param-disambiguates-map-key-and-value": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
         "kdoc-paraphrases-contains-package-directory": {
             "label": "POSITIVE",
             "satisfied": true,
-            "projectFindings": 14,
-            "weight": 14
+            "projectFindings": 2,
+            "weight": 2
         },
         "kdoc-paraphrases-is-under-root": {
             "label": "POSITIVE",
@@ -242,35 +302,53 @@
             "projectFindings": 0,
             "weight": 1
         },
-        "kdoc-restates-boolean-literal-result": {
+        "kdoc-repeats-reordered-parameter-words": {
             "label": "POSITIVE",
             "satisfied": true,
             "projectFindings": 1,
+            "weight": 1
+        },
+        "kdoc-restates-boolean-literal-result": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
             "weight": 1
         },
         "kdoc-restates-filter-only": {
             "label": "POSITIVE",
             "satisfied": true,
-            "projectFindings": 1,
+            "projectFindings": 0,
             "weight": 1
         },
         "kdoc-restates-generic-get-contract": {
             "label": "POSITIVE",
             "satisfied": true,
-            "projectFindings": 31,
-            "weight": 31
+            "projectFindings": 4,
+            "weight": 4
         },
         "kdoc-restates-predicate-with-deictic-modifier": {
             "label": "POSITIVE",
             "satisfied": true,
-            "projectFindings": 1,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "kdoc-restates-signature-in-return-tag": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
             "weight": 1
         },
         "kdoc-restates-summary-before-return-tag": {
             "label": "POSITIVE",
             "satisfied": true,
-            "projectFindings": 8,
-            "weight": 8
+            "projectFindings": 2,
+            "weight": 2
+        },
+        "kdoc-return-tag-specifies-identifier-fallback": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
         },
         "kdoc-returns-closest-non-local-element": {
             "label": "NEGATIVE",
@@ -281,6 +359,72 @@
         "kdoc-specifies-line-feed-character": {
             "label": "NEGATIVE",
             "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "kdoc-walkthrough-links-stored-callback": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "kotlin-test-data-kdoc-redundant-links": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 29,
+            "weight": 29
+        },
+        "kotlin-test-data-purpose-kdoc": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "library-only-internal-facade-lookup": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "multi-dollar-block-entry-prefix-example": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "multi-dollar-block-entry-redundant-prefix-kdoc": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "multi-dollar-prefix-length-kdoc": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "multi-dollar-simple-name-entry-kdoc": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "multi-dollar-simple-name-prefix-param": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "multi-dollar-template-prefix-unit": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "multifile-fallback-doc-links-decompiler": {
+            "label": "POSITIVE",
+            "satisfied": false,
             "projectFindings": 0,
             "weight": 1
         },
@@ -296,6 +440,36 @@
             "projectFindings": 0,
             "weight": 1
         },
+        "standalone-binary-fir-test-rationale-kdoc": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "standalone-fir-fixture-chooser-kdoc": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "syntax-id-name-diagnostic-use-kdoc": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "syntax-lookup-doc-repeats-inverse-direction": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "syntax-name-doc-exposes-parser-details": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
         "verbose-fatal-diagnostic-filter-kdoc": {
             "label": "POSITIVE",
             "satisfied": true,
@@ -305,879 +479,22 @@
         "verbose-parameter-type-kdoc-repeats-implementation": {
             "label": "POSITIVE",
             "satisfied": true,
-            "projectFindings": 1,
+            "projectFindings": 0,
             "weight": 1
         }
     },
     "projectReview": {
-        "projectRevision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-        "totalFindings": 68,
-        "reviewedFindings": 57,
-        "truePositiveFindings": [
-            {
-                "fileRevision": {
-                    "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/ConeTypeCompatibilityChecker.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 305,
-                            "end": 305
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Converts type arguments in a ",
-                "contextStartLine": 305
-            },
-            {
-                "fileRevision": {
-                    "path": "analysis/analysis-api-standalone/src/org/jetbrains/kotlin/analysis/api/standalone/StandaloneAnalysisAPISessionBuilder.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 63,
-                            "end": 63
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Builds ",
-                "contextStartLine": 63
-            },
-            {
-                "fileRevision": {
-                    "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/components/KaTypeCreator.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 253,
-                            "end": 253
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Builds a ",
-                "contextStartLine": 253
-            },
-            {
-                "fileRevision": {
-                    "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/components/KaTypeCreator.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 70,
-                            "end": 70
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Builds a ",
-                "contextStartLine": 70
-            },
-            {
-                "fileRevision": {
-                    "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/components/KaVisibilityChecker.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 20,
-                            "end": 20
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Creates a visibility checker for the given use-site position.",
-                "contextStartLine": 20
-            },
-            {
-                "fileRevision": {
-                    "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/rendering/KaRenderer.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 50,
-                            "end": 50
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Renders the ",
-                "contextStartLine": 50
-            },
-            {
-                "fileRevision": {
-                    "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/rendering/KaRenderer.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 57,
-                            "end": 57
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Renders the ",
-                "contextStartLine": 57
-            },
-            {
-                "fileRevision": {
-                    "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/rendering/KaRenderer.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 64,
-                            "end": 64
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Renders the ",
-                "contextStartLine": 64
-            },
-            {
-                "fileRevision": {
-                    "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/rendering/KaRenderer.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 73,
-                            "end": 73
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Renders the ",
-                "contextStartLine": 73
-            },
-            {
-                "fileRevision": {
-                    "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/resolve/extensions/KaResolveExtensionFile.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 85,
-                            "end": 85
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Creates a ",
-                "contextStartLine": 85
-            },
-            {
-                "fileRevision": {
-                    "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/visibility/symbolVisiblity.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 20,
-                            "end": 20
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Creates a visibility checker for the given use-site position.",
-                "contextStartLine": 20
-            },
-            {
-                "fileRevision": {
-                    "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/inBlockModification.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 107,
-                            "end": 107
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Drop body and all related stuff.",
-                "contextStartLine": 107
-            },
-            {
-                "fileRevision": {
-                    "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/SymbolKotlinAsJavaSupport.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 633,
-                            "end": 633
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Returns a containing module for ",
-                "contextStartLine": 633
-            },
-            {
-                "fileRevision": {
-                    "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/symbolLightClassUtils.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 760,
-                            "end": 760
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Whether the ",
-                "contextStartLine": 760
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/CompilerMessageRenderer.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 61,
-                            "end": 61
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Renders a compiler message.",
-                "contextStartLine": 61
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/FirHelpers.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 260,
-                            "end": 260
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Returns the modality of the class",
-                "contextStartLine": 260
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/SourceHelpers.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 20,
-                            "end": 20
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Returns Visibility by token or null",
-                "contextStartLine": 20
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/fir/raw-fir/light-tree2fir/src/org/jetbrains/kotlin/fir/lightTree/converter/TreeRawFirDeclarationBuilderProxy.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 438,
-                            "end": 438
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Convert only annotations",
-                "contextStartLine": 438
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/TypeUtils.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 13,
-                            "end": 13
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Collects the upper bounds as ",
-                "contextStartLine": 13
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/symbols/FirLazyDeclarationResolver.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 145,
-                            "end": 145
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Lazy resolve ",
-                "contextStartLine": 145
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/fir/tree/src/org/jetbrains/kotlin/fir/symbols/FirLazyDeclarationResolver.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 179,
-                            "end": 179
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Lazy resolve ",
-                "contextStartLine": 179
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/extensions/IrPluginContext.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 148,
-                            "end": 148
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Returns functions with given ",
-                "contextStartLine": 148
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/extensions/IrPluginContext.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 153,
-                            "end": 153
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Returns properties with given ",
-                "contextStartLine": 153
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/signature/IdSignatureComputer.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 21,
-                            "end": 21
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Computes a signature of ",
-                "contextStartLine": 21
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtPsiFactory.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 281,
-                            "end": 281
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Creates an object declaration from the given ",
-                "contextStartLine": 281
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtPsiFactory.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 539,
-                            "end": 539
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Creates an empty modifier list. ",
-                "contextStartLine": 539
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtPsiFactory.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 593,
-                            "end": 593
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Creates the parameter list of a lambda with the given parameter ",
-                "contextStartLine": 593
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtPsiMutationService.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 187,
-                            "end": 187
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Adds ",
-                "contextStartLine": 187
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtPsiMutationService.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 45,
-                            "end": 45
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Adds ",
-                "contextStartLine": 45
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtPsiMutationService.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 50,
-                            "end": 50
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Removes ",
-                "contextStartLine": 50
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtPsiMutationService.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 55,
-                            "end": 55
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Removes ",
-                "contextStartLine": 55
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtSimpleNameExpression.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 36,
-                            "end": 36
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Returns the referenced name as a ",
-                "contextStartLine": 36
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/psiUtil/psiUtils.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 813,
-                            "end": 813
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Returns the ",
-                "contextStartLine": 813
-            },
-            {
-                "fileRevision": {
-                    "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/stubs/StubInterfaces.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 213,
-                            "end": 213
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Whether the modifier list has a ",
-                "contextStartLine": 213
-            },
-            {
-                "fileRevision": {
-                    "path": "kotlin-native/build-tools/src/main/kotlin/org/jetbrains/kotlin/konan/target/TargetWithSanitizer.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 74,
-                            "end": 74
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Register ",
-                "contextStartLine": 74
-            },
-            {
-                "fileRevision": {
-                    "path": "libraries/stdlib/js/src/kotlin/collections/AbstractMutableList.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 126,
-                            "end": 126
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Returns the hash code value for this list.",
-                "contextStartLine": 126
-            },
-            {
-                "fileRevision": {
-                    "path": "libraries/stdlib/js/src/kotlin/collections/AbstractMutableSet.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 26,
-                            "end": 26
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Returns the hash code value for this set.",
-                "contextStartLine": 26
-            },
-            {
-                "fileRevision": {
-                    "path": "libraries/stdlib/native-wasm/src/kotlin/collections/AbstractMutableSet.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 32,
-                            "end": 32
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Returns the hash code value for this set.",
-                "contextStartLine": 32
-            },
-            {
-                "fileRevision": {
-                    "path": "libraries/stdlib/native-wasm/src/kotlin/text/regex/Lexer.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 156,
-                            "end": 156
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Restores flags for Lexer",
-                "contextStartLine": 156
-            },
-            {
-                "fileRevision": {
-                    "path": "libraries/stdlib/src/kotlin/collections/AbstractSet.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 29,
-                            "end": 29
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Returns the hash code value for this set.",
-                "contextStartLine": 29
-            },
-            {
-                "fileRevision": {
-                    "path": "libraries/stdlib/src/kotlin/collections/MutableCollections.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 113,
-                            "end": 113
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Adds all elements of the given ",
-                "contextStartLine": 113
-            },
-            {
-                "fileRevision": {
-                    "path": "libraries/stdlib/src/kotlin/util/Tuples.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 47,
-                            "end": 47
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Converts this pair into a list.",
-                "contextStartLine": 47
-            },
-            {
-                "fileRevision": {
-                    "path": "libraries/stdlib/src/kotlin/util/Tuples.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 81,
-                            "end": 81
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Converts this triple into a list.",
-                "contextStartLine": 81
-            },
-            {
-                "fileRevision": {
-                    "path": "libraries/stdlib/wasm/src/kotlin/wasm/unsafe/MemoryAllocation.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 176,
-                            "end": 176
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Allocates a slot in the free list.",
-                "contextStartLine": 176
-            },
-            {
-                "fileRevision": {
-                    "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/properties/PropertiesBuildService.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 152,
-                            "end": 152
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Returns the value of the property with the given ",
-                "contextStartLine": 152
-            },
-            {
-                "fileRevision": {
-                    "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/abi/internal/Utils.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 21,
-                            "end": 21
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Converts a ",
-                "contextStartLine": 21
-            },
-            {
-                "fileRevision": {
-                    "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/apple/swiftexport/SwiftExportExtension.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 123,
-                            "end": 123
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Configure Link task.",
-                "contextStartLine": 123
-            },
-            {
-                "fileRevision": {
-                    "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/apple/swiftexport/SwiftExportExtension.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 136,
-                            "end": 136
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Configure Link task.",
-                "contextStartLine": 136
-            },
-            {
-                "fileRevision": {
-                    "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/export/ExportExtension.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 78,
-                            "end": 78
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Configure Swift Export.",
-                "contextStartLine": 78
-            },
-            {
-                "fileRevision": {
-                    "path": "native/cinterop.deserialization/src/main/kotlin/org/jetbrains/kotlin/backend/konan/library/KlibDAG.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 149,
-                            "end": 149
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Serialize this DAG to ",
-                "contextStartLine": 149
-            },
-            {
-                "fileRevision": {
-                    "path": "plugins/compose/compiler-hosted/src/main/java/androidx/compose/compiler/plugins/kotlin/analysis/Stability.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 430,
-                            "end": 430
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Returns the stability of ",
-                "contextStartLine": 430
-            },
-            {
-                "fileRevision": {
-                    "path": "plugins/compose/compiler-hosted/src/main/java/androidx/compose/compiler/plugins/kotlin/analysis/Stability.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 452,
-                            "end": 452
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Returns the stability of ",
-                "contextStartLine": 452
-            },
-            {
-                "fileRevision": {
-                    "path": "plugins/compose/compiler-hosted/src/main/java/androidx/compose/compiler/plugins/kotlin/analysis/Stability.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 470,
-                            "end": 470
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Returns the stability of ",
-                "contextStartLine": 470
-            },
-            {
-                "fileRevision": {
-                    "path": "plugins/compose/compiler-hosted/src/main/java/androidx/compose/compiler/plugins/kotlin/analysis/Stability.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 591,
-                            "end": 591
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Returns the stability of ",
-                "contextStartLine": 591
-            },
-            {
-                "fileRevision": {
-                    "path": "plugins/compose/compiler-hosted/src/main/java/androidx/compose/compiler/plugins/kotlin/inference/ApplierInferencer.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 111,
-                            "end": 111
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Store the lazy scheme ",
-                "contextStartLine": 111
-            },
-            {
-                "fileRevision": {
-                    "path": "plugins/compose/compiler-hosted/src/main/java/androidx/compose/compiler/plugins/kotlin/lower/AbstractComposeLowering.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 985,
-                            "end": 985
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Returns whether this expression is static.",
-                "contextStartLine": 985
-            },
-            {
-                "fileRevision": {
-                    "path": "plugins/compose/compiler-hosted/src/main/java/androidx/compose/compiler/plugins/kotlin/lower/ComposableTargetAnnotationsTransformer.kt",
-                    "revision": "c2b1102ad6118f0767e1b576cbd9f35e5b2565da",
-                    "expectedRanges": [
-                        {
-                            "start": 634,
-                            "end": 634
-                        }
-                    ]
-                },
-                "message": "KDoc appears to repeat the declaration or implementation",
-                "contextSnippet": " Return a declared scheme for the function.",
-                "contextStartLine": 634
-            }
-        ],
-        "reportUrl": "https://qodana.cloud/projects/kwPym/reports/aY01Jv"
+        "projectRevision": "aefb4b2e84040afff53ddcc3798c6e2b602d3d20",
+        "totalFindings": 513,
+        "reviewedFindings": 38,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/4knMd4"
     },
     "inspectionName": "KDoc appears to repeat declaration or implementation details",
-    "inspectionDescription": "<html><body>\nReports KDoc that appears to restate a function signature, spell out opposite values of a flag,\nor narrate identifiers and operations visible in the function body rather than explaining its contract.\nThese checks use wording and local source structure; review the marked passage before removing it.\n</body></html>",
-    "tp": 61,
-    "fp": 1,
-    "fn": 7,
-    "precision": 0.9838709677419355,
-    "recall": 0.8970588235294118,
-    "f1": 0.9384615384615386
+    "inspectionDescription": "<html><body>\nReports KDoc that appears to restate a function signature, spell out opposite values of a flag,\nor narrate identifiers and operations visible in the function body rather than explaining its contract.\nAlso reports parameter and return descriptions that repeat identifier wording, and unlabeled links to the documented class itself.\nThese checks use wording and local source structure; review the marked text before removing it.\n</body></html>",
+    "tp": 52,
+    "fp": 0,
+    "fn": 14,
+    "precision": 1.0,
+    "recall": 0.7878787878787878,
+    "f1": 0.8813559322033898
 }

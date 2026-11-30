@@ -1,0 +1,31 @@
+{
+    "id": "s-1e1aa2fae6",
+    "idempotencyKey": "pr-9899-53940251bfaf25b8|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedNpmProjectsRegistry.kt|1a99d1677e399da590a4a70b054654bfd7858651|103:107",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedNpmProjectsRegistry.kt",
+        "revision": "1a99d1677e399da590a4a70b054654bfd7858651",
+        "expectedRanges": [
+            {
+                "start": 103,
+                "end": 107
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9899,
+        "title": "KT-91654: Collect shared npm projects with BuildService registry for JS and WasmJS targets",
+        "discussionMessages": [
+            "can we add some runtime checks to enforce this?",
+            "I guess we can use \n* https://docs.gradle.org/current/javadoc/org/gradle/tooling/events/FinishEvent.html\n* https://docs.gradle.org/current/userguide/build_services.html#operation_listener"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedNpmProjectsRegistry.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedNpmProjectsRegistry.kt\n@@ -52,7 +70,0 @@\n-     */\n-    @Synchronized\n-    fun register(projectPath: String, platform: KotlinWebPlatformType) {\n-        registeredProjects.maybeCreate(projectPath).targets.add(platform)\n-    }\n-\n-    /**\n@@ -62,4 +72,5 @@\n+     * @return `false` if the registered projects were already read, so this project is not collected.\n      */\n-    fun projectPaths(platform: KotlinWebPlatformType): Provider<Set<String>> {\n-        return providers.provider {\n-            registeredProjects.filter { platform in it.targets }.map { it.projectPath }.toSet()\n+    fun register(projectPath: String, platform: KotlinWebPlatformType): Boolean {\n+        val updated = state.updateAndGet { current ->\n+            requireNotNull(current) { \"KotlinSharedNpmProjectsRegistry state is null.\" }\n@@ -66,23 +80,37 @@\n+                    current.copy(\n+                        projects = current.projects.plus(projectPath to platforms.plus(platform))\n+                    )\n+                }\n+                is State.Sealed -> {\n+                    current\n+                }\n+            }\n         }\n-    }\n \n-    private val sharedNpmProjects: DomainObjectSet<String> = objects.domainObjectSet(String::class.java)\n-\n-    /**\n-     * Register the project at [projectPath] as a shared npm project, i.e. a project that applies `KotlinSharedNpmProjectPlugin`.\n-     */\n-    @Synchronized\n-    fun registerSharedNpmProject(projectPath: String) {\n-        sharedNpmProjects.add(projectPath)\n+        return updated is State.Collecting\n     }\n \n     /**\n-     * The paths of the projects registered as shared npm projects.\n+     * The paths of the projects registered with a [platform] target. Seals the registry.\n      *\n-     * Must only be called while resolving dependencies, after all shared npm projects are configured.\n+     * Must only be called by [Companion.addRegisteredProjects].\n      */\n-    fun sharedNpmProjectPaths(): Provider<Set<String>> =\n-        sharedNpmProjects.elements.map { it.toSet() }\n+    private fun readProjectPaths(\n+        platform: KotlinWebPlatformType,\n+    ): Set<String> {\n+        val updated = state.updateAndGet { current ->\n+            requireNotNull(current) { \"KotlinSharedNpmProjectsRegistry state is null.\" }\n+            when (current) {\n+                is State.Collecting -> {\n+                    val snapshot = current.projects.mapValues { (_, platforms) -> platforms.toSet() }\n+                    State.Sealed(snapshot)\n+                }\n+                is State.Sealed -> current\n+            }\n+        }\n+        require(updated is State.Sealed)\n+        return updated.projects.filterValues { platform in it }.keys\n+    }\n \n     companion object {\n         /**\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9899#discussion_r4614785495"
+    },
+    "label": "NEGATIVE",
+    "description": "The first path read seals a snapshot of the registry atomically, and registration reports failure if the registry is already sealed.",
+    "provenance": {
+        "workItemId": "pr-9899-53940251bfaf25b8",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

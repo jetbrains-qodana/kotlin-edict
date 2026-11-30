@@ -1,0 +1,11 @@
+{
+    "id": "kdoc-narrates-private-calls-without-local-bindings",
+    "fileName": "IdentifierNormalizer.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 2
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+{
+    "id": "java-file-manager-handle-expression-opt-in",
+    "fileName": "KotlinCliJavaFileManagerImpl.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

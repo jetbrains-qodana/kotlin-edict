@@ -1,0 +1,11 @@
+{
+    "id": "unrelated-leading-body-comment",
+    "fileName": "UnrelatedLeadingBodyComment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 4,
+            "end": 4
+        }
+    ]
+}

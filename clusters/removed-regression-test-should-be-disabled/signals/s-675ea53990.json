@@ -1,0 +1,33 @@
+{
+    "id": "s-675ea53990",
+    "idempotencyKey": "pr-9627-45c41ff9f0bbfc93|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinWasmWasiGradlePluginIT.kt|36d8f687a6494f34ed1c11a25c260d0646ce21fc|899:899",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinWasmWasiGradlePluginIT.kt",
+        "revision": "36d8f687a6494f34ed1c11a25c260d0646ce21fc",
+        "expectedRanges": [
+            {
+                "start": 899,
+                "end": 899
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9627,
+        "title": "[Wasm, WASIp2, Tests] Export the WASI unit test runner as startunittests",
+        "discussionMessages": [
+            "@ilgonmic and I agree that this is the most sensible solution for this test for now, until we actually design how we want library components to look like.",
+            "maybe instead of removing it, can you disable it with reference to YT issue. \n\nIf you think that removing it is still a better way (for example, you will change this test entirely) I still would ask you to leave a reference to YT issue where you want to re-add it.\n\nWhy do I think keeping test disabled is better?\n\nI think it would be nicer to see the difference between old and new approaches when you reworked it.\nSo I would be able to compare what is covered and what isn't.\n",
+            "Agreed, thank you! I'll do that.",
+            "Done in 21b533ff8f9640958e12c6705a87fc376237d66c :)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinWasmWasiGradlePluginIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinWasmWasiGradlePluginIT.kt\n@@ -870,6 +883,7 @@\n             build(\"assemble\") {\n                 assertTasksExecuted(\":compileProductionExecutableKotlinWasmWasi\")\n                 assertTasksExecuted(\":compileProductionExecutableKotlinWasmWasiOptimize\")\n+                assertTasksExecuted(\":compileProductionExecutableKotlinWasmWasiComponentize\")\n \n                 val original =\n                     projectPath.resolve(\"build/compileSync/wasmWasi/main/productionExecutable/kotlin/new-mpp-wasm-wasi-test.wasm\")\n@@ -882,7 +896,27 @@\n         }\n     }\n \n+    @Disabled(\"KT-92043: For now, the KGP library use-case test is disabled while we're redesigning how the exact componentized output for a library should look like, then we'll reenable a test for this based on that new behavior\")\n+    @TestMetadata(\"wasm-wasi-library\")\n+    @DisplayName(\"Wasi library\")\n+    @GradleTest\n+    fun wasiLibrary(gradleVersion: GradleVersion) {\n+        project(\"wasm-wasi-library\", gradleVersion) {\n+\n+            build(\":build\") {\n+                assertTasksExecuted(\":compileProductionLibraryKotlinWasmWasi\")\n+                assertTasksExecuted(\":compileKotlinWasmWasi\")\n+                assertTasksExecuted(\":wasmWasiNodeTest\")\n+                assertTasksExecuted(\":wasmWasiNodeProductionLibraryDistribution\")\n+\n-    // NOTE: for now, the KGP library use-case won't be tested as an integration test, while we're redesigning how the exact componentized output should look like, then we'll readd a test for this based on that new behavior\n+                val dist = \"build/dist/wasmWasi/productionLibrary\"\n+                assertFileExists(projectPath.resolve(\"$dist/foo.txt\"))\n+                assertFileExists(projectPath.resolve(\"$dist/wasm-wasi-library.wasm\"))\n+                assertFileExists(projectPath.resolve(\"$dist/wasm-wasi-library.wasm.map\"))\n+                assertFileExists(projectPath.resolve(\"$dist/wasm-wasi-library.mjs\"))\n+            }\n+        }\n+    }\n }\n \n private const val WASI_PACKAGES_VERSION = \"0.2.12\"\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9627#discussion_r4644223466"
+    },
+    "label": "NEGATIVE",
+    "description": "The WASI library integration test is retained but explicitly disabled with a tracking issue while its component output is being redesigned.",
+    "provenance": {
+        "workItemId": "pr-9627-45c41ff9f0bbfc93",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

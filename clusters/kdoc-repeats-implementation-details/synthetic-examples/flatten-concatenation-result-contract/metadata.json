@@ -1,0 +1,6 @@
+{
+    "id": "flatten-concatenation-result-contract",
+    "fileName": "psiUtils.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

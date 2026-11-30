@@ -1,0 +1,6 @@
+{
+    "id": "builtin-function-type-families-checked",
+    "fileName": "KaFirTypeInformationProvider.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

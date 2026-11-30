@@ -1,0 +1,32 @@
+{
+    "id": "s-a03432ee5f",
+    "idempotencyKey": "pr-10138-4d0fbf5e0c65213f|1|NEGATIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/jarfs/JarArchiveCache.kt|d0b42150ad0f02be044371e2d879e0c49bb0f4f2|31:31",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/jarfs/JarArchiveCache.kt",
+        "revision": "d0b42150ad0f02be044371e2d879e0c49bb0f4f2",
+        "expectedRanges": [
+            {
+                "start": 31,
+                "end": 31
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10138,
+        "title": "Preparations for VFS-free index implementation",
+        "discussionMessages": [
+            "/final",
+            "Sorry for being tedious, but this function's name contradict to the idea of illustrating the action it performs.\nI believe it should be either operator `get` or `getArchive()`. IMO, the former fits better here.",
+            "Coverted to operator."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/jarfs/JarArchiveCache.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/jarfs/JarArchiveCache.kt\n@@ -28,7 +28,7 @@\n         droppedArchives += it\n     }\n \n-    fun archive(path: String): JarArchive {\n+    operator fun get(path: String): JarArchive {\n         archives[path]?.let { return it }\n         // Parsed outside the map, so that parsing one archive does not block requests for others.\n         val archive = JarArchive(Paths.get(path), unmapBuffer, onInvalidArchive, ::readContents)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10138#discussion_r4697465429"
+    },
+    "label": "NEGATIVE",
+    "description": "The cache exposes a path-keyed archive lookup as operator get.",
+    "provenance": {
+        "workItemId": "pr-10138-4d0fbf5e0c65213f",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

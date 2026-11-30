@@ -1,0 +1,28 @@
+{
+    "id": "s-29b75adead",
+    "idempotencyKey": "[\"github.com/JetBrains/kotlin\",\"opt-in-scoped-to-declaration-that-needs-it\",\"2d3801696c9af83832c1be21d1f8926699384b13\",\"commit-2d3801696c9af838\",2,\"NEGATIVE\",\"compiler/cli/cli-jvm/src/org/jetbrains/kotlin/cli/pipeline/jvm/JvmFrontendPipelinePhase.kt\",\"2d3801696c9af83832c1be21d1f8926699384b13\",[{\"start\":563,\"end\":563},{\"start\":568,\"end\":568}]]",
+    "fileRevision": {
+        "path": "compiler/cli/cli-jvm/src/org/jetbrains/kotlin/cli/pipeline/jvm/JvmFrontendPipelinePhase.kt",
+        "revision": "2d3801696c9af83832c1be21d1f8926699384b13",
+        "expectedRanges": [
+            {
+                "start": 563,
+                "end": 563
+            },
+            {
+                "start": 568,
+                "end": 568
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "2d3801696c9af83832c1be21d1f8926699384b13"
+    },
+    "label": "NEGATIVE",
+    "description": "The project setup opts in only on the application-environment initializer and the configureProjectEnvironment call.",
+    "provenance": {
+        "workItemId": "commit-2d3801696c9af838"
+    },
+    "syntheticExampleId": "scoped-project-environment-opt-ins"
+}

@@ -20,5 +20,6 @@
     "description": "The library-only facade lookup KDoc adds an unnecessary reference to the concrete decompiler class KtClsFile.",
     "provenance": {
         "workItemId": "commit-6a77d743d4638d59"
-    }
+    },
+    "syntheticExampleId": "facade-lookup-names-decompiler-class"
 }

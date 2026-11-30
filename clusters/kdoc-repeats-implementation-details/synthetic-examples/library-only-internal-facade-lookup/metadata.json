@@ -1,0 +1,6 @@
+{
+    "id": "library-only-internal-facade-lookup",
+    "fileName": "KotlinDeclarationProvider.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-aa1bfaf79d",
+    "idempotencyKey": "pr-10225-96a3592596b9020e|1|NEGATIVE|analysis/analysis-api-fir/tests/org/jetbrains/kotlin/analysis/api/fir/test/projectStructure/AnalysisApiDanglingFilesTest.kt|30d9b6142eaffc0ba9f26ce134962553aba47398|365:365",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/tests/org/jetbrains/kotlin/analysis/api/fir/test/projectStructure/AnalysisApiDanglingFilesTest.kt",
+        "revision": "30d9b6142eaffc0ba9f26ce134962553aba47398",
+        "expectedRanges": [
+            {
+                "start": 365,
+                "end": 365
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10225,
+        "title": "[Analysis API] Support transparent copy origins for dangling files",
+        "discussionMessages": [
+            "Minor: `realPsi`?",
+            "Fixed in https://github.com/JetBrains/kotlin/pull/10225/changes/a9b8eda173895a6a4e3ed287b4d5a42ebc003d6d."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/tests/org/jetbrains/kotlin/analysis/api/fir/test/projectStructure/AnalysisApiDanglingFilesTest.kt\n+++ b/analysis/analysis-api-fir/tests/org/jetbrains/kotlin/analysis/api/fir/test/projectStructure/AnalysisApiDanglingFilesTest.kt\n@@ -12,6 +12,7 @@\n import org.jetbrains.kotlin.analysis.api.projectStructure.KaModule\n import org.jetbrains.kotlin.analysis.api.projectStructure.TRANSPARENT_COPY_ORIGIN_KEY\n import org.jetbrains.kotlin.analysis.api.projectStructure.copyOrigin\n+import org.jetbrains.kotlin.analysis.api.projectStructure.danglingFileResolutionMode\n import org.jetbrains.kotlin.analysis.api.projectStructure.isStable\n import org.jetbrains.kotlin.analysis.api.projectStructure.isTransparentCopyOrigin\n import org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol\n@@ -324,6 +325,9 @@\n             }\n         }\n \n+        // The resolution mode is forced for the module only: no mode is explicitly set for the copy.\n+        assertions.assertEquals(null, fileCopy.danglingFileResolutionMode)\n+\n         // An explicitly requested resolution mode cannot make the copy depend on declarations from the origin.\n         analyzeCopy(fileCopy, KaDanglingFileResolutionMode.IGNORE_SELF) {\n             checkFileWithTransparentCopyOrigin(fileCopy, contextModule, privateFunction, testServices)\n@@ -358,12 +362,12 @@\n \n         // The call should resolve to the declaration from the analyzed file.\n         val methodCall = usage.bodyExpression as KtCallExpression\n-        assertions.assertEquals(method, methodCall.resolveSuccessfulSymbol()?.psi)\n+        assertions.assertEquals(method, methodCall.resolveSuccessfulSymbol()?.realPsi)\n         assertions.assertEquals(builtinTypes.string, usage.symbol.returnType)\n \n         // Private declarations of the context file should be visible.\n         val privateFunctionCall = privateFunctionUsage.bodyExpression as KtCallExpression\n-        assertions.assertEquals(privateFunction, privateFunctionCall.resolveSuccessfulSymbol()?.psi)\n+        assertions.assertEquals(privateFunction, privateFunctionCall.resolveSuccessfulSymbol()?.realPsi)\n         assertions.assertEquals(builtinTypes.int, privateFunctionUsage.symbol.returnType)\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10225#discussion_r4720875778"
+    },
+    "label": "NEGATIVE",
+    "description": "The assertion compares the resolved symbol's realPsi to the method declaration in the analyzed file.",
+    "provenance": {
+        "workItemId": "pr-10225-96a3592596b9020e",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "member-with-different-enclosing-opt-in",
+    "fileName": "MemberWithDifferentEnclosingOptIn.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 17,
+            "end": 17
+        }
+    ]
+}

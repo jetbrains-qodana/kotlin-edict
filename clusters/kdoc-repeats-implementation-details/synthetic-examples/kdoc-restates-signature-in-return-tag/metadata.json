@@ -1,0 +1,11 @@
+{
+    "id": "kdoc-restates-signature-in-return-tag",
+    "fileName": "ActiveSessionCount.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 2
+        }
+    ]
+}

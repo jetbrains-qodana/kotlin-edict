@@ -1,0 +1,7 @@
+{
+    "id": "standalone-binary-fir-test-rationale-kdoc",
+    "fileName": "StandaloneBinaryFirTestRationale.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "analysis/analysis-api-standalone/testFixtures/org/jetbrains/kotlin/analysis/api/standalone/fir/test/cases/lowLevelFir/AbstractStandalonePsiClassResolveToFirSymbolTest.kt"
+}

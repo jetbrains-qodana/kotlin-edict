@@ -1,0 +1,11 @@
+{
+    "id": "kotlin-test-data-kdoc-redundant-links",
+    "fileName": "KotlinTestData.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 8
+        }
+    ]
+}

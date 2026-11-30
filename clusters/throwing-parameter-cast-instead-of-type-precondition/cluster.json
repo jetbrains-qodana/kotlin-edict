@@ -1,0 +1,5 @@
+{
+    "id": "throwing-parameter-cast-instead-of-type-precondition",
+    "language": "Kotlin",
+    "status": "Pending"
+}

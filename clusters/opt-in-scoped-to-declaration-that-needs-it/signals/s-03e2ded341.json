@@ -1,0 +1,32 @@
+{
+    "id": "s-03e2ded341",
+    "idempotencyKey": "pr-10138-792982ade62f41c9|1|NEGATIVE|compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/CliVirtualFileFinder.kt|d0b42150ad0f02be044371e2d879e0c49bb0f4f2|38:38",
+    "fileRevision": {
+        "path": "compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/CliVirtualFileFinder.kt",
+        "revision": "d0b42150ad0f02be044371e2d879e0c49bb0f4f2",
+        "expectedRanges": [
+            {
+                "start": 38,
+                "end": 38
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10138,
+        "title": "Preparations for VFS-free index implementation",
+        "discussionMessages": [
+            "Same, not opt-in here and at `findSourceOrBinaryVirtualFile`.",
+            "I have to change it again, moving optin to the body. Otherwise I got IJ compilation problems."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/CliVirtualFileFinder.kt\n+++ b/compiler/cli/cli-base/src/org/jetbrains/kotlin/cli/jvm/compiler/CliVirtualFileFinder.kt\n@@ -66,4 +36,4 @@\n-    ) : this(index, JvmClasspathRootFilter(classpath), enableSearchInCtSym, kotlinClassesFromHandles = true, perfManager)\n+    // The two `VirtualFile` lookups stay for the Analysis API and the IDE.\n+    override fun findVirtualFileWithHeader(classId: ClassId): VirtualFile? =\n+        @OptIn(VirtualFileBasedApi::class) classFiles.findBinaryClassFile(classId)?.virtualFile\n \n-    // The two `VirtualFile` lookups stay for the backend (`inlineCodegenUtils.findVirtualFile`) and the IDE.\n-    @OptIn(VirtualFileBasedApi::class)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10138#discussion_r4692386648"
+    },
+    "label": "NEGATIVE",
+    "description": "The findVirtualFileWithHeader override limits the opt-in to the expression that accesses the underlying VirtualFile.",
+    "provenance": {
+        "workItemId": "pr-10138-792982ade62f41c9",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    },
+    "syntheticExampleId": "virtual-file-header-expression-opt-in"
+}

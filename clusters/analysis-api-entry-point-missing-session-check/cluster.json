@@ -1,0 +1,41 @@
+{
+    "id": "analysis-api-entry-point-missing-session-check",
+    "language": "Kotlin",
+    "status": "Generated",
+    "promotions": [
+        {
+            "id": "p-865ddd4b8d8719de6932780d",
+            "inspectionDigest": "f925f298b5516f4b24235fecd79c598fb0dc70a161c0cc727bf6e9ab7f3951a7",
+            "targetBranch": "main",
+            "targetPath": "inspections/analysis-api-entry-point-missing-session-check.inspection.kts",
+            "pullRequest": {
+                "provider": "github",
+                "owner": "jetbrains-qodana",
+                "repository": "kotlin-edict",
+                "id": "3",
+                "url": "https://github.com/jetbrains-qodana/kotlin-edict/pull/3"
+            },
+            "state": "ON_REVIEW",
+            "createdAt": "2026-11-30T16:33:16.702212097Z",
+            "updatedAt": "2026-11-30T16:33:16.702212097Z"
+        }
+    ],
+    "processedSignalIds": [
+        "s-0769b2ad7d",
+        "s-146649a5e1",
+        "s-1539b86514",
+        "s-1e08711c40",
+        "s-21400a7bbc",
+        "s-2c3d38554e",
+        "s-3ae703811b",
+        "s-3bdfab63de",
+        "s-7136a5c43f",
+        "s-75ea219976",
+        "s-76d5198677",
+        "s-8b36973ab9",
+        "s-945adfcb7d",
+        "s-b94e941818",
+        "s-c9580e49cf",
+        "s-fc6aa9b956"
+    ]
+}

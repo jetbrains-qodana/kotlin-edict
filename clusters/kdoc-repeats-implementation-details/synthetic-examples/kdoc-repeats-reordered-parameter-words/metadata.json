@@ -1,0 +1,11 @@
+{
+    "id": "kdoc-repeats-reordered-parameter-words",
+    "fileName": "RetryCountKdoc.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 2
+        }
+    ]
+}

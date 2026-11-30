@@ -4,8 +4,8 @@
     "label": "POSITIVE",
     "expectedRanges": [
         {
-            "start": 38,
-            "end": 39
+            "start": 31,
+            "end": 32
         }
     ],
     "contextPath": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/tasks/KotlinPackageJsonTask.kt"

@@ -28,5 +28,6 @@
     "provenance": {
         "workItemId": "pr-10110-5205e29031845e30",
         "analysisBatchId": "95eb5f3869059c9d2ef09f67"
-    }
+    },
+    "syntheticExampleId": "foreign-value-status-qualified-arguments"
 }

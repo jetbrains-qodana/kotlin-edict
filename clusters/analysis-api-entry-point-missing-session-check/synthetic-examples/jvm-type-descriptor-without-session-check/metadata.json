@@ -1,0 +1,11 @@
+{
+    "id": "jvm-type-descriptor-without-session-check",
+    "fileName": "KaFirJavaInteroperabilityComponent.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 17,
+            "end": 18
+        }
+    ]
+}

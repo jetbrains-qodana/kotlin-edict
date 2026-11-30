@@ -1,0 +1,12 @@
+{
+    "id": "annotated-type-guard-without-deprecation-rationale",
+    "fileName": "AnnotatedTypeGuardWithoutDeprecationRationale.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 14,
+            "end": 14
+        }
+    ],
+    "contextPath": "compiler/cli/src/org/jetbrains/kotlin/cli/jvm/compiler/legacy/pipeline/IncrementalCompilationComponentsWithCustomScope.kt"
+}

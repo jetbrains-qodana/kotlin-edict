@@ -1,0 +1,30 @@
+{
+    "id": "s-0d21269e88",
+    "idempotencyKey": "pr-9899-1f7f72ac533a154a|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedNpmProjectsRegistry.kt|8a336ecfe1a2a192314cb4608293e4358cbebf73|63:65",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedNpmProjectsRegistry.kt",
+        "revision": "8a336ecfe1a2a192314cb4608293e4358cbebf73",
+        "expectedRanges": [
+            {
+                "start": 63,
+                "end": 65
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9899,
+        "title": "KT-91654: Collect shared npm projects with BuildService registry for JS and WasmJS targets",
+        "discussionMessages": [
+            "I think we can't use this service during task execution phase. so this is only Configuration-time BS. \ni.e. during configuration phase projects will call `register` and then when task's input/outputs will be resolved the `projectPaths` when calculating configuration's dependencies.\n\nbut if someone tried to call `projectPaths` method at task execution time, it should return empty list."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedNpmProjectsRegistry.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinSharedNpmProjectsRegistry.kt\n@@ -61,5 +72,5 @@\n-     * Must only be called while resolving dependencies, after all projects that contribute to the shared npm project are configured.\n+     * @return `false` if the registered projects were already read, so this project is not collected.\n      */\n-    fun projectPaths(platform: KotlinWebPlatformType): Provider<Set<String>> {\n-        return providers.provider {\n-            registeredProjects.filter { platform in it.targets }.map { it.projectPath }.toSet()\n+    fun register(projectPath: String, platform: KotlinWebPlatformType): Boolean {\n+        val updated = state.updateAndGet { current ->\n+            requireNotNull(current) { \"KotlinSharedNpmProjectsRegistry state is null.\" }\n@@ -83,5 +97,19 @@\n      */\n-    fun sharedNpmProjectPaths(): Provider<Set<String>> =\n-        sharedNpmProjects.elements.map { it.toSet() }\n+    private fun readProjectPaths(\n+        platform: KotlinWebPlatformType,\n+    ): Set<String> {\n+        val updated = state.updateAndGet { current ->\n+            requireNotNull(current) { \"KotlinSharedNpmProjectsRegistry state is null.\" }\n+            when (current) {\n+                is State.Collecting -> {\n+                    val snapshot = current.projects.mapValues { (_, platforms) -> platforms.toSet() }\n+                    State.Sealed(snapshot)\n+                }\n+                is State.Sealed -> current\n+            }\n+        }\n+        require(updated is State.Sealed)\n+        return updated.projects.filterValues { platform in it }.keys\n+    }\n \n     companion object {\n@@ -106,0 +145,10 @@\n+            platform: KotlinWebPlatformType,\n+            dependencies: DependencyHandler,\n+        ) {\n+            sharedDependencies.dependencies.addAllLater(\n+                registry.map { service ->\n+                    service.readProjectPaths(platform).map { registeredPath ->\n+                        dependencies.projectCompat(registeredPath)\n+                    }\n+                }\n+            )\n@@ -170,11 +263,2 @@\n-        )\n-        return\n-    }\n-    sharedDependencies.dependencies.addAllLater(\n-        registry.flatMap { service ->\n-            service.projectPaths(platform).map { paths ->\n-                paths.map { projectPath ->\n-                    dependencies.projectCompat(projectPath)\n-                }\n-            }\n-        }\n+    val registry = project.sharedNpmProjectsRegistry()\n+        ?: return\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9899#discussion_r4614998762"
+    },
+    "label": "POSITIVE",
+    "description": "The configuration-time npm registry exposes registered paths as a general-purpose provider without restricting reads to dependency resolution.",
+    "provenance": {
+        "workItemId": "pr-9899-1f7f72ac533a154a",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

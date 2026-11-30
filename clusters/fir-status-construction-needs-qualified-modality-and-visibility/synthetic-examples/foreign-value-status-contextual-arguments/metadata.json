@@ -1,0 +1,11 @@
+{
+    "id": "foreign-value-status-contextual-arguments",
+    "fileName": "ForeignValueStatusContextualArguments.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 22,
+            "end": 22
+        }
+    ]
+}

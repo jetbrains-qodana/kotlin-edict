@@ -1,0 +1,12 @@
+{
+    "id": "class-declaration-without-deprecation-rationale",
+    "fileName": "ClassDeclarationWithoutDeprecationRationale.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ],
+    "contextPath": "plugins/scripting/scripting-tests/runtime/src/org/jetbrains/kotlin/scripting/compiler/test/fromScriptTemplateTest.kt"
+}

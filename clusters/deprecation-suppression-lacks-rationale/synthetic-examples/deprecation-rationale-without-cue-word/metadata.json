@@ -1,0 +1,6 @@
+{
+    "id": "deprecation-rationale-without-cue-word",
+    "fileName": "DeprecationRationaleWithoutCueWord.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

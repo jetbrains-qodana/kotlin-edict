@@ -1,0 +1,31 @@
+{
+    "id": "s-36cdee8d2f",
+    "idempotencyKey": "pr-10172-d96f5bd3b78af3b1|1|NEGATIVE|compiler/frontend.common-psi/src/org/jetbrains/kotlin/diagnostics/LightTreePositioningStrategies.kt|6b9fe1d24a8e1e48bd858f88a52d9274dc64b7f8|141:141",
+    "fileRevision": {
+        "path": "compiler/frontend.common-psi/src/org/jetbrains/kotlin/diagnostics/LightTreePositioningStrategies.kt",
+        "revision": "6b9fe1d24a8e1e48bd858f88a52d9274dc64b7f8",
+        "expectedRanges": [
+            {
+                "start": 141,
+                "end": 141
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10172,
+        "title": "[FIR] Parse tree agnostic positioning strategies (implementation)",
+        "discussionMessages": [
+            "`require(element is KtLightSourceElement)`, and you don't need a new variable.",
+            "Fixed in https://github.com/JetBrains/kotlin/pull/10172/changes/30d08fb06cf7a5da8660569b1f815e67233cdfa9"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/frontend.common-psi/src/org/jetbrains/kotlin/diagnostics/LightTreePositioningStrategies.kt\n+++ b/compiler/frontend.common-psi/src/org/jetbrains/kotlin/diagnostics/LightTreePositioningStrategies.kt\n@@ -148,9 +138,9 @@\n \n         @OptIn(DiagnosticLossRisk::class)\n         override fun isValid(element: KtSourceElement): Boolean {\n-            val lightSourceElement = element as KtLightSourceElement\n-            val elementToMark = getElementToMark(lightSourceElement.lighterASTNode, lightSourceElement.treeStructure)\n-            return !hasSyntaxErrors(elementToMark, lightSourceElement.treeStructure)\n+            require(element is KtLightSourceElement)\n+            val elementToMark = getElementToMark(element.lighterASTNode, element.treeStructure)\n+            return !hasSyntaxErrors(elementToMark, element.treeStructure)\n         }\n \n         private fun getElementToMark(node: LighterASTNode, tree: FlyweightCapableTreeStructure<LighterASTNode>): LighterASTNode {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10172#discussion_r4709101493"
+    },
+    "label": "NEGATIVE",
+    "description": "The light-tree strategy checks the parameter type with require and uses the smart-cast parameter directly.",
+    "provenance": {
+        "workItemId": "pr-10172-d96f5bd3b78af3b1",
+        "analysisBatchId": "caaf94ddb1ab73f096aff229"
+    }
+}

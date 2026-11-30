@@ -1,0 +1,11 @@
+{
+    "id": "bare-modality-in-status-supertype-call",
+    "fileName": "BareModalityInStatusSupertypeCall.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ]
+}

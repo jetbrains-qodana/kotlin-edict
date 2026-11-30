@@ -1,0 +1,6 @@
+{
+    "id": "kdoc-return-tag-specifies-identifier-fallback",
+    "fileName": "DisplayNameFallback.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

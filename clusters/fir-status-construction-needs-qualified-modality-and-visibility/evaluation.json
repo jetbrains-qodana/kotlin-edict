@@ -1,0 +1,56 @@
+{
+    "inspectionHash": "1a052311028b9bfbb3b675e6b083bdf60cefb91ca4d46d87bf234f50b68e3d6b",
+    "exampleSetDigest": "0c81e6fabe36971d6753c0f5cdb01e9b73e2f40cfa80c12101756f74ddf65797",
+    "examples": {
+        "bare-modality-in-status-supertype-call": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "bare-modality-in-unrelated-constructor": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "enum-clone-status-contextual-final": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 9,
+            "weight": 9
+        },
+        "enum-clone-status-qualified-final": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "foreign-value-status-contextual-arguments": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 9,
+            "weight": 9
+        },
+        "foreign-value-status-qualified-arguments": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "aefb4b2e84040afff53ddcc3798c6e2b602d3d20",
+        "totalFindings": 50,
+        "reviewedFindings": 18,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/88V0XG"
+    },
+    "inspectionName": "Unqualified modality or effective visibility in FIR status construction",
+    "inspectionDescription": "<html><body>\nReports unqualified <code>Modality</code> entries and <code>EffectiveVisibility</code> objects\npassed directly to the corresponding parameters of FIR declaration status constructors.\nWrite the owner explicitly, such as <code>Modality.FINAL</code> or <code>EffectiveVisibility.Local</code>,\nso that the status argument is readable without inferring its type from the constructor or imports.\n</body></html>",
+    "tp": 19,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

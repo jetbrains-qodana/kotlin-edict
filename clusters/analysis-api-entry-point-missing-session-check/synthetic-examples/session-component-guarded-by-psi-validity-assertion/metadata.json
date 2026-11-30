@@ -1,0 +1,7 @@
+{
+    "id": "session-component-guarded-by-psi-validity-assertion",
+    "fileName": "KaFirExpressionTypeProvider.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirTypeProvider.kt"
+}

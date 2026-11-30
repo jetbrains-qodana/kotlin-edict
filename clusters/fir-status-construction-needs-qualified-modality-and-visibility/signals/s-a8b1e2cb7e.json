@@ -27,5 +27,6 @@
     "provenance": {
         "workItemId": "pr-10110-9975c3780cc7cd9c",
         "analysisBatchId": "95eb5f3869059c9d2ef09f67"
-    }
+    },
+    "syntheticExampleId": "enum-clone-status-qualified-final"
 }
