@@ -1,0 +1,6 @@
+{
+    "id": "test-data-assertion-direct-context-argument",
+    "fileName": "TestDataAssertionDirectContextArgument.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

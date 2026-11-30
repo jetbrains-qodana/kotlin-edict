@@ -1,0 +1,32 @@
+{
+    "id": "s-b573145a41",
+    "idempotencyKey": "pr-9658-ce0cff0d0b252666|0|POSITIVE|native/native.tests/testData/caches/ic/dependencies/addedExternalDependencyWithInlineChange/project.info|b74c313a9750543304b165358279b4589d6cdb8f|16:16",
+    "fileRevision": {
+        "path": "native/native.tests/testData/caches/ic/dependencies/addedExternalDependencyWithInlineChange/project.info",
+        "revision": "b74c313a9750543304b165358279b4589d6cdb8f",
+        "expectedRanges": [
+            {
+                "start": 16,
+                "end": 16
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9658,
+        "title": "[K/N] Fix stale to-be-fully-rebuilt cache during incremental build",
+        "discussionMessages": [
+            "/final",
+            "Why is `externalLib` missing here?",
+            "Not sure, the test was added by the fuzzer. Will add"
+        ],
+        "diffPositiveToNegative": "--- a/native/native.tests/testData/caches/ic/dependencies/addedExternalDependencyWithInlineChange/project.info\n+++ b/native/native.tests/testData/caches/ic/dependencies/addedExternalDependencyWithInlineChange/project.info\n@@ -13,4 +13,4 @@\n     libs: externalLib, lib, user, main\n \n STEP 1:\n-    libs: lib, user, main\n+    libs: externalLib, lib, user, main\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9658#discussion_r4563920419"
+    },
+    "label": "POSITIVE",
+    "description": "The second incremental-cache test step omits the already-cached external library from its library list, although the scenario still uses it.",
+    "provenance": {
+        "workItemId": "pr-9658-ce0cff0d0b252666",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

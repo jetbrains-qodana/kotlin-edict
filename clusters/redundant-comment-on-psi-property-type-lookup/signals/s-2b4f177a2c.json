@@ -1,0 +1,32 @@
+{
+    "id": "s-2b4f177a2c",
+    "idempotencyKey": "pr-9764-14dd942fe3473013|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirDefaultSetterValueParameter.kt|e11c953cd87ed71717f2d4c94e4cc247efafb077|60:60",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirDefaultSetterValueParameter.kt",
+        "revision": "e11c953cd87ed71717f2d4c94e4cc247efafb077",
+        "expectedRanges": [
+            {
+                "start": 60,
+                "end": 60
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9764,
+        "title": "KT-73212, KT-91513: [Analysis API] Infer simple implicit return types of symbols by PSI",
+        "discussionMessages": [
+            "/final",
+            "The same here: I think it just repeats the code",
+            "Dropped: f7ffceb5ea1d"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirDefaultSetterValueParameter.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirDefaultSetterValueParameter.kt\n@@ -57,7 +57,6 @@\n     override val isImplicitLambdaParameter: Boolean\n         get() = withValidityAssertion { false }\n \n-    // A setter parameter has the type of its property\n     override val returnType: KaType\n         get() = withValidityAssertion { owningKaSetter.owningKaProperty.returnTypeByPsi ?: firSymbol.returnType(builder) }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9764#discussion_r4599879989"
+    },
+    "label": "POSITIVE",
+    "description": "The comment above the default setter parameter type restates the owning-property type lookup already expressed by the getter.",
+    "provenance": {
+        "workItemId": "pr-9764-14dd942fe3473013",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

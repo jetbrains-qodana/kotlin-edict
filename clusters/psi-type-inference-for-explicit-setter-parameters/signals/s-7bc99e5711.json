@@ -1,0 +1,35 @@
+{
+    "id": "s-7bc99e5711",
+    "idempotencyKey": "pr-9764-ef1d1f1be5aa63bb|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/psiTypeInference.kt|c75b50bbfcd5e4d5cf04fdd91d527f396b6e0b6e|24:24,27:27",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/psiTypeInference.kt",
+        "revision": "c75b50bbfcd5e4d5cf04fdd91d527f396b6e0b6e",
+        "expectedRanges": [
+            {
+                "start": 24,
+                "end": 24
+            },
+            {
+                "start": 27,
+                "end": 27
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9764,
+        "title": "KT-73212, KT-91513: [Analysis API] Infer simple implicit return types of symbols by PSI",
+        "discussionMessages": [
+            "The default setter parameter now uses the property's PSI type, but an explicit `set(value)` parameter without a type still goes to FIR (`value@(13,9)` in `initializerAndGetter.txt` has no `(by PSI)`).",
+            "Fixed: e11c953cd87e"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/psiTypeInference.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/psiTypeInference.kt\n@@ -15,16 +15,35 @@\n import org.jetbrains.kotlin.psi.psiUtil.unwrapParenthesesLabelsAndAnnotations\n \n /**\n- * Optimization: try to determine the return type of the function or the property by inspecting its expression body, initializer or\n- * getter body if it has an implicit return type, so FIR doesn't have to be built and resolved.\n+ * Optimization: try to determine the return type of the declaration by its PSI if the type is implicit, so FIR doesn't have to be\n+ * built and resolved.\n  */\n-internal fun KtDeclarationWithReturnType.inferReturnTypeByPsi(analysisSession: KaFirSession): KaType? {\n+context(analysisSession: KaFirSession)\n+internal fun KtDeclaration.inferReturnTypeByPsi(): KaType? {\n     val singleExpression = when (this) {\n-        // A function with a block body returns `Unit` unless it declares the return type, which `createReturnType` already checks by PSI\n-        is KtNamedFunction -> if (hasDeclaredReturnType() || hasBlockBody()) null else bodyExpression\n+        is KtNamedFunction -> when {\n+            hasDeclaredReturnType() -> return null\n+\n+            // A function with a block body returns `Unit` unless it declares the return type\n+            hasBlockBody() -> return analysisSession.builtinTypes.unit\n+\n+            // An anonymous function takes its return type from the expected type, like a lambda\n+            isAnonymous -> return null\n+\n+            else -> bodyExpression\n+        }\n \n         // FIR takes the type of the initializer first\n-        is KtProperty -> if (typeReference != null || getter?.typeReference != null) null else initializer ?: getter?.bodyExpression\n+        is KtProperty -> when {\n+            typeReference != null || getter?.typeReference != null -> return null\n+            else -> initializer ?: getter?.bodyExpression\n+        }\n+\n+        // A setter parameter without a declared type has the type of its property\n+        is KtParameter -> return when (val accessor = ownerFunction) {\n+            is KtPropertyAccessor if typeReference == null -> accessor.property.inferReturnTypeByPsi()\n+            else -> null\n+        }\n \n         else -> return null\n     }\n@@ -33,7 +52,7 @@\n     if (singleExpression?.unwrapParenthesesLabelsAndAnnotations() is KtLoopExpression) return null\n \n     // The body of a declaration with an implicit type has no expected type\n-    return singleExpression?.getExpressionTypeByPsiOrNull(analysisSession, noExpectedType = true)\n+    return singleExpression?.getExpressionTypeByPsiOrNull(noExpectedType = true)\n }\n \n /**\n@@ -41,7 +60,8 @@\n  *\n  * @param noExpectedType whether the expression definitely has no expected type, which defines the type of some literals.\n  */\n-internal fun KtExpression.getExpressionTypeByPsiOrNull(analysisSession: KaFirSession, noExpectedType: Boolean): KaType? {\n+context(analysisSession: KaFirSession)\n+internal fun KtExpression.getExpressionTypeByPsiOrNull(noExpectedType: Boolean): KaType? {\n     val unwrappedExpression = unwrapParenthesesLabelsAndAnnotations()\n     return with(analysisSession.builtinTypes) {\n         when (unwrappedExpression) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9764#discussion_r4588106917"
+    },
+    "label": "POSITIVE",
+    "description": "The PSI return-type dispatch handles named functions and properties only, so an explicit setter parameter with no type annotation cannot use its property's inferred PSI type.",
+    "provenance": {
+        "workItemId": "pr-9764-ef1d1f1be5aa63bb",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

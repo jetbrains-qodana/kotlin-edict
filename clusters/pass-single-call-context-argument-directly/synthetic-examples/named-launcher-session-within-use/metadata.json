@@ -1,0 +1,6 @@
+{
+    "id": "named-launcher-session-within-use",
+    "fileName": "LauncherSessionRunner.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

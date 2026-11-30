@@ -1,0 +1,6 @@
+{
+    "id": "expression-type-direct-context-argument",
+    "fileName": "ExpressionTypeDirectContextArgument.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,12 @@
+{
+    "id": "stable-context-with-computed-value-argument",
+    "fileName": "ComputedContextCallArgument.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ],
+    "contextPath": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirExpressionTypeProvider.kt"
+}

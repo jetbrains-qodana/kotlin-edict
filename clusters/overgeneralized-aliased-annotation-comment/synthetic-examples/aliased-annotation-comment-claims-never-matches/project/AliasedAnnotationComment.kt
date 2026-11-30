@@ -1,19 +1,41 @@
-class ExampleSequence<T>
+data class FqName(val value: String)
+typealias AnnotationFqn = FqName
+class ClassId(private val fqName: FqName) {
+    fun asSingleFqName(): FqName = fqName
+}
 
-fun <T> List<T>.asSequence(): ExampleSequence<T> = ExampleSequence()
-fun <T, R> ExampleSequence<T>.mapNotNull(transform: (T) -> R?): ExampleSequence<R> = ExampleSequence()
-fun <T> ExampleSequence<T>.filter(predicate: (T) -> Boolean): ExampleSequence<T> = this
+class ConeKotlinType(val abbreviatedType: ConeKotlinType?, val classId: ClassId?)
+abstract class FirTypeRef
+class FirResolvedTypeRef(val coneType: ConeKotlinType) : FirTypeRef()
+class FirAnnotation(val annotationTypeRef: FirTypeRef)
+interface KtAnnotated
+abstract class FirDeclaration {
+    abstract val annotations: List<FirAnnotation>
+    abstract val psi: Any?
+}
+interface KotlinAnnotationsResolver {
+    fun annotationsOnDeclaration(declaration: KtAnnotated): Set<ClassId>
+}
 
-data class ConeType(val abbreviatedType: String?)
-data class FirResolvedTypeRef(val coneType: ConeType)
-data class FirAnnotation(val annotationTypeRef: Any?)
-class FirDeclaration(val annotations: List<FirAnnotation>)
+class LLFirIdePredicateBasedProvider(private val annotationsResolver: KotlinAnnotationsResolver) {
+    private fun annotationsOnDeclaration(declaration: FirDeclaration): Set<AnnotationFqn> {
+        if (declaration.annotations.isEmpty()) return emptySet()
 
-fun annotationsOnDeclaration(declaration: FirDeclaration) {
-    declaration.annotations
-        .asSequence()
-        .mapNotNull { it.annotationTypeRef as? FirResolvedTypeRef }
-        // The compiler collects plugin annotations at the COMPILER_REQUIRED_ANNOTATIONS phase, where type aliases are not expanded,
-        // so it never matches a plugin annotation used through a type alias (KT-69777)
-        .filter { it.coneType.abbreviatedType == null }
+        val firResolvedAnnotations = declaration.annotations
+            .asSequence()
+            .mapNotNull { it.annotationTypeRef as? FirResolvedTypeRef }
+            // The compiler collects plugin annotations at the COMPILER_REQUIRED_ANNOTATIONS phase, where type aliases are not expanded,
+            // so it never matches a plugin annotation used through a type alias (KT-69777)
+            .filter { it.coneType.abbreviatedType == null }
+            .mapNotNull { it.coneType.classId }
+            .map { it.asSingleFqName() }
+            .toSet()
+
+        if (firResolvedAnnotations.isNotEmpty()) return firResolvedAnnotations
+
+        val psiDeclaration = declaration.psi as? KtAnnotated ?: return emptySet()
+        val psiAnnotations = annotationsResolver.annotationsOnDeclaration(psiDeclaration)
+
+        return psiAnnotations.map { it.asSingleFqName() }.toSet()
+    }
 }

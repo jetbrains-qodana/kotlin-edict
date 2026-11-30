@@ -1,0 +1,35 @@
+{
+    "id": "s-7ce3ed12b8",
+    "idempotencyKey": "pr-9764-3bf3df69da46f83b|0|POSITIVE|compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/psiUtil/ClassIdCalculator.kt|46bf7c249456f69191993840027733a3f078c9fe|69:70,81:84",
+    "fileRevision": {
+        "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/psiUtil/ClassIdCalculator.kt",
+        "revision": "46bf7c249456f69191993840027733a3f078c9fe",
+        "expectedRanges": [
+            {
+                "start": 69,
+                "end": 70
+            },
+            {
+                "start": 81,
+                "end": 84
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9764,
+        "title": "KT-73212, KT-91513: [Analysis API] Infer simple implicit return types of symbols by PSI",
+        "discussionMessages": [
+            "Please extract `expression.text` into a variable – that seems quite inefficient to call it again and again within the function",
+            "Done: 60a9cd4ee427"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/psiUtil/ClassIdCalculator.kt\n+++ b/compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/psiUtil/ClassIdCalculator.kt\n@@ -63,14 +63,15 @@\n      */\n     fun inferConstantExpressionClassIdByPsi(expression: KtConstantExpression): ClassId? {\n         val elementType = expression.iElementType\n+        val text = expression.text\n         val convertedText: Any? = when (elementType) {\n             KtNodeTypes.INTEGER_CONSTANT, KtNodeTypes.FLOAT_CONSTANT -> {\n                 val isFloatingPoint = elementType == KtNodeTypes.FLOAT_CONSTANT\n-                if (hasIllegallyPositionedUnderscore(expression.text, isFloatingPoint)) return null\n-                parseNumericLiteral(expression.text, isFloatingPoint)\n+                if (hasIllegallyPositionedUnderscore(text, isFloatingPoint)) return null\n+                parseNumericLiteral(text, isFloatingPoint)\n             }\n \n-            KtNodeTypes.BOOLEAN_CONSTANT -> parseBooleanLiteral(expression.text)\n+            KtNodeTypes.BOOLEAN_CONSTANT -> parseBooleanLiteral(text)\n             else -> null\n         }\n \n@@ -78,10 +79,10 @@\n             KtNodeTypes.INTEGER_CONSTANT -> when {\n                 convertedText !is Long -> null\n                 // The compiler rejects leading zeros, such as in `01`, and the lowercase long suffix\n-                expression.text.hasLeadingZeros || expression.text.endsWith('l') -> null\n-                hasUnsignedLongNumericLiteralSuffix(expression.text) -> StandardClassIds.ULong\n-                hasLongNumericLiteralSuffix(expression.text) -> StandardClassIds.Long\n-                hasUnsignedNumericLiteralSuffix(expression.text) -> {\n+                text.hasLeadingZeros || text.endsWith('l') -> null\n+                hasUnsignedLongNumericLiteralSuffix(text) -> StandardClassIds.ULong\n+                hasLongNumericLiteralSuffix(text) -> StandardClassIds.Long\n+                hasUnsignedNumericLiteralSuffix(text) -> {\n                     if (convertedText.toULong() > UInt.MAX_VALUE || convertedText.toULong() < UInt.MIN_VALUE) {\n                         StandardClassIds.ULong\n                     } else {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9764#discussion_r4587877791"
+    },
+    "label": "POSITIVE",
+    "description": "The PSI constant-type inference rereads the same expression text during literal validation, parsing, and integer suffix checks.",
+    "provenance": {
+        "workItemId": "pr-9764-3bf3df69da46f83b",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

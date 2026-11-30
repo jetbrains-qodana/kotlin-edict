@@ -1,0 +1,11 @@
+{
+    "id": "aliased-annotation-comment-asserted-reason",
+    "fileName": "AssertedReasonAliasedAnnotationComment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 4
+        }
+    ]
+}

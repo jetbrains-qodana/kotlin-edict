@@ -1,0 +1,11 @@
+{
+    "id": "value-parameter-safe-call-context-block",
+    "fileName": "ValueParameterSafeCallContextBlock.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 10,
+            "end": 10
+        }
+    ]
+}

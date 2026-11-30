@@ -1,0 +1,25 @@
+{
+    "id": "s-b961209c93",
+    "idempotencyKey": "github.com/JetBrains/kotlin|pass-single-call-context-argument-directly|commit-3ee550f3ce054ebc|3|NEGATIVE|analysis/low-level-api-fir/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/AbstractLLStubBasedTest.kt|3ee550f3ce054ebcb316dc5d3e6d336c63614ed9|70:70",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/AbstractLLStubBasedTest.kt",
+        "revision": "3ee550f3ce054ebcb316dc5d3e6d336c63614ed9",
+        "expectedRanges": [
+            {
+                "start": 70,
+                "end": 70
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "3ee550f3ce054ebcb316dc5d3e6d336c63614ed9",
+        "url": "https://github.com/JetBrains/kotlin/commit/3ee550f3ce054ebcb316dc5d3e6d336c63614ed9"
+    },
+    "label": "NEGATIVE",
+    "description": "The AST-based validation passes the resolution facade directly as a named context argument to doAstBasedValidation.",
+    "provenance": {
+        "workItemId": "commit-3ee550f3ce054ebc"
+    },
+    "syntheticExampleId": "named-resolution-facade-in-ast-validation"
+}

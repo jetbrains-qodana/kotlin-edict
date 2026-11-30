@@ -1,0 +1,11 @@
+{
+    "id": "safe-psi-inference-before-fir-fallback",
+    "fileName": "PsiReturnType.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 2
+        }
+    ]
+}

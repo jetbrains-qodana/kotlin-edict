@@ -1,0 +1,12 @@
+{
+    "id": "single-context-call-with-independent-trailing-lambda",
+    "fileName": "IndependentTrailingLambdaContextCall.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ],
+    "contextPath": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirExpressionTypeProvider.kt"
+}

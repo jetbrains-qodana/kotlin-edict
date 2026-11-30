@@ -1,0 +1,25 @@
+{
+    "id": "s-d3fc53b644",
+    "idempotencyKey": "github.com/JetBrains/kotlin|invariant-bound-method-callback-instead-of-receiver|commit-cc88c9841a4d7223|1|NEGATIVE|compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/FirJKlibSessionFactory.kt|cc88c9841a4d7223b0b406e66ca64daa3e1d4ee6|276:276",
+    "fileRevision": {
+        "path": "compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/FirJKlibSessionFactory.kt",
+        "revision": "cc88c9841a4d7223b0b406e66ca64daa3e1d4ee6",
+        "expectedRanges": [
+            {
+                "start": 276,
+                "end": 276
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "cc88c9841a4d7223b0b406e66ca64daa3e1d4ee6",
+        "url": "https://github.com/JetBrains/kotlin/commit/cc88c9841a4d7223b0b406e66ca64daa3e1d4ee6"
+    },
+    "label": "NEGATIVE",
+    "description": "The JKlib session factory takes the GroupedKtSources receiver so session construction can invoke its source-classification methods without caller-supplied callbacks.",
+    "provenance": {
+        "workItemId": "commit-cc88c9841a4d7223"
+    },
+    "syntheticExampleId": "jklib-grouped-sources-receiver"
+}

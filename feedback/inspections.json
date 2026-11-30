@@ -112,6 +112,14 @@
         "precision": 1.0
     },
     {
+        "clusterId": "invariant-bound-method-callback-instead-of-receiver",
+        "digest": "1e58beb724939574f1e1ffef88db5ec427dfa6096934bba279adc479bd9c918c",
+        "path": "inspections/invariant-bound-method-callback-instead-of-receiver.inspection.kts",
+        "inspectionName": "Invariant bound method passed as callback",
+        "inspectionDescription": "<p>Reports callback parameters of file-local Kotlin functions and constructors when the resolved direct\ncalls and constructor delegations all bind the same member method on receivers of the same type. The\ncheck also allows an explicit null callback or a lambda that only returns null, as long as some call\nbinds the method.</p>\n<p>Consider passing the receiver instead of selecting the method at each call site. When the callback\nis absent, a nullable receiver can express that case.</p>",
+        "precision": 1.0
+    },
+    {
         "clusterId": "js-export-test-placed-in-runtime-only-suite",
         "digest": "962082faadc158dc502b023f4dff2750c763d4976f827e076c6c469fc3032e9c",
         "path": "inspections/js-export-test-placed-in-runtime-only-suite.inspection.kts",
@@ -150,6 +158,30 @@
         "inspectionName": "IR array-factory checks using class or symbol identity",
         "inspectionDescription": "<html><body>\nReports class-identity checks for <code>Array.of</code> alongside the common IR array-factory helper,\nand Native IR spread checks that call a local identity-based matcher for <code>arrayOf</code> and <code>Array.of</code>.\nSkips a Native check when its <code>else</code> branch or the next guard after a direct return\nalready tests the shared matcher on the same call.\nPrefer <code>isArrayOfOrArrayDotOf()</code> where primitive-array factories are also allowed or have already\nbeen ruled out. The common helper recognizes primitive-array factories as well, so it is not a drop-in\nreplacement where the narrower contract matters.\n</body></html>",
         "precision": 0.8
+    },
+    {
+        "clusterId": "overgeneralized-aliased-annotation-comment",
+        "digest": "b1535c0b3bcab0fc19278d4ae3796626d36e9fa9672cfd6bfdb05117558635e5",
+        "path": "inspections/overgeneralized-aliased-annotation-comment.inspection.kts",
+        "inspectionName": "Overbroad comment about plugin annotation matching through type aliases",
+        "inspectionDescription": "<html><body>\nReports Kotlin comments that describe the compiler as not matching plugin annotations through type aliases\nwithout limiting the claim to <code>annotated</code> predicates on non-local declarations.\nLocal classes can be matched against resolved annotations, so a general statement can be misleading.\n</body></html>",
+        "precision": 0.875
+    },
+    {
+        "clusterId": "overlong-kotlin-expression-line",
+        "digest": "1170eed9846fe0d01663d3f5ddc27f8852bafc16c467ba0e17eee9d466c9efd1",
+        "path": "inspections/overlong-kotlin-expression-line.inspection.kts",
+        "inspectionName": "Overlong Kotlin expression line",
+        "inspectionDescription": "<html><body><p>Reports Kotlin expression code beyond the 140-character\nline margin when an inline initializer, assignment, branch, argument, qualified access,\nor Elvis expression provides a continuation point that can bring the code within the margin.</p>\n<p>Wrap the expression at the highlighted continuation point.</p></body></html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "positional-boolean-argument-obscures-meaning",
+        "digest": "c17073780dd45922c0d81417030701b9a7d06b41d0c9b59b3177d612d8e9ec04",
+        "path": "inspections/positional-boolean-argument-obscures-meaning.inspection.kts",
+        "inspectionName": "Positional Boolean literal or condition",
+        "inspectionDescription": "<p>Reports positional Boolean literals and inline conditions, including predicate calls, passed to fixed, non-null Boolean parameters of Kotlin calls.\nThe value shows whether a condition is true, but it may not show what the parameter controls.</p>\n<p>Name the argument to make that role visible at the call site, for example, use\n<code>configure(cacheEnabled = true)</code> instead of <code>configure(true)</code>.\nStandard Kotlin assertions, precondition checks, and Boolean operations already state the role of the operand.</p>",
+        "precision": 1.0
     },
     {
         "clusterId": "syntax-id-declarations-in-overly-general-package",

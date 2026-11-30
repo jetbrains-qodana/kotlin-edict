@@ -1,0 +1,146 @@
+{
+    "inspectionHash": "1170eed9846fe0d01663d3f5ddc27f8852bafc16c467ba0e17eee9d466c9efd1",
+    "exampleSetDigest": "89296f7f9f7edd6fbc56aea73f011153f3e8d2750baf040819a1a02f3e02ac1e",
+    "examples": {
+        "overlong-destructuring-feature-branch": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 4,
+            "weight": 4
+        },
+        "overlong-destructuring-initializer": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "overlong-if-else-branch": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "overlong-inline-named-argument": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 9,
+            "weight": 9
+        },
+        "overlong-multiline-argument-row": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 7,
+            "weight": 7
+        },
+        "overlong-nested-elvis-argument": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "overlong-property-delegate": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 2,
+            "weight": 2
+        },
+        "overlong-qualified-annotation-argument": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "overlong-qualified-arithmetic-initializer": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "overlong-qualified-boolean-operand": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 6,
+            "weight": 6
+        },
+        "overlong-qualified-expression-body": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 3,
+            "weight": 3
+        },
+        "overlong-qualified-import-path": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "overlong-qualified-lambda-call": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 2,
+            "weight": 2
+        },
+        "overlong-supertype-component-cast": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "overlong-supertype-constructor-argument": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "overlong-template-interpolation-arguments": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "overlong-uninferred-type-argument": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "overlong-union-component-cast": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unsplittable-long-initializer-literal": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "wrapped-destructuring-feature-check": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "wrapped-supertype-component-cast": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "229144f708264e644cfe9f615761554af22dc15b",
+        "totalFindings": 3008,
+        "reviewedFindings": 39,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/XYjd8D"
+    },
+    "inspectionName": "Overlong Kotlin expression line",
+    "inspectionDescription": "<html><body><p>Reports Kotlin expression code beyond the 140-character\nline margin when an inline initializer, assignment, branch, argument, qualified access,\nor Elvis expression provides a continuation point that can bring the code within the margin.</p>\n<p>Wrap the expression at the highlighted continuation point.</p></body></html>",
+    "tp": 43,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

@@ -1,0 +1,6 @@
+{
+    "id": "named-resolution-facade-in-ast-validation",
+    "fileName": "NamedResolutionFacadeInAstValidation.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

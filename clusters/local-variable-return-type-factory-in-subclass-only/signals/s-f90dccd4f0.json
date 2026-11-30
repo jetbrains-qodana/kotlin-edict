@@ -1,0 +1,32 @@
+{
+    "id": "s-f90dccd4f0",
+    "idempotencyKey": "pr-9764-9f2756a942179ebc|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirLocalVariableSymbol.kt|e11c953cd87ed71717f2d4c94e4cc247efafb077|128:128",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirLocalVariableSymbol.kt",
+        "revision": "e11c953cd87ed71717f2d4c94e4cc247efafb077",
+        "expectedRanges": [
+            {
+                "start": 128,
+                "end": 128
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9764,
+        "title": "KT-73212, KT-91513: [Analysis API] Infer simple implicit return types of symbols by PSI",
+        "discussionMessages": [
+            "/final",
+            "It can be moved right into `KaFirLocalOrErrorVariableSymbol`",
+            "Done: 2f805cfad9c1"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirLocalVariableSymbol.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirLocalVariableSymbol.kt\n@@ -55,7 +55,7 @@\n         get() = withValidityAssertion { emptyList() }\n \n     override val returnType: KaType\n-        get() = withValidityAssertion { firSymbol.returnType(builder) }\n+        get() = withValidityAssertion { createReturnType() }\n \n     override val isLateInit: Boolean\n         // Note that for loop parameters having the `lateinit` keyword, the NON-PSI version returns `false`.\n@@ -124,9 +124,6 @@\n         assert(symbol is FirLocalPropertySymbol)\n     }\n \n-    override val returnType: KaType\n-        get() = withValidityAssertion { createReturnType() }\n-\n     override val name: Name\n         get() = withValidityAssertion {\n             when (val backingPsi = backingPsi) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9764#discussion_r4599896399"
+    },
+    "label": "POSITIVE",
+    "description": "Only the local-variable subclass uses the shared return-type factory, while the base implementation inherited by error variables still reads the type directly from FIR.",
+    "provenance": {
+        "workItemId": "pr-9764-9f2756a942179ebc",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

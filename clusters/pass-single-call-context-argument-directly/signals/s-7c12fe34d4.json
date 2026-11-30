@@ -1,0 +1,33 @@
+{
+    "id": "s-7c12fe34d4",
+    "idempotencyKey": "pr-9764-dd7077cc9849a2c1|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirKotlinPropertySymbol.kt|e11c953cd87ed71717f2d4c94e4cc247efafb077|63:63",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirKotlinPropertySymbol.kt",
+        "revision": "e11c953cd87ed71717f2d4c94e4cc247efafb077",
+        "expectedRanges": [
+            {
+                "start": 63,
+                "end": 63
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9764,
+        "title": "KT-73212, KT-91513: [Analysis API] Infer simple implicit return types of symbols by PSI",
+        "discussionMessages": [
+            "/final",
+            "Minor: `backingPsi?.inferReturnTypeByPsi(analysisSession = analysisSession)`",
+            "Done: 03f5872473b9"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirKotlinPropertySymbol.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirKotlinPropertySymbol.kt\n@@ -60,7 +60,7 @@\n      * The type of the property inferred from its PSI without resolution, if possible.\n      */\n     val returnTypeByPsi: KaType?\n-        get() = withValidityAssertion { context(analysisSession) { backingPsi?.inferReturnTypeByPsi() } }\n+        get() = withValidityAssertion { backingPsi?.inferReturnTypeByPsi(analysisSession = analysisSession) }\n \n     override val contextReceivers: List<KaContextReceiver>\n         get() = withValidityAssertion { createContextReceivers() }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9764#discussion_r4599780040"
+    },
+    "label": "POSITIVE",
+    "description": "The property symbol's PSI return-type lookup wraps a single safe call in a context block solely to supply the analysis session.",
+    "provenance": {
+        "workItemId": "pr-9764-dd7077cc9849a2c1",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    },
+    "syntheticExampleId": "property-type-safe-call-in-context"
+}

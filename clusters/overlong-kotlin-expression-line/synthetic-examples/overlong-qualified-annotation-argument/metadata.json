@@ -1,0 +1,12 @@
+{
+    "id": "overlong-qualified-annotation-argument",
+    "fileName": "NativeAtomicLongArray.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 2
+        }
+    ],
+    "contextPath": "kotlin-native/runtime/src/main/kotlin/kotlin/concurrent/atomics/AtomicArrays.native.kt"
+}

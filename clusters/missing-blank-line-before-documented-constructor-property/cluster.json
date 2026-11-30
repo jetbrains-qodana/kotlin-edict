@@ -1,0 +1,5 @@
+{
+    "id": "missing-blank-line-before-documented-constructor-property",
+    "language": "Kotlin",
+    "status": "Pending"
+}

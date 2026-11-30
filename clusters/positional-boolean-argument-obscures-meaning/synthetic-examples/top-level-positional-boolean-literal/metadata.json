@@ -1,0 +1,11 @@
+{
+    "id": "top-level-positional-boolean-literal",
+    "fileName": "CacheDefaults.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

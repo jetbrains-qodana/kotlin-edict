@@ -1,0 +1,30 @@
+{
+    "id": "s-b9b7d8c497",
+    "idempotencyKey": "pr-9843-c1d610920cbb4f4a|1|NEGATIVE|js/js.config/src/org/jetbrains/kotlin/js/artifacts/PerFileGenerator.kt|5d6f97ac27362dad594dc406c65b08448257654d|88:90",
+    "fileRevision": {
+        "path": "js/js.config/src/org/jetbrains/kotlin/js/artifacts/PerFileGenerator.kt",
+        "revision": "5d6f97ac27362dad594dc406c65b08448257654d",
+        "expectedRanges": [
+            {
+                "start": 88,
+                "end": 90
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9843,
+        "title": "[JS] Allow per-file generator to emit several artifacts per file",
+        "discussionMessages": [
+            "Let's replace the nested iteration with\n\n```kotlin\nvar artifacts = module.fileList.flatMap { it.generateArtifacts(module) }\n\nfor (generatedArtifact in artifacts) {\n    ...\n}\n```\n\nIt seems more straightforward."
+        ],
+        "diffPositiveToNegative": "--- a/js/js.config/src/org/jetbrains/kotlin/js/artifacts/PerFileGenerator.kt\n+++ b/js/js.config/src/org/jetbrains/kotlin/js/artifacts/PerFileGenerator.kt\n@@ -85,25 +85,23 @@\n                 var suiteFunctionTag: String? = null\n                 val testFunctions = mutableMapOf<String, MutableList<String>>()\n \n-                val artifacts = module.fileList.flatMap {\n-                    it.generateArtifacts(module).map { generatedArtifact ->\n-                        if (generatedArtifact.hasExport) {\n-                            hasFileWithExportedDeclaration = true\n-                        }\n+                val artifacts = module.fileList.flatMap { it.generateArtifacts(module) }\n \n-                        if (generatedArtifact.hasEffect) {\n-                            hasModuleLevelEffect = true\n-                        }\n+                for (generatedArtifact in artifacts) {\n+                    if (generatedArtifact.hasExport) {\n+                        hasFileWithExportedDeclaration = true\n+                    }\n \n-                        generatedArtifact.takeTestEnvironmentOwnership()?.let { testEnvironment ->\n-                            testFunctions.putToMultiMap(generatedArtifact.packageFqn, testEnvironment.testFunctionTag)\n-                            suiteFunctionTag = testEnvironment.suiteFunctionTag\n-                        }\n-\n-                        putToMultiMap(generatedArtifact.artifactName, generatedArtifact)\n+                    if (generatedArtifact.hasEffect) {\n+                        hasModuleLevelEffect = true\n+                    }\n \n-                        generatedArtifact\n+                    generatedArtifact.takeTestEnvironmentOwnership()?.let { testEnvironment ->\n+                        testFunctions.putToMultiMap(generatedArtifact.packageFqn, testEnvironment.testFunctionTag)\n+                        suiteFunctionTag = testEnvironment.suiteFunctionTag\n                     }\n+\n+                    putToMultiMap(generatedArtifact.artifactName, generatedArtifact)\n                 }\n \n                 if (hasModuleLevelEffect) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9843#discussion_r4602284540"
+    },
+    "label": "NEGATIVE",
+    "description": "A single flatMap collects the generated artifacts, then an explicit loop performs the bookkeeping side effects.",
+    "provenance": {
+        "workItemId": "pr-9843-c1d610920cbb4f4a",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

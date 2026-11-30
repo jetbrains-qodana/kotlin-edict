@@ -1,0 +1,44 @@
+{
+    "id": "s-c685c19412",
+    "idempotencyKey": "pr-9883-9c7eebe7047abcb1|0|POSITIVE|compiler/frontend.common/src/org/jetbrains/kotlin/syntax/SyntaxIdSet.kt|0e70c41968e441bac56796753162b0978c84ab4a|22:22,25:25,37:37",
+    "fileRevision": {
+        "path": "compiler/frontend.common/src/org/jetbrains/kotlin/syntax/SyntaxIdSet.kt",
+        "revision": "0e70c41968e441bac56796753162b0978c84ab4a",
+        "expectedRanges": [
+            {
+                "start": 22,
+                "end": 22
+            },
+            {
+                "start": 25,
+                "end": 25
+            },
+            {
+                "start": 37,
+                "end": 37
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9883,
+        "title": "[FIR] Parse tree agnostic source utils",
+        "discussionMessages": [
+            "/final",
+            "Why is `0` ignored? I see that `isIgnoredToken` has a workaround and a TODO.\nIn contrast, `fun IElementType.syntaxId(): SyntaxId` kind of supports this 0 value.\n\nSo, I'd assume that the collection should support all possible `SyntaxId` (which are `0 <= id`)",
+            "It's intentionally disallowed to create `SyntaxIdSet` with passed `NO_ID`, there are `require(id > 0)` guards in the `SyntaxIdSet`. The semantics of `SyntaxIdSet.of(NO_ID)` is unclear and a set of external identifiers aren't relevant within the Kotlin project. It could lead to a situation when syntax id set silently matches all unrelated elements (all external tokens are treated as `NO_ID`). Since it's not possible to create such a `SyntaxIdSet`s, there is not much sense to support `0` in `contains` check.\n\n> I see that isIgnoredToken has a workaround and a TODO\n\nThe workaround in `isIgnoredToken` is meant to go away, because all Kotlin lexer/parser tokens should be mapped on defined identifiers (even error ones). It's currently preserved for safety.\n\n> fun IElementType.syntaxId(): SyntaxId kind of supports this 0 value\n\nActually this function should never return `NO_ID` as well. The `NO_ID` can be used, for instance, in the following way:\n\n```kt\n(elementType?.syntaxId() ?: BasicSyntaxElementTypeIds.NO_ID) in set\n```",
+            "`NO_ID` can be treated as `null` and `TokenSet` also doesn't allow `null` types.",
+            "I'll replace `0` with `BasicSyntaxElementTypeIds.NO_ID` for clairty.",
+            "A message for `require` checks would also improve clarity",
+            "Added \n\n```\n[BasicSyntaxElementTypeIds.NO_ID] denotes the absence of an ID rather than a specific element type, so it can't be added\nto the set, and [contains] always returns `false` for it.\n```\n\nto the `SyntaxIdSet` KDoc."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/frontend.common/src/org/jetbrains/kotlin/syntax/SyntaxIdSet.kt\n+++ b/compiler/frontend.common/src/org/jetbrains/kotlin/syntax/SyntaxIdSet.kt\n@@ -15,14 +15,17 @@\n  *\n  * Currently, the max [org.jetbrains.kotlin.syntax.SyntaxId] is < 300 ([KDocSyntaxNodeTypeIds.KDOC_NAME]),\n  * so the underlying BitSet array has at most 5 words (40 bytes).\n+ *\n+ * [BasicSyntaxElementTypeIds.NO_ID] denotes the absence of an ID rather than a specific element type, so it can't be added\n+ * to the set, and [contains] always returns `false` for it.\n  */\n @JvmInline\n value class SyntaxIdSet private constructor(private val bits: BitSet) {\n     operator fun contains(id: SyntaxId): Boolean =\n-        id > 0 && bits.get(id)\n+        id > BasicSyntaxElementTypeIds.NO_ID && bits.get(id)\n \n     operator fun plus(id: SyntaxId): SyntaxIdSet {\n-        require(id > 0)\n+        require(id > BasicSyntaxElementTypeIds.NO_ID)\n         if (id in this) return this\n \n         val copy = bits.clone() as BitSet\n@@ -34,7 +37,7 @@\n         fun of(vararg ids: SyntaxId): SyntaxIdSet {\n             val bits = BitSet()\n             for (id in ids) {\n-                require(id > 0)\n+                require(id > BasicSyntaxElementTypeIds.NO_ID)\n                 bits.set(id)\n             }\n             return SyntaxIdSet(bits)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9883#discussion_r4606802566"
+    },
+    "label": "POSITIVE",
+    "description": "The membership check and insertion guards compare syntax IDs to literal zero, hiding that this is the NO_ID sentinel rather than an element ID.",
+    "provenance": {
+        "workItemId": "pr-9883-9c7eebe7047abcb1",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

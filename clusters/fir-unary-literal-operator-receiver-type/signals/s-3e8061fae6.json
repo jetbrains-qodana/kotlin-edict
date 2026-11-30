@@ -1,0 +1,31 @@
+{
+    "id": "s-3e8061fae6",
+    "idempotencyKey": "pr-9793-ea3a856cc71786b5|0|POSITIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FileStructureElement.kt|d7febe4f556113e2e39c90bab8df692217bdb110|83:83",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FileStructureElement.kt",
+        "revision": "d7febe4f556113e2e39c90bab8df692217bdb110",
+        "expectedRanges": [
+            {
+                "start": 83,
+                "end": 83
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9793,
+        "title": "KT-91535, KT-91536, KT-91544: [LL] Fix folded integer literals and remove obsolete `getFir` cases",
+        "discussionMessages": [
+            "Technically, this change contradicts to what the compiler reports (`Int(-2147483648)`). At least it should be documented, or even better – fixed. For instance, an additional `toSomething()` can be used to restore the initial type (as it fits after the inversion)",
+            "Documented: 14708a7b64d8. I tried the `toSomething()` wrapper, but then `resolveToCall` resolves `-2147483648` to `Long.toInt` instead of `Long.unaryMinus`, and `-1` in `val b: Byte = -1` to `Int.toByte`. So I kept the operator call with the type the compiler reports. WDYT?"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FileStructureElement.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FileStructureElement.kt\n@@ -29,6 +29,7 @@\n import org.jetbrains.kotlin.fir.realPsi\n import org.jetbrains.kotlin.fir.references.FirResolvedNamedReference\n import org.jetbrains.kotlin.fir.references.builder.buildResolvedNamedReference\n import org.jetbrains.kotlin.fir.resolve.providers.symbolProvider\n+import org.jetbrains.kotlin.fir.resolve.toRegularClassSymbol\n import org.jetbrains.kotlin.fir.symbols.impl.FirFunctionSymbol\n import org.jetbrains.kotlin.fir.symbols.impl.FirNamedFunctionSymbol\n@@ -80,4 +81,5 @@\n     companion object {\n         context(session: FirSession)\n-        private fun findIntMember(name: Name): FirNamedFunctionSymbol? {\n-            return session.builtinTypes.intType.toRegularClassSymbol(session)?.fir?.declarations?.singleOrNull {\n+        private fun findUnaryOperator(receiver: FirExpression, name: Name): FirNamedFunctionSymbol? {\n+            // A literal keeps the integer literal type in some red code, such as the receiver of an unresolved call.\n+            // That type has no class, so the literal gets the operator of `Int`\n@@ -104,8 +117,8 @@\n             } ?: return null\n \n             val baseExpression = expression.baseExpression?.unwrapParenthesesLabelsAndAnnotations() as? KtElement ?: return null\n             val firReceiver = firReceiverForUnaryIntLiteral(baseExpression, mapping) ?: return null\n-            val operatorSymbol = findIntMember(operatorName) ?: return null\n+            val operatorSymbol = findUnaryOperator(firReceiver, operatorName) ?: return null\n             return buildFunctionCall {\n                 source = expression.toKtPsiSourceElement()\n                 origin = FirFunctionCallOrigin.Operator\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9793#discussion_r4586346765"
+    },
+    "label": "POSITIVE",
+    "description": "Looking up every synthesized unary integer operator on Int can give a Long literal receiver an Int operator symbol.",
+    "provenance": {
+        "workItemId": "pr-9793-ea3a856cc71786b5",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

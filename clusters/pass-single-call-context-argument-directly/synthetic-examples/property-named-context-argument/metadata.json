@@ -1,0 +1,6 @@
+{
+    "id": "property-named-context-argument",
+    "fileName": "PropertyNamedContextArgument.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

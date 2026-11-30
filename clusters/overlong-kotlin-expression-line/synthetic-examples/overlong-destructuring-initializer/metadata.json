@@ -1,0 +1,11 @@
+{
+    "id": "overlong-destructuring-initializer",
+    "fileName": "OverlongDestructuringInitializer.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 2
+        }
+    ]
+}

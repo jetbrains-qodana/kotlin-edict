@@ -1,0 +1,12 @@
+{
+    "id": "overlong-inline-named-argument",
+    "fileName": "InlineNamedArgument.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 4,
+            "end": 4
+        }
+    ],
+    "contextPath": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/compilerRunner/btapi/BuildToolsApiCompilationWork.kt"
+}

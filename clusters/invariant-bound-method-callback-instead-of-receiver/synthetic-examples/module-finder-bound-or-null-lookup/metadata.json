@@ -1,0 +1,11 @@
+{
+    "id": "module-finder-bound-or-null-lookup",
+    "fileName": "ModuleFinderBoundOrNullLookup.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 6
+        }
+    ]
+}

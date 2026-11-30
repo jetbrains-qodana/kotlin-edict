@@ -1,0 +1,7 @@
+{
+    "id": "wrapped-destructuring-feature-check",
+    "fileName": "WrappedDestructuringFeatureCheck.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/FirHelpers.kt"
+}

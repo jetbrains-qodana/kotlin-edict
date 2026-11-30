@@ -1,0 +1,30 @@
+{
+    "id": "s-9af7402bf9",
+    "idempotencyKey": "pr-9505-156f1df3f57eccab|1|NEGATIVE|libraries/stdlib/common/src/kotlin/ExceptionsH.kt|53485dabf1446a01d7585fe4a4d2c0dcd28e06a5|118:118",
+    "fileRevision": {
+        "path": "libraries/stdlib/common/src/kotlin/ExceptionsH.kt",
+        "revision": "53485dabf1446a01d7585fe4a4d2c0dcd28e06a5",
+        "expectedRanges": [
+            {
+                "start": 118,
+                "end": 118
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9505,
+        "title": "[Stdlib][lateinit] Add InitializedPropertyAssignmentException",
+        "discussionMessages": [
+            "```suggestion\n * Thrown on an attempt to initialize a `lateinit val` property that was already initialized.\n```"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/stdlib/common/src/kotlin/ExceptionsH.kt\n+++ b/libraries/stdlib/common/src/kotlin/ExceptionsH.kt\n@@ -115,7 +115,7 @@\n }\n \n /**\n- * Thrown when on attempt to initialize a `lateinit val` property that was already initialized.\n+ * Thrown on an attempt to initialize a `lateinit val` property that was already initialized.\n  *\n  * Refer to [KEEP-0445](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0455-lateinit-val.md)\n  * for additional information about `lateinit val`s and its runtime behavior.\n@@ -126,11 +126,6 @@\n  */\n @PublishedApi\n @SinceKotlin(\"2.5\")\n-@RequireKotlin(\n-    version = \"2.5.20\",\n-    versionKind = COMPILER_VERSION,\n-    message = \"InitializedPropertyAssignmentException was introduced in Kotlin 2.5.20\"\n-)\n internal class InitializedPropertyAssignmentException : RuntimeException {\n     constructor() : super()\n     constructor(message: String?) : super(message)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9505#discussion_r4539754893"
+    },
+    "label": "NEGATIVE",
+    "description": "The exception KDoc uses “on an attempt” to state the condition that triggers it.",
+    "provenance": {
+        "workItemId": "pr-9505-156f1df3f57eccab",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "ct-sym-toggle-positional",
+    "fileName": "KotlinCoreEnvironment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 40,
+            "end": 40
+        }
+    ]
+}

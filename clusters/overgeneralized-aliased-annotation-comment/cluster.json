@@ -1,6 +1,11 @@
 {
     "id": "overgeneralized-aliased-annotation-comment",
     "language": "Kotlin",
-    "status": "Pending",
-    "predecessorId": "overgeneralized-aliased-annotation-comment"
+    "status": "Generated",
+    "processedSignalIds": [
+        "s-780cb54cde",
+        "s-a66e2b740c",
+        "s-d2aa07599a",
+        "s-fbfd4eaedc"
+    ]
 }

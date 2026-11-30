@@ -1,0 +1,11 @@
+{
+    "id": "private-member-visible-in-callback-helper",
+    "fileName": "PrivateMemberVisibleInCallbackHelper.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

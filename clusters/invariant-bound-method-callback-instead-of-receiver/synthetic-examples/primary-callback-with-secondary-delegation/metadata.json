@@ -1,0 +1,11 @@
+{
+    "id": "primary-callback-with-secondary-delegation",
+    "fileName": "PrimaryCallbackWithSecondaryDelegation.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+{
+    "id": "safe-call-with-eager-platform-receiver-read",
+    "fileName": "EagerPlatformContextRead.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

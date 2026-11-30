@@ -1,0 +1,31 @@
+{
+    "id": "s-b90205946e",
+    "idempotencyKey": "pr-9793-ea3a856cc71786b5|1|NEGATIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FileStructureElement.kt|6e2615406d967a16cc79cd46b700e75d6395e20d|86:89",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FileStructureElement.kt",
+        "revision": "6e2615406d967a16cc79cd46b700e75d6395e20d",
+        "expectedRanges": [
+            {
+                "start": 86,
+                "end": 89
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9793,
+        "title": "KT-91535, KT-91536, KT-91544: [LL] Fix folded integer literals and remove obsolete `getFir` cases",
+        "discussionMessages": [
+            "Technically, this change contradicts to what the compiler reports (`Int(-2147483648)`). At least it should be documented, or even better – fixed. For instance, an additional `toSomething()` can be used to restore the initial type (as it fits after the inversion)",
+            "Documented: 14708a7b64d8. I tried the `toSomething()` wrapper, but then `resolveToCall` resolves `-2147483648` to `Long.toInt` instead of `Long.unaryMinus`, and `-1` in `val b: Byte = -1` to `Int.toByte`. So I kept the operator call with the type the compiler reports. WDYT?"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FileStructureElement.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FileStructureElement.kt\n@@ -29,6 +29,7 @@\n import org.jetbrains.kotlin.fir.realPsi\n import org.jetbrains.kotlin.fir.references.FirResolvedNamedReference\n import org.jetbrains.kotlin.fir.references.builder.buildResolvedNamedReference\n import org.jetbrains.kotlin.fir.resolve.providers.symbolProvider\n+import org.jetbrains.kotlin.fir.resolve.toRegularClassSymbol\n import org.jetbrains.kotlin.fir.symbols.impl.FirFunctionSymbol\n import org.jetbrains.kotlin.fir.symbols.impl.FirNamedFunctionSymbol\n@@ -79,16 +80,28 @@\n \n     companion object {\n         context(session: FirSession)\n-        private fun findIntMember(name: Name): FirNamedFunctionSymbol? {\n-            return session.builtinTypes.intType.toRegularClassSymbol(session)?.fir?.declarations?.singleOrNull {\n+        private fun findUnaryOperator(receiver: FirExpression, name: Name): FirNamedFunctionSymbol? {\n+            // A literal keeps the integer literal type in some red code, such as the receiver of an unresolved call.\n+            // That type has no class, so the literal gets the operator of `Int`\n+            val receiverClass = receiver.resolvedType.toRegularClassSymbol(session)\n+                ?: session.builtinTypes.intType.toRegularClassSymbol(session)\n+\n+            return receiverClass?.fir?.declarations?.singleOrNull {\n                 it is FirNamedFunction && it.name == name\n             }?.symbol as? FirNamedFunctionSymbol\n         }\n \n         /**\n-         * Int literals desugars their unary operators right away, so the mapper has to restore them manually.\n+         * Returns a fake `unaryMinus()` or `unaryPlus()` call for [expression], a prefix expression of an integer literal folded with\n+         * unary signs, or `null` for any other prefix expression.\n          *\n-         * Details: [FirElementsRecorder.visitLiteralExpression], KT-70774.\n+         * Raw FIR folds an integer literal and the unary signs around it into one literal, so the prefix expressions have no FIR of\n+         * their own (KT-70774). The call takes the type of the literal that [FirElementsRecorder] maps [expression] to. For example,\n+         * `val b: Byte = -(+128)` has the folded literal `-128` of type `Byte`, and:\n+         *\n+         * - `-(+128)` becomes `(+128).unaryMinus()` of type `Byte`, the type that the compiler reports for the folded literal, though\n+         *   both its receiver and `Int.unaryMinus` have the type `Int`;\n+         * - `+128` becomes `128.unaryPlus()` of type `Int`, the type of its own value, as `128` doesn't fit into `Byte`.\n          */\n         context(session: FirSession)\n         private fun fakeCallForIntLiteralWithUnaryExpression(\n@@ -104,8 +117,8 @@\n             } ?: return null\n \n             val baseExpression = expression.baseExpression?.unwrapParenthesesLabelsAndAnnotations() as? KtElement ?: return null\n             val firReceiver = firReceiverForUnaryIntLiteral(baseExpression, mapping) ?: return null\n-            val operatorSymbol = findIntMember(operatorName) ?: return null\n+            val operatorSymbol = findUnaryOperator(firReceiver, operatorName) ?: return null\n             return buildFunctionCall {\n                 source = expression.toKtPsiSourceElement()\n                 origin = FirFunctionCallOrigin.Operator\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9793#discussion_r4586346765"
+    },
+    "label": "NEGATIVE",
+    "description": "Resolving the synthesized unary operator against the literal receiver type gives a Long magnitude its Long operator, with Int reserved as a fallback.",
+    "provenance": {
+        "workItemId": "pr-9793-ea3a856cc71786b5",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

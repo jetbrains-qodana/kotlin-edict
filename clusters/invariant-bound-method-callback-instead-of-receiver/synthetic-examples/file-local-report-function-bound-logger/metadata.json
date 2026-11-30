@@ -1,0 +1,12 @@
+{
+    "id": "file-local-report-function-bound-logger",
+    "fileName": "FileLocalReportFunctionBoundLogger.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ],
+    "contextPath": "plugins/kapt/kapt-base/src/org/jetbrains/kotlin/kapt/base/annotationProcessing.kt"
+}

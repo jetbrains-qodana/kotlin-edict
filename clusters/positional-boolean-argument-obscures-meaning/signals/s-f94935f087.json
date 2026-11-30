@@ -1,0 +1,25 @@
+{
+    "id": "s-f94935f087",
+    "idempotencyKey": "github.com/JetBrains/kotlin|positional-boolean-argument-obscures-meaning|FromCommit|4a4e694ffd460d64dbbd36e6b6b401fd71c262a3|commit-4a4e694ffd460d64|0|POSITIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt|7b14f69743db0afde277874d58684ad65b6aeaa5|392:392",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt",
+        "revision": "7b14f69743db0afde277874d58684ad65b6aeaa5",
+        "expectedRanges": [
+            {
+                "start": 392,
+                "end": 392
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "4a4e694ffd460d64dbbd36e6b6b401fd71c262a3",
+        "url": "https://github.com/JetBrains/kotlin/commit/4a4e694ffd460d64dbbd36e6b6b401fd71c262a3"
+    },
+    "label": "POSITIVE",
+    "description": "ON_DEMAND passes five Boolean flags positionally, obscuring which deserialization options each value controls.",
+    "provenance": {
+        "workItemId": "commit-4a4e694ffd460d64"
+    },
+    "syntheticExampleId": "deserialization-strategy-all-positional"
+}

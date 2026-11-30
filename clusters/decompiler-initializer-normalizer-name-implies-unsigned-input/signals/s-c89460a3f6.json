@@ -1,0 +1,32 @@
+{
+    "id": "s-c89460a3f6",
+    "idempotencyKey": "pr-9933-4a69a850cc728673|2|POSITIVE|analysis/decompiled/decompiler/src/org/jetbrains/kotlin/analysis/decompiler/stub/file/KotlinClsStubBuilder.kt|86f9fd0dc9a745715cbaf6a7cef7d19a677a5be9|380:380",
+    "fileRevision": {
+        "path": "analysis/decompiled/decompiler/src/org/jetbrains/kotlin/analysis/decompiler/stub/file/KotlinClsStubBuilder.kt",
+        "revision": "86f9fd0dc9a745715cbaf6a7cef7d19a677a5be9",
+        "expectedRanges": [
+            {
+                "start": 380,
+                "end": 380
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9933,
+        "title": "KT-91555: [decompiler] Restore unsigned consts from fields",
+        "discussionMessages": [
+            "/final",
+            "Claude review: The name reads as if the function only gets unsigned values, but it gets every initializer and returns most of them unchanged. What it does is convert the value to the property type, as `normalizeFieldInitializer` does with the field descriptor. Maybe `convertToPropertyType`, with a KDoc like \"Returns [value] converted to the property [type], as a class file stores an unsigned constant as its underlying signed primitive\"? The other way is to check the type at the call site and keep the unsigned name for a function that only gets unsigned types.",
+            "I don't like `convertToPropertyType`, renamed to `normalizePropertyInitializer` in https://github.com/JetBrains/kotlin/pull/9933/commits/d476cc505a7182b1dba15a6279aa09a594950b41"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/decompiled/decompiler/src/org/jetbrains/kotlin/analysis/decompiler/stub/file/KotlinClsStubBuilder.kt\n+++ b/analysis/decompiled/decompiler/src/org/jetbrains/kotlin/analysis/decompiler/stub/file/KotlinClsStubBuilder.kt\n@@ -182,7 +182,7 @@\n \n     override fun loadPropertyInitializer(container: ProtoContainer, proto: ProtoBuf.Property): ConstantValue<*>? {\n         val initializer = loadStoredPropertyInitializer(container, proto) ?: return null\n-        return restoreUnsignedValue(initializer, proto.returnType(container.typeTable), container.nameResolver)\n+        return normalizePropertyInitializer(initializer, proto.returnType(container.typeTable), container.nameResolver)\n     }\n \n     private fun loadStoredPropertyInitializer(container: ProtoContainer, proto: ProtoBuf.Property): ConstantValue<*>? {\n@@ -377,10 +377,11 @@\n }\n \n /**\n- * Returns [value] as a constant of the unsigned [type], as a class file stores an unsigned constant as its underlying signed primitive.\n- * `BinaryClassAnnotationAndConstantLoaderImpl.transformToUnsignedConstant` does the same for K1.\n+ * Returns [value] normalized to the property [type]: a class file stores an unsigned constant as its underlying signed primitive.\n+ * Other values are returned as is. The compiler converts by the property type too: `FirMemberDeserializer` for constants\n+ * and `JvmBinaryAnnotationDeserializer.loadAnnotationPropertyDefaultValue` for annotation defaults.\n  */\n-private fun restoreUnsignedValue(value: ConstantValue<*>, type: ProtoBuf.Type, nameResolver: NameResolver): ConstantValue<*> {\n+private fun normalizePropertyInitializer(value: ConstantValue<*>, type: ProtoBuf.Type, nameResolver: NameResolver): ConstantValue<*> {\n     if (!type.hasClassName()) {\n         return value\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9933#discussion_r4611827124"
+    },
+    "label": "POSITIVE",
+    "description": "The helper’s return documentation describes only unsigned conversion and omits that other property initializers are returned unchanged.",
+    "provenance": {
+        "workItemId": "pr-9933-4a69a850cc728673",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

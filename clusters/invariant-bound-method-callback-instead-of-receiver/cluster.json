@@ -1,5 +1,13 @@
 {
     "id": "invariant-bound-method-callback-instead-of-receiver",
     "language": "Kotlin",
-    "status": "Pending"
+    "status": "Generated",
+    "processedSignalIds": [
+        "s-b58a4d7e60",
+        "s-bc52c110e3",
+        "s-c6d69147f4",
+        "s-d3fc53b644",
+        "s-dd16e620c6",
+        "s-fcb12ebbfa"
+    ]
 }

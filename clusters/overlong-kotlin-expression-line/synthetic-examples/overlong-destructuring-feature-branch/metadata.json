@@ -1,0 +1,11 @@
+{
+    "id": "overlong-destructuring-feature-branch",
+    "fileName": "DestructuringAnnotationTargets.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 19,
+            "end": 19
+        }
+    ]
+}

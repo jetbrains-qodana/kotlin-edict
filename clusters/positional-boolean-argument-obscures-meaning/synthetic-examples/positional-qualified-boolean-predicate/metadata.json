@@ -1,0 +1,11 @@
+{
+    "id": "positional-qualified-boolean-predicate",
+    "fileName": "CacheFromEntries.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

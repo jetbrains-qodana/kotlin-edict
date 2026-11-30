@@ -1,0 +1,6 @@
+{
+    "id": "named-analysis-session-on-safe-call",
+    "fileName": "NamedAnalysisSessionOnSafeCall.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

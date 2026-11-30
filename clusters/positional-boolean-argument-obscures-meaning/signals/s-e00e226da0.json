@@ -1,0 +1,25 @@
+{
+    "id": "s-e00e226da0",
+    "idempotencyKey": "github.com/JetBrains/kotlin|positional-boolean-argument-obscures-meaning|FromCommit|4a4e694ffd460d64dbbd36e6b6b401fd71c262a3|commit-4a4e694ffd460d64|3|POSITIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt|7b14f69743db0afde277874d58684ad65b6aeaa5|395:395",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt",
+        "revision": "7b14f69743db0afde277874d58684ad65b6aeaa5",
+        "expectedRanges": [
+            {
+                "start": 395,
+                "end": 395
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "4a4e694ffd460d64dbbd36e6b6b401fd71c262a3",
+        "url": "https://github.com/JetBrains/kotlin/commit/4a4e694ffd460d64dbbd36e6b6b401fd71c262a3"
+    },
+    "label": "POSITIVE",
+    "description": "ONLY_DECLARATION_HEADERS passes five Boolean flags positionally, obscuring which deserialization options each value controls.",
+    "provenance": {
+        "workItemId": "commit-4a4e694ffd460d64"
+    },
+    "syntheticExampleId": "deserialization-strategy-all-positional"
+}

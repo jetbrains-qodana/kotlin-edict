@@ -1,0 +1,6 @@
+{
+    "id": "value-parameter-named-context-argument",
+    "fileName": "ValueParameterNamedContextArgument.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

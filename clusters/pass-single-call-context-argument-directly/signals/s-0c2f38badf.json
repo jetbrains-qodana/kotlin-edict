@@ -1,0 +1,33 @@
+{
+    "id": "s-0c2f38badf",
+    "idempotencyKey": "pr-9764-8750c49f1a662a5d|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirValueParameterSymbol.kt|e11c953cd87ed71717f2d4c94e4cc247efafb077|74:74",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirValueParameterSymbol.kt",
+        "revision": "e11c953cd87ed71717f2d4c94e4cc247efafb077",
+        "expectedRanges": [
+            {
+                "start": 74,
+                "end": 74
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9764,
+        "title": "KT-73212, KT-91513: [Analysis API] Infer simple implicit return types of symbols by PSI",
+        "discussionMessages": [
+            "/final",
+            "Minor: `backingPsi?.inferReturnTypeByPsi(analysisSession = analysisSession)`",
+            "Done: 693c653c13fd"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirValueParameterSymbol.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirValueParameterSymbol.kt\n@@ -71,7 +71,7 @@\n \n     override val returnType: KaType\n         get() = withValidityAssertion {\n-            context(analysisSession) { backingPsi?.inferReturnTypeByPsi() }?.let { return it }\n+            backingPsi?.inferReturnTypeByPsi(analysisSession = analysisSession)?.let { return it }\n \n             val returnType = firSymbol.resolvedReturnType\n             if (firSymbol.isVararg) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9764#discussion_r4599797251"
+    },
+    "label": "POSITIVE",
+    "description": "The value parameter's PSI return-type lookup uses a context block solely to pass the analysis session to a single safe call.",
+    "provenance": {
+        "workItemId": "pr-9764-8750c49f1a662a5d",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    },
+    "syntheticExampleId": "value-parameter-safe-call-context-block"
+}

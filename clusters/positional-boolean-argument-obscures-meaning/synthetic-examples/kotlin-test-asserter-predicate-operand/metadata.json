@@ -1,0 +1,7 @@
+{
+    "id": "kotlin-test-asserter-predicate-operand",
+    "fileName": "SequenceAssertion.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "libraries/kotlin.test/common/src/main/kotlin/kotlin/test/Assertions.kt"
+}

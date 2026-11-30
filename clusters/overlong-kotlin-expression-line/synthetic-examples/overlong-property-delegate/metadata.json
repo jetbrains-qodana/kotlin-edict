@@ -1,0 +1,12 @@
+{
+    "id": "overlong-property-delegate",
+    "fileName": "OverlongPropertyDelegate.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 2
+        }
+    ],
+    "contextPath": "compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/IrBuiltInsOverSymbolFinder.kt"
+}

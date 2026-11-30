@@ -1,0 +1,7 @@
+{
+    "id": "consent-expectation-nullable-boolean",
+    "fileName": "ConsentConfiguration.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "repo/gradle-settings-conventions/internal-gradle-setup/src/test/kotlin/ConsentManagerTest.kt"
+}

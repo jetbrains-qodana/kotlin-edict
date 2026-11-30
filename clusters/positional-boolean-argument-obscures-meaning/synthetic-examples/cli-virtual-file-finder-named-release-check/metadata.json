@@ -1,0 +1,6 @@
+{
+    "id": "cli-virtual-file-finder-named-release-check",
+    "fileName": "KotlinCoreEnvironment.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,25 @@
+{
+    "id": "s-3d6b78e179",
+    "idempotencyKey": "github.com/JetBrains/kotlin|pass-single-call-context-argument-directly|commit-3ee550f3ce054ebc|4|NEGATIVE|analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/ManagedTestAssertions.kt|3ee550f3ce054ebcb316dc5d3e6d336c63614ed9|115:115",
+    "fileRevision": {
+        "path": "analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/ManagedTestAssertions.kt",
+        "revision": "3ee550f3ce054ebcb316dc5d3e6d336c63614ed9",
+        "expectedRanges": [
+            {
+                "start": 115,
+                "end": 115
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "3ee550f3ce054ebcb316dc5d3e6d336c63614ed9",
+        "url": "https://github.com/JetBrains/kotlin/commit/3ee550f3ce054ebcb316dc5d3e6d336c63614ed9"
+    },
+    "label": "NEGATIVE",
+    "description": "The test-data assertion passes the built TestDataContext directly as a named context argument.",
+    "provenance": {
+        "workItemId": "commit-3ee550f3ce054ebc"
+    },
+    "syntheticExampleId": "test-data-assertion-direct-context-argument"
+}

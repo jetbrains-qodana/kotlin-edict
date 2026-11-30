@@ -1,0 +1,31 @@
+{
+    "id": "s-02ed83a971",
+    "idempotencyKey": "pr-9793-73825edff0f8746b|2|NEGATIVE|analysis/analysis-api/testData/components/resolver/allByPsi/operators/unaryOnLiterals.kt|6e2615406d967a16cc79cd46b700e75d6395e20d|27:27",
+    "fileRevision": {
+        "path": "analysis/analysis-api/testData/components/resolver/allByPsi/operators/unaryOnLiterals.kt",
+        "revision": "6e2615406d967a16cc79cd46b700e75d6395e20d",
+        "expectedRanges": [
+            {
+                "start": 27,
+                "end": 27
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9793,
+        "title": "KT-91535, KT-91536, KT-91544: [LL] Fix folded integer literals and remove obsolete `getFir` cases",
+        "discussionMessages": [
+            "Please add more cases, as you did in the evaluation. Otherwise, we have no test coverage for parentheses except the one simple `unaryOnComplexLiterals`",
+            "Done: cde863cc5821, 2f095956fa9c, dd3adce6f182"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api/testData/components/resolver/allByPsi/operators/unaryOnLiterals.kt\n+++ b/analysis/analysis-api/testData/components/resolver/allByPsi/operators/unaryOnLiterals.kt\n@@ -20,3 +20,22 @@\n     -2147483648\n     val b: Byte = -128\n }\n+\n+fun nestedSigns() {\n+    - -1\n+    +-1\n+    val l: Long = - -1\n+}\n+\n+fun withParentheses() {\n+    -(+(-1))\n+    -(+2147483648)\n+    val s: Short = -(32768)\n+    val b: Byte = -(l@ (@Anno 1))\n+    val b2: Byte = -(+128)\n+    +(-2147483648)\n+}\n+\n+@Target(AnnotationTarget.EXPRESSION)\n+@Retention(AnnotationRetention.SOURCE)\n+annotation class Anno\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9793#discussion_r4586297149"
+    },
+    "label": "NEGATIVE",
+    "description": "Unary literal resolution tests cover consecutive minus operators when the expected type is Long.",
+    "provenance": {
+        "workItemId": "pr-9793-73825edff0f8746b",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

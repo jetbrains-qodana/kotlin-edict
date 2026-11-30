@@ -1,0 +1,11 @@
+{
+    "id": "deserialization-strategy-explicitly-exported-positional",
+    "fileName": "KotlinIrLinker.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 10,
+            "end": 10
+        }
+    ]
+}

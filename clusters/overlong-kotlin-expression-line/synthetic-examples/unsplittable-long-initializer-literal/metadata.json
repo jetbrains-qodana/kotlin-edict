@@ -1,0 +1,6 @@
+{
+    "id": "unsplittable-long-initializer-literal",
+    "fileName": "UnsplittableLongInitializerLiteral.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

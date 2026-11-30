@@ -1,0 +1,11 @@
+{
+    "id": "unrelated-overload-requires-more-arguments",
+    "fileName": "UnrelatedContextOverload.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 13,
+            "end": 13
+        }
+    ]
+}

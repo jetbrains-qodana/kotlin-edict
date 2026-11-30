@@ -1,0 +1,25 @@
+{
+    "id": "s-fcb12ebbfa",
+    "idempotencyKey": "github.com/JetBrains/kotlin|invariant-bound-method-callback-instead-of-receiver|commit-cc88c9841a4d7223|0|POSITIVE|compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/FirJKlibSessionFactory.kt|8c774b67edfd8aaf18bcb8d46a3b12f6a6dc5b76|283:284",
+    "fileRevision": {
+        "path": "compiler/cli/cli-jklib/src/org/jetbrains/kotlin/cli/jklib/FirJKlibSessionFactory.kt",
+        "revision": "8c774b67edfd8aaf18bcb8d46a3b12f6a6dc5b76",
+        "expectedRanges": [
+            {
+                "start": 283,
+                "end": 284
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "cc88c9841a4d7223b0b406e66ca64daa3e1d4ee6",
+        "url": "https://github.com/JetBrains/kotlin/commit/cc88c9841a4d7223b0b406e66ca64daa3e1d4ee6"
+    },
+    "label": "POSITIVE",
+    "description": "The JKlib session factory accepts two callbacks even though its only caller always binds the same two methods on its GroupedKtSources.",
+    "provenance": {
+        "workItemId": "commit-cc88c9841a4d7223"
+    },
+    "syntheticExampleId": "jklib-session-grouped-source-callbacks"
+}

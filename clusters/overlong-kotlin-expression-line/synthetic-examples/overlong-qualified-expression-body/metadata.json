@@ -1,0 +1,12 @@
+{
+    "id": "overlong-qualified-expression-body",
+    "fileName": "QualifiedExpressionBody.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 6
+        }
+    ],
+    "contextPath": "libraries/tools/kotlin-gradle-plugin-idea-proto/src/generated/kotlin/org/jetbrains/kotlin/gradle/idea/proto/generated/tcs/IdeaKotlinResolvedBinaryDependencyProtoKt.kt"
+}

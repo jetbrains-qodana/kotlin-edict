@@ -1,0 +1,6 @@
+{
+    "id": "aliased-annotation-comment-compiler-pass-as-agent",
+    "fileName": "CompilerPassAliasedAnnotationComment.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-21d2cc2d7c",
+    "idempotencyKey": "pr-9764-ae1d7fd78e724603|1|NEGATIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/psiTypeInference.kt|8b6823a0b12fdaf99509e90380217f13d5a00654|108:115",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/psiTypeInference.kt",
+        "revision": "8b6823a0b12fdaf99509e90380217f13d5a00654",
+        "expectedRanges": [
+            {
+                "start": 108,
+                "end": 115
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9764,
+        "title": "KT-73212, KT-91513: [Analysis API] Infer simple implicit return types of symbols by PSI",
+        "discussionMessages": [
+            "FIR types an unsigned literal as an error when any of `UInt`/`ULong`/`UByte`/`UShort` is missing (`ConeIntegerLiteralConstantTypeImpl.create`), but `buildClassType` only looks up the one class. With `val x = 1u` in a test module without `WITH_STDLIB`, the new check in `AbstractDeclarationReturnTypeTest` fails: `ERROR` without PSI vs `kotlin.UInt` with PSI. `expressionType` has the same issue for `1uL`. Since unsigned literals are rare here, could we just return `null` for them and leave them to FIR?",
+            "Done: dad500a4f677, 81d1db030f76"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/psiTypeInference.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/psiTypeInference.kt\n@@ -74,34 +94,25 @@\n                 if (classId == StandardClassIds.Char && unwrappedExpression.text.parseCharacter().value == null) return null\n \n                 /**\n-                 * Type of [int] and `UInt` literals is defined by their expected types:\n+                 * An integer literal that fits into `Int` and an unsigned literal take their type from the expected type:\n                  * ```kotlin\n-                 * fun main() {\n-                 *     val number: Byte = 1 // Byte, not Int\n-                 *     val number2: Long = 1 // Long, not Int\n-                 *     val number3: ULong = 1u // ULong, not UInt\n-                 * }\n+                 * val number: Byte = 1 // Byte, not Int\n+                 * val number2: Long = 1 // Long, not Int\n+                 * val number3: ULong = 1u // ULong, not UInt\n                  * ```\n                  *\n-                 * Calculating the expected type might require building FIR.\n-                 * If so, this PSI optimization doesn't make sense.\n-                 * But if there is no any expected type ([noExpectedType] == `true`), then\n-                 * it's safe to return just [int] or `UInt`\n+                 * Computing the expected type may require building FIR, which defeats this optimization, so the inference returns\n+                 * [int] only when [noExpectedType] is `true`. Unsigned literals are always left to FIR, which also infers an error\n+                 * type for them if any unsigned type is missing.\n                  */\n-                val dependsOnExpectedType = when (classId) {\n-                    StandardClassIds.Int, StandardClassIds.UInt -> true\n-                    else -> false\n-                }\n-                if (dependsOnExpectedType && !noExpectedType) return null\n                 when (classId) {\n-                    StandardClassIds.Int -> int\n+                    StandardClassIds.Int -> int.takeIf { noExpectedType }\n                     StandardClassIds.Long -> long\n                     StandardClassIds.Float -> float\n                     StandardClassIds.Double -> double\n                     StandardClassIds.Char -> char\n                     StandardClassIds.Boolean -> boolean\n-                    StandardClassIds.UInt, StandardClassIds.ULong -> analysisSession.buildClassType(classId)\n                     else -> null\n                 }\n             }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9764#discussion_r4588373672"
+    },
+    "label": "NEGATIVE",
+    "description": "The PSI literal-type dispatch returns no result for unsigned literals, letting FIR infer their types and flag missing unsigned classes.",
+    "provenance": {
+        "workItemId": "pr-9764-ae1d7fd78e724603",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

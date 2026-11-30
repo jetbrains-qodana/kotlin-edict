@@ -1,0 +1,11 @@
+{
+    "id": "resolver-bound-class-file-lookup",
+    "fileName": "ResolverBoundClassFileLookup.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

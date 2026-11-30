@@ -1,0 +1,5 @@
+{
+    "id": "psi-inference-must-defer-unsigned-literals-to-fir",
+    "language": "Kotlin",
+    "status": "Pending"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "jklib-session-grouped-source-callbacks",
+    "fileName": "JKlibSessionCallbacks.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 8
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "id": "overlong-supertype-component-cast",
+    "fileName": "SupertypeComponentCast.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 18,
+            "end": 18
+        }
+    ]
+}

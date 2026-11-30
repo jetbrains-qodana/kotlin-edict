@@ -1,0 +1,31 @@
+{
+    "id": "s-8a60a901d7",
+    "idempotencyKey": "pr-9924-d21e9c485844b61b|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/apple/swiftexport/SwiftPackageExport.kt|961fff8234505b491721b0b416114dc44243d95e|79:80",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/apple/swiftexport/SwiftPackageExport.kt",
+        "revision": "961fff8234505b491721b0b416114dc44243d95e",
+        "expectedRanges": [
+            {
+                "start": 79,
+                "end": 80
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9924,
+        "title": "KT-91285 Swift Export to SPM: add an option to configure product name",
+        "discussionMessages": [
+            "What about blank names (`  `)? It's an unlikely edge case, at the same time can be covered with minimal effort.",
+            "Added this check as well"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/apple/swiftexport/SwiftPackageExport.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/apple/swiftexport/SwiftPackageExport.kt\n@@ -75,6 +75,10 @@\n     if (!HostManager.hostIsMac && kotlinPropertiesProvider.ignoreDisabledNativeTargets != true) {\n         reportDiagnostic(KotlinToolingDiagnostics.SwiftPackageExportUnsupportedHost(HostManager.platformName()))\n     }\n+    // Swift Package Manager only refuses an empty product name. A blank one is no better.\n+    if (integration.productName.get().isBlank()) {\n+        reportDiagnostic(KotlinToolingDiagnostics.SwiftPackageBlankProductName(path))\n+    }\n     // The setup action doesn't get here without Apple targets.\n     val appleTargets = multiplatformExtension.supportedAppleTargets().toList()\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9924#discussion_r4600821990"
+    },
+    "label": "NEGATIVE",
+    "description": "Swift package export reports a product-name diagnostic for both empty and whitespace-only names.",
+    "provenance": {
+        "workItemId": "pr-9924-d21e9c485844b61b",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

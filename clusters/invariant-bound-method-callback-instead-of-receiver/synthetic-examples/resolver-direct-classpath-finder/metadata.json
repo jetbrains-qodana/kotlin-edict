@@ -1,0 +1,6 @@
+{
+    "id": "resolver-direct-classpath-finder",
+    "fileName": "ResolverDirectClasspathFinder.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

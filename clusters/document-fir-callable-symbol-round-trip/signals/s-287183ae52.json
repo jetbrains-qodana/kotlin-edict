@@ -1,0 +1,31 @@
+{
+    "id": "s-287183ae52",
+    "idempotencyKey": "pr-9824-34e540fbb4633344|0|NEGATIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/pointers/pointerUtils.kt|30b294fc091487d807697494523cec0203f8ed48|71:72",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/pointers/pointerUtils.kt",
+        "revision": "30b294fc091487d807697494523cec0203f8ed48",
+        "expectedRanges": [
+            {
+                "start": 71,
+                "end": 72
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9824,
+        "title": "KT-91552, KT-91580, KT-91592: [Analysis API] Fix symbol pointers of callables with similar signatures",
+        "discussionMessages": [
+            "Why is this `FIR -> KaSymbol -> FIR` round trip required? Because we skip some symbols during `buildCallableSymbol`?\nWould be nice to write down the reasoning in one simple sentence in the comment next to the builder",
+            "Yes, the builder unwraps substitution overrides whose signature doesn't change. Done: 8ffa810fdfa9"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/pointers/pointerUtils.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/pointers/pointerUtils.kt\n@@ -13,11 +13,13 @@\n import org.jetbrains.kotlin.analysis.api.symbols.markers.KaNamedSymbol\n import org.jetbrains.kotlin.analysis.api.symbols.pointers.KaSymbolPointer\n import org.jetbrains.kotlin.analysis.low.level.api.fir.providers.FirCallableSignature\n+import org.jetbrains.kotlin.fir.containingClassLookupTag\n import org.jetbrains.kotlin.fir.declarations.FirCallableDeclaration\n import org.jetbrains.kotlin.fir.resolve.providers.symbolProvider\n import org.jetbrains.kotlin.fir.scopes.FirScope\n import org.jetbrains.kotlin.fir.symbols.FirBasedSymbol\n import org.jetbrains.kotlin.fir.symbols.impl.FirCallableSymbol\n+import org.jetbrains.kotlin.fir.symbols.impl.FirClassSymbol\n import org.jetbrains.kotlin.name.ClassId\n import org.jetbrains.kotlin.utils.addToStdlib.requireIsInstance\n import org.jetbrains.kotlin.utils.exceptions.errorWithAttachment\n@@ -38,6 +40,44 @@\n     return foundSymbol\n }\n \n+/**\n+ * Returns the symbol of the member of [owner] with [signature] among the declarations from [processor].\n+ *\n+ * A symbol whose containing class isn't [owner] is skipped, as its pointer has another owner. For example, the scope of `Derived`\n+ * has substitution overrides of both `foo` functions, and their signatures are equal, but the symbol of the second one is\n+ * `Base.foo(x: String)`:\n+ *\n+ * ```kotlin\n+ * open class Base<X> {\n+ *     fun foo(x: X) {}\n+ *     fun foo(x: String) {}\n+ * }\n+ *\n+ * class Derived : Base<String>()\n+ * ```\n+ */\n+context(analysisSession: KaFirSession)\n+internal inline fun <reified D : FirCallableDeclaration> FirScope.findMemberWithSignature(\n+    owner: FirClassSymbol<*>,\n+    signature: FirCallableSignature,\n+    processor: FirScope.((FirBasedSymbol<*>) -> Unit) -> Unit,\n+): KaCallableSymbol? {\n+    val ownerLookupTag = owner.toLookupTag()\n+    var foundSymbol: KaCallableSymbol? = null\n+    processor { candidate ->\n+        val declaration = candidate.fir\n+        if (declaration is D && signature.hasTheSameSignature(declaration)) {\n+            // The builder unwraps substitution overrides with unchanged signatures, so the containing class is checked on its result\n+            val symbol = analysisSession.firSymbolBuilder.callableBuilder.buildCallableSymbol(declaration.symbol)\n+            if (symbol.firSymbol.containingClassLookupTag() == ownerLookupTag) {\n+                foundSymbol = symbol\n+            }\n+        }\n+    }\n+\n+    return foundSymbol\n+}\n+\n internal inline fun <reified D : FirCallableDeclaration> Collection<FirCallableSymbol<*>>.findDeclarationWithSignatureBySymbols(\n     signature: FirCallableSignature,\n ): D? {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9824#discussion_r4589046013"
+    },
+    "label": "NEGATIVE",
+    "description": "The callable-symbol conversion documents why the owner check uses the builder result: the builder unwraps substitution overrides whose signatures are unchanged.",
+    "provenance": {
+        "workItemId": "pr-9824-34e540fbb4633344",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

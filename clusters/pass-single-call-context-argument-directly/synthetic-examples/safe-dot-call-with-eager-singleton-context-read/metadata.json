@@ -1,0 +1,7 @@
+{
+    "id": "safe-dot-call-with-eager-singleton-context-read",
+    "fileName": "EagerSingletonContextRead.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirExpressionTypeProvider.kt"
+}

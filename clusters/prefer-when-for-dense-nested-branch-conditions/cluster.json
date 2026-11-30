@@ -1,0 +1,5 @@
+{
+    "id": "prefer-when-for-dense-nested-branch-conditions",
+    "language": "Kotlin",
+    "status": "Pending"
+}

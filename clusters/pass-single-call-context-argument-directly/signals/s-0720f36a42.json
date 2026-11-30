@@ -1,0 +1,33 @@
+{
+    "id": "s-0720f36a42",
+    "idempotencyKey": "pr-9764-afae03c5ec177f71|1|NEGATIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirExpressionTypeProvider.kt|8b6823a0b12fdaf99509e90380217f13d5a00654|50:50",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirExpressionTypeProvider.kt",
+        "revision": "8b6823a0b12fdaf99509e90380217f13d5a00654",
+        "expectedRanges": [
+            {
+                "start": 50,
+                "end": 50
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9764,
+        "title": "KT-73212, KT-91513: [Analysis API] Infer simple implicit return types of symbols by PSI",
+        "discussionMessages": [
+            "/final",
+            "Minor: `expression.getExpressionTypeByPsiOrNull(noExpectedType = false, analysisSession = analysisSession)` can be used instead",
+            "Done: 8255c251e3ad"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirExpressionTypeProvider.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirExpressionTypeProvider.kt\n@@ -12,7 +12,6 @@\n import org.jetbrains.kotlin.analysis.api.fir.symbols.KaFirDestructuringDeclarationSymbol\n import org.jetbrains.kotlin.analysis.api.fir.symbols.KaFirValueParameterSymbol\n import org.jetbrains.kotlin.analysis.api.fir.utils.getExpressionTypeByPsiOrNull\n-import org.jetbrains.kotlin.analysis.api.fir.utils.inferReturnTypeByPsi\n import org.jetbrains.kotlin.analysis.api.fir.utils.unwrap\n import org.jetbrains.kotlin.analysis.api.internals.KaInternalsExpressionTypeProvider\n import org.jetbrains.kotlin.analysis.api.symbols.KaCallableSymbol\n@@ -48,7 +47,7 @@\n ) : KaFirSessionComponent(), KaInternalsExpressionTypeProvider {\n \n     override fun expressionType(expression: KtExpression): KaType? = expression.withPsiValidityAssertion {\n-        context(analysisSession) { expression.getExpressionTypeByPsiOrNull(noExpectedType = false) }?.let { return it }\n+        expression.getExpressionTypeByPsiOrNull(noExpectedType = false, analysisSession = analysisSession)?.let { return it }\n \n         val unwrappedElement = expression.unwrap()\n \n@@ -258,8 +257,6 @@\n     }\n \n     override fun returnType(declaration: KtDeclarationWithReturnType): KaType = declaration.withPsiValidityAssertion {\n-        context(analysisSession) { declaration.inferReturnTypeByPsi() }?.let { return it }\n-\n         // Function type parameters have no symbol\n         if (declaration is KtParameter && declaration.isFunctionTypeParameter) {\n             val firParameter = declaration.getOrBuildFirOfType<FirFunctionTypeParameter>(resolutionFacade)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9764#discussion_r4599749599"
+    },
+    "label": "NEGATIVE",
+    "description": "The PSI expression-type lookup passes the analysis session directly as a named context argument.",
+    "provenance": {
+        "workItemId": "pr-9764-afae03c5ec177f71",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    },
+    "syntheticExampleId": "expression-type-direct-context-argument"
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-ca6eb72363",
+    "idempotencyKey": "pr-9883-c4097f5f94df0f1d|0|NEGATIVE|compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/psiUtil/psiUtils.kt|6fc2829d07b122fa0fc1a2856abcdad427e369cf|401:402",
+    "fileRevision": {
+        "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/psiUtil/psiUtils.kt",
+        "revision": "6fc2829d07b122fa0fc1a2856abcdad427e369cf",
+        "expectedRanges": [
+            {
+                "start": 401,
+                "end": 402
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9883,
+        "title": "[FIR] Parse tree agnostic source utils",
+        "discussionMessages": [
+            "Please move it to `compiler/psi/psi-frontend-utils` or at least mark as an implementation detail",
+            "Changed to implementation detail in https://github.com/JetBrains/kotlin/pull/9883/changes/b27987b1bee86aa573ea9bd05a928d5d164adbd7 because it's already used in `psi-api`. Probably it can be moved to `compiler/psi/psi-frontend-utils` or removed completely later."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/psiUtil/psiUtils.kt\n+++ b/compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/psiUtil/psiUtils.kt\n@@ -396,9 +396,10 @@\n }\n \n /**\n- * See [unwrap()][org.jetbrains.kotlin.fir.builder.AbstractRawFirBuilder.unwrap]\n+ * See unwrap() in FIR builders\n  */\n+@KtImplementationDetail\n val UNWRAPPABLE_TOKEN_TYPES: TokenSet = TokenSet.create(PARENTHESIZED, LABELED_EXPRESSION, ANNOTATED_EXPRESSION)\n \n /**\n  * Returns the operand this operation applies to, but only when that operand is wrapped in parentheses, a label, or annotations; returns\n@@ -416,7 +417,8 @@\n         // In `(x)++` or `(x) = ...` the LHS source is the first child\n         else -> children.firstOrNull()\n     }.takeIf {\n+        @OptIn(KtImplementationDetail::class)\n         it?.elementType in UNWRAPPABLE_TOKEN_TYPES\n     }\n \n /** Returns the source of the explicit receiver if this element is a dot-qualified expression, or `null` otherwise. */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9883#discussion_r4589849371"
+    },
+    "label": "NEGATIVE",
+    "description": "The exposed PSI token set is explicitly marked as an implementation detail rather than ordinary API, and its local use opts in.",
+    "provenance": {
+        "workItemId": "pr-9883-c4097f5f94df0f1d",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

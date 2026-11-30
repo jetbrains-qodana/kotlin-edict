@@ -1,0 +1,31 @@
+{
+    "id": "s-43f03fca69",
+    "idempotencyKey": "pr-9924-d21e9c485844b61b|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/apple/swiftexport/tasks/GenerateSPMPackageFromSwiftExport.kt|e286d2fdddf40edb4d87c64d7dc42f17e6ba8773|205:206",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/apple/swiftexport/tasks/GenerateSPMPackageFromSwiftExport.kt",
+        "revision": "e286d2fdddf40edb4d87c64d7dc42f17e6ba8773",
+        "expectedRanges": [
+            {
+                "start": 205,
+                "end": 206
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9924,
+        "title": "KT-91285 Swift Export to SPM: add an option to configure product name",
+        "discussionMessages": [
+            "What about blank names (`  `)? It's an unlikely edge case, at the same time can be covered with minimal effort.",
+            "Added this check as well"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/apple/swiftexport/tasks/GenerateSPMPackageFromSwiftExport.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/apple/swiftexport/tasks/GenerateSPMPackageFromSwiftExport.kt\n@@ -17,8 +17,6 @@\n import org.gradle.api.tasks.TaskProvider\n import org.gradle.work.DisableCachingByDefault\n import org.gradle.work.NormalizeLineEndings\n-import org.jetbrains.kotlin.gradle.plugin.diagnostics.KotlinToolingDiagnostics\n-import org.jetbrains.kotlin.gradle.plugin.diagnostics.UsesKotlinToolingDiagnostics\n import org.jetbrains.kotlin.gradle.plugin.mpp.apple.ModuleMapGenerator\n import org.jetbrains.kotlin.gradle.plugin.mpp.apple.SerializationTools\n import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport.SwiftImportFingerprintedCoordinationService\n@@ -81,7 +79,7 @@\n internal abstract class GenerateSPMPackageFromSwiftExport @Inject constructor(\n     objectFactory: ObjectFactory,\n     private val fileSystem: FileSystemOperations,\n-) : DefaultTask(), UsesKotlinToolingDiagnostics {\n+) : DefaultTask() {\n     init {\n         onlyIf(SwiftExportConstants.MACOS_HOST_REQUIRED) { HostManager.hostIsMac }\n         collectIncludes.convention(false)\n@@ -201,11 +199,6 @@\n \n     @TaskAction\n     fun generate() {\n-        // Swift Package Manager refuses a product with an empty name, and that is the only rule it has for one.\n-        if (swiftLibrary.isEmpty()) {\n-            reportDiagnostic(KotlinToolingDiagnostics.SwiftPackageEmptyProductName(toolingDiagnosticsContext.get().projectPath))\n-        }\n-\n         val targetModules = deserializeTargetModules()\n         val packageModules = if (targetModules.isEmpty()) {\n             deserializeSwiftModules().map { SwiftPackageModule(it, variants = emptyMap(), dependencyPlatforms = emptyMap()) }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9924#discussion_r4600821990"
+    },
+    "label": "POSITIVE",
+    "description": "Swift package product-name validation checks only whether the name is empty, allowing whitespace-only names.",
+    "provenance": {
+        "workItemId": "pr-9924-d21e9c485844b61b",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

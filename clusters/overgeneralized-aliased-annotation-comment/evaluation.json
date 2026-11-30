@@ -1,0 +1,116 @@
+{
+    "inspectionHash": "b1535c0b3bcab0fc19278d4ae3796626d36e9fa9672cfd6bfdb05117558635e5",
+    "exampleSetDigest": "e47c7b717e39b99e49ebe06d48f77e8a5cd6ad39b870154b6fdb1d938fcc04d5",
+    "examples": {
+        "aliased-annotation-comment-asserted-reason": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "aliased-annotation-comment-claims-never-matches": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "aliased-annotation-comment-compiler-pass-as-agent": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "aliased-annotation-comment-disavowed-denial": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "aliased-annotation-comment-disavowed-quoted-reason": {
+            "label": "NEGATIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "aliased-annotation-comment-follow-up-scope": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "aliased-annotation-comment-irrelevant-scope-contrast": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "aliased-annotation-comment-kdoc-prose": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "aliased-annotation-comment-passive-denial": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "aliased-annotation-comment-preposed-non-local-scope": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "aliased-annotation-comment-scoped-never-on-non-local": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "aliased-annotation-comment-scoped-to-non-local-declarations": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "aliased-annotation-comment-unlike-other-predicate-scoped": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "aliased-annotation-comment-unqualified-does-not-match": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "standalone-aliased-annotation-comment-claims-never-matches": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "standalone-aliased-annotation-comment-scoped-to-annotated-non-local": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "229144f708264e644cfe9f615761554af22dc15b",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/KgYyyl"
+    },
+    "inspectionName": "Overbroad comment about plugin annotation matching through type aliases",
+    "inspectionDescription": "<html><body>\nReports Kotlin comments that describe the compiler as not matching plugin annotations through type aliases\nwithout limiting the claim to <code>annotated</code> predicates on non-local declarations.\nLocal classes can be matched against resolved annotations, so a general statement can be misleading.\n</body></html>",
+    "tp": 7,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.875,
+    "recall": 1.0,
+    "f1": 0.9333333333333333
+}

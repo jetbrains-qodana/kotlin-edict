@@ -1,0 +1,31 @@
+{
+    "id": "s-880f2fe1e6",
+    "idempotencyKey": "pr-9824-fe2b91d9ef3b026b|0|NEGATIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/providers/FirCallableSignature.kt|30b294fc091487d807697494523cec0203f8ed48|70:70",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/providers/FirCallableSignature.kt",
+        "revision": "30b294fc091487d807697494523cec0203f8ed48",
+        "expectedRanges": [
+            {
+                "start": 70,
+                "end": 70
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9824,
+        "title": "KT-91552, KT-91580, KT-91592: [Analysis API] Fix symbol pointers of callables with similar signatures",
+        "discussionMessages": [
+            "It would be nice to add a blank line before",
+            "Done: 595814509ddf, 2ee57ebdf2f0"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/providers/FirCallableSignature.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/providers/FirCallableSignature.kt\n@@ -31,19 +47,44 @@\n+     * ```kotlin\n+     * fun foo(vararg x: Int, y: IntArray)\n+     * fun foo(vararg x: Int, vararg y: Int)\n+     * ```\n+     */\n+    private val varargParameterIndices: List<Int>?,\n+\n+    /**\n+     * The names and bounds of the type parameters. Types render type parameters by name only, so the bounds tell apart overloads\n+     * such as:\n+     *\n+     * ```kotlin\n+     * fun <T : A> foo(x: T)\n+     * fun <T : B> foo(x: T)\n+     * ```\n+     *\n+     * The names tell apart overloads whose bounds are the same by position:\n+     *\n+     * ```kotlin\n+     * fun <T : A, U : B> foo(x: T, y: U)\n+     * fun <U : A, T : B> foo(x: T, y: U)\n+     * ```\n+     */\n+    private val typeParameters: List<String>,\n     private val returnType: String,\n ) {\n-    fun hasTheSameSignature(declaration: FirCallableSymbol<*>): Boolean = hasTheSameSignature(declaration.fir)\n-\n+    /**\n+     * Returns whether [declaration] has this signature.\n+     */\n     fun hasTheSameSignature(declaration: FirCallableDeclaration): Boolean {\n+        val function = declaration as? FirFunction\n         if ((receiverType == null) != (declaration.receiverParameter == null)) return false\n-        if (contextReceiverTypes.size != declaration.contextParameters.size) return false\n-        if (typeParametersCount != declaration.typeParameters.size) return false\n-        if (parameters?.size != (declaration as? FirFunction)?.valueParameters?.size) return false\n+        if (contextParameterTypes.size != declaration.contextParameters.size) return false\n+        if (typeParameters.size != declaration.typeParameters.size) return false\n+        if (valueParameterTypes?.size != function?.valueParameters?.size) return false\n+        if (varargParameterIndices != function?.varargParameterIndices) return false\n \n         declaration.lazyResolveToPhase(FirResolvePhase.TYPES)\n         if (receiverType != declaration.receiverParameter?.typeRef?.renderType()) return false\n \n-        val receivers = declaration.contextParameters\n-        for ([index, parameter] in contextReceiverTypes.withIndex()) {\n-            if (receivers[index].returnTypeRef.renderType() != parameter) return false\n+        for ([index, contextParameter] in declaration.contextParameters.withIndex()) {\n+            if (contextParameterTypes[index] != contextParameter.returnTypeRef.renderType()) return false\n         }\n \n-        if (declaration is FirFunction) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9824#discussion_r4588742828"
+    },
+    "label": "NEGATIVE",
+    "description": "A blank line separates the documented type-parameter constructor property from the preceding property.",
+    "provenance": {
+        "workItemId": "pr-9824-fe2b91d9ef3b026b",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

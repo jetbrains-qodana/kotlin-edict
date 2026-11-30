@@ -1,0 +1,32 @@
+{
+    "id": "s-2c06bd0fab",
+    "idempotencyKey": "pr-9824-f5480315017281ec|2|POSITIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/providers/FirCallableSignature.kt|d784291c34b217903e3fd5dd752b220eb4f65efe|147:147",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/providers/FirCallableSignature.kt",
+        "revision": "d784291c34b217903e3fd5dd752b220eb4f65efe",
+        "expectedRanges": [
+            {
+                "start": 147,
+                "end": 147
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9824,
+        "title": "KT-91552, KT-91580, KT-91592: [Analysis API] Fix symbol pointers of callables with similar signatures",
+        "discussionMessages": [
+            "/final",
+            "Minor: maybe `mapIndexedNotNull`?\n```kotlin\nprivate val FirFunction.varargParameterIndices: List<Int>?\n    get() = valueParameters.mapIndexedNotNull { index, parameter ->\n        index.takeIf { parameter.isVararg }\n    }.ifEmpty { null }\n```",
+            "Done: e5a7db7e5ff2"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/providers/FirCallableSignature.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/providers/FirCallableSignature.kt\n@@ -143,8 +143,10 @@\n     }\n }\n \n-private val FirFunction.varargParameterIndices: List<Int>\n-    get() = valueParameters.indices.filter { valueParameters[it].isVararg }\n+private val FirFunction.varargParameterIndices: List<Int>?\n+    get() = valueParameters.mapIndexedNotNull { index, parameter ->\n+        index.takeIf { parameter.isVararg }\n+    }.ifEmpty { null }\n \n private fun FirTypeParameterRef.renderTypeParameter(): String =\n     symbol.resolvedBounds.joinToString(prefix = \"${symbol.name} : \") { it.renderType() }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9824#discussion_r4604770372"
+    },
+    "label": "POSITIVE",
+    "description": "The getter returns an empty index list rather than null when the function has no vararg parameters.",
+    "provenance": {
+        "workItemId": "pr-9824-f5480315017281ec",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

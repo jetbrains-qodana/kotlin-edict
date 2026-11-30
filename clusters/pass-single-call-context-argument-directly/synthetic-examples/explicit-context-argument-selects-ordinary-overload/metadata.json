@@ -1,0 +1,7 @@
+{
+    "id": "explicit-context-argument-selects-ordinary-overload",
+    "fileName": "EagerLambdaResolution.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/calls/overloads/EagerLambdaResolution.kt"
+}

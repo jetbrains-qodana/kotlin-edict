@@ -1,0 +1,12 @@
+{
+    "id": "overlong-qualified-arithmetic-initializer",
+    "fileName": "SyntheticVisibilityFlags.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ],
+    "contextPath": "compiler/ir/backend.jvm/codegen/src/org/jetbrains/kotlin/backend/jvm/codegen/ClassCodegen.kt"
+}

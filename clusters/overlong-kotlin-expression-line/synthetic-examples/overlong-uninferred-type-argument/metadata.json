@@ -1,0 +1,11 @@
+{
+    "id": "overlong-uninferred-type-argument",
+    "fileName": "CapturedSupertype.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 11
+        }
+    ]
+}

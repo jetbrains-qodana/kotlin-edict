@@ -1,0 +1,6 @@
+{
+    "id": "named-session-in-unary-literal-fallback",
+    "fileName": "UnaryLiteralFallback.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,170 @@
+{
+    "inspectionHash": "49cbd8763573fd5a17ed0f0807c43278c2e9bc17350ee87bbf8e878180f4a0d7",
+    "exampleSetDigest": "bd1445f158ac512c9c66e7f57b9502b6deec556d4bea4208c59d857d3be33079",
+    "examples": {
+        "ast-validation-resolution-facade-context-block": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "built-test-data-context-for-single-assertion": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 9,
+            "weight": 9
+        },
+        "explicit-context-argument-selects-ordinary-overload": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "expression-type-direct-context-argument": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "launcher-session-in-test-runner-context": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "named-analysis-session-on-safe-call": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "named-launcher-session-within-use": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "named-resolution-facade-in-ast-validation": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "named-resolution-facade-in-stub-test": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "named-session-in-unary-literal-fallback": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "property-named-context-argument": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "property-type-safe-call-in-context": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "psi-expression-type-early-return": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 5,
+            "weight": 5
+        },
+        "safe-call-with-eager-platform-receiver-read": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "safe-dot-call-with-eager-singleton-context-read": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "safe-psi-inference-before-fir-fallback": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "single-context-call-with-independent-trailing-lambda": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "stable-context-with-computed-value-argument": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "stable-context-with-qualified-safe-receiver": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "stub-test-resolution-facade-context-block": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "test-data-assertion-direct-context-argument": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unary-literal-post-walk-context": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 3,
+            "weight": 3
+        },
+        "unrelated-overload-requires-more-arguments": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "value-parameter-named-context-argument": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "value-parameter-safe-call-context-block": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "229144f708264e644cfe9f615761554af22dc15b",
+        "totalFindings": 18,
+        "reviewedFindings": 18,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/9E50jV"
+    },
+    "inspectionName": "Pass the context argument directly to a single call",
+    "inspectionDescription": "<html><body>\nReports calls to <code>kotlin.context</code> whose supplied value binds one named context parameter of the only call in the block.\nWhere explicit context arguments are enabled, passing the value by name keeps the context dependency visible at the call site.\nThe inspection checks evaluation order, operand bindings and competing overload candidates before reporting.\n</body></html>",
+    "tp": 26,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9629629629629629,
+    "f1": 0.9811320754716981
+}

@@ -1,0 +1,6 @@
+{
+    "id": "boolean-vararg-element-not-fixed-flag",
+    "fileName": "FeatureAggregation.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

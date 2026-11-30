@@ -1,0 +1,32 @@
+{
+    "id": "s-3de5644bb1",
+    "idempotencyKey": "pr-9793-8bfb2f596aba8577|3|NEGATIVE|analysis/analysis-api/testData/components/compileTimeConstantProvider/evaluate/intMinValue_minusPlus_inner.kt|6e2615406d967a16cc79cd46b700e75d6395e20d|1:1",
+    "fileRevision": {
+        "path": "analysis/analysis-api/testData/components/compileTimeConstantProvider/evaluate/intMinValue_minusPlus_inner.kt",
+        "revision": "6e2615406d967a16cc79cd46b700e75d6395e20d",
+        "expectedRanges": [
+            {
+                "start": 1,
+                "end": 1
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9793,
+        "title": "KT-91535, KT-91536, KT-91544: [LL] Fix folded integer literals and remove obsolete `getFir` cases",
+        "discussionMessages": [
+            "LGTM in general, only one remaining issue",
+            "This gives the folded literal's type to every prefix of the chain, not only the outermost one. So an inner prefix whose own value doesn't fit that type still overflows, the way the literal did before:\n- `val x = -(+2147483648)`: `+2147483648` evaluates to `IntValue(-2147483648)` and has the type `Int`. The outer call resolves to `Int.unaryMinus` on an `Int` receiver (`unaryOnLiterals.call.txt`), while `-2147483648` resolves to `Long.unaryMinus`.\n- `val b: Byte = -(+128)`: `+128` evaluates to `ByteValue(-128)` with the type `Byte`.\n\nCould only the outermost prefix keep the folded type, and each inner one get the type of its own value by the same `Int`/`Long` rule as `withoutSigns`? For example, the recorder could map each inner prefix to a literal with its own value, and the fake call would take its type from that. Evaluate and expression type cases for the two examples would pin it.",
+            "Done: c417ccdb3773, e74044086dbf, e734a0dadd87"
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/analysis/analysis-api/testData/components/compileTimeConstantProvider/evaluate/intMinValue_minusPlus_inner.kt\n@@ -0,0 +1,1 @@\n+val x = -(<expr>+2147483648</expr>)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9793#discussion_r4604471474"
+    },
+    "label": "NEGATIVE",
+    "description": "Constant evaluation regression coverage selects the inner +2147483648 of a folded Int minimum to check that it does not overflow as Int.",
+    "provenance": {
+        "workItemId": "pr-9793-8bfb2f596aba8577",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

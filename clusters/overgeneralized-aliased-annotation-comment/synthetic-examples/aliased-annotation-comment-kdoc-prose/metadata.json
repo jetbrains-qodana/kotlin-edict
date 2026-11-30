@@ -1,0 +1,11 @@
+{
+    "id": "aliased-annotation-comment-kdoc-prose",
+    "fileName": "KDocAliasedAnnotationComment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 4
+        }
+    ]
+}

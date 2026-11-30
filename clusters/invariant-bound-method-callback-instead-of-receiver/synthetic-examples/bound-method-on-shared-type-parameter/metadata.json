@@ -1,0 +1,11 @@
+{
+    "id": "bound-method-on-shared-type-parameter",
+    "fileName": "BoundMethodOnSharedTypeParameter.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "id": "property-type-safe-call-in-context",
+    "fileName": "PropertyTypeSafeCallInContext.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 42,
+            "end": 42
+        }
+    ]
+}

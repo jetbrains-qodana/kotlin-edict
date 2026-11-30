@@ -1,0 +1,6 @@
+{
+    "id": "aliased-annotation-comment-disavowed-denial",
+    "fileName": "DisavowedAliasedAnnotationComment.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,25 @@
+{
+    "id": "s-b9cbe2d5e1",
+    "idempotencyKey": "github.com/JetBrains/kotlin|pass-single-call-context-argument-directly|commit-3ee550f3ce054ebc|1|NEGATIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FileStructureElement.kt|3ee550f3ce054ebcb316dc5d3e6d336c63614ed9|271:271",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FileStructureElement.kt",
+        "revision": "3ee550f3ce054ebcb316dc5d3e6d336c63614ed9",
+        "expectedRanges": [
+            {
+                "start": 271,
+                "end": 271
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "3ee550f3ce054ebcb316dc5d3e6d336c63614ed9",
+        "url": "https://github.com/JetBrains/kotlin/commit/3ee550f3ce054ebcb316dc5d3e6d336c63614ed9"
+    },
+    "label": "NEGATIVE",
+    "description": "The unary-literal lookup takes the FIR session directly as a named context argument.",
+    "provenance": {
+        "workItemId": "commit-3ee550f3ce054ebc"
+    },
+    "syntheticExampleId": "named-session-in-unary-literal-fallback"
+}

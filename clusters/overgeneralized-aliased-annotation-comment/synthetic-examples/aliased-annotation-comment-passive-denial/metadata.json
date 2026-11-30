@@ -1,0 +1,11 @@
+{
+    "id": "aliased-annotation-comment-passive-denial",
+    "fileName": "PassiveAliasedAnnotationComment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ]
+}

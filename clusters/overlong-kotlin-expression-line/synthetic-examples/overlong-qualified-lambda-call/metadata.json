@@ -1,0 +1,12 @@
+{
+    "id": "overlong-qualified-lambda-call",
+    "fileName": "QualifiedLambdaCall.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ],
+    "contextPath": "plugins/parcelize/parcelize-compiler/parcelize.backend/src/org/jetbrains/kotlin/parcelize/IrParcelSerializerFactory.kt"
+}

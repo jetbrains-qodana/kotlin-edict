@@ -1,0 +1,11 @@
+{
+    "id": "positional-comparison-with-postfix-increment",
+    "fileName": "RetryTracker.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 11
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "id": "launcher-session-in-test-runner-context",
+    "fileName": "LauncherSessionInTestRunnerContext.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 47,
+            "end": 47
+        }
+    ]
+}

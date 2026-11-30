@@ -1,0 +1,11 @@
+{
+    "id": "deserialization-inline-bodies-positional-142ec8cfc6",
+    "fileName": "KotlinIrLinker.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 10,
+            "end": 10
+        }
+    ]
+}

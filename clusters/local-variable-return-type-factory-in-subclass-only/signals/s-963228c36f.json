@@ -1,0 +1,32 @@
+{
+    "id": "s-963228c36f",
+    "idempotencyKey": "pr-9764-9f2756a942179ebc|1|NEGATIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirLocalVariableSymbol.kt|8b6823a0b12fdaf99509e90380217f13d5a00654|58:58",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirLocalVariableSymbol.kt",
+        "revision": "8b6823a0b12fdaf99509e90380217f13d5a00654",
+        "expectedRanges": [
+            {
+                "start": 58,
+                "end": 58
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9764,
+        "title": "KT-73212, KT-91513: [Analysis API] Infer simple implicit return types of symbols by PSI",
+        "discussionMessages": [
+            "/final",
+            "It can be moved right into `KaFirLocalOrErrorVariableSymbol`",
+            "Done: 2f805cfad9c1"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirLocalVariableSymbol.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirLocalVariableSymbol.kt\n@@ -55,7 +55,7 @@\n         get() = withValidityAssertion { emptyList() }\n \n     override val returnType: KaType\n-        get() = withValidityAssertion { firSymbol.returnType(builder) }\n+        get() = withValidityAssertion { createReturnType() }\n \n     override val isLateInit: Boolean\n         // Note that for loop parameters having the `lateinit` keyword, the NON-PSI version returns `false`.\n@@ -124,9 +124,6 @@\n         assert(symbol is FirLocalPropertySymbol)\n     }\n \n-    override val returnType: KaType\n-        get() = withValidityAssertion { createReturnType() }\n-\n     override val name: Name\n         get() = withValidityAssertion {\n             when (val backingPsi = backingPsi) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9764#discussion_r4599896399"
+    },
+    "label": "NEGATIVE",
+    "description": "The common base class uses the return-type factory so both local and error variable symbols inherit the same implementation.",
+    "provenance": {
+        "workItemId": "pr-9764-9f2756a942179ebc",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

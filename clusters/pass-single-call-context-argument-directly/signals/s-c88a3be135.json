@@ -1,0 +1,33 @@
+{
+    "id": "s-c88a3be135",
+    "idempotencyKey": "pr-9764-90b5be323ca11eab|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirPsiSymbol.kt|e11c953cd87ed71717f2d4c94e4cc247efafb077|423:423",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirPsiSymbol.kt",
+        "revision": "e11c953cd87ed71717f2d4c94e4cc247efafb077",
+        "expectedRanges": [
+            {
+                "start": 423,
+                "end": 423
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9764,
+        "title": "KT-73212, KT-91513: [Analysis API] Infer simple implicit return types of symbols by PSI",
+        "discussionMessages": [
+            "/final",
+            "Minor: `backingPsi?.inferReturnTypeByPsi(analysisSession = analysisSession)`",
+            "Done: 1fc43271ad0a"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirPsiSymbol.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirPsiSymbol.kt\n@@ -420,7 +420,7 @@\n  * Returns the return type of the declaration, inferred from its PSI if possible.\n  */\n internal fun KaFirKtBasedSymbol<KtDeclaration, FirCallableSymbol<*>>.createReturnType(): KaType =\n-    context(analysisSession) { backingPsi?.inferReturnTypeByPsi() } ?: firSymbol.returnType(builder)\n+    backingPsi?.inferReturnTypeByPsi(analysisSession = analysisSession) ?: firSymbol.returnType(builder)\n \n /**\n  * Callable from libraries don't have the override flag as it is not preserved in the metadata\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9764#discussion_r4599791215"
+    },
+    "label": "POSITIVE",
+    "description": "The callable symbol's return-type calculation wraps the PSI safe call in a context block solely to supply the analysis session before the FIR fallback.",
+    "provenance": {
+        "workItemId": "pr-9764-90b5be323ca11eab",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    },
+    "syntheticExampleId": "safe-psi-inference-before-fir-fallback"
+}

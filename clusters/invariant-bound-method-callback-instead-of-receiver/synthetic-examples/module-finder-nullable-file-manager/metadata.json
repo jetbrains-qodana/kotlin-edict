@@ -1,0 +1,6 @@
+{
+    "id": "module-finder-nullable-file-manager",
+    "fileName": "ModuleFinderNullableFileManager.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

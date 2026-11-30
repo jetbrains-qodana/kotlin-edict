@@ -1,0 +1,12 @@
+{
+    "id": "file-local-visitor-bound-name-lookup",
+    "fileName": "FileLocalVisitorBoundNameLookup.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 2
+        }
+    ],
+    "contextPath": "plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/SignatureParserVisitor.kt"
+}

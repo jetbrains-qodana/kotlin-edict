@@ -1,0 +1,11 @@
+{
+    "id": "ir-deserialization-only-declaration-headers-positional",
+    "fileName": "KotlinIrLinker.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 10,
+            "end": 10
+        }
+    ]
+}

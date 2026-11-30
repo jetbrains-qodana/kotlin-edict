@@ -1,0 +1,25 @@
+{
+    "id": "s-7d02a86906",
+    "idempotencyKey": "github.com/JetBrains/kotlin|pass-single-call-context-argument-directly|commit-3ee550f3ce054ebc|5|POSITIVE|analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/TestDataManagerRunner.kt|d751f627ccacaebff8b4713546eb5463a9c8ff30|119:119",
+    "fileRevision": {
+        "path": "analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/TestDataManagerRunner.kt",
+        "revision": "d751f627ccacaebff8b4713546eb5463a9c8ff30",
+        "expectedRanges": [
+            {
+                "start": 119,
+                "end": 119
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "3ee550f3ce054ebcb316dc5d3e6d336c63614ed9",
+        "url": "https://github.com/JetBrains/kotlin/commit/3ee550f3ce054ebcb316dc5d3e6d336c63614ed9"
+    },
+    "label": "POSITIVE",
+    "description": "The test runner opens a context block solely to supply the launcher session to test discovery and execution.",
+    "provenance": {
+        "workItemId": "commit-3ee550f3ce054ebc"
+    },
+    "syntheticExampleId": "launcher-session-in-test-runner-context"
+}

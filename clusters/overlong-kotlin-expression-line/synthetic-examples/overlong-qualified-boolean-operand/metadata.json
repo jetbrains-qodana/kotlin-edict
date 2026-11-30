@@ -1,0 +1,12 @@
+{
+    "id": "overlong-qualified-boolean-operand",
+    "fileName": "QualifiedBooleanOperand.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ],
+    "contextPath": "compiler/ir/backend.jvm/src/org/jetbrains/kotlin/backend/jvm/caches/BridgeLoweringCache.kt"
+}

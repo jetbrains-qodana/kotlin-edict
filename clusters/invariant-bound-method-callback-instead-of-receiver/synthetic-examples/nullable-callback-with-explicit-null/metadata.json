@@ -1,0 +1,11 @@
+{
+    "id": "nullable-callback-with-explicit-null",
+    "fileName": "NullableCallbackWithExplicitNull.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

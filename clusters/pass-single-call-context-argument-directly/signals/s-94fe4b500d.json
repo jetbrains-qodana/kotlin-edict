@@ -1,0 +1,25 @@
+{
+    "id": "s-94fe4b500d",
+    "idempotencyKey": "github.com/JetBrains/kotlin|pass-single-call-context-argument-directly|commit-3ee550f3ce054ebc|2|NEGATIVE|analysis/low-level-api-fir/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/AbstractLLStubBasedTest.kt|3ee550f3ce054ebcb316dc5d3e6d336c63614ed9|60:60",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/testFixtures/org/jetbrains/kotlin/analysis/low/level/api/fir/AbstractLLStubBasedTest.kt",
+        "revision": "3ee550f3ce054ebcb316dc5d3e6d336c63614ed9",
+        "expectedRanges": [
+            {
+                "start": 60,
+                "end": 60
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "3ee550f3ce054ebcb316dc5d3e6d336c63614ed9",
+        "url": "https://github.com/JetBrains/kotlin/commit/3ee550f3ce054ebcb316dc5d3e6d336c63614ed9"
+    },
+    "label": "NEGATIVE",
+    "description": "The stub-based check passes the resolution facade directly as a named context argument to doStubBasedTest.",
+    "provenance": {
+        "workItemId": "commit-3ee550f3ce054ebc"
+    },
+    "syntheticExampleId": "named-resolution-facade-in-stub-test"
+}

@@ -1,0 +1,25 @@
+{
+    "id": "s-c044d594e5",
+    "idempotencyKey": "github.com/JetBrains/kotlin|nested-type-argument-construction-overlong-line|commit-5a87800b73cd586f|5a87800b73cd586f77845300a17da9517f5fcc45|0|POSITIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/FirHelpers.kt|3489925203b41fd743824ca2eb1a08f4521b0c60|756:756",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/FirHelpers.kt",
+        "revision": "3489925203b41fd743824ca2eb1a08f4521b0c60",
+        "expectedRanges": [
+            {
+                "start": 756,
+                "end": 756
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "5a87800b73cd586f77845300a17da9517f5fcc45",
+        "url": "https://github.com/JetBrains/kotlin/commit/5a87800b73cd586f77845300a17da9517f5fcc45"
+    },
+    "label": "POSITIVE",
+    "description": "A when branch compresses a nested feature check and its conditional onto one 185-column line.",
+    "provenance": {
+        "workItemId": "commit-5a87800b73cd586f"
+    },
+    "syntheticExampleId": "overlong-destructuring-feature-branch"
+}

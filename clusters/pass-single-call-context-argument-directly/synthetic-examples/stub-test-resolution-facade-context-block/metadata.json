@@ -1,0 +1,11 @@
+{
+    "id": "stub-test-resolution-facade-context-block",
+    "fileName": "StubTestResolutionFacadeContextBlock.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 50,
+            "end": 50
+        }
+    ]
+}

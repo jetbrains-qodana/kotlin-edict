@@ -1,0 +1,30 @@
+{
+    "id": "s-b1ebb11573",
+    "idempotencyKey": "pr-9843-e2a16753d76252b9|0|NEGATIVE|compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/transformers/irToJs/IrModuleToJsTransformer.kt|5d6f97ac27362dad594dc406c65b08448257654d|442:444",
+    "fileRevision": {
+        "path": "compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/transformers/irToJs/IrModuleToJsTransformer.kt",
+        "revision": "5d6f97ac27362dad594dc406c65b08448257654d",
+        "expectedRanges": [
+            {
+                "start": 442,
+                "end": 444
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9843,
+        "title": "[JS] Allow per-file generator to emit several artifacts per file",
+        "discussionMessages": [
+            "Please document the meaning of this parameter, its function is not clear from its name."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/transformers/irToJs/IrModuleToJsTransformer.kt\n+++ b/compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/transformers/irToJs/IrModuleToJsTransformer.kt\n@@ -41,6 +41,7 @@\n import org.jetbrains.kotlin.js.util.NameTable\n import org.jetbrains.kotlin.js.util.TextOutputImpl\n import org.jetbrains.kotlin.utils.addToStdlib.ifNotEmpty\n+import org.jetbrains.kotlin.utils.addToStdlib.ifTrue\n import org.jetbrains.kotlin.utils.addToStdlib.runIf\n import org.jetbrains.kotlin.utils.memoryOptimizedMap\n import java.io.File\n@@ -435,6 +436,13 @@\n             }\n     }\n \n+    /**\n+     * Builds a JS program fragment from [declarations] of this file.\n+     *\n+     * [isPrimary] tells whether the fragment is the file's primary artifact or an artifact\n+     * holding only a part of the file. Polyfills and the export fragment are only generated\n+     * for the primary artifact, so parts of the file don't duplicate them.\n+     */\n     private fun IrFileExports.generateProgramFragment(\n         declarations: List<IrDeclaration>,\n         isPrimary: Boolean,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9843#discussion_r4602569507"
+    },
+    "label": "NEGATIVE",
+    "description": "The parameter documentation explains that isPrimary distinguishes the main artifact from a partial artifact and gates polyfills and exports.",
+    "provenance": {
+        "workItemId": "pr-9843-e2a16753d76252b9",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

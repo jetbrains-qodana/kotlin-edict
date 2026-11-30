@@ -1,0 +1,11 @@
+{
+    "id": "psi-expression-type-early-return",
+    "fileName": "PsiExpressionType.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+{
+    "id": "standard-precondition-inline-comparison",
+    "fileName": "OffsetValidation.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

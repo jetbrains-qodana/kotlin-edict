@@ -1,0 +1,35 @@
+{
+    "id": "s-8963d4c5a4",
+    "idempotencyKey": "pr-9883-f7c7a2e0e704f519|1|NEGATIVE|compiler/frontend.common/src/org/jetbrains/kotlin/syntax/SyntaxIdSet.kt|6fc2829d07b122fa0fc1a2856abcdad427e369cf|23:25",
+    "fileRevision": {
+        "path": "compiler/frontend.common/src/org/jetbrains/kotlin/syntax/SyntaxIdSet.kt",
+        "revision": "6fc2829d07b122fa0fc1a2856abcdad427e369cf",
+        "expectedRanges": [
+            {
+                "start": 23,
+                "end": 25
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9883,
+        "title": "[FIR] Parse tree agnostic source utils",
+        "discussionMessages": [
+            "Have you considered `BitSet`? At first glance, it seems like too much for me to implement the entire collection, while the standard `BitSet` already provides everything we're interested in. It can even be hidden inside our own wrapper to simplify the surface (e.g., to hide some mutability)\n```kotlin\nclass SyntaxIdSet private constructor(\n    private val bits: BitSet\n) {\n    operator fun contains(id: Int): Boolean =\n        id >= 0 && bits.get(id)\n\n    fun plus(id: Int): SyntaxIdSet {\n        if (id in this) return this\n\n        val copy = bits.clone() as BitSet\n        copy.set(id)\n        return SyntaxIdSet(copy)\n    }\n\n    companion object {\n        fun of(vararg ids: Int): SyntaxIdSet {\n            val bits = BitSet()\n            for (id in ids) {\n                require(id > 0)\n                bits.set(id)\n            }\n            return SyntaxIdSet(bits)\n        }\n    }\n}\n```\n\nAlso, the commit message doesn't seem to be a proper one like the code convention we have (it reads rather like a comment from an agent)",
+            "The problem is the `core:language.syntax` is a multiplatform module and kotlin stdlib doesn't provide a common multiplaftorm `BitSet` (`BitSet` lives under `java.util`). The module can't be turned into a regular one because `multiplaftorm-parsing` is also a multiplatofrm module that depends on `core:language.syntax`.\n\nDoes it make sense to introduce `expect/actual` for the `BitSet` (current targets are JVM and Wasm)?",
+            "Probably it's a good idea provided `BitSet` suits the JVM case. \nIt’s a pity that the stdlib doesn’t provide anything for working with a collection of bits",
+            "I indeed missed that the module is common and cannot use Java collections directly",
+            "Another option: move the `SyntaxIdSet` into a regular JVM module like `frontend.common` together with introduced sets. But I'm not sure if it's the best solution because some sets duplicates sets from `KtTokens.java` and other psi utils and they should be eventually superseded by `SyntaxIdSets`. And logically the `SyntaxIdSet` should be declared next to `SyntaxId`.",
+            "`SyntaxIdSet` was moved to `frontend.common` and transformed to a wrapper over `java.util.BitSet` (https://github.com/JetBrains/kotlin/pull/9883/changes/97cad552aeed1d28dd4a52d142b230e5e8987e64)."
+        ],
+        "diffPositiveToNegative": "--- a/core/language.syntax/common/src/org/jetbrains/kotlin/syntax/SyntaxId.kt\n+++ b/compiler/frontend.common/src/org/jetbrains/kotlin/syntax/SyntaxIdSet.kt\n@@ -8,6 +8,3 @@\n-import kotlin.jvm.JvmName\n-\n-public typealias SyntaxId = Int\n+import java.util.BitSet\n \n /**\n- * An immutable set of [SyntaxId] backed by a bit set that provides fast and allocation-free [contains] checks.\n@@ -27,8 +21,0 @@\n-     * Its size is `maxId / 64 + 1`, so it's determined by the max ID in the set rather than by the number of IDs.\n-     * Currently, the max syntax ID is < 300 ([KDocSyntaxNodeTypeIds.KDOC_NAME]), so the array has at most 5 words (40 bytes).\n-     */\n-    private val words: LongArray,\n-) : Set<SyntaxId> {\n-    @JvmName(\"containsNullable\")\n-    public operator fun contains(element: SyntaxId?): Boolean = element != null && contains(element)\n-\n@@ -46,5 +22,5 @@\n-\n-    override fun iterator(): Iterator<SyntaxId> = ids.iterator()\n+@JvmInline\n+value class SyntaxIdSet private constructor(private val bits: BitSet) {\n+    operator fun contains(id: SyntaxId): Boolean =\n+        id > BasicSyntaxElementTypeIds.NO_ID && bits.get(id)\n \n-    override val size: Int\n-        get() = ids.size\n@@ -52,6 +31,5 @@\n-    public operator fun plus(other: Iterable<SyntaxId>): SyntaxIdSet {\n-        if (other.all { contains(it) }) return this\n-        return create(ids + other.toList())\n+        val copy = bits.clone() as BitSet\n+        copy.set(id)\n+        return SyntaxIdSet(copy)\n     }\n \n-    public operator fun plus(other: SyntaxId): SyntaxIdSet {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9883#discussion_r4589809393"
+    },
+    "label": "NEGATIVE",
+    "description": "The syntax ID set in the JVM module wraps a standard BitSet and delegates membership to get after rejecting the sentinel ID.",
+    "provenance": {
+        "workItemId": "pr-9883-f7c7a2e0e704f519",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

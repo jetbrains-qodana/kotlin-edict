@@ -1,0 +1,32 @@
+{
+    "id": "s-5017a81122",
+    "idempotencyKey": "pr-9933-559d0873662ba69b|0|NEGATIVE|analysis/low-level-api-fir/testData/getOrBuildFirBinary/primitiveConsts.kt|f966a7a2f19a25490d34f285173990dfa76eb7f3|12:12",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/testData/getOrBuildFirBinary/primitiveConsts.kt",
+        "revision": "f966a7a2f19a25490d34f285173990dfa76eb7f3",
+        "expectedRanges": [
+            {
+                "start": 12,
+                "end": 12
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9933,
+        "title": "KT-91555: [decompiler] Restore unsigned consts from fields",
+        "discussionMessages": [
+            "/final",
+            "Claude review: Not necessarily for this PR, but since 0ac12c1f3cf9 `primitiveConsts.kt` covers unsigned consts too. So `unsignedConst.kt` and `typealiasUnsignedConst.kt`, the [KT-71971](https://youtrack.jetbrains.com/issue/KT-71971) tests, could become members of `Consts`. A top-level `const` and an inferred type go through the same deserialization as an object member with an explicit type. Also, `typealiasUnsignedConst` doesn't test an alias once compiled: `A.MIN_VALUE` infers plain `kotlin.UInt`, as its golden shows, so here it repeats `unsignedConst`. Adding `UInt`, `ULong` and a const with an explicitly aliased type to `Consts` would mirror the new `propertyInitializers.kt` cases on the FIR side.",
+            "https://github.com/JetBrains/kotlin/pull/9933/commits/a7f4d97592dce4293e232909bf11ea4c8dae1762. The old `unsignedConst`/`typealiasUnsignedConst` stay: cleaning them up is outside this issue."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/testData/getOrBuildFirBinary/primitiveConsts.kt\n+++ b/analysis/low-level-api-fir/testData/getOrBuildFirBinary/primitiveConsts.kt\n@@ -9,4 +9,9 @@\n     const val short: Short = 2\n     const val uByte: UByte = UByte.MAX_VALUE\n     const val uShort: UShort = UShort.MAX_VALUE\n-}\n\\ No newline at end of file\n+    const val uInt: UInt = UInt.MAX_VALUE\n+    const val uLong: ULong = ULong.MAX_VALUE\n+    const val aliasedUInt: UIntAlias = UInt.MAX_VALUE\n+}\n+\n+typealias UIntAlias = UInt\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9933#discussion_r4611827167"
+    },
+    "label": "NEGATIVE",
+    "description": "The primitive-constant binary FIR fixture includes a const member explicitly typed as UInt.",
+    "provenance": {
+        "workItemId": "pr-9933-559d0873662ba69b",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

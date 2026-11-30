@@ -1,0 +1,5 @@
+{
+    "id": "preserve-inner-values-when-mapping-folded-unary-literals",
+    "language": "Kotlin",
+    "status": "Pending"
+}

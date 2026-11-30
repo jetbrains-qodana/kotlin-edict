@@ -1,0 +1,33 @@
+{
+    "id": "s-355908ba89",
+    "idempotencyKey": "pr-9764-9a3747b062c93459|0|NEGATIVE|analysis/analysis-api/testData/components/expressionTypeProvider/expressionType/unterminatedCharacterLiteral.kt|8b6823a0b12fdaf99509e90380217f13d5a00654|1:1",
+    "fileRevision": {
+        "path": "analysis/analysis-api/testData/components/expressionTypeProvider/expressionType/unterminatedCharacterLiteral.kt",
+        "revision": "8b6823a0b12fdaf99509e90380217f13d5a00654",
+        "expectedRanges": [
+            {
+                "start": 1,
+                "end": 1
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9764,
+        "title": "KT-73212, KT-91513: [Analysis API] Infer simple implicit return types of symbols by PSI",
+        "discussionMessages": [
+            " This duplicates `hasLeadingZeros` and the `l` suffix check from `AbstractRawFirBuilder`. How about moving `hasLeadingZeros` next to `hasIllegallyPositionedUnderscore` in `org.jetbrains.kotlin.psi.utils` and using it from both places? The same could work for `parseCharacter`, so `inferClassIdByPsi` itself would reject malformed chars.",
+            "I hesitated to pull hasLeadingZeros into the public API, but technically the change is simple: c276fecebc83, 8acb52daf036.\n\nparseCharacter however depends on org.jetbrains.kotlin.fir.diagnostics.DiagnosticKind, so I don't want to move it.",
+            "`parseCharacter` can be recreated with our own simplified structure (an enum with just a few kinds is enough) and mapped into the FIR values on the use site, but that's minor.\nProbably at least tests on such malformed inputs should be added if they weren't added already",
+            "Done: 377c38e3bb5e, 63f64451d51f, fffd31b01f69. `malformedConstants.kt` already covered `''`, `'ab'`, `'\\q'` and `'\\u12'`; 7528d62a76be adds the unterminated `'a`."
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/analysis/analysis-api/testData/components/expressionTypeProvider/expressionType/unterminatedCharacterLiteral.kt\n@@ -0,0 +1,1 @@\n+val x = <expr>'a</expr>\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9764#discussion_r4587857291"
+    },
+    "label": "NEGATIVE",
+    "description": "The expression-type fixture exercises an unterminated character literal so its error type is covered.",
+    "provenance": {
+        "workItemId": "pr-9764-9a3747b062c93459",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

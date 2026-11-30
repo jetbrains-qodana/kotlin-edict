@@ -1,0 +1,6 @@
+{
+    "id": "aliased-annotation-comment-disavowed-quoted-reason",
+    "fileName": "DisavowedQuotedReasonAliasedAnnotationComment.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

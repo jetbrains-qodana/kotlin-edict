@@ -1,0 +1,11 @@
+{
+    "id": "overlong-union-component-cast",
+    "fileName": "OverlongUnionComponentCast.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 77,
+            "end": 77
+        }
+    ]
+}

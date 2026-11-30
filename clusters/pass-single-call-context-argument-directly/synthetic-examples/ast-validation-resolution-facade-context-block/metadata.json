@@ -1,0 +1,11 @@
+{
+    "id": "ast-validation-resolution-facade-context-block",
+    "fileName": "AstValidationResolutionFacadeContextBlock.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 22,
+            "end": 22
+        }
+    ]
+}

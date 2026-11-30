@@ -1,0 +1,32 @@
+{
+    "id": "s-0b85d6a179",
+    "idempotencyKey": "pr-9764-14bdd1eda164f8b4|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/psiTypeInference.kt|e11c953cd87ed71717f2d4c94e4cc247efafb077|37:37",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/psiTypeInference.kt",
+        "revision": "e11c953cd87ed71717f2d4c94e4cc247efafb077",
+        "expectedRanges": [
+            {
+                "start": 37,
+                "end": 37
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9764,
+        "title": "KT-73212, KT-91513: [Analysis API] Infer simple implicit return types of symbols by PSI",
+        "discussionMessages": [
+            "/final",
+            "Minor: I think `when` reads better\n```kotlin\n        is KtProperty -> when {\n            typeReference != null || getter?.typeReference != null -> null\n            else -> initializer ?: getter?.bodyExpression\n        }\n```",
+            "Done: 4807d1f75924"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/psiTypeInference.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/psiTypeInference.kt\n@@ -34,12 +34,15 @@\n         }\n \n         // FIR takes the type of the initializer first\n-        is KtProperty -> if (typeReference != null || getter?.typeReference != null) null else initializer ?: getter?.bodyExpression\n+        is KtProperty -> when {\n+            typeReference != null || getter?.typeReference != null -> return null\n+            else -> initializer ?: getter?.bodyExpression\n+        }\n \n         // A setter parameter without a declared type has the type of its property\n-        is KtParameter -> {\n-            val accessor = ownerFunction as? KtPropertyAccessor ?: return null\n-            return if (typeReference == null) accessor.property.inferReturnTypeByPsi() else null\n+        is KtParameter -> return when (val accessor = ownerFunction) {\n+            is KtPropertyAccessor if typeReference == null -> accessor.property.inferReturnTypeByPsi()\n+            else -> null\n         }\n \n         else -> return null\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9764#discussion_r4599836753"
+    },
+    "label": "POSITIVE",
+    "description": "The property branch packs the declared-type check and initializer-or-getter selection into a single inline if expression.",
+    "provenance": {
+        "workItemId": "pr-9764-14bdd1eda164f8b4",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

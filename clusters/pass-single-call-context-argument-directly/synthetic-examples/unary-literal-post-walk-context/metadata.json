@@ -1,0 +1,11 @@
+{
+    "id": "unary-literal-post-walk-context",
+    "fileName": "UnaryLiteralContext.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 96,
+            "end": 96
+        }
+    ]
+}

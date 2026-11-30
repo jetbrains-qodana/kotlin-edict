@@ -1,0 +1,146 @@
+{
+    "inspectionHash": "c17073780dd45922c0d81417030701b9a7d06b41d0c9b59b3177d612d8e9ec04",
+    "exampleSetDigest": "851a29c236b2d4bf3fc64b6422f030f9b9efae4ee8dfe80feafdfbe3447561d7",
+    "examples": {
+        "annotation-cleanup-named-28cfa16645": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "annotation-cleanup-positional-03eb50a8d2": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 18,
+            "weight": 18
+        },
+        "boolean-vararg-element-not-fixed-flag": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "cli-virtual-file-finder-named-release-check": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "consent-expectation-nullable-boolean": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "ct-sym-toggle-positional": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 15,
+            "weight": 15
+        },
+        "deserialization-all-named-0b828d07a6": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "deserialization-inline-bodies-named-14d8ff6301": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "deserialization-inline-bodies-positional-142ec8cfc6": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "deserialization-strategy-all-positional": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 3,
+            "weight": 3
+        },
+        "deserialization-strategy-explicitly-exported-named": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "deserialization-strategy-explicitly-exported-positional": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "deserialization-strategy-on-demand-named": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "ir-deserialization-on-demand-positional": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "ir-deserialization-only-declaration-headers-positional": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "java-constructor-boolean-literal": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "kotlin-test-asserter-predicate-operand": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "positional-comparison-with-postfix-increment": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "positional-qualified-boolean-predicate": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 6,
+            "weight": 6
+        },
+        "standard-precondition-inline-comparison": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "top-level-positional-boolean-literal": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 16,
+            "weight": 16
+        }
+    },
+    "projectReview": {
+        "projectRevision": "229144f708264e644cfe9f615761554af22dc15b",
+        "totalFindings": 2195,
+        "reviewedFindings": 58,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/Pg8R1K"
+    },
+    "inspectionName": "Positional Boolean literal or condition",
+    "inspectionDescription": "<p>Reports positional Boolean literals and inline conditions, including predicate calls, passed to fixed, non-null Boolean parameters of Kotlin calls.\nThe value shows whether a condition is true, but it may not show what the parameter controls.</p>\n<p>Name the argument to make that role visible at the call site, for example, use\n<code>configure(cacheEnabled = true)</code> instead of <code>configure(true)</code>.\nStandard Kotlin assertions, precondition checks, and Boolean operations already state the role of the operand.</p>",
+    "tp": 63,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

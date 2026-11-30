@@ -1,0 +1,25 @@
+{
+    "id": "s-db5fc46dc2",
+    "idempotencyKey": "github.com/JetBrains/kotlin|positional-boolean-argument-obscures-meaning|FromCommit|4a4e694ffd460d64dbbd36e6b6b401fd71c262a3|commit-4a4e694ffd460d64|0|NEGATIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt|4a4e694ffd460d64dbbd36e6b6b401fd71c262a3|392:392",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt",
+        "revision": "4a4e694ffd460d64dbbd36e6b6b401fd71c262a3",
+        "expectedRanges": [
+            {
+                "start": 392,
+                "end": 392
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "4a4e694ffd460d64dbbd36e6b6b401fd71c262a3",
+        "url": "https://github.com/JetBrains/kotlin/commit/4a4e694ffd460d64dbbd36e6b6b401fd71c262a3"
+    },
+    "label": "NEGATIVE",
+    "description": "ON_DEMAND names the enabled Boolean flags (onDemand) and uses the default for disabled flags.",
+    "provenance": {
+        "workItemId": "commit-4a4e694ffd460d64"
+    },
+    "syntheticExampleId": "deserialization-all-named-0b828d07a6"
+}

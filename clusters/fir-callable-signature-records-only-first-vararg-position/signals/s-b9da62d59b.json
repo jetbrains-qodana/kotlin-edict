@@ -1,0 +1,31 @@
+{
+    "id": "s-b9da62d59b",
+    "idempotencyKey": "pr-9824-857816e13b248e55|0|POSITIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/providers/FirCallableSignature.kt|213d2e22436f25c1dc370c085262abda4ee4a9a1|44:44",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/providers/FirCallableSignature.kt",
+        "revision": "213d2e22436f25c1dc370c085262abda4ee4a9a1",
+        "expectedRanges": [
+            {
+                "start": 44,
+                "end": 44
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9824,
+        "title": "KT-91552, KT-91580, KT-91592: [Analysis API] Fix symbol pointers of callables with similar signatures",
+        "discussionMessages": [
+            "This is not enough for invalid code\n```kotlin\nfun foo(vararg x: Int, y: IntArray) {}\nfun foo(vararg x: Int, vararg y: Int) {}\n```\n\nProbably it should be a list/BitSet of indexes",
+            "Done: 670823af590c, d784291c34b2"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/providers/FirCallableSignature.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/providers/FirCallableSignature.kt\n@@ -29,8 +29,9 @@\n     private val receiverType: String?,\n     private val contextParameterTypes: List<String>,\n     private val valueParameterTypes: List<String>?,\n+\n     /**\n-     * The index of the `vararg` value parameter, if any. The type of a `vararg` parameter is its array type, so the index tells apart\n+     * The indices of the `vararg` value parameters. The type of a `vararg` parameter is its array type, so the indices tell apart\n      * overloads such as:\n      *\n      * ```kotlin\n@@ -40,8 +41,16 @@\n      * fun foo(vararg x: Int, y: IntArray)\n      * fun foo(x: IntArray, vararg y: Int)\n      * ```\n+     *\n+     * In invalid code, they also tell apart overloads with several `vararg` parameters:\n+     *\n+     * ```kotlin\n+     * fun foo(vararg x: Int, y: IntArray)\n+     * fun foo(vararg x: Int, vararg y: Int)\n+     * ```\n      */\n-    private val varargParameterIndex: Int?,\n+    private val varargParameterIndices: List<Int>?,\n+\n     /**\n      * The names and bounds of the type parameters. Types render type parameters by name only, so the bounds tell apart overloads\n      * such as:\n@@ -70,7 +79,7 @@\n         if (contextParameterTypes.size != declaration.contextParameters.size) return false\n         if (typeParameters.size != declaration.typeParameters.size) return false\n         if (valueParameterTypes?.size != function?.valueParameters?.size) return false\n-        if (varargParameterIndex != function?.varargParameterIndex) return false\n+        if (varargParameterIndices != function?.varargParameterIndices) return false\n \n         declaration.lazyResolveToPhase(FirResolvePhase.TYPES)\n         if (receiverType != declaration.receiverParameter?.typeRef?.renderType()) return false\n@@ -134,8 +143,10 @@\n     }\n }\n \n-private val FirFunction.varargParameterIndex: Int?\n-    get() = valueParameters.indexOfFirst { it.isVararg }.takeIf { it >= 0 }\n+private val FirFunction.varargParameterIndices: List<Int>?\n+    get() = valueParameters.mapIndexedNotNull { index, parameter ->\n+        index.takeIf { parameter.isVararg }\n+    }.ifEmpty { null }\n \n private fun FirTypeParameterRef.renderTypeParameter(): String =\n     symbol.resolvedBounds.joinToString(prefix = \"${symbol.name} : \") { it.renderType() }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9824#discussion_r4588910059"
+    },
+    "label": "POSITIVE",
+    "description": "Recording only the first vararg position makes callable signatures indistinguishable when erroneous declarations share that position but differ at later vararg parameters.",
+    "provenance": {
+        "workItemId": "pr-9824-857816e13b248e55",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

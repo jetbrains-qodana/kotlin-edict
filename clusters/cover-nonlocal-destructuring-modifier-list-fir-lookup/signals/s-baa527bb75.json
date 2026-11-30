@@ -1,0 +1,31 @@
+{
+    "id": "s-baa527bb75",
+    "idempotencyKey": "pr-9793-f6a1ec7d21a2a334|0|NEGATIVE|analysis/low-level-api-fir/testData/getOrBuildFir/destructuring/modifierListInMemberDestructuringDeclaration.kt|6e2615406d967a16cc79cd46b700e75d6395e20d|7:7",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/testData/getOrBuildFir/destructuring/modifierListInMemberDestructuringDeclaration.kt",
+        "revision": "6e2615406d967a16cc79cd46b700e75d6395e20d",
+        "expectedRanges": [
+            {
+                "start": 7,
+                "end": 7
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9793,
+        "title": "KT-91535, KT-91536, KT-91544: [LL] Fix folded integer literals and remove obsolete `getFir` cases",
+        "discussionMessages": [
+            "The removed `KtDestructuringDeclaration` case also covered non-local destructuring (top-level and member declarations, `addNonLocalDestructuringDeclaration`), where the modifier list mapped to the private `<destruct>` property as well. Could you add a top-level and a member variant next to the local and script ones, so that the `null` answer is pinned there too?",
+            "Done: aed8a089bbe6, 01486842e4be"
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/analysis/low-level-api-fir/testData/getOrBuildFir/destructuring/modifierListInMemberDestructuringDeclaration.kt\n@@ -0,0 +1,8 @@\n+// LOOK_UP_FOR_ELEMENT_OF_TYPE: org.jetbrains.kotlin.psi.KtDeclarationModifierList\n+\n+data class X(val a: Int, val b: Int)\n+annotation class Anno\n+\n+class Y {\n+    <expr>@Anno</expr> val (a, b) = X(1, 2)\n+}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9793#discussion_r4586445013"
+    },
+    "label": "NEGATIVE",
+    "description": "A FIR lookup test covers the modifier list of an annotated member destructuring declaration, where no FIR element should be returned.",
+    "provenance": {
+        "workItemId": "pr-9793-f6a1ec7d21a2a334",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

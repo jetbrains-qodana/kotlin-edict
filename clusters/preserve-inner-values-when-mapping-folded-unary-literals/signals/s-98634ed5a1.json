@@ -1,0 +1,32 @@
+{
+    "id": "s-98634ed5a1",
+    "idempotencyKey": "pr-9793-8bfb2f596aba8577|0|POSITIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FirElementsRecorder.kt|01486842e4bebdec946533221a3778fb89016155|130:131",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FirElementsRecorder.kt",
+        "revision": "01486842e4bebdec946533221a3778fb89016155",
+        "expectedRanges": [
+            {
+                "start": 130,
+                "end": 131
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9793,
+        "title": "KT-91535, KT-91536, KT-91544: [LL] Fix folded integer literals and remove obsolete `getFir` cases",
+        "discussionMessages": [
+            "LGTM in general, only one remaining issue",
+            "This gives the folded literal's type to every prefix of the chain, not only the outermost one. So an inner prefix whose own value doesn't fit that type still overflows, the way the literal did before:\n- `val x = -(+2147483648)`: `+2147483648` evaluates to `IntValue(-2147483648)` and has the type `Int`. The outer call resolves to `Int.unaryMinus` on an `Int` receiver (`unaryOnLiterals.call.txt`), while `-2147483648` resolves to `Long.unaryMinus`.\n- `val b: Byte = -(+128)`: `+128` evaluates to `ByteValue(-128)` with the type `Byte`.\n\nCould only the outermost prefix keep the folded type, and each inner one get the type of its own value by the same `Int`/`Long` rule as `withoutSigns`? For example, the recorder could map each inner prefix to a literal with its own value, and the fake call would take its type from that. Evaluate and expression type cases for the two examples would pin it.",
+            "Done: c417ccdb3773, e74044086dbf, e734a0dadd87"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FirElementsRecorder.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FirElementsRecorder.kt\n@@ -106,9 +106,9 @@\n      * Caches [foldedLiteral], into which raw FIR folds an integer literal together with the unary minuses and pluses around it,\n      * such as `-(+1)` with [prefixExpression] as its source.\n      *\n-     * Every prefix expression of the chain is mapped to [foldedLiteral], and [KtToFirMapping] represents each of them as a fake\n-     * operator call of the folded literal's type (KT-70774).\n-     * The integer literal is mapped to a copy with its own value, see [withoutSigns].\n+     * [prefixExpression] is mapped to [foldedLiteral], and each expression inside it, an inner prefix expression or the integer\n+     * literal, to a copy with its own value, see [withoutSigns]. [KtToFirMapping] represents each prefix expression as a fake\n+     * operator call of the type of its literal (KT-70774).\n      */\n     private fun cacheFoldedLiteral(\n         prefixExpression: KtPrefixExpression,\n@@ -122,18 +122,21 @@\n             current = current.baseExpression.unwrapParenthesesLabelsAndAnnotations()\n         }\n \n         val constantExpression = current as? KtConstantExpression ?: return\n-        val isNegated = prefixExpressions.count { it.operationToken == KtTokens.MINUS } % 2 == 1\n-        val literalWithoutSigns = foldedLiteral.withoutSigns(isNegated, constantExpression.toKtPsiSourceElement()) ?: return\n-        cache(constantExpression, literalWithoutSigns, data)\n+        cache(prefixExpression, foldedLiteral, data)\n \n-        for (expression in prefixExpressions) {\n-            cache(expression, foldedLiteral, data)\n+        // Each inner expression gets the folded value with the signs above it undone\n+        var isNegated = false\n+        val innerExpressions = prefixExpressions.drop(1) + constantExpression\n+        for ([outerExpression, innerExpression] in prefixExpressions.zip(innerExpressions)) {\n+            if (outerExpression.operationToken == KtTokens.MINUS) isNegated = !isNegated\n+            val literal = foldedLiteral.withoutSigns(isNegated, innerExpression.toKtPsiSourceElement()) ?: return\n+            cache(innerExpression, literal, data)\n         }\n     }\n \n     /**\n-     * Returns a copy of this folded literal for the integer literal inside it, with the value negated if [isNegated].\n+     * Returns a copy of this folded literal for an expression inside it, with the value negated if [isNegated].\n      *\n      * A value that doesn't fit the folded kind, such as `2147483648` in `-2147483648` or `128` in `val b: Byte = -128`,\n      * gets the `Int` or the `Long` kind.\n@@ -141,19 +144,19 @@\n     private fun FirLiteralExpression.withoutSigns(isNegated: Boolean, source: KtSourceElement): FirLiteralExpression? {\n         if (!isNegated) return buildResolvedLiteral(source, kind, value, resolvedType)\n \n         val negatedValue = (value as? Long)?.let { -it } ?: return null\n         val kindWithoutSigns = when (kind) {\n             ConstantValueKind.IntegerLiteral, ConstantValueKind.Long -> kind\n             ConstantValueKind.Byte -> if (negatedValue in Byte.MIN_VALUE..Byte.MAX_VALUE) kind else ConstantValueKind.Int\n             ConstantValueKind.Short -> if (negatedValue in Short.MIN_VALUE..Short.MAX_VALUE) kind else ConstantValueKind.Int\n             ConstantValueKind.Int -> if (negatedValue in Int.MIN_VALUE..Int.MAX_VALUE) kind else ConstantValueKind.Long\n             else -> return null\n         }\n \n         val typeWithoutSigns = when (kindWithoutSigns) {\n             kind -> resolvedType\n             ConstantValueKind.Int -> StandardTypes.Int\n             else -> StandardTypes.Long\n         }\n \n         return buildResolvedLiteral(source, kindWithoutSigns, negatedValue, typeWithoutSigns)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9793#discussion_r4604471474"
+    },
+    "label": "POSITIVE",
+    "description": "Mapping every unary prefix to the outer folded literal gives inner prefixes the outer value and type, overflowing when an inner value does not fit.",
+    "provenance": {
+        "workItemId": "pr-9793-8bfb2f596aba8577",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

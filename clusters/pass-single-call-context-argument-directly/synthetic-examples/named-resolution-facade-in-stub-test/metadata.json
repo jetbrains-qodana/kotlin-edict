@@ -1,0 +1,6 @@
+{
+    "id": "named-resolution-facade-in-stub-test",
+    "fileName": "NamedResolutionFacadeInStubTest.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

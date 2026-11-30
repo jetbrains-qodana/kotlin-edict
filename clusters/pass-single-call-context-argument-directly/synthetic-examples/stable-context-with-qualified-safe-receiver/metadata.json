@@ -1,0 +1,12 @@
+{
+    "id": "stable-context-with-qualified-safe-receiver",
+    "fileName": "QualifiedSafeContextReceiver.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 11
+        }
+    ],
+    "contextPath": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirExpressionTypeProvider.kt"
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-204a99cb55",
+    "idempotencyKey": "pr-9824-572ff43493692dfb|0|POSITIVE|analysis/analysis-api-fir/testFixtures/org/jetbrains/kotlin/analysis/api/fir/test/cases/symbols/AbstractSymbolTest.kt|3a8bc21445b134e959701a2e1d232f014f31ea26|451:451",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/testFixtures/org/jetbrains/kotlin/analysis/api/fir/test/cases/symbols/AbstractSymbolTest.kt",
+        "revision": "3a8bc21445b134e959701a2e1d232f014f31ea26",
+        "expectedRanges": [
+            {
+                "start": 451,
+                "end": 451
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9824,
+        "title": "KT-91552, KT-91580, KT-91592: [Analysis API] Fix symbol pointers of callables with similar signatures",
+        "discussionMessages": [
+            "/final",
+            "Minor: for a symbol restored as another one, this message points to `.nonRestorable.txt`, which doesn't list it; the difference is in `.restored.txt`. Maybe \"Some symbols are non-restorable or restored as other symbols\"?",
+            "Done: 48abd7bf944a"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/testFixtures/org/jetbrains/kotlin/analysis/api/fir/test/cases/symbols/AbstractSymbolTest.kt\n+++ b/analysis/analysis-api-fir/testFixtures/org/jetbrains/kotlin/analysis/api/fir/test/cases/symbols/AbstractSymbolTest.kt\n@@ -448,7 +448,7 @@\n                 DO_NOT_REQUIRE_SYMBOL_RESTORATION\n             }\n \n-            fail(\"Some symbols are non-restorable. Add // $directive directive.\")\n+            fail(\"Some symbols are non-restorable or restored as other symbols. Add // $directive directive.\")\n         }\n \n         if (directiveToIgnore != null && !hasNonRestorable) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9824#discussion_r4604809488"
+    },
+    "label": "POSITIVE",
+    "description": "A shared symbol-restoration assertion describes only symbols that could not be restored, although it also fails when a symbol is restored as a different symbol.",
+    "provenance": {
+        "workItemId": "pr-9824-572ff43493692dfb",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

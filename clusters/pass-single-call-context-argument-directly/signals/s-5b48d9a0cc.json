@@ -1,0 +1,25 @@
+{
+    "id": "s-5b48d9a0cc",
+    "idempotencyKey": "github.com/JetBrains/kotlin|pass-single-call-context-argument-directly|commit-3ee550f3ce054ebc|1|POSITIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FileStructureElement.kt|d751f627ccacaebff8b4713546eb5463a9c8ff30|268:268",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FileStructureElement.kt",
+        "revision": "d751f627ccacaebff8b4713546eb5463a9c8ff30",
+        "expectedRanges": [
+            {
+                "start": 268,
+                "end": 268
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "3ee550f3ce054ebcb316dc5d3e6d336c63614ed9",
+        "url": "https://github.com/JetBrains/kotlin/commit/3ee550f3ce054ebcb316dc5d3e6d336c63614ed9"
+    },
+    "label": "POSITIVE",
+    "description": "The prefix-expression branch opens a context block just to supply the FIR session to the unary-literal lookup.",
+    "provenance": {
+        "workItemId": "commit-3ee550f3ce054ebc"
+    },
+    "syntheticExampleId": "unary-literal-post-walk-context"
+}

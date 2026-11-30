@@ -1,0 +1,31 @@
+{
+    "id": "s-83c8732764",
+    "idempotencyKey": "pr-9793-684a341defe02526|1|NEGATIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FileStructureElement.kt|6e2615406d967a16cc79cd46b700e75d6395e20d|84:85",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FileStructureElement.kt",
+        "revision": "6e2615406d967a16cc79cd46b700e75d6395e20d",
+        "expectedRanges": [
+            {
+                "start": 84,
+                "end": 85
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9793,
+        "title": "KT-91535, KT-91536, KT-91544: [LL] Fix folded integer literals and remove obsolete `getFir` cases",
+        "discussionMessages": [
+            "The `Int` fallback for unresolved code has no test, and neither has the `IntegerLiteral` branch of `withoutSigns`. That branch also changes behavior: the old code converted the value with `toInt()`, so `unresolved(-3000000000)` gave the literal `1294967296`. Could you add an evaluate or getOrBuildFir case inside an unresolved call?",
+            "`unresolved(-3000000000)` doesn't reach the `IntegerLiteral` branch: a value outside `Int` gets `Long` right away (`-3000000000 unknownInfix 2` gives `Long(-3000000000)`), so only `-2147483648` changed. The existing `unaryIntLiteralInUnresolvedInfixCall` covers both the fallback and the `IntegerLiteral` branch: it fails without either of them. Added the minimum-value case and clarified the comment: 0398e06c4c30, 5884ba940e7e, 0261fe81a19f"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FileStructureElement.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/file/structure/FileStructureElement.kt\n@@ -81,7 +81,8 @@\n     companion object {\n         context(session: FirSession)\n         private fun findUnaryOperator(receiver: FirExpression, name: Name): FirNamedFunctionSymbol? {\n-            // A literal in unresolved code keeps the integer literal type, which has no class, so it gets the operator of `Int`\n+            // A literal keeps the integer literal type in some red code, such as the receiver of an unresolved call.\n+            // That type has no class, so the literal gets the operator of `Int`\n             val receiverClass = receiver.resolvedType.toRegularClassSymbol(session)\n                 ?: session.builtinTypes.intType.toRegularClassSymbol(session)\n \n@@ -91,16 +92,23 @@\n         }\n \n         /**\n-         * Int literals desugars their unary operators right away, so the mapper has to restore them manually.\n+         * Returns a fake `unaryMinus()` or `unaryPlus()` call for [expression], a prefix expression of an integer literal folded with\n+         * unary signs, or `null` for any other prefix expression.\n          *\n-         * Details: [FirElementsRecorder.visitLiteralExpression], KT-70774.\n+         * Raw FIR folds an integer literal and the unary signs around it into one literal, so the prefix expressions have no FIR of\n+         * their own (KT-70774). The call takes the type of the literal that [FirElementsRecorder] maps [expression] to. For example,\n+         * `val b: Byte = -(+128)` has the folded literal `-128` of type `Byte`, and:\n+         *\n+         * - `-(+128)` becomes `(+128).unaryMinus()` of type `Byte`, the type that the compiler reports for the folded literal, though\n+         *   both its receiver and `Int.unaryMinus` have the type `Int`;\n+         * - `+128` becomes `128.unaryPlus()` of type `Int`, the type of its own value, as `128` doesn't fit into `Byte`.\n          */\n         context(session: FirSession)\n         private fun fakeCallForIntLiteralWithUnaryExpression(\n             expression: KtPrefixExpression,\n             mapping: Map<KtElement, FirElement>,\n         ): FirElement? {\n-            val foldedLiteral = mapping[expression] as? FirLiteralExpression ?: return null\n+            val literal = mapping[expression] as? FirLiteralExpression ?: return null\n             val operatorExpression = expression.operationReference\n             val operatorName = when (operatorExpression.getReferencedNameElementType()) {\n                 KtTokens.PLUS -> OperatorNameConventions.UNARY_PLUS\n@@ -123,7 +131,7 @@\n                 dispatchReceiver = firReceiver\n                 explicitReceiver = firReceiver\n \n-                coneTypeOrNull = foldedLiteral.resolvedType\n+                coneTypeOrNull = literal.resolvedType\n             }\n         }\n \n@@ -238,7 +246,7 @@\n         }\n \n         fun getFir(element: KtElement, session: FirSession, mapping: Map<KtElement, FirElement>): FirElement? {\n-            // The prefix expressions of a folded integer literal are mapped to the literal itself, so the fake call goes first\n+            // The prefix expressions of a folded integer literal are mapped to literals, so the fake call goes first\n             if (element is KtPrefixExpression) {\n                 fakeCallForIntLiteralWithUnaryExpression(\n                     expression = element,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9793#discussion_r4586360015"
+    },
+    "label": "NEGATIVE",
+    "description": "The unary operator lookup comment limits the Int fallback explanation to unresolved cases that actually retain the integer-literal type.",
+    "provenance": {
+        "workItemId": "pr-9793-684a341defe02526",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

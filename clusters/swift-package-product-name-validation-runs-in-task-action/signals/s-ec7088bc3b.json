@@ -1,0 +1,31 @@
+{
+    "id": "s-ec7088bc3b",
+    "idempotencyKey": "pr-9924-27d99eb450be70af|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/apple/swiftexport/SwiftPackageExport.kt|961fff8234505b491721b0b416114dc44243d95e|79:80",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/apple/swiftexport/SwiftPackageExport.kt",
+        "revision": "961fff8234505b491721b0b416114dc44243d95e",
+        "expectedRanges": [
+            {
+                "start": 79,
+                "end": 80
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9924,
+        "title": "KT-91285 Swift Export to SPM: add an option to configure product name",
+        "discussionMessages": [
+            "Let's maybe perform this validation in `SwiftPackageExport` so it happens at configuration time?",
+            "Yes, moved to configuration phase"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/apple/swiftexport/SwiftPackageExport.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/apple/swiftexport/SwiftPackageExport.kt\n@@ -75,6 +75,10 @@\n     if (!HostManager.hostIsMac && kotlinPropertiesProvider.ignoreDisabledNativeTargets != true) {\n         reportDiagnostic(KotlinToolingDiagnostics.SwiftPackageExportUnsupportedHost(HostManager.platformName()))\n     }\n+    // Swift Package Manager only refuses an empty product name. A blank one is no better.\n+    if (integration.productName.get().isBlank()) {\n+        reportDiagnostic(KotlinToolingDiagnostics.SwiftPackageBlankProductName(path))\n+    }\n     // The setup action doesn't get here without Apple targets.\n     val appleTargets = multiplatformExtension.supportedAppleTargets().toList()\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9924#discussion_r4600793615"
+    },
+    "label": "NEGATIVE",
+    "description": "Swift package export pipeline registration validates the configured product name and reports invalid input during Gradle configuration, before task execution.",
+    "provenance": {
+        "workItemId": "pr-9924-27d99eb450be70af",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "id": "aliased-annotation-comment-follow-up-scope",
+    "fileName": "FollowUpScopeAliasedAnnotationComment.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

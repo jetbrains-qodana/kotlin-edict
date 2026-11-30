@@ -1,0 +1,11 @@
+{
+    "id": "built-test-data-context-for-single-assertion",
+    "fileName": "ManagedTestDataAssertion.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 12,
+            "end": 12
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-d81cb65715",
+    "idempotencyKey": "pr-9764-b78d30cce31b3172|0|POSITIVE|compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/utils/ConstantExpressionUtils.kt|c276fecebc833a9bd8b822a7e1138230eee71d78|161:161",
+    "fileRevision": {
+        "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/utils/ConstantExpressionUtils.kt",
+        "revision": "c276fecebc833a9bd8b822a7e1138230eee71d78",
+        "expectedRanges": [
+            {
+                "start": 161,
+                "end": 161
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9764,
+        "title": "KT-73212, KT-91513: [Analysis API] Infer simple implicit return types of symbols by PSI",
+        "discussionMessages": [
+            "/final",
+            "Probably it should be `@KtImplementationDetail`",
+            "Done: 7160ee9cd929, ef143531e548"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/utils/ConstantExpressionUtils.kt\n+++ b/compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/utils/ConstantExpressionUtils.kt\n@@ -156,13 +156,6 @@\n }\n \n /**\n- * Checks whether the [text] representation of an integer literal has leading zeros, such as `01`, which the compiler rejects.\n- */\n-fun hasLeadingZeros(text: String): Boolean {\n-    return text.length > 1 && text[0] == '0' && (text[1].isDigit() || text[1] == '_')\n-}\n-\n-/**\n  * Converts the given [ConstantValueKind] to the corresponding [com.intellij.psi.tree.IElementType].\n  */\n @KtImplementationDetail\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9764#discussion_r4599716909"
+    },
+    "label": "POSITIVE",
+    "description": "The leading-zero check is exposed as a public PSI utility without an implementation-detail marker.",
+    "provenance": {
+        "workItemId": "pr-9764-b78d30cce31b3172",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "id": "wrapped-supertype-component-cast",
+    "fileName": "SupertypeComponentCast.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

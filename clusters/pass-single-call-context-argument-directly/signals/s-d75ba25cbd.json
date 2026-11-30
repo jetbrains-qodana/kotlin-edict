@@ -1,0 +1,25 @@
+{
+    "id": "s-d75ba25cbd",
+    "idempotencyKey": "github.com/JetBrains/kotlin|pass-single-call-context-argument-directly|commit-3ee550f3ce054ebc|4|POSITIVE|analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/ManagedTestAssertions.kt|d751f627ccacaebff8b4713546eb5463a9c8ff30|114:114",
+    "fileRevision": {
+        "path": "analysis/test-data-manager/testFixtures/org/jetbrains/kotlin/analysis/test/data/manager/ManagedTestAssertions.kt",
+        "revision": "d751f627ccacaebff8b4713546eb5463a9c8ff30",
+        "expectedRanges": [
+            {
+                "start": 114,
+                "end": 114
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "3ee550f3ce054ebcb316dc5d3e6d336c63614ed9",
+        "url": "https://github.com/JetBrains/kotlin/commit/3ee550f3ce054ebcb316dc5d3e6d336c63614ed9"
+    },
+    "label": "POSITIVE",
+    "description": "The test-data assertion opens a context block solely to supply the built TestDataContext to one assertion call.",
+    "provenance": {
+        "workItemId": "commit-3ee550f3ce054ebc"
+    },
+    "syntheticExampleId": "built-test-data-context-for-single-assertion"
+}

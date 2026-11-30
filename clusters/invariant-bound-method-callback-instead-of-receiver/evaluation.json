@@ -1,0 +1,98 @@
+{
+    "inspectionHash": "1e58beb724939574f1e1ffef88db5ec427dfa6096934bba279adc479bd9c918c",
+    "exampleSetDigest": "b6030c82f282364c938a941170620b5e7ac4cde18a7ad67e7bae75f0f4b2a5de",
+    "examples": {
+        "alternative-methods-on-same-catalog": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "bound-method-on-shared-type-parameter": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "file-local-report-function-bound-logger": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 4,
+            "weight": 4
+        },
+        "file-local-visitor-bound-name-lookup": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "jklib-grouped-sources-receiver": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "jklib-session-grouped-source-callbacks": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "module-finder-bound-or-null-lookup": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "module-finder-nullable-file-manager": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "nullable-callback-with-explicit-null": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "primary-callback-with-secondary-delegation": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "private-member-visible-in-callback-helper": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "resolver-bound-class-file-lookup": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "resolver-direct-classpath-finder": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "229144f708264e644cfe9f615761554af22dc15b",
+        "totalFindings": 5,
+        "reviewedFindings": 5,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/DgOXXY"
+    },
+    "inspectionName": "Invariant bound method passed as callback",
+    "inspectionDescription": "<p>Reports callback parameters of file-local Kotlin functions and constructors when the resolved direct\ncalls and constructor delegations all bind the same member method on receivers of the same type. The\ncheck also allows an explicit null callback or a lambda that only returns null, as long as some call\nbinds the method.</p>\n<p>Consider passing the receiver instead of selecting the method at each call site. When the callback\nis absent, a nullable receiver can express that case.</p>",
+    "tp": 9,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.8571428571428571
+}

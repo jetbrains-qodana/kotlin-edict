@@ -1,0 +1,32 @@
+{
+    "id": "s-a6f9ed99cb",
+    "idempotencyKey": "pr-9933-6dae8de20f029692|0|NEGATIVE|compiler/psi/psi-impl/testData/psi/annotation/values/unsignedDefaultsFromOldMetadata.kt|f966a7a2f19a25490d34f285173990dfa76eb7f3|4:7",
+    "fileRevision": {
+        "path": "compiler/psi/psi-impl/testData/psi/annotation/values/unsignedDefaultsFromOldMetadata.kt",
+        "revision": "f966a7a2f19a25490d34f285173990dfa76eb7f3",
+        "expectedRanges": [
+            {
+                "start": 4,
+                "end": 7
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9933,
+        "title": "KT-91555: [decompiler] Restore unsigned consts from fields",
+        "discussionMessages": [
+            "/final",
+            "Claude review: The commit message says annotation defaults from a pre-2.2 library get the same conversion. That's true, but nothing tests it. The current compiler can reproduce it by lowering the metadata version:\n\n```kotlin\n// COMPILER_ARGUMENTS: -Xmetadata-version=2.1.0\nannotation class Defaults(\n    val ub: UByte = UByte.MAX_VALUE,\n    val us: UShort = UShort.MAX_VALUE,\n    val ui: UInt = UInt.MAX_VALUE,\n    val ul: ULong = ULong.MAX_VALUE,\n)\n```\n\nOn the test commit the decompiled text has `= -1` and `= -1L`. With this commit it has `255u`, `65535u`, `4294967295u` and `18446744073709551615uL`. Could you add it to the test commit, for example as `psi/annotation/values/unsignedDefaultsFromOldMetadata.kt`?",
+            "https://github.com/JetBrains/kotlin/pull/9933/commits/a7f4d97592dce4293e232909bf11ea4c8dae1762"
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/compiler/psi/psi-impl/testData/psi/annotation/values/unsignedDefaultsFromOldMetadata.kt\n@@ -0,0 +1,8 @@\n+// COMPILER_ARGUMENTS: -Xmetadata-version=2.1.0\n+// Before 2.2, the default values of annotation parameters are kept only in the bytecode, where unsigned values are signed\n+annotation class Defaults(\n+    val ub: UByte = UByte.MAX_VALUE,\n+    val us: UShort = UShort.MAX_VALUE,\n+    val ui: UInt = UInt.MAX_VALUE,\n+    val ul: ULong = ULong.MAX_VALUE,\n+)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9933#discussion_r4611827086"
+    },
+    "label": "NEGATIVE",
+    "description": "The decompiler regression fixture uses pre-2.2 metadata and maximum unsigned annotation defaults to exercise recovery from signed bytecode storage across all four widths.",
+    "provenance": {
+        "workItemId": "pr-9933-6dae8de20f029692",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    }
+}

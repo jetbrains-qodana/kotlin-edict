@@ -1,0 +1,11 @@
+{
+    "id": "annotation-cleanup-positional-03eb50a8d2",
+    "fileName": "CallAndReferenceGenerator.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 16,
+            "end": 16
+        }
+    ]
+}
