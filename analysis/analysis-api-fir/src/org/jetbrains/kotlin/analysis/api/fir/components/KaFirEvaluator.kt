@@ -9,6 +9,7 @@ import org.jetbrains.kotlin.analysis.api.annotations.KaAnnotationValue
 import org.jetbrains.kotlin.analysis.api.base.KaConstantValue
 import org.jetbrains.kotlin.analysis.api.fir.KaErrorConstantValueImpl
 import org.jetbrains.kotlin.analysis.api.fir.KaFirSession
+import org.jetbrains.kotlin.analysis.api.fir.entryPointImplementation
 import org.jetbrains.kotlin.analysis.api.fir.evaluate.FirAnnotationValueConverter
 import org.jetbrains.kotlin.analysis.api.fir.evaluate.FirCompileTimeConstantEvaluator
 import org.jetbrains.kotlin.analysis.api.internals.KaInternalsEvaluator
@@ -22,13 +23,13 @@ import org.jetbrains.kotlin.psi.KtExpression
 internal class KaFirEvaluator(
     override val analysisSessionProvider: () -> KaFirSession
 ) : KaFirSessionComponent(), KaInternalsEvaluator {
-    override fun evaluate(expression: KtExpression): KaConstantValue? = expression.withPsiValidityAssertion {
+    override fun evaluate(expression: KtExpression): KaConstantValue? = entryPointImplementation(expression) {
         return evaluateFir(expression.getOrBuildFir(resolutionFacade), expression)
     }
 
-    override fun evaluateAsAnnotationValue(expression: KtExpression): KaAnnotationValue? = expression.withPsiValidityAssertion {
+    override fun evaluateAsAnnotationValue(expression: KtExpression): KaAnnotationValue? = entryPointImplementation(expression) {
         return (expression.getOrBuildFir(resolutionFacade) as? FirExpression)?.let {
-            FirAnnotationValueConverter.toConstantValue(it, analysisSession.firSymbolBuilder)
+            FirAnnotationValueConverter.toConstantValue(it)
         }
     }
 
@@ -44,14 +45,8 @@ internal class KaFirEvaluator(
                     KaErrorConstantValueImpl(e.localizedMessage, sourcePsi)
                 }
             }
-            // For invalid code like the following,
-            // ```
-            // when {
-            //   true, false -> {}
-            // }
-            // ```
-            // `false` does not have a corresponding elements on the FIR side and hence the containing `FirWhenBranch` is returned. In this
-            // case, we simply report null since FIR does not know about it.
+            // For invalid code without FIR, such as the default value of a function type parameter, `getOrBuildFir` might return
+            // the FIR of an enclosing element, here `FirFunctionTypeParameter`.
             else -> null
         }
     }

@@ -6,7 +6,6 @@
 package org.jetbrains.kotlin.analysis.api.fir.utils
 
 import org.jetbrains.kotlin.analysis.api.fir.KaFirSession
-import org.jetbrains.kotlin.analysis.api.fir.KaSymbolByFirBuilder
 import org.jetbrains.kotlin.analysis.api.fir.symbols.KaFirTypeParameterSymbolBase
 import org.jetbrains.kotlin.analysis.api.symbols.pointers.restoreSymbol
 import org.jetbrains.kotlin.fir.diagnostics.ConeCannotInferTypeParameterType
@@ -17,34 +16,40 @@ import org.jetbrains.kotlin.fir.resolve.diagnostics.*
 
 internal interface ConeDiagnosticPointer {
     companion object {
-        fun create(coneDiagnostic: ConeDiagnostic, builder: KaSymbolByFirBuilder): ConeDiagnosticPointer {
+        context(analysisSession: KaFirSession)
+        fun create(coneDiagnostic: ConeDiagnostic, guard: ConeTypeRecursionGuard): ConeDiagnosticPointer {
             return when (coneDiagnostic) {
-                is ConeTypeVariableTypeIsNotInferred -> ConeTypeVariableTypeIsNotInferredDiagnosticPointer(coneDiagnostic, builder)
-                is ConeCannotInferTypeParameterType -> ConeCannotInferTypeParameterTypeDiagnosticPointer(coneDiagnostic, builder)
+                is ConeTypeVariableTypeIsNotInferred ->
+                    ConeTypeVariableTypeIsNotInferredDiagnosticPointer(coneDiagnostic, analysisSession, guard)
+                is ConeCannotInferTypeParameterType -> ConeCannotInferTypeParameterTypeDiagnosticPointer(coneDiagnostic, analysisSession)
                 is ConeUnresolvedReferenceError -> ConeUnresolvedReferenceErrorDiagnosticPointer(coneDiagnostic)
                 is ConeUnresolvedSymbolError -> ConeUnresolvedSymbolErrorDiagnosticPointer(coneDiagnostic)
                 is ConeUnresolvedNameError -> ConeUnresolvedNameErrorDiagnosticPointer(coneDiagnostic)
-                is ConeUnresolvedTypeQualifierError -> ConeUnresolvedTypeQualifierErrorDiagnosticPointer(coneDiagnostic, builder)
-                is ConeNoTypeArgumentsOnRhsError -> ConeNoTypeArgumentsOnRhsErrorDiagnosticPointer(coneDiagnostic, builder)
-                is ConeWrongNumberOfTypeArgumentsError -> ConeWrongNumberOfTypeArgumentsErrorDiagnosticPointer(coneDiagnostic, builder)
+                is ConeUnresolvedTypeQualifierError ->
+                    ConeUnresolvedTypeQualifierErrorDiagnosticPointer(coneDiagnostic, analysisSession, guard)
+                is ConeNoTypeArgumentsOnRhsError -> ConeNoTypeArgumentsOnRhsErrorDiagnosticPointer(coneDiagnostic, analysisSession)
+                is ConeWrongNumberOfTypeArgumentsError ->
+                    ConeWrongNumberOfTypeArgumentsErrorDiagnosticPointer(coneDiagnostic, analysisSession)
                 else -> ConeGenericDiagnosticPointer(coneDiagnostic)
             }
         }
     }
 
     context(analysisSession: KaFirSession)
-    fun restore(): ConeDiagnostic?
+    fun restore(guard: ConeTypeRecursionGuard): ConeDiagnostic?
 }
 
 private class ConeCannotInferTypeParameterTypeDiagnosticPointer(
     coneDiagnostic: ConeCannotInferTypeParameterType,
-    builder: KaSymbolByFirBuilder
+    analysisSession: KaFirSession
 ) : ConeDiagnosticPointer {
-    private val typeParameterPointer = builder.classifierBuilder.buildTypeParameterSymbol(coneDiagnostic.typeParameter).createPointer()
+    private val typeParameterPointer = analysisSession.firSymbolBuilder.classifierBuilder
+        .buildTypeParameterSymbol(coneDiagnostic.typeParameter)
+        .createPointer()
     private val reason = coneDiagnostic.reason
 
     context(analysisSession: KaFirSession)
-    override fun restore(): ConeDiagnostic? {
+    override fun restore(guard: ConeTypeRecursionGuard): ConeDiagnostic? {
         val typeParameterSymbol = typeParameterPointer.restoreSymbol() as? KaFirTypeParameterSymbolBase<*> ?: return null
         return ConeCannotInferTypeParameterType(typeParameterSymbol.firSymbol, reason)
     }
@@ -52,14 +57,15 @@ private class ConeCannotInferTypeParameterTypeDiagnosticPointer(
 
 private class ConeTypeVariableTypeIsNotInferredDiagnosticPointer(
     coneDiagnostic: ConeTypeVariableTypeIsNotInferred,
-    builder: KaSymbolByFirBuilder
+    analysisSession: KaFirSession,
+    guard: ConeTypeRecursionGuard,
 ) : ConeDiagnosticPointer {
-    private val typePointer = coneDiagnostic.typeVariableType.createPointer(builder)
+    private val typePointer = coneDiagnostic.typeVariableType.createPointer(guard, analysisSession = analysisSession)
     private val reason = coneDiagnostic.reason
 
     context(analysisSession: KaFirSession)
-    override fun restore(): ConeDiagnostic? {
-        val typeVariableType = typePointer.restore() ?: return null
+    override fun restore(guard: ConeTypeRecursionGuard): ConeDiagnostic? {
+        val typeVariableType = guard.restorePointer(typePointer) ?: return null
         return ConeTypeVariableTypeIsNotInferred(typeVariableType, reason)
     }
 }
@@ -68,7 +74,7 @@ private class ConeUnresolvedReferenceErrorDiagnosticPointer(coneDiagnostic: Cone
     private val name = coneDiagnostic.name
 
     context(analysisSession: KaFirSession)
-    override fun restore(): ConeDiagnostic? {
+    override fun restore(guard: ConeTypeRecursionGuard): ConeDiagnostic? {
         return ConeUnresolvedReferenceError(name)
     }
 }
@@ -77,22 +83,23 @@ private class ConeUnresolvedSymbolErrorDiagnosticPointer(coneDiagnostic: ConeUnr
     private val classId = coneDiagnostic.classId
 
     context(analysisSession: KaFirSession)
-    override fun restore(): ConeDiagnostic? {
+    override fun restore(guard: ConeTypeRecursionGuard): ConeDiagnostic? {
         return ConeUnresolvedSymbolError(classId)
     }
 }
 
 private class ConeUnresolvedTypeQualifierErrorDiagnosticPointer(
     coneDiagnostic: ConeUnresolvedTypeQualifierError,
-    builder: KaSymbolByFirBuilder
+    analysisSession: KaFirSession,
+    guard: ConeTypeRecursionGuard,
 ) : ConeDiagnosticPointer {
-    private val qualifierPointers = coneDiagnostic.qualifiers.map { FirQualifierPartPointer(it, builder) }
+    private val qualifierPointers = coneDiagnostic.qualifiers.map { FirQualifierPartPointer(it, analysisSession, guard) }
 
     context(analysisSession: KaFirSession)
-    override fun restore(): ConeDiagnostic? {
+    override fun restore(guard: ConeTypeRecursionGuard): ConeDiagnostic? {
         val qualifiers = buildList {
             for (qualifierPointer in qualifierPointers) {
-                val qualifier = qualifierPointer.restore() ?: return null
+                val qualifier = qualifierPointer.restore(guard) ?: return null
                 add(qualifier)
             }
         }
@@ -106,20 +113,22 @@ private class ConeUnresolvedNameErrorDiagnosticPointer(coneDiagnostic: ConeUnres
     private val operatorToken = coneDiagnostic.operatorToken
 
     context(analysisSession: KaFirSession)
-    override fun restore(): ConeDiagnostic? {
+    override fun restore(guard: ConeTypeRecursionGuard): ConeDiagnostic? {
         return ConeUnresolvedNameError(name, operatorToken)
     }
 }
 
 private class ConeNoTypeArgumentsOnRhsErrorDiagnosticPointer(
     coneDiagnostic: ConeNoTypeArgumentsOnRhsError,
-    builder: KaSymbolByFirBuilder
+    analysisSession: KaFirSession
 ) : ConeDiagnosticPointer {
     private val desiredCount = coneDiagnostic.desiredCount
-    private val symbolPointer = builder.classifierBuilder.buildClassLikeSymbol(coneDiagnostic.symbol).createPointer()
+    private val symbolPointer = analysisSession.firSymbolBuilder.classifierBuilder
+        .buildClassLikeSymbol(coneDiagnostic.symbol)
+        .createPointer()
 
     context(analysisSession: KaFirSession)
-    override fun restore(): ConeDiagnostic? {
+    override fun restore(guard: ConeTypeRecursionGuard): ConeDiagnostic? {
         val symbol = symbolPointer.restoreSymbol() ?: return null
         return ConeNoTypeArgumentsOnRhsError(desiredCount, symbol.firSymbol)
     }
@@ -127,15 +136,17 @@ private class ConeNoTypeArgumentsOnRhsErrorDiagnosticPointer(
 
 private class ConeWrongNumberOfTypeArgumentsErrorDiagnosticPointer(
     coneDiagnostic: ConeWrongNumberOfTypeArgumentsError,
-    builder: KaSymbolByFirBuilder
+    analysisSession: KaFirSession
 ) : ConeDiagnosticPointer {
     private val desiredCount = coneDiagnostic.desiredCount
-    private val symbolPointer = builder.classifierBuilder.buildClassLikeSymbol(coneDiagnostic.symbol).createPointer()
+    private val symbolPointer = analysisSession.firSymbolBuilder.classifierBuilder
+        .buildClassLikeSymbol(coneDiagnostic.symbol)
+        .createPointer()
     private val sourcePointer = coneDiagnostic.source.createPointer()
     private val forDeprecation = coneDiagnostic.isDeprecationErrorForCallableReferenceLhs
 
     context(analysisSession: KaFirSession)
-    override fun restore(): ConeDiagnostic? {
+    override fun restore(guard: ConeTypeRecursionGuard): ConeDiagnostic? {
         val symbol = symbolPointer.restoreSymbol() ?: return null
         val source = sourcePointer.restore() ?: return null
         return ConeWrongNumberOfTypeArgumentsError(desiredCount, symbol.firSymbol, source, forDeprecation)
@@ -146,7 +157,7 @@ private class ConeGenericDiagnosticPointer(coneDiagnostic: ConeDiagnostic) : Con
     private val reason = coneDiagnostic.reason
 
     context(analysisSession: KaFirSession)
-    override fun restore(): ConeDiagnostic? {
+    override fun restore(guard: ConeTypeRecursionGuard): ConeDiagnostic? {
         return ConeSimpleDiagnostic(reason)
     }
 }

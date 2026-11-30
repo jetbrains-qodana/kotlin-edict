@@ -49,7 +49,7 @@ class IrFileDeserializer(
             for (symbolId in symbolIds) {
                 val symbolData = BinarySymbolData.decode(symbolId)
                 val signature = symbolDeserializer.deserializeIdSignature(symbolData.signatureId)
-                this[SignatureAndKind(signature, symbolData.kind)] = symbolData.signatureId
+                this[signature and symbolData.kind] = symbolData.signatureId
             }
         } else {
             // A fallback for old KLIBs: Iterate through signatures, load symbol kinds from Proto messages.
@@ -77,7 +77,7 @@ class IrFileDeserializer(
                     )
                 }
 
-                this[SignatureAndKind(signature, kind)] = signatureId
+                this[signature and kind] = signatureId
             }
         }
     }
@@ -93,6 +93,22 @@ class IrFileDeserializer(
                     putToMultiMap(TopLevelCallableIdAndKind(signature, kind), signature)
                 }
             }
+        }
+    }
+
+    internal val explicitlyExportedDeclarations: List<SignatureAndKind> = buildList {
+        fileProto.explicitlyExportedToCompilerList.forEach { symbolId ->
+            val symbolData = BinarySymbolData.decode(symbolId)
+            val signature = symbolDeserializer.deserializeIdSignature(symbolData.signatureId)
+
+            val explicitlyExported: SignatureAndKind = signature and symbolData.kind
+            val topLevel = explicitlyExported.topLevelOrNull()
+                ?: error(
+                    "Cannot compute the top-level signature and kind for the explicitly exported declaration " +
+                            "$explicitlyExported in file ${file.fileEntry.name} of module ${file.module.name}"
+                )
+
+            this += topLevel
         }
     }
 
@@ -150,7 +166,7 @@ class FileDeserializationState(
     val file: IrFile,
     val fileReader: IrLibraryFileFromBytes,
     fileProto: ProtoFile,
-    settings: IrDeserializationSettings,
+    private val settings: IrDeserializationSettings,
     moduleDeserializer: IrModuleDeserializer
 ) {
     private val symbolDeserializer = IrSymbolDeserializer(
@@ -198,7 +214,7 @@ class FileDeserializationState(
     /**
      * This is the queue of top-level declarations in the current file to be deserialized.
      *
-     * A declaration can be enqueued using one of the available ways: [addIdSignature], [enqueueAllDeclarations].
+     * A declaration can be enqueued using [addIdSignature].
      * The deserialization happens on invocation of [deserializeAllFileReachableTopLevel].
      *
      * Note 1: The signature is removed from the queue during deserialization of the corresponding declaration.
@@ -210,17 +226,6 @@ class FileDeserializationState(
      */
     private val reachableTopLevels = LinkedHashSet<IdSignature>()
 
-    init {
-        // Explicitly exported declarations (e.g. top-level initializers) must be deserialized before all other declarations.
-        // Thus we schedule their deserialization in deserializer's constructor.
-        fileProto.explicitlyExportedToCompilerList.forEach {
-            val symbolData = symbolDeserializer.parseSymbolData(it)
-            val sig = symbolDeserializer.deserializeIdSignature(symbolData.signatureId)
-            assert(!sig.isPackageSignature())
-            addIdSignature(sig.topLevelSignature())
-        }
-    }
-
     /**
      * Schedule deserialization of a top-level declaration with the given signature.
      */
@@ -228,11 +233,19 @@ class FileDeserializationState(
         reachableTopLevels.add(topLevelDeclarationSignature)
     }
 
-    /**
-     * Schedule deserialization of all top-level declarations in this file.
-     */
-    internal fun enqueueAllDeclarations() {
-        fileDeserializer.topLevelDeclarationIndex.keys.mapTo(reachableTopLevels) { it.signature }
+    internal inline fun enqueueDeclarationsToFinalizeInitialization(enqueueFile: (FileDeserializationState) -> Unit) {
+        // Important: Explicitly exported declarations (e.g. top-level initializers) must be deserialized before all other declarations.
+        fileDeserializer.explicitlyExportedDeclarations.mapTo(reachableTopLevels) { it.signature }
+        if (settings.eagerlyDeserializeExplicitlyExportedDeclarations) {
+            // Do it eagerly.
+            enqueueFile(this)
+        }
+
+        // Schedule deserialization of all top-level declarations in this file.
+        if (settings.deserializeAllTopLevelDeclarations) {
+            fileDeserializer.topLevelDeclarationIndex.keys.mapTo(reachableTopLevels) { it.signature }
+            enqueueFile(this)
+        }
     }
 
     /**

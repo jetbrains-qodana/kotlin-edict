@@ -318,6 +318,11 @@ tasks {
         dependsOn(":kotlin-gradle-plugin-integration-tests:kgpJsBrowserTestsGroupedByGradleVersion")
     }
 
+    // Temp. Should be moved to gradlePluginIntegrationNightlyTest later
+    testLifecycleTask("kgpAndroidTestsGroupedByGradleVersionNightlyTemp", QualityGate.Undefined) {
+        dependsOn(":kotlin-gradle-plugin-integration-tests:kgpAndroidTestsGroupedByGradleVersionNightly")
+    }
+
     // Nightly Gradle Plugin Integration Tests
     //   grouped by Gradle Version
     //   experimental: Tested against 'gradlePluginIntegrationNightlyTest' for simplicity latency and resource usage
@@ -519,6 +524,7 @@ tasks {
     }
 
     testLifecycleTask("compilerFrontendTest", QualityGate.Master) {
+        dependsOn(":compiler:frontend.common-psi:test")
         dependsOn(":compiler:fir:raw-fir:psi2fir:test")
         dependsOn(":compiler:fir:raw-fir:light-tree2fir:test")
         dependsOn(":compiler:fir:raw-fir:mp-parsing2fir:test")
@@ -667,6 +673,7 @@ tasks {
         dependsOn(":compiler:build-tools:kotlin-build-tools-api-tests:check")
         dependsOn(":compiler:build-tools:kotlin-build-tools-api-forward-tests:check")
         dependsOn(":compiler:build-tools:kotlin-build-tools-impl:check")
+        dependsOn(":kotlin-ic-event-report:check")
     }
 
     testLifecycleTask("buildToolsApiKotlinVersionCheck", QualityGate.None) {
@@ -753,7 +760,7 @@ tasks {
     fun registerSpecialPublishingTasks(
         nameSuffix: String,
         artifactProjectList: List<String>,
-        latch: Project.(() -> Unit) -> Unit = { block -> block() }
+        latch: Project.(() -> Unit) -> Unit = { block -> block() },
     ) {
         register("publish$nameSuffix") {
             latch {
