@@ -1,0 +1,6 @@
+{
+    "id": "compilation-npm-dependencies-receiver",
+    "fileName": "SetupCompilationNpmDependencies.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-194a870c91",
+    "idempotencyKey": "pr-9858-709668a5a29a4adc|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeCompilerMetrics.kt|64f4ed9dcf9cec88635b2f7eb59af7393b1fd1f4|84:84",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeCompilerMetrics.kt",
+        "revision": "64f4ed9dcf9cec88635b2f7eb59af7393b1fd1f4",
+        "expectedRanges": [
+            {
+                "start": 84,
+                "end": 84
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9858,
+        "title": "[Gradle] Report Kotlin/Native compiler GC metrics",
+        "discussionMessages": [
+            "Thanks for the PR! One concern: the Kotlin/Native compiler can run either inside the  daemon or in a separate process. It means that collected GS metrics are not always relyable and could be affected by parallel execution.",
+            "Would you mind renaming it to GarbageCollectionStatsJson to keep consistent naming and keep the same constructor as in `GarbageCollectionStats` (kind, millis, count)?",
+            "Updated as requested."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeCompilerMetrics.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeCompilerMetrics.kt\n@@ -45,7 +45,7 @@\n     val backendStats: TimeJson? = null,\n     val dynamicStats: List<DynamicStatsJson>? = null,\n     val klibElementStats: List<KlibElementStatsJson>? = null,\n-    val gcStats: List<GcStatsJson>? = null,\n+    val gcStats: List<GarbageCollectionStatsJson>? = null,\n ) {\n     val phases: List<Pair<PhaseType, TimeJson?>>\n         get() = listOf(\n@@ -81,7 +81,7 @@\n \n /** GC counters the compiler measured in its own JVM; populated for Native in both in-process and out-of-process execution. */\n @Serializable\n-internal data class GcStatsJson(val kind: String, val count: Long, val millis: Long)\n+internal data class GarbageCollectionStatsJson(val kind: String, val millis: Long, val count: Long)\n \n internal fun BuildMetricsReporter<BuildTimeMetric, BuildPerformanceMetric>.addCompilerMetrics(metrics: CompilerMetricsJson) {\n     metrics.phases.forEach { (phaseType, time) ->\n@@ -93,8 +93,8 @@\n     metrics.klibElementStats?.forEach { (path, size) ->\n         addMetric(KlibSizeMetric.createIfDoesNotExistAndReturn(path), size)\n     }\n-    metrics.gcStats?.forEach { gc ->\n-        addGcMetric(gc.kind, GcMetric(gc.millis, gc.count))\n+    metrics.gcStats?.forEach { stats ->\n+        addGcMetric(stats.kind, GcMetric(stats.millis, stats.count))\n     }\n }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9858#discussion_r4627962293"
+    },
+    "label": "POSITIVE",
+    "description": "The compiler metrics JSON model abbreviates the corresponding GarbageCollectionStats type's name to GcStatsJson.",
+    "provenance": {
+        "workItemId": "pr-9858-709668a5a29a4adc",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

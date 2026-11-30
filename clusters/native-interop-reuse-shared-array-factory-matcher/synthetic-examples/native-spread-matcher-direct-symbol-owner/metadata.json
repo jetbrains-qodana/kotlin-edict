@@ -1,0 +1,11 @@
+{
+    "id": "native-spread-matcher-direct-symbol-owner",
+    "fileName": "SpecialBackendChecksTraversal.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 16,
+            "end": 16
+        }
+    ]
+}

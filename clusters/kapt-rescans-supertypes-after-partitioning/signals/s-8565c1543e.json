@@ -1,0 +1,31 @@
+{
+    "id": "s-8565c1543e",
+    "idempotencyKey": "pr-10000-5e655d36f519d99b|1|NEGATIVE|plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/KaptStubConverter.kt|b46aaf0fca38ae3fb1b7fb9ae55885c9f7708f10|656:656",
+    "fileRevision": {
+        "path": "plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/KaptStubConverter.kt",
+        "revision": "b46aaf0fca38ae3fb1b7fb9ae55885c9f7708f10",
+        "expectedRanges": [
+            {
+                "start": 656,
+                "end": 656
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10000,
+        "title": "[KAPT] Handle nested error types in KAPT supertypes",
+        "discussionMessages": [
+            "This check can be simpler and have lower walks count - `hasErrors` walks the tree:\n\n```\n        val hasErrorTypes = (listOfNotNull(superClass) + superInterfaces).any { typeRef ->\n            typeRef.coneType.forEachExpandedType(session) {\n                if (it is ConeErrorType) return@any true\n            }\n            false\n        }\n```",
+            "Yes, I misunderstood how forEachExpandedType works, I thought it only expanded typealiases, but didn't go into nested types, fixed now."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/KaptStubConverter.kt\n+++ b/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/KaptStubConverter.kt\n@@ -651,17 +651,12 @@\n \n         val [superClass, superInterfaces] = partitionSuperTypes(firClass) ?: return defaultSuperTypes\n \n-        val realSuperTypeRefs = firClass.superTypeRefs\n-            .filter { it.source?.kind == KtRealSourceElementKind }\n-\n         val session = kaptContext.firSession ?: return defaultSuperTypes\n-        val hasErrorTypes = realSuperTypeRefs.any { typeRef ->\n-            if (typeRef.coneType.hasError()) return@any true\n \n+        val hasErrorTypes = (listOfNotNull(superClass) + superInterfaces).any { typeRef ->\n             typeRef.coneType.forEachExpandedType(session) {\n-                if (it.hasError()) return@any true\n+                if (it is ConeErrorType) return@any true\n             }\n-\n             false\n         }\n \n@@ -1507,7 +1502,7 @@\n                 convertConstantValueArgumentsFir(containingClass, constantValue, value.arguments)\n             }\n             is FirVarargArgumentsExpression -> {\n-                convertConstantValueArgumentsFir(containingClass, constantValue, value.arguments)\n+                convertConstantValueArgumentsFir(containingClass, constantValue, value.arguments.unwrapSpreadArguments())\n             }\n             is FirFunctionCall if (value.isArrayOfOrArrayDotOfCall()) -> {\n                 convertConstantValueArgumentsFir(containingClass, constantValue, value.unwrapArgumentsOfArrayOfCall())\n@@ -1583,6 +1578,15 @@\n         return makeArray(converted)\n     }\n \n+    private fun List<FirExpression>.unwrapSpreadArguments(): List<FirExpression> = flatMap { argument ->\n+        if (argument !is FirSpreadArgumentExpression) return@flatMap listOf(argument)\n+        when (val expression = argument.expression) {\n+            is FirCollectionLiteral -> expression.arguments\n+            is FirFunctionCall if (expression.isArrayOfOrArrayDotOfCall()) -> expression.unwrapArgumentsOfArrayOfCall()\n+            else -> listOf(argument)\n+        }\n+    }\n+\n     private fun convertFirGetClassCall(expression: FirExpression): Expression? {\n         if (expression !is FirGetClassCall) return null\n         val kClassType = expression.resolvedType\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10000#discussion_r4643142772"
+    },
+    "label": "NEGATIVE",
+    "description": "The error scan uses the superclass and interface references returned by the existing partition instead of filtering the raw FIR supertype references again.",
+    "provenance": {
+        "workItemId": "pr-10000-5e655d36f519d99b",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "id": "s-65eb35f4d1",
+    "idempotencyKey": "pr-9656-b0cdcd422afd2ef0|0|POSITIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/coneDiagnosticToFirDiagnostic.kt|e537374185bcaa39bdce1d17bcce2c96910cdeb2|257:257",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/coneDiagnosticToFirDiagnostic.kt",
+        "revision": "e537374185bcaa39bdce1d17bcce2c96910cdeb2",
+        "expectedRanges": [
+            {
+                "start": 257,
+                "end": 257
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9656,
+        "title": "KT-90628, KT-90631…: Enhance FIR diagnostics with additional context for various error messages",
+        "discussionMessages": [
+            "Do we substitute type parameters?\n\n```kt\nfun <T> foo(t: T) {}\n\nfoo<String>(1)\n```",
+            "> `NO_VALUE_FOR_PARAMETER` - followed the suggestion except substitution: it seems we'd need the finalSubstitutor from FirCallCompletionResultsWriterTransformer for that but we currently don't store it in the candidate. Or maybe we'd better go some other way, and it requires further discussion, which would be more appropriate for a separate MR.",
+            "Some type variables might be possible to substitute using\r\n\r\n```kt\r\nval nonErrorSubstitutionMap = candidate.system.asReadOnlyStorage().fixedTypeVariables.filterValues { it !is ConeErrorType }\r\nval substitutor = typeContext.typeSubstitutorByTypeConstructor(nonErrorSubstitutionMap).asCone()\r\n```\r\n\r\n(see `substituteTypeVariableTypes`).\r\n\r\nAlso, my example was wrong, it should be\r\n\r\n```kt\r\nfun <T> foo(t: T) {}\r\n\r\nfoo<String>()\r\n```",
+            "Applied the substitution."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/coneDiagnosticToFirDiagnostic.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/coneDiagnosticToFirDiagnostic.kt\n@@ -238,7 +236,7 @@\n             )\n \n             is NonVarargSpread -> FirErrors.NON_VARARG_SPREAD.createOn(\n-                rootCause.argument.source?.getChild(KtTokens.MUL, depth = 1)!!,\n+                with(session.syntaxComponent) { rootCause.argument.source?.getChild(KotlinSyntaxTokenIds.MUL, depth = 1) }!!,\n                 session\n             )\n             is ArgumentPassedTwice -> FirErrors.ARGUMENT_PASSED_TWICE.createOn(rootCause.argument.source, session)\n@@ -254,7 +252,8 @@\n                 FirErrors.NO_VALUE_FOR_PARAMETER.createOn(\n                     qualifiedAccessSource ?: source,\n                     symbol.resolvedReturnType.valueParameterName(session) ?: symbol.name,\n-                    symbol.resolvedReturnType.takeIf { it !is ConeErrorType },\n+                    symbol.resolvedReturnType.substituteTypeParameterTypes(candidate, typeContext).takeIf { it !is ConeErrorType }\n+                        ?: symbol.resolvedReturnType.takeIf { it !is ConeErrorType },\n                     session\n                 )\n             }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9656#discussion_r4547740422"
+    },
+    "label": "POSITIVE",
+    "description": "The missing-argument diagnostic uses the declared parameter type without applying the call candidate's type-argument substitutions.",
+    "provenance": {
+        "workItemId": "pr-9656-b0cdcd422afd2ef0",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

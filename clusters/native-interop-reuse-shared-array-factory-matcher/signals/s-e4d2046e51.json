@@ -27,5 +27,6 @@
     "provenance": {
         "workItemId": "pr-9945-bc312ee3841c0c5b",
         "analysisBatchId": "95eb5f3869059c9d2ef09f67"
-    }
+    },
+    "syntheticExampleId": "symbol-identity-array-dot-of-overload"
 }

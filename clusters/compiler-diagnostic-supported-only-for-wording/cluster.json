@@ -1,0 +1,13 @@
+{
+    "id": "compiler-diagnostic-supported-only-for-wording",
+    "language": "Kotlin",
+    "status": "Generated",
+    "processedSignalIds": [
+        "s-1c71f3a946",
+        "s-366a5aeddc",
+        "s-568efe9f12",
+        "s-967b00c928",
+        "s-9fbb300341",
+        "s-c0e72f211c"
+    ]
+}

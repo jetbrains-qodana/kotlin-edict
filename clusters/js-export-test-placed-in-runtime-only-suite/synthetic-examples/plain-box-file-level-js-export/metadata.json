@@ -1,0 +1,12 @@
+{
+    "id": "plain-box-file-level-js-export",
+    "fileName": "plainBoxFileLevelJsExport.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 1,
+            "end": 1
+        }
+    ],
+    "contextPath": "libraries/stdlib/js/src/kotlin/Promise.kt"
+}

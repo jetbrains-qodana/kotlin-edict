@@ -1,0 +1,5 @@
+{
+    "id": "wasm-enum-stepping-redundant-static-initializer-stops",
+    "language": "Kotlin",
+    "status": "Pending"
+}

@@ -1,0 +1,5 @@
+{
+    "id": "prefer-assert-same-over-generic-identity-assertion",
+    "language": "Kotlin",
+    "status": "Pending"
+}

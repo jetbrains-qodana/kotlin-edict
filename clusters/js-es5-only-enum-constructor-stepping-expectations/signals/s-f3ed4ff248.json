@@ -1,0 +1,43 @@
+{
+    "id": "s-f3ed4ff248",
+    "idempotencyKey": "pr-9837-5b81d8a51eb56737|0|POSITIVE|compiler/testData/debug/stepping/annotatedEnum.kt|9805af23a58b887249a63e93415e14f8f66652a2|66:66,70:70,77:77,81:81",
+    "fileRevision": {
+        "path": "compiler/testData/debug/stepping/annotatedEnum.kt",
+        "revision": "9805af23a58b887249a63e93415e14f8f66652a2",
+        "expectedRanges": [
+            {
+                "start": 66,
+                "end": 66
+            },
+            {
+                "start": 70,
+                "end": 70
+            },
+            {
+                "start": 77,
+                "end": 77
+            },
+            {
+                "start": 81,
+                "end": 81
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9837,
+        "title": "[test] Run JS stepping tests in ES6 mode",
+        "discussionMessages": [
+            "I believe we can use the `name` section for the constructors to have `<init>` name for the constructor replacements in ES6 as well as in ES5",
+            "Fixed some lower hanging fruits. There are still differences remaining, but fixing them would be a bit more involved."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/debug/stepping/annotatedEnum.kt\n+++ b/compiler/testData/debug/stepping/annotatedEnum.kt\n@@ -62,35 +62,19 @@\n // EXPECTATIONS JS_IR JS_IR_ES6\n // test.kt:13 box\n // test.kt:10 Enum$static_init\n-// EXPECTATIONS JS_IR\n-// test.kt:8 <init>\n-// EXPECTATIONS JS_IR JS_IR_ES6\n // test.kt:10 Enum$static_init\n-// EXPECTATIONS JS_IR\n-// test.kt:8 <init>\n-// EXPECTATIONS JS_IR JS_IR_ES6\n // test.kt:14 box\n // test.kt:15 box\n // test.kt:17 box\n // test.kt:5 Anno$Type$static_init\n-// EXPECTATIONS JS_IR\n-// test.kt:5 <init>\n-// EXPECTATIONS JS_IR JS_IR_ES6\n // test.kt:5 Anno$Type$static_init\n-// EXPECTATIONS JS_IR\n-// test.kt:5 <init>\n-// EXPECTATIONS JS_IR JS_IR_ES6\n // test.kt:18 box\n // test.kt:19 box\n // test.kt:20 box\n \n // EXPECTATIONS WASM_JS\n // test.kt:13 $box (9)\n-// test.kt:10 $Enum$static_init (18)\n-// test.kt:10 $Enum.<init> (34)\n // test.kt:10 $Enum$static_init (18, 26)\n-// test.kt:10 $Enum.<init> (34)\n-// test.kt:10 $Enum$static_init (26)\n // test.kt:13 $box (9)\n // test.kt:14 $box (17, 9)\n // test.kt:10 $Enum$static_init (18)\n@@ -99,11 +83,7 @@\n // test.kt:10 $Enum$static_init (18)\n // test.kt:15 $box (9)\n // test.kt:17 $box (14)\n-// test.kt:5 $Type$static_init (22)\n-// test.kt:5 $Anno$Type.<init> (36)\n // test.kt:5 $Type$static_init (22, 29)\n-// test.kt:5 $Anno$Type.<init> (36)\n-// test.kt:5 $Type$static_init (29)\n // test.kt:17 $box (14)\n // test.kt:18 $box (22, 14)\n // test.kt:5 $Type$static_init (22)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9837#discussion_r4585540880"
+    },
+    "label": "POSITIVE",
+    "description": "The enum stepping assertions expect generated constructor stops only in ES5, splitting otherwise shared ES5 and ES6 traces.",
+    "provenance": {
+        "workItemId": "pr-9837-5b81d8a51eb56737",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

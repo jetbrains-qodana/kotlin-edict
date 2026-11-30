@@ -1,0 +1,31 @@
+{
+    "id": "s-8a52dbbb0f",
+    "idempotencyKey": "pr-9876-2061c7967db6866c|0|POSITIVE|compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalKlibCompilerRunner.kt|42cef829f5e8478a4952d02a00b63d4375439bff|80:88",
+    "fileRevision": {
+        "path": "compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalKlibCompilerRunner.kt",
+        "revision": "42cef829f5e8478a4952d02a00b63d4375439bff",
+        "expectedRanges": [
+            {
+                "start": 80,
+                "end": 88
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9876,
+        "title": "Implement Native Klib IC. Part 1",
+        "discussionMessages": [
+            "LGTM; consider my comments before merging.",
+            "nit: Could you move the class definition above its child so the code reads top to bottom?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalKlibCompilerRunner.kt\n+++ b/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalKlibCompilerRunner.kt\n@@ -57,55 +28,0 @@\n-        )\n-        compiler.compile(allKotlinFiles, args, messageCollector, providedChangedFiles ?: ChangedFiles.DeterminableFiles.ToBeComputed)\n-    }\n-}\n-\n-private fun parseLibrariesArgument(libraries: String?): List<File> =\n-    (libraries ?: \"\").split(File.pathSeparator).filter { it.isNotEmpty() }.map { File(it) }\n-\n-@Suppress(\"DEPRECATION\")\n-inline fun <R> withJsIC(args: CommonCompilerArguments, enabled: Boolean = true, fn: () -> R): R {\n-    val isJsEnabledBackup = IncrementalCompilation.isEnabledForJs()\n-    IncrementalCompilation.setIsEnabledForJs(true)\n-\n-    try {\n-        if (args.incrementalCompilation == null) {\n-            args.incrementalCompilation = enabled\n-        }\n-        return fn()\n-    } finally {\n-        IncrementalCompilation.setIsEnabledForJs(isJsEnabledBackup)\n-    }\n-}\n-\n-class IncrementalJsCompilerRunner(\n-    workingDir: File,\n-    reporter: BuildReporter<BuildTimeMetric, BuildPerformanceMetric>,\n-    buildHistoryFile: File?,\n-    modulesApiHistory: ModulesApiHistory,\n-    icFeatures: IncrementalCompilationFeatures = IncrementalCompilationFeatures.DEFAULT_CONFIGURATION,\n-    pluginsLoader: PluginsLoader? = null,\n-    lookupTrackerDelegate: LookupTracker = LookupTracker.DO_NOTHING,\n-) : IncrementalKlibCompilerRunner<CommonJsAndWasmCompilerArguments>(\n-    workingDir,\n-    \"caches-js\",\n-    reporter,\n-    buildHistoryFile,\n-    modulesApiHistory,\n-    icFeatures,\n-    pluginsLoader,\n-    lookupTrackerDelegate,\n-) {\n-    override fun createCacheManager(\n-        icContext: IncrementalCompilationContext, args: CommonJsAndWasmCompilerArguments\n-    ): IncrementalKlibCachesManager {\n-        return IncrementalKlibCachesManager(icContext, cacheDirectory, \"js\")\n-    }\n-\n-    @Suppress(\"UNCHECKED_CAST\")\n-    override fun getCompiler(args: CommonJsAndWasmCompilerArguments): CLICompiler<CommonJsAndWasmCompilerArguments> {\n-        return when (args) {\n-            is KotlinWasmCompilerArguments -> KotlinWasmCompiler()\n-            is K2JSCompilerArguments -> K2JSCompiler()\n-        } as CLICompiler<CommonJsAndWasmCompilerArguments>\n-    }\n-\n@@ -118,7 +29,4 @@\n-\n-}\n-\n abstract class IncrementalKlibCompilerRunner<Args : CommonKlibBasedCompilerArguments>(\n     workingDir: File,\n     cachesDirName: String,\n     reporter: BuildReporter<BuildTimeMetric, BuildPerformanceMetric>,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9876#discussion_r4613409527"
+    },
+    "label": "POSITIVE",
+    "description": "The JS compiler runner is declared before its abstract Klib runner superclass in the same file.",
+    "provenance": {
+        "workItemId": "pr-9876-2061c7967db6866c",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

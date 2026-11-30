@@ -1,0 +1,32 @@
+{
+    "id": "s-2d2f40900e",
+    "idempotencyKey": "pr-10058-97ed2a30efbf302f|1|NEGATIVE|compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/util/IdSignature.kt|339ce44b5defc2332e5db43765bc68e71add890f|235:236",
+    "fileRevision": {
+        "path": "compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/util/IdSignature.kt",
+        "revision": "339ce44b5defc2332e5db43765bc68e71add890f",
+        "expectedRanges": [
+            {
+                "start": 235,
+                "end": 236
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10058,
+        "title": "[IR] Clean up `IdSignature`: drop dead code, narrow accessor type",
+        "discussionMessages": [
+            "What about the declaration of `IS_JAVA_FOR_KOTLIN_OVERRIDE_PROPERTY`. Am I right that we can't drop it because there are klibs that have this flag and we must be able to deserialize them?",
+            "I don't think we support deserialization of such KLIBs in the current version of the compiler. And `IS_JAVA_FOR_KOTLIN_OVERRIDE_PROPERTY` and `IS_SYNTHETIC_JAVA_PROPERTY` flags are not read anywhere in the source code.\r\n\r\nWe can't drop these flags, because of how `encode()` / `decode()` functions are implemented in `IdSignature.Flags`: they use `ordinal`. But we can deprecate them.",
+            "Done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/util/IdSignature.kt\n+++ b/compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/util/IdSignature.kt\n@@ -226,9 +226,14 @@\n      */\n     enum class Flags(val recursive: Boolean) {\n         IS_EXPECT(true),\n+\n+        @Deprecated(\"KLIBs are not supported for Kotlin/JVM\", level = DeprecationLevel.ERROR)\n         IS_JAVA_FOR_KOTLIN_OVERRIDE_PROPERTY(false),\n+\n         IS_NATIVE_INTEROP_LIBRARY(true),\n+\n+        @Deprecated(\"KLIBs are not supported for Kotlin/JVM\", level = DeprecationLevel.ERROR)\n         IS_SYNTHETIC_JAVA_PROPERTY(false);\n \n         fun encode(isSet: Boolean): Long = if (isSet) 1L shl ordinal else 0L\n         fun decode(flags: Long): Boolean = (flags and (1L shl ordinal) != 0L)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10058#discussion_r4663959825"
+    },
+    "label": "NEGATIVE",
+    "description": "Error-deprecates the obsolete synthetic Java property signature flag while retaining its ordinal in the serialized mask.",
+    "provenance": {
+        "workItemId": "pr-10058-97ed2a30efbf302f",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

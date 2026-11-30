@@ -1,0 +1,35 @@
+{
+    "id": "s-f952feb7b5",
+    "idempotencyKey": "pr-8056-cb626eb4ea13dade|0|POSITIVE|libraries/stdlib/samples/test/samples/text/strings.kt|aa28383d3458609f2320b405b11074c3ae5cf4d9|115:115,137:137",
+    "fileRevision": {
+        "path": "libraries/stdlib/samples/test/samples/text/strings.kt",
+        "revision": "aa28383d3458609f2320b405b11074c3ae5cf4d9",
+        "expectedRanges": [
+            {
+                "start": 115,
+                "end": 115
+            },
+            {
+                "start": 137,
+                "end": 137
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8056,
+        "title": "[stdlib] Add string-specific samples for groupBy and groupByTo",
+        "discussionMessages": [
+            "Thank you 🚀 Just a couple of suggestions.",
+            "`assertSame`"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/stdlib/samples/test/samples/text/strings.kt\n+++ b/libraries/stdlib/samples/test/samples/text/strings.kt\n@@ -106,13 +106,17 @@\n         val byCategory = text.groupBy { if (it.isDigit()) \"digits\" else \"letters\" }\n \n         assertPrints(byCategory, \"{letters=[a, B, c], digits=[1, 2, 3]}\")\n+    }\n \n+    @Sample\n+    fun groupByTo() {\n+        val text = \"a1B2c3\"\n         val destination = mutableMapOf(\"letters\" to mutableListOf('x'))\n         val result = text.groupByTo(destination) { if (it.isDigit()) \"digits\" else \"letters\" }\n \n         // Characters are appended to existing groups, and new groups are added as needed.\n         assertPrints(destination, \"{letters=[x, a, B, c], digits=[1, 2, 3]}\")\n-        assertTrue(result === destination)\n+        assertSame(destination, result)\n     }\n \n     @Sample\n@@ -124,7 +128,11 @@\n         )\n \n         assertPrints(uppercaseByCategory, \"{letters=[A, B, C], digits=[1, 2, 3]}\")\n+    }\n \n+    @Sample\n+    fun groupByToWithValueTransform() {\n+        val text = \"a1B2c3\"\n         val destination = mutableMapOf(\"letters\" to mutableListOf(\"X\"))\n         val result = text.groupByTo(\n             destination,\n@@ -134,7 +142,7 @@\n \n         // The destination contains the transformed strings rather than the original characters.\n         assertPrints(destination, \"{letters=[X, A, B, C], digits=[1, 2, 3]}\")\n-        assertTrue(result === destination)\n+        assertSame(destination, result)\n     }\n \n     @Sample\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8056#discussion_r4627025148"
+    },
+    "label": "POSITIVE",
+    "description": "The samples pass a reference-identity comparison to assertTrue to check that groupByTo returns the original destination.",
+    "provenance": {
+        "workItemId": "pr-8056-cb626eb4ea13dade",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

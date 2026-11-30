@@ -1,0 +1,11 @@
+{
+    "id": "package-json-type-in-report-task-registration",
+    "fileName": "setupSharedNpmSubproject.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 45,
+            "end": 45
+        }
+    ]
+}

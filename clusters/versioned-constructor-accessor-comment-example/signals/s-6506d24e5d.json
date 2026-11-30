@@ -1,0 +1,32 @@
+{
+    "id": "s-6506d24e5d",
+    "idempotencyKey": "pr-9959-83f3ca3ee086da36|1|NEGATIVE|compiler/ir/backend.jvm/src/org/jetbrains/kotlin/backend/jvm/JvmSyntheticAccessorGenerator.kt|2787a5d4e1a3b33b24a043d1a43025c493080e73|219:221",
+    "fileRevision": {
+        "path": "compiler/ir/backend.jvm/src/org/jetbrains/kotlin/backend/jvm/JvmSyntheticAccessorGenerator.kt",
+        "revision": "2787a5d4e1a3b33b24a043d1a43025c493080e73",
+        "expectedRanges": [
+            {
+                "start": 219,
+                "end": 221
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9959,
+        "title": "JVM: Do not accidentally expose additional constructor",
+        "discussionMessages": [
+            "I don't understand the phrase \"To keep Java out\".",
+            "Also, it would be nice to have some example, or a link to the test here, to make understanding of this corner case quicker.",
+            "Expanded the comment"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.jvm/src/org/jetbrains/kotlin/backend/jvm/JvmSyntheticAccessorGenerator.kt\n+++ b/compiler/ir/backend.jvm/src/org/jetbrains/kotlin/backend/jvm/JvmSyntheticAccessorGenerator.kt\n@@ -215,8 +215,11 @@\n     private fun IrConstructor.hasIntroducedAtAnnotatedParameter(): Boolean =\n         parameters.any { it.hasAnnotation(StandardClassIds.Annotations.IntroducedAt) }\n \n-    // Callers compiled by 2.5.0 call such a constructor `(P…)` directly. To keep Java out without breaking them,\n-    // `(P…)` becomes a synthetic accessor of the real constructor `(P…, BoxingConstructorMarker)`.\n+    // E.g. `class C(x: Int, @IntroducedAt(\"2\") n: NonNegative = NonNegative(0))`, where `NonNegative` is a value class.\n+    // `C(int, int)` is not hidden (see `isOrShouldBeHiddenSinceHasMangledParams`), so Java could call `new C(1, -5)`\n+    // and bypass the `init` of `NonNegative`. Callers compiled by 2.5.0 link to `C(int, int)`, so it must remain:\n+    // it becomes a synthetic accessor, which javac does not resolve, of a private `C(int, int, BoxingConstructorMarker)`.\n+    // See compiler/testData/codegen/boxJvm/versionOverloads/valueClassConstructor.kt\n     fun shouldBecomeAccessorOfConstructorWithBoxingMarker(constructor: IrConstructor): Boolean =\n         constructor.isOrShouldBeHiddenDueToOrigin &&\n                 !DescriptorVisibilities.isPrivate(constructor.visibility) &&\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9959#discussion_r4668923625"
+    },
+    "label": "NEGATIVE",
+    "description": "The constructor accessor comment distinguishes Java source resolution from existing binary linkage and explains why the synthetic accessor is retained.",
+    "provenance": {
+        "workItemId": "pr-9959-83f3ca3ee086da36",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

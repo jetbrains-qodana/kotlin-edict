@@ -1,0 +1,34 @@
+{
+    "id": "s-0e977696ea",
+    "idempotencyKey": "pr-9837-7303ca17ea5f64b5|0|NEGATIVE|wasm/wasm.ir/src/org/jetbrains/kotlin/wasm/ir/convertors/WasmIrToBinary.kt|79002e1a3839347f429f8c7a864d0dc77f36b67c|747:753",
+    "fileRevision": {
+        "path": "wasm/wasm.ir/src/org/jetbrains/kotlin/wasm/ir/convertors/WasmIrToBinary.kt",
+        "revision": "79002e1a3839347f429f8c7a864d0dc77f36b67c",
+        "expectedRanges": [
+            {
+                "start": 747,
+                "end": 753
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9837,
+        "title": "[test] Run JS stepping tests in ES6 mode",
+        "discussionMessages": [
+            "It's an unexpected location for `$Foo.<init>`",
+            "I agree. Do you know why it could be happening?",
+            "I guess there is a problem with either the associated line numbers or the sourcemaps generation",
+            "Here's what I've discovered:\r\n\r\n1. In `LocationProviderImpl#getSourceLocation` we [return](https://github.com/JetBrains/kotlin/blob/bff251a063384d1ed210cc60613be2dc01fdc268/compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/ir2wasm/locationUtils.kt#L74) `NoLocation` for `Foo.<init>` because its body now has undefined offsets.\r\n2. Later [here](https://github.com/JetBrains/kotlin/blob/d6d2a8b0ceb061cbc9501dcee3bacd281f2a6451/wasm/wasm.ir/src/org/jetbrains/kotlin/wasm/ir/convertors/WasmIrToBinary.kt#L707) we emit `NextLocation` because of it.\r\n3. But since there are no mappings for the entirety of `Foo.<init>`, the \"next location\" actually points to a different function — the one that is emitted right after `Foo.<init>` in the binary, which happens to be the `box` function.\r\n\r\nAFAIU, we emit `NextLocation` assuming that the next location is _inside_ the function, which is not the case for `Foo.<init>`.\r\n\r\nDo you know what can be done here? I can always just emit `UNDEFINED_OFFSET` in JS and the actual offsets in Wasm, but if there's an easy way to improve debug info for Wasm right now, I could do that.",
+            "I think I've found a solution. PTAL at c638c4f99696a1ef8dce301d5bcc3a3085dec2c3."
+        ],
+        "diffPositiveToNegative": "--- a/wasm/wasm.ir/src/org/jetbrains/kotlin/wasm/ir/convertors/WasmIrToBinary.kt\n+++ b/wasm/wasm.ir/src/org/jetbrains/kotlin/wasm/ir/convertors/WasmIrToBinary.kt\n@@ -1,5 +1,5 @@\n /*\n- * Copyright 2010-2020 JetBrains s.r.o. and Kotlin Programming Language contributors.\n+ * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.\n  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n  */\n \n@@ -702,11 +702,11 @@\n         }\n \n         withVarUInt32PayloadSizePrepended {\n             if (!shouldWriteLocationBeforeFunctionHeader) {\n                 debugInformationGenerator?.addSourceLocation(\n                     getCurrentSourceLocationMapping(SourceLocation.NextLocation)\n                 )\n             }\n \n             // Code annotation offsets are relative to the first byte\n             // of the locals.\n@@ -741,6 +741,18 @@\n                 resolvedAnnotationsByFunction.add(FunctionResolvedAnnotations(functionIndex, annotations))\n             }\n \n+            if (!shouldWriteLocationBeforeFunctionHeader) {\n+                // Make sure the function body has at least one (albeit dummy) mapping, so that the `SourceLocation.NextLocation`\n+                // generated previously doesn't point outside the function.\n+                debugInformationGenerator?.addSourceLocation(\n+                    SourceLocationMappingToBinary(\n+                        sourceLocation = SourceLocation.IgnoredLocation,\n+                        codeSectionOffset = codeSectionOffset,\n+                        offset = b.written\n+                    )\n+                )\n+            }\n+\n             debugInformationGenerator?.endFunction(getCurrentSourceLocationMapping(function.endLocation))\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9837#discussion_r4616878741"
+    },
+    "label": "NEGATIVE",
+    "description": "Adds an ignored mapping at the end of functions that emit a NextLocation marker, preventing a body with no mappings from resolving into the following function.",
+    "provenance": {
+        "workItemId": "pr-9837-7303ca17ea5f64b5",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

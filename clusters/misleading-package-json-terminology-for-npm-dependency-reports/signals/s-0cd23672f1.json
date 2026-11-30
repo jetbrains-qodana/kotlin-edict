@@ -28,5 +28,6 @@
     "provenance": {
         "workItemId": "pr-8818-4f9f9a72c59a3c7b",
         "analysisBatchId": "2db796d7b75cc56f0edca959"
-    }
+    },
+    "syntheticExampleId": "register-npm-dependency-report-task"
 }

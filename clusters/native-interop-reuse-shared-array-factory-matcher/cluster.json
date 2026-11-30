@@ -1,5 +1,10 @@
 {
     "id": "native-interop-reuse-shared-array-factory-matcher",
     "language": "Kotlin",
-    "status": "Pending"
+    "status": "Generated",
+    "processedSignalIds": [
+        "s-ad8a1ea8df",
+        "s-e4d2046e51",
+        "s-f0284730db"
+    ]
 }

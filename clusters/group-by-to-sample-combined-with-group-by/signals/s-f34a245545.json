@@ -1,0 +1,31 @@
+{
+    "id": "s-f34a245545",
+    "idempotencyKey": "pr-8056-b4e048a2f1382aa3|0|NEGATIVE|libraries/stdlib/samples/test/samples/text/strings.kt|15ca711c51c351b160a7e366ddfafe569e405995|113:115",
+    "fileRevision": {
+        "path": "libraries/stdlib/samples/test/samples/text/strings.kt",
+        "revision": "15ca711c51c351b160a7e366ddfafe569e405995",
+        "expectedRanges": [
+            {
+                "start": 113,
+                "end": 115
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8056,
+        "title": "[stdlib] Add string-specific samples for groupBy and groupByTo",
+        "discussionMessages": [
+            "Thank you 🚀 Just a couple of suggestions.",
+            "Let's introduces separate samples for the `groupByTo` variants."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/stdlib/samples/test/samples/text/strings.kt\n+++ b/libraries/stdlib/samples/test/samples/text/strings.kt\n@@ -106,13 +106,17 @@\n         val byCategory = text.groupBy { if (it.isDigit()) \"digits\" else \"letters\" }\n \n         assertPrints(byCategory, \"{letters=[a, B, c], digits=[1, 2, 3]}\")\n+    }\n \n+    @Sample\n+    fun groupByTo() {\n+        val text = \"a1B2c3\"\n         val destination = mutableMapOf(\"letters\" to mutableListOf('x'))\n         val result = text.groupByTo(destination) { if (it.isDigit()) \"digits\" else \"letters\" }\n \n         // Characters are appended to existing groups, and new groups are added as needed.\n         assertPrints(destination, \"{letters=[x, a, B, c], digits=[1, 2, 3]}\")\n-        assertTrue(result === destination)\n+        assertSame(destination, result)\n     }\n \n     @Sample\n@@ -124,7 +128,11 @@\n         )\n \n         assertPrints(uppercaseByCategory, \"{letters=[A, B, C], digits=[1, 2, 3]}\")\n+    }\n \n+    @Sample\n+    fun groupByToWithValueTransform() {\n+        val text = \"a1B2c3\"\n         val destination = mutableMapOf(\"letters\" to mutableListOf(\"X\"))\n         val result = text.groupByTo(\n             destination,\n@@ -134,7 +142,7 @@\n \n         // The destination contains the transformed strings rather than the original characters.\n         assertPrints(destination, \"{letters=[X, A, B, C], digits=[1, 2, 3]}\")\n-        assertTrue(result === destination)\n+        assertSame(destination, result)\n     }\n \n     @Sample\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8056#discussion_r4629144792"
+    },
+    "label": "NEGATIVE",
+    "description": "The key-selector-only groupByTo overload has a standalone sample with its own input and destination instead of sharing the groupBy sample.",
+    "provenance": {
+        "workItemId": "pr-8056-b4e048a2f1382aa3",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

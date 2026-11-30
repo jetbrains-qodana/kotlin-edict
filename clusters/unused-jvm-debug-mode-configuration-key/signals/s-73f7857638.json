@@ -1,0 +1,31 @@
+{
+    "id": "s-73f7857638",
+    "idempotencyKey": "pr-10041-10a760c465febf5b|0|POSITIVE|compiler/config/configuration-keys-generator/src/org/jetbrains/kotlin/config/keys/generator/JvmConfigurationKeysContainer.kt|181157c1799a13fda938d77b940856c2fafa1bb4|52:52",
+    "fileRevision": {
+        "path": "compiler/config/configuration-keys-generator/src/org/jetbrains/kotlin/config/keys/generator/JvmConfigurationKeysContainer.kt",
+        "revision": "181157c1799a13fda938d77b940856c2fafa1bb4",
+        "expectedRanges": [
+            {
+                "start": 52,
+                "end": 52
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10041,
+        "title": "JVM, cli: Remove DEBUG_MODE from the backend",
+        "discussionMessages": [
+            "Please also delete `JVMConfigurationKeys.ENABLE_DEBUG_MODE` configuration key.",
+            "Done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/config/configuration-keys-generator/src/org/jetbrains/kotlin/config/keys/generator/JvmConfigurationKeysContainer.kt\n+++ b/compiler/config/configuration-keys-generator/src/org/jetbrains/kotlin/config/keys/generator/JvmConfigurationKeysContainer.kt\n@@ -49,7 +49,6 @@\n     val NO_REFLECT by key<Boolean>(\"Don't automatically include kotlin-reflect.jar into the output if the output is a jar.\")\n     val NO_STDLIB by key<Boolean>(\"Don't automatically include the Kotlin/JVM stdlib and kotlin-reflect into the classpath.\")\n     val VALIDATE_BYTECODE by key<Boolean>()\n-    val ENABLE_DEBUG_MODE by key<Boolean>()\n     val ENHANCED_COROUTINES_DEBUGGING by key<Boolean>(\"Mark compiled generated code in coroutines.\")\n     val NO_NEW_JAVA_ANNOTATION_TARGETS by key<Boolean>(\"Do not generate Java 1.8+ targets for Kotlin annotation classes.\")\n     val SKIP_BODIES by key<Boolean>(\"Enable internal mode which causes FIR2IR to skip function bodies, used in KAPT.\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10041#discussion_r4663058270"
+    },
+    "label": "POSITIVE",
+    "description": "The JVM configuration-key generator still declares ENABLE_DEBUG_MODE after the backend stopped using it.",
+    "provenance": {
+        "workItemId": "pr-10041-10a760c465febf5b",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

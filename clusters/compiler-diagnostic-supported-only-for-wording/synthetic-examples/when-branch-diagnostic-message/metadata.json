@@ -1,0 +1,11 @@
+{
+    "id": "when-branch-diagnostic-message",
+    "fileName": "WhenBranchDiagnosticMessage.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 10,
+            "end": 10
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "id": "wasm-compatibility-explicit-silent",
+    "fileName": "CustomWasmCompilerSecondStageEnvironmentConfigurator.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 10,
+            "end": 10
+        }
+    ]
+}

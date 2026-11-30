@@ -1,0 +1,31 @@
+{
+    "id": "s-ccd1aaf1a4",
+    "idempotencyKey": "pr-10000-9c031b374e69ca4a|1|NEGATIVE|plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/KaptStubConverter.kt|b46aaf0fca38ae3fb1b7fb9ae55885c9f7708f10|657:658",
+    "fileRevision": {
+        "path": "plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/KaptStubConverter.kt",
+        "revision": "b46aaf0fca38ae3fb1b7fb9ae55885c9f7708f10",
+        "expectedRanges": [
+            {
+                "start": 657,
+                "end": 658
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10000,
+        "title": "[KAPT] Handle nested error types in KAPT supertypes",
+        "discussionMessages": [
+            "Please, use `ConeKotlinType.hasError()` from `org.jetbrains.kotlin.fir.types`.",
+            "Done!"
+        ],
+        "diffPositiveToNegative": "--- a/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/KaptStubConverter.kt\n+++ b/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/KaptStubConverter.kt\n@@ -56,6 +56,7 @@\n import org.jetbrains.kotlin.fir.references.toResolvedEnumEntrySymbol\n import org.jetbrains.kotlin.fir.resolve.diagnostics.ConeUnresolvedError\n import org.jetbrains.kotlin.fir.resolve.diagnostics.ConeUnresolvedNameError\n+import org.jetbrains.kotlin.fir.resolve.forEachExpandedType\n import org.jetbrains.kotlin.fir.resolve.fullyExpandedType\n import org.jetbrains.kotlin.fir.resolve.providers.firProvider\n import org.jetbrains.kotlin.fir.resolve.providers.symbolProvider\n@@ -692,9 +651,14 @@\n \n         val [superClass, superInterfaces] = partitionSuperTypes(firClass) ?: return defaultSuperTypes\n \n-        val hasErrorTypes = firClass.superTypeRefs\n-            .filter { it.source?.kind == KtRealSourceElementKind }\n-            .any { it.coneType.hasNestedErrorTypes() }\n+        val session = kaptContext.firSession ?: return defaultSuperTypes\n+\n+        val hasErrorTypes = (listOfNotNull(superClass) + superInterfaces).any { typeRef ->\n+            typeRef.coneType.forEachExpandedType(session) {\n+                if (it is ConeErrorType) return@any true\n+            }\n+            false\n+        }\n \n         if ((superClass == null) == (defaultSuperTypes.superClass == null) &&\n             superInterfaces.size == defaultSuperTypes.interfaces.size &&\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10000#discussion_r4631187368"
+    },
+    "label": "NEGATIVE",
+    "description": "KAPT delegates nested supertype traversal to the shared FIR expanded-type walker and checks the nodes it visits for error types.",
+    "provenance": {
+        "workItemId": "pr-10000-9c031b374e69ca4a",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "block-bodied-diagnostic-forwarder",
+    "fileName": "BlockBodiedDiagnosticForwarder.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 11
+        }
+    ]
+}

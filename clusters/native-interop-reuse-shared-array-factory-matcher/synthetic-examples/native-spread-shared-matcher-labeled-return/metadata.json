@@ -1,0 +1,6 @@
+{
+    "id": "native-spread-shared-matcher-labeled-return",
+    "fileName": "SpecialBackendChecksTraversal.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

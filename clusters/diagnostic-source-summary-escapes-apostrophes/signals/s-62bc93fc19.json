@@ -1,0 +1,31 @@
+{
+    "id": "s-62bc93fc19",
+    "idempotencyKey": "pr-9656-0a6ff0bf80be2b10|1|NEGATIVE|compiler/fir/diagnostic-renderers/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirDiagnosticRenderers.kt|d70ac183d445ffdace27064e04569cf977428d47|363:363",
+    "fileRevision": {
+        "path": "compiler/fir/diagnostic-renderers/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirDiagnosticRenderers.kt",
+        "revision": "d70ac183d445ffdace27064e04569cf977428d47",
+        "expectedRanges": [
+            {
+                "start": 363,
+                "end": 363
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9656,
+        "title": "KT-90628, KT-90631…: Enhance FIR diagnostics with additional context for various error messages",
+        "discussionMessages": [
+            "> summary.replace(\"'\", \"\\\\'\") leaves a literal backslash in the message\n\nis still present. Please add a test as well.",
+            "I'll include a test 👍 "
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/diagnostic-renderers/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirDiagnosticRenderers.kt\n+++ b/compiler/fir/diagnostic-renderers/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirDiagnosticRenderers.kt\n@@ -360,7 +360,7 @@\n             else -> lines.first() + \" ... \" + lines.last().replace(INDENT_WHITESPACE, \"\")\n         }\n         return when {\n-            summary.length < EXPRESSION_RENDERING_LIMIT -> \"'${summary.replace(\"'\", \"\\\\'\")}'\"\n+            summary.length < EXPRESSION_RENDERING_LIMIT -> \"'$summary'\"\n             else -> null\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9656#discussion_r4547793713"
+    },
+    "label": "NEGATIVE",
+    "description": "The diagnostic renderer wraps the source summary in quotes while preserving any apostrophes already in the source text.",
+    "provenance": {
+        "workItemId": "pr-9656-0a6ff0bf80be2b10",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

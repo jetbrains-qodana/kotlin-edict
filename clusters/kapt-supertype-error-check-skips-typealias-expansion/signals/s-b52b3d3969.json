@@ -1,0 +1,34 @@
+{
+    "id": "s-b52b3d3969",
+    "idempotencyKey": "pr-10000-92b7d042f63371f9|1|NEGATIVE|plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/KaptStubConverter.kt|b46aaf0fca38ae3fb1b7fb9ae55885c9f7708f10|656:661",
+    "fileRevision": {
+        "path": "plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/KaptStubConverter.kt",
+        "revision": "b46aaf0fca38ae3fb1b7fb9ae55885c9f7708f10",
+        "expectedRanges": [
+            {
+                "start": 656,
+                "end": 661
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10000,
+        "title": "[KAPT] Handle nested error types in KAPT supertypes",
+        "discussionMessages": [
+            "This reveals a couple of bugs in ErrorTypeCorrector.\n1. `class Fn : Base<Gen>(), () -> Unit` leads to generation of `implements Function0<kotlin.Unit>` without an import.\n2. `typealias H<T> = Two<String, T>` and then `class Alias : H<Gen>()` leads to generation of `Two<String>`, which does not compile.",
+            "Also,\n\n`typealias GA = GeneratedClass`, `class ErrAlias : Base<GA>()` leads to `Base<error.NonExistentClass>`, instead of `Base<GeneratedClass>`.",
+            "1. I have changed it so FunctionN becomes fully qualified.\n2. I did not get that result, it generated Two<java.lang.String, Gen>, but I have added that to the tests.",
+            "Please, also add a test with a member function - `fun f(): H<Gen>`",
+            "I added the member function to the previous test."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/KaptStubConverter.kt\n+++ b/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/KaptStubConverter.kt\n@@ -56,6 +56,7 @@\n import org.jetbrains.kotlin.fir.references.toResolvedEnumEntrySymbol\n import org.jetbrains.kotlin.fir.resolve.diagnostics.ConeUnresolvedError\n import org.jetbrains.kotlin.fir.resolve.diagnostics.ConeUnresolvedNameError\n+import org.jetbrains.kotlin.fir.resolve.forEachExpandedType\n import org.jetbrains.kotlin.fir.resolve.fullyExpandedType\n import org.jetbrains.kotlin.fir.resolve.providers.firProvider\n import org.jetbrains.kotlin.fir.resolve.providers.symbolProvider\n@@ -634,13 +632,0 @@\n-            IdentityHashMap<ConeKotlinType, Boolean>()\n-        )\n-\n-        fun check(type: ConeKotlinType): Boolean {\n-            if (!visited.add(type)) return false\n-            val errorsFound = when (type) {\n-                is ConeErrorType -> true\n-\n-                is ConeClassLikeType ->\n-                    type.typeArguments.any { it.type?.let(::check) == true }\n-\n-                is ConeFlexibleType ->\n-                    check(type.lowerBound) ||\n@@ -692,9 +651,14 @@\n \n         val [superClass, superInterfaces] = partitionSuperTypes(firClass) ?: return defaultSuperTypes\n \n-        val hasErrorTypes = firClass.superTypeRefs\n-            .filter { it.source?.kind == KtRealSourceElementKind }\n-            .any { it.coneType.hasNestedErrorTypes() }\n+        val session = kaptContext.firSession ?: return defaultSuperTypes\n+\n+        val hasErrorTypes = (listOfNotNull(superClass) + superInterfaces).any { typeRef ->\n+            typeRef.coneType.forEachExpandedType(session) {\n+                if (it is ConeErrorType) return@any true\n+            }\n+            false\n+        }\n \n         if ((superClass == null) == (defaultSuperTypes.superClass == null) &&\n             superInterfaces.size == defaultSuperTypes.interfaces.size &&\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10000#discussion_r4631151017"
+    },
+    "label": "NEGATIVE",
+    "description": "The KAPT supertype check visits expanded types, allowing an unresolved type nested inside a type alias to trigger correction.",
+    "provenance": {
+        "workItemId": "pr-10000-92b7d042f63371f9",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

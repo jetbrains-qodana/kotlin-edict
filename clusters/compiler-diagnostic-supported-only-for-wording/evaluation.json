@@ -1,0 +1,80 @@
+{
+    "inspectionHash": "06d7da3eceb458ecca3ecf4a35d5fb9d8f0453a54dd209827cbb4d56cccefb29",
+    "exampleSetDigest": "3fd69ef824af2ceac3fcf7d844281565b1745c935405b30e7f88421eb66dfe6d",
+    "examples": {
+        "block-bodied-diagnostic-forwarder": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "fir-c-spread-is-only-supported": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "fir-c-spread-is-supported-only": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 3,
+            "weight": 3
+        },
+        "fir-objc-spread-is-only-supported": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "fir-objc-spread-is-supported-only": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "native-ir-variadic-spread-wording": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "shared-native-variadic-spread-diagnostic": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "split-support-phrase-across-literals": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unrelated-map-put-option-help": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "when-branch-diagnostic-message": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "699be70bc8a3933749e7ef1cc9b8e4440f6ba4cf",
+        "totalFindings": 3,
+        "reviewedFindings": 3,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/g4rgBG"
+    },
+    "inspectionName": "Placement of 'only' in compiler diagnostic wording",
+    "inspectionDescription": "<html><body>\nReports forms such as <code>is supported only for</code> in literal message text, including adjacent\nstring literals, passed to recognized compiler diagnostic APIs or their direct same-file wrappers.\nFor consistent wording, use <code>is only supported for</code>.\n</body></html>",
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

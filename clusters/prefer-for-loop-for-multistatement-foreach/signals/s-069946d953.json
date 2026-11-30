@@ -1,0 +1,32 @@
+{
+    "id": "s-069946d953",
+    "idempotencyKey": "pr-9511-846f4c37a8fdd412|0|POSITIVE|compiler/cli/cli-js/src/org/jetbrains/kotlin/cli/pipeline/web/WebFir2IrPipelinePhase.kt|8f2b2e94235c4b82eaa17fa8b227c269d75d49ec|79:79",
+    "fileRevision": {
+        "path": "compiler/cli/cli-js/src/org/jetbrains/kotlin/cli/pipeline/web/WebFir2IrPipelinePhase.kt",
+        "revision": "8f2b2e94235c4b82eaa17fa8b227c269d75d49ec",
+        "expectedRanges": [
+            {
+                "start": 79,
+                "end": 79
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9511,
+        "title": "[IR] Stop reading module dependencies from ModuleDescriptor on the second compilation stage",
+        "discussionMessages": [
+            "/final",
+            "nit: could you please replace it with a `for` loop, as per [the style guide](https://kotlinlang.org/docs/coding-conventions.html#loops)?",
+            "Thx!"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-js/src/org/jetbrains/kotlin/cli/pipeline/web/WebFir2IrPipelinePhase.kt\n+++ b/compiler/cli/cli-js/src/org/jetbrains/kotlin/cli/pipeline/web/WebFir2IrPipelinePhase.kt\n@@ -76,7 +76,7 @@\n         var builtInsModule: KotlinBuiltIns? = null\n         val dependencies = mutableListOf<ModuleDescriptorImpl>()\n \n-        resolvedLibraries.forEach { resolvedLibrary ->\n+        for (resolvedLibrary in resolvedLibraries) {\n             val storageManager = LockBasedStorageManager(\"ModulesStructure\")\n \n             val moduleName = special(\"<${resolvedLibrary.uniqueName}>\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9511#discussion_r4630578470"
+    },
+    "label": "POSITIVE",
+    "description": "A multistatement traversal of resolved libraries uses a forEach lambda to update module dependencies and built-ins state.",
+    "provenance": {
+        "workItemId": "pr-9511-846f4c37a8fdd412",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

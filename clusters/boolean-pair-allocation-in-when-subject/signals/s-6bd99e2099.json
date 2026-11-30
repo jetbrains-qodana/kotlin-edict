@@ -1,0 +1,34 @@
+{
+    "id": "s-6bd99e2099",
+    "idempotencyKey": "pr-9268-00cc9077724feba1|0|POSITIVE|compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/dce/utils.kt|bfdb39c30c4bffc87432107982310cf0d0576aa7|100:101,110:111",
+    "fileRevision": {
+        "path": "compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/dce/utils.kt",
+        "revision": "bfdb39c30c4bffc87432107982310cf0d0576aa7",
+        "expectedRanges": [
+            {
+                "start": 100,
+                "end": 101
+            },
+            {
+                "start": 110,
+                "end": 111
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9268,
+        "title": "[JS] Effect analysis bug fixes",
+        "discussionMessages": [
+            "Instead of creating a `Pair`, let's use plain old logical expressions\n\n```suggestion\n            return when {\n                receiverEffects && valueEffects -> {\n                    buildComposite(\n                        expression.type,\n                        listOf(\n                            expression.receiver!!.transform(this, null),\n                            expression.value.transform(this, null),\n                        )\n                    )\n                }\n                receiverEffects && !valueEffects -> expression.receiver!!.transform(this, null)\n                !receiverEffects && valueEffects -> expression.value.transform(this, null)\n                else -> buildComposite(expression.type)\n            }\n```"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/dce/utils.kt\n+++ b/compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/dce/utils.kt\n@@ -97,8 +97,8 @@\n         if (expression.symbol.owner !in usefulDeclarations) {\n             val receiverEffects = expression.receiver?.computeEffectsKind(context) == EffectsKind.WRITE\n             val valueEffects = expression.value.computeEffectsKind(context) == EffectsKind.WRITE\n-            return when (receiverEffects to valueEffects) {\n-                true to true -> {\n+            return when {\n+                receiverEffects && valueEffects -> {\n                     buildComposite(\n                         expression.type,\n                         listOf(\n@@ -107,8 +107,8 @@\n                         )\n                     )\n                 }\n-                true to false -> expression.receiver!!.transform(this, null)\n-                false to true -> expression.value.transform(this, null)\n+                receiverEffects && !valueEffects -> expression.receiver!!.transform(this, null)\n+                !receiverEffects && valueEffects -> expression.value.transform(this, null)\n                 else /* false to false */ -> buildComposite(expression.type)\n             }\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9268#discussion_r4380235029"
+    },
+    "label": "POSITIVE",
+    "description": "The branch selection constructs pairs from two Boolean flags and from the case literals just to test their combinations.",
+    "provenance": {
+        "workItemId": "pr-9268-00cc9077724feba1",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "id": "wasm-compatibility-companion-default",
+    "fileName": "CustomWasmCompilerSecondStageEnvironmentConfigurator.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

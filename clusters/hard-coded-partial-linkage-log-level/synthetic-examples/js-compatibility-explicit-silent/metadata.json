@@ -1,0 +1,11 @@
+{
+    "id": "js-compatibility-explicit-silent",
+    "fileName": "CustomJsCompilerSecondStageEnvironmentConfigurator.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

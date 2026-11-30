@@ -27,5 +27,5 @@
         "workItemId": "pr-9367-53df35c5b9d0a1d8",
         "analysisBatchId": "64f12ad47ee4a535288f5a3f"
     },
-    "syntheticExampleId": "wasm-silent-partial-linkage-log-level"
+    "syntheticExampleId": "wasm-compatibility-explicit-silent"
 }

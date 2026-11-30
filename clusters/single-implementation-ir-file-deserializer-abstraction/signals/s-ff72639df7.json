@@ -1,0 +1,35 @@
+{
+    "id": "s-ff72639df7",
+    "idempotencyKey": "pr-10052-c02fca859102e331|1|NEGATIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrFileDeserializer.kt|80eb23181dd79351543758b24ae6ac15cf7e42a4|34:39",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrFileDeserializer.kt",
+        "revision": "80eb23181dd79351543758b24ae6ac15cf7e42a4",
+        "expectedRanges": [
+            {
+                "start": 34,
+                "end": 39
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10052,
+        "title": "[IR] Simplify IrFileDeserializer and FileDeserializationState classes",
+        "discussionMessages": [
+            "Well, I specifically split the interface and implementation to make the API more visible. Is there a strong reason to roll it back?",
+            "I believe there is no strong reason to separate them unless we are going to have another implementation.",
+            "I did it for two reasons\r\n1. To have an explicit API. It also helped to see that some methods were hacky and we can simplify them.\r\n2. To understand, that are the guarantees/sematic of this deserializer. It is much easier to grasp it when you look at the small interface.",
+            "Let's please first make a great rework inside and retire/drop obsolete or badly designed methods. Then, we can think about extracting some API that could be a public Linker API.\r\n",
+            "Then please create a tech dept ticket",
+            "It's there: [KT-84839](https://youtrack.jetbrains.com/issue/KT-84839) Extract clean interface from `KotlinIrLinker`"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrFileDeserializer.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrFileDeserializer.kt\n@@ -22,7 +22,6 @@\n import org.jetbrains.kotlin.name.FqName\n import org.jetbrains.kotlin.name.Name\n import org.jetbrains.kotlin.protobuf.ExtensionRegistryLite\n-import org.jetbrains.kotlin.utils.addToStdlib.runIf\n import org.jetbrains.kotlin.backend.common.serialization.proto.FileEntry as ProtoFileEntry\n import org.jetbrains.kotlin.backend.common.serialization.proto.IdSignature as ProtoIdSignature\n import org.jetbrains.kotlin.backend.common.serialization.proto.IrAnnotation as ProtoAnnotation\n@@ -32,37 +31,18 @@\n import org.jetbrains.kotlin.backend.common.serialization.proto.IrStatement as ProtoStatement\n import org.jetbrains.kotlin.backend.common.serialization.proto.IrType as ProtoType\n \n-abstract class IrFileDeserializer {\n-    abstract val file: IrFile\n-    abstract val symbolDeserializer: IrSymbolDeserializer\n-    abstract val declarationDeserializer: IrDeclarationDeserializer\n-    abstract val reversedSignatureIndex: Map<IdSignature, Int>\n-\n-    abstract fun deserializeDeclaration(idSig: IdSignature): IrDeclaration?\n-\n-    /**\n-     * Deserializes file-level annotations for the current [IrFile].\n-     *\n-     * The actual deserialization happens just once on the first invocation.\n-     * The subsequent invocations have no effect.\n-     *\n-     * @return If the annotations have been actually deserialized on this invocation.\n-     */\n-    abstract fun deserializeFileImplicitDataIfFirstUse(): Boolean\n-\n-    abstract fun getAllMatchingSignatures(callableId: CallableId, signatureKind: BinarySymbolData.SymbolKind): List<IdSignature>\n-}\n-\n-class IrFileDeserializerImpl(\n-    override val file: IrFile,\n+class IrFileDeserializer(\n+    val file: IrFile,\n     private val libraryFile: IrLibraryFile,\n     fileProto: ProtoFile,\n-    override val symbolDeserializer: IrSymbolDeserializer,\n-    override val declarationDeserializer: IrDeclarationDeserializer,\n-) : IrFileDeserializer() {\n-    override val reversedSignatureIndex = fileProto.declarationIdList.associateBy { symbolDeserializer.deserializeIdSignature(it) }\n+    val symbolDeserializer: IrSymbolDeserializer,\n+    private val declarationDeserializer: IrDeclarationDeserializer,\n+) {\n+    val reversedSignatureIndex: Map<IdSignature, Int> = fileProto.declarationIdList.associateBy { topLevelDeclarationIndex ->\n+        symbolDeserializer.deserializeIdSignature(topLevelDeclarationIndex)\n+    }\n \n-    private val callableIdToSignature = buildMap<CallableId, MutableList<IdSignature>> {\n+    private val callableIdToSignature: Map<CallableId, List<IdSignature>> = buildMap<CallableId, MutableList<IdSignature>> {\n         reversedSignatureIndex.keys.forEach { idSig ->\n             if (idSig !is IdSignature.CommonSignature) return@forEach\n             if (idSig.isClassSignature()) return@forEach\n@@ -74,7 +54,7 @@\n     /** Once deserialized this property is set to `null`. */\n     private var protoAnnotationsPendingDeserialization: List<ProtoAnnotation>? = fileProto.annotationList\n \n-    override fun deserializeDeclaration(idSig: IdSignature): IrDeclaration? {\n+    internal fun deserializeDeclaration(idSig: IdSignature): IrDeclaration? {\n         val proto = loadTopLevelDeclarationProto(idSig)\n         if (!declarationDeserializer.deserializeTypeAliases && proto.declaratorCase == ProtoDeclaration.DeclaratorCase.IR_TYPE_ALIAS)\n             return null\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10052#discussion_r4663469205"
+    },
+    "label": "NEGATIVE",
+    "description": "IrFileDeserializer is a single concrete class that owns its deserialization operations without a separate abstract API and implementation class.",
+    "provenance": {
+        "workItemId": "pr-10052-c02fca859102e331",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

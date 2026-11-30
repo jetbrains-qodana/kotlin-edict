@@ -1,0 +1,31 @@
+{
+    "id": "s-8f7a382439",
+    "idempotencyKey": "pr-10052-25efe0bd82305797|1|NEGATIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleDeserializer.kt|80eb23181dd79351543758b24ae6ac15cf7e42a4|133:133",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleDeserializer.kt",
+        "revision": "80eb23181dd79351543758b24ae6ac15cf7e42a4",
+        "expectedRanges": [
+            {
+                "start": 133,
+                "end": 133
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10052,
+        "title": "[IR] Simplify IrFileDeserializer and FileDeserializationState classes",
+        "discussionMessages": [
+            "In this form I would vote to make it abstract and force other implementations to declare Unit-returning method. This way it is safer if someone would like to make a new implementation of IrModuleDeserializer.",
+            "Fixed in new commit"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleDeserializer.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/IrModuleDeserializer.kt\n@@ -17,6 +17,7 @@\n import org.jetbrains.kotlin.name.CallableId\n import org.jetbrains.kotlin.name.FqName\n import org.jetbrains.kotlin.name.StandardClassIds\n+import org.jetbrains.kotlin.utils.putToMultiMap\n \n fun IrSymbol.kind(): BinarySymbolData.SymbolKind {\n     return when (this) {\n@@ -119,11 +120,20 @@\n \n     val compatibilityMode: CompatibilityMode get() = CompatibilityMode(libraryAbiVersion)\n \n-    open fun collectAllMatchingSignatures(\n-        callableId: CallableId,\n-        signatureKind: BinarySymbolData.SymbolKind,\n+    /**\n+     * Collects signatures of all top-level callables matching the given [topLevelCallableId]\n+     * that are defined in this module, and adds them to [output].\n+     *\n+     * **This is an internal API of the linker.** It is only supposed to be called by [KotlinIrLinker]\n+     * and overridden by implementations of [IrModuleDeserializer]. Everyone else should use\n+     * [KotlinIrLinker.getAllMatchingSignatures] instead.\n+     *\n+     * If there are no matching callables in this module, [output] is left unchanged.\n+     */\n+    abstract fun collectAllMatchingSignatures(\n+        topLevelCallableId: TopLevelCallableIdAndKind,\n         output: MutableCollection<IdSignature>,\n-    ) = Unit\n+    )\n }\n \n fun IrModuleDeserializer.deserializeIrSymbolOrFail(idSig: IdSignature, symbolKind: BinarySymbolData.SymbolKind): IrSymbol =\n@@ -167,12 +177,13 @@\n         delegate.contributedPackageNames?.let { addAll(it) }\n     }\n \n-    private val irBuiltInsCallableIdMap: Map<CallableId, MutableList<IdSignature>> by lazy {\n-        buildMap {\n+    private val irBuiltInsCallableIdMap: Map<TopLevelCallableIdAndKind, List<IdSignature>> by lazy {\n+        buildMap<TopLevelCallableIdAndKind, MutableList<IdSignature>> {\n             syntheticProvider.operatorsPackageFragment.declarations.forEach {\n                 val symbol = (it as IrSymbolOwner).symbol\n                 val callableId = CallableId(it.getPackageFragment().packageFqName, (it as IrDeclarationWithName).name)\n-                getOrPut(callableId) { mutableListOf() } += symbol.signature!!\n+\n+                putToMultiMap(TopLevelCallableIdAndKind(callableId, symbol.kind()), symbol.signature!!)\n             }\n         }\n     }\n@@ -251,11 +262,10 @@\n     }\n \n     override fun collectAllMatchingSignatures(\n-        callableId: CallableId,\n-        signatureKind: BinarySymbolData.SymbolKind,\n+        topLevelCallableId: TopLevelCallableIdAndKind,\n         output: MutableCollection<IdSignature>,\n     ) {\n-        irBuiltInsCallableIdMap[callableId]?.let { output += it }\n-        delegate.collectAllMatchingSignatures(callableId, signatureKind, output)\n+        irBuiltInsCallableIdMap[topLevelCallableId]?.let { output += it }\n+        delegate.collectAllMatchingSignatures(topLevelCallableId, output)\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10052#discussion_r4663580651"
+    },
+    "label": "NEGATIVE",
+    "description": "The abstract signature collector requires concrete module deserializers to provide an implementation instead of inheriting a silent no-op.",
+    "provenance": {
+        "workItemId": "pr-10052-25efe0bd82305797",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

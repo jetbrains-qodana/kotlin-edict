@@ -1,0 +1,11 @@
+{
+    "id": "shared-package-json-target-side-effect",
+    "fileName": "setupSharedNpmSubproject.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 23,
+            "end": 23
+        }
+    ]
+}

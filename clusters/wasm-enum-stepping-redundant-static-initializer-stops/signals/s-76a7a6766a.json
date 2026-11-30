@@ -1,0 +1,34 @@
+{
+    "id": "s-76a7a6766a",
+    "idempotencyKey": "pr-9837-971bf85e8001af52|0|POSITIVE|compiler/testData/debug/stepping/enumWithSyntheticCode.kt|d91204de42c31ebd248ff542d29970fb2c0a2991|59:60,70:70",
+    "fileRevision": {
+        "path": "compiler/testData/debug/stepping/enumWithSyntheticCode.kt",
+        "revision": "d91204de42c31ebd248ff542d29970fb2c0a2991",
+        "expectedRanges": [
+            {
+                "start": 59,
+                "end": 60
+            },
+            {
+                "start": 70,
+                "end": 70
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9837,
+        "title": "[test] Run JS stepping tests in ES6 mode",
+        "discussionMessages": [
+            "why double `$E$static_init` calls?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/debug/stepping/enumWithSyntheticCode.kt\n+++ b/compiler/testData/debug/stepping/enumWithSyntheticCode.kt\n@@ -55,19 +55,12 @@\n // EXPECTATIONS WASM_JS\n // test.kt:16 $box (6)\n // test.kt:6 $E$static_init (4)\n-// test.kt:16 $E.<init> (6)\n-// test.kt:6 $E$static_init (4)\n-// test.kt:7 $E$static_init (4)\n-// test.kt:16 $E.<init> (6)\n // test.kt:7 $E$static_init (4)\n // test.kt:8 $E$static_init (4)\n-// test.kt:10 $E$Z.<init> (20)\n-// test.kt:16 $E.<init> (6)\n // test.kt:10 $E$Z.<init> (20, 12)\n // test.kt:3 $example (27)\n // test.kt:10 $E$Z.<init> (12)\n // test.kt:8 $E$static_init (4)\n-// test.kt:10 $E$static_init (20)\n // test.kt:16 $box (6)\n // test.kt:17 $box (6)\n // test.kt:6 $E$static_init (4)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9837#discussion_r4616940902"
+    },
+    "label": "POSITIVE",
+    "description": "The Wasm stepping assertions include redundant enum static-initializer stops around generated constructor frames.",
+    "provenance": {
+        "workItemId": "pr-9837-971bf85e8001af52",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

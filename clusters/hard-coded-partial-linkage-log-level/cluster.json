@@ -1,6 +1,11 @@
 {
     "id": "hard-coded-partial-linkage-log-level",
     "language": "Kotlin",
-    "status": "Pending",
-    "predecessorId": "hard-coded-partial-linkage-log-level"
+    "status": "Generated",
+    "processedSignalIds": [
+        "s-1074d4316c",
+        "s-5ab3a20d44",
+        "s-ceef4a75ac",
+        "s-d9b2ad8af2"
+    ]
 }

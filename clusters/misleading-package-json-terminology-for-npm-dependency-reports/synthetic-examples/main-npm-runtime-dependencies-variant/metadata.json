@@ -1,0 +1,6 @@
+{
+    "id": "main-npm-runtime-dependencies-variant",
+    "fileName": "setupSharedNpmSubproject.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

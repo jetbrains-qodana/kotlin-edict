@@ -1,0 +1,68 @@
+{
+    "inspectionHash": "093167e62cb52cda606189a08de0d9f934ffabcf635eea3aa770388b49096d8f",
+    "exampleSetDigest": "725f7a7343771705b3112c7eb31c0874414e8a179123e7d60161333c557de2a7",
+    "examples": {
+        "js-only-metadata-cache-path": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "s-6ccbb6a395": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "s-991af688cd": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "s-a9aa1dfc5b": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "s-e3523eee8e": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "shared-cache-construction-with-registration": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "shared-cache-path-primary-constructor-property": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "shared-cache-through-generic-manager": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "699be70bc8a3933749e7ef1cc9b8e4440f6ba4cf",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/Wy8KRn"
+    },
+    "inspectionName": "JavaScript-specific name for a shared Klib cache",
+    "inspectionDescription": "<html><body>\nReports JavaScript-qualified names in the shared incremental Klib cache, manager, and runner.\nThe inspection checks variables initialized directly from the shared cache API, and variables\npassed directly as paths to the shared cache constructor. Use platform-neutral names in shared\ncode so that these caches and paths do not appear exclusive to JavaScript.\n</body></html>",
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

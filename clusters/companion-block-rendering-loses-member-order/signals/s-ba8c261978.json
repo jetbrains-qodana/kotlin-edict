@@ -1,0 +1,31 @@
+{
+    "id": "s-ba8c261978",
+    "idempotencyKey": "pr-9664-53e971b3ec5878ab|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/rendering/classifierRenderers.kt|37220ada79defc530f7a634deab02f5ac3afcb0a|180:187",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/rendering/classifierRenderers.kt",
+        "revision": "37220ada79defc530f7a634deab02f5ac3afcb0a",
+        "expectedRanges": [
+            {
+                "start": 180,
+                "end": 187
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9664,
+        "title": "KT-91431 [Analysis API] Render companion extensions and companion block members as companion declarations",
+        "discussionMessages": [
+            "The current implementation ignores the user-provided ordering. To compare, the Kotlin stub builder (`org.jetbrains.kotlin.analysis.decompiler.stub.CallableClsStubBuilderKt#createDeclarationsStubs()`) preserves the order of declarations, wrapping them with (potentially multiple) companion blocks if needed. Maybe we can do something similar?",
+            "Done: 761dc7c4ce3b, tests in a061de5c254e, adc390845715, 9a39c2ea6f70"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/rendering/classifierRenderers.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/rendering/classifierRenderers.kt\n@@ -164,30 +164,32 @@\n \n             output.withIndent {\n                 val enumEntries = members.filterIsInstance<KaEnumEntrySymbol>()\n-                val [companionBlockMembers, otherMembers] = members\n-                    .filter { it !is KaEnumEntrySymbol }\n-                    .partition { it is KaCallableSymbol && it.isCompanion }\n+                val otherMembers = members.filter { it !is KaEnumEntrySymbol }\n \n                 enumEntries.forEachIndexed { index, entry ->\n                     output.newLine()\n                     render(entry, KaPiece.Symbol)\n                     when {\n                         index < enumEntries.lastIndex -> output.punctuation(\",\")\n-                        otherMembers.isNotEmpty() || companionBlockMembers.isNotEmpty() -> output.punctuation(\";\")\n+                        otherMembers.isNotEmpty() -> output.punctuation(\";\")\n                     }\n                 }\n \n-                renderMembers(otherMembers, afterOtherContent = enumEntries.isNotEmpty())\n-\n-                if (companionBlockMembers.isNotEmpty()) {\n-                    renderLineBreak(afterOtherContent = enumEntries.isNotEmpty() || otherMembers.isNotEmpty())\n-                    output.keyword(KtTokens.COMPANION_KEYWORD)\n-                    output.punctuation(\"{\")\n-                    output.withIndent {\n-                        renderMembers(companionBlockMembers, afterOtherContent = false)\n+                var afterOtherContent = enumEntries.isNotEmpty()\n+                for (run in otherMembers.splitIntoRuns { it.isCompanionBlockMember }) {\n+                    if (run.first().isCompanionBlockMember) {\n+                        renderLineBreak(afterOtherContent)\n+                        output.keyword(KtTokens.COMPANION_KEYWORD)\n+                        output.punctuation(\"{\")\n+                        output.withIndent {\n+                            renderMembers(run, afterOtherContent = false)\n+                        }\n+                        output.newLine()\n+                        output.punctuation(\"}\")\n+                    } else {\n+                        renderMembers(run, afterOtherContent)\n                     }\n-                    output.newLine()\n-                    output.punctuation(\"}\")\n+                    afterOtherContent = true\n                 }\n             }\n \n@@ -219,6 +221,24 @@\n     }\n }\n \n+/** Whether the member is rendered in a `companion { }` block of its class. Enum entries are filtered out before the check. */\n+private val KaSymbol.isCompanionBlockMember: Boolean\n+    get() = this is KaCallableSymbol && isCompanion\n+\n+/**\n+ * Splits the list into runs of consecutive elements with the same [key], e.g., the members of each `companion { }` block and the members\n+ * between them.\n+ */\n+private inline fun <T> List<T>.splitIntoRuns(key: (T) -> Boolean): List<List<T>> = buildList<MutableList<T>> {\n+    for (element in this@splitIntoRuns) {\n+        val previousRun = lastOrNull()\n+        if (previousRun == null || key(previousRun.last()) != key(element)) {\n+            add(mutableListOf())\n+        }\n+        last().add(element)\n+    }\n+}\n+\n private object PrimaryConstructorRenderer : KaPieceRenderer<KaConstructorSymbol>(KaPiece.PrimaryConstructor) {\n     context(session: KaSession, context: KaRenderingContext, output: KaRenderingOutput)\n     override fun render(value: KaConstructorSymbol, next: () -> Unit): Boolean {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9664#discussion_r4626390617"
+    },
+    "label": "POSITIVE",
+    "description": "Rendering all ordinary members first and all companion members in one trailing block loses the configured order between the two kinds of declaration.",
+    "provenance": {
+        "workItemId": "pr-9664-53e971b3ec5878ab",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

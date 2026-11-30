@@ -1,0 +1,32 @@
+{
+    "id": "s-a8b4470630",
+    "idempotencyKey": "pr-9511-dadc826eedfa9ad1|1|NEGATIVE|kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/driver/phases/K1Frontend.kt|ea92db67d433b0e114ff6c0845379a644c5441d9|144:144",
+    "fileRevision": {
+        "path": "kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/driver/phases/K1Frontend.kt",
+        "revision": "ea92db67d433b0e114ff6c0845379a644c5441d9",
+        "expectedRanges": [
+            {
+                "start": 144,
+                "end": 144
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9511,
+        "title": "[IR] Stop reading module dependencies from ModuleDescriptor on the second compilation stage",
+        "discussionMessages": [
+            "Overall OK. Just one question",
+            "Where does the condition `takeIf { !isStdlib }` come from?",
+            "It only kept the old behavior: linkKlibs didn't find the forward declarations module when the compiled module is named stdlib. After the rebase onto master, 1ba1aec7e3c3 no longer sets the module's dependencies in that case, so there is nothing to keep, and I removed the condition."
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/driver/phases/K1Frontend.kt\n+++ b/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/driver/phases/K1Frontend.kt\n@@ -163,10 +126,10 @@\n                 directExpectedByDependencies = resolvedModuleDescriptors.refinesModules.toList(),\n                 allExpectedByDependencies = resolvedModuleDescriptors.refinesModules\n         ))\n     } else {\n         assert(resolvedModuleDescriptors.resolvedDescriptors.isEmpty())\n-        moduleContext.setDependencies(module)\n         // [K][Suspend]FunctionN belong to stdlib.\n-        additionalPackages += functionInterfacePackageFragmentProvider(projectContext.storageManager, module)\n+        additionalPackages += functionInterfacePackageFragmentProvider(storageManager, module)\n     }\n-    return FrontendOutputs(\n+    module.initialize(\n+            CompositePackageFragmentProvider(\n@@ -173,9 +141,7 @@\n+    return K1FrontendPhaseOutput(\n             moduleDescriptor = module,\n             klibModuleDescriptors = klibModuleDescriptors,\n-            forwardDeclarationsModule = resolvedModuleDescriptors.forwardDeclarationsModule.takeIf { !isStdlib },\n-            trace = BindingTraceContext(projectContext.project),\n-            moduleContext = moduleContext,\n-            additionalPackages = additionalPackages,\n+            forwardDeclarationsModule = resolvedModuleDescriptors.forwardDeclarationsModule,\n     )\n }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9511#discussion_r4467504372"
+    },
+    "label": "NEGATIVE",
+    "description": "The frontend output passes the resolved forward-declarations module directly after the stdlib branch stops setting descriptor dependencies.",
+    "provenance": {
+        "workItemId": "pr-9511-dadc826eedfa9ad1",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

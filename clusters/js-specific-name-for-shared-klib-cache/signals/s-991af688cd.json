@@ -1,0 +1,32 @@
+{
+    "id": "s-991af688cd",
+    "idempotencyKey": "pr-9876-83175c2730f4db1c|1|NEGATIVE|compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalCachesManager.kt|7aad4f1ed551dfa3f182fae21bfa8a1310212131|101:101",
+    "fileRevision": {
+        "path": "compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalCachesManager.kt",
+        "revision": "7aad4f1ed551dfa3f182fae21bfa8a1310212131",
+        "expectedRanges": [
+            {
+                "start": 101,
+                "end": 101
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9876,
+        "title": "Implement Native Klib IC. Part 1",
+        "discussionMessages": [
+            "LGTM; consider my comments before merging.",
+            "nit: should it be klibCacheFile?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalCachesManager.kt\n+++ b/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalCachesManager.kt\n@@ -89,11 +89,15 @@\n     ).apply { registerCache() }\n }\n \n+enum class KlibCachePlatform {\n+    JS, Wasm, Native\n+}\n+\n class IncrementalKlibCachesManager(\n     icContext: IncrementalCompilationContext,\n     cachesRootDir: File,\n-    childDir: String,\n+    targetPlatform: KlibCachePlatform,\n ) : IncrementalCachesManager<IncrementalKlibCache>(icContext, cachesRootDir) {\n-    private val jsCacheFile = File(cachesRootDir, childDir).apply { mkdirs() }\n-    override val platformCache = IncrementalKlibCache(jsCacheFile, icContext).apply { registerCache() }\n+    private val klibCacheFile = File(cachesRootDir, targetPlatform.name.lowercase()).apply { mkdirs() }\n+    override val platformCache = IncrementalKlibCache(klibCacheFile, icContext).apply { registerCache() }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9876#discussion_r4613308888"
+    },
+    "label": "NEGATIVE",
+    "description": "The shared Klib caches manager names its platform cache directory for Klibs rather than for JS alone.",
+    "provenance": {
+        "workItemId": "pr-9876-83175c2730f4db1c",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    },
+    "syntheticExampleId": "s-991af688cd"
+}

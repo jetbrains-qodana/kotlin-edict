@@ -1,0 +1,12 @@
+{
+    "id": "symbol-identity-array-dot-of-overload",
+    "fileName": "ArrayOfUtils.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 33,
+            "end": 33
+        }
+    ],
+    "contextPath": "compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/ir/ArrayOfUtils.kt"
+}

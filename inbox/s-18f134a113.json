@@ -1,0 +1,32 @@
+{
+    "id": "s-18f134a113",
+    "idempotencyKey": "pr-10097-e3a778310a9032ef|0|POSITIVE|compiler/psi/parser/build.gradle.kts|58908df278edd8947813d8ef62638296c97a5d37|42:42",
+    "fileRevision": {
+        "path": "compiler/psi/parser/build.gradle.kts",
+        "revision": "58908df278edd8947813d8ef62638296c97a5d37",
+        "expectedRanges": [
+            {
+                "start": 42,
+                "end": 42
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10097,
+        "title": "[Repo] Update to Gradle 9.9.2",
+        "discussionMessages": [
+            "/final",
+            "Now this `TODO` looks a bit misleading, I suggest removing this line because the skeleton is not being downloaded or at least rephrasing:\n\n```\n// TODO: KT-77207 (Use JFlex embedded skeleton)\n```\n\nAlso I've noticed the issue is incorrect, the right one is `KT-77207`.",
+            "Updated"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/psi/parser/build.gradle.kts\n+++ b/compiler/psi/parser/build.gradle.kts\n@@ -39,7 +39,7 @@\n     val flexFile = \"$lexerDir/$flexFileName\"\n     val generatedFile = layout.projectDirectory.file(\"$lexerDir/$generatedFileName\")\n     // skeleton source: https://github.com/JetBrains/intellij-community/blob/486d14622bd240ceccd844a0e65d7c69e7e44735/tools/lexer/idea-flex.skeleton\n-    // TODO: KT-77206 (Get rid of the skeleton downloading or use JFlex version instead of the commit hash) */\n+    // TODO: KT-77207 (Use JFlex embedded skeleton)\n     val skeletonFile = layout.projectDirectory.file(\"idea-flex.skeleton\")\n \n     val task = tasks.register<JavaExec>(taskName) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10097#discussion_r4685587905"
+    },
+    "label": "POSITIVE",
+    "description": "The lexer skeleton TODO still describes removing a download even though the build already reads a local skeleton.",
+    "provenance": {
+        "workItemId": "pr-10097-e3a778310a9032ef",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

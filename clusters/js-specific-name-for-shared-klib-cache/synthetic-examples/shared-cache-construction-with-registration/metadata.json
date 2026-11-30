@@ -1,0 +1,11 @@
+{
+    "id": "shared-cache-construction-with-registration",
+    "fileName": "IncrementalCachesManager.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

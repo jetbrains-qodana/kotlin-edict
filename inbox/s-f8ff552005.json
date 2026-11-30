@@ -1,0 +1,36 @@
+{
+    "id": "s-f8ff552005",
+    "idempotencyKey": "pr-9656-10baeb4b15f7d10d|1|NEGATIVE|compiler/testData/diagnostics/tests/kt55733.diag.txt|d70ac183d445ffdace27064e04569cf977428d47|3:3,5:5",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/kt55733.diag.txt",
+        "revision": "d70ac183d445ffdace27064e04569cf977428d47",
+        "expectedRanges": [
+            {
+                "start": 3,
+                "end": 3
+            },
+            {
+                "start": 5,
+                "end": 5
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9656,
+        "title": "KT-90628, KT-90631…: Enhance FIR diagnostics with additional context for various error messages",
+        "discussionMessages": [
+            "IMO `'constructor(): StringBuilder'` looks a bit strange here. I like that we check for the presence of constructors and their visibility. Maybe we just render `StringBuilder(...)` here if there is any constructor to call?",
+            "I was a bit hesitant to introduce a yet-another renderer for a declaration because I considered the options `MyClass(Int, String)` or `MyClass(a: Int, b: String)` - some mixes of \"declaration-site\" and \"use-site\" syntax, which might be a little confusing. But `MyClass(...)` sounds nice too 👍 ",
+            "Adjusted the renderer."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/tests/kt55733.diag.txt\n+++ b/compiler/testData/diagnostics/tests/kt55733.diag.txt\n@@ -1,5 +1,11 @@\n-/kt55733.kt:5:22: error: Classifier 'typealias Appendable = Appendable' does not have a companion object, so it cannot be used as an expression.\n+/kt55733.kt:7:22: error: Classifier 'typealias Appendable = Appendable' does not have a companion object, so it cannot be used as an expression.\n+\n+/kt55733.kt:8:25: error: Classifier 'typealias StringBuilder = StringBuilder' does not have a companion object, so it cannot be used as an expression. Did you intend to call the constructor 'StringBuilder()'?\n+\n+/kt55733.kt:9:21: error: Classifier 'typealias IllegalStateException = IllegalStateException' does not have a companion object, so it cannot be used as an expression. Did you intend to call the constructor 'IllegalStateException()'?\n+\n+/kt55733.kt:10:17: error: Classifier 'class Array<T> : Any, Cloneable, Serializable' does not have a companion object, so it cannot be used as an expression. Did you intend to call the constructor 'Array(...)'?\n \n-/kt55733.kt:6:25: error: Classifier 'typealias StringBuilder = StringBuilder' does not have a companion object, so it cannot be used as an expression. Did you intend to call 'constructor(): StringBuilder'?\n+/kt55733.kt:11:39: error: Classifier 'annotation class Retention : Annotation' does not have a companion object, so it cannot be used as an expression.\n \n-/kt55733.kt:7:21: error: Classifier 'typealias IllegalStateException = IllegalStateException' does not have a companion object, so it cannot be used as an expression. Did you intend to call 'constructor(): IllegalStateException'?\n+/kt55733.kt:12:30: error: Classifier 'class MyAbstractWithCtor : Any' does not have a companion object, so it cannot be used as an expression.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9656#discussion_r4513752049"
+    },
+    "label": "NEGATIVE",
+    "description": "The expected diagnostic shows the suggested constructor in call syntax, with the classifier name followed by parentheses.",
+    "provenance": {
+        "workItemId": "pr-9656-10baeb4b15f7d10d",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

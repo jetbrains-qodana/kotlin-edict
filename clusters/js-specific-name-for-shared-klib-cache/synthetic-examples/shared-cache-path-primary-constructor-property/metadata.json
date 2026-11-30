@@ -1,0 +1,11 @@
+{
+    "id": "shared-cache-path-primary-constructor-property",
+    "fileName": "IncrementalCachesManager.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

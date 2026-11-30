@@ -1,0 +1,31 @@
+{
+    "id": "s-9dfe51b77e",
+    "idempotencyKey": "pr-10097-26a389d52ffc2292|1|NEGATIVE|compiler/psi/parser/build.gradle.kts|d67352004bfa8819570d9126e9af62e76acb3350|43:43",
+    "fileRevision": {
+        "path": "compiler/psi/parser/build.gradle.kts",
+        "revision": "d67352004bfa8819570d9126e9af62e76acb3350",
+        "expectedRanges": [
+            {
+                "start": 43,
+                "end": 43
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10097,
+        "title": "[Repo] Update to Gradle 9.9.2",
+        "discussionMessages": [
+            "Instead of downloading skeleton on each build I suggest just adding the skeleton file right into the repo to prevent problems like \"Too Many Requests\". Previously we encountered such a problem with multiplatform-parsing, see https://github.com/JetBrains/kotlin/pull/7453 It also simplifies things around.",
+            "Done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/psi/parser/build.gradle.kts\n+++ b/compiler/psi/parser/build.gradle.kts\n@@ -10,15 +10,7 @@\n val flexGeneratorClasspath = configurations.resolvable(\"flexGeneratorClasspath\") {\n     extendsFrom(flexGeneratorDependencies)\n }\n \n-val flexSkeletonDependencies = configurations.dependencyScope(\"flexSkeletonDependencies\")\n-val flexSkeletonClasspath = configurations.resolvable(\"flexSkeletonClasspath\") {\n-    extendsFrom(flexSkeletonDependencies)\n-}\n-\n-// TODO: KT-77206 (Get rid of the skeleton downloading or use JFlex version instead of the commit hash)\n-val skeletonVersion = \"486d14622bd240ceccd844a0e65d7c69e7e44735\"\n-\n dependencies {\n     compileOnly(intellijCore())\n     compileOnly(libs.org.jetbrains.annotations)\n@@ -30,8 +22,6 @@\n         // It can be probably removed when https://github.com/JetBrains/intellij-deps-jflex/issues/10 is fixed.\n         isTransitive = false\n     }\n-\n-    flexSkeletonDependencies.name(\"JetBrains.intellij-community:idea-flex:$skeletonVersion@skeleton\")\n }\n \n sourceSets {\n@@ -48,7 +38,9 @@\n ): TaskProvider<JavaExec> {\n     val flexFile = \"$lexerDir/$flexFileName\"\n     val generatedFile = layout.projectDirectory.file(\"$lexerDir/$generatedFileName\")\n-    val skeletonFiles = files(flexSkeletonClasspath)\n+    // skeleton source: https://github.com/JetBrains/intellij-community/blob/486d14622bd240ceccd844a0e65d7c69e7e44735/tools/lexer/idea-flex.skeleton\n+    // TODO: KT-77207 (Use JFlex embedded skeleton)\n+    val skeletonFile = layout.projectDirectory.file(\"idea-flex.skeleton\")\n \n     val task = tasks.register<JavaExec>(taskName) {\n         classpath(flexGeneratorClasspath)\n@@ -62,18 +54,19 @@\n \n         inputs.file(flexFile)\n             .withPathSensitivity(PathSensitivity.RELATIVE)\n             .normalizeLineEndings()\n             .withPropertyName(\"flexFile\")\n-        inputs.files(skeletonFiles)\n+        inputs.file(skeletonFile)\n             .withPathSensitivity(PathSensitivity.RELATIVE)\n+            .normalizeLineEndings()\n             .withPropertyName(\"skeletonFile\")\n         outputs.file(generatedFile)\n             .withPropertyName(\"generatedFile\")\n \n         argumentProviders.add(CommandLineArgumentProvider {\n             listOf(\n                 \"--quiet\",\n-                \"-skel\", skeletonFiles.singleFile.absolutePath,\n+                \"-skel\", skeletonFile.asFile.absolutePath,\n                 \"-d\", lexerDir,\n                 \"--nobak\", // Prevent generating backup `.java~` files\n                 flexFile,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10097#discussion_r4683121992"
+    },
+    "label": "NEGATIVE",
+    "description": "Lexer generation uses a project-local skeleton file instead of resolving the skeleton as a remote artifact.",
+    "provenance": {
+        "workItemId": "pr-10097-26a389d52ffc2292",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

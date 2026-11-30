@@ -72,12 +72,52 @@
         "precision": 1.0
     },
     {
+        "clusterId": "compiler-diagnostic-supported-only-for-wording",
+        "digest": "06d7da3eceb458ecca3ecf4a35d5fb9d8f0453a54dd209827cbb4d56cccefb29",
+        "path": "inspections/compiler-diagnostic-supported-only-for-wording.inspection.kts",
+        "inspectionName": "Placement of 'only' in compiler diagnostic wording",
+        "inspectionDescription": "<html><body>\nReports forms such as <code>is supported only for</code> in literal message text, including adjacent\nstring literals, passed to recognized compiler diagnostic APIs or their direct same-file wrappers.\nFor consistent wording, use <code>is only supported for</code>.\n</body></html>",
+        "precision": 1.0
+    },
+    {
         "clusterId": "fir-status-construction-needs-qualified-modality-and-visibility",
         "digest": "1a052311028b9bfbb3b675e6b083bdf60cefb91ca4d46d87bf234f50b68e3d6b",
         "path": "inspections/fir-status-construction-needs-qualified-modality-and-visibility.inspection.kts",
         "inspectionName": "Unqualified modality or effective visibility in FIR status construction",
         "inspectionDescription": "<html><body>\nReports unqualified <code>Modality</code> entries and <code>EffectiveVisibility</code> objects\npassed directly to the corresponding parameters of FIR declaration status constructors.\nWrite the owner explicitly, such as <code>Modality.FINAL</code> or <code>EffectiveVisibility.Local</code>,\nso that the status argument is readable without inferring its type from the constructor or imports.\n</body></html>",
         "precision": 1.0
+    },
+    {
+        "clusterId": "hard-coded-partial-linkage-log-level",
+        "digest": "b404954d1cf9249f63b361a3cee565e8050ee953d54fc593309d09dcbc0fa5b1",
+        "path": "inspections/hard-coded-partial-linkage-log-level.inspection.kts",
+        "inspectionName": "Hard-coded SILENT partial-linkage log level",
+        "inspectionDescription": "<html><body>\nReports a direct <code>SILENT</code> enum entry passed as the log level to a\n<code>PartialLinkageConfig</code> constructor, except when directly mapping an\nenum's <code>SILENT</code> case in a <code>when</code> branch. This includes\na subjectless branch that directly compares a value of the same enum to its\n<code>SILENT</code> entry for equality.\nUse <code>PartialLinkageLogLevel.DEFAULT</code> when the configuration should follow\nthe production default rather than pinning the log level to <code>SILENT</code>.\n</body></html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "js-export-test-placed-in-runtime-only-suite",
+        "digest": "962082faadc158dc502b023f4dff2750c763d4976f827e076c6c469fc3032e9c",
+        "path": "inspections/js-export-test-placed-in-runtime-only-suite.inspection.kts",
+        "inspectionName": "Plain-box Kotlin/JS export test without a declaration-check directive",
+        "inspectionDescription": "<html><body>\n<p>Reports fixtures with <code>RUN_PLAIN_BOX_FUNCTION</code> and a resolved\n<code>kotlin.js.JsExport</code> annotation but no <code>CHECK_TYPESCRIPT_DECLARATIONS</code> directive.\nThe inspection does not infer which suite runs the fixture.</p>\n<p>Prefer the TypeScript export suite when an export regression should be checked both at runtime\nand in the generated <code>.d.ts</code> declarations.</p>\n</body></html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "js-specific-name-for-shared-klib-cache",
+        "digest": "093167e62cb52cda606189a08de0d9f934ffabcf635eea3aa770388b49096d8f",
+        "path": "inspections/js-specific-name-for-shared-klib-cache.inspection.kts",
+        "inspectionName": "JavaScript-specific name for a shared Klib cache",
+        "inspectionDescription": "<html><body>\nReports JavaScript-qualified names in the shared incremental Klib cache, manager, and runner.\nThe inspection checks variables initialized directly from the shared cache API, and variables\npassed directly as paths to the shared cache constructor. Use platform-neutral names in shared\ncode so that these caches and paths do not appear exclusive to JavaScript.\n</body></html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "native-interop-reuse-shared-array-factory-matcher",
+        "digest": "5fa2e135448f5f99c33219248e45386461856f84031b917dec9e78e5e2d8b67b",
+        "path": "inspections/native-interop-reuse-shared-array-factory-matcher.inspection.kts",
+        "inspectionName": "IR array-factory checks using class or symbol identity",
+        "inspectionDescription": "<html><body>\nReports class-identity checks for <code>Array.of</code> alongside the common IR array-factory helper,\nand Native IR spread checks that call a local identity-based matcher for <code>arrayOf</code> and <code>Array.of</code>.\nSkips a Native check when its <code>else</code> branch or the next guard after a direct return\nalready tests the shared matcher on the same call.\nPrefer <code>isArrayOfOrArrayDotOf()</code> where primitive-array factories are also allowed or have already\nbeen ruled out. The common helper recognizes primitive-array factories as well, so it is not a drop-in\nreplacement where the narrower contract matters.\n</body></html>",
+        "precision": 0.8
     },
     {
         "clusterId": "syntax-id-declarations-in-overly-general-package",

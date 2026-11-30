@@ -1,0 +1,35 @@
+{
+    "id": "s-f7c8c9ae7c",
+    "idempotencyKey": "pr-10000-45456c43010530a5|1|NEGATIVE|plugins/kapt/kapt-compiler/testData/converter/errorSuperclassCorrectErrorTypes.txt|b46aaf0fca38ae3fb1b7fb9ae55885c9f7708f10|239:239,566:566",
+    "fileRevision": {
+        "path": "plugins/kapt/kapt-compiler/testData/converter/errorSuperclassCorrectErrorTypes.txt",
+        "revision": "b46aaf0fca38ae3fb1b7fb9ae55885c9f7708f10",
+        "expectedRanges": [
+            {
+                "start": 239,
+                "end": 239
+            },
+            {
+                "start": 566,
+                "end": 566
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10000,
+        "title": "[KAPT] Handle nested error types in KAPT supertypes",
+        "discussionMessages": [
+            "The test is failing on CI.",
+            "My bad, I didn't modify the .txt file right, should be fixed now."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/kapt/kapt-compiler/testData/converter/errorSuperclassCorrectErrorTypes.txt\n+++ b/plugins/kapt/kapt-compiler/testData/converter/errorSuperclassCorrectErrorTypes.txt\n@@ -230,13 +230,13 @@\n  */\n @kotlin.Metadata()\n public final class SomeHolder extends test.ValueHolder<GeneratedClass> {\n-    @org.jetbrains.annotations.NotNull()\n-    private GeneratedClass foo;\n \n     public SomeHolder(@org.jetbrains.annotations.NotNull()\n     GeneratedClass foo) {\n         super(null);\n     }\n+    @org.jetbrains.annotations.NotNull()\n+    private GeneratedClass foo;\n \n     @org.jetbrains.annotations.NotNull()\n     public final GeneratedClass getFoo() {\n@@ -555,7 +555,6 @@\n  */\n @kotlin.Metadata()\n public class ValueHolder<T extends java.lang.Object> {\n-    private final T value = null;\n \n     public ValueHolder(T value) {\n         super();\n@@ -564,4 +563,5 @@\n     public final T getValue() {\n         return null;\n     }\n+    private final T value = null;\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10000#discussion_r4631104400"
+    },
+    "label": "NEGATIVE",
+    "description": "The KAPT expected stub output puts each holder backing field in the position emitted by the converter: after the constructor for SomeHolder and after the getter for ValueHolder.",
+    "provenance": {
+        "workItemId": "pr-10000-45456c43010530a5",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

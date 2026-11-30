@@ -1,0 +1,31 @@
+{
+    "id": "s-cb1f90f9e9",
+    "idempotencyKey": "pr-10000-9dee2d26004869fb|1|NEGATIVE|plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/ErrorTypeCorrector.kt|b46aaf0fca38ae3fb1b7fb9ae55885c9f7708f10|275:276",
+    "fileRevision": {
+        "path": "plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/ErrorTypeCorrector.kt",
+        "revision": "b46aaf0fca38ae3fb1b7fb9ae55885c9f7708f10",
+        "expectedRanges": [
+            {
+                "start": 275,
+                "end": 276
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10000,
+        "title": "[KAPT] Handle nested error types in KAPT supertypes",
+        "discussionMessages": [
+            "Now, all the type aliases are expanded, including the library ones. Maybe, expand only the source ones? Please, add a guard `typeAliasSymbol.fir.expandedTypeRef.delegatedTypeRef != null`. Also, please add a test with typealiases from libraries - `val a: ArrayList<Gen>`, `val m: HashMap<String, Gen>` and `class L : ArrayList<Gen>()`.",
+            "Done!"
+        ],
+        "diffPositiveToNegative": "--- a/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/ErrorTypeCorrector.kt\n+++ b/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/ErrorTypeCorrector.kt\n@@ -272,7 +272,8 @@\n             ?.let(session.symbolProvider::getClassLikeSymbolByClassId) as? FirTypeAliasSymbol\n \n         val baseExpression = when {\n-            typeAliasSymbol != null -> {\n+            typeAliasSymbol != null &&\n+                    (typeAliasSymbol.fir.expandedTypeRef as? FirResolvedTypeRef)?.delegatedTypeRef != null -> {\n                 return expandTypeAlias(typeAliasSymbol.fir, part.typeArgumentList.typeArguments, coneType)\n             }\n             abbreviatedType != null && coneType is ConeErrorType -> {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10000#discussion_r4643195555"
+    },
+    "label": "NEGATIVE",
+    "description": "KAPT's FIR qualifier conversion takes the direct alias expansion branch only if the alias's resolved expanded type has a delegated source reference, leaving library aliases without one to normal type mapping.",
+    "provenance": {
+        "workItemId": "pr-10000-9dee2d26004869fb",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

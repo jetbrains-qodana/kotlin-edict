@@ -1,1 +1,2 @@
 Created for Signal `s-0cd23672f1`.
+Invalid: Managed reconciliation could not complete even after retry: Edict rejected overseer completion because second-pass reduction task 180ac58a3c0b416abc55918ac744d625d2b2cdaff5a0034576de9a883c5ca5a7 remains failed, and its three Signals had reached the two-delegation limit. All 17 Signal assignments passed independent example and reference validation after retry and remain stored. The failed prerequisite blocked inspection generation and analysis.

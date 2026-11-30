@@ -1,0 +1,12 @@
+{
+    "id": "s-9fea9fd642-package-json-transfer",
+    "fileName": "SharedPackageJsonTransfer.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 51,
+            "end": 63
+        }
+    ],
+    "contextPath": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/KotlinNpmDependencyReportTask.kt"
+}

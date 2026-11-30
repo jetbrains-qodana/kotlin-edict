@@ -1,0 +1,6 @@
+{
+    "id": "js-only-metadata-cache-path",
+    "fileName": "IncrementalKlibCompilerRunner.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

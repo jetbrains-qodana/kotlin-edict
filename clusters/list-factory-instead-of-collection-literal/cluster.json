@@ -1,0 +1,5 @@
+{
+    "id": "list-factory-instead-of-collection-literal",
+    "language": "Kotlin",
+    "status": "Pending"
+}

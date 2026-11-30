@@ -1,0 +1,30 @@
+{
+    "id": "s-3be40f351c",
+    "idempotencyKey": "pr-9268-76f4b3d435451acf|0|NEGATIVE|js/js.translator/testData/box/effects/dynamicOpEffects.kt|983fe7304ad540d1ca0fbac95caaac5f956d9aaf|11:11",
+    "fileRevision": {
+        "path": "js/js.translator/testData/box/effects/dynamicOpEffects.kt",
+        "revision": "983fe7304ad540d1ca0fbac95caaac5f956d9aaf",
+        "expectedRanges": [
+            {
+                "start": 11,
+                "end": 11
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9268,
+        "title": "[JS] Effect analysis bug fixes",
+        "discussionMessages": [
+            "Please add `FUNCTION_HAS_EFFECTS` directives"
+        ],
+        "diffPositiveToNegative": "--- a/js/js.translator/testData/box/effects/dynamicOpEffects.kt\n+++ b/js/js.translator/testData/box/effects/dynamicOpEffects.kt\n@@ -8,6 +8,7 @@\n // MODULE: probe_dynamic_write\n // FILE: lib.kt\n \n+// FUNCTION_HAS_EFFECTS: function=operate WRITE\n fun operate(value: dynamic): Int {\n     value.field = 7\n     return 0\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9268#discussion_r4380248010"
+    },
+    "label": "NEGATIVE",
+    "description": "The optimized-JS test explicitly asserts a WRITE effect for the function assigning a property on a dynamic receiver.",
+    "provenance": {
+        "workItemId": "pr-9268-76f4b3d435451acf",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

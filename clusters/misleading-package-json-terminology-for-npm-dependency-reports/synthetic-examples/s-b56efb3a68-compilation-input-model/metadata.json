@@ -1,0 +1,12 @@
+{
+    "id": "s-b56efb3a68-compilation-input-model",
+    "fileName": "CompilationNpmInputsFactory.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 41,
+            "end": 41
+        }
+    ],
+    "contextPath": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt"
+}

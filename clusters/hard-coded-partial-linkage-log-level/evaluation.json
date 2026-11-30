@@ -1,0 +1,80 @@
+{
+    "inspectionHash": "b404954d1cf9249f63b361a3cee565e8050ee953d54fc593309d09dcbc0fa5b1",
+    "exampleSetDigest": "1c955424edbb0c8cd286a124248b6fa4a08b517d6b7f7b992cd928a8f010e179",
+    "examples": {
+        "default-enum-mode-pins-silent": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "fully-qualified-silent-partial-linkage-log-level": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "imported-silent-partial-linkage-log-level": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "js-compatibility-companion-default": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "js-compatibility-explicit-silent": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "silent-enum-mode-mapping": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "silent-log-level-outside-partial-linkage-config": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "subjectless-when-silent-mode-mapping": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "wasm-compatibility-companion-default": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "wasm-compatibility-explicit-silent": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "699be70bc8a3933749e7ef1cc9b8e4440f6ba4cf",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/9E5N4v"
+    },
+    "inspectionName": "Hard-coded SILENT partial-linkage log level",
+    "inspectionDescription": "<html><body>\nReports a direct <code>SILENT</code> enum entry passed as the log level to a\n<code>PartialLinkageConfig</code> constructor, except when directly mapping an\nenum's <code>SILENT</code> case in a <code>when</code> branch. This includes\na subjectless branch that directly compares a value of the same enum to its\n<code>SILENT</code> entry for equality.\nUse <code>PartialLinkageLogLevel.DEFAULT</code> when the configuration should follow\nthe production default rather than pinning the log level to <code>SILENT</code>.\n</body></html>",
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

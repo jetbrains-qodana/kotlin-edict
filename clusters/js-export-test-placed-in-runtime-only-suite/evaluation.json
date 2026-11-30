@@ -1,0 +1,44 @@
+{
+    "inspectionHash": "962082faadc158dc502b023f4dff2750c763d4976f827e076c6c469fc3032e9c",
+    "exampleSetDigest": "bc6c12bdbf2aaf80e642c37b25fc4cead1368c63fecc5d497a0807f96799adad",
+    "examples": {
+        "export-runtime-only-abstract-anonymous": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "export-runtime-only-interface-abstract-override": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "plain-box-file-level-js-export": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "plain-box-with-typescript-declaration-check": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "699be70bc8a3933749e7ef1cc9b8e4440f6ba4cf",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/qJrl0d"
+    },
+    "inspectionName": "Plain-box Kotlin/JS export test without a declaration-check directive",
+    "inspectionDescription": "<html><body>\n<p>Reports fixtures with <code>RUN_PLAIN_BOX_FUNCTION</code> and a resolved\n<code>kotlin.js.JsExport</code> annotation but no <code>CHECK_TYPESCRIPT_DECLARATIONS</code> directive.\nThe inspection does not infer which suite runs the fixture.</p>\n<p>Prefer the TypeScript export suite when an export regression should be checked both at runtime\nand in the generated <code>.d.ts</code> declarations.</p>\n</body></html>",
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

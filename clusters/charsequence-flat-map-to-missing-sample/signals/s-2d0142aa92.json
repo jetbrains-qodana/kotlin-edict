@@ -1,0 +1,31 @@
+{
+    "id": "s-2d0142aa92",
+    "idempotencyKey": "pr-9799-3be787760a3ebc4d|2|NEGATIVE|libraries/stdlib/samples/test/samples/text/strings.kt|ab222f90c92f996bb9c73e2a5a65a762ed32929e|514:514",
+    "fileRevision": {
+        "path": "libraries/stdlib/samples/test/samples/text/strings.kt",
+        "revision": "ab222f90c92f996bb9c73e2a5a65a762ed32929e",
+        "expectedRanges": [
+            {
+                "start": 514,
+                "end": 514
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9799,
+        "title": "[StdLib] Add CharSequence flatMap sample ^KT-35867",
+        "discussionMessages": [
+            "Thank you! Can you also tackle `flatMapTo` while you're at it?",
+            "Consider moving this next to the `map` sample."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/stdlib/samples/test/samples/text/strings.kt\n+++ b/libraries/stdlib/samples/test/samples/text/strings.kt\n@@ -202,15 +202,6 @@\n     }\n \n     @Sample\n-    fun flatMap() {\n-        val text = \"ab\"\n-\n-        val fragments = text.flatMap { char -> listOf(\"$char\", \"$char$char\") }\n-\n-        assertPrints(fragments, \"[a, aa, b, bb]\")\n-    }\n-\n-    @Sample\n     fun zip() {\n         val stringA = \"abcd\"\n         val stringB = \"zyx\"\n@@ -507,6 +498,25 @@\n     }\n \n     @Sample\n+    fun flatMap() {\n+        val text = \"ab\"\n+\n+        val fragments = text.flatMap { char -> listOf(\"$char\", \"$char$char\") }\n+\n+        assertPrints(fragments, \"[a, aa, b, bb]\")\n+    }\n+\n+    @Sample\n+    fun flatMapTo() {\n+        val text = \"ab\"\n+        val destination = mutableListOf<String>()\n+\n+        text.flatMapTo(destination) { char -> listOf(\"$char\", \"$char$char\") }\n+\n+        assertPrints(destination, \"[a, aa, b, bb]\")\n+    }\n+\n+    @Sample\n     fun allWithPredicate() {\n         val string = \"Kotlin\"\n         // All characters are letters\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9799#discussion_r4562710541"
+    },
+    "label": "NEGATIVE",
+    "description": "A dedicated CharSequence.flatMapTo sample shows the transformed fragments being appended to a caller-provided destination.",
+    "provenance": {
+        "workItemId": "pr-9799-3be787760a3ebc4d",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

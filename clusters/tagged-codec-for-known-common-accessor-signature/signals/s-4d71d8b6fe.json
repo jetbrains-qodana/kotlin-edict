@@ -1,0 +1,31 @@
+{
+    "id": "s-4d71d8b6fe",
+    "idempotencyKey": "pr-10058-30d60e7e207b5e79|1|NEGATIVE|compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/serialization/WasmDeserializer.kt|339ce44b5defc2332e5db43765bc68e71add890f|519:519",
+    "fileRevision": {
+        "path": "compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/serialization/WasmDeserializer.kt",
+        "revision": "339ce44b5defc2332e5db43765bc68e71add890f",
+        "expectedRanges": [
+            {
+                "start": 519,
+                "end": 519
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10058,
+        "title": "[IR] Clean up `IdSignature`: drop dead code, narrow accessor type",
+        "discussionMessages": [
+            "Why don't we call `deserializeCommonSignature` instead?",
+            "Because `deserializeIdSignature()` reads the tag that denotes the type of the signature, which `deserializeCommonSignature()` does not read."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/serialization/WasmDeserializer.kt\n+++ b/compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/serialization/WasmDeserializer.kt\n@@ -516,7 +516,7 @@\n     }\n \n     private fun deserializeAccessorSignature(): IdSignature.AccessorSignature {\n-        val propertySignature = deserializeIdSignature() as IdSignature.CommonSignature\n+        val propertySignature = deserializeCommonSignature()\n         val accessorSignature = deserializeCommonSignature()\n         return IdSignature.AccessorSignature(propertySignature, accessorSignature)\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10058#discussion_r4663931507"
+    },
+    "label": "NEGATIVE",
+    "description": "Reads the accessor's property signature directly as CommonSignature, just like the accessor signature, without tagged dispatch or a cast.",
+    "provenance": {
+        "workItemId": "pr-10058-30d60e7e207b5e79",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-d4ba1ac120",
+    "idempotencyKey": "pr-9844-9d72003b9c27c1a5|1|NEGATIVE|compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/transformers/irToJs/IrModuleToJsTransformer.kt|45c2dbc06599c959a806fed02730d74bc2c24972|467:467",
+    "fileRevision": {
+        "path": "compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/transformers/irToJs/IrModuleToJsTransformer.kt",
+        "revision": "45c2dbc06599c959a806fed02730d74bc2c24972",
+        "expectedRanges": [
+            {
+                "start": 467,
+                "end": 467
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9844,
+        "title": "[JS] Add per-class JS generation granularity",
+        "discussionMessages": [
+            "`HashSet` maybe?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/transformers/irToJs/IrModuleToJsTransformer.kt\n+++ b/compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/transformers/irToJs/IrModuleToJsTransformer.kt\n@@ -10,7 +10,6 @@\n import org.jetbrains.kotlin.ir.backend.js.*\n import org.jetbrains.kotlin.ir.backend.js.ic.JsExecutableProducer\n import org.jetbrains.kotlin.ir.backend.js.jsexport.ExportModelToJsStatements\n-import org.jetbrains.kotlin.ir.backend.js.jsexport.ExportedDeclaration\n import org.jetbrains.kotlin.ir.backend.js.jsexport.ExportedModule\n import org.jetbrains.kotlin.ir.backend.js.lower.JsCodeOutliningLowering\n import org.jetbrains.kotlin.ir.backend.js.lower.StaticMembersLowering\n@@ -22,7 +21,6 @@\n import org.jetbrains.kotlin.ir.declarations.*\n import org.jetbrains.kotlin.ir.util.IdSignatureRenderer\n import org.jetbrains.kotlin.ir.util.irError\n-import org.jetbrains.kotlin.ir.util.isAnonymousObject\n import org.jetbrains.kotlin.ir.util.isInterface\n import org.jetbrains.kotlin.ir.util.render\n import org.jetbrains.kotlin.js.artifacts.CachedTestFunctionsWithTheirPackage\n@@ -43,7 +41,6 @@\n import org.jetbrains.kotlin.js.util.NameTable\n import org.jetbrains.kotlin.js.util.TextOutputImpl\n import org.jetbrains.kotlin.utils.addToStdlib.ifNotEmpty\n-import org.jetbrains.kotlin.utils.addToStdlib.ifTrue\n import org.jetbrains.kotlin.utils.addToStdlib.runIf\n import org.jetbrains.kotlin.utils.memoryOptimizedMap\n import java.io.File\n@@ -51,6 +48,7 @@\n import org.jetbrains.kotlin.ir.backend.js.jsexport.ExportModelGenerator as JsExportModelGenerator\n import org.jetbrains.kotlin.ir.backend.js.tsexport.ExportModelGenerator as TsExportModelGenerator\n import org.jetbrains.kotlin.ir.backend.js.tsexport.ExportedDeclaration as TsExportedDeclaration\n+import org.jetbrains.kotlin.ir.backend.js.jsexport.ExportedDeclaration as JsExportedDeclaration\n \n val IrModuleFragment.safeName: String\n     get() = name.asString().safeModuleName\n@@ -78,7 +76,7 @@\n private val IrClass.isPerClassSliceRoot: Boolean\n     get() = origin != IrDeclarationOrigin.GENERATED_SAM_IMPLEMENTATION &&\n             correspondingEnumEntry == null &&\n-            (extractedFromContainer == null || !isAnonymousObject)\n+            (extractedFromContainer == null || localClassName == null)\n \n // A class artifact must never reuse this postfix: its name would collide with the file-level exporter artifact\n // (`<file>.export`), and duplicate artifact names are silently overwritten on write.\n@@ -236,7 +234,7 @@\n     private class IrFileExports(\n         val file: IrFile,\n         val externalDeclarations: List<IrDeclaration>,\n-        val declarationExports: Map<IrDeclaration, List<ExportedDeclaration>>,\n+        val declarationExports: Map<IrDeclaration, List<JsExportedDeclaration>>,\n         val tsDeclarationExports: Map<IrDeclaration, List<TsExportedDeclaration>>,\n     )\n \n@@ -466,7 +464,7 @@\n                 }\n \n                 return buildList {\n-                    val usedPostfixes = mutableSetOf<String>()\n+                    val usedPostfixes = HashSet<String>()\n \n                     for ([klass, classDeclarations] in classFragments) {\n                         val fragments = generateProgramFragment(classDeclarations, isPrimary = false, mode)\n@@ -504,10 +502,10 @@\n \n             private fun IrFileExports.generatePerFileArtifacts(module: IrAndExportedDeclarations): List<JsIrModules> {\n                 val fragments = generateProgramFragment(file.declarations, isPrimary = true, mode)\n-                return listOf(JsIrModules(\n+                return [JsIrModules(\n                     file.toJsIrModule(module, fragments.mainFragment),\n                     fragments.exportFragment?.run { file.toJsIrModuleForExport(module, this) }\n-                ))\n+                )]\n             }\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9844#discussion_r4633617268"
+    },
+    "label": "NEGATIVE",
+    "description": "An unordered HashSet tracks used class-artifact postfixes when only duplicate detection is needed.",
+    "provenance": {
+        "workItemId": "pr-9844-9d72003b9c27c1a5",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

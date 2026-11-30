@@ -1,8 +1,10 @@
 // RUN_PLAIN_BOX_FUNCTION
 // ISSUE: KT-90587
 
-@Target(AnnotationTarget.CLASS, AnnotationTarget.FUNCTION)
-annotation class JsExport
+// MODULE: lib
+// FILE: lib.kt
+
+import kotlin.js.JsExport
 
 @JsExport
 abstract class Base {
@@ -23,3 +25,18 @@ fun named(): Base = NamedImplementation()
 
 @JsExport
 suspend fun callBase(base: Base): String = base.value(42)
+
+/*
+// FILE: main.js
+async function box() {
+    const anonymous = this.lib.anonymous();
+    const named = this.lib.named();
+    const results = [
+        await anonymous.value(42),
+        await named.value(42),
+        await this.lib.callBase(anonymous),
+        await this.lib.callBase(named)
+    ].join(";");
+    return results === "OK42;OK42;OK42;OK42" ? "OK" : results;
+}
+*/

@@ -1,0 +1,68 @@
+{
+    "inspectionHash": "5fa2e135448f5f99c33219248e45386461856f84031b917dec9e78e5e2d8b67b",
+    "exampleSetDigest": "c3e0901d90b9a7fce2492c7daf5c8e9033137dc48c0da39c9d2f1309fe81a06f",
+    "examples": {
+        "array-class-identity-early-rejection": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "native-spread-distinguishes-primitive-array-factories": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "native-spread-matcher-direct-symbol-owner": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "native-spread-shared-matcher-fallthrough-guard": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "native-spread-shared-matcher-labeled-return": {
+            "label": "NEGATIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "symbol-identity-array-dot-of-overload": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "variadic-spread-reuses-shared-matcher": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "variadic-spread-uses-builtins-matcher": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "699be70bc8a3933749e7ef1cc9b8e4440f6ba4cf",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/Gr8KnL"
+    },
+    "inspectionName": "IR array-factory checks using class or symbol identity",
+    "inspectionDescription": "<html><body>\nReports class-identity checks for <code>Array.of</code> alongside the common IR array-factory helper,\nand Native IR spread checks that call a local identity-based matcher for <code>arrayOf</code> and <code>Array.of</code>.\nSkips a Native check when its <code>else</code> branch or the next guard after a direct return\nalready tests the shared matcher on the same call.\nPrefer <code>isArrayOfOrArrayDotOf()</code> where primitive-array factories are also allowed or have already\nbeen ruled out. The common helper recognizes primitive-array factories as well, so it is not a drop-in\nreplacement where the narrower contract matters.\n</body></html>",
+    "tp": 4,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.888888888888889
+}

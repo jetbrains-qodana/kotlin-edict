@@ -1,0 +1,31 @@
+{
+    "id": "s-e35f255ea3",
+    "idempotencyKey": "pr-9837-eebd94473aaf5205|1|NEGATIVE|compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/lower/EnumClassLowering.kt|79002e1a3839347f429f8c7a864d0dc77f36b67c|115:115",
+    "fileRevision": {
+        "path": "compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/lower/EnumClassLowering.kt",
+        "revision": "79002e1a3839347f429f8c7a864d0dc77f36b67c",
+        "expectedRanges": [
+            {
+                "start": 115,
+                "end": 115
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9837,
+        "title": "[test] Run JS stepping tests in ES6 mode",
+        "discussionMessages": [
+            "Is it better or more correct with UNDEFINED? Why?",
+            "It's better, at least for Kotlin/JS: we don't have an extra step inside the enum constructor."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/lower/EnumClassLowering.kt\n+++ b/compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/lower/EnumClassLowering.kt\n@@ -1,5 +1,5 @@\n /*\n- * Copyright 2010-2018 JetBrains s.r.o. and Kotlin Programming Language contributors.\n+ * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.\n  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n  */\n \n@@ -112,14 +112,12 @@\n             enumConstructor.newEnumConstructor = this\n \n             enumConstructor.body?.let { oldBody ->\n-                body = context.irFactory.createBlockBody(oldBody.startOffset, oldBody.endOffset) {\n+                body = context.irFactory.createBlockBody(UNDEFINED_OFFSET, UNDEFINED_OFFSET) {\n                     statements += (oldBody as IrBlockBody).statements\n \n                     context.fixReferencesToConstructorParameters(enumClass, this)\n \n                     patchDeclarationParents(enumClass)\n-\n-                    body = this\n                 }\n             }\n \n@@ -255,8 +253,8 @@\n             if (isInsideConstructor)\n                 JsIrBuilder.buildDelegatingConstructorCall(\n                     constructor.symbol,\n-                    startOffset = constructorCall.startOffset,\n-                    endOffset = constructorCall.endOffset,\n+                    startOffset = UNDEFINED_OFFSET,\n+                    endOffset = UNDEFINED_OFFSET,\n                 )\n             else\n                 JsIrBuilder.buildConstructorCall(\n@@ -340,6 +338,10 @@\n             if (enum.isInstantiableEnum) {\n                 val entry = enum.declarations.findIsInstanceAnd<IrEnumEntry> { it.correspondingClass === entryClass }!!\n \n+                // There's no point in emitting debug info for enum entry constructors — this will result in an extra useless step.\n+                irBody.startOffset = UNDEFINED_OFFSET\n+                irBody.endOffset = UNDEFINED_OFFSET\n+\n                 // In ES6 using `this` before superCall is unavailable, so\n                 // need to find superCall and put `instance = this` after it\n                 val index = (irBody as IrBlockBody).statements\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9837#discussion_r4617005653"
+    },
+    "label": "NEGATIVE",
+    "description": "Leaves source offsets undefined on the reconstructed enum constructor block while retaining its original statements, avoiding an extra debugger stop on the block itself.",
+    "provenance": {
+        "workItemId": "pr-9837-eebd94473aaf5205",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

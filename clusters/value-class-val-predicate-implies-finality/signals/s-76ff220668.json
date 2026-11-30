@@ -1,0 +1,31 @@
+{
+    "id": "s-76ff220668",
+    "idempotencyKey": "pr-10088-fb5ac75343afe1c5|1|NEGATIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt|71ba3c2aa597bfbae8640f78e0df202808f168e9|500:500",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt",
+        "revision": "71ba3c2aa597bfbae8640f78e0df202808f168e9",
+        "expectedRanges": [
+            {
+                "start": 500,
+                "end": 500
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10088,
+        "title": "[FIR] Small checker cleanup around value class \"primary\" properties",
+        "discussionMessages": [
+            "/final",
+            "Should we change function name?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt\n@@ -39,7 +39,6 @@\n import org.jetbrains.kotlin.fir.types.*\n import org.jetbrains.kotlin.fir.types.impl.FirImplicitAnyTypeRef\n import org.jetbrains.kotlin.fir.unwrapFakeOverrides\n-import org.jetbrains.kotlin.lexer.KtTokens\n import org.jetbrains.kotlin.lexer.KtTokens.INLINE_KEYWORD\n import org.jetbrains.kotlin.lexer.KtTokens.VALUE_KEYWORD\n import org.jetbrains.kotlin.name.ClassId\n@@ -372,7 +371,7 @@\n \n             val correspondingProperty = primaryConstructorParameter.correspondingProperty\n             when {\n-                declaration.isFinal && primaryConstructorParameter.isNotFinalReadOnly(correspondingProperty) ->\n+                declaration.isFinal && primaryConstructorParameter.isNotSimpleValProperty(correspondingProperty) ->\n                     reportOn(\n                         primaryConstructorParameter.source, kind.isWillBecomeValueClass,\n                         FirErrors.VALUE_CLASS_CONSTRUCTOR_NOT_FINAL_READ_ONLY_PARAMETER,\n@@ -498,7 +497,7 @@\n         }\n     }\n \n-    private fun FirValueParameterSymbol.isNotFinalReadOnly(primaryConstructorProperty: FirPropertySymbol?): Boolean {\n+    private fun FirValueParameterSymbol.isNotSimpleValProperty(primaryConstructorProperty: FirPropertySymbol?): Boolean {\n         if (primaryConstructorProperty == null) return true\n \n         return isVararg || !primaryConstructorProperty.isVal\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10088#discussion_r4668918214"
+    },
+    "label": "NEGATIVE",
+    "description": "The name isNotSimpleValProperty describes the non-vararg val property check without implying a finality check.",
+    "provenance": {
+        "workItemId": "pr-10088-fb5ac75343afe1c5",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-c0e72f211c",
+    "idempotencyKey": "pr-9945-09e48bdf42afce10|2|POSITIVE|compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/lower/SpecialBackendChecksTraversal.kt|2092c96e6f7a3c1b8fe6ef82e70d3b046ace9021|719:719",
+    "fileRevision": {
+        "path": "compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/lower/SpecialBackendChecksTraversal.kt",
+        "revision": "2092c96e6f7a3c1b8fe6ef82e70d3b046ace9021",
+        "expectedRanges": [
+            {
+                "start": 719,
+                "end": 719
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9945,
+        "title": "[K/N] Support Array.of spreads in variadic interop calls ^KT-82852",
+        "discussionMessages": [
+            "```suggestion\n            \"When calling variadic Objective-C methods, the spread operator is only supported for '*[...]', '*arrayOf(...)', or '*Array.of(...)'.\",\n```",
+            "fixed, other messages are also aligned"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/lower/SpecialBackendChecksTraversal.kt\n+++ b/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/lower/SpecialBackendChecksTraversal.kt\n@@ -716,7 +716,7 @@\n             else\n                 reportError(element, \"When calling variadic \" +\n                         (if (isObjCMethod) \"Objective-C methods, \" else \"C functions, \") +\n-                        \"the spread operator is supported only for '*[...]', '*arrayOf(...)', or '*Array.of(...)'.\")\n+                        \"the spread operator is only supported for '*[...]', '*arrayOf(...)', or '*Array.of(...)'.\")\n         }\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9945#discussion_r4665422048"
+    },
+    "label": "POSITIVE",
+    "description": "The shared Native IR error for C and Objective-C variadic spreads uses 'is supported only for' instead of the reviewed diagnostic wording.",
+    "provenance": {
+        "workItemId": "pr-9945-09e48bdf42afce10",
+        "analysisBatchId": "95eb5f3869059c9d2ef09f67"
+    },
+    "syntheticExampleId": "shared-native-variadic-spread-diagnostic"
+}

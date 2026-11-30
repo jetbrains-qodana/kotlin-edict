@@ -1,0 +1,12 @@
+{
+    "id": "split-support-phrase-across-literals",
+    "fileName": "SplitSupportPhraseAcrossLiterals.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 10
+        }
+    ],
+    "contextPath": "compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/diagnostics/native/FirNativeErrorsDefaultMessages.kt"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "shared-native-variadic-spread-diagnostic",
+    "fileName": "VariadicSpreadDiagnostic.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 39,
+            "end": 39
+        }
+    ]
+}

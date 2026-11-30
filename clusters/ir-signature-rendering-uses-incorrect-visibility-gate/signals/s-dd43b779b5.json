@@ -1,0 +1,31 @@
+{
+    "id": "s-dd43b779b5",
+    "idempotencyKey": "pr-9844-f2d129bfb5591a31|2|NEGATIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/DumpIrReferenceRenderingAsSignatureStrategy.kt|45c2dbc06599c959a806fed02730d74bc2c24972|33:35",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/DumpIrReferenceRenderingAsSignatureStrategy.kt",
+        "revision": "45c2dbc06599c959a806fed02730d74bc2c24972",
+        "expectedRanges": [
+            {
+                "start": 33,
+                "end": 35
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9844,
+        "title": "[JS] Add per-class JS generation granularity",
+        "discussionMessages": [
+            "I'd say we don't need the check for isExported at all. I've come up with the following simplified check. (Just removing the first `if` is not precisely correct too.)\n\n```suggestion\nval isVisible = when (declaration) {\n                is IrDeclarationWithVisibility -> !declaration.isEffectivelyPrivate()\n                is IrEnumEntry -> !(declaration.parent as IrDeclarationWithVisibility).isEffectivelyPrivate()\n                else -> false\n            }\n            if (!isVisible) {\n                return null\n            }\n```",
+            "Thanks! Indeed, it makes sense and looks much better."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/DumpIrReferenceRenderingAsSignatureStrategy.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/DumpIrReferenceRenderingAsSignatureStrategy.kt\n@@ -8,13 +8,12 @@\n import org.jetbrains.kotlin.backend.common.serialization.signature.PublicIdSignatureComputer\n import org.jetbrains.kotlin.ir.declarations.IrDeclaration\n import org.jetbrains.kotlin.ir.declarations.IrDeclarationWithVisibility\n+import org.jetbrains.kotlin.ir.declarations.IrEnumEntry\n import org.jetbrains.kotlin.ir.overrides.isEffectivelyPrivate\n import org.jetbrains.kotlin.ir.symbols.IrSymbol\n import org.jetbrains.kotlin.ir.util.DumpIrTreeOptions.ReferenceRenderingStrategy\n import org.jetbrains.kotlin.ir.util.KotlinMangler.IrMangler\n-import org.jetbrains.kotlin.ir.util.parents\n import org.jetbrains.kotlin.ir.util.render\n-import org.jetbrains.kotlin.utils.addToStdlib.firstIsInstanceOrNull\n import org.jetbrains.kotlin.utils.addToStdlib.runIf\n \n /**\n@@ -28,24 +27,16 @@\n \n     override fun renderReference(symbol: IrSymbol): String? {\n         val declaration = runIf(symbol.isBound) { symbol.owner as? IrDeclaration }\n-        val assignedSignature = symbol.signature?.takeUnless { it.isLocal }\n \n         if (declaration != null) {\n-            // An assigned signature is exactly what the klib round-trip preserves, and unbound\n-            // symbols (which skip this check) already render it. So render it here too, or the\n-            // dump flips once a round-trip binds the symbol e.g. for a class named\n-            // `<no name provided>`, which the export check mistakes for an anonymous class.\n-            val hasStableSignature = assignedSignature != null\n-            if (!hasStableSignature && signatureComputer.mangler.run { !declaration.isExported(compatibleMode = false) })\n-                return null\n-\n-            // An enum entry is an instance of `IrDeclaration` but not an instance of `IrDeclarationWithVisibility`.\n-            // So, to make a proper check here, it's necessary to take the first outer `IrDeclarationWithVisibility`.\n-            val firstDeclarationWithVisibility = (declaration as? IrDeclarationWithVisibility)\n-                ?: declaration.parents.firstIsInstanceOrNull<IrDeclarationWithVisibility>()\n-\n-            if (firstDeclarationWithVisibility?.isEffectivelyPrivate() != false)\n+            val isVisible = when (declaration) {\n+                is IrDeclarationWithVisibility -> !declaration.isEffectivelyPrivate()\n+                is IrEnumEntry -> !(declaration.parent as IrDeclarationWithVisibility).isEffectivelyPrivate()\n+                else -> false\n+            }\n+            if (!isVisible) {\n                 return null\n+            }\n         }\n \n         val signature = symbol.signature ?: declaration?.let(signatureComputer::computeSignature)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9844#discussion_r4684813773"
+    },
+    "label": "NEGATIVE",
+    "description": "IR signature rendering tests a declaration's own effective visibility or its immediate enum parent for enum entries, and excludes the other declaration kinds without visibility.",
+    "provenance": {
+        "workItemId": "pr-9844-f2d129bfb5591a31",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

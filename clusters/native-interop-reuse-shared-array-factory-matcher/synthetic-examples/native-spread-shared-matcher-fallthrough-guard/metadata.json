@@ -1,0 +1,6 @@
+{
+    "id": "native-spread-shared-matcher-fallthrough-guard",
+    "fileName": "SpecialBackendChecksTraversal.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

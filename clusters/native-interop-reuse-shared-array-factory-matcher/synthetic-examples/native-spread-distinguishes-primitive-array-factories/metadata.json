@@ -1,0 +1,6 @@
+{
+    "id": "native-spread-distinguishes-primitive-array-factories",
+    "fileName": "SpecialBackendChecksTraversal.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

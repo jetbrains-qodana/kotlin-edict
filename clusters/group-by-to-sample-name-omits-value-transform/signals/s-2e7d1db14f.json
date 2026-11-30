@@ -1,0 +1,31 @@
+{
+    "id": "s-2e7d1db14f",
+    "idempotencyKey": "pr-8056-dd9c7b83341e1db6|1|NEGATIVE|libraries/stdlib/samples/test/samples/text/strings.kt|15ca711c51c351b160a7e366ddfafe569e405995|134:134",
+    "fileRevision": {
+        "path": "libraries/stdlib/samples/test/samples/text/strings.kt",
+        "revision": "15ca711c51c351b160a7e366ddfafe569e405995",
+        "expectedRanges": [
+            {
+                "start": 134,
+                "end": 134
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8056,
+        "title": "[stdlib] Add string-specific samples for groupBy and groupByTo",
+        "discussionMessages": [
+            "Wdyt about `groupByToWithValueTransform`?",
+            "Sure, easier to get at a glance."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/stdlib/samples/test/samples/text/strings.kt\n+++ b/libraries/stdlib/samples/test/samples/text/strings.kt\n@@ -131,7 +131,7 @@\n     }\n \n     @Sample\n-    fun groupByToKeysAndValues() {\n+    fun groupByToWithValueTransform() {\n         val text = \"a1B2c3\"\n         val destination = mutableMapOf(\"letters\" to mutableListOf(\"X\"))\n         val result = text.groupByTo(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8056#discussion_r4663043811"
+    },
+    "label": "NEGATIVE",
+    "description": "The name groupByToWithValueTransform explicitly identifies the behavior demonstrated by this overload's sample.",
+    "provenance": {
+        "workItemId": "pr-8056-dd9c7b83341e1db6",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

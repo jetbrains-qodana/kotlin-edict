@@ -1,0 +1,6 @@
+{
+    "id": "target-npm-dependency-report-side-effect",
+    "fileName": "setupSharedNpmSubproject.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

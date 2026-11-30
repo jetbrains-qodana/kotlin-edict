@@ -1,0 +1,24 @@
+{
+    "id": "s-c09412e914",
+    "idempotencyKey": "github.com/JetBrains/kotlin|FromCommit|misleading-package-json-terminology-for-npm-dependency-reports|commit-5431a7f6025ae06b|5431a7f6025ae06b90def0348b2e9213faa34623|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/KotlinSharedNpmProjectPlugin.kt|c694c96803c3646738986711c686fda341026702|18:18",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/KotlinSharedNpmProjectPlugin.kt",
+        "revision": "c694c96803c3646738986711c686fda341026702",
+        "expectedRanges": [
+            {
+                "start": 18,
+                "end": 18
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "5431a7f6025ae06b90def0348b2e9213faa34623"
+    },
+    "label": "POSITIVE",
+    "description": "The shared npm plugin KDoc describes its dependency-report inputs as package.json files.",
+    "provenance": {
+        "workItemId": "commit-5431a7f6025ae06b"
+    },
+    "syntheticExampleId": "shared-npm-plugin-kdoc-package-json-inputs"
+}

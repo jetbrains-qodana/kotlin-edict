@@ -1,0 +1,31 @@
+{
+    "id": "s-dcd746b246",
+    "idempotencyKey": "pr-10089-bb19725d7d475c0d|0|NEGATIVE|compiler/fir/fir-jvm/src/org/jetbrains/kotlin/fir/java/declarations/FirJavaTypeParameter.kt|af0b58a7c2c9b290b084656ff79ef8832d89dd95|136:152",
+    "fileRevision": {
+        "path": "compiler/fir/fir-jvm/src/org/jetbrains/kotlin/fir/java/declarations/FirJavaTypeParameter.kt",
+        "revision": "af0b58a7c2c9b290b084656ff79ef8832d89dd95",
+        "expectedRanges": [
+            {
+                "start": 136,
+                "end": 152
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10089,
+        "title": "KT-73257: [FIR] Finish Java type parameter bounds enhancement on every thread",
+        "discussionMessages": [
+            "Probably makes sense to add something like this as KDoc (the text is Claude-generated, however I liked it)\n\n```\n    /**\n     * The bounds of this type parameter. What is returned depends on the containing declaration.\n     *\n     * For a type parameter of a [FirJavaClass], reading the bounds runs the enhancement of all the class type parameter bounds\n     * unless it has already been completed (see [FirJavaClass.enhanceTypeParameterBounds]).\n     * The enhancement resolves Java types and may load and enhance other classes, so this getter may be reentered.\n     * - The final enhanced bounds are returned, except when the current thread is running the second round of the enhancement\n     *   for the containing class ([isInSecondRoundOfTypeParameterBoundsEnhancement]).\n     *   Other threads never get non-final bounds: they run the missing rounds themselves.\n     * - While the current thread runs the second round, the bounds after the first round are returned:\n     *   raw types in them are approximated with star projections, and their nullability isn't enhanced.\n     *   It holds for any read on this thread, not only for the second round itself: e.g., another class may be enhanced\n     *   during this round, as its type parameters are needed, and its final bounds then depend on these first-round bounds.\n     *   So the final bounds of a class can depend on the order in which classes are enhanced.\n     * - The initial bounds, which may be unresolved [org.jetbrains.kotlin.fir.types.jvm.FirJavaTypeRef]s, are never returned.\n     *   The getter throws if the bounds aren't enhanced to at least the first round in the second round, which isn't expected.\n     *\n     * For a type parameter of a Java method or constructor, the getter doesn't run the enhancement.\n     * The bounds are enhanced by [org.jetbrains.kotlin.fir.java.enhancement.FirSignatureEnhancement] before it builds the\n     * enhanced function, which gets copies of the type parameters with the final bounds.\n     * Until the enhancement of the original method or constructor is completed, the getter returns the first-round bounds\n     * or even the initial ones, which may be unresolved [org.jetbrains.kotlin.fir.types.jvm.FirJavaTypeRef]s (e.g., for `JavaOverrideChecker`).\n     */\n```",
+            "Added in [b63d31ae649c](https://github.com/JetBrains/kotlin/pull/10089/commits/b63d31ae649c), slightly condensed. Two corrections: on the second-round thread, final bounds are returned when another thread has already published them, and the throw isn't reachable in practice."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/fir-jvm/src/org/jetbrains/kotlin/fir/java/declarations/FirJavaTypeParameter.kt\n+++ b/compiler/fir/fir-jvm/src/org/jetbrains/kotlin/fir/java/declarations/FirJavaTypeParameter.kt\n@@ -130,6 +130,27 @@\n     override val isReified: Boolean\n         get() = false\n \n+    /**\n+     * The bounds of this type parameter.\n+     *\n+     * For a type parameter of a [FirJavaClass], the getter enhances the bounds of all the class type parameters\n+     * (see [FirJavaClass.enhanceTypeParameterBounds]) unless these bounds are already final.\n+     * The enhancement resolves Java types and may load and enhance other classes, so the getter may be reentered.\n+     * - The final bounds are returned, except on a thread that runs the second round of the enhancement for the class\n+     *   ([isInSecondRoundOfTypeParameterBoundsEnhancement]). Other threads never get non-final bounds:\n+     *   they run the missing rounds themselves.\n+     * - On a thread that runs the second round, the bounds after the first round are returned unless they are already final:\n+     *   raw types in them are approximated with star projections, and their nullability isn't enhanced.\n+     *   This holds for any read on that thread, e.g., from the enhancement of another class during this round,\n+     *   so the final bounds of that class depend on the order in which the classes are enhanced.\n+     * - The initial bounds, which may be unresolved [org.jetbrains.kotlin.fir.types.jvm.FirJavaTypeRef]s, are never returned:\n+     *   the getter throws instead, which isn't expected to happen.\n+     *\n+     * For a type parameter of a Java method or constructor, the getter doesn't run the enhancement:\n+     * [org.jetbrains.kotlin.fir.java.enhancement.FirSignatureEnhancement] enhances the bounds before it builds the enhanced\n+     * function, which gets copies of the type parameters with the final bounds. Until then, the getter returns the first-round\n+     * bounds or even the initial ones (e.g., for `JavaOverrideChecker`).\n+     */\n     override val bounds: List<FirTypeRef>\n         get() {\n             val initialState = boundsEnhancementState\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10089#discussion_r4680270704"
+    },
+    "label": "NEGATIVE",
+    "description": "The Java type-parameter bounds getter documents when class bounds are final or first-round during reentry, and contrasts that with method and constructor bounds.",
+    "provenance": {
+        "workItemId": "pr-10089-bb19725d7d475c0d",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

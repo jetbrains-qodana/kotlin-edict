@@ -1,0 +1,31 @@
+{
+    "id": "s-9c6366000d",
+    "idempotencyKey": "pr-9656-0a6ff0bf80be2b10|0|POSITIVE|compiler/fir/diagnostic-renderers/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirDiagnosticRenderers.kt|e537374185bcaa39bdce1d17bcce2c96910cdeb2|363:363",
+    "fileRevision": {
+        "path": "compiler/fir/diagnostic-renderers/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirDiagnosticRenderers.kt",
+        "revision": "e537374185bcaa39bdce1d17bcce2c96910cdeb2",
+        "expectedRanges": [
+            {
+                "start": 363,
+                "end": 363
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9656,
+        "title": "KT-90628, KT-90631…: Enhance FIR diagnostics with additional context for various error messages",
+        "discussionMessages": [
+            "> summary.replace(\"'\", \"\\\\'\") leaves a literal backslash in the message\n\nis still present. Please add a test as well.",
+            "I'll include a test 👍 "
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/diagnostic-renderers/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirDiagnosticRenderers.kt\n+++ b/compiler/fir/diagnostic-renderers/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirDiagnosticRenderers.kt\n@@ -360,7 +360,7 @@\n             else -> lines.first() + \" ... \" + lines.last().replace(INDENT_WHITESPACE, \"\")\n         }\n         return when {\n-            summary.length < EXPRESSION_RENDERING_LIMIT -> \"'${summary.replace(\"'\", \"\\\\'\")}'\"\n+            summary.length < EXPRESSION_RENDERING_LIMIT -> \"'$summary'\"\n             else -> null\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9656#discussion_r4547793713"
+    },
+    "label": "POSITIVE",
+    "description": "The diagnostic renderer inserts literal backslashes before apostrophes in displayed source expressions.",
+    "provenance": {
+        "workItemId": "pr-9656-0a6ff0bf80be2b10",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

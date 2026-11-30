@@ -1,0 +1,6 @@
+{
+    "id": "npm-runtime-dependencies-resolver-local",
+    "fileName": "SetupNpmRuntimeDependenciesResolver.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

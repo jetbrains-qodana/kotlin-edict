@@ -1,0 +1,41 @@
+{
+    "id": "s-b07834206d",
+    "idempotencyKey": "pr-10032-68a0d34d99734813|0|POSITIVE|kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/DependenciesTracker.kt|f327264ab1144bb40cb656bcd29dd92c309acf4e|29:29,35:35,42:42",
+    "fileRevision": {
+        "path": "kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/DependenciesTracker.kt",
+        "revision": "f327264ab1144bb40cb656bcd29dd92c309acf4e",
+        "expectedRanges": [
+            {
+                "start": 29,
+                "end": 29
+            },
+            {
+                "start": 35,
+                "end": 35
+            },
+            {
+                "start": 42,
+                "end": 42
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10032,
+        "title": "[K/N] Incremental codegen: drop weak edges",
+        "discussionMessages": [
+            "Everything looks resonable to me! The only concern I have is about codegen code about handling weak edges. Shouldn't we drop that too? I'm referring to something similar to KT-91377?",
+            "Maybe we should make it a little bit clear what `files` are here. Are they file names, or paths?",
+            "Wdyt about what we hade before but as a opaque type, so\n\n```kotlin\n// Represent a dependecy on the file with name `fileName` within a `KotlinLibrary`\n@JvmInline value class FileDependency(val fileName: String)\n```",
+            "Done this one as well."
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/DependenciesTracker.kt\n+++ b/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/DependenciesTracker.kt\n@@ -24,22 +24,25 @@\n import org.jetbrains.kotlin.utils.atMostOne\n \n interface DependenciesTracker {\n+    @JvmInline\n+    value class FileDependency(val fileId: String)\n+\n     sealed class DependencyKind {\n         object WholeModule : DependencyKind()\n-        class CertainFiles(val files: List<String>) : DependencyKind()\n+        class CertainFiles(val files: List<FileDependency>) : DependencyKind()\n     }\n \n     data class UnresolvedDependency(val libName: String, val kind: DependencyKind) {\n         companion object {\n             fun wholeModule(libName: String) = UnresolvedDependency(libName, DependencyKind.WholeModule)\n-            fun certainFiles(libName: String, files: List<String>) = UnresolvedDependency(libName, DependencyKind.CertainFiles(files))\n+            fun certainFiles(libName: String, files: List<FileDependency>) = UnresolvedDependency(libName, DependencyKind.CertainFiles(files))\n         }\n     }\n \n     data class ResolvedDependency(val library: KotlinLibrary, val kind: DependencyKind) {\n         companion object {\n             fun wholeModule(library: KotlinLibrary) = ResolvedDependency(library, DependencyKind.WholeModule)\n-            fun certainFiles(library: KotlinLibrary, files: List<String>) = ResolvedDependency(library, DependencyKind.CertainFiles(files))\n+            fun certainFiles(library: KotlinLibrary, files: List<FileDependency>) = ResolvedDependency(library, DependencyKind.CertainFiles(files))\n         }\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10032#discussion_r4641717691"
+    },
+    "label": "POSITIVE",
+    "description": "File-specific library dependencies accept raw strings, leaving their identifiers indistinguishable from file names or paths at the API boundary.",
+    "provenance": {
+        "workItemId": "pr-10032-68a0d34d99734813",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

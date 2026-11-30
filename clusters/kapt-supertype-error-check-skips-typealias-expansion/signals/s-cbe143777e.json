@@ -1,0 +1,31 @@
+{
+    "id": "s-cbe143777e",
+    "idempotencyKey": "pr-10000-9c031b374e69ca4a|0|POSITIVE|plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/KaptStubConverter.kt|f7130c87242a9a970d2878ce6c3f164f93bc6635|637:647",
+    "fileRevision": {
+        "path": "plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/KaptStubConverter.kt",
+        "revision": "f7130c87242a9a970d2878ce6c3f164f93bc6635",
+        "expectedRanges": [
+            {
+                "start": 637,
+                "end": 647
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10000,
+        "title": "[KAPT] Handle nested error types in KAPT supertypes",
+        "discussionMessages": [
+            "Please, use `ConeKotlinType.hasError()` from `org.jetbrains.kotlin.fir.types`.",
+            "Done!"
+        ],
+        "diffPositiveToNegative": "--- a/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/KaptStubConverter.kt\n+++ b/plugins/kapt/kapt-compiler/src/org/jetbrains/kotlin/kapt/stubs/KaptStubConverter.kt\n@@ -56,6 +56,7 @@\n import org.jetbrains.kotlin.fir.references.toResolvedEnumEntrySymbol\n import org.jetbrains.kotlin.fir.resolve.diagnostics.ConeUnresolvedError\n import org.jetbrains.kotlin.fir.resolve.diagnostics.ConeUnresolvedNameError\n+import org.jetbrains.kotlin.fir.resolve.forEachExpandedType\n import org.jetbrains.kotlin.fir.resolve.fullyExpandedType\n import org.jetbrains.kotlin.fir.resolve.providers.firProvider\n import org.jetbrains.kotlin.fir.resolve.providers.symbolProvider\n@@ -629,42 +630,3 @@\n     protected class ClassSupertypes<Expr>(val superClass: Expr?, val interfaces: List<Expr>)\n     private class SuperTypeCalculationFailure : RuntimeException()\n \n-    private fun ConeKotlinType.hasNestedErrorTypes(): Boolean {\n-        val visited = Collections.newSetFromMap(\n-            IdentityHashMap<ConeKotlinType, Boolean>()\n-        )\n-\n-        fun check(type: ConeKotlinType): Boolean {\n-            if (!visited.add(type)) return false\n-            val errorsFound = when (type) {\n-                is ConeErrorType -> true\n-\n-                is ConeClassLikeType ->\n-                    type.typeArguments.any { it.type?.let(::check) == true }\n-\n-                is ConeFlexibleType ->\n-                    check(type.lowerBound) ||\n-                            (!type.isTrivial && check(type.upperBound))\n-\n-                is ConeDefinitelyNotNullType ->\n-                    check(type.original)\n-\n-                is ConeCapturedType ->\n-                    type.constructor.projection.type?.let(::check) == true\n-\n-                is ConeIntersectionType ->\n-                    type.intersectedTypes.any(::check)\n-\n-                is ConeUnionType ->\n-                    check(type.primaryType) ||\n-                            type.richErrorTypes.any(::check)\n-\n-                is ConeTypeParameterType,\n-                is ConeTypeVariableType,\n-                is ConeIntegerLiteralType,\n-                is ConeStubTypeForTypeVariableInSubtyping,\n-                    -> false\n-            }\n-            return errorsFound\n-        }\n-\n@@ -692,6 +651,6 @@\n \n         val [superClass, superInterfaces] = partitionSuperTypes(firClass) ?: return defaultSuperTypes\n \n-        val hasErrorTypes = firClass.superTypeRefs\n-            .filter { it.source?.kind == KtRealSourceElementKind }\n-            .any { it.coneType.hasNestedErrorTypes() }\n+        val session = kaptContext.firSession ?: return defaultSuperTypes\n+\n+        val hasErrorTypes = (listOfNotNull(superClass) + superInterfaces).any { typeRef ->\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10000#discussion_r4631187368"
+    },
+    "label": "POSITIVE",
+    "description": "KAPT implements a private recursive FIR type-tree walk to detect nested error types in supertypes.",
+    "provenance": {
+        "workItemId": "pr-10000-9c031b374e69ca4a",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "id": "variadic-spread-reuses-shared-matcher",
+    "fileName": "SpecialBackendChecksTraversal.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/lower/SpecialBackendChecksTraversal.kt"
+}

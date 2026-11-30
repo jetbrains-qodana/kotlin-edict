@@ -1,0 +1,32 @@
+{
+    "id": "s-0ee3a1dff5",
+    "idempotencyKey": "pr-9820-c1b20ac31bcd990c|0|NEGATIVE|analysis/analysis-api/testData/symbols/symbolByReference/samConstructorForLocalTypeAlias.kt|110b3ac34be4dd14fe91ae58bbc4a74d3f7d7263|12:12",
+    "fileRevision": {
+        "path": "analysis/analysis-api/testData/symbols/symbolByReference/samConstructorForLocalTypeAlias.kt",
+        "revision": "110b3ac34be4dd14fe91ae58bbc4a74d3f7d7263",
+        "expectedRanges": [
+            {
+                "start": 12,
+                "end": 12
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9820,
+        "title": "[Analysis API] KT-91558: Reuse class pointers in `KaFirSamConstructorSymbolPointer`",
+        "discussionMessages": [
+            "/final",
+            "The type-alias branch has pointer tests for a top-level alias and a nested alias, but not for a local one. `functionalInterfaceBySamConstructor/localTypeAliasToLocalSamClass.kt` has that shape, but it checks only `functionalInterface`, not pointers. Could you add the same case to `symbolByReference`, next to `localSamConstructor.kt`?\n```kotlin\n// LANGUAGE: +LocalTypeAliases\npackage test\n\nfun usage() {\n    fun interface IntPredicate {\n        fun accept(i: Int): Boolean\n    }\n\n    typealias IntPredicateAlias = IntPredicate\n\n    val isEven = IntPredicate<caret>Alias { it % 2 == 0 }\n}\n```",
+            "Added to https://github.com/JetBrains/kotlin/pull/9820/changes/f55ed2bac8358b2ca576c5ba94b74953b11fd9bb "
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/analysis/analysis-api/testData/symbols/symbolByReference/samConstructorForLocalTypeAlias.kt\n@@ -0,0 +1,13 @@\n+// LANGUAGE: +LocalTypeAliases\n+\n+package test\n+\n+fun usage() {\n+    fun interface IntPredicate {\n+        fun accept(i: Int): Boolean\n+    }\n+\n+    typealias IntPredicateAlias = IntPredicate\n+\n+    val isEven = IntPredicate<caret>Alias { it % 2 == 0 }\n+}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9820#discussion_r4668392893"
+    },
+    "label": "NEGATIVE",
+    "description": "The symbol-by-reference pointer test exercises a SAM constructor called through a local type alias to a local functional interface.",
+    "provenance": {
+        "workItemId": "pr-9820-c1b20ac31bcd990c",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

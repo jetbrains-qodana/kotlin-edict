@@ -1,0 +1,32 @@
+{
+    "id": "s-739a6ba31a",
+    "idempotencyKey": "pr-9820-9eec7915de1b2358|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/pointers/KaFirSamConstructorSymbolPointer.kt|c7b26b795b9ceb02d556587ed4600715f90061f0|16:16",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/pointers/KaFirSamConstructorSymbolPointer.kt",
+        "revision": "c7b26b795b9ceb02d556587ed4600715f90061f0",
+        "expectedRanges": [
+            {
+                "start": 16,
+                "end": 16
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9820,
+        "title": "[Analysis API] KT-91558: Reuse class pointers in `KaFirSamConstructorSymbolPointer`",
+        "discussionMessages": [
+            "/final",
+            "Minor: this can be a type alias pointer too, so `ownerPointer` (as in `createPointer()` and the commit message) would describe it better than `samInterfacePointer`",
+            "Renamed to `ownerPointer` in https://github.com/JetBrains/kotlin/pull/9820/changes/110b3ac34be4dd14fe91ae58bbc4a74d3f7d7263. I initially thought that it might be misleading as other pointers call `ocreateOwnerPointer` that uses containing declaration"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/pointers/KaFirSamConstructorSymbolPointer.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/pointers/KaFirSamConstructorSymbolPointer.kt\n@@ -13,15 +13,15 @@\n import org.jetbrains.kotlin.analysis.api.symbols.pointers.KaSymbolPointer\n \n internal class KaFirSamConstructorSymbolPointer(\n-    private val samInterfacePointer: KaSymbolPointer<KaClassLikeSymbol>,\n+    private val ownerPointer: KaSymbolPointer<KaClassLikeSymbol>,\n     originalSymbol: KaSamConstructorSymbol?,\n ) : KaFirCachedSymbolPointer<KaSamConstructorSymbol>(originalSymbol) {\n     @KaImplementationDetail\n     override fun restoreIfNotCached(analysisSession: KaSession): KaSamConstructorSymbol? = with(analysisSession) {\n-        samInterfacePointer.restoreSymbol()?.samConstructor\n+        ownerPointer.restoreSymbol()?.samConstructor\n     }\n \n     override fun pointsToTheSameSymbolAs(other: KaSymbolPointer<KaSymbol>): Boolean = this === other ||\n             other is KaFirSamConstructorSymbolPointer &&\n-            samInterfacePointer.pointsToTheSameSymbolAs(other.samInterfacePointer)\n+            ownerPointer.pointsToTheSameSymbolAs(other.ownerPointer)\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9820#discussion_r4668358852"
+    },
+    "label": "POSITIVE",
+    "description": "The SAM constructor pointer field is named as if it targets only an interface, even though it can also point to a type alias.",
+    "provenance": {
+        "workItemId": "pr-9820-9eec7915de1b2358",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

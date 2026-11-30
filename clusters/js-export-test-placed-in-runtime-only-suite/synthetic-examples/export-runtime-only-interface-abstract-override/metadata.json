@@ -7,5 +7,6 @@
             "start": 1,
             "end": 2
         }
-    ]
+    ],
+    "contextPath": "libraries/stdlib/js/src/kotlin/Promise.kt"
 }

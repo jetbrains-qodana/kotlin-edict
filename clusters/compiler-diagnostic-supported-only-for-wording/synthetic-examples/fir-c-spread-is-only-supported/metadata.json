@@ -1,0 +1,6 @@
+{
+    "id": "fir-c-spread-is-only-supported",
+    "fileName": "FirNativeErrorsDefaultMessages.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

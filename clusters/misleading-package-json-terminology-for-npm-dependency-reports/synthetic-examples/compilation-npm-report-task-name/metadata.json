@@ -1,0 +1,6 @@
+{
+    "id": "compilation-npm-report-task-name",
+    "fileName": "setupSharedNpmSubproject.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

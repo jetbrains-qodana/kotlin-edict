@@ -1,0 +1,11 @@
+{
+    "id": "shared-package-json-root-artifact",
+    "fileName": "setupSharedNpmSubproject.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 37,
+            "end": 37
+        }
+    ]
+}

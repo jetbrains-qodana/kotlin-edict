@@ -1,0 +1,34 @@
+{
+    "id": "s-3c950618ab",
+    "idempotencyKey": "pr-9844-79c93a9ca10ef653|0|NEGATIVE|compiler/testData/codegen/box/properties/splitPerClassArtifactNaming.kt|45c2dbc06599c959a806fed02730d74bc2c24972|23:24,54:54",
+    "fileRevision": {
+        "path": "compiler/testData/codegen/box/properties/splitPerClassArtifactNaming.kt",
+        "revision": "45c2dbc06599c959a806fed02730d74bc2c24972",
+        "expectedRanges": [
+            {
+                "start": 23,
+                "end": 24
+            },
+            {
+                "start": 54,
+                "end": 54
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9844,
+        "title": "[JS] Add per-class JS generation granularity",
+        "discussionMessages": [
+            "Let's also add a nested class named `` `<no name provided>` `` 🙃"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/codegen/box/properties/splitPerClassArtifactNaming.kt\n+++ b/compiler/testData/codegen/box/properties/splitPerClassArtifactNaming.kt\n@@ -20,6 +20,10 @@\n }\n \n class Foo {\n+    class `<no name provided>` {\n+        val tag = \"pathological-nested\"\n+    }\n+\n     fun callLocal(): String {\n         class Foo {\n             val tag = \"local-Foo\"\n@@ -47,6 +51,7 @@\n     if (makeLocal() != \"top-level-local-Foo\") return \"fail: top-level local class\"\n     if (Holder().handler.run() != \"from-anonymous\") return \"fail: anonymous object\"\n     if (Foo().callLocal() != \"local-Foo\") return \"fail: local class Foo\"\n+    if (Foo.`<no name provided>`().tag != \"pathological-nested\") return \"fail: pathological nested class name\"\n     if (`A B`().name() != \"A B\") return \"fail: backticked class name\"\n     return \"OK\"\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9844#discussion_r4632931180"
+    },
+    "label": "NEGATIVE",
+    "description": "The per-class JS artifact naming regression test declares and exercises a nested class whose literal backticked name is `<no name provided>`.",
+    "provenance": {
+        "workItemId": "pr-9844-79c93a9ca10ef653",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

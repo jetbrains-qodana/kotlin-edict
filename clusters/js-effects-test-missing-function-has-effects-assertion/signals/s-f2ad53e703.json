@@ -1,0 +1,30 @@
+{
+    "id": "s-f2ad53e703",
+    "idempotencyKey": "pr-9268-bfcbc642ba1b8417|0|NEGATIVE|js/js.translator/testData/box/effects/pureInheritedEffects.kt|983fe7304ad540d1ca0fbac95caaac5f956d9aaf|18:18",
+    "fileRevision": {
+        "path": "js/js.translator/testData/box/effects/pureInheritedEffects.kt",
+        "revision": "983fe7304ad540d1ca0fbac95caaac5f956d9aaf",
+        "expectedRanges": [
+            {
+                "start": 18,
+                "end": 18
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9268,
+        "title": "[JS] Effect analysis bug fixes",
+        "discussionMessages": [
+            "Please add a test similar to this, but when `touch` in the base class is pure.\n\n`Leaf().touch()` should then be treated as pure."
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/js/js.translator/testData/box/effects/pureInheritedEffects.kt\n@@ -0,0 +1,26 @@\n+// TARGET_BACKEND: JS_IR\n+// ONLY_IR_DCE\n+// CHECK_OPTIMIZED_JS\n+// ENABLE_UNUSED_PROPERTY_DCE\n+\n+open class Base {\n+    open fun touch(): Int {\n+        return 0\n+    }\n+}\n+\n+// FUNCTION_HAS_EFFECTS: function=parentParam WRITE\n+fun parentParam(base: Base) = base.touch()\n+\n+class Leaf : Base()\n+\n+// FUNCTION_HAS_EFFECTS: function=closedParam PURE\n+fun closedParam(value: Leaf) = value.touch()\n+\n+fun box(): String {\n+    val leaf = Leaf()\n+    // we check so that these don't get removed by possible dce in the future\n+    if (parentParam(leaf) != 0) return \"something's very wrong\"\n+    if (closedParam(leaf) != 0) return \"something's very wrong\"\n+    return \"OK\"\n+}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9268#discussion_r4456688085"
+    },
+    "label": "NEGATIVE",
+    "description": "A JS effect-analysis regression test verifies that invoking a pure inherited method through a final subclass receiver is classified as PURE.",
+    "provenance": {
+        "workItemId": "pr-9268-bfcbc642ba1b8417",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

@@ -1,8 +1,10 @@
 // RUN_PLAIN_BOX_FUNCTION
 // ISSUE: KT-90925
 
-@Target(AnnotationTarget.CLASS)
-annotation class JsExport
+// MODULE: lib
+// FILE: lib.kt
+
+import kotlin.js.JsExport
 
 @JsExport
 interface ValueProvider {
@@ -18,3 +20,13 @@ abstract class Base : ValueProvider {
 class Implementation : Base() {
     override suspend fun value(x: Int): String = "K" + x
 }
+
+/*
+// FILE: main.js
+async function box() {
+    const value = new this.lib.Implementation();
+    if (await value.value(2) !== "K2") return "explicit argument";
+    if (await value.value() !== "K7") return "omitted argument";
+    return "OK";
+}
+*/

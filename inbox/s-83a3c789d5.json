@@ -1,0 +1,34 @@
+{
+    "id": "s-83a3c789d5",
+    "idempotencyKey": "pr-9844-b9b385953e57e217|1|NEGATIVE|.idea/kotlinTestDataPluginTestDataPaths.xml|45c2dbc06599c959a806fed02730d74bc2c24972|14:14,43:43",
+    "fileRevision": {
+        "path": ".idea/kotlinTestDataPluginTestDataPaths.xml",
+        "revision": "45c2dbc06599c959a806fed02730d74bc2c24972",
+        "expectedRanges": [
+            {
+                "start": 14,
+                "end": 14
+            },
+            {
+                "start": 43,
+                "end": 43
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9844,
+        "title": "[JS] Add per-class JS generation granularity",
+        "discussionMessages": [
+            "Please add these paths to `.idea/kotlinTestDataPluginTestDataPaths.xml` next to `out-per-module`.\n\nAlso I've just noticed that we don't have `out-per-file` — please add that too."
+        ],
+        "diffPositiveToNegative": "--- a/.idea/kotlinTestDataPluginTestDataPaths.xml\n+++ b/.idea/kotlinTestDataPluginTestDataPaths.xml\n@@ -11,7 +11,7 @@\n         <entry key=\"$PROJECT_DIR$/compiler/testData/codegen/box\">\n           <value>\n             <array>\n-              <option value=\"$PROJECT_DIR$/js/js.tests/build/node/{out,out-min,out-per-module,out-per-module-min}/codegen/{box,boxWithInlineAnonymousFunctions,es6Box,es6BoxWithInlineAnonymousFunctions,swcBox}/$TEST_DATA_FILE$_v5.js\" />\n+              <option value=\"$PROJECT_DIR$/js/js.tests/build/node/{out,out-min,out-per-module,out-per-module-min,out-per-file,out-per-file-min,out-per-class,out-per-class-min}/codegen/{box,boxWithInlineAnonymousFunctions,es6Box,es6BoxWithInlineAnonymousFunctions,swcBox}/$TEST_DATA_FILE$_v5.js\" />\n               <option value=\"$PROJECT_DIR$/js/js.translator/testData/out/codegen/wasmBox/$TEST_DATA_FILE$.wat\" />\n             </array>\n           </value>\n@@ -40,7 +40,7 @@\n         <entry key=\"$PROJECT_DIR$/compiler/testData/debug/stepping\">\n           <value>\n             <array>\n-              <option value=\"$PROJECT_DIR$/js/js.tests/build/node/{out,out-min,out-per-module,out-per-module-min}/debug/{stepping,steppingWithInlinedFunInKlib,steppingSplit,steppingSplitWithInlinedFunInKlib,steppingWithInlineAnonymousFunctions}/$TEST_DATA_FILE$_v5.js\" />\n+              <option value=\"$PROJECT_DIR$/js/js.tests/build/node/{out,out-per-module,out-per-file,out-per-class}/debug/{stepping,steppingEs6,steppingWithInlinedFunInKlib,steppingSplit,steppingSplitWithInlinedFunInKlib,steppingWithInlineAnonymousFunctions}/$TEST_DATA_FILE$_v5.js\" />\n             </array>\n           </value>\n         </entry>\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9844#discussion_r4632043981"
+    },
+    "label": "NEGATIVE",
+    "description": "The IDE test-data search pattern includes the per-class JS output directories, including minimized output where applicable.",
+    "provenance": {
+        "workItemId": "pr-9844-b9b385953e57e217",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

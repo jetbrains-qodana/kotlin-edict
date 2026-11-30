@@ -1,0 +1,6 @@
+{
+    "id": "native-ir-variadic-spread-wording",
+    "fileName": "SpecialBackendChecksTraversalExample.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

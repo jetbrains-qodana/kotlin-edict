@@ -1,0 +1,6 @@
+{
+    "id": "js-compatibility-companion-default",
+    "fileName": "CustomJsCompilerSecondStageEnvironmentConfigurator.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

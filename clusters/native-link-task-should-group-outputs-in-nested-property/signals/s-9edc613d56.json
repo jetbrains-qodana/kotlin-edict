@@ -1,0 +1,31 @@
+{
+    "id": "s-9edc613d56",
+    "idempotencyKey": "pr-9244-e4cd916c45b3b147|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/tasks/KotlinNativeLink.kt|d727d1dd9beec37bc176fcb0a35c38b43b951bc3|438:444",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/tasks/KotlinNativeLink.kt",
+        "revision": "d727d1dd9beec37bc176fcb0a35c38b43b951bc3",
+        "expectedRanges": [
+            {
+                "start": 438,
+                "end": 444
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9244,
+        "title": "KT-89241 Kotlin/Native link task claims the entire destination directory as its output, preventing other tasks from safely adding files",
+        "discussionMessages": [
+            "nit: I think it would be better to have this be a `@Nested` entity; this is exactly where Gradle intends that we use this annotation",
+            "Refactored to `@Nested`"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/tasks/KotlinNativeLink.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/tasks/KotlinNativeLink.kt\n@@ -11,7 +11,6 @@\n import org.gradle.api.artifacts.component.ProjectComponentIdentifier\n import org.gradle.api.artifacts.result.ResolvedDependencyResult\n import org.gradle.api.file.ConfigurableFileCollection\n-import org.gradle.api.file.Directory\n import org.gradle.api.file.DirectoryProperty\n import org.gradle.api.file.FileCollection\n import org.gradle.api.model.ObjectFactory\n@@ -50,6 +49,7 @@\n import org.jetbrains.kotlin.gradle.utils.*\n import org.jetbrains.kotlin.internal.compilerRunner.native.KotlinNativeCompilerRunner\n import org.jetbrains.kotlin.internal.compilerRunner.native.KotlinNativeToolRunner\n+import org.jetbrains.kotlin.internal.compilerRunner.native.UsesKotlinNativeToolParallelismProbe\n import org.jetbrains.kotlin.konan.target.CompilerOutputKind\n import org.jetbrains.kotlin.konan.target.HostManager\n import org.jetbrains.kotlin.tooling.core.KotlinToolingVersion\n@@ -77,6 +77,7 @@\n     UsesClassLoadersCachingBuildService,\n     KotlinToolTask<KotlinCommonCompilerToolOptions>,\n     UsesKotlinNativeBundleBuildService,\n+    UsesKotlinNativeToolParallelismProbe,\n     UsesKotlinToolingDiagnostics,\n     UsesBuildFusService {\n \n@@ -100,7 +101,7 @@\n         .newInstance<KotlinCommonCompilerToolOptionsDefault>()\n \n     // Other tasks put files next to the binary (KT-89241), so the directory is not an\n-    // output. The task declares the files it writes, see outputFiles and outputDirectories.\n+    // output. The task declares the files it writes, see linkOutputs.\n     @get:Internal\n     override val destinationDirectory: DirectoryProperty = binary.outputDirectoryProperty\n \n@@ -434,22 +435,17 @@\n     @get:NormalizeLineEndings\n     protected val friendModule: FileCollection = objectFactory.fileCollection().from({ compilation.friendPaths })\n \n-    // Not kept on the task: the configuration cache would serialize the helper as a bean\n-    private fun linkOutputs(destinationDirectory: Directory) =\n-        KotlinNativeLinkOutputs(destinationDirectory.asFile, outputKind, konanTarget, baseName)\n+    @get:Nested\n+    internal val linkOutputs = KotlinNativeLinkOutputs(\n+        destinationDirectory.map {\n+            KotlinNativeLinkOutputs.Layout(it.asFile, outputKind, konanTarget, baseName, debuggable, isStaticFramework)\n+        },\n+        toolOptions.freeCompilerArgs,\n+    )\n \n     @get:Internal\n     open val outputFile: Provider<File>\n-        get() = destinationDirectory.map { linkOutputs(it).mainOutput }\n-\n-    @get:OutputFiles\n-    internal val outputFiles: Provider<List<File>> = destinationDirectory.map { linkOutputs(it).files }\n-\n-    @get:OutputDirectories\n-    internal val outputDirectories: Provider<List<File>> =\n-        destinationDirectory.zip(toolOptions.freeCompilerArgs) { directory, freeCompilerArgs ->\n-            linkOutputs(directory).directories(debuggable, isStaticFramework, freeCompilerArgs)\n-        }\n+        get() = linkOutputs.mainOutput.builtBy(this, objectFactory)\n \n     @Internal\n     val compilerPluginOptions = CompilerPluginOptions()\n@@ -536,12 +532,14 @@\n                 CompilerArgumentMetrics.collectMetrics(arguments, buildArguments.toTypedArray(), logger, it)\n             }\n \n-            nativeCompilerRunner.runTool(\n+            nativeCompilerRunner.runToolWithWorkers(\n                 KotlinNativeToolRunner.ToolArguments(\n                     shouldRunInProcessMode = !forceDisableRunningInProcess.get(),\n                     compilerArgumentsLogLevel = kotlinCompilerArgumentsLogLevel.get(),\n                     arguments = buildArguments\n-                )\n+                ),\n+                taskPath = path,\n+                parallelismProbe = kotlinNativeToolParallelismProbe,\n             )\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9244#discussion_r4602098546"
+    },
+    "label": "NEGATIVE",
+    "description": "The link task exposes the helper as a single @Nested Gradle property so the helper owns the related output declarations.",
+    "provenance": {
+        "workItemId": "pr-9244-e4cd916c45b3b147",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

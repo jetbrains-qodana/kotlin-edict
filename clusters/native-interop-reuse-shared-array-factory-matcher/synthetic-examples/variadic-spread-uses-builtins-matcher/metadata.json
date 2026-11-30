@@ -1,0 +1,12 @@
+{
+    "id": "variadic-spread-uses-builtins-matcher",
+    "fileName": "SpecialBackendChecksTraversal.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 41,
+            "end": 41
+        }
+    ],
+    "contextPath": "compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/lower/SpecialBackendChecksTraversal.kt"
+}

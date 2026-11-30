@@ -1,0 +1,32 @@
+{
+    "id": "s-5beec2bbc3",
+    "idempotencyKey": "pr-9511-dadc826eedfa9ad1|0|POSITIVE|kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/driver/phases/K1Frontend.kt|c079ad21cfa546a2bff87422aa11591e89e040e9|175:175",
+    "fileRevision": {
+        "path": "kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/driver/phases/K1Frontend.kt",
+        "revision": "c079ad21cfa546a2bff87422aa11591e89e040e9",
+        "expectedRanges": [
+            {
+                "start": 175,
+                "end": 175
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9511,
+        "title": "[IR] Stop reading module dependencies from ModuleDescriptor on the second compilation stage",
+        "discussionMessages": [
+            "Overall OK. Just one question",
+            "Where does the condition `takeIf { !isStdlib }` come from?",
+            "It only kept the old behavior: linkKlibs didn't find the forward declarations module when the compiled module is named stdlib. After the rebase onto master, 1ba1aec7e3c3 no longer sets the module's dependencies in that case, so there is nothing to keep, and I removed the condition."
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/driver/phases/K1Frontend.kt\n+++ b/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/driver/phases/K1Frontend.kt\n@@ -154,8 +118,7 @@\n             .associateBy { (it.klibModuleOrigin as DeserializedKlibModuleOrigin).library }\n \n     val additionalPackages = mutableListOf<PackageFragmentProvider>()\n-    val isStdlib = module.isNativeStdlib()\n-    if (!isStdlib) {\n+    if (!module.isNativeStdlib()) {\n         module.setDependencies(ModuleDependenciesImpl(\n                 allDependencies =\n                         listOf(module) + resolvedModuleDescriptors.resolvedDescriptors + resolvedModuleDescriptors.forwardDeclarationsModule,\n@@ -163,34 +126,28 @@\n                 directExpectedByDependencies = resolvedModuleDescriptors.refinesModules.toList(),\n                 allExpectedByDependencies = resolvedModuleDescriptors.refinesModules\n         ))\n     } else {\n         assert(resolvedModuleDescriptors.resolvedDescriptors.isEmpty())\n-        moduleContext.setDependencies(module)\n         // [K][Suspend]FunctionN belong to stdlib.\n-        additionalPackages += functionInterfacePackageFragmentProvider(projectContext.storageManager, module)\n+        additionalPackages += functionInterfacePackageFragmentProvider(storageManager, module)\n     }\n-    return FrontendOutputs(\n+    module.initialize(\n+            CompositePackageFragmentProvider(\n+                    additionalPackages,\n+                    \"CompositeProvider@createTopDownAnalyzerProviderForKonan for module $module\"\n+            )\n+    )\n+\n+    return K1FrontendPhaseOutput(\n             moduleDescriptor = module,\n             klibModuleDescriptors = klibModuleDescriptors,\n-            forwardDeclarationsModule = resolvedModuleDescriptors.forwardDeclarationsModule.takeIf { !isStdlib },\n-            trace = BindingTraceContext(projectContext.project),\n-            moduleContext = moduleContext,\n-            additionalPackages = additionalPackages,\n+            forwardDeclarationsModule = resolvedModuleDescriptors.forwardDeclarationsModule,\n     )\n }\n \n-@OptIn(K1Deprecation::class)\n-private fun setupContainerAndDumpObjcHeader(context: NativeBackendPhaseContext, outputs: FrontendOutputs) {\n-    val moduleContext = outputs.moduleContext\n-    val container = createTopDownAnalyzerProviderForKonan(\n-            moduleContext, outputs.trace,\n-            FileBasedDeclarationProviderFactory(moduleContext.storageManager, emptyList()),\n-            context.config.configuration.get(CommonConfigurationKeys.LANGUAGE_VERSION_SETTINGS)!!,\n-            outputs.additionalPackages\n-    ) {\n-        initObjCServicesInContainer(context.config)\n-    }\n-    container.postprocessComponents(context)\n+private fun dumpObjcHeader(context: NativeBackendPhaseContext, moduleDescriptor: ModuleDescriptor) {\n+    val file = context.config.configuration.emitLazyObjcHeaderFile ?: return\n+    val translator = initObjCExportTranslator(context.config, moduleDescriptor.builtIns) ?: return\n+    translator.dumpObjCHeader(file, context.shouldExportKDoc())\n }\n \n-@OptIn(K1Deprecation::class)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9511#discussion_r4467504372"
+    },
+    "label": "POSITIVE",
+    "description": "The frontend output filters out the resolved forward-declarations module for stdlib solely to preserve the old dependency lookup behavior.",
+    "provenance": {
+        "workItemId": "pr-9511-dadc826eedfa9ad1",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

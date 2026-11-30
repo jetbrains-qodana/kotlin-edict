@@ -1,5 +1,9 @@
 {
     "id": "js-export-test-placed-in-runtime-only-suite",
     "language": "Kotlin",
-    "status": "Pending"
+    "status": "Generated",
+    "processedSignalIds": [
+        "s-5288df3da2",
+        "s-b211ac3c9a"
+    ]
 }

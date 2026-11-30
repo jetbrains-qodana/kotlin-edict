@@ -1,0 +1,6 @@
+{
+    "id": "shared-npm-plugin-kdoc-resolution",
+    "fileName": "KotlinSharedNpmProjectPlugin.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

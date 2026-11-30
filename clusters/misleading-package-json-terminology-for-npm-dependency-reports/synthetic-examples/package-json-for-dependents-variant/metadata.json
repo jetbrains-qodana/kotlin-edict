@@ -1,0 +1,11 @@
+{
+    "id": "package-json-for-dependents-variant",
+    "fileName": "setupSharedNpmSubproject.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 33,
+            "end": 33
+        }
+    ]
+}

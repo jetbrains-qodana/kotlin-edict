@@ -1,0 +1,11 @@
+{
+    "id": "shared-cache-through-generic-manager",
+    "fileName": "IncrementalKlibCompilerRunner.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 13,
+            "end": 13
+        }
+    ]
+}

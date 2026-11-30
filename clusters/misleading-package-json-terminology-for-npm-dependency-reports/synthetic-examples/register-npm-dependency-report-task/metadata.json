@@ -1,0 +1,6 @@
+{
+    "id": "register-npm-dependency-report-task",
+    "fileName": "setupSharedNpmSubproject.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

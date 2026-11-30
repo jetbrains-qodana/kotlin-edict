@@ -1,0 +1,34 @@
+{
+    "id": "s-af591b350a",
+    "idempotencyKey": "pr-9771-d021d1c0dfd37764|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/fus/FUSJsBrowserTestRunnerTest.kt|6811f12fa4f73a877c817242f4fba850a293cb96|92:92,95:95",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/fus/FUSJsBrowserTestRunnerTest.kt",
+        "revision": "6811f12fa4f73a877c817242f4fba850a293cb96",
+        "expectedRanges": [
+            {
+                "start": 92,
+                "end": 92
+            },
+            {
+                "start": 95,
+                "end": 95
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9771,
+        "title": "Add JS browser runner FUS metrics collection after finalize compilation",
+        "discussionMessages": [
+            "Fus metrics for jsBrowser are reported after finalised compilation, so no metrics will be collected when configuration is failed.  "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/fus/FUSJsBrowserTestRunnerTest.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/fus/FUSJsBrowserTestRunnerTest.kt\n@@ -9,10 +9,13 @@\n \n import org.jetbrains.kotlin.gradle.ExperimentalJsTestDsl\n import org.jetbrains.kotlin.gradle.dsl.multiplatformExtension\n+import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinBrowserTestRunnerDsl\n import org.jetbrains.kotlin.gradle.util.buildProjectWithMPP\n import org.jetbrains.kotlin.statistics.metrics.StringListMetrics\n+import javax.inject.Inject\n import kotlin.test.Test\n import kotlin.test.assertEquals\n+import kotlin.test.assertFails\n \n class FUSJsBrowserTestRunnerTest {\n \n@@ -69,4 +72,26 @@\n         )\n     }\n \n+    internal abstract class UnsupportedBrowserTestRunner @Inject constructor() : KotlinBrowserTestRunnerDsl\n+\n+    @Test\n+    fun `unsupported browser test runner does not break configuration time metrics`() {\n+        val project = buildProjectWithMPP(preApplyCode = enableFusOnCI) {\n+            with(multiplatformExtension) {\n+                js {\n+                    browser {\n+                        test {\n+                            it.firefox(\"ff\")\n+                            it.browserRunners.add(project.objects.newInstance(UnsupportedBrowserTestRunner::class.java, \"custom\"))\n+                        }\n+                    }\n+                }\n+            }\n+        }\n+\n+        assertFails { project.evaluate() }\n+\n+        val metrics = project.collectedFusConfigurationTimeMetrics\n+        assertEquals(listOf(\"firefox\"), metrics.stringListMetrics[StringListMetrics.JS_TEST_BROWSER_TYPE])\n+    }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9771#discussion_r4552833971"
+    },
+    "label": "NEGATIVE",
+    "description": "The browser metrics regression test checks that Firefox is still reported when an unsupported browser runner causes project evaluation to fail.",
+    "provenance": {
+        "workItemId": "pr-9771-d021d1c0dfd37764",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

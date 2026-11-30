@@ -1,0 +1,32 @@
+{
+    "id": "s-a9aa1dfc5b",
+    "idempotencyKey": "pr-9876-2d2fab7fd7a283ac|1|NEGATIVE|compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalKlibCompilerRunner.kt|7aad4f1ed551dfa3f182fae21bfa8a1310212131|145:145",
+    "fileRevision": {
+        "path": "compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalKlibCompilerRunner.kt",
+        "revision": "7aad4f1ed551dfa3f182fae21bfa8a1310212131",
+        "expectedRanges": [
+            {
+                "start": 145,
+                "end": 145
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9876,
+        "title": "Implement Native Klib IC. Part 1",
+        "discussionMessages": [
+            "LGTM; consider my comments before merging.",
+            "nit: there are still some mentions of \"js\", could you clean it up?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalKlibCompilerRunner.kt\n+++ b/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/IncrementalKlibCompilerRunner.kt\n@@ -234,13 +142,13 @@\n     ) {\n         val incrementalResults = services[IncrementalResultsConsumer::class.java] as IncrementalResultsConsumerImpl\n \n-        val jsCache = caches.platformCache\n+        val klibCache = caches.platformCache\n \n-        jsCache.compareAndUpdate(incrementalResults, changesCollector)\n-        jsCache.clearCacheForRemovedClasses(changesCollector)\n+        klibCache.compareAndUpdate(incrementalResults, changesCollector)\n+        klibCache.clearCacheForRemovedClasses(changesCollector)\n     }\n \n-    abstract fun getCompiler(args: Args): CLICompiler<Args>\n+    protected abstract fun getCompiler(args: Args): CLICompiler<Args>\n \n     override fun runCompiler(\n         sourcesToCompile: List<File>,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9876#discussion_r4613584495"
+    },
+    "label": "NEGATIVE",
+    "description": "The platform-neutral Klib runner uses a Klib-specific local name for its platform cache without implying that it is JS-only.",
+    "provenance": {
+        "workItemId": "pr-9876-2d2fab7fd7a283ac",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    },
+    "syntheticExampleId": "s-a9aa1dfc5b"
+}

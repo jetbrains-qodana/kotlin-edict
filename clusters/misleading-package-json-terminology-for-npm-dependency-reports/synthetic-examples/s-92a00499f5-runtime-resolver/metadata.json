@@ -1,0 +1,12 @@
+{
+    "id": "s-92a00499f5-runtime-resolver",
+    "fileName": "SharedNpmResolverUsage.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 64,
+            "end": 64
+        }
+    ],
+    "contextPath": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/shared/setupSharedNpmSubproject.kt"
+}

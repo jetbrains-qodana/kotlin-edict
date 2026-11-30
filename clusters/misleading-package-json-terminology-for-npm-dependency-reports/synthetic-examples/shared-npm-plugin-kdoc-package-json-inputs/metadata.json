@@ -1,0 +1,11 @@
+{
+    "id": "shared-npm-plugin-kdoc-package-json-inputs",
+    "fileName": "KotlinSharedNpmProjectPlugin.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 20,
+            "end": 20
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "id": "s-e3523eee8e",
+    "fileName": "IncrementalKlibCompilerRunner.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 16,
+            "end": 16
+        }
+    ]
+}

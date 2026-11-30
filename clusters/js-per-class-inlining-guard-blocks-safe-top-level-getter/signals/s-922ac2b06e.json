@@ -1,0 +1,32 @@
+{
+    "id": "s-922ac2b06e",
+    "idempotencyKey": "pr-9844-c2857a18e39f5fd2|0|POSITIVE|compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/lower/JsPropertyAccessorInlineLowering.kt|4497c03a4f89b4166a890441e36f0f5387d6196e|23:23",
+    "fileRevision": {
+        "path": "compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/lower/JsPropertyAccessorInlineLowering.kt",
+        "revision": "4497c03a4f89b4166a890441e36f0f5387d6196e",
+        "expectedRanges": [
+            {
+                "start": 23,
+                "end": 23
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9844,
+        "title": "[JS] Add per-class JS generation granularity",
+        "discussionMessages": [
+            "I'm a bit concerned that this change will affect almost all the compiler tests: since almost all compiler tests run with every granularity (including per-class), and we only run lowerings once, this change means that accesses to top-level properties from classes will almost never be inlined in our tests (but will be inlined in actual production code).\n\nNot sure what to do about it though.",
+            "Yeah, that's unfortunately true and I don't see clear answer on that, apart from making per-class kind of separate compilation flow, which is quit expensive. Or making it yet another nightly set of tests to run, but it would be very annoying IMO.",
+            "Extracted to a separate ticket: KT-91965"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/lower/JsPropertyAccessorInlineLowering.kt\n+++ b/compiler/ir/backend.js/src/org/jetbrains/kotlin/ir/backend/js/lower/JsPropertyAccessorInlineLowering.kt\n@@ -11,6 +11,7 @@\n import org.jetbrains.kotlin.ir.declarations.IrDeclaration\n import org.jetbrains.kotlin.ir.declarations.IrField\n import org.jetbrains.kotlin.ir.declarations.IrProperty\n+import org.jetbrains.kotlin.ir.declarations.IrSimpleFunction\n import org.jetbrains.kotlin.ir.util.fileOrNull\n import org.jetbrains.kotlin.ir.util.hasAnnotation\n import org.jetbrains.kotlin.ir.util.isTopLevel\n@@ -20,7 +21,7 @@\n class JsPropertyAccessorInlineLowering(\n     val context: JsIrBackendContext\n ) : PropertyAccessorInlineLowering(context) {\n-    override fun IrProperty.isSafeToInline(accessContainer: IrDeclaration): Boolean {\n+    override fun IrProperty.isSafeToInline(accessContainer: IrDeclaration, callee: IrSimpleFunction): Boolean {\n         if (!isSafeToInlineInClosedWorld())\n             return false\n \n@@ -44,12 +45,15 @@\n         // from the rest artifact holding the accessed top-level property. An inlined accessor emits\n         // a raw field reference that cannot cross an artifact boundary, while an accessor call is\n         // an ordinary import. Use sites inside eager initializers are kept as accessor calls too.\n+        // Getter is safe to lower into backing field's export/import directly, so it is always\n+        // lowered in all granularities.\n         if (\n+            callee == setter &&\n             isTopLevel &&\n             context.configuration.artifactConfigurations.any { it.granularity == JsGenerationGranularity.PER_CLASS } &&\n             accessContainer.isEmittedIntoSeparateArtifact()\n         ) {\n             return false\n         }\n \n         // TODO: teach the deserializer to load constant property initializers\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9844#discussion_r4632424657"
+    },
+    "label": "POSITIVE",
+    "description": "The JS accessor inlining predicate has no callee parameter, so its per-class artifact boundary guard rejects otherwise inlinable top-level getters as well as setters.",
+    "provenance": {
+        "workItemId": "pr-9844-c2857a18e39f5fd2",
+        "analysisBatchId": "5c9ebde0e75756d871169917"
+    }
+}

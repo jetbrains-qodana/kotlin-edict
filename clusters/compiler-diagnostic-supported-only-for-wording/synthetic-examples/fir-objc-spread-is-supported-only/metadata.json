@@ -1,0 +1,11 @@
+{
+    "id": "fir-objc-spread-is-supported-only",
+    "fileName": "FirNativeErrorsDefaultMessages.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 11
+        }
+    ]
+}

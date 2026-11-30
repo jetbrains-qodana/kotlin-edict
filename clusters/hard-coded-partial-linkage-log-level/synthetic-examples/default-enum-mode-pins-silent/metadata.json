@@ -1,0 +1,11 @@
+{
+    "id": "default-enum-mode-pins-silent",
+    "fileName": "DefaultEnumModePinsSilent.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 6
+        }
+    ]
+}

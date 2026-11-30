@@ -1,0 +1,34 @@
+{
+    "id": "s-0066d45e5a",
+    "idempotencyKey": "pr-9268-77235c202102a9ff|1|NEGATIVE|js/js.translator/testData/box/effects/fieldAssignReceiverEffects.kt|983fe7304ad540d1ca0fbac95caaac5f956d9aaf|44:46,48:50",
+    "fileRevision": {
+        "path": "js/js.translator/testData/box/effects/fieldAssignReceiverEffects.kt",
+        "revision": "983fe7304ad540d1ca0fbac95caaac5f956d9aaf",
+        "expectedRanges": [
+            {
+                "start": 44,
+                "end": 46
+            },
+            {
+                "start": 48,
+                "end": 50
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9268,
+        "title": "[JS] Effect analysis bug fixes",
+        "discussionMessages": [
+            "Please put the statements on separate lines for better readability."
+        ],
+        "diffPositiveToNegative": "--- a/js/js.translator/testData/box/effects/fieldAssignReceiverEffects.kt\n+++ b/js/js.translator/testData/box/effects/fieldAssignReceiverEffects.kt\n@@ -9,12 +9,30 @@\n // FILE: lib.kt\n \n external fun record(value: String): Int\n+\n class Cell { var unused = 0 }\n+\n val cell = Cell()\n-fun nextCell(): Cell { record(\"R\"); return cell }\n-fun rhs(): Int { record(\"V\"); return 1 }\n-@JsExport fun runPure() { nextCell().unused = 1 }\n-@JsExport fun runWrite() { nextCell().unused = rhs() }\n+\n+fun nextCell(): Cell {\n+    record(\"R\")\n+    return cell\n+}\n+\n+fun rhs(): Int {\n+    record(\"V\")\n+    return 1\n+}\n+\n+@JsExport\n+fun runPure() {\n+    nextCell().unused = 1\n+}\n+\n+@JsExport\n+fun runWrite() {\n+    nextCell().unused = rhs()\n+}\n \n // FILE: test.js\n \n@@ -22,9 +40,17 @@\n function record(value) { trace += value; return 0; }\n function box() {\n     var api = this[\"receiver_effects\"];\n-    trace = \"\"; api.runPure(); var pure = trace;\n-    trace = \"\"; api.runWrite(); var write = trace;\n+\n+    trace = \"\";\n+    api.runPure();\n+    var pure = trace;\n+\n+    trace = \"\";\n+    api.runWrite();\n+    var write = trace;\n+\n     if (pure !== \"R\" || write !== \"RV\")\n         return \"Receiver traces: pure=\" + pure + \", write=\" + write;\n+\n     return \"OK\";\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9268#discussion_r4380193054"
+    },
+    "label": "NEGATIVE",
+    "description": "The JavaScript box test puts each trace reset, API call, and trace capture on its own line.",
+    "provenance": {
+        "workItemId": "pr-9268-77235c202102a9ff",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

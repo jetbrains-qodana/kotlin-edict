@@ -1,0 +1,30 @@
+{
+    "id": "s-d70e0445d6",
+    "idempotencyKey": "pr-9268-638a738e54b41d81|0|NEGATIVE|js/js.translator/testData/box/effects/inheritedEffects.kt|983fe7304ad540d1ca0fbac95caaac5f956d9aaf|22:22",
+    "fileRevision": {
+        "path": "js/js.translator/testData/box/effects/inheritedEffects.kt",
+        "revision": "983fe7304ad540d1ca0fbac95caaac5f956d9aaf",
+        "expectedRanges": [
+            {
+                "start": 22,
+                "end": 22
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9268,
+        "title": "[JS] Effect analysis bug fixes",
+        "discussionMessages": [
+            "Please add a `FUNCTION_HAS_EFFECTS` directive"
+        ],
+        "diffPositiveToNegative": "--- a/js/js.translator/testData/box/effects/inheritedEffects.kt\n+++ b/js/js.translator/testData/box/effects/inheritedEffects.kt\n@@ -11,11 +11,15 @@\n external fun record()\n \n open class Base {\n-    open fun touch(): Int { record(); return 0 }\n+    open fun touch(): Int {\n+        record()\n+        return 0\n+    }\n }\n \n class Leaf : Base()\n \n+// FUNCTION_HAS_EFFECTS: function=operate WRITE\n fun operate(value: Leaf): Int = value.touch()\n \n class Sink(value: Leaf) {\n@@ -28,10 +32,15 @@\n // FILE: test.js\n \n var hits = 0;\n-function record() { hits++; }\n+function record() {\n+    hits++;\n+}\n \n function box() {\n     const sink = this[\"probe_inherited_call\"].createSink();\n-    if (hits !== 1) return \"Inherited call count: \" + hits;\n+\n+    if (hits !== 1)\n+        return \"Inherited call count: \" + hits;\n+\n     return \"OK\";\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9268#discussion_r4380276249"
+    },
+    "label": "NEGATIVE",
+    "description": "The optimized-JS test explicitly asserts a WRITE effect for the function that calls an inherited method with a side effect.",
+    "provenance": {
+        "workItemId": "pr-9268-638a738e54b41d81",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    }
+}

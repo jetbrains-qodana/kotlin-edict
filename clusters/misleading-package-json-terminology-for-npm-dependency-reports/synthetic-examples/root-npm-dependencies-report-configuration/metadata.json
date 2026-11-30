@@ -1,0 +1,6 @@
+{
+    "id": "root-npm-dependencies-report-configuration",
+    "fileName": "setupSharedNpmSubproject.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

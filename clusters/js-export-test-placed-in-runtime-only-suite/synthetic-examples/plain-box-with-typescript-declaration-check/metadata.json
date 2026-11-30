@@ -1,0 +1,7 @@
+{
+    "id": "plain-box-with-typescript-declaration-check",
+    "fileName": "plainBoxWithTypeScriptDeclarationCheck.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "libraries/stdlib/js/src/kotlin/Promise.kt"
+}
