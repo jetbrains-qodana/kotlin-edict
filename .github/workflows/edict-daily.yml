@@ -1,7 +1,11 @@
-# Runs the daily Edict routine on main and opens promotion PRs here.
+# Runs the daily Edict routine on 'merged' (main plus JetBrains/kotlin master) and opens promotion PRs here.
 name: Daily Edict routine
 
 on:
+  # Every two hours, so a new routine starts while the previous one may still be running; the concurrency group queues
+  # them. Raise the interval if the queue grows.
+  schedule:
+    - cron: "0 */2 * * *"
   workflow_dispatch:
     inputs:
       extraction-source:
@@ -15,7 +19,7 @@ on:
       prompt:
         description: The request to the Edict manager, such as "run generation only".
         type: string
-        default: run daily edict routine
+        default: run daily edict routine, and start up to **six** cluster generations at the same time instead of holding capacity back
 
 concurrency:
   group: edict-daily
@@ -44,7 +48,7 @@ jobs:
           fetch-depth: 0
       - uses: ./.github/actions/setup-project
         with:
-          extraction-source: ${{ inputs.extraction-source }}
+          extraction-source: ${{ inputs.extraction-source || 'JetBrains/kotlin' }}
       - uses: ./.github/actions/setup-codex
         with:
           central-client-id: ${{ secrets.CENTRAL_CLIENT_ID }}
@@ -58,7 +62,8 @@ jobs:
       - name: Run the daily Edict routine
         env:
           # Through the environment, so the shell does not interpret the text.
-          PROMPT: ${{ inputs.prompt }}
+          # Scheduled runs have no inputs, so they use the prompt from the default.
+          PROMPT: ${{ inputs.prompt || 'run daily edict routine, and start up to **six** cluster generations at the same time instead of holding capacity back' }}
         run: codex exec --dangerously-bypass-hook-trust --skip-git-repo-check "$PROMPT"
       - name: Stop Edict
         if: always()

@@ -9,6 +9,26 @@ inputs:
 runs:
   using: composite
   steps:
+    - name: Merge JetBrains/kotlin into the merged branch
+      # The routine runs on 'merged', not on main: main (with this repository's own changes) plus the latest master of
+      # the original repository. A merge conflict fails the job before any agent starts.
+      shell: bash
+      run: |
+        set -euo pipefail
+        git remote get-url upstream >/dev/null 2>&1 || git remote add upstream https://github.com/JetBrains/kotlin.git
+        git fetch --no-tags upstream master
+        if git ls-remote --exit-code --heads origin merged >/dev/null; then
+          git fetch --no-tags origin merged
+          git checkout -B merged origin/merged
+        else
+          git checkout -B merged origin/main
+        fi
+        git fetch --no-tags origin main
+        identity=(-c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com")
+        git "${identity[@]}" merge --no-edit origin/main
+        git "${identity[@]}" merge --no-edit upstream/master
+        git push origin HEAD:refs/heads/merged
+        echo "merged at $(git rev-parse --short HEAD): main $(git rev-parse --short origin/main), upstream $(git rev-parse --short upstream/master)"
     - uses: actions/setup-java@v4
       with:
         distribution: temurin
