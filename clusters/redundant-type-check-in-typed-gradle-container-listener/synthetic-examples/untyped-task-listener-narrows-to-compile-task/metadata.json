@@ -1,0 +1,6 @@
+{
+    "id": "untyped-task-listener-narrows-to-compile-task",
+    "fileName": "TaskListenerNarrowing.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

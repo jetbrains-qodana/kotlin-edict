@@ -1,0 +1,31 @@
+{
+    "id": "s-a46c0964d2",
+    "idempotencyKey": "pr-9603-1b1cbbee5fbe261f|1|NEGATIVE|compiler/testData/codegen/boxModernJdk/testsWithValhalla/regeneratedObjectLibraryValueClassesInConstructorsAndSamWrappers.kt|16eac9b9732fab9a2501ee7afbeba999d369c4a8|30:30",
+    "fileRevision": {
+        "path": "compiler/testData/codegen/boxModernJdk/testsWithValhalla/regeneratedObjectLibraryValueClassesInConstructorsAndSamWrappers.kt",
+        "revision": "16eac9b9732fab9a2501ee7afbeba999d369c4a8",
+        "expectedRanges": [
+            {
+                "start": 30,
+                "end": 30
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9603,
+        "title": "KT-84904: Value-ness of library value classes on JVM",
+        "discussionMessages": [
+            "Note, that constructors are not put into \"methodsToTransform\"\n```\n                if (name == \"<init>\") {\n                    ....\n                    constructor = node\n                } else {\n                    methodsToTransform.add(node)\n                }\n```\nPlease, also add a test with `inline fun make(v: V) = object : Base(v) {}`\n",
+            "Right, the regenerated constructor wasn't checked, so `object : Base(v) {}` got no `LoadableDescriptors`. Its parameter types are checked now; the test is in the same file."
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/compiler/testData/codegen/boxModernJdk/testsWithValhalla/regeneratedObjectLibraryValueClassesInConstructorsAndSamWrappers.kt\n@@ -0,0 +1,36 @@\n+// LANGUAGE: +FullValueClasses\n+// SAM_CONVERSIONS: CLASS\n+// CHECK_BYTECODE_TEXT\n+// MODULE: lib\n+// FILE: lib/JavaVBox.java\n+package lib;\n+\n+public interface JavaVBox {\n+    V get();\n+}\n+\n+// FILE: lib.kt\n+package lib\n+\n+value class V(val a: Int, val b: Int)\n+\n+abstract class Base(val v: V)\n+\n+inline fun make(v: V): Base = object : Base(v) {}\n+\n+inline fun makeSamBox(noinline supplier: () -> V): JavaVBox = JavaVBox(supplier)\n+\n+// MODULE: main(lib)\n+// VALHALLA_VALUE_CLASSES\n+// FILE: main.kt\n+import lib.*\n+\n+// The library is compiled without Valhalla value classes, unlike this module.\n+fun box(): String {\n+    if (make(V(1, 2)).v != V(1, 2)) return \"Fail: make\"\n+    if (makeSamBox { V(3, 4) }.get() != V(3, 4)) return \"Fail: makeSamBox\"\n+    return \"OK\"\n+}\n+\n+// 3 ATTRIBUTE LoadableDescriptors\n+// 3 ATTRIBUTE LoadableDescriptors : Llib/V;\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9603#discussion_r4494386926"
+    },
+    "label": "NEGATIVE",
+    "description": "The bytecode regression test covers a library value class passed through a regenerated anonymous object's superclass constructor and checks that its descriptor is listed in LoadableDescriptors.",
+    "provenance": {
+        "workItemId": "pr-9603-1b1cbbee5fbe261f",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

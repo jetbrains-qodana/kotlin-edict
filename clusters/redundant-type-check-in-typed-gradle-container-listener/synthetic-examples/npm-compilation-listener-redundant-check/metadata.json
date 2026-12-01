@@ -1,0 +1,11 @@
+{
+    "id": "npm-compilation-listener-redundant-check",
+    "fileName": "KotlinProjectNpmResolverExample.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 22,
+            "end": 22
+        }
+    ]
+}

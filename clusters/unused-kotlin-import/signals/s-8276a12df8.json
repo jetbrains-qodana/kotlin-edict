@@ -1,0 +1,25 @@
+{
+    "id": "s-8276a12df8",
+    "idempotencyKey": "github.com/JetBrains/kotlin|unused-kotlin-import|commit-33a8c3dff2bd2ab5|33a8c3dff2bd2ab5a814cd951be2655bbe413f8d|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/ide/IdeResolveDependenciesTask.kt|5be2e910486a0ffc30bc915f6c64c7fe80bac415|12:12",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/ide/IdeResolveDependenciesTask.kt",
+        "revision": "5be2e910486a0ffc30bc915f6c64c7fe80bac415",
+        "expectedRanges": [
+            {
+                "start": 12,
+                "end": 12
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "33a8c3dff2bd2ab5a814cd951be2655bbe413f8d",
+        "url": "https://github.com/JetBrains/kotlin/commit/33a8c3dff2bd2ab5a814cd951be2655bbe413f8d"
+    },
+    "label": "POSITIVE",
+    "description": "IdeResolveDependenciesTask.kt imports DependencyResult without using it.",
+    "provenance": {
+        "workItemId": "commit-33a8c3dff2bd2ab5"
+    },
+    "syntheticExampleId": "unused-gradle-usage-import-source-set-factory"
+}

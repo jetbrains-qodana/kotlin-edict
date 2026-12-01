@@ -1,0 +1,11 @@
+{
+    "id": "unused-private-main-overload-not-entry-point",
+    "fileName": "CommandLauncher.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

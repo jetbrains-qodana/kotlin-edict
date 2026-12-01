@@ -1,0 +1,24 @@
+{
+    "id": "s-7d631dfde8",
+    "idempotencyKey": "github.com/JetBrains/kotlin|unused-kotlin-import|commit-2ef79e865f9fdca3|2ef79e865f9fdca39c4deea7e45e2d38bcf1e34c|1|POSITIVE|compiler/cli/src/org/jetbrains/kotlin/cli/jvm/compiler/VfsBasedProjectEnvironment.kt|810c34d38e79c96189a18679f8fc76c8ec610f20|25:25",
+    "fileRevision": {
+        "path": "compiler/cli/src/org/jetbrains/kotlin/cli/jvm/compiler/VfsBasedProjectEnvironment.kt",
+        "revision": "810c34d38e79c96189a18679f8fc76c8ec610f20",
+        "expectedRanges": [
+            {
+                "start": 25,
+                "end": 25
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "2ef79e865f9fdca39c4deea7e45e2d38bcf1e34c",
+        "url": "https://github.com/JetBrains/kotlin/commit/2ef79e865f9fdca39c4deea7e45e2d38bcf1e34c"
+    },
+    "label": "POSITIVE",
+    "description": "VfsBasedProjectEnvironment.kt imports JavaClassFinderFactory without using it.",
+    "provenance": {
+        "workItemId": "commit-2ef79e865f9fdca3"
+    }
+}

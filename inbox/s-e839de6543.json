@@ -1,0 +1,31 @@
+{
+    "id": "s-e839de6543",
+    "idempotencyKey": "pr-9219-4159d9b905df8486|11|NEGATIVE|benchmarks/jvm/kapt/samples/synthetic-noop/build.gradle.kts|c84de43eceb905eae22151d78672875e87f4efe5|34:34",
+    "fileRevision": {
+        "path": "benchmarks/jvm/kapt/samples/synthetic-noop/build.gradle.kts",
+        "revision": "c84de43eceb905eae22151d78672875e87f4efe5",
+        "expectedRanges": [
+            {
+                "start": 34,
+                "end": 34
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9219,
+        "title": "[KAPT][Benchmarks] Import and integrate kapt-benchmarks repo",
+        "discussionMessages": [
+            "This applies to all `findProperty()` calls.\nPrefer `providers.gradleProperty()`, using `findProperty()` does a lot of things, including accessing to parent projects properties.",
+            "Makes sense. Pushed fixup."
+        ],
+        "diffPositiveToNegative": "--- a/benchmarks/jvm/kapt/samples/synthetic-noop/build.gradle.kts\n+++ b/benchmarks/jvm/kapt/samples/synthetic-noop/build.gradle.kts\n@@ -11,7 +13,7 @@\n \n // Opt-in: -PstripMetadata=true drops @kotlin.Metadata annotations from generated stubs.\n // Absent => kapt's default (false), so the other scenarios are unaffected.\n-if ((findProperty(\"stripMetadata\") as String?).toBoolean()) {\n+if (providers.gradleProperty(\"stripMetadata\").orNull.toBoolean()) {\n     kapt { stripMetadata = true }\n }\n \n@@ -29,7 +31,7 @@\n     kapt(project(\":benchmarks:jvm:kapt:synthetic-processor\"))\n }\n \n-val sampleSize: String = (findProperty(\"sampleSize\") ?: \"small\") as String\n+val sampleSize: String = providers.gradleProperty(\"sampleSize\").getOrElse(\"small\")\n val classCount: Int = when (sampleSize) {\n     \"small\" -> 100\n     \"medium\" -> 500\n@@ -37,15 +39,15 @@\n     else -> error(\"Unknown sampleSize: $sampleSize (use small, medium, or large)\")\n }\n \n-val generatorSeed: String = (findProperty(\"generatorSeed\") ?: \"42\") as String\n+val generatorSeed: String = providers.gradleProperty(\"generatorSeed\").getOrElse(\"42\")\n \n // Opt-in wide-class mode: -PclassWidth=N generates N properties per class instead of the\n // default shape rotation. Absent => sources are byte-identical to the default scenarios.\n-val classWidth: String? = findProperty(\"classWidth\") as String?\n+val classWidth: String? = providers.gradleProperty(\"classWidth\").orNull\n \n // Opt-in nesting-heavy mode: -PclassNesting=N generates N nested classes per class, so every\n // property type resolves through a `$`-containing internal name. Absent => default shapes.\n-val classNesting: String? = findProperty(\"classNesting\") as String?\n+val classNesting: String? = providers.gradleProperty(\"classNesting\").orNull\n \n // Opt-in body-heavy mode: -PclassBodySize=N generates N inference-heavy methods per class instead\n // of the default (essentially body-free) shapes. Absent => default shapes, so the other scenarios\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9219#discussion_r4492375752"
+    },
+    "label": "NEGATIVE",
+    "description": "The synthetic benchmark sampleSize override uses the named Gradle string property with small as its fallback.",
+    "provenance": {
+        "workItemId": "pr-9219-4159d9b905df8486",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

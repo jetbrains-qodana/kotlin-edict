@@ -1,0 +1,38 @@
+{
+    "id": "s-b55ef7fc4d",
+    "idempotencyKey": "pr-9608-857cfedd71dd28f0|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/Kotlin2JsGradlePluginIT.kt|ffaf0b84ec774dde3e0463c46a44a089d4b56ba9|106:106,124:124,139:139",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/Kotlin2JsGradlePluginIT.kt",
+        "revision": "ffaf0b84ec774dde3e0463c46a44a089d4b56ba9",
+        "expectedRanges": [
+            {
+                "start": 106,
+                "end": 106
+            },
+            {
+                "start": 124,
+                "end": 124
+            },
+            {
+                "start": 139,
+                "end": 139
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9608,
+        "title": "[KGP,BTA,K/JS] Configure KotlinJsDtsGenerationTask moduleName and out…",
+        "discussionMessages": [
+            "nitpick: this matches both `MyLibrary` and `MyLib`."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/Kotlin2JsGradlePluginIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/Kotlin2JsGradlePluginIT.kt\n@@ -74,8 +74,24 @@\n             buildScriptInjection {\n                 kotlinMultiplatform.js {\n                     compilerOptions {\n+                        freeCompilerArgs.set(listOf(\"-XXLanguage:+ExportKDocDocumentationToKlib\"))\n+                    }\n+                }\n+            }\n+            build(\"assemble\") {\n+                val dts = projectPath.resolve(\"build/js/packages/kotlin2JsIrDtsGeneration/kotlin/kotlin2JsIrDtsGeneration.d.ts\")\n+\n+                assertTasksExecuted(\":jsProductionExecutableGenerateTypeScriptDefinitions\")\n+\n+                assertFileExists(dts)\n+                assertFileContains(dts, \"function bar(): string\")\n+                assertFileContains(dts, \"A declaration generated from KLIB metadata.\")\n+                assertFileContains(dts, \"export as namespace kotlin2JsIrDtsGeneration;\")\n+            }\n+            buildScriptInjection {\n+                kotlinMultiplatform.js {\n+                    compilerOptions {\n                         outputModuleName.set(\"MyCustomLib\")\n-                        freeCompilerArgs.set(listOf(\"-XXLanguage:+ExportKDocDocumentationToKlib\"))\n                     }\n                 }\n             }\n@@ -87,7 +103,7 @@\n                 assertFileExists(dts)\n                 assertFileContains(dts, \"function bar(): string\")\n                 assertFileContains(dts, \"A declaration generated from KLIB metadata.\")\n-                assertFileContains(dts, \"export as namespace kotlin2JsIrDtsGeneration\")\n+                assertFileContains(dts, \"export as namespace kotlin2JsIrDtsGeneration;\")\n             }\n             buildScriptInjection {\n                 kotlinMultiplatform.js {\n@@ -105,7 +121,7 @@\n                 assertFileExists(dts)\n                 assertFileContains(dts, \"function bar(): string\")\n                 assertFileContains(dts, \"A declaration generated from KLIB metadata.\")\n-                assertFileContains(dts, \"export as namespace kotlin2JsIrDtsGeneration\")\n+                assertFileContains(dts, \"export as namespace kotlin2JsIrDtsGeneration;\")\n             }\n             buildScriptInjection {\n                 project.tasks.withType(KotlinJsIrLink::class.java).configureEach {\n@@ -120,7 +136,7 @@\n                 assertFileExists(dts)\n                 assertFileContains(dts, \"function bar(): string\")\n                 assertFileContains(dts, \"A declaration generated from KLIB metadata.\")\n-                assertFileContains(dts, \"export as namespace MyLib\")\n+                assertFileContains(dts, \"export as namespace MyLib;\")\n             }\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9608#discussion_r4512096978"
+    },
+    "label": "NEGATIVE",
+    "description": "The generated TypeScript namespace assertion includes the terminating semicolon, so a longer identifier sharing the expected prefix does not match.",
+    "provenance": {
+        "workItemId": "pr-9608-857cfedd71dd28f0",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

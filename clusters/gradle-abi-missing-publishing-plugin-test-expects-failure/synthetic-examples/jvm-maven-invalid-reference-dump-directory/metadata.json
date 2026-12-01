@@ -1,0 +1,6 @@
+{
+    "id": "jvm-maven-invalid-reference-dump-directory",
+    "fileName": "JvmMavenInvalidReferenceDirectory.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

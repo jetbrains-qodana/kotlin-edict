@@ -1,0 +1,31 @@
+{
+    "id": "s-13a61c39e5",
+    "idempotencyKey": "pr-9219-5ac29d9a4cf2eb13|4|POSITIVE|benchmarks/jvm/kapt/samples/synthetic-noop/build.gradle.kts|24501c6b70a84b436178adcd566dd135b6230773|100:100",
+    "fileRevision": {
+        "path": "benchmarks/jvm/kapt/samples/synthetic-noop/build.gradle.kts",
+        "revision": "24501c6b70a84b436178adcd566dd135b6230773",
+        "expectedRanges": [
+            {
+                "start": 100,
+                "end": 100
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9219,
+        "title": "[KAPT][Benchmarks] Import and integrate kapt-benchmarks repo",
+        "discussionMessages": [
+            "If this is really required I wonder if it would be better to use:\n```\ntasks.withType<KotlinCompile>().configureEach {\n    if (name == \"kaptGenerateStubsTestKotlin\") enabled = false\n}\n```\n\nbut for this I'm not 100% sure",
+            "Makes sense. Pushed fixup."
+        ],
+        "diffPositiveToNegative": "--- a/benchmarks/jvm/kapt/samples/synthetic-noop/build.gradle.kts\n+++ b/benchmarks/jvm/kapt/samples/synthetic-noop/build.gradle.kts\n@@ -1,2 +1,4 @@\n+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile\n+\n plugins {\n     id(\"common-configuration\")\n@@ -87,15 +89,9 @@\n     if (commonBase != null) args(listOf(\"--common-base\", commonBase))\n }\n \n-sourceSets[\"main\"].kotlin.srcDir(generatedSrcDir)\n+sourceSets[\"main\"].kotlin.srcDir(generateSources)\n \n-afterEvaluate {\n-    // afterEvaluate: kaptGenerateStubsKotlin is registered lazily by the kapt plugin.\n-    tasks.named(\"compileKotlin\") { dependsOn(generateSources) }\n-    tasks.named(\"kaptGenerateStubsKotlin\") { dependsOn(generateSources) }\n-\n-    // The samples have no tests. kapt registers stub/AP tasks for the empty test compilation\n-    // anyway; the stub task lacks @SkipWhenEmpty, so it executes on every test-compiling\n-    // build doing no work and (being new) trips the build-cache check on CI.\n-    tasks.named(\"kaptGenerateStubsTestKotlin\") { enabled = false }\n-}\n+// The samples have no tests. kapt registers stub/AP tasks for the empty test compilation\n+// anyway; the stub task lacks @SkipWhenEmpty, so it executes on every test-compiling\n+// build doing no work and (being new) trips the build-cache check on CI.\n+tasks.withType<KotlinCompile>().matching { it.name == \"kaptGenerateStubsTestKotlin\" }.configureEach { enabled = false }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9219#discussion_r4492500370"
+    },
+    "label": "POSITIVE",
+    "description": "The synthetic benchmark disables the empty test stub task by looking it up by name after project evaluation.",
+    "provenance": {
+        "workItemId": "pr-9219-5ac29d9a4cf2eb13",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-1e6d46a98b",
+    "idempotencyKey": "pr-9111-864a91e2d70532f0|3|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/KaptWithoutKotlincTask.kt|9dbde8febd4634f92a585419a77d02d3594685c7|302:304",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/KaptWithoutKotlincTask.kt",
+        "revision": "9dbde8febd4634f92a585419a77d02d3594685c7",
+        "expectedRanges": [
+            {
+                "start": 302,
+                "end": 304
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9111,
+        "title": "KAPT, Gradle: Fix leak detector in the gradle worker on JDK 16+",
+        "discussionMessages": [
+            "Please use our tooling diagnostics here instead - see `KotlinToolingDiagnostics`",
+            "You could also migrate the warning above"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/KaptWithoutKotlincTask.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/KaptWithoutKotlincTask.kt\n@@ -26,6 +26,8 @@\n import org.jetbrains.kotlin.gradle.internal.kapt.classloaders.rootOrSelf\n import org.jetbrains.kotlin.gradle.internal.kapt.incremental.KaptIncrementalChanges\n import org.jetbrains.kotlin.gradle.dsl.KaptStubGenerationScheme\n+import org.jetbrains.kotlin.gradle.plugin.diagnostics.KotlinToolingDiagnostics\n+import org.jetbrains.kotlin.gradle.plugin.diagnostics.UsesKotlinToolingDiagnostics\n import org.jetbrains.kotlin.gradle.tasks.Kapt\n import org.jetbrains.kotlin.gradle.tasks.toSingleCompilerPluginOptions\n import org.jetbrains.kotlin.gradle.utils.getJdkClassesRoots\n@@ -46,6 +48,6 @@\n     private val providerFactory: ProviderFactory,\n     private val workerExecutor: WorkerExecutor,\n-) : KaptTask(objectFactory), Kapt {\n+) : KaptTask(objectFactory), Kapt, UsesKotlinToolingDiagnostics {\n \n     @get:Input\n     var classLoadersCacheSize: Int = 0\n@@ -296,23 +299,14 @@\n \n     private fun checkProcessorCachingSetup() {\n         if (includeCompileClasspath.get() && classLoadersCacheSize > 0) {\n-            logger.warn(\n-                \"The kapt annotation processor classloaders cache is disabled: it cannot be used together with\"\n-                        + \" annotation processor discovery from the compilation classpath.\"\n-                        + \"\\n'kapt.classloaders.cache.size=$classLoadersCacheSize' will have no effect until you also set\"\n-                        + \" 'kapt.include.compile.classpath=false'. Both properties have to be set together;\"\n-                        + \" discovery from the compilation classpath is deprecated.\"\n-                        + \"\\nIf you disable discovery, declare every annotation processor in a 'kapt' configuration.\"\n+            reportDiagnostic(\n+                KotlinToolingDiagnostics.KaptClassLoadersCacheWithCompileClasspathDiscovery(classLoadersCacheSize),\n+                reportOnce = true,\n             )\n         }\n         // The 'paranoid' mode inspects every classloader right after annotation processing anyway, whatever its lifetime.\n-        if (classLoadersCacheSize > 0 && (detectMemoryLeaks == \"standard\" || detectMemoryLeaks == \"default\")) {\n-            logger.warn(\n-                \"Kapt memory leak detection may report false positives while the annotation processor classloaders cache is enabled:\"\n-                        + \" cached classloaders are kept alive between builds on purpose, so the 'standard' mode cannot tell them\"\n-                        + \" from leaked ones and reports suspicious static fields of cached processors as the 'paranoid' mode does.\"\n-                        + \"\\nSet 'kapt.classloaders.cache.size=0' or 'kapt.detectMemoryLeaks = \\\"none\\\"' to avoid this.\"\n-            )\n+        if (classLoadersCacheSize > 0 && detectMemoryLeaks.get() == KaptDetectMemoryLeaksMode.STANDARD) {\n+            reportDiagnostic(KotlinToolingDiagnostics.KaptMemoryLeakDetectionWithClassLoadersCache(), reportOnce = true)\n         }\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9111#discussion_r4390229844"
+    },
+    "label": "NEGATIVE",
+    "description": "The task reports processor classloader caching combined with compile-classpath discovery through a dedicated tooling diagnostic and passes it the configured cache size.",
+    "provenance": {
+        "workItemId": "pr-9111-864a91e2d70532f0",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

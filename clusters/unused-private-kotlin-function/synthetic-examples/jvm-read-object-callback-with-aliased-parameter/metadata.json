@@ -1,0 +1,7 @@
+{
+    "id": "jvm-read-object-callback-with-aliased-parameter",
+    "fileName": "Lazy.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "libraries/stdlib/src/kotlin/uuid/Uuid.kt"
+}

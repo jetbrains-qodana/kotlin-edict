@@ -1,0 +1,32 @@
+{
+    "id": "s-c5b65dfbfc",
+    "idempotencyKey": "pr-9111-6d4ffc4ad355f132|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/KaptWithoutKotlincTask.kt|69f3d432339810420058a1eab515af0abc7bd13e|310:312",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/KaptWithoutKotlincTask.kt",
+        "revision": "69f3d432339810420058a1eab515af0abc7bd13e",
+        "expectedRanges": [
+            {
+                "start": 310,
+                "end": 312
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9111,
+        "title": "KAPT, Gradle: Fix leak detector in the gradle worker on JDK 16+",
+        "discussionMessages": [
+            "Looks good, but I have a few questions",
+            "What does it actually mean? Will some known references be always (incorrectly) detected? If so, is it possible to filter them out?",
+            "Reworded"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/KaptWithoutKotlincTask.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/KaptWithoutKotlincTask.kt\n@@ -296,21 +299,14 @@\n \n     private fun checkProcessorCachingSetup() {\n         if (includeCompileClasspath.get() && classLoadersCacheSize > 0) {\n-            logger.warn(\n-                \"The kapt annotation processor classloaders cache is disabled: it cannot be used together with\"\n-                        + \" annotation processor discovery from the compilation classpath.\"\n-                        + \"\\n'kapt.classloaders.cache.size=$classLoadersCacheSize' will have no effect until you also set\"\n-                        + \" 'kapt.include.compile.classpath=false'. Both properties have to be set together;\"\n-                        + \" discovery from the compilation classpath is deprecated.\"\n-                        + \"\\nIf you disable discovery, declare every annotation processor in a 'kapt' configuration.\"\n+            reportDiagnostic(\n+                KotlinToolingDiagnostics.KaptClassLoadersCacheWithCompileClasspathDiscovery(classLoadersCacheSize),\n+                reportOnce = true,\n             )\n         }\n-        if (classLoadersCacheSize > 0 && detectMemoryLeaks != \"none\") {\n-            logger.warn(\n-                \"Kapt memory leak detection may report incorrect results while the annotation processor classloaders cache is enabled:\"\n-                        + \" cached classloaders are kept alive between builds on purpose.\"\n-                        + \"\\nSet 'kapt.classloaders.cache.size=0' for reliable leak detection.\"\n-            )\n+        // The 'paranoid' mode inspects every classloader right after annotation processing anyway, whatever its lifetime.\n+        if (classLoadersCacheSize > 0 && detectMemoryLeaks.get() == KaptDetectMemoryLeaksMode.STANDARD) {\n+            reportDiagnostic(KotlinToolingDiagnostics.KaptMemoryLeakDetectionWithClassLoadersCache(), reportOnce = true)\n         }\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9111#discussion_r4318391196"
+    },
+    "label": "POSITIVE",
+    "description": "The Kapt cache warning calls the results incorrect without explaining that standard mode can mistake intentionally retained processor classloaders for leaks.",
+    "provenance": {
+        "workItemId": "pr-9111-6d4ffc4ad355f132",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

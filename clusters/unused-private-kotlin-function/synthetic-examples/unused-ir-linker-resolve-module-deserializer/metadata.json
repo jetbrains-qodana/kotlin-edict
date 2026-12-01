@@ -1,0 +1,11 @@
+{
+    "id": "unused-ir-linker-resolve-module-deserializer",
+    "fileName": "KotlinIrLinker.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 39,
+            "end": 39
+        }
+    ]
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-e2409ca118",
+    "idempotencyKey": "pr-9607-757f76d982e400ff|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/kt-91330-androidSourceSetsGroovyDsl/src/main/AndroidManifest.xml|98b21e6a1b40e40c8a9592f72cedc84ce1a87de9|2:8",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/kt-91330-androidSourceSetsGroovyDsl/src/main/AndroidManifest.xml",
+        "revision": "98b21e6a1b40e40c8a9592f72cedc84ce1a87de9",
+        "expectedRanges": [
+            {
+                "start": 2,
+                "end": 8
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9607,
+        "title": "[Gradle] Fix deprecation diagnostic reporting for the sourceSets DSL in the Android extension",
+        "discussionMessages": [
+            "nit: I think this manifest can be removed",
+            "Tests were moved to functional tests [f988520](https://github.com/JetBrains/kotlin/pull/9607/commits/f98852021e2cfbf4cc86661c3fceb5b0fc7df893)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/kt-91330-androidSourceSetsGroovyDsl/src/main/AndroidManifest.xml\n+++ /dev/null\n@@ -1,8 +0,0 @@\n-<?xml version=\"1.0\" encoding=\"utf-8\"?>\n-<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n-          android:versionCode=\"1\"\n-          android:versionName=\"1.0\" >\n-\n-  <application/>\n-\n-</manifest>\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9607#discussion_r4493610534"
+    },
+    "label": "POSITIVE",
+    "description": "The Android source-set DSL diagnostic test fixture includes an unnecessary manifest with an empty application element, although the test exercises Gradle configuration only.",
+    "provenance": {
+        "workItemId": "pr-9607-757f76d982e400ff",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

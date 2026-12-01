@@ -1,0 +1,11 @@
+{
+    "id": "unused-maybe-create-resolvable-import-in-source-set-factory",
+    "fileName": "KotlinSourceSetFactory.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

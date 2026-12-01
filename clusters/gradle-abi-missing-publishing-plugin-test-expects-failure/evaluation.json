@@ -1,0 +1,74 @@
+{
+    "inspectionHash": "e1691052e60a258d5e56df8c3453145b347f1780c309671aceb6942deffb93e7",
+    "exampleSetDigest": "e471eeaf5841d636cda7ded6f28e98cd4b7e85071c54faeb858962d7b959cb42",
+    "examples": {
+        "jvm-abi-fixture-nested-path-suffix": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "jvm-fixture-path-suffix-before-run": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "jvm-maven-invalid-reference-dump-directory": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "jvm-maven-no-publish-diagnostic-s-106a4d12eb": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "jvm-maven-no-publish-expects-failure-s-6ace21656c": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "kmp-abi-hierarchy-native-target-name": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "kmp-maven-missing-plugin-named-jvm-target": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "kmp-maven-no-publish-diagnostic-s-e33ad3288e": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "maven-publication-abi-test-expects-failure": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/XYjE9D"
+    },
+    "inspectionName": "Gradle ABI test expects failure for missing Maven publishing plugin",
+    "inspectionDescription": "<html><body>\nReports a bare <code>buildAndFail</code> for <code>updateKotlinAbi</code> when a base Kotlin\nJVM or multiplatform fixture is directly configured to use Maven publications without adding\na publishing plugin. These base fixtures do not apply the plugin; supported setup before the ABI\nconfiguration only declares Kotlin targets. The missing plugin produces the non-fatal\n<code>AbiValidationNoPublishPlugin</code> diagnostic. Use <code>build</code> and assert this diagnostic.\n</body></html>",
+    "tp": 0,
+    "fp": 0,
+    "fn": 6,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+}

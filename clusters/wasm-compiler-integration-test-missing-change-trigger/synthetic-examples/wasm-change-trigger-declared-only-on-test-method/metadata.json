@@ -1,0 +1,11 @@
+{
+    "id": "wasm-change-trigger-declared-only-on-test-method",
+    "fileName": "PackageManagerIT.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ]
+}

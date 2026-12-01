@@ -1,0 +1,24 @@
+{
+    "id": "s-c7b0551f40",
+    "idempotencyKey": "github.com/JetBrains/kotlin|unused-top-level-kotlin-helper|commit-e744a00edabfd3aa|e744a00edabfd3aab2ba54852299c693561544e2|0|POSITIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt|c98ec54e2e8d8bfbeba26e28efcb29a46f361747|509:509",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt",
+        "revision": "c98ec54e2e8d8bfbeba26e28efcb29a46f361747",
+        "expectedRanges": [
+            {
+                "start": 509,
+                "end": 509
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "e744a00edabfd3aab2ba54852299c693561544e2"
+    },
+    "label": "POSITIVE",
+    "description": "The private FIR checker helper for detecting arrays of type parameters is only referenced by its own recursive call.",
+    "provenance": {
+        "workItemId": "commit-e744a00edabfd3aa"
+    },
+    "syntheticExampleId": "unused-recursive-fir-generic-array-type-parameter"
+}

@@ -1,0 +1,25 @@
+{
+    "id": "s-ffa456f5b5",
+    "idempotencyKey": "github.com/JetBrains/kotlin|unused-kotlin-import|commit-2ef79e865f9fdca3|2ef79e865f9fdca39c4deea7e45e2d38bcf1e34c|0|POSITIVE|compiler/cli/src/org/jetbrains/kotlin/cli/jvm/compiler/VfsBasedProjectEnvironment.kt|810c34d38e79c96189a18679f8fc76c8ec610f20|24:24",
+    "fileRevision": {
+        "path": "compiler/cli/src/org/jetbrains/kotlin/cli/jvm/compiler/VfsBasedProjectEnvironment.kt",
+        "revision": "810c34d38e79c96189a18679f8fc76c8ec610f20",
+        "expectedRanges": [
+            {
+                "start": 24,
+                "end": 24
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "2ef79e865f9fdca39c4deea7e45e2d38bcf1e34c",
+        "url": "https://github.com/JetBrains/kotlin/commit/2ef79e865f9fdca39c4deea7e45e2d38bcf1e34c"
+    },
+    "label": "POSITIVE",
+    "description": "VfsBasedProjectEnvironment.kt imports extensionsStorage without using it.",
+    "provenance": {
+        "workItemId": "commit-2ef79e865f9fdca3"
+    },
+    "syntheticExampleId": "unused-extensions-storage-import"
+}

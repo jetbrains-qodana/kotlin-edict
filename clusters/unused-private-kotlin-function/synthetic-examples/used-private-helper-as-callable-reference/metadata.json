@@ -1,0 +1,6 @@
+{
+    "id": "used-private-helper-as-callable-reference",
+    "fileName": "TagNormalizer.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,68 @@
+{
+    "inspectionHash": "a1ce3af5369d091ee5949920e3e534f794ca65670ae514f457dfdcfa11be4b71",
+    "exampleSetDigest": "7d0fbb63544130219795cbf975fba725bd43c9b19c7ec39e6c699f52d51dd701",
+    "examples": {
+        "js-ir-binary-listener-direct-configure": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "js-ir-binary-listener-redundant-check": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "npm-compilation-listener-direct-registration": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "npm-compilation-listener-redundant-check": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "typed-task-listener-bound-when-check": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "typed-task-listener-explicit-action-check": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "typed-task-listener-subjectful-when-check": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "untyped-task-listener-narrows-to-compile-task": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/k9rGDm"
+    },
+    "inspectionName": "Redundant type check in a Gradle collection listener",
+    "inspectionDescription": "<html><body>\nReports <code>is</code> or <code>!is</code> checks, including <code>when</code> patterns,\non a Gradle collection listener's lambda element\nwhen the element's declared type, including its nullability, already guarantees that it matches the tested type.\nUse the listener element directly instead of checking its type again.\n</body></html>",
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

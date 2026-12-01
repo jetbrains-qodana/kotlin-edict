@@ -1,0 +1,11 @@
+{
+    "id": "jvm-maven-no-publish-expects-failure-s-6ace21656c",
+    "fileName": "AbiValidationJvmMavenPublicationsIT.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 13,
+            "end": 13
+        }
+    ]
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-e2dc9b020d",
+    "idempotencyKey": "pr-9603-11c1022b099d6e14|0|NEGATIVE|compiler/testData/codegen/boxModernJdk/testsWithValhalla/regeneratedObjectLibraryValueClassesInConstructorsAndSamWrappers.kt|16eac9b9732fab9a2501ee7afbeba999d369c4a8|31:31",
+    "fileRevision": {
+        "path": "compiler/testData/codegen/boxModernJdk/testsWithValhalla/regeneratedObjectLibraryValueClassesInConstructorsAndSamWrappers.kt",
+        "revision": "16eac9b9732fab9a2501ee7afbeba999d369c4a8",
+        "expectedRanges": [
+            {
+                "start": 31,
+                "end": 31
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9603,
+        "title": "KT-84904: Value-ness of library value classes on JVM",
+        "discussionMessages": [
+            "Please also add SAM version of the test, just like inlineLoadableDescriptors.kt",
+            "Added `regeneratedObjectLibraryValueClassesInConstructorsAndSamWrappers.kt`: the regenerated SAM wrapper didn't list `V` either; `SamWrapperTransformer` now adds the value classes of its field and method descriptors."
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/compiler/testData/codegen/boxModernJdk/testsWithValhalla/regeneratedObjectLibraryValueClassesInConstructorsAndSamWrappers.kt\n@@ -0,0 +1,36 @@\n+// LANGUAGE: +FullValueClasses\n+// SAM_CONVERSIONS: CLASS\n+// CHECK_BYTECODE_TEXT\n+// MODULE: lib\n+// FILE: lib/JavaVBox.java\n+package lib;\n+\n+public interface JavaVBox {\n+    V get();\n+}\n+\n+// FILE: lib.kt\n+package lib\n+\n+value class V(val a: Int, val b: Int)\n+\n+abstract class Base(val v: V)\n+\n+inline fun make(v: V): Base = object : Base(v) {}\n+\n+inline fun makeSamBox(noinline supplier: () -> V): JavaVBox = JavaVBox(supplier)\n+\n+// MODULE: main(lib)\n+// VALHALLA_VALUE_CLASSES\n+// FILE: main.kt\n+import lib.*\n+\n+// The library is compiled without Valhalla value classes, unlike this module.\n+fun box(): String {\n+    if (make(V(1, 2)).v != V(1, 2)) return \"Fail: make\"\n+    if (makeSamBox { V(3, 4) }.get() != V(3, 4)) return \"Fail: makeSamBox\"\n+    return \"OK\"\n+}\n+\n+// 3 ATTRIBUTE LoadableDescriptors\n+// 3 ATTRIBUTE LoadableDescriptors : Llib/V;\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9603#discussion_r4494339549"
+    },
+    "label": "NEGATIVE",
+    "description": "The bytecode regression test exercises a regenerated class-based SAM wrapper returning a library value class and checks that its descriptor is listed in LoadableDescriptors.",
+    "provenance": {
+        "workItemId": "pr-9603-11c1022b099d6e14",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

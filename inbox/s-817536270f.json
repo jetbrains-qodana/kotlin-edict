@@ -1,0 +1,31 @@
+{
+    "id": "s-817536270f",
+    "idempotencyKey": "pr-9607-5fa81ec3119d3231|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/kt-91331-androidSourceSetsKotlinDslGetByName/build.gradle.kts|98b21e6a1b40e40c8a9592f72cedc84ce1a87de9|27:28",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/kt-91331-androidSourceSetsKotlinDslGetByName/build.gradle.kts",
+        "revision": "98b21e6a1b40e40c8a9592f72cedc84ce1a87de9",
+        "expectedRanges": [
+            {
+                "start": 27,
+                "end": 28
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9607,
+        "title": "[Gradle] Fix deprecation diagnostic reporting for the sourceSets DSL in the Android extension",
+        "discussionMessages": [
+            "I think the `.kts` variant of this bug should be a functional test. We generally shouldn't expect the build script compilation to be significantly different from the FT compilation. The primary reason to avoid IT is their performance, and their runtime is, to a great degree, responsible for the current federal CI work.\n\nAlternatively, we could just call this `getByName` in another kts IT that applies `kotlin(\"android\")`.",
+            "Moved both versions of tests to functional: [f988520](https://github.com/JetBrains/kotlin/pull/9607/commits/f98852021e2cfbf4cc86661c3fceb5b0fc7df893)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/kt-91331-androidSourceSetsKotlinDslGetByName/build.gradle.kts\n+++ /dev/null\n@@ -1,30 +0,0 @@\n-plugins {\n-    id(\"com.android.library\")\n-    kotlin(\"android\")\n-}\n-\n-repositories {\n-    mavenLocal()\n-    google()\n-    mavenCentral()\n-}\n-\n-android {\n-    namespace = \"com.example\"\n-    compileSdk = 34\n-\n-    defaultConfig {\n-        minSdk = 24\n-    }\n-}\n-\n-dependencies {\n-    implementation(kotlin(\"stdlib\"))\n-}\n-\n-@Suppress(\"DEPRECATION_ERROR\")\n-kotlin {\n-    sourceSets {\n-        getByName(\"main\")\n-    }\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9607#discussion_r4492854139"
+    },
+    "label": "POSITIVE",
+    "description": "A dedicated Kotlin build-script integration fixture is used for a sourceSets lambda whose diagnostic behavior can be exercised at project configuration time.",
+    "provenance": {
+        "workItemId": "pr-9607-5fa81ec3119d3231",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

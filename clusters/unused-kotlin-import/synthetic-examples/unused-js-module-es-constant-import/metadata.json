@@ -1,0 +1,11 @@
+{
+    "id": "unused-js-module-es-constant-import",
+    "fileName": "JsConfigurationUpdater.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

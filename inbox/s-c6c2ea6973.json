@@ -1,0 +1,31 @@
+{
+    "id": "s-c6c2ea6973",
+    "idempotencyKey": "pr-9219-3405b1b88063343b|1|NEGATIVE|.gitignore|c84de43eceb905eae22151d78672875e87f4efe5|76:76",
+    "fileRevision": {
+        "path": ".gitignore",
+        "revision": "c84de43eceb905eae22151d78672875e87f4efe5",
+        "expectedRanges": [
+            {
+                "start": 76,
+                "end": 76
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9219,
+        "title": "[KAPT][Benchmarks] Import and integrate kapt-benchmarks repo",
+        "discussionMessages": [
+            "This file should not be added here.\nI think `# gradle-profiler output` and `# Python` could be added to the top level one.",
+            "Makes sense. Pushed a fixup. I moved Python and `gradle-user-home` to root `.gitignore`. I un-ignored `profile-out` as it should show up red in `git status` as it's not tracked by Git and it's not disposable."
+        ],
+        "diffPositiveToNegative": "--- a/.gitignore\n+++ b/.gitignore\n@@ -73,3 +73,6 @@\n .claude/settings.local.json\n **/xcuserdata\n .test-federation.*\n+gradle-user-home/\n+__pycache__/\n+*.pyc\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9219#discussion_r4387262515"
+    },
+    "label": "NEGATIVE",
+    "description": "The repository-level ignore file covers Gradle user-home directories.",
+    "provenance": {
+        "workItemId": "pr-9219-3405b1b88063343b",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

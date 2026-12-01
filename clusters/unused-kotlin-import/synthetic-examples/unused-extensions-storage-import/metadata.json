@@ -1,0 +1,11 @@
+{
+    "id": "unused-extensions-storage-import",
+    "fileName": "VfsBasedProjectEnvironment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

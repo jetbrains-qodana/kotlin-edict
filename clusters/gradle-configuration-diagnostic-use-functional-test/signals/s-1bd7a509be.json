@@ -1,0 +1,36 @@
+{
+    "id": "s-1bd7a509be",
+    "idempotencyKey": "pr-9607-8a8443e0a0c1a907|3|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/diagnosticsTests/SourceSetsAccessInAndroidExtensionTest.kt|f98852021e2cfbf4cc86661c3fceb5b0fc7df893|113:113,116:117",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/diagnosticsTests/SourceSetsAccessInAndroidExtensionTest.kt",
+        "revision": "f98852021e2cfbf4cc86661c3fceb5b0fc7df893",
+        "expectedRanges": [
+            {
+                "start": 113,
+                "end": 113
+            },
+            {
+                "start": 116,
+                "end": 117
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9607,
+        "title": "[Gradle] Fix deprecation diagnostic reporting for the sourceSets DSL in the Android extension",
+        "discussionMessages": [
+            "The Kotlin DSL case only checks configuration, so it could be a functional test in `SourceSetsAccessInAndroidExtensionTest`. Call `kotlinAndroidExtension.sourceSets { getByName(\"main\") } with @Suppress(\"DEPRECATION_ERROR\")`. That's much cheaper than running an IT across the whole AGP matrix. The oother two Groovy cases still need ITs.",
+            "Imho, the getByName Groovy variant of this issue should also be tested by the FT. It's reasonable to assume that, given we emit a runtime error diagnostic, it will work regardless of the build script language",
+            "Moved all tests to functional: [f988520](https://github.com/JetBrains/kotlin/pull/9607/commits/f98852021e2cfbf4cc86661c3fceb5b0fc7df893)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/diagnosticsTests/SourceSetsAccessInAndroidExtensionTest.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/diagnosticsTests/SourceSetsAccessInAndroidExtensionTest.kt\n@@ -45,1 +90,30 @@\n+\n+    @Test\n+    fun `diagnostic is not reported when sourceSets Groovy block is accessed inside`() {\n+        val project = buildProject {\n+            applyKotlinAndroidPlugin()\n+            androidLibrary {}\n+\n+            @Suppress(\"DEPRECATION_ERROR\")\n+            kotlinAndroidExtension.sourceSets(Action {})\n+        }\n+        project.evaluate()\n+        project.assertNoDiagnostics(\n+            filterDiagnosticIds = defaultFilteredDiagnostics + KotlinToolingDiagnostics.DeprecatedKotlinAndroidPlugin\n+        )\n+    }\n+\n+    @Test\n+    fun `diagnostic is reported when sourceSets Groovy block is accessed outside`() {\n+        val project = buildProject {\n+            applyKotlinAndroidPlugin()\n+            androidLibrary {}\n+\n+            with(NonKgpSourceSetsInAndroidExtensionAccessor) {\n+                kotlinAndroidExtension.accessSourceSetsGroovyBlock()\n+            }\n+        }\n+        project.evaluate()\n+        project.assertContainsDiagnostic(KotlinToolingDiagnostics.SourceSetsAccessInAndroidExtension)\n+    }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9607#discussion_r4492863908"
+    },
+    "label": "NEGATIVE",
+    "description": "An in-process functional test checks the configuration-time diagnostic for an external call to the Groovy-facing sourceSets Action overload without running a Groovy script integration build.",
+    "provenance": {
+        "workItemId": "pr-9607-8a8443e0a0c1a907",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

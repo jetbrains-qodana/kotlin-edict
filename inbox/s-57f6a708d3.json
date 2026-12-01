@@ -1,0 +1,39 @@
+{
+    "id": "s-57f6a708d3",
+    "idempotencyKey": "pr-9219-3405b1b88063343b|7|POSITIVE|benchmarks/jvm/kapt/.gitignore|04aba88830a2d14a13a63cbd656319857ef170c9|2:3,9:9,13:13",
+    "fileRevision": {
+        "path": "benchmarks/jvm/kapt/.gitignore",
+        "revision": "04aba88830a2d14a13a63cbd656319857ef170c9",
+        "expectedRanges": [
+            {
+                "start": 2,
+                "end": 3
+            },
+            {
+                "start": 9,
+                "end": 9
+            },
+            {
+                "start": 13,
+                "end": 13
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9219,
+        "title": "[KAPT][Benchmarks] Import and integrate kapt-benchmarks repo",
+        "discussionMessages": [
+            "This file should not be added here.\nI think `# gradle-profiler output` and `# Python` could be added to the top level one.",
+            "Makes sense. Pushed a fixup. I moved Python and `gradle-user-home` to root `.gitignore`. I un-ignored `profile-out` as it should show up red in `git status` as it's not tracked by Git and it's not disposable."
+        ],
+        "diffPositiveToNegative": "--- a/benchmarks/jvm/kapt/.gitignore\n+++ /dev/null\n@@ -1,31 +0,0 @@\n-# Gradle\n-.gradle/\n-build/\n-gradle-user-home/\n-!gradle/wrapper/gradle-wrapper.jar\n-\n-# IDE\n-.idea/\n-*.iml\n-.vscode/\n-\n-# OS\n-.DS_Store\n-Thumbs.db\n-\n-# gradle-profiler output\n-profile-out/\n-profile-out-*/\n-benchmark.csv\n-benchmark.html\n-\n-# Python\n-__pycache__/\n-*.pyc\n-\n-# Local\n-*.local\n-.kotlin\n-\n-profile-async\n-\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9219#discussion_r4387262515"
+    },
+    "label": "POSITIVE",
+    "description": "The nested benchmark ignore file duplicates repository-wide ignores for Gradle state, build output, IDE module files, and macOS metadata.",
+    "provenance": {
+        "workItemId": "pr-9219-3405b1b88063343b",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "unused-light-tree-visibility-modifier",
+    "fileName": "LightTreePositioningStrategies.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

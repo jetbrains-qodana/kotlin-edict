@@ -26,5 +26,6 @@
     "provenance": {
         "workItemId": "pr-9218-7ae5534c0035257a",
         "analysisBatchId": "15da8d6cfcd43c341e74bb57"
-    }
+    },
+    "syntheticExampleId": "wasm-js-compiler-suite-gradle-trigger"
 }

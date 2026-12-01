@@ -1,0 +1,33 @@
+{
+    "id": "s-dd9179d9ce",
+    "idempotencyKey": "pr-9572-7760cb14b082806f|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/resolver/KotlinProjectNpmResolver.kt|d05ad673f4ced721f27fb28f216551cb8570c855|70:70",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/resolver/KotlinProjectNpmResolver.kt",
+        "revision": "d05ad673f4ced721f27fb28f216551cb8570c855",
+        "expectedRanges": [
+            {
+                "start": 70,
+                "end": 70
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9572,
+        "title": "[Gradle] Remove `\"-Xjspecify-annotations=ignore\"` workaround",
+        "discussionMessages": [
+            "/final",
+            "Ditto",
+            "same as above - this basically functioned as a null check, but it's now redundant."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/resolver/KotlinProjectNpmResolver.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/resolver/KotlinProjectNpmResolver.kt\n@@ -67,10 +67,7 @@\n         if (target.platformType == resolver.platform && target.wasmTargetType != KotlinWasmTargetType.WASI\n         ) {\n             target.compilations.all { compilation ->\n-                if (compilation is KotlinJsIrCompilation) {\n-                    // compilation may be KotlinWithJavaTarget for old Kotlin2JsPlugin\n-                    addCompilation(compilation)\n-                }\n+                addCompilation(compilation)\n             }\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9572#discussion_r4483132498"
+    },
+    "label": "NEGATIVE",
+    "description": "The NPM resolver directly registers the non-null KotlinJsIrCompilation supplied by the target's compilations listener.",
+    "provenance": {
+        "workItemId": "pr-9572-7760cb14b082806f",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    },
+    "syntheticExampleId": "npm-compilation-listener-direct-registration"
+}

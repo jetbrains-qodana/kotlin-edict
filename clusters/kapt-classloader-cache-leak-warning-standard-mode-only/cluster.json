@@ -1,0 +1,5 @@
+{
+    "id": "kapt-classloader-cache-leak-warning-standard-mode-only",
+    "language": "Kotlin",
+    "status": "Pending"
+}

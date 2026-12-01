@@ -1,0 +1,25 @@
+{
+    "id": "s-01fb8cb293",
+    "idempotencyKey": "github.com/JetBrains/kotlin|unused-kotlin-import|commit-b49b0f5b7716b755|b49b0f5b7716b7554c20a2c9d82d6eda342c96e3|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/sources/KotlinSourceSetFactory.kt|b26b86148c2471b401e5f057fa50921994972a5e|10:10",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/sources/KotlinSourceSetFactory.kt",
+        "revision": "b26b86148c2471b401e5f057fa50921994972a5e",
+        "expectedRanges": [
+            {
+                "start": 10,
+                "end": 10
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "b49b0f5b7716b7554c20a2c9d82d6eda342c96e3",
+        "url": "https://github.com/JetBrains/kotlin/commit/b49b0f5b7716b7554c20a2c9d82d6eda342c96e3"
+    },
+    "label": "POSITIVE",
+    "description": "KotlinSourceSetFactory.kt imports Usage without using it.",
+    "provenance": {
+        "workItemId": "commit-b49b0f5b7716b755"
+    },
+    "syntheticExampleId": "unused-gradle-usage-import-source-set-factory"
+}

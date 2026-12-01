@@ -1,0 +1,128 @@
+{
+    "inspectionHash": "5f12b999722a154ba9a641aef8eb15c0a27861139b7a14782b8a0f3a39170baa",
+    "exampleSetDigest": "9bcbf0833995339cbef6bcd660e43a023b69165f5d1b9dad924c0f21af2868ad",
+    "examples": {
+        "jvm-read-object-callback-with-aliased-parameter": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 2,
+            "weight": 2
+        },
+        "unused-create-concurrent-multimap": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-ir-linker-resolve-module-deserializer": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 16,
+            "weight": 16
+        },
+        "unused-jvm-inline-annotation-helper": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 18,
+            "weight": 18
+        },
+        "unused-jvm-static-modifier-positioning-factory": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-light-tree-right-parenthesis": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 15,
+            "weight": 15
+        },
+        "unused-light-tree-unwrap-parentheses-labels-and-annotations": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-light-tree-visibility-modifier": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-private-main-overload-not-entry-point": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-private-main-with-nullable-unit-result": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-private-overload-with-used-sibling": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "unused-public-reflective-field-reader": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-read-object-in-externalizable-class": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-recursive-fir-generic-array-type-parameter": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 5,
+            "weight": 5
+        },
+        "unused-recursive-light-tree-find-last-descendant": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-recursive-top-level-field-finder": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 3,
+            "weight": 3
+        },
+        "unused-source-element-has-primary-constructor": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "used-private-helper-as-callable-reference": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 55,
+        "reviewedFindings": 41,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/LJ8lW7"
+    },
+    "inspectionName": "Private Kotlin function without references",
+    "inspectionDescription": "<html><body>\nReports private top-level and member Kotlin functions without a code reference elsewhere in the same file.\nReferences back to the function from its own declaration, such as recursive calls, do not count.\nAnnotated functions, operators, possible top-level entry points, and possible JVM serialization callbacks are skipped.\n</body></html>",
+    "tp": 61,
+    "fp": 0,
+    "fn": 7,
+    "precision": 1.0,
+    "recall": 0.8970588235294118,
+    "f1": 0.9457364341085273
+}

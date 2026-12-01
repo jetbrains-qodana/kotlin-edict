@@ -1,0 +1,11 @@
+{
+    "id": "unused-read-object-in-externalizable-class",
+    "fileName": "CachedLabel.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 17,
+            "end": 17
+        }
+    ]
+}

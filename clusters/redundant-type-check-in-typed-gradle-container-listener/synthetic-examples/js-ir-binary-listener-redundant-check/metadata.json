@@ -1,0 +1,11 @@
+{
+    "id": "js-ir-binary-listener-redundant-check",
+    "fileName": "SubpluginEnvironmentExample.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 14,
+            "end": 14
+        }
+    ]
+}

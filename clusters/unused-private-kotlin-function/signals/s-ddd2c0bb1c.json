@@ -1,0 +1,24 @@
+{
+    "id": "s-ddd2c0bb1c",
+    "idempotencyKey": "github.com/JetBrains/kotlin|unused-top-level-kotlin-helper|commit-23ba97192c16dd9f|23ba97192c16dd9fc8fff27b181e8e7f2ae24eab|0|POSITIVE|compiler/util/src/org/jetbrains/kotlin/utils/platformUtils.kt|5922303eb1c24315c96463389da9f97b16a88b3b|14:14",
+    "fileRevision": {
+        "path": "compiler/util/src/org/jetbrains/kotlin/utils/platformUtils.kt",
+        "revision": "5922303eb1c24315c96463389da9f97b16a88b3b",
+        "expectedRanges": [
+            {
+                "start": 14,
+                "end": 14
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "23ba97192c16dd9fc8fff27b181e8e7f2ae24eab"
+    },
+    "label": "POSITIVE",
+    "description": "The top-level compiler utility for creating a concurrent multimap has no callers.",
+    "provenance": {
+        "workItemId": "commit-23ba97192c16dd9f"
+    },
+    "syntheticExampleId": "unused-create-concurrent-multimap"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "unused-private-overload-with-used-sibling",
+    "fileName": "SettingRenderer.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 1,
+            "end": 1
+        }
+    ]
+}

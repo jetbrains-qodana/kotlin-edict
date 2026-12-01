@@ -1,0 +1,11 @@
+{
+    "id": "unused-ide-dependency-result-import",
+    "fileName": "IdeResolveDependenciesTask.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 4,
+            "end": 4
+        }
+    ]
+}

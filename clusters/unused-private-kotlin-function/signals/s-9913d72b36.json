@@ -1,0 +1,33 @@
+{
+    "id": "s-9913d72b36",
+    "idempotencyKey": "pr-9111-8a0da01cc14aa631|0|POSITIVE|compiler/util/src/org/jetbrains/kotlin/utils/reflectionUtil.kt|69f3d432339810420058a1eab515af0abc7bd13e|9:20",
+    "fileRevision": {
+        "path": "compiler/util/src/org/jetbrains/kotlin/utils/reflectionUtil.kt",
+        "revision": "69f3d432339810420058a1eab515af0abc7bd13e",
+        "expectedRanges": [
+            {
+                "start": 9,
+                "end": 20
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9111,
+        "title": "KAPT, Gradle: Fix leak detector in the gradle worker on JDK 16+",
+        "discussionMessages": [
+            "Looks good, but I have a few questions",
+            "The old method from `reflectionUtil.kt` seems to be unused now",
+            "Removed"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/util/src/org/jetbrains/kotlin/utils/reflectionUtil.kt\n+++ /dev/null\n@@ -1,23 +0,0 @@\n-/*\n- * Copyright 2010-2018 JetBrains s.r.o. and Kotlin Programming Language contributors.\n- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n- */\n-\n-package org.jetbrains.kotlin.utils\n-\n-import java.lang.reflect.Field\n-\n-fun Field.getSafe(obj: Any?): Any? {\n-    return try {\n-        val oldIsAccessible = isAccessible\n-\n-        try {\n-            isAccessible = true\n-            get(obj)\n-        } finally {\n-            isAccessible = oldIsAccessible\n-        }\n-    } catch (e: Throwable) {\n-        null\n-    }\n-}\n\\ No newline at end of file\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9111#discussion_r4318668723"
+    },
+    "label": "POSITIVE",
+    "description": "The compiler utilities retain an unused safe reflective field reader after the Kapt leak detector stops using it.",
+    "provenance": {
+        "workItemId": "pr-9111-8a0da01cc14aa631",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    },
+    "syntheticExampleId": "unused-public-reflective-field-reader"
+}

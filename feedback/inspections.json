@@ -248,6 +248,14 @@
         "precision": 1.0
     },
     {
+        "clusterId": "redundant-type-check-in-typed-gradle-container-listener",
+        "digest": "a1ce3af5369d091ee5949920e3e534f794ca65670ae514f457dfdcfa11be4b71",
+        "path": "inspections/redundant-type-check-in-typed-gradle-container-listener.inspection.kts",
+        "inspectionName": "Redundant type check in a Gradle collection listener",
+        "inspectionDescription": "<html><body>\nReports <code>is</code> or <code>!is</code> checks, including <code>when</code> patterns,\non a Gradle collection listener's lambda element\nwhen the element's declared type, including its nullability, already guarantees that it matches the tested type.\nUse the listener element directly instead of checking its type again.\n</body></html>",
+        "precision": 1.0
+    },
+    {
         "clusterId": "removal-todo-for-missing-annotation",
         "digest": "413c478f94e52b34e6f6209b6ebc7b7c53de4b7bec58ec04f85be9f94ef304d6",
         "path": "inspections/removal-todo-for-missing-annotation.inspection.kts",
@@ -277,6 +285,22 @@
         "path": "inspections/syntax-id-holder-missing-kotlin-prefix.inspection.kts",
         "inspectionName": "Kotlin syntax token ID holder lacks the full Kotlin prefix",
         "inspectionDescription": "<html>\n<body>\n    Reports objects in the <code>org.jetbrains.kotlin</code> package namespace that store syntax token IDs\n    but whose names do not start with the full <code>Kotlin</code> prefix. The full language name distinguishes shared syntax-model\n    infrastructure from generic platform concepts and from PSI declarations conventionally\n    prefixed with <code>Kt</code>.\n</body>\n</html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "unused-private-kotlin-function",
+        "digest": "5f12b999722a154ba9a641aef8eb15c0a27861139b7a14782b8a0f3a39170baa",
+        "path": "inspections/unused-private-kotlin-function.inspection.kts",
+        "inspectionName": "Private Kotlin function without references",
+        "inspectionDescription": "<html><body>\nReports private top-level and member Kotlin functions without a code reference elsewhere in the same file.\nReferences back to the function from its own declaration, such as recursive calls, do not count.\nAnnotated functions, operators, possible top-level entry points, and possible JVM serialization callbacks are skipped.\n</body></html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "wasm-compiler-integration-test-missing-change-trigger",
+        "digest": "20b1599cde866cb38cc8961e4340f1f9fa23b57aaf049c2e60a501a80aec5604",
+        "path": "inspections/wasm-compiler-integration-test-missing-change-trigger.inspection.kts",
+        "inspectionName": "Wasm Gradle plugin test class without an explicit Wasm change trigger",
+        "inspectionDescription": "<p>Reports a class-level Gradle change trigger on a Kotlin Gradle plugin test class tagged for Wasm,\nor declaring a Wasm-tagged test method, when the class has no explicit Wasm change trigger.</p>\n<p>Use <code>@MustRunOnChangesInWasm</code> at class scope for Wasm coverage. A platform test tag or\na trigger on an individual method does not declare this trigger on the class itself.</p>",
         "precision": 1.0
     }
 ]

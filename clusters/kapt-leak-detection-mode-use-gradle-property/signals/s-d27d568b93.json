@@ -1,0 +1,31 @@
+{
+    "id": "s-d27d568b93",
+    "idempotencyKey": "pr-9111-733e4fa5bdb0f3d3|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/KaptWithoutKotlincTask.kt|9dbde8febd4634f92a585419a77d02d3594685c7|59:60",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/KaptWithoutKotlincTask.kt",
+        "revision": "9dbde8febd4634f92a585419a77d02d3594685c7",
+        "expectedRanges": [
+            {
+                "start": 59,
+                "end": 60
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9111,
+        "title": "KAPT, Gradle: Fix leak detector in the gradle worker on JDK 16+",
+        "discussionMessages": [
+            "Please use `val detectMemoryLeaks: Property<String>` approach here. For default value with have utility function `propertyWithConvention`",
+            "Could we also use here a enum with predefined values instead of `String`?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/KaptWithoutKotlincTask.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/KaptWithoutKotlincTask.kt\n@@ -45,7 +47,7 @@\n     objectFactory: ObjectFactory,\n     private val providerFactory: ProviderFactory,\n     private val workerExecutor: WorkerExecutor,\n-) : KaptTask(objectFactory), Kapt {\n+) : KaptTask(objectFactory), Kapt, UsesKotlinToolingDiagnostics {\n \n     @get:Input\n     var classLoadersCacheSize: Int = 0\n@@ -54,7 +56,8 @@\n     var disableClassloaderCacheForProcessors: Set<String> = emptySet()\n \n     @get:Internal\n-    var detectMemoryLeaks: String = \"standard\"\n+    internal val detectMemoryLeaks: Property<KaptDetectMemoryLeaksMode> =\n+        objectFactory.propertyWithConvention(KaptDetectMemoryLeaksMode.STANDARD)\n \n     @get:Input\n     var mapDiagnosticLocations: Boolean = false\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9111#discussion_r4390203409"
+    },
+    "label": "NEGATIVE",
+    "description": "The task exposes leak detection mode as a Gradle property held in a val and initializes its default through the convention helper.",
+    "provenance": {
+        "workItemId": "pr-9111-733e4fa5bdb0f3d3",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

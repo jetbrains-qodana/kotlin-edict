@@ -1,0 +1,31 @@
+{
+    "id": "s-0c2205c412",
+    "idempotencyKey": "pr-9607-fdf4327db11e99bd|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/android/AndroidSourceSetsDslDeprecationIT.kt|98b21e6a1b40e40c8a9592f72cedc84ce1a87de9|39:39",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/android/AndroidSourceSetsDslDeprecationIT.kt",
+        "revision": "98b21e6a1b40e40c8a9592f72cedc84ce1a87de9",
+        "expectedRanges": [
+            {
+                "start": 39,
+                "end": 39
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9607,
+        "title": "[Gradle] Fix deprecation diagnostic reporting for the sourceSets DSL in the Android extension",
+        "discussionMessages": [
+            "this and `fun test sourceSets with Kotlin DSL getByName should not crash`:\nmethod names say \"should not crash\", but the display names (and KT-91331) are about reporting the diagnostic. Maybe worth to align the names",
+            "Good catch! Tests moved to functional: [f988520](https://github.com/JetBrains/kotlin/pull/9607/commits/f98852021e2cfbf4cc86661c3fceb5b0fc7df893)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/android/AndroidSourceSetsDslDeprecationIT.kt\n+++ /dev/null\n@@ -1,71 +0,0 @@\n-/*\n- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.\n- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n- */\n-\n-package org.jetbrains.kotlin.gradle.android\n-\n-import org.gradle.util.GradleVersion\n-import org.jetbrains.kotlin.gradle.plugin.diagnostics.KotlinToolingDiagnostics\n-import org.jetbrains.kotlin.gradle.testbase.*\n-import org.jetbrains.kotlin.test.TestMetadata\n-import org.junit.jupiter.api.DisplayName\n-\n-@AndroidGradlePluginTests\n-@DisplayName(\"sourceSets DSL in Kotlin Android plugin should properly report deprecation diagnostics\")\n-class AndroidSourceSetsDslDeprecationIT : KGPBaseTest() {\n-\n-    @DisplayName(\"KT-91330: sourceSets with Groovy closure syntax should not crash with a missing 'main' method\")\n-    @TestMetadata(\"kt-91330-androidSourceSetsGroovyDsl\")\n-    @GradleAndroidTest\n-    fun `test sourceSets with Groovy closure syntax should not crash with a missing 'main' method`(\n-        gradleVersion: GradleVersion,\n-        agpVersion: String,\n-    ) {\n-        project(\n-            \"kt-91330-androidSourceSetsGroovyDsl\",\n-            gradleVersion,\n-            buildOptions = defaultBuildOptions.copy(androidVersion = agpVersion),\n-        ) {\n-            build(\"tasks\") {\n-                assertHasDiagnostic(KotlinToolingDiagnostics.SourceSetsAccessInAndroidExtension)\n-            }\n-        }\n-    }\n-\n-    @DisplayName(\"KT-91331: sourceSets with Groovy closure syntax using getByName should report a diagnostic\")\n-    @TestMetadata(\"kt-91331-androidSourceSetsGroovyDslGetByName\")\n-    @GradleAndroidTest\n-    fun `test sourceSets with Groovy closure syntax using getByName should not crash`(\n-        gradleVersion: GradleVersion,\n-        agpVersion: String,\n-    ) {\n-        project(\n-            \"kt-91331-androidSourceSetsGroovyDslGetByName\",\n-            gradleVersion,\n-            buildOptions = defaultBuildOptions.copy(androidVersion = agpVersion),\n-        ) {\n-            build(\"tasks\") {\n-                assertHasDiagnostic(KotlinToolingDiagnostics.SourceSetsAccessInAndroidExtension)\n-            }\n-        }\n-    }\n-\n-    @DisplayName(\"KT-91331: sourceSets with Kotlin DSL getByName should report a diagnostic\")\n-    @TestMetadata(\"kt-91331-androidSourceSetsKotlinDslGetByName\")\n-    @GradleAndroidTest\n-    fun `test sourceSets with Kotlin DSL getByName should not crash`(\n-        gradleVersion: GradleVersion,\n-        agpVersion: String,\n-    ) {\n-        project(\n-            \"kt-91331-androidSourceSetsKotlinDslGetByName\",\n-            gradleVersion,\n-            buildOptions = defaultBuildOptions.copy(androidVersion = agpVersion),\n-        ) {\n-            build(\"tasks\") {\n-                assertHasDiagnostic(KotlinToolingDiagnostics.SourceSetsAccessInAndroidExtension)\n-            }\n-        }\n-    }\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9607#discussion_r4492852771"
+    },
+    "label": "POSITIVE",
+    "description": "The Groovy sourceSets test method is named for not crashing, while its display name and assertion concern emission of the deprecation diagnostic.",
+    "provenance": {
+        "workItemId": "pr-9607-fdf4327db11e99bd",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

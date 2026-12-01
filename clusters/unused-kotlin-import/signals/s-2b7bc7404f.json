@@ -1,0 +1,25 @@
+{
+    "id": "s-2b7bc7404f",
+    "idempotencyKey": "github.com/JetBrains/kotlin|unused-kotlin-import|commit-ff9bae84625706f8|ff9bae84625706f8b54d6bb7568d2f38a976bf4a|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/CompilerDiagnosticsProblemsApiIT.kt|014e538b88da5ba02803355abbaf46fe9ee9ffdf|14:14",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/CompilerDiagnosticsProblemsApiIT.kt",
+        "revision": "014e538b88da5ba02803355abbaf46fe9ee9ffdf",
+        "expectedRanges": [
+            {
+                "start": 14,
+                "end": 14
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "ff9bae84625706f8b54d6bb7568d2f38a976bf4a",
+        "url": "https://github.com/JetBrains/kotlin/commit/ff9bae84625706f8b54d6bb7568d2f38a976bf4a"
+    },
+    "label": "POSITIVE",
+    "description": "CompilerDiagnosticsProblemsApiIT.kt imports writeText without using it.",
+    "provenance": {
+        "workItemId": "commit-ff9bae84625706f8"
+    },
+    "syntheticExampleId": "unused-path-writetext-import-in-diagnostics-test"
+}

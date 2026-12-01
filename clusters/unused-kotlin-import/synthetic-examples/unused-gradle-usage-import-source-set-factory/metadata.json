@@ -1,0 +1,11 @@
+{
+    "id": "unused-gradle-usage-import-source-set-factory",
+    "fileName": "KotlinSourceSetFactory.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

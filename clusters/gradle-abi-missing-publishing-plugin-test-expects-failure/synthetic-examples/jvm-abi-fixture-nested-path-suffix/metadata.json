@@ -1,0 +1,11 @@
+{
+    "id": "jvm-abi-fixture-nested-path-suffix",
+    "fileName": "JvmAbiFixtureNestedPathSuffix.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

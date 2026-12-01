@@ -1,0 +1,12 @@
+{
+    "id": "unused-public-reflective-field-reader",
+    "fileName": "ReflectiveFieldReader.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ],
+    "contextPath": "compiler/util/src/org/jetbrains/kotlin/utils/fileUtils.kt"
+}

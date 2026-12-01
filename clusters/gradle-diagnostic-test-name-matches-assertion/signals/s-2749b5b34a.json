@@ -1,0 +1,31 @@
+{
+    "id": "s-2749b5b34a",
+    "idempotencyKey": "pr-9607-fdf4327db11e99bd|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/diagnosticsTests/SourceSetsAccessInAndroidExtensionTest.kt|f98852021e2cfbf4cc86661c3fceb5b0fc7df893|107:107",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/diagnosticsTests/SourceSetsAccessInAndroidExtensionTest.kt",
+        "revision": "f98852021e2cfbf4cc86661c3fceb5b0fc7df893",
+        "expectedRanges": [
+            {
+                "start": 107,
+                "end": 107
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9607,
+        "title": "[Gradle] Fix deprecation diagnostic reporting for the sourceSets DSL in the Android extension",
+        "discussionMessages": [
+            "this and `fun test sourceSets with Kotlin DSL getByName should not crash`:\nmethod names say \"should not crash\", but the display names (and KT-91331) are about reporting the diagnostic. Maybe worth to align the names",
+            "Good catch! Tests moved to functional: [f988520](https://github.com/JetBrains/kotlin/pull/9607/commits/f98852021e2cfbf4cc86661c3fceb5b0fc7df893)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/diagnosticsTests/SourceSetsAccessInAndroidExtensionTest.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/diagnosticsTests/SourceSetsAccessInAndroidExtensionTest.kt\n@@ -45,1 +84,36 @@\n+                kotlinAndroidExtension.accessSourceSetsKotlinBlock()\n+            }\n+        }\n+        project.evaluate()\n+        project.assertContainsDiagnostic(KotlinToolingDiagnostics.SourceSetsAccessInAndroidExtension)\n+    }\n+\n+    @Test\n+    fun `diagnostic is not reported when sourceSets Groovy block is accessed inside`() {\n+        val project = buildProject {\n+            applyKotlinAndroidPlugin()\n+            androidLibrary {}\n+\n+            @Suppress(\"DEPRECATION_ERROR\")\n+            kotlinAndroidExtension.sourceSets(Action {})\n+        }\n+        project.evaluate()\n+        project.assertNoDiagnostics(\n+            filterDiagnosticIds = defaultFilteredDiagnostics + KotlinToolingDiagnostics.DeprecatedKotlinAndroidPlugin\n+        )\n+    }\n+\n+    @Test\n+    fun `diagnostic is reported when sourceSets Groovy block is accessed outside`() {\n+        val project = buildProject {\n+            applyKotlinAndroidPlugin()\n+            androidLibrary {}\n+\n+            with(NonKgpSourceSetsInAndroidExtensionAccessor) {\n+                kotlinAndroidExtension.accessSourceSetsGroovyBlock()\n+            }\n+        }\n+        project.evaluate()\n+        project.assertContainsDiagnostic(KotlinToolingDiagnostics.SourceSetsAccessInAndroidExtension)\n+    }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9607#discussion_r4492852771"
+    },
+    "label": "NEGATIVE",
+    "description": "The replacement Groovy sourceSets block test names the diagnostic reporting that it actually asserts.",
+    "provenance": {
+        "workItemId": "pr-9607-fdf4327db11e99bd",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

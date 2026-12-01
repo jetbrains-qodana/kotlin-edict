@@ -1,0 +1,6 @@
+{
+    "id": "wasm-js-compiler-suite-wasm-trigger",
+    "fileName": "KotlinWasmGradlePluginIT.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

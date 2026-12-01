@@ -1,0 +1,12 @@
+{
+    "id": "unused-js-arguments-impl-import",
+    "fileName": "JsDtsGenerationOperationImpl.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ],
+    "contextPath": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/js/operations/JsDtsGenerationOperationImpl.kt"
+}

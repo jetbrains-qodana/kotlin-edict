@@ -1,0 +1,31 @@
+{
+    "id": "s-d1f79d1078",
+    "idempotencyKey": "pr-9219-3683a0315ce7459f|4|POSITIVE|benchmarks/jvm/kapt/samples/synthetic-noop/build.gradle.kts|24501c6b70a84b436178adcd566dd135b6230773|90:90",
+    "fileRevision": {
+        "path": "benchmarks/jvm/kapt/samples/synthetic-noop/build.gradle.kts",
+        "revision": "24501c6b70a84b436178adcd566dd135b6230773",
+        "expectedRanges": [
+            {
+                "start": 90,
+                "end": 90
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9219,
+        "title": "[KAPT][Benchmarks] Import and integrate kapt-benchmarks repo",
+        "discussionMessages": [
+            "This suggestion also applies to multiple places:\n`sourceSets[\"main\"].kotlin.srcDir(generateSources)`\n\nthat way Gradle will handle the task dependency and you can remove the `dependsOn` from `afterEvaluate`.",
+            "Makes sense. Pushed fixup."
+        ],
+        "diffPositiveToNegative": "--- a/benchmarks/jvm/kapt/samples/synthetic-noop/build.gradle.kts\n+++ b/benchmarks/jvm/kapt/samples/synthetic-noop/build.gradle.kts\n@@ -87,15 +89,9 @@\n     if (commonBase != null) args(listOf(\"--common-base\", commonBase))\n }\n \n-sourceSets[\"main\"].kotlin.srcDir(generatedSrcDir)\n+sourceSets[\"main\"].kotlin.srcDir(generateSources)\n \n-afterEvaluate {\n-    // afterEvaluate: kaptGenerateStubsKotlin is registered lazily by the kapt plugin.\n-    tasks.named(\"compileKotlin\") { dependsOn(generateSources) }\n-    tasks.named(\"kaptGenerateStubsKotlin\") { dependsOn(generateSources) }\n-\n-    // The samples have no tests. kapt registers stub/AP tasks for the empty test compilation\n-    // anyway; the stub task lacks @SkipWhenEmpty, so it executes on every test-compiling\n-    // build doing no work and (being new) trips the build-cache check on CI.\n-    tasks.named(\"kaptGenerateStubsTestKotlin\") { enabled = false }\n-}\n+// The samples have no tests. kapt registers stub/AP tasks for the empty test compilation\n+// anyway; the stub task lacks @SkipWhenEmpty, so it executes on every test-compiling\n+// build doing no work and (being new) trips the build-cache check on CI.\n+tasks.withType<KotlinCompile>().matching { it.name == \"kaptGenerateStubsTestKotlin\" }.configureEach { enabled = false }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9219#discussion_r4492487333"
+    },
+    "label": "POSITIVE",
+    "description": "The synthetic benchmark source set takes only the output directory and relies on manual afterEvaluate dependencies to run the generator.",
+    "provenance": {
+        "workItemId": "pr-9219-3683a0315ce7459f",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "unused-recursive-light-tree-find-last-descendant",
+    "fileName": "LightTreePositioningStrategies.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

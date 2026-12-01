@@ -1,0 +1,5 @@
+{
+    "id": "kapt-leak-diagnostic-explains-cached-classloader-false-positives",
+    "language": "Kotlin",
+    "status": "Pending"
+}

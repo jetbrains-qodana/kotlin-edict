@@ -1,0 +1,11 @@
+{
+    "id": "unused-source-set-usage-by-name-extension",
+    "fileName": "KotlinSourceSetFactory.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 6
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "id": "unused-light-tree-unwrap-parentheses-labels-and-annotations",
+    "fileName": "LightTreePositioningStrategies.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ]
+}

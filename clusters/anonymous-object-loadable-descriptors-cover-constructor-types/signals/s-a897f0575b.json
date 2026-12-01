@@ -1,0 +1,31 @@
+{
+    "id": "s-a897f0575b",
+    "idempotencyKey": "pr-9603-1b1cbbee5fbe261f|0|NEGATIVE|compiler/backend/src/org/jetbrains/kotlin/codegen/inline/AnonymousObjectTransformer.kt|16eac9b9732fab9a2501ee7afbeba999d369c4a8|155:155",
+    "fileRevision": {
+        "path": "compiler/backend/src/org/jetbrains/kotlin/codegen/inline/AnonymousObjectTransformer.kt",
+        "revision": "16eac9b9732fab9a2501ee7afbeba999d369c4a8",
+        "expectedRanges": [
+            {
+                "start": 155,
+                "end": 155
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9603,
+        "title": "KT-84904: Value-ness of library value classes on JVM",
+        "discussionMessages": [
+            "Note, that constructors are not put into \"methodsToTransform\"\n```\n                if (name == \"<init>\") {\n                    ....\n                    constructor = node\n                } else {\n                    methodsToTransform.add(node)\n                }\n```\nPlease, also add a test with `inline fun make(v: V) = object : Base(v) {}`\n",
+            "Right, the regenerated constructor wasn't checked, so `object : Base(v) {}` got no `LoadableDescriptors`. Its parameter types are checked now; the test is in the same file."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/backend/src/org/jetbrains/kotlin/codegen/inline/AnonymousObjectTransformer.kt\n+++ b/compiler/backend/src/org/jetbrains/kotlin/codegen/inline/AnonymousObjectTransformer.kt\n@@ -12,9 +12,6 @@\n import org.jetbrains.kotlin.codegen.inline.coroutines.CoroutineTransformer\n import org.jetbrains.kotlin.codegen.inline.coroutines.FOR_INLINE_SUFFIX\n import org.jetbrains.kotlin.config.LanguageFeature\n-import org.jetbrains.kotlin.config.isKotlinValhallaValueClass\n-import org.jetbrains.kotlin.config.isValhallaSupportEnabled\n-import org.jetbrains.kotlin.descriptors.Modality\n import org.jetbrains.kotlin.load.java.JvmAnnotationNames\n import org.jetbrains.kotlin.load.kotlin.FileBasedKotlinClass\n import org.jetbrains.kotlin.load.kotlin.header.KotlinClassHeader\n@@ -155,6 +152,7 @@\n \n         generateConstructorAndFields(classBuilder, constructorParamBuilder, parentRemapper)\n         val signatureTypes = fieldsToTransform.map { Type.getType(it.desc) } +\n+                Type.getArgumentTypes(transformationInfo.newConstructorDescriptor) +\n                 methodsToTransform.flatMap { Type.getArgumentTypes(it.desc).asList() + Type.getReturnType(it.desc) }\n         signatureTypes.filter { it.isRecompiledKotlinValueClass() }.mapTo(loadableDescriptors) { it.descriptor }\n         if (loadableDescriptors.isNotEmpty()) {\n@@ -402,16 +400,6 @@\n         return result\n     }\n \n-    // Like the classes of this compilation, a regenerated object lists the Kotlin value classes of a library compiled without Valhalla\n-    // value classes, which is expected to be recompiled with them like this compilation.\n-    private fun Type.isRecompiledKotlinValueClass(): Boolean {\n-        val languageVersionSettings = state.config.languageVersionSettings\n-        if (sort != Type.OBJECT || !languageVersionSettings.isValhallaSupportEnabled()) return false\n-        return state.jvmBackendClassResolver.resolveToClasses(this).any { irClass ->\n-            irClass.modality == Modality.FINAL && irClass.valueClassRepresentation.isKotlinValhallaValueClass(languageVersionSettings)\n-        }\n-    }\n-\n     private fun generateConstructorAndFields(\n         classBuilder: ClassBuilder,\n         constructorInlineBuilder: ParametersBuilder,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9603#discussion_r4494386926"
+    },
+    "label": "NEGATIVE",
+    "description": "Anonymous-object regeneration includes the regenerated constructor's parameter types when collecting LoadableDescriptors, even though constructors are not in methodsToTransform.",
+    "provenance": {
+        "workItemId": "pr-9603-1b1cbbee5fbe261f",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

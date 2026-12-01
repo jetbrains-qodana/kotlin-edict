@@ -1,0 +1,11 @@
+{
+    "id": "kmp-abi-hierarchy-native-target-name",
+    "fileName": "KmpAbiHierarchyNativeTargetName.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 12,
+            "end": 12
+        }
+    ]
+}

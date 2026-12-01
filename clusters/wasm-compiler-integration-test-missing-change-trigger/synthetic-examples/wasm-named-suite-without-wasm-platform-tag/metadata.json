@@ -1,0 +1,6 @@
+{
+    "id": "wasm-named-suite-without-wasm-platform-tag",
+    "fileName": "ProjectIsolationWasmIT.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

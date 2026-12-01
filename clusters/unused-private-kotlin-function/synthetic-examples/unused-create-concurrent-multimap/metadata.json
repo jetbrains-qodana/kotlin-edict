@@ -1,0 +1,11 @@
+{
+    "id": "unused-create-concurrent-multimap",
+    "fileName": "platformUtils.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

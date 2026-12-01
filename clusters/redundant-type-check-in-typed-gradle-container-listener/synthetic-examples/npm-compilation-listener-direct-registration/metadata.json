@@ -1,0 +1,6 @@
+{
+    "id": "npm-compilation-listener-direct-registration",
+    "fileName": "KotlinProjectNpmResolverExample.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

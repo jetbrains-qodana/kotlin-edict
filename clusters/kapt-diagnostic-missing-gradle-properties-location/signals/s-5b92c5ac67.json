@@ -1,0 +1,30 @@
+{
+    "id": "s-5b92c5ac67",
+    "idempotencyKey": "pr-9111-f392386cac2109e3|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt|3da16b4896f90cc31d348680aad561204847b68c|2119:2119",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt",
+        "revision": "3da16b4896f90cc31d348680aad561204847b68c",
+        "expectedRanges": [
+            {
+                "start": 2119,
+                "end": 2119
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9111,
+        "title": "KAPT, Gradle: Fix leak detector in the gradle worker on JDK 16+",
+        "discussionMessages": [
+            "Please mention that it should be in `gradle.properties` file to be more clear"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt\n@@ -2116,7 +2128,7 @@\n                             \" until 'kapt.include.compile.classpath=false' is also set.\"\n                 )\n                 .solutions(\n-                    \"Set 'kapt.include.compile.classpath=false' together with 'kapt.classloaders.cache.size'.\",\n+                    \"Set 'kapt.include.compile.classpath=false' together with 'kapt.classloaders.cache.size' in 'gradle.properties'.\",\n                     \"If you disable discovery, declare every annotation processor in a 'kapt' configuration.\",\n                 )\n         }\n@@ -2134,7 +2146,7 @@\n                             \" of cached processors as the 'paranoid' mode does.\"\n                 )\n                 .solutions(\n-                    \"Set 'kapt.classloaders.cache.size=0' to disable the classloaders cache.\",\n+                    \"Set 'kapt.classloaders.cache.size=0' in 'gradle.properties' to disable the classloaders cache.\",\n                     \"Set 'detectMemoryLeaks = \\\"none\\\"' in the 'kapt' extension to disable memory leak detection.\",\n                 )\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9111#discussion_r4403238181"
+    },
+    "label": "POSITIVE",
+    "description": "The Kapt classloader-cache diagnostic tells users to set the discovery and cache properties without identifying gradle.properties as their configuration location.",
+    "provenance": {
+        "workItemId": "pr-9111-f392386cac2109e3",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

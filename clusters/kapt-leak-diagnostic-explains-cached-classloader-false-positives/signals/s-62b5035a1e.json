@@ -1,0 +1,32 @@
+{
+    "id": "s-62b5035a1e",
+    "idempotencyKey": "pr-9111-6d4ffc4ad355f132|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt|9dbde8febd4634f92a585419a77d02d3594685c7|2142:2146",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt",
+        "revision": "9dbde8febd4634f92a585419a77d02d3594685c7",
+        "expectedRanges": [
+            {
+                "start": 2142,
+                "end": 2146
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9111,
+        "title": "KAPT, Gradle: Fix leak detector in the gradle worker on JDK 16+",
+        "discussionMessages": [
+            "Looks good, but I have a few questions",
+            "What does it actually mean? Will some known references be always (incorrectly) detected? If so, is it possible to filter them out?",
+            "Reworded"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt\n@@ -2116,6 +2116,42 @@\n         }\n     }\n \n+    object KaptClassLoadersCacheWithCompileClasspathDiscovery : ToolingDiagnosticFactory(\n+        predefinedSeverity = WARNING,\n+        predefinedGroup = DiagnosticGroup.Kgp.Misconfiguration\n+    ) {\n+        operator fun invoke(classLoadersCacheSize: Int) = build {\n+            title(\"Kapt annotation processor classloaders cache is disabled\")\n+                .description(\n+                    \"The cache cannot be used together with annotation processor discovery from the compilation classpath,\" +\n+                            \" which is deprecated. 'kapt.classloaders.cache.size=$classLoadersCacheSize' has no effect\" +\n+                            \" until 'kapt.include.compile.classpath=false' is also set.\"\n+                )\n+                .solutions(\n+                    \"Set 'kapt.include.compile.classpath=false' together with 'kapt.classloaders.cache.size' in 'gradle.properties'.\",\n+                    \"If you disable discovery, declare every annotation processor in a 'kapt' configuration.\",\n+                )\n+        }\n+    }\n+\n+    object KaptMemoryLeakDetectionWithClassLoadersCache : ToolingDiagnosticFactory(\n+        predefinedSeverity = WARNING,\n+        predefinedGroup = DiagnosticGroup.Kgp.Misconfiguration\n+    ) {\n+        operator fun invoke() = build {\n+            title(\"Kapt memory leak detection may report false positives\")\n+                .description(\n+                    \"Cached annotation processor classloaders are kept alive between builds on purpose, so the 'standard'\" +\n+                            \" memory leak detection mode cannot tell them from leaked ones and reports suspicious static fields\" +\n+                            \" of cached processors as the 'paranoid' mode does.\"\n+                )\n+                .solutions(\n+                    \"Set 'kapt.classloaders.cache.size=0' in 'gradle.properties' to disable the classloaders cache.\",\n+                    \"Set 'detectMemoryLeaks = \\\"none\\\"' in the 'kapt' extension to disable memory leak detection.\",\n+                )\n+        }\n+    }\n+\n     object AbiValidationUnsupportedTarget : ToolingDiagnosticFactory(WARNING, DiagnosticGroup.Kgp.Experimental) {\n         operator fun invoke(targetType: KlibTargetType): ToolingDiagnostic = build {\n             title(\"ABI Validation: unsupported target\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9111#discussion_r4318391196"
+    },
+    "label": "NEGATIVE",
+    "description": "The Kapt cache warning explains the false positives: standard mode cannot distinguish deliberately retained processor classloaders from leaked ones, so it reports suspicious static fields in cached processors.",
+    "provenance": {
+        "workItemId": "pr-9111-6d4ffc4ad355f132",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

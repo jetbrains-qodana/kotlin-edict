@@ -1,0 +1,11 @@
+{
+    "id": "typed-task-listener-bound-when-check",
+    "fileName": "TaskListenerBoundWhen.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ]
+}

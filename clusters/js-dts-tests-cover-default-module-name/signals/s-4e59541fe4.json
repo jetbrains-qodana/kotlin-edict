@@ -1,0 +1,37 @@
+{
+    "id": "s-4e59541fe4",
+    "idempotencyKey": "pr-9608-05b5ee2bda4283c7|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/Kotlin2JsGradlePluginIT.kt|ffaf0b84ec774dde3e0463c46a44a089d4b56ba9|82:82,86:89",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/Kotlin2JsGradlePluginIT.kt",
+        "revision": "ffaf0b84ec774dde3e0463c46a44a089d4b56ba9",
+        "expectedRanges": [
+            {
+                "start": 82,
+                "end": 82
+            },
+            {
+                "start": 86,
+                "end": 89
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9608,
+        "title": "[KGP,BTA,K/JS] Configure KotlinJsDtsGenerationTask moduleName and out…",
+        "discussionMessages": [
+            "By repurposing this test to test setting a custom module name does this mean there's no coverage of a 'no outputModuleName' case?",
+            "Better to convert this test case into a generic `private testProjectWithModuleName(moduleName: String?)` and then have two tests that call `testProjectWithModuleName(\"foo\")` and `testProjectWithModuleName(null)`.",
+            "The test case also resolves the priority discrepancy between the `moduleName` and `outputModuleName` options. As you can see, in the following runs, we also change the `moduleName` to check the difference in the output.",
+            "But afaict the test no longer tests what happens when neither `moduleName` or `outputModuleName` are set?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/Kotlin2JsGradlePluginIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/Kotlin2JsGradlePluginIT.kt\n@@ -74,8 +74,24 @@\n             buildScriptInjection {\n                 kotlinMultiplatform.js {\n                     compilerOptions {\n+                        freeCompilerArgs.set(listOf(\"-XXLanguage:+ExportKDocDocumentationToKlib\"))\n+                    }\n+                }\n+            }\n+            build(\"assemble\") {\n+                val dts = projectPath.resolve(\"build/js/packages/kotlin2JsIrDtsGeneration/kotlin/kotlin2JsIrDtsGeneration.d.ts\")\n+\n+                assertTasksExecuted(\":jsProductionExecutableGenerateTypeScriptDefinitions\")\n+\n+                assertFileExists(dts)\n+                assertFileContains(dts, \"function bar(): string\")\n+                assertFileContains(dts, \"A declaration generated from KLIB metadata.\")\n+                assertFileContains(dts, \"export as namespace kotlin2JsIrDtsGeneration;\")\n+            }\n+            buildScriptInjection {\n+                kotlinMultiplatform.js {\n+                    compilerOptions {\n                         outputModuleName.set(\"MyCustomLib\")\n-                        freeCompilerArgs.set(listOf(\"-XXLanguage:+ExportKDocDocumentationToKlib\"))\n                     }\n                 }\n             }\n@@ -87,7 +103,7 @@\n                 assertFileExists(dts)\n                 assertFileContains(dts, \"function bar(): string\")\n                 assertFileContains(dts, \"A declaration generated from KLIB metadata.\")\n-                assertFileContains(dts, \"export as namespace kotlin2JsIrDtsGeneration\")\n+                assertFileContains(dts, \"export as namespace kotlin2JsIrDtsGeneration;\")\n             }\n             buildScriptInjection {\n                 kotlinMultiplatform.js {\n@@ -105,7 +121,7 @@\n                 assertFileExists(dts)\n                 assertFileContains(dts, \"function bar(): string\")\n                 assertFileContains(dts, \"A declaration generated from KLIB metadata.\")\n-                assertFileContains(dts, \"export as namespace kotlin2JsIrDtsGeneration\")\n+                assertFileContains(dts, \"export as namespace kotlin2JsIrDtsGeneration;\")\n             }\n             buildScriptInjection {\n                 project.tasks.withType(KotlinJsIrLink::class.java).configureEach {\n@@ -120,7 +136,7 @@\n                 assertFileExists(dts)\n                 assertFileContains(dts, \"function bar(): string\")\n                 assertFileContains(dts, \"A declaration generated from KLIB metadata.\")\n-                assertFileContains(dts, \"export as namespace MyLib\")\n+                assertFileContains(dts, \"export as namespace MyLib;\")\n             }\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9608#discussion_r4512107084"
+    },
+    "label": "NEGATIVE",
+    "description": "The rich TypeScript declaration test checks the default declaration file and namespace in a build before setting either module-name override.",
+    "provenance": {
+        "workItemId": "pr-9608-05b5ee2bda4283c7",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

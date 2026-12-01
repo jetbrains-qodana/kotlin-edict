@@ -1,0 +1,11 @@
+{
+    "id": "kmp-maven-missing-plugin-named-jvm-target",
+    "fileName": "KmpNamedJvmAbiTarget.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 10,
+            "end": 10
+        }
+    ]
+}

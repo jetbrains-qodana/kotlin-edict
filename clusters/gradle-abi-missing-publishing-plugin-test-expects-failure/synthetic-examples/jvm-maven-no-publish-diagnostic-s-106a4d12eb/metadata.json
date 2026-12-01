@@ -1,0 +1,6 @@
+{
+    "id": "jvm-maven-no-publish-diagnostic-s-106a4d12eb",
+    "fileName": "AbiValidationJvmMavenPublicationsIT.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

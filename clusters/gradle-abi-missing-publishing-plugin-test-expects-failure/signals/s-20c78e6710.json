@@ -1,0 +1,31 @@
+{
+    "id": "s-20c78e6710",
+    "idempotencyKey": "pr-9572-28169bae0d9b1c25|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationKmpMavenPublicationsIT.kt|282923731d8e04ec27d1a5b1212c62d9d16f5ce0|39:39",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationKmpMavenPublicationsIT.kt",
+        "revision": "282923731d8e04ec27d1a5b1212c62d9d16f5ce0",
+        "expectedRanges": [
+            {
+                "start": 39,
+                "end": 39
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9572,
+        "title": "[Gradle] Remove `\"-Xjspecify-annotations=ignore\"` workaround",
+        "discussionMessages": [
+            "same as above https://github.com/JetBrains/kotlin/pull/9572/changes#r4482404182"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationKmpMavenPublicationsIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationKmpMavenPublicationsIT.kt\n@@ -13,6 +13,7 @@\n import org.jetbrains.kotlin.gradle.abi.utils.referenceKlibDumpFile\n import org.jetbrains.kotlin.gradle.dsl.abi.BinariesSource\n import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation\n+import org.jetbrains.kotlin.gradle.plugin.diagnostics.KotlinToolingDiagnostics\n import org.jetbrains.kotlin.gradle.testbase.*\n import kotlin.test.assertContains\n import kotlin.test.assertEquals\n@@ -36,7 +37,9 @@\n             abiValidation {\n                 binariesSource.set(BinariesSource.MAVEN_PUBLICATIONS)\n             }\n+            build(\"updateKotlinAbi\") {\n+                assertHasDiagnostic(KotlinToolingDiagnostics.AbiValidationNoPublishPlugin)\n+            }\n-            buildAndFail(\"updateKotlinAbi\")\n         }\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9572#discussion_r4482409222"
+    },
+    "label": "POSITIVE",
+    "description": "The multiplatform ABI-validation test expects the build to fail when Maven publication mode is selected without the publishing plugin, although that case is meant to report a non-fatal diagnostic.",
+    "provenance": {
+        "workItemId": "pr-9572-28169bae0d9b1c25",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    },
+    "syntheticExampleId": "maven-publication-abi-test-expects-failure"
+}

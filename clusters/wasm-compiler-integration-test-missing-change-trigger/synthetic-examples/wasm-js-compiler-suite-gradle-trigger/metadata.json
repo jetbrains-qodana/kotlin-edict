@@ -1,0 +1,11 @@
+{
+    "id": "wasm-js-compiler-suite-gradle-trigger",
+    "fileName": "KotlinWasmGradlePluginIT.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ]
+}

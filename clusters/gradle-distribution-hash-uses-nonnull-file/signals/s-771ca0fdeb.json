@@ -1,0 +1,36 @@
+{
+    "id": "s-771ca0fdeb",
+    "idempotencyKey": "pr-9572-dd5c006c96ae67be|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/AbstractSetupTask.kt|d05ad673f4ced721f27fb28f216551cb8570c855|163:163,188:188",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/AbstractSetupTask.kt",
+        "revision": "d05ad673f4ced721f27fb28f216551cb8570c855",
+        "expectedRanges": [
+            {
+                "start": 163,
+                "end": 163
+            },
+            {
+                "start": 188,
+                "end": 188
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9572,
+        "title": "[Gradle] Remove `\"-Xjspecify-annotations=ignore\"` workaround",
+        "discussionMessages": [
+            "/final",
+            "Is this used anywhere?",
+            "Yes, it's used in `fileHasher.hash(dist)` further down. The task already has a `val dist: File?` - but it's nullable.\r\n\r\nBefore this PR `fileHasher.hash(dist)` used the nullable `dist: File?` task property, which only compiled because JSpecify annotations were ignored.\r\n\r\nIn this PR `FileHasher.hash` needs a non-null `File`, so the already-non-null `dist` gets passed in from `extractWithUpToDate`.\r\n\r\n(This task will be removed in the near future and replaced with the new `NodeJsToolchainService`.)\r\n"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/AbstractSetupTask.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/AbstractSetupTask.kt\n@@ -160,6 +160,7 @@\n         val upToDate = isUpToDate(\n             destinationHashFile = destinationHashFile,\n             destination = destination,\n+            dist = dist,\n         )\n \n         if (upToDate) return\n@@ -184,6 +185,7 @@\n     private fun isUpToDate(\n         destinationHashFile: File,\n         destination: File,\n+        dist: File,\n     ): Boolean {\n         fun notUpToDate(reason: String): Boolean {\n             logger.info(\"[$path] ${destination.name} Not up-to-date: $reason\")\n@@ -213,7 +215,7 @@\n         }\n \n         val expectedDistHash = cacheData[2]\n         val currentDistHash = fileHasher.hash(dist).toByteArray().toHex()\n         if (expectedDistHash != currentDistHash) {\n             return notUpToDate(\"distribution hash mismatch expected:$expectedDistHash != current:$currentDistHash\")\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9572#discussion_r4483126689"
+    },
+    "label": "NEGATIVE",
+    "description": "The up-to-date check receives the already non-null distribution file from extraction, so its hash call uses that parameter instead of the nullable task property.",
+    "provenance": {
+        "workItemId": "pr-9572-dd5c006c96ae67be",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

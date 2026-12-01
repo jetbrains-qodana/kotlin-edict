@@ -1,0 +1,30 @@
+{
+    "id": "s-675e1eb923",
+    "idempotencyKey": "pr-9578-f7546213f54e1879|0|POSITIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/js/operations/JsDtsGenerationOperationImpl.kt|581b1283ee022a4ec496ed9676cae72818532f27|107:107",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/js/operations/JsDtsGenerationOperationImpl.kt",
+        "revision": "581b1283ee022a4ec496ed9676cae72818532f27",
+        "expectedRanges": [
+            {
+                "start": 107,
+                "end": 107
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9578,
+        "title": "[2.5.0] Fix configuration of .d.ts generator task",
+        "discussionMessages": [
+            "please replace `entries` with `values`, it was missed in the original PR (but I fixed it in master already)"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/js/operations/JsDtsGenerationOperationImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/js/operations/JsDtsGenerationOperationImpl.kt\n@@ -44,6 +44,7 @@\n import org.jetbrains.kotlin.platform.js.JsPlatforms\n import java.nio.file.Path\n \n+@Suppress(\"EnumValuesSoftDeprecate\")\n internal class JsDtsGenerationOperationImpl private constructor(\n     override val options: Options,\n     override val klibs: List<Path>,\n@@ -104,7 +105,7 @@\n         check(linkingOperation is JsLinkingOperationImpl) { \"Unexpected linking operation: ${linkingOperation::class}.\" }\n \n         val target = linkingOperation.compilerArguments[JsArgumentsImpl.TARGET]\n-            ?.let { from -> JsEcmaVersion.entries.first { it.name == from.name } }\n+            ?.let { from -> JsEcmaVersion.values().first { it.name == from.name } }\n \n         this[COMPILE_LONG_AS_BIG_INT] = linkingOperation.compilerArguments[JsArgumentsImpl.X_ES_LONG_AS_BIGINT]\n             ?: (target != null && target >= JsEcmaVersion.ES2020)\n@@ -162,9 +163,8 @@\n     companion object {\n         private val defaultArgsReference = K2JSCompilerArguments()\n         val TS_COMPILATION_STRATEGY: Option<JsDtsCompilationStrategy> = Option(\"TS_COMPILATION_STRATEGY\", JsDtsCompilationStrategy.MERGED)\n         val GRANULARITY: Option<JsDtsGranularity> = Option(\"GRANULARITY\", JsDtsGranularity.WHOLE_PROGRAM)\n \n-        @Suppress(\"EnumValuesSoftDeprecate\")\n         val MODULE_KIND: Option<JsModuleKind> = Option(\n             \"MODULE_KIND\",\n             defaultArgsReference.moduleKind\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9578#discussion_r4512856830"
+    },
+    "label": "POSITIVE",
+    "description": "The declaration generator maps the linking target by scanning JsEcmaVersion.entries, unlike the enum lookup convention used in this implementation.",
+    "provenance": {
+        "workItemId": "pr-9578-f7546213f54e1879",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

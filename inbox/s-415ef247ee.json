@@ -1,0 +1,31 @@
+{
+    "id": "s-415ef247ee",
+    "idempotencyKey": "pr-9219-5ac29d9a4cf2eb13|1|NEGATIVE|benchmarks/jvm/kapt/samples/mapstruct-sample/build.gradle.kts|c84de43eceb905eae22151d78672875e87f4efe5|68:68",
+    "fileRevision": {
+        "path": "benchmarks/jvm/kapt/samples/mapstruct-sample/build.gradle.kts",
+        "revision": "c84de43eceb905eae22151d78672875e87f4efe5",
+        "expectedRanges": [
+            {
+                "start": 68,
+                "end": 68
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9219,
+        "title": "[KAPT][Benchmarks] Import and integrate kapt-benchmarks repo",
+        "discussionMessages": [
+            "If this is really required I wonder if it would be better to use:\n```\ntasks.withType<KotlinCompile>().configureEach {\n    if (name == \"kaptGenerateStubsTestKotlin\") enabled = false\n}\n```\n\nbut for this I'm not 100% sure",
+            "Makes sense. Pushed fixup."
+        ],
+        "diffPositiveToNegative": "--- a/benchmarks/jvm/kapt/samples/mapstruct-sample/build.gradle.kts\n+++ b/benchmarks/jvm/kapt/samples/mapstruct-sample/build.gradle.kts\n@@ -1,3 +1,5 @@\n+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile\n+\n plugins {\n     id(\"common-configuration\")\n     kotlin(\"jvm\")\n@@ -11,11 +13,11 @@\n \n // Opt-in: -PstripMetadata=true drops @kotlin.Metadata annotations from generated stubs.\n // Absent => kapt's default (false), so the other scenarios are unaffected.\n-if ((findProperty(\"stripMetadata\") as String?).toBoolean()) {\n+if (providers.gradleProperty(\"stripMetadata\").orNull.toBoolean()) {\n     kapt { stripMetadata = true }\n }\n \n-val mapstructVersion: String = (findProperty(\"mapstruct.version\") ?: \"1.6.3\") as String\n+val mapstructVersion: String = providers.gradleProperty(\"mapstruct.version\").getOrElse(\"1.6.3\")\n \n val generatorClasspath = configurations.create(\"generatorClasspath\") {\n     isCanBeResolved = true\n@@ -31,7 +33,7 @@\n     kapt(\"org.mapstruct:mapstruct-processor:$mapstructVersion\")\n }\n \n-val sampleSize: String = (findProperty(\"sampleSize\") ?: \"small\") as String\n+val sampleSize: String = providers.gradleProperty(\"sampleSize\").getOrElse(\"small\")\n val classCount: Int = when (sampleSize) {\n     \"small\" -> 100\n     \"medium\" -> 500\n@@ -39,7 +41,7 @@\n     else -> error(\"Unknown sampleSize: $sampleSize (use small, medium, or large)\")\n }\n \n-val generatorSeed: String = (findProperty(\"generatorSeed\") ?: \"42\") as String\n+val generatorSeed: String = providers.gradleProperty(\"generatorSeed\").getOrElse(\"42\")\n \n val generatedSrcDir = layout.buildDirectory.dir(\"generated/source/research-kapt/main\")\n \n@@ -58,15 +60,9 @@\n     )\n }\n \n-sourceSets[\"main\"].kotlin.srcDir(generatedSrcDir)\n+sourceSets[\"main\"].kotlin.srcDir(generateSources)\n \n-afterEvaluate {\n-    // afterEvaluate: kaptGenerateStubsKotlin is registered lazily by the kapt plugin.\n-    tasks.named(\"compileKotlin\") { dependsOn(generateSources) }\n-    tasks.named(\"kaptGenerateStubsKotlin\") { dependsOn(generateSources) }\n-\n-    // The samples have no tests. kapt registers stub/AP tasks for the empty test compilation\n-    // anyway; the stub task lacks @SkipWhenEmpty, so it executes on every test-compiling\n-    // build doing no work and (being new) trips the build-cache check on CI.\n-    tasks.named(\"kaptGenerateStubsTestKotlin\") { enabled = false }\n-}\n+// The samples have no tests. kapt registers stub/AP tasks for the empty test compilation\n+// anyway; the stub task lacks @SkipWhenEmpty, so it executes on every test-compiling\n+// build doing no work and (being new) trips the build-cache check on CI.\n+tasks.withType<KotlinCompile>().matching { it.name == \"kaptGenerateStubsTestKotlin\" }.configureEach { enabled = false }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9219#discussion_r4492500370"
+    },
+    "label": "NEGATIVE",
+    "description": "The MapStruct sample uses type- and name-filtered lazy task configuration to disable only the empty test stub task.",
+    "provenance": {
+        "workItemId": "pr-9219-5ac29d9a4cf2eb13",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

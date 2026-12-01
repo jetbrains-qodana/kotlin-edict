@@ -1,0 +1,31 @@
+{
+    "id": "s-0a2ea23950",
+    "idempotencyKey": "pr-9607-c65a470d57e7c58b|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin/api/all/kotlin-gradle-plugin.api|f98852021e2cfbf4cc86661c3fceb5b0fc7df893|152:152",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/api/all/kotlin-gradle-plugin.api",
+        "revision": "f98852021e2cfbf4cc86661c3fceb5b0fc7df893",
+        "expectedRanges": [
+            {
+                "start": 152,
+                "end": 152
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9607,
+        "title": "[Gradle] Fix deprecation diagnostic reporting for the sourceSets DSL in the Android extension",
+        "discussionMessages": [
+            "this new public API is missing from [dump](https://github.com/JetBrains/kotlin/blob/master/libraries/tools/kotlin-gradle-plugin/api/all/kotlin-gradle-plugin.api). It only has `sourceSets (Lkotlin/jvm/functions/Function1;)V `. Could you please run apiDump and add `public final fun sourceSets (Lorg/gradle/api/Action;)V` in the same commit?",
+            "Fixed, thanks! [897871f](https://github.com/JetBrains/kotlin/pull/9607/commits/897871f1b441ad90023a8e9ae1fa80e42e3be5c4)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/api/all/kotlin-gradle-plugin.api\n+++ b/libraries/tools/kotlin-gradle-plugin/api/all/kotlin-gradle-plugin.api\n@@ -149,6 +149,7 @@\n \tpublic fun getTarget ()Lorg/jetbrains/kotlin/gradle/plugin/mpp/KotlinAndroidTarget;\n \tpublic synthetic fun getTargetFuture$kotlin_gradle_plugin_common ()Lorg/jetbrains/kotlin/gradle/utils/Future;\n \tpublic final fun sourceSets (Lkotlin/jvm/functions/Function1;)V\n+\tpublic final fun sourceSets (Lorg/gradle/api/Action;)V\n \tpublic fun target (Lkotlin/jvm/functions/Function1;)V\n }\n \n@@ -6400,10 +6401,6 @@\n \tpublic static final fun is (Ljava/lang/Object;Ljava/lang/Class;)Z\n }\n \n-public final class org/jetbrains/kotlin/gradle/utils/ConfigurationCacheKt {\n-\tpublic static final fun notCompatibleWithConfigurationCacheCompat (Lorg/gradle/api/Task;Ljava/lang/String;)V\n-}\n-\n public final class org/jetbrains/kotlin/gradle/utils/ConfigurationsKt {\n \tpublic static final field API Ljava/lang/String;\n \tpublic static final field COMPILE Ljava/lang/String;\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9607#discussion_r4492772193"
+    },
+    "label": "NEGATIVE",
+    "description": "The tracked Kotlin Gradle Plugin API dump lists the new public sourceSets overload taking a Gradle Action alongside the Kotlin function overload.",
+    "provenance": {
+        "workItemId": "pr-9607-c65a470d57e7c58b",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

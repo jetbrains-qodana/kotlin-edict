@@ -1,1 +1,2 @@
 Created for Signal `s-a41a3424f7`.
+Invalid: Example reconciliation validated 13 of 14 assignments. Signal s-7d631dfde8, VfsBasedProjectEnvironment.kt:25 at 810c34d38e79c96189a18679f8fc76c8ec610f20, anchors an unresolved JavaClassFinderFactory import rather than a resolved unused import. The reference validator rejects a faithful example, and adding a declaration would change the evidence. Cluster validation therefore fails with the signal unassigned; no generation round ran.

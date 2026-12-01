@@ -1,0 +1,24 @@
+{
+    "id": "s-512b96d3fe",
+    "idempotencyKey": "github.com/JetBrains/kotlin|unused-top-level-kotlin-helper|commit-fb18c8f811cd0781|fb18c8f811cd078154f7efd823dfa2abb2589b8a|0|POSITIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt|f55558f7a29e6a6390aa78814b986d72ba32290d|215:215",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt",
+        "revision": "f55558f7a29e6a6390aa78814b986d72ba32290d",
+        "expectedRanges": [
+            {
+                "start": 215,
+                "end": 215
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "fb18c8f811cd078154f7efd823dfa2abb2589b8a"
+    },
+    "label": "POSITIVE",
+    "description": "The private IR linker helper for resolving a module deserializer has no callers.",
+    "provenance": {
+        "workItemId": "commit-fb18c8f811cd0781"
+    },
+    "syntheticExampleId": "unused-ir-linker-resolve-module-deserializer"
+}

@@ -1,0 +1,35 @@
+{
+    "id": "s-ec2fade6f6",
+    "idempotencyKey": "pr-7944-79906661575748b5|1|POSITIVE|compiler/backend.common.jvm/src/org/jetbrains/kotlin/codegen/inline/SMAPParser.kt|b985b8138533cf81bcf5f24636fb4df1f6b00718|100:100",
+    "fileRevision": {
+        "path": "compiler/backend.common.jvm/src/org/jetbrains/kotlin/codegen/inline/SMAPParser.kt",
+        "revision": "b985b8138533cf81bcf5f24636fb4df1f6b00718",
+        "expectedRanges": [
+            {
+                "start": 100,
+                "end": 100
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 7944,
+        "title": "Cleanup backend by removing usages of features that can't be disabled",
+        "discussionMessages": [
+            "What is your opinion about removing obsolete language features from LanguageFeature list? Are they needed for history?",
+            "This comment is valuable and still referred in SMAPParser. Please consider moving it there. Also (but probably not related to this PR), a comment explaining why DebugStrata needs `mapToFirstLine = true` in contrast to default strata would be useful",
+            "> What is your opinion about removing obsolete language features from LanguageFeature list? Are they needed for history?\r\n\r\nAt least we need them to report comprehensible compilation error messages, like \"this feature can't be disabled anymore\" instead of \"WTF is this?\".",
+            "> This comment is valuable \n\nHow? As far as I understand, it describes the difference between correct format and incorrect old one (which generation we removed by this change). What is worth keeping from this comment?\n\n>still referred in SMAPParser\n\nWhere?",
+            "> Where? \r\n\"// These two fields have a different meaning, but for compatibility we treat them the same. See `SMAPBuilder`.\"\r\n\r\n> How?\r\nWe do not generate incorrect format anymore, but may still need to read it, I guess.",
+            "I've split it into two parts and moved to the corresponding places in parser. "
+        ],
+        "diffPositiveToNegative": "--- a/compiler/backend.common.jvm/src/org/jetbrains/kotlin/codegen/inline/SMAPParser.kt\n+++ b/compiler/backend.common.jvm/src/org/jetbrains/kotlin/codegen/inline/SMAPParser.kt\n@@ -82,6 +82,8 @@\n         for (line in iterator) {\n             when {\n                 line == SMAP.LINE_SECTION || line == SMAP.FILE_SECTION -> return null\n+                // Old versions of kotlinc and the IDEA plugin have incorrect implementations of SMAPParser: they require\n+                // *E between strata, which is not correct syntax according to JSR-045.\n                 line == SMAP.END || line.startsWith(SMAP.STRATA_SECTION) -> break\n             }\n \n@@ -97,7 +99,9 @@\n             val source = line.substring(0, fileSeparator).toInt()\n             val dest = line.substring(destSeparator + 1, destMultiplierSeparator).toInt()\n             val range = when {\n-                // These two fields have a different meaning, but for compatibility we treat them the same. See `SMAPBuilder`.\n+                // These two fields have a different meaning, but for compatibility we treat them the same. In KotlinDebug, old versions of\n+                // kotlinc and the IDEA used `1#2,3:4` to mean \"map lines 4..6 to line 1 of #2\", when in reality (and in the non-debug stratum)\n+                // this maps lines 4..6 to lines 1..3. The correct syntax is `1#2:4,3`.\n                 destMultiplierSeparator != line.length -> line.substring(destMultiplierSeparator + 1).toInt()\n                 sourceRangeSeparator != destSeparator -> line.substring(sourceRangeSeparator + 1, destSeparator).toInt()\n                 else -> 1\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/7944#discussion_r3972793634"
+    },
+    "label": "POSITIVE",
+    "description": "The SMAP parser's range-compatibility comment points to the builder rather than explaining the legacy KotlinDebug interpretation where the parser handles it.",
+    "provenance": {
+        "workItemId": "pr-7944-79906661575748b5",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

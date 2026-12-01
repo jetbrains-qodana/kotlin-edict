@@ -1,0 +1,31 @@
+{
+    "id": "s-b44741f78e",
+    "idempotencyKey": "pr-9603-11c1022b099d6e14|1|NEGATIVE|compiler/backend/src/org/jetbrains/kotlin/codegen/inline/SamWrapperTransformer.kt|16eac9b9732fab9a2501ee7afbeba999d369c4a8|91:91",
+    "fileRevision": {
+        "path": "compiler/backend/src/org/jetbrains/kotlin/codegen/inline/SamWrapperTransformer.kt",
+        "revision": "16eac9b9732fab9a2501ee7afbeba999d369c4a8",
+        "expectedRanges": [
+            {
+                "start": 91,
+                "end": 91
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9603,
+        "title": "KT-84904: Value-ness of library value classes on JVM",
+        "discussionMessages": [
+            "Please also add SAM version of the test, just like inlineLoadableDescriptors.kt",
+            "Added `regeneratedObjectLibraryValueClassesInConstructorsAndSamWrappers.kt`: the regenerated SAM wrapper didn't list `V` either; `SamWrapperTransformer` now adds the value classes of its field and method descriptors."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/backend/src/org/jetbrains/kotlin/codegen/inline/SamWrapperTransformer.kt\n+++ b/compiler/backend/src/org/jetbrains/kotlin/codegen/inline/SamWrapperTransformer.kt\n@@ -16,9 +16,13 @@\n \n package org.jetbrains.kotlin.codegen.inline\n \n+import org.jetbrains.org.objectweb.asm.Attribute\n import org.jetbrains.org.objectweb.asm.ClassReader\n import org.jetbrains.org.objectweb.asm.ClassVisitor\n+import org.jetbrains.org.objectweb.asm.FieldVisitor\n+import org.jetbrains.org.objectweb.asm.MethodVisitor\n import org.jetbrains.org.objectweb.asm.Opcodes\n+import org.jetbrains.org.objectweb.asm.Type\n \n class SamWrapperTransformationInfo(\n     override val oldClassName: String,\n@@ -61,6 +65,11 @@\n \n         classReader.accept(object : ClassVisitor(Opcodes.API_VERSION, classBuilder.visitor) {\n             private var originalVersion = 0\n+            private val loadableDescriptors = LinkedHashSet<String>()\n+\n+            private fun addIfRecompiledKotlinValueClass(type: Type) {\n+                if (type.isRecompiledKotlinValueClass()) loadableDescriptors.add(type.descriptor)\n+            }\n \n             override fun visit(version: Int, access: Int, name: String, signature: String?, superName: String, interfaces: Array<String>) {\n                 originalVersion = version\n@@ -73,6 +82,31 @@\n                 super.visitInnerClass(name, outerName, innerName, regeneratedInnerClassAccess(access, originalVersion, state.config.classFileVersion))\n             }\n \n+            override fun visitAttribute(attribute: Attribute) {\n+                if (attribute is LoadableDescriptorsAttribute) loadableDescriptors.addAll(attribute.descriptors)\n+                else super.visitAttribute(attribute)\n+            }\n+\n+            override fun visitField(access: Int, name: String, descriptor: String, signature: String?, value: Any?): FieldVisitor? {\n+                addIfRecompiledKotlinValueClass(Type.getType(descriptor))\n+                return super.visitField(access, name, descriptor, signature, value)\n+            }\n+\n+            override fun visitMethod(\n+                access: Int, name: String, descriptor: String, signature: String?, exceptions: Array<out String>?,\n+            ): MethodVisitor? {\n+                Type.getArgumentTypes(descriptor).forEach(::addIfRecompiledKotlinValueClass)\n+                addIfRecompiledKotlinValueClass(Type.getReturnType(descriptor))\n+                return super.visitMethod(access, name, descriptor, signature, exceptions)\n+            }\n+\n+            override fun visitEnd() {\n+                if (loadableDescriptors.isNotEmpty()) {\n+                    super.visitAttribute(LoadableDescriptorsAttribute(loadableDescriptors.toList()))\n+                }\n+                super.visitEnd()\n+            }\n+\n         }, LOADABLE_DESCRIPTORS_ATTRIBUTE_PROTOTYPES, ClassReader.SKIP_FRAMES)\n         classBuilder.done(inliningContext.state.config.generateSmapCopyToAnnotation)\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9603#discussion_r4494339549"
+    },
+    "label": "NEGATIVE",
+    "description": "The regenerated SAM wrapper collects qualifying Kotlin value-class field types for its LoadableDescriptors attribute.",
+    "provenance": {
+        "workItemId": "pr-9603-11c1022b099d6e14",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

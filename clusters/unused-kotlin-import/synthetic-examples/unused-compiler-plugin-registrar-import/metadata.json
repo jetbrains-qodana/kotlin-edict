@@ -1,0 +1,11 @@
+{
+    "id": "unused-compiler-plugin-registrar-import",
+    "fileName": "VfsBasedProjectEnvironment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

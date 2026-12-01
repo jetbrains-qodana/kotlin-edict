@@ -1,0 +1,30 @@
+{
+    "id": "s-ec42a8e568",
+    "idempotencyKey": "pr-9111-11762662ee3aef4a|2|POSITIVE|plugins/kapt/kapt-base/src/org/jetbrains/kotlin/kapt/base/util/MemoryLeakDetector.kt|0a7d176c6bc8ae24c5cf9628408ba5b7c9bfefab|84:84",
+    "fileRevision": {
+        "path": "plugins/kapt/kapt-base/src/org/jetbrains/kotlin/kapt/base/util/MemoryLeakDetector.kt",
+        "revision": "0a7d176c6bc8ae24c5cf9628408ba5b7c9bfefab",
+        "expectedRanges": [
+            {
+                "start": 84,
+                "end": 84
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9111,
+        "title": "KAPT, Gradle: Fix leak detector in the gradle worker on JDK 16+",
+        "discussionMessages": [
+            "With the new `inspected` flag, what is the point to build `newClassLoaderData`, if it will contain the same elements? Also, a synchronized block may probably be reduced to only getting a copy of classLoaderData, with further iterations over that copy outside of the synchronization. Or, alternatively, use some concurrent list"
+        ],
+        "diffPositiveToNegative": "--- a/plugins/kapt/kapt-base/src/org/jetbrains/kotlin/kapt/base/util/MemoryLeakDetector.kt\n+++ b/plugins/kapt/kapt-base/src/org/jetbrains/kotlin/kapt/base/util/MemoryLeakDetector.kt\n@@ -67,29 +67,22 @@\n     }\n \n     fun process(isParanoid: Boolean): Set<MemoryLeak> {\n-        val memoryLeaks = mutableSetOf<MemoryLeak>()\n-\n-        synchronized(classLoaderData) {\n-            val newClassLoaderData = mutableListOf<ClassLoaderData>()\n-            for (data in classLoaderData) {\n-                val classLoader = data.ref.get() ?: continue\n-                // Keep inspected classloaders until they are collected: a long-lived (e.g. cached) classloader is\n-                // registered again on every execution, and must not be inspected and reported again.\n-                newClassLoaderData += data\n-                if (data.inspected) continue\n+        // Only pick the classloaders to inspect under the lock, the inspection itself runs outside of it.\n+        val toInspect = synchronized(classLoaderData) {\n+            // Inspected classloaders are kept until they are collected: a long-lived (e.g. cached) classloader is\n+            // registered again on every execution, and must not be inspected and reported again.\n+            classLoaderData.removeAll { it.ref.get() == null }\n+            classLoaderData.mapNotNull { data ->\n+                val classLoader = data.ref.get()\n+                if (classLoader == null || data.inspected) return@mapNotNull null\n                 data.age += 1\n-\n-                if (isParanoid || data.age >= 5) {\n-                    data.inspected = true\n-                    memoryLeaks += inspectStatics(classLoader, data.loadedClasses)\n-                }\n+                if (!isParanoid && data.age < 5) return@mapNotNull null\n+                data.inspected = true\n+                classLoader to data.loadedClasses\n             }\n-\n-            classLoaderData.clear()\n-            classLoaderData.addAll(newClassLoaderData)\n         }\n \n-        return memoryLeaks\n+        return toInspect.flatMapTo(mutableSetOf()) { inspectStatics(it.first, it.second) }\n     }\n \n     private fun inspectStatics(classLoader: ClassLoader, loadedClasses: (ClassLoader) -> Collection<Class<*>>): Set<MemoryLeak> {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9111#discussion_r4327485951"
+    },
+    "label": "POSITIVE",
+    "description": "Reflective static-field inspection runs while the loader registry monitor is held, blocking other registry operations throughout the inspection.",
+    "provenance": {
+        "workItemId": "pr-9111-11762662ee3aef4a",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

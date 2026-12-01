@@ -1,0 +1,32 @@
+{
+    "id": "s-7d6b7a86f4",
+    "idempotencyKey": "pr-9111-7556f74b20c43c19|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/KaptWithoutKotlincTask.kt|9dbde8febd4634f92a585419a77d02d3594685c7|60:60",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/KaptWithoutKotlincTask.kt",
+        "revision": "9dbde8febd4634f92a585419a77d02d3594685c7",
+        "expectedRanges": [
+            {
+                "start": 60,
+                "end": 60
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9111,
+        "title": "KAPT, Gradle: Fix leak detector in the gradle worker on JDK 16+",
+        "discussionMessages": [
+            "Looks good, but I have a few questions",
+            "Is your intended default for Gradle tasks \"none\" (as here) or \"standard\" (as in KaptExtension.kt, overwrites this value)? If the default is intentionally changed to enable memory leak detection, it probably shall be mentioned in the commit message and later documented in release notes",
+            "It is \"standard\" now, thanks!"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/KaptWithoutKotlincTask.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/internal/kapt/KaptWithoutKotlincTask.kt\n@@ -45,7 +47,7 @@\n     objectFactory: ObjectFactory,\n     private val providerFactory: ProviderFactory,\n     private val workerExecutor: WorkerExecutor,\n-) : KaptTask(objectFactory), Kapt {\n+) : KaptTask(objectFactory), Kapt, UsesKotlinToolingDiagnostics {\n \n     @get:Input\n     var classLoadersCacheSize: Int = 0\n@@ -54,7 +56,8 @@\n     var disableClassloaderCacheForProcessors: Set<String> = emptySet()\n \n     @get:Internal\n-    var detectMemoryLeaks: String = \"none\"\n+    internal val detectMemoryLeaks: Property<KaptDetectMemoryLeaksMode> =\n+        objectFactory.propertyWithConvention(KaptDetectMemoryLeaksMode.STANDARD)\n \n     @get:Input\n     var mapDiagnosticLocations: Boolean = false\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9111#discussion_r4318864047"
+    },
+    "label": "NEGATIVE",
+    "description": "The Kapt Gradle task uses standard leak detection as its default, matching the extension default identified in review.",
+    "provenance": {
+        "workItemId": "pr-9111-7556f74b20c43c19",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

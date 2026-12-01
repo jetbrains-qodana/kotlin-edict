@@ -1,0 +1,33 @@
+{
+    "id": "s-106a4d12eb",
+    "idempotencyKey": "pr-9572-a71bcc7a26cf0825|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationJvmMavenPublicationsIT.kt|d05ad673f4ced721f27fb28f216551cb8570c855|34:35",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationJvmMavenPublicationsIT.kt",
+        "revision": "d05ad673f4ced721f27fb28f216551cb8570c855",
+        "expectedRanges": [
+            {
+                "start": 34,
+                "end": 35
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9572,
+        "title": "[Gradle] Remove `\"-Xjspecify-annotations=ignore\"` workaround",
+        "discussionMessages": [
+            "I discussed with @shanshin - this change is expected. Previously the build failed with an NPE in `libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/abi/internal/JvmOrAndroid.kt` or `libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/abi/internal/Multiplatform.kt`, but that's now fixed.",
+            "Wonder if that diagnostic should be `FATAL`, since we return immediately after reporting it. WDYT?",
+            "I think the idea is for it to be lenient. I think the test expecting a failure was a mistake. Do you agree @shanshin ?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationJvmMavenPublicationsIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationJvmMavenPublicationsIT.kt\n@@ -14,6 +14,7 @@\n import org.jetbrains.kotlin.gradle.abi.utils.referenceJvmDumpFile\n import org.jetbrains.kotlin.gradle.dsl.abi.BinariesSource\n import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation\n+import org.jetbrains.kotlin.gradle.plugin.diagnostics.KotlinToolingDiagnostics\n import org.jetbrains.kotlin.gradle.testbase.*\n import kotlin.test.assertEquals\n \n@@ -30,7 +31,9 @@\n             abiValidation {\n                 binariesSource.set(BinariesSource.MAVEN_PUBLICATIONS)\n             }\n+            build(\"updateKotlinAbi\") {\n+                assertHasDiagnostic(KotlinToolingDiagnostics.AbiValidationNoPublishPlugin)\n+            }\n-            buildAndFail(\"updateKotlinAbi\")\n         }\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9572#discussion_r4482404182"
+    },
+    "label": "NEGATIVE",
+    "description": "The JVM ABI-validation test verifies that the build succeeds and emits the missing-publishing-plugin diagnostic in Maven publication mode.",
+    "provenance": {
+        "workItemId": "pr-9572-a71bcc7a26cf0825",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    },
+    "syntheticExampleId": "jvm-maven-no-publish-diagnostic-s-106a4d12eb"
+}

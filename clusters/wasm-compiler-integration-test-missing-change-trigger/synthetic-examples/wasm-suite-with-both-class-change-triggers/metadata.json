@@ -1,0 +1,6 @@
+{
+    "id": "wasm-suite-with-both-class-change-triggers",
+    "fileName": "WasmTasksIT.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

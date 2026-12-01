@@ -1,0 +1,35 @@
+{
+    "id": "s-3081ddda56",
+    "idempotencyKey": "pr-9607-5fa81ec3119d3231|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/diagnosticsTests/SourceSetsAccessInAndroidExtensionTest.kt|f98852021e2cfbf4cc86661c3fceb5b0fc7df893|84:84,87:88",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/diagnosticsTests/SourceSetsAccessInAndroidExtensionTest.kt",
+        "revision": "f98852021e2cfbf4cc86661c3fceb5b0fc7df893",
+        "expectedRanges": [
+            {
+                "start": 84,
+                "end": 84
+            },
+            {
+                "start": 87,
+                "end": 88
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9607,
+        "title": "[Gradle] Fix deprecation diagnostic reporting for the sourceSets DSL in the Android extension",
+        "discussionMessages": [
+            "I think the `.kts` variant of this bug should be a functional test. We generally shouldn't expect the build script compilation to be significantly different from the FT compilation. The primary reason to avoid IT is their performance, and their runtime is, to a great degree, responsible for the current federal CI work.\n\nAlternatively, we could just call this `getByName` in another kts IT that applies `kotlin(\"android\")`.",
+            "Moved both versions of tests to functional: [f988520](https://github.com/JetBrains/kotlin/pull/9607/commits/f98852021e2cfbf4cc86661c3fceb5b0fc7df893)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/diagnosticsTests/SourceSetsAccessInAndroidExtensionTest.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/diagnosticsTests/SourceSetsAccessInAndroidExtensionTest.kt\n@@ -44,0 +61,51 @@\n+\n+    @Test\n+    fun `diagnostic is not reported when sourceSets Kotlin block is accessed inside`() {\n+        val project = buildProject {\n+            applyKotlinAndroidPlugin()\n+            androidLibrary {}\n+\n+            @Suppress(\"DEPRECATION_ERROR\")\n+            kotlinAndroidExtension.sourceSets {}\n+        }\n+        project.evaluate()\n+        project.assertNoDiagnostics(\n+            filterDiagnosticIds = defaultFilteredDiagnostics + KotlinToolingDiagnostics.DeprecatedKotlinAndroidPlugin\n+        )\n+    }\n+\n+    @Test\n+    fun `diagnostic is reported when sourceSets Kotlin block is accessed outside`() {\n+        val project = buildProject {\n+            applyKotlinAndroidPlugin()\n+            androidLibrary {}\n+\n+            with(NonKgpSourceSetsInAndroidExtensionAccessor) {\n+                kotlinAndroidExtension.accessSourceSetsKotlinBlock()\n+            }\n+        }\n+        project.evaluate()\n+        project.assertContainsDiagnostic(KotlinToolingDiagnostics.SourceSetsAccessInAndroidExtension)\n+    }\n+\n+    @Test\n+    fun `diagnostic is not reported when sourceSets Groovy block is accessed inside`() {\n+        val project = buildProject {\n+            applyKotlinAndroidPlugin()\n+            androidLibrary {}\n+\n+            @Suppress(\"DEPRECATION_ERROR\")\n+            kotlinAndroidExtension.sourceSets(Action {})\n+        }\n+        project.evaluate()\n+        project.assertNoDiagnostics(\n+            filterDiagnosticIds = defaultFilteredDiagnostics + KotlinToolingDiagnostics.DeprecatedKotlinAndroidPlugin\n+        )\n+    }\n+\n+    @Test\n+    fun `diagnostic is reported when sourceSets Groovy block is accessed outside`() {\n+        val project = buildProject {\n+            applyKotlinAndroidPlugin()\n+            androidLibrary {}\n+\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9607#discussion_r4492854139"
+    },
+    "label": "NEGATIVE",
+    "description": "The functional Kotlin sourceSets test invokes the lambda overload from a simulated external caller and checks the diagnostic after project evaluation instead of using a standalone build script.",
+    "provenance": {
+        "workItemId": "pr-9607-5fa81ec3119d3231",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

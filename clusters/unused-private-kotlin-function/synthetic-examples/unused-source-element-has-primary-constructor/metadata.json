@@ -1,0 +1,11 @@
+{
+    "id": "unused-source-element-has-primary-constructor",
+    "fileName": "LightTreePositioningStrategies.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 8,
+            "end": 8
+        }
+    ]
+}

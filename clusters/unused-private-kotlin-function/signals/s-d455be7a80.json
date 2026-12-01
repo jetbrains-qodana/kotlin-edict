@@ -1,0 +1,31 @@
+{
+    "id": "s-d455be7a80",
+    "idempotencyKey": "pr-9638-ef06f696426a71bb|0|POSITIVE|analysis/decompiled/decompiler/src/org/jetbrains/kotlin/analysis/decompiler/stub/ClassClsStubBuilder.kt|11685742197f607fab182452c083a7af941b2633|256:258",
+    "fileRevision": {
+        "path": "analysis/decompiled/decompiler/src/org/jetbrains/kotlin/analysis/decompiler/stub/ClassClsStubBuilder.kt",
+        "revision": "11685742197f607fab182452c083a7af941b2633",
+        "expectedRanges": [
+            {
+                "start": 256,
+                "end": 258
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9638,
+        "title": "[FIR] Add `IS_FULL_VALUE_CLASS` to the metadata",
+        "discussionMessages": [
+            "`hasJvmInlineAnnotation` is now unused"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/decompiled/decompiler/src/org/jetbrains/kotlin/analysis/decompiler/stub/ClassClsStubBuilder.kt\n+++ b/analysis/decompiled/decompiler/src/org/jetbrains/kotlin/analysis/decompiler/stub/ClassClsStubBuilder.kt\n@@ -24,7 +24,6 @@\n import org.jetbrains.kotlin.name.ClassId\n import org.jetbrains.kotlin.name.ClassIdBasedLocality\n import org.jetbrains.kotlin.name.Name\n-import org.jetbrains.kotlin.name.StandardClassIds\n import org.jetbrains.kotlin.psi.KtClassBody\n import org.jetbrains.kotlin.psi.KtSuperTypeEntry\n import org.jetbrains.kotlin.psi.KtSuperTypeList\n@@ -137,7 +136,7 @@\n                 else -> {}\n             }\n \n-            if (Flags.IS_VALUE_CLASS.get(classProto.flags) && !Flags.IS_FULL_VALUE_CLASS.get(classProto.flags)) add(KtTokens.INLINE_KEYWORD)\n+            if (Flags.isInlineValueClass(classProto.flags)) add(KtTokens.INLINE_KEYWORD)\n         }\n \n         return createModifierListStubForDeclaration(\n@@ -209,7 +208,7 @@\n         // (experimental) inline classes compiled before 1.5.0, and expect value classes without constructor\n         // (AllowExpectValueClassesWithNoPrimaryConstructor) all go here but return null as they have no\n         // `inlineClassUnderlyingPropertyName` in the metadata.\n-        Flags.IS_VALUE_CLASS.get(classProto.flags) && !Flags.IS_FULL_VALUE_CLASS.get(classProto.flags) -> createInlineClassRepresentation()\n+        Flags.isInlineValueClass(classProto.flags) -> createInlineClassRepresentation()\n \n         Flags.IS_FULL_VALUE_CLASS.get(classProto.flags) -> createFullValueClassRepresentation()\n \n@@ -253,11 +252,7 @@\n \n         return KotlinFullValueClassRepresentation(underlyingPropertyNamesToTypes = properties)\n     }\n \n-    private fun hasJvmInlineAnnotation(): Boolean = classProto.annotationList.any { annotationProto ->\n-        c.nameResolver.getClassId(annotationProto.id) == StandardClassIds.Annotations.JvmInline\n-    }\n-\n     private fun createValueClassUnderlyingTypeBean(typeProto: ProtoBuf.Type): KotlinRigidTypeBean? =\n         typeStubBuilder.createKotlinTypeBean(typeProto) as? KotlinRigidTypeBean\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9638#discussion_r4511310570"
+    },
+    "label": "POSITIVE",
+    "description": "The private stub-builder helper that scans class metadata for `@JvmInline` is no longer called.",
+    "provenance": {
+        "workItemId": "pr-9638-ef06f696426a71bb",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    },
+    "syntheticExampleId": "unused-jvm-inline-annotation-helper"
+}

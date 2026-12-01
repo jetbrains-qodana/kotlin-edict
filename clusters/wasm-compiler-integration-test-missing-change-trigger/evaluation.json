@@ -1,0 +1,62 @@
+{
+    "inspectionHash": "20b1599cde866cb38cc8961e4340f1f9fa23b57aaf049c2e60a501a80aec5604",
+    "exampleSetDigest": "d112eeb1100d79bed015f4351c0b9a1a14ea79dfd175473465bdf9f058189d7a",
+    "examples": {
+        "wasi-compiler-suite-gradle-trigger": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "wasi-compiler-suite-wasm-trigger": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "wasm-change-trigger-declared-only-on-test-method": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "wasm-js-compiler-suite-gradle-trigger": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "wasm-js-compiler-suite-wasm-trigger": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "wasm-named-suite-without-wasm-platform-tag": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "wasm-suite-with-both-class-change-triggers": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/k9rGR0"
+    },
+    "inspectionName": "Wasm Gradle plugin test class without an explicit Wasm change trigger",
+    "inspectionDescription": "<p>Reports a class-level Gradle change trigger on a Kotlin Gradle plugin test class tagged for Wasm,\nor declaring a Wasm-tagged test method, when the class has no explicit Wasm change trigger.</p>\n<p>Use <code>@MustRunOnChangesInWasm</code> at class scope for Wasm coverage. A platform test tag or\na trigger on an individual method does not declare this trigger on the class itself.</p>",
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

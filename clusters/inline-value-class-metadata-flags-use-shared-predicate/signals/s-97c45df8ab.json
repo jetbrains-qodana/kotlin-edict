@@ -1,0 +1,35 @@
+{
+    "id": "s-97c45df8ab",
+    "idempotencyKey": "pr-9638-c9f4c62cdf365de8|0|POSITIVE|analysis/decompiled/decompiler/src/org/jetbrains/kotlin/analysis/decompiler/stub/ClassClsStubBuilder.kt|11685742197f607fab182452c083a7af941b2633|140:140,212:212",
+    "fileRevision": {
+        "path": "analysis/decompiled/decompiler/src/org/jetbrains/kotlin/analysis/decompiler/stub/ClassClsStubBuilder.kt",
+        "revision": "11685742197f607fab182452c083a7af941b2633",
+        "expectedRanges": [
+            {
+                "start": 140,
+                "end": 140
+            },
+            {
+                "start": 212,
+                "end": 212
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9638,
+        "title": "[FIR] Add `IS_FULL_VALUE_CLASS` to the metadata",
+        "discussionMessages": [
+            "> Flags.IS_VALUE_CLASS.get(classProto.flags) && !Flags.IS_FULL_VALUE_CLASS.get(classProto.flags))\n\nThis is used two times here, maybe it should be extracted to a helper function",
+            "I think I'll add a static helper in `Flags`"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/decompiled/decompiler/src/org/jetbrains/kotlin/analysis/decompiler/stub/ClassClsStubBuilder.kt\n+++ b/analysis/decompiled/decompiler/src/org/jetbrains/kotlin/analysis/decompiler/stub/ClassClsStubBuilder.kt\n@@ -24,7 +24,6 @@\n import org.jetbrains.kotlin.name.ClassId\n import org.jetbrains.kotlin.name.ClassIdBasedLocality\n import org.jetbrains.kotlin.name.Name\n-import org.jetbrains.kotlin.name.StandardClassIds\n import org.jetbrains.kotlin.psi.KtClassBody\n import org.jetbrains.kotlin.psi.KtSuperTypeEntry\n import org.jetbrains.kotlin.psi.KtSuperTypeList\n@@ -137,7 +136,7 @@\n                 else -> {}\n             }\n \n-            if (Flags.IS_VALUE_CLASS.get(classProto.flags) && !Flags.IS_FULL_VALUE_CLASS.get(classProto.flags)) add(KtTokens.INLINE_KEYWORD)\n+            if (Flags.isInlineValueClass(classProto.flags)) add(KtTokens.INLINE_KEYWORD)\n         }\n \n         return createModifierListStubForDeclaration(\n@@ -209,7 +208,7 @@\n         // (experimental) inline classes compiled before 1.5.0, and expect value classes without constructor\n         // (AllowExpectValueClassesWithNoPrimaryConstructor) all go here but return null as they have no\n         // `inlineClassUnderlyingPropertyName` in the metadata.\n-        Flags.IS_VALUE_CLASS.get(classProto.flags) && !Flags.IS_FULL_VALUE_CLASS.get(classProto.flags) -> createInlineClassRepresentation()\n+        Flags.isInlineValueClass(classProto.flags) -> createInlineClassRepresentation()\n \n         Flags.IS_FULL_VALUE_CLASS.get(classProto.flags) -> createFullValueClassRepresentation()\n \n@@ -254,10 +253,6 @@\n         return KotlinFullValueClassRepresentation(underlyingPropertyNamesToTypes = properties)\n     }\n \n-    private fun hasJvmInlineAnnotation(): Boolean = classProto.annotationList.any { annotationProto ->\n-        c.nameResolver.getClassId(annotationProto.id) == StandardClassIds.Annotations.JvmInline\n-    }\n-\n     private fun createValueClassUnderlyingTypeBean(typeProto: ProtoBuf.Type): KotlinRigidTypeBean? =\n         typeStubBuilder.createKotlinTypeBean(typeProto) as? KotlinRigidTypeBean\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9638#discussion_r4511354189"
+    },
+    "label": "POSITIVE",
+    "description": "The stub builder duplicates the same inline-value-class metadata flag test when adding the inline modifier and when selecting a class representation.",
+    "provenance": {
+        "workItemId": "pr-9638-c9f4c62cdf365de8",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

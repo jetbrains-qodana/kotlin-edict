@@ -1,0 +1,34 @@
+{
+    "id": "s-85deb4ce14",
+    "idempotencyKey": "pr-9572-4a7d1833cd26d7d1|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/SubpluginEnvironment.kt|d05ad673f4ced721f27fb28f216551cb8570c855|79:79",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/SubpluginEnvironment.kt",
+        "revision": "d05ad673f4ced721f27fb28f216551cb8570c855",
+        "expectedRanges": [
+            {
+                "start": 79,
+                "end": 79
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9572,
+        "title": "[Gradle] Remove `\"-Xjspecify-annotations=ignore\"` workaround",
+        "discussionMessages": [
+            "/final",
+            "Is this type check not needed anymore?",
+            "I believe this is a left over from the JS migration. JS migrated from an old generation to IR based. The old generation is removed, so now only JsIrBinary remains.",
+            "Oh, and the other half of the story is `if (it is JsIrBinary)` basically worked as a `it != null` check. But now the `binaries` container is non-nullable, so the check is redundant. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/SubpluginEnvironment.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/SubpluginEnvironment.kt\n@@ -9,7 +9,6 @@\n import org.jetbrains.kotlin.gradle.logging.kotlinDebug\n import org.jetbrains.kotlin.gradle.plugin.mpp.*\n import org.jetbrains.kotlin.gradle.plugin.sources.defaultImpl\n-import org.jetbrains.kotlin.gradle.targets.js.ir.JsIrBinary\n import org.jetbrains.kotlin.gradle.targets.js.ir.KotlinJsIrCompilation\n import org.jetbrains.kotlin.gradle.tasks.*\n import org.jetbrains.kotlin.gradle.utils.whenKaptEnabled\n@@ -77,9 +76,7 @@\n \n             if (kotlinCompilation is KotlinJsIrCompilation) {\n                 kotlinCompilation.binaries.all {\n-                    if (it is JsIrBinary) {\n-                        it.linkTask.configure(configureKotlinTask)\n-                    }\n+                    it.linkTask.configure(configureKotlinTask)\n                 }\n             }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9572#discussion_r4483131382"
+    },
+    "label": "NEGATIVE",
+    "description": "The JS IR binaries listener configures each non-null binary's link task directly without rechecking the element type.",
+    "provenance": {
+        "workItemId": "pr-9572-4a7d1833cd26d7d1",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    },
+    "syntheticExampleId": "js-ir-binary-listener-direct-configure"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "redundant-type-check-in-typed-gradle-container-listener",
+    "language": "Kotlin",
+    "status": "Generated",
+    "processedSignalIds": [
+        "s-1ad3c3486f",
+        "s-85deb4ce14",
+        "s-ade9e0ad00",
+        "s-dd9179d9ce"
+    ]
+}

@@ -1,0 +1,24 @@
+{
+    "id": "s-5873acfb03",
+    "idempotencyKey": "github.com/JetBrains/kotlin|unused-top-level-kotlin-helper|commit-bff498985c1322d0|bff498985c1322d036c8c437412b2bb2f3d3d18b|4|POSITIVE|compiler/frontend.common-psi/src/org/jetbrains/kotlin/diagnostics/LightTreePositioningStrategies.kt|efe25bdc1bdcadf360bab3897a8ea296d203833c|1685:1685",
+    "fileRevision": {
+        "path": "compiler/frontend.common-psi/src/org/jetbrains/kotlin/diagnostics/LightTreePositioningStrategies.kt",
+        "revision": "efe25bdc1bdcadf360bab3897a8ea296d203833c",
+        "expectedRanges": [
+            {
+                "start": 1685,
+                "end": 1685
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "bff498985c1322d036c8c437412b2bb2f3d3d18b"
+    },
+    "label": "POSITIVE",
+    "description": "The light-tree extension for locating an override modifier has no callers.",
+    "provenance": {
+        "workItemId": "commit-bff498985c1322d0"
+    },
+    "syntheticExampleId": "unused-light-tree-visibility-modifier"
+}

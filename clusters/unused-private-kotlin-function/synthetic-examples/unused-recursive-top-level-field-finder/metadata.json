@@ -1,0 +1,12 @@
+{
+    "id": "unused-recursive-top-level-field-finder",
+    "fileName": "FieldFinder.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 1,
+            "end": 1
+        }
+    ],
+    "contextPath": "compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/internal/wrappers/KotlinWrapperPre2_5_0.kt"
+}

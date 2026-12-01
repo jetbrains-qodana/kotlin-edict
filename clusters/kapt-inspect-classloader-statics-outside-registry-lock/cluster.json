@@ -1,0 +1,5 @@
+{
+    "id": "kapt-inspect-classloader-statics-outside-registry-lock",
+    "language": "Kotlin",
+    "status": "Pending"
+}

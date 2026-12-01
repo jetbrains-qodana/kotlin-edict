@@ -1,0 +1,11 @@
+{
+    "id": "typed-task-listener-explicit-action-check",
+    "fileName": "TaskListenerAction.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ]
+}

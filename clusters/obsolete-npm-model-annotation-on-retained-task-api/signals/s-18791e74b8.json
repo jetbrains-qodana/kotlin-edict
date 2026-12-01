@@ -1,0 +1,33 @@
+{
+    "id": "s-18791e74b8",
+    "idempotencyKey": "pr-9382-31412d68877609b4|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/tasks/KotlinPackageJsonTask.kt|48479db902c89b7e942a29f553b2a09cfeab3a56|38:38",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/tasks/KotlinPackageJsonTask.kt",
+        "revision": "48479db902c89b7e942a29f553b2a09cfeab3a56",
+        "expectedRanges": [
+            {
+                "start": 38,
+                "end": 38
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9382,
+        "title": "[Gradle] Soft deprecate obsolete npm resolution",
+        "discussionMessages": [
+            "Would it be possible to also mention the alternative, for example as in deprecations:\n\"Collecting dependencies one might use `KotlinNpmDependencyReportTask` \"? Is it a good addition, or do you think unnecessary?",
+            "Actually I think this annotation was a mistake... I'm not sure if this task will be deprecated or just updated.\n\nWhich is kinda an answer to your question: at the moment it's not clear what will happen to this task. It's possible it will be updated so it's still part of KGP's API, but the internals will change.",
+            "I've removed the annotation from this class.",
+            "If you think it will be helpful to add comments to explain, please do that ad-hoc."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/tasks/KotlinPackageJsonTask.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/tasks/KotlinPackageJsonTask.kt\n@@ -27,7 +27,6 @@\n import org.jetbrains.kotlin.gradle.targets.js.npm.resolver.PackageJsonProducerInputs\n import org.jetbrains.kotlin.gradle.targets.js.webTargetVariant\n import org.jetbrains.kotlin.gradle.targets.web.nodejs.BaseNodeJsRootExtension\n-import org.jetbrains.kotlin.gradle.targets.web.npm.ObsoleteNpmDependencyModel\n import org.jetbrains.kotlin.gradle.tasks.registerTask\n import org.jetbrains.kotlin.gradle.utils.currentBuild\n import org.jetbrains.kotlin.gradle.utils.mapToFile\n@@ -35,7 +34,6 @@\n import org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmNodeJsRootPlugin.Companion.kotlinNpmResolutionManager as wasmKotlinNpmResolutionManager\n \n @DisableCachingByDefault\n-@ObsoleteNpmDependencyModel\n abstract class KotlinPackageJsonTask :\n     DefaultTask(),\n     UsesKotlinNpmResolutionManager,\n@@ -114,7 +112,6 @@\n         )\n     }\n \n-    @ObsoleteNpmDependencyModel\n     companion object {\n         fun create(compilation: KotlinJsIrCompilation): TaskProvider<KotlinPackageJsonTask> {\n             val target = compilation.target\n@@ -260,10 +257,12 @@\n                     findDependentTasks(\n                         rootResolver = nodeJsRoot.resolver,\n                         compilationNpmResolution = getCompilationResolver().compilationNpmResolution,\n-                        rootPackageJsonTaskName = \":${nodeJsRoot.extensionName(\n-                            RootPackageJsonTask.NAME,\n-                            prefix = null,\n-                        )}\",\n+                        rootPackageJsonTaskName = \":${\n+                            nodeJsRoot.extensionName(\n+                                RootPackageJsonTask.NAME,\n+                                prefix = null,\n+                            )\n+                        }\",\n                     )\n                 }\n             )\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9382#discussion_r4465303119"
+    },
+    "label": "POSITIVE",
+    "description": "The obsolete npm-model annotation marks the entire KotlinPackageJsonTask obsolete even though it is the old resolution internals, not the task API, that are slated for migration.",
+    "provenance": {
+        "workItemId": "pr-9382-31412d68877609b4",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

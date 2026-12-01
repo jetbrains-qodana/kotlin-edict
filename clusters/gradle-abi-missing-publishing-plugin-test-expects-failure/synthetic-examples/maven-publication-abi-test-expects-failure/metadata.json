@@ -1,0 +1,11 @@
+{
+    "id": "maven-publication-abi-test-expects-failure",
+    "fileName": "AbiValidationKmpMavenPublicationsIT.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 24,
+            "end": 24
+        }
+    ]
+}

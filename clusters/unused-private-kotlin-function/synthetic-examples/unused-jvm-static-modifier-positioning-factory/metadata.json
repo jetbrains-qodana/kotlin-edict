@@ -1,0 +1,11 @@
+{
+    "id": "unused-jvm-static-modifier-positioning-factory",
+    "fileName": "ModifierPositioningFactory.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 22,
+            "end": 22
+        }
+    ]
+}

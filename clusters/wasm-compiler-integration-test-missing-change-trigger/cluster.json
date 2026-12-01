@@ -1,5 +1,11 @@
 {
     "id": "wasm-compiler-integration-test-missing-change-trigger",
     "language": "Kotlin",
-    "status": "Pending"
+    "status": "Generated",
+    "processedSignalIds": [
+        "s-ae4976d7dc",
+        "s-b4a616a4bb",
+        "s-c5599e34a3",
+        "s-e185ea50c2"
+    ]
 }

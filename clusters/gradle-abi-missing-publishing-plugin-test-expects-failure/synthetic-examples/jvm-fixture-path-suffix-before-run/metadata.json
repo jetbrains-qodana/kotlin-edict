@@ -1,0 +1,11 @@
+{
+    "id": "jvm-fixture-path-suffix-before-run",
+    "fileName": "JvmFixturePathSuffix.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

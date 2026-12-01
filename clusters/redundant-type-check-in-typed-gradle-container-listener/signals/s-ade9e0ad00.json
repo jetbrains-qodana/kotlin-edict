@@ -1,0 +1,33 @@
+{
+    "id": "s-ade9e0ad00",
+    "idempotencyKey": "pr-9572-7760cb14b082806f|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/resolver/KotlinProjectNpmResolver.kt|282923731d8e04ec27d1a5b1212c62d9d16f5ce0|70:70",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/resolver/KotlinProjectNpmResolver.kt",
+        "revision": "282923731d8e04ec27d1a5b1212c62d9d16f5ce0",
+        "expectedRanges": [
+            {
+                "start": 70,
+                "end": 70
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9572,
+        "title": "[Gradle] Remove `\"-Xjspecify-annotations=ignore\"` workaround",
+        "discussionMessages": [
+            "/final",
+            "Ditto",
+            "same as above - this basically functioned as a null check, but it's now redundant."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/resolver/KotlinProjectNpmResolver.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/resolver/KotlinProjectNpmResolver.kt\n@@ -67,10 +67,7 @@\n         if (target.platformType == resolver.platform && target.wasmTargetType != KotlinWasmTargetType.WASI\n         ) {\n             target.compilations.all { compilation ->\n-                if (compilation is KotlinJsIrCompilation) {\n-                    // compilation may be KotlinWithJavaTarget for old Kotlin2JsPlugin\n-                    addCompilation(compilation)\n-                }\n+                addCompilation(compilation)\n             }\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9572#discussion_r4483132498"
+    },
+    "label": "POSITIVE",
+    "description": "The NPM resolver redundantly checks for KotlinJsIrCompilation inside a listener whose target container already supplies non-null JS IR compilations.",
+    "provenance": {
+        "workItemId": "pr-9572-7760cb14b082806f",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    },
+    "syntheticExampleId": "npm-compilation-listener-redundant-check"
+}

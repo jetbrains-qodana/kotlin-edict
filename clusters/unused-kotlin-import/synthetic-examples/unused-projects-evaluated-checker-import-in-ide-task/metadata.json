@@ -1,0 +1,11 @@
+{
+    "id": "unused-projects-evaluated-checker-import-in-ide-task",
+    "fileName": "IdeResolveDependenciesTask.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

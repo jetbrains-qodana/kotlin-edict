@@ -1,0 +1,11 @@
+{
+    "id": "unused-recursive-fir-generic-array-type-parameter",
+    "fileName": "FirValueClassDeclarationChecker.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 84,
+            "end": 84
+        }
+    ]
+}

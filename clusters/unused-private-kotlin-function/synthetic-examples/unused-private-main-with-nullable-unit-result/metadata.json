@@ -1,0 +1,11 @@
+{
+    "id": "unused-private-main-with-nullable-unit-result",
+    "fileName": "ModeLauncher.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

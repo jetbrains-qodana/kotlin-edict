@@ -1,0 +1,11 @@
+{
+    "id": "typed-task-listener-subjectful-when-check",
+    "fileName": "TaskListenerWhen.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ]
+}

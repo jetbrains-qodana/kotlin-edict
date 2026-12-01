@@ -1,0 +1,24 @@
+{
+    "id": "s-c1ba66c1eb",
+    "idempotencyKey": "github.com/JetBrains/kotlin|unused-top-level-kotlin-helper|commit-83ee234f42d7b3b6|83ee234f42d7b3b6261b1bbb2e2464442e5a021a|0|POSITIVE|compiler/frontend.common-psi/src/org/jetbrains/kotlin/diagnostics/PsiPositioningStrategies.kt|4be4b53c6d6f1117a30fd7449facd770ff957538|493:493",
+    "fileRevision": {
+        "path": "compiler/frontend.common-psi/src/org/jetbrains/kotlin/diagnostics/PsiPositioningStrategies.kt",
+        "revision": "4be4b53c6d6f1117a30fd7449facd770ff957538",
+        "expectedRanges": [
+            {
+                "start": 493,
+                "end": 493
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "83ee234f42d7b3b6261b1bbb2e2464442e5a021a"
+    },
+    "label": "POSITIVE",
+    "description": "The PSI positioning-strategy factory for matching a set of modifier tokens has no callers.",
+    "provenance": {
+        "workItemId": "commit-83ee234f42d7b3b6"
+    },
+    "syntheticExampleId": "unused-jvm-static-modifier-positioning-factory"
+}

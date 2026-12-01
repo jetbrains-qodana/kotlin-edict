@@ -26,5 +26,6 @@
     "provenance": {
         "workItemId": "pr-9218-155edbcdfc79d6af",
         "analysisBatchId": "15da8d6cfcd43c341e74bb57"
-    }
+    },
+    "syntheticExampleId": "wasi-compiler-suite-gradle-trigger"
 }

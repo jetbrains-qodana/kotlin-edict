@@ -1,0 +1,35 @@
+{
+    "id": "s-57a8d842cb",
+    "idempotencyKey": "pr-9572-102e63ba83a50ece|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/report/BuildMetricsService.kt|282923731d8e04ec27d1a5b1212c62d9d16f5ce0|194:194,198:199",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/report/BuildMetricsService.kt",
+        "revision": "282923731d8e04ec27d1a5b1212c62d9d16f5ce0",
+        "expectedRanges": [
+            {
+                "start": 194,
+                "end": 194
+            },
+            {
+                "start": 198,
+                "end": 199
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9572,
+        "title": "[Gradle] Remove `\"-Xjspecify-annotations=ignore\"` workaround",
+        "discussionMessages": [
+            "/final",
+            "Wow, much nicer (even though I love Elvis)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/report/BuildMetricsService.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/report/BuildMetricsService.kt\n@@ -58,7 +58,7 @@\n \n internal interface UsesBuildMetricsService : Task {\n     @get:Internal\n-    val buildMetricsService: Property<BuildMetricsService?>\n+    val buildMetricsService: Property<BuildMetricsService>\n }\n \n abstract class BuildMetricsService : BuildService<BuildMetricsService.Parameters>, AutoCloseable, OperationCompletionListener,\n@@ -71,7 +71,7 @@\n         val httpParameters: Property<HttpReportParameters>\n \n         val projectDir: DirectoryProperty\n-        val label: Property<String?>\n+        val label: Property<String>\n         val projectName: Property<String>\n         val kotlinVersion: Property<String>\n         val buildConfigurationTags: ListProperty<StatTag>\n@@ -180,38 +180,39 @@\n     }\n \n     override fun finished(\n-        operationDescriptor: BuildOperationDescriptor?,\n-        event: OperationFinishEvent?,\n+        operationDescriptor: BuildOperationDescriptor,\n+        event: OperationFinishEvent,\n     ) {\n-        val details = operationDescriptor?.details\n+        val details = operationDescriptor.details\n         if (details is ConfigureProjectBuildOperationType.Details) {\n-            if (processedMessages.putIfAbsent(operationDescriptor.id.id, true) != null) {\n-                log.debug(\"Skipping duplicate message with id ${operationDescriptor.id.id}\")\n+            val operationId = operationDescriptor.id?.id ?: return\n+            if (processedMessages.putIfAbsent(operationId, true) != null) {\n+                log.debug(\"Skipping duplicate message with id $operationId\")\n                 return\n             }\n \n             val buildMetrics: BuildMetrics<BuildTimeMetric, BuildPerformanceMetric> = BuildMetrics()\n-            buildMetrics.buildTimes.addTimeMs(GRADLE_CONFIGURATION_TIME, ((event?.endTime ?: 0) - (event?.startTime ?: 0)))\n+            buildMetrics.buildTimes.addTimeMs(GRADLE_CONFIGURATION_TIME, event.endTime - event.startTime)\n             addConfigurationRecord(\n                 getPath(details),\n                 OperationFinishEvent::class.java,\n-                event?.startTime ?: 0,\n-                (event?.endTime ?: 0) - (event?.startTime ?: 0),\n+                event.startTime,\n+                event.endTime - event.startTime,\n                 buildMetrics\n             )\n         }\n     }\n \n     override fun progress(\n-        operationIdentifier: OperationIdentifier?,\n-        operationProgressEvent: OperationProgressEvent?,\n+        operationIdentifier: OperationIdentifier,\n+        operationProgressEvent: OperationProgressEvent,\n     ) {\n         //ignore\n     }\n \n     override fun started(\n-        operationDescriptor: BuildOperationDescriptor?,\n-        operationStartEvent: OperationStartEvent?,\n+        operationDescriptor: BuildOperationDescriptor,\n+        operationStartEvent: OperationStartEvent,\n     ) {\n         //ignore\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9572#discussion_r4483090714"
+    },
+    "label": "POSITIVE",
+    "description": "The configuration metrics listener uses safe calls and zero-valued Elvis fallbacks for timestamps on the Gradle operation finish event, even though the callback supplies a non-null event.",
+    "provenance": {
+        "workItemId": "pr-9572-102e63ba83a50ece",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

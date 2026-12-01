@@ -1,0 +1,6 @@
+{
+    "id": "wasi-compiler-suite-wasm-trigger",
+    "fileName": "KotlinWasmWasiGradlePluginIT.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

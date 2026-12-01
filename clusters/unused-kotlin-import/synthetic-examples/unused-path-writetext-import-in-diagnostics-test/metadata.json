@@ -1,0 +1,12 @@
+{
+    "id": "unused-path-writetext-import-in-diagnostics-test",
+    "fileName": "CompilerDiagnosticsProblemsApiIT.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ],
+    "contextPath": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/compilerRunner/btapi/BuildToolsApiCompilationWork.kt"
+}

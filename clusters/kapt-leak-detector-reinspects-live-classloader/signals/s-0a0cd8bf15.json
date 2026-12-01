@@ -1,0 +1,32 @@
+{
+    "id": "s-0a0cd8bf15",
+    "idempotencyKey": "pr-9111-babca64baa3162c9|1|NEGATIVE|plugins/kapt/kapt-base/src/org/jetbrains/kotlin/kapt/base/util/MemoryLeakDetector.kt|9dbde8febd4634f92a585419a77d02d3594685c7|74:77",
+    "fileRevision": {
+        "path": "plugins/kapt/kapt-base/src/org/jetbrains/kotlin/kapt/base/util/MemoryLeakDetector.kt",
+        "revision": "9dbde8febd4634f92a585419a77d02d3594685c7",
+        "expectedRanges": [
+            {
+                "start": 74,
+                "end": 77
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9111,
+        "title": "KAPT, Gradle: Fix leak detector in the gradle worker on JDK 16+",
+        "discussionMessages": [
+            "Looks good, but I have a few questions",
+            "If a class loader is inspected, it is removed from classLoaderData, and here may be added again for re-inspection. Maybe it would be better to add flag `inspected` and not remove class loaders after inspection? ",
+            "Fixed"
+        ],
+        "diffPositiveToNegative": "--- a/plugins/kapt/kapt-base/src/org/jetbrains/kotlin/kapt/base/util/MemoryLeakDetector.kt\n+++ b/plugins/kapt/kapt-base/src/org/jetbrains/kotlin/kapt/base/util/MemoryLeakDetector.kt\n@@ -43,6 +43,9 @@\n \n     @Volatile\n     var age: Int = 0\n+\n+    @Volatile\n+    var inspected: Boolean = false\n }\n \n object MemoryLeakDetector {\n@@ -52,7 +55,7 @@\n      * [loadedClasses] returns the classes defined by the given classloader. There is no supported way to enumerate them,\n      * and `ClassLoader.classes` is filtered from reflection since JDK 12, so the classloader has to track them itself.\n      *\n-     * A classloader that is already registered is not registered again.\n+     * A classloader that is already registered is not registered again, so each classloader is inspected at most once.\n      *\n      * [loadedClasses] must not capture [classLoader], otherwise the classloader would never be collected.\n      */\n@@ -64,28 +67,22 @@\n     }\n \n     fun process(isParanoid: Boolean): Set<MemoryLeak> {\n-        val memoryLeaks = mutableSetOf<MemoryLeak>()\n-\n-        synchronized(classLoaderData) {\n-            val newClassLoaderData = mutableListOf<ClassLoaderData>()\n-            for (data in classLoaderData) {\n-                val classLoader = data.ref.get() ?: continue\n+        // Only pick the classloaders to inspect under the lock, the inspection itself runs outside of it.\n+        val toInspect = synchronized(classLoaderData) {\n+            // Inspected classloaders are kept until they are collected: a long-lived (e.g. cached) classloader is\n+            // registered again on every execution, and must not be inspected and reported again.\n+            classLoaderData.removeAll { it.ref.get() == null }\n+            classLoaderData.mapNotNull { data ->\n+                val classLoader = data.ref.get()\n+                if (classLoader == null || data.inspected) return@mapNotNull null\n                 data.age += 1\n-\n-                if (isParanoid || data.age >= 5) {\n-                    // Inspect statics just once.\n-                    // Note the 'data' is not added to 'nextClassLoaderData' used the next time.\n-                    memoryLeaks += inspectStatics(classLoader, data.loadedClasses)\n-                } else {\n-                    newClassLoaderData += data\n-                }\n+                if (!isParanoid && data.age < 5) return@mapNotNull null\n+                data.inspected = true\n+                classLoader to data.loadedClasses\n             }\n-\n-            classLoaderData.clear()\n-            classLoaderData.addAll(newClassLoaderData)\n         }\n \n-        return memoryLeaks\n+        return toInspect.flatMapTo(mutableSetOf()) { inspectStatics(it.first, it.second) }\n     }\n \n     private fun inspectStatics(classLoader: ClassLoader, loadedClasses: (ClassLoader) -> Collection<Class<*>>): Set<MemoryLeak> {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9111#discussion_r4318624724"
+    },
+    "label": "NEGATIVE",
+    "description": "The weak loader registry retains inspected loaders until collection and skips marked entries, so registering a still-live loader again cannot cause another inspection.",
+    "provenance": {
+        "workItemId": "pr-9111-babca64baa3162c9",
+        "analysisBatchId": "8cb33c4244eed58ff0533a82"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "unused-jvm-inline-annotation-helper",
+    "fileName": "ClassClsStubBuilder.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 45,
+            "end": 46
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+{
+    "id": "s-cc201a232c",
+    "idempotencyKey": "github.com/JetBrains/kotlin|unused-kotlin-import|commit-4aeb89f8528e6ef9|4aeb89f8528e6ef941d87e41750ae4794da194fb|0|POSITIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/js/operations/JsDtsGenerationOperationImpl.kt|42b7bbbbf6db15137ae2ebd59ea44c0a2dab9e6b|29:29",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/js/operations/JsDtsGenerationOperationImpl.kt",
+        "revision": "42b7bbbbf6db15137ae2ebd59ea44c0a2dab9e6b",
+        "expectedRanges": [
+            {
+                "start": 29,
+                "end": 29
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "4aeb89f8528e6ef941d87e41750ae4794da194fb",
+        "url": "https://github.com/JetBrains/kotlin/commit/4aeb89f8528e6ef941d87e41750ae4794da194fb"
+    },
+    "label": "POSITIVE",
+    "description": "JsDtsGenerationOperationImpl.kt imports JsArgumentsImpl without using it.",
+    "provenance": {
+        "workItemId": "commit-4aeb89f8528e6ef9"
+    },
+    "syntheticExampleId": "unused-compiler-plugin-registrar-import"
+}
