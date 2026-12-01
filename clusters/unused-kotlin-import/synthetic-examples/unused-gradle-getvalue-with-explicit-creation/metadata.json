@@ -1,0 +1,12 @@
+{
+    "id": "unused-gradle-getvalue-with-explicit-creation",
+    "fileName": "JvmClasspathMetadataIncrementalIT.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ],
+    "contextPath": "repo/gradle-build-conventions/buildsrc-compat/src/main/kotlin/LibrariesCommon.kt"
+}

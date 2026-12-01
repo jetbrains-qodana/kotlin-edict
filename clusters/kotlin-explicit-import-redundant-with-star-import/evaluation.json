@@ -1,0 +1,92 @@
+{
+    "inspectionHash": "8db5c31cbaaf970b025f1800dbcacab4b5530e599ca6d359de6026a65957a440",
+    "exampleSetDigest": "301d2fb0c6cc0698904da0b018038df25b37e6c8649fb31155b02d3f70d18d0b",
+    "examples": {
+        "aliased-date-import-with-star": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "explicit-date-disambiguates-two-stars": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "explicit-date-overrides-package-declaration": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "redundant-annotation-class-id-import": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 2,
+            "weight": 2
+        },
+        "redundant-cone-class-like-type-import": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 16,
+            "weight": 16
+        },
+        "redundant-cone-type-parameter-lookup-tag-import": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 4,
+            "weight": 4
+        },
+        "redundant-explicit-enum-entry": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "redundant-fir-session-import": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 3,
+            "weight": 3
+        },
+        "redundant-gradle-finalize-on-read-import": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 9,
+            "weight": 9
+        },
+        "redundant-gradle-mpp-test-builder-import": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "redundant-gradle-sessions-dir-import": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 5,
+            "weight": 5
+        },
+        "redundant-static-member-with-typealias-star": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "8fd4c30c488254ab0a0d81493162a037e672af79",
+        "totalFindings": 253,
+        "reviewedFindings": 40,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/88VvEk"
+    },
+    "inspectionName": "Explicit import redundant with a star import",
+    "inspectionDescription": "<html><body>\nReports an unaliased explicit import when an existing star import makes the same declarations\navailable without a competing declaration from another explicit import, the file's package,\nor a default single-name import. Aliases and script imports are left alone.\n</body></html>",
+    "tp": 42,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

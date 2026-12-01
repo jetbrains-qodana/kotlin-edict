@@ -1,0 +1,25 @@
+{
+    "id": "s-076bff0e5d",
+    "idempotencyKey": "github.com/JetBrains/kotlin|edict-history|unused-kotlin-import|commit-8c53bf718faa015b|8c53bf718faa015beb8c32f5dd329eed3266ebec|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/mpp/MppMetadataResolutionIT.kt|32e72c24aa3530144f50bfe781622bdc5fa4d4a7|9-9",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/mpp/MppMetadataResolutionIT.kt",
+        "revision": "32e72c24aa3530144f50bfe781622bdc5fa4d4a7",
+        "expectedRanges": [
+            {
+                "start": 9,
+                "end": 9
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "8c53bf718faa015beb8c32f5dd329eed3266ebec",
+        "url": "https://github.com/JetBrains/kotlin/commit/8c53bf718faa015beb8c32f5dd329eed3266ebec"
+    },
+    "label": "POSITIVE",
+    "description": "MppMetadataResolutionIT.kt imports WarningMode without using it.",
+    "provenance": {
+        "workItemId": "commit-8c53bf718faa015b"
+    },
+    "syntheticExampleId": "unused-webpack-mode-import-in-swc-config"
+}

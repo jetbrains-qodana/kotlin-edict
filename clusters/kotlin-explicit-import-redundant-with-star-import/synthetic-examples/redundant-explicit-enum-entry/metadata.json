@@ -1,0 +1,11 @@
+{
+    "id": "redundant-explicit-enum-entry",
+    "fileName": "EnumEntryImportExample.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 2
+        }
+    ]
+}

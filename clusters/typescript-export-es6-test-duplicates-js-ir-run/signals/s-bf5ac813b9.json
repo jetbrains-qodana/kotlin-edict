@@ -1,0 +1,31 @@
+{
+    "id": "s-bf5ac813b9",
+    "idempotencyKey": "pr-9278-9a06846aa311f973|0|NEGATIVE|js/js.translator/testData/typescript-export/js/suspend-lambdas/as-receivers/suspend-lambdas-receiver.kt|91d4bc9cc89e83d7d8b718905ff4e04a7f89d2ec|5:5",
+    "fileRevision": {
+        "path": "js/js.translator/testData/typescript-export/js/suspend-lambdas/as-receivers/suspend-lambdas-receiver.kt",
+        "revision": "91d4bc9cc89e83d7d8b718905ff4e04a7f89d2ec",
+        "expectedRanges": [
+            {
+                "start": 5,
+                "end": 5
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9278,
+        "title": "[K/JS, KGP] Add diagnostic reporter to standalone .d.ts generator",
+        "discussionMessages": [
+            "Can we use `DONT_TARGET_EXACT_BACKEND:  JS_IR` here instead, so that we don't run the test in the same configuration twice? (Since both ES5 and ES6 test runners will use the ES6 mode now.)",
+            "I would say that we can use it (to not run es6 tests twice with IR and IR_ES6), but not instead, since ES6 mode also configures the AA tests to be run with all the needed language features (compiler flags). "
+        ],
+        "diffPositiveToNegative": "--- a/js/js.translator/testData/typescript-export/js/suspend-lambdas/as-receivers/suspend-lambdas-receiver.kt\n+++ b/js/js.translator/testData/typescript-export/js/suspend-lambdas/as-receivers/suspend-lambdas-receiver.kt\n@@ -2,6 +2,7 @@\n // ^^^^^^\n // Since we use suspend lambdas in the test that are supported only with usage of ES2015 generators\n \n+// DONT_TARGET_EXACT_BACKEND: JS_IR\n // CHECK_TYPESCRIPT_DECLARATIONS\n // RUN_PLAIN_BOX_FUNCTION\n // SKIP_NODE_JS\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9278#discussion_r4380066610"
+    },
+    "label": "NEGATIVE",
+    "description": "The suspend-lambda export test excludes the exact JS_IR backend to avoid running the same ES6 configuration twice while preserving ES6_MODE for Analysis API tests.",
+    "provenance": {
+        "workItemId": "pr-9278-9a06846aa311f973",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

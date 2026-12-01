@@ -1,0 +1,30 @@
+{
+    "id": "s-ef09d133a2",
+    "idempotencyKey": "pr-9054-3e7ad770da44f6d1|0|POSITIVE|compiler/build-tools/kotlin-build-tools-generator/src/org/jetbrains/kotlin/buildtools/generator/argumentTransforms.kt|49c564da8e59a5d2ea5b8ecc3e4a72ff85514fe0|75:75",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-generator/src/org/jetbrains/kotlin/buildtools/generator/argumentTransforms.kt",
+        "revision": "49c564da8e59a5d2ea5b8ecc3e4a72ff85514fe0",
+        "expectedRanges": [
+            {
+                "start": 75,
+                "end": 75
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9054,
+        "title": "Drop support for `-Xallow-pre-17-runtime-jdk` and update to `v2_5_20` release version",
+        "discussionMessages": [
+            "this shouldn't be added"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-generator/src/org/jetbrains/kotlin/buildtools/generator/argumentTransforms.kt\n+++ b/compiler/build-tools/kotlin-build-tools-generator/src/org/jetbrains/kotlin/buildtools/generator/argumentTransforms.kt\n@@ -72,7 +72,6 @@\n         with(removedCommonCompilerArguments) {\n             drop(\"Xuse-k2\")\n             drop(\"Xdirect-java-actualization\")\n-            drop(\"Xallow-pre-17-runtime-jdk\")\n             drop(\"Xintellij-plugin-root\")\n             drop(\"Xno-check-actual\")\n             drop(\"Xrepl\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9054#discussion_r4443824506"
+    },
+    "label": "POSITIVE",
+    "description": "The Build Tools API generator unnecessarily filters out the removed Xallow-pre-17-runtime-jdk common argument.",
+    "provenance": {
+        "workItemId": "pr-9054-3e7ad770da44f6d1",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

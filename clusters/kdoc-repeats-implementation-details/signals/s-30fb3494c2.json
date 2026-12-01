@@ -1,0 +1,25 @@
+{
+    "id": "s-30fb3494c2",
+    "idempotencyKey": "git-history|github.com/JetBrains/kotlin|kdoc-repeats-implementation-details|commit-191bda7c44b11f8f|191bda7c44b11f8f3e01e2c0f67cf870cfd43086|4|POSITIVE|compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtFileClassProvider.kt|f783e8f61f375a56294be80beb77a8d911569e2f|29-29",
+    "fileRevision": {
+        "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtFileClassProvider.kt",
+        "revision": "f783e8f61f375a56294be80beb77a8d911569e2f",
+        "expectedRanges": [
+            {
+                "start": 29,
+                "end": 29
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "191bda7c44b11f8f3e01e2c0f67cf870cfd43086",
+        "url": "https://github.com/JetBrains/kotlin/commit/191bda7c44b11f8f3e01e2c0f67cf870cfd43086"
+    },
+    "label": "POSITIVE",
+    "description": "The getFileClasses KDoc promises light classes even though platform providers can return class-file PSI.",
+    "provenance": {
+        "workItemId": "commit-191bda7c44b11f8f"
+    },
+    "syntheticExampleId": "file-class-provider-promises-light-classes"
+}

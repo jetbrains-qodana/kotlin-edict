@@ -1,0 +1,30 @@
+{
+    "id": "s-f2e237d7ae",
+    "idempotencyKey": "pr-9278-f253ab36fa90acb0|0|POSITIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/js/operations/JsDtsGenerationOperationImpl.kt|c688e1bc49b3cfbe5f7e85cf264815d1a51e51b8|125:125",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/js/operations/JsDtsGenerationOperationImpl.kt",
+        "revision": "c688e1bc49b3cfbe5f7e85cf264815d1a51e51b8",
+        "expectedRanges": [
+            {
+                "start": 125,
+                "end": 125
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9278,
+        "title": "[K/JS, KGP] Add diagnostic reporter to standalone .d.ts generator",
+        "discussionMessages": [
+            "COMPILE_LONG_AS_BIG_INT is set twice (see below)"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/js/operations/JsDtsGenerationOperationImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/js/operations/JsDtsGenerationOperationImpl.kt\n@@ -113,31 +115,36 @@\n             .librariesStdlibFirst\n             .map { KlibInputModule(it.uniqueName, it.path, TypeScriptModuleConfig(outputName = it.jsOutputName)) }\n \n+    @Suppress(\"EnumValuesSoftDeprecate\")\n     override fun configureFrom(linkingOperation: JsLinkingOperation) {\n         check(linkingOperation is JsLinkingOperationImpl) { \"Unexpected linking operation: ${linkingOperation::class}.\" }\n+        // Resolve the language features the same way the compiler does, so that features enabled via\n+        // dedicated arguments, `-XXLanguage:` or `-language-version` are all taken into account\n+        val languageVersionSettings = linkingOperation.compilerArguments.toCompilerArguments()\n+            .toLanguageVersionSettings(CommonCompilerArgumentsConfigurator.Reporter.DoNothing)\n \n-        val target = linkingOperation.compilerArguments[JsArgumentsImpl.TARGET]\n-            ?.let { from -> JsEcmaVersion.entries.first { it.name == from.name } }\n+        val target = linkingOperation.compilerArguments.target\n+            ?.let { from -> JsEcmaVersion.values().first { it.name == from.name } }\n \n-        this[COMPILE_LONG_AS_BIG_INT] = linkingOperation.compilerArguments[JsArgumentsImpl.X_ES_LONG_AS_BIGINT]\n+        this[COMPILE_LONG_AS_BIG_INT] = linkingOperation.compilerArguments.compileLongAsBigInt\n             ?: (target != null && target >= JsEcmaVersion.ES2020)\n \n-        this[COMPILE_LONG_AS_BIG_INT] = linkingOperation.compilerArguments[JsArgumentsImpl.X_ES_LONG_AS_BIGINT] ?: false\n-        this[IMPLEMENT_INTERFACES] = linkingOperation.compilerArguments[JsArgumentsImpl.X_ENABLE_IMPLEMENTING_INTERFACES_FROM_TYPESCRIPT]\n-        this[EXPORT_SUSPEND_LAMBDAS] = linkingOperation.compilerArguments[JsArgumentsImpl.X_SUSPEND_LAMBDA_EXPORTING]\n+\n+        this[IMPLEMENT_INTERFACES] = languageVersionSettings.supportsFeature(LanguageFeature.JsExportInterfacesInImplementableWay)\n+        this[EXPORT_SUSPEND_LAMBDAS] = languageVersionSettings.supportsFeature(LanguageFeature.JsExportingSuspendLambdas)\n         this[DATA_CLASS_COPY_RESPECTS_CONSTRUCTOR_VISIBILITY] =\n-            linkingOperation.compilerArguments[CommonCompilerArgumentsImpl.X_CONSISTENT_DATA_CLASS_COPY_VISIBILITY]\n-        this[USE_UNKNOWN_INSTEAD_ANY] =\n-            linkingOperation.compilerArguments[JsArgumentsImpl.X_DTS_USE_UNKNOWN_INSTEAD_ANY]\n+            languageVersionSettings.supportsFeature(LanguageFeature.DataClassCopyRespectsConstructorVisibility)\n \n-        this[MODULE_KIND] = linkingOperation.compilerArguments[JsArgumentsImpl.MODULE_KIND]\n+        this[USE_UNKNOWN_INSTEAD_ANY] = linkingOperation.compilerArguments.useUnknownInsteadAny\n+\n+        this[MODULE_KIND] = linkingOperation.compilerArguments.moduleKind\n             ?: JsModuleKind.ES.takeIf { target != null && target >= JsEcmaVersion.ES2015 }\n             ?: JsModuleKind.UMD\n \n         this[GRANULARITY] = when {\n-            linkingOperation.compilerArguments[JsArgumentsImpl.X_IR_PER_FILE] -> JsDtsGranularity.PER_FILE\n+            linkingOperation.compilerArguments.irPerFile -> JsDtsGranularity.PER_FILE\n             // Right now, we don't support per-module d.ts generation for IR. So for the backward compatibility, we use whole-program granularity.\n-            linkingOperation.compilerArguments[JsArgumentsImpl.X_IR_PER_MODULE] -> JsDtsGranularity.WHOLE_PROGRAM\n+            linkingOperation.compilerArguments.irPerModule -> JsDtsGranularity.WHOLE_PROGRAM\n             else -> JsDtsGranularity.WHOLE_PROGRAM\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9278#discussion_r4398573909"
+    },
+    "label": "POSITIVE",
+    "description": "A second write to COMPILE_LONG_AS_BIG_INT overwrites the first write and replaces its ES2020-based default with false.",
+    "provenance": {
+        "workItemId": "pr-9278-f253ab36fa90acb0",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

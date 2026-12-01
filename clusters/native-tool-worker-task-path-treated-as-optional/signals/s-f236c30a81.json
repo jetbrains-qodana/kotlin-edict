@@ -1,0 +1,31 @@
+{
+    "id": "s-f236c30a81",
+    "idempotencyKey": "pr-9226-e04ccc4603df7991|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt|c8bd0b6b3a4f0604862d46e7fd433f7fe15a9963|90:90",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt",
+        "revision": "c8bd0b6b3a4f0604862d46e7fd433f7fe15a9963",
+        "expectedRanges": [
+            {
+                "start": 90,
+                "end": 90
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9226,
+        "title": "[Gradle] Migrate Native tasks to Worker API",
+        "discussionMessages": [
+            "Why make taskPath nullable? It's not like you can run this with code outside of a task",
+            "Good catch! It was nullable when the method was called by `PlatformLibrariesGenerator`, which we later decided is unnecessary, so now all callers actually pass a value. Made the parameter mandatory: [00a2d7f](https://github.com/JetBrains/kotlin/pull/9226/commits/00a2d7ff1603152d7b9ea4bb1eff36660a97c873)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt\n@@ -91,9 +86,8 @@\n      * submitting task via [org.jetbrains.kotlin.gradle.plugin.internal.state.TaskExecutionResults] - this is\n      * needed because [metricsReporterProvider] itself is isolated (deep-copied) by Gradle along with the rest of\n      * [KotlinNativeToolWorkParameters], so mutating it inside the worker never reaches the original, live reporter.\n-     * Pass `null` when there is no actual task to report back to.\n      */\n-    fun runToolWithWorkers(args: ToolArguments, taskPath: String? = null): WorkQueue =\n+    fun runToolWithWorkers(args: ToolArguments, taskPath: String): WorkQueue =\n         workerExecutor.noIsolation().apply {\n             submit(KotlinNativeToolWorkAction::class.java) { it.from(this@KotlinNativeToolRunner, args, taskPath) }\n         }\n@@ -101,27 +95,14 @@\n     private fun KotlinNativeToolWorkParameters.from(\n         runner: KotlinNativeToolRunner,\n         args: ToolArguments,\n-        taskPath: String?,\n+        taskPath: String,\n     ) {\n         classLoadersCachingService.set(runner.classLoadersCachingBuildServiceProvider)\n         fusService.set(runner.fusMetricsConsumer)\n \n-        val toolSpec = runner.toolSpec\n-        displayName.set(toolSpec.displayName)\n-        optionalToolName.set(toolSpec.optionalToolName)\n-        mainClass.set(toolSpec.mainClass)\n-        daemonEntryPoint.set(toolSpec.daemonEntryPoint)\n-        classpath.from(toolSpec.classpath)\n-        jvmArgs.set(toolSpec.jvmArgs)\n-        shouldPassArgumentsViaArgFile.set(toolSpec.shouldPassArgumentsViaArgFile)\n-        collectNativeCompilerMetrics.set(toolSpec.collectNativeCompilerMetrics)\n-        systemProperties.set(toolSpec.systemProperties)\n-        environment.set(toolSpec.environment)\n-        environmentBlacklist.set(toolSpec.environmentBlacklist)\n+        this.toolSpec.set(runner.toolSpec)\n \n-        shouldRunInProcessMode.set(args.shouldRunInProcessMode)\n-        compilerArgumentsLogLevel.set(args.compilerArgumentsLogLevel)\n-        arguments.set(args.arguments)\n+        this.toolArguments.set(args)\n \n         this.taskPath.set(taskPath)\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9226#discussion_r4424078476"
+    },
+    "label": "NEGATIVE",
+    "description": "Worker submission requires a non-null task path from the caller instead of accepting an omitted path.",
+    "provenance": {
+        "workItemId": "pr-9226-e04ccc4603df7991",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

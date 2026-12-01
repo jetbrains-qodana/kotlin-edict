@@ -1,8 +1,7 @@
 {
     "id": "kdoc-repeats-implementation-details",
     "language": "Kotlin",
-    "status": "Pending",
-    "predecessorId": "kdoc-repeats-implementation-details",
+    "status": "Generated",
     "promotions": [
         {
             "id": "p-b13eba4696c629e137d67336",
@@ -19,18 +18,39 @@
             "state": "ON_REVIEW",
             "createdAt": "2026-11-30T16:33:30.316680622Z",
             "updatedAt": "2026-11-30T16:33:30.316680622Z"
+        },
+        {
+            "id": "p-c40966185e88d0c65eb32b44",
+            "inspectionDigest": "10187e8c95a8d1bfc56c797727b6db5ad2ae9dd10efbc8740fe3352e403d16d8",
+            "targetBranch": "main",
+            "targetPath": "inspections/kdoc-repeats-implementation-details.inspection.kts",
+            "pullRequest": {
+                "provider": "github",
+                "owner": "jetbrains-qodana",
+                "repository": "kotlin-edict",
+                "id": "10",
+                "url": "https://github.com/jetbrains-qodana/kotlin-edict/pull/10"
+            },
+            "state": "ON_REVIEW",
+            "createdAt": "2026-12-01T12:05:14.687483564Z",
+            "updatedAt": "2026-12-01T12:05:14.687483564Z"
         }
     ],
     "processedSignalIds": [
         "s-0508170397",
         "s-16da208523",
+        "s-1fefe28843",
         "s-2523993825",
         "s-2b5f191fb5",
         "s-30f2670008",
+        "s-30fb3494c2",
+        "s-339c3eeaf5",
         "s-3531249b23",
         "s-39b6335419",
+        "s-4b8de0016f",
         "s-4c8085159c",
         "s-4d018529ee",
+        "s-5238a3020f",
         "s-60487f2278",
         "s-6202eff4a4",
         "s-66bd1b479c",
@@ -38,19 +58,29 @@
         "s-70485ed780",
         "s-746f5696d8",
         "s-7e997dcc83",
+        "s-8097cbdc66",
+        "s-8472473833",
         "s-952b265c77",
         "s-97d89a142f",
         "s-9b3d2add3d",
+        "s-9bed292f80",
+        "s-9f10fcb354",
         "s-a04ef5a001",
         "s-a2fbc1779c",
         "s-a65c46070f",
         "s-b44df059f3",
+        "s-b8c3316041",
+        "s-c0d48ab04d",
+        "s-c404632fe1",
         "s-c906c1d3c3",
         "s-d362a200c3",
         "s-e1f5629e46",
         "s-e345c71e18",
+        "s-e50e3c9e7e",
         "s-ec1c09f87a",
         "s-efdba3abe9",
-        "s-f6bd7824d1"
+        "s-f065afa967",
+        "s-f6bd7824d1",
+        "s-fc733f5d00"
     ]
 }

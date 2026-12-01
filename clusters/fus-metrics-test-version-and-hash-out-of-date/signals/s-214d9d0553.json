@@ -1,0 +1,31 @@
+{
+    "id": "s-214d9d0553",
+    "idempotencyKey": "pr-9054-e573302c5056889c|0|POSITIVE|libraries/tools/kotlin-gradle-statistics/src/test/kotlin/org/jetbrains/kotlin/statistics/ModuleChangesCatchingTest.kt|0f5262d28a1a9d71e25d423381e7cf60944ef62d|34:34",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-statistics/src/test/kotlin/org/jetbrains/kotlin/statistics/ModuleChangesCatchingTest.kt",
+        "revision": "0f5262d28a1a9d71e25d423381e7cf60944ef62d",
+        "expectedRanges": [
+            {
+                "start": 34,
+                "end": 34
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9054,
+        "title": "Drop support for `-Xallow-pre-17-runtime-jdk` and update to `v2_5_20` release version",
+        "discussionMessages": [
+            "/final",
+            "Here version should also be changed"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-statistics/src/test/kotlin/org/jetbrains/kotlin/statistics/ModuleChangesCatchingTest.kt\n+++ b/libraries/tools/kotlin-gradle-statistics/src/test/kotlin/org/jetbrains/kotlin/statistics/ModuleChangesCatchingTest.kt\n@@ -31,10 +31,10 @@\n     \"$GEN_CODE_RELATIVE_PATH/LanguageFeatureValues.kt\"\n \n private val STRING_METRICS_EXPECTED_VERSION_AND_HASH = Pair(14, \"d523642ff5b372687a58741579011ab4\")\n-private val BOOLEAN_METRICS_EXPECTED_VERSION_AND_HASH = Pair(35, \"a843d553bf871bb4a947df295cbdcb07\")\n+private val BOOLEAN_METRICS_EXPECTED_VERSION_AND_HASH = Pair(36, \"a585ecc6ca5c7879ba6fee2e277f8026\")\n private val NUMERICAL_METRICS_EXPECTED_VERSION_AND_HASH = Pair(5, \"bcab47bd1f4b3e609710d10c3f3d5002\")\n private val STRING_LIST_METRICS_EXPECTED_VERSION_AND_HASH =\n-    Triple(8, \"f2cbcbe073215fb202f82f9919b6a65b\", \"3f176ee1cc87b3d10fa81d8477f77bae\")\n+    Triple(9, \"adab0baa4feacc12e1908ae421eceb6a\", \"3f176ee1cc87b3d10fa81d8477f77bae\")\n \n private val SOURCE_FOLDER_EXPECTED_VERSION_AND_HASH =\n     Pair(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9054#discussion_r4388804370"
+    },
+    "label": "POSITIVE",
+    "description": "The Boolean metrics change-detection test still expects the old version and source hash after the metrics schema changes.",
+    "provenance": {
+        "workItemId": "pr-9054-e573302c5056889c",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "id": "s-251998b886",
+    "idempotencyKey": "pr-9371-ab309ae12464d0bd|1|NEGATIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/FirConflictsHelpers.kt|4f128dbb0c8ab3e98d15a40ac11ff20f461c3068|453:453,478:478",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/FirConflictsHelpers.kt",
+        "revision": "4f128dbb0c8ab3e98d15a40ac11ff20f461c3068",
+        "expectedRanges": [
+            {
+                "start": 453,
+                "end": 453
+            },
+            {
+                "start": 478,
+                "end": 478
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9371,
+        "title": "KT-79200: [LL] Report cross-file redeclarations in dangling files",
+        "discussionMessages": [
+            "I'd call it `canSymbolsConflict` or something other than `areFromSameModule`",
+            "https://github.com/JetBrains/kotlin/commit/f1cac210a1a7589fa3f2a01e4a9b3bfa6bfbbf18"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/FirConflictsHelpers.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/FirConflictsHelpers.kt\n@@ -447,9 +447,10 @@\n     expandedClassWithConstructorsScope(context.session, context.scopeSession, FirResolvePhase.STATUS)\n \n /**\n- * Whether [conflicting] belongs to the module of [declaration], which is the use-site module.\n+ * Whether [declaration] and [conflicting] can conflict as declarations of the same module: [conflicting] belongs to the module of\n+ * [declaration], which is the use-site module, or [FirConflictsFromDifferentModuleExtension] treats its module as such.\n  */\n-private fun FirSession.areFromSameModule(declaration: FirBasedSymbol<*>, conflicting: FirBasedSymbol<*>): Boolean =\n+private fun FirSession.canConflictAsSameModule(declaration: FirBasedSymbol<*>, conflicting: FirBasedSymbol<*>): Boolean =\n     declaration.moduleData == conflicting.moduleData ||\n             conflictsFromDifferentModuleExtension?.canConflictWithDeclarationsOfModule(conflicting.moduleData) == true\n \n@@ -474,7 +475,7 @@\n     conflictingSymbol.lazyResolveToPhase(FirResolvePhase.STATUS)\n     if (conflictingSymbol == declaration) return\n     if (\n-        !session.areFromSameModule(declaration, conflictingSymbol) &&\n+        !session.canConflictAsSameModule(declaration, conflictingSymbol) &&\n         !shouldCheckForMultiplatformRedeclaration(declaration, conflictingSymbol)\n     ) return\n     val actualConflictingPresentation = conflictingPresentation ?: FirRedeclarationPresenter.represent(conflictingSymbol)\n@@ -544,7 +545,7 @@\n     declaration: FirBasedSymbol<*>,\n     conflicting: FirBasedSymbol<*>,\n ): ConflictState {\n-    if (isAtLeastOneExpect(declaration, conflicting) && !session.areFromSameModule(declaration, conflicting)) {\n+    if (isAtLeastOneExpect(declaration, conflicting) && !session.canConflictAsSameModule(declaration, conflicting)) {\n         return ConflictState.NoConflict\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9371#discussion_r4424157428"
+    },
+    "label": "NEGATIVE",
+    "description": "The predicate's name describes whether symbols can conflict as if they were in the same module, without implying that their modules are identical.",
+    "provenance": {
+        "workItemId": "pr-9371-ab309ae12464d0bd",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

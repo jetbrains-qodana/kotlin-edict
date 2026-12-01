@@ -1,0 +1,31 @@
+{
+    "id": "s-0754eea485",
+    "idempotencyKey": "pr-9070-baa093ae0f7dcabd|1|NEGATIVE|repo/domains.yaml|b27b47830d543a814643c985879822512c5987cb|185:187",
+    "fileRevision": {
+        "path": "repo/domains.yaml",
+        "revision": "b27b47830d543a814643c985879822512c5987cb",
+        "expectedRanges": [
+            {
+                "start": 185,
+                "end": 187
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9070,
+        "title": "[Build] Add Kotlin Build Tools libraries ",
+        "discussionMessages": [
+            "Hmm, I feel we need to create a new domain here as these libraries are not responsibility of BTA team and the dependency on BTA is optional. And they are not fall under Gradle or Maven domains.",
+            "Created a new domain"
+        ],
+        "diffPositiveToNegative": "--- a/repo/domains.yaml\n+++ b/repo/domains.yaml\n@@ -174,14 +174,20 @@\n   include:\n     - \"build-common\"\n     - \"compiler/build-tools\"\n-    - \"build-tools/libraries\"\n     - \"compiler/incremental-compilation-*\"\n     - \"compiler/daemon\"\n     - \"compiler/compiler-runner\"\n     - \"compiler/compiler-runner-unshaded\"\n   mustRunAllTestsOnChangesIn:\n     - CompilerInfrastructure\n \n+BuildToolsLibraries:\n+  include:\n+    - \"build-tools/libraries\"\n+  mustRunAllTestsOnChangesIn:\n+    # Libraries may build on the Build Tools API\n+    - BuildToolsApi\n+\n SwiftExport:\n   include:\n     - \"native/swift\"\n@@ -256,3 +262,24 @@\n ignore:\n   - \"tests/mute-common.csv\"\n \n+  # Fast track all readme files (except for those in resource folders)\n+  - \"ReadMe.md\"\n+  - \"**/ReadMe.md\"\n+  - \"**/README.md\"\n+  - \"**/readme.md\"\n+  - \"!**/resources/**\"\n+  - \"!license\"\n+\n+  # Fast track top level documents\n+  - \"SECURITY.md\"\n+  - \"CODE_OF_CONDUCT.md\"\n+\n+  # Fast track AI rules\n+  - \".junie\"\n+  - \".claude\"\n+  - \".ai\"\n+  - \"AGENTS.md\"\n+  - \"CLAUDE.md\"\n+\n+  # Ignore docs\n+  - \"docs\"\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9070#discussion_r4403739904"
+    },
+    "label": "NEGATIVE",
+    "description": "The shared libraries have their own test domain, while BuildToolsApi changes still trigger that domain's tests.",
+    "provenance": {
+        "workItemId": "pr-9070-baa093ae0f7dcabd",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

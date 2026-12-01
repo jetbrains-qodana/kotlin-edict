@@ -1,0 +1,31 @@
+{
+    "id": "s-95f1925bc1",
+    "idempotencyKey": "pr-9070-76aead35b4d57b01|1|NEGATIVE|.ai/guidelines.md|b27b47830d543a814643c985879822512c5987cb|12:12",
+    "fileRevision": {
+        "path": ".ai/guidelines.md",
+        "revision": "b27b47830d543a814643c985879822512c5987cb",
+        "expectedRanges": [
+            {
+                "start": 12,
+                "end": 12
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9070,
+        "title": "[Build] Add Kotlin Build Tools libraries ",
+        "discussionMessages": [
+            "Better to say \"Build tool independent\"",
+            "Fixed"
+        ],
+        "diffPositiveToNegative": "--- a/.ai/guidelines.md\n+++ b/.ai/guidelines.md\n@@ -9,7 +9,7 @@\n - Compiler plugins (compose, serialization, allopen, noarg, etc.)\n - Standard library, kotlin-reflect, kotlin-test\n - Build system support (Gradle, Maven, JPS)\n-- Kotlin Build Tools libraries: Gradle-independent libraries shared by build tool integrations (KGP, Maven, JPS, kotlin-toolchain, Bazel)\n+- Kotlin Build Tools libraries: build tool independent libraries shared by build tool integrations (KGP, Maven, JPS, kotlin-toolchain, Bazel)\n - Kotlin scripting support\n - Analysis API\n \n@@ -47,6 +47,7 @@\n | Build Tools API          |                        | compiler/build-tools/                                     | [AGENTS.md](../compiler/build-tools/AGENTS.md)                                   |\n | Build Tools Libraries    |                        | build-tools/libraries/                                    | [AGENTS.md](../build-tools/libraries/AGENTS.md)                                  |\n | Compiler plugins         |                        | plugins/                                                  | —                                                                                |\n+| Dependency updates       |                        | gradle/                                                   | [ReadMe.md](../ReadMe.md#updating-a-dependency)                                  |\n | FIR (K2 frontend)        | `Fir*`                 | compiler/fir/                                             | [AGENTS.md](../compiler/AGENTS.md)                                               |\n | FIR Analysis Tests       |                        | compiler/fir/analysis-tests/                              | [AGENTS.md](../compiler/fir/analysis-tests/AGENTS.md)                            |\n | IR                       | `Ir*`                  | compiler/ir/                                              | [AGENTS.md](../compiler/AGENTS.md)                                               |\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9070#discussion_r4403746427"
+    },
+    "label": "NEGATIVE",
+    "description": "The repository overview describes the shared libraries as build tool independent rather than merely Gradle independent.",
+    "provenance": {
+        "workItemId": "pr-9070-76aead35b4d57b01",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

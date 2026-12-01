@@ -1,0 +1,38 @@
+{
+    "id": "s-a891b1be91",
+    "idempotencyKey": "pr-9226-cc73f0a6907fedef|4|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt|c8bd0b6b3a4f0604862d46e7fd433f7fe15a9963|337:338",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt",
+        "revision": "c8bd0b6b3a4f0604862d46e7fd433f7fe15a9963",
+        "expectedRanges": [
+            {
+                "start": 337,
+                "end": 338
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9226,
+        "title": "[Gradle] Migrate Native tasks to Worker API",
+        "discussionMessages": [
+            "I think now that you instantiate toolSpec using Gradle's newInstance constructor, you should be able to avoid having this [duplicate assignment](https://github.com/JetBrains/kotlin/pull/9226/changes#diff-f7ac4f0f2f1d21e80c4af1e7e9895022e4156334930aaf5061880b07c373ee6dR385-R395) by passing a `Property<ToolSpec>` instead in the worker parameters.",
+            "but imho making ToolSpec a serializable POJO could simplify this code even further",
+            "I don't think it's possible since it has non-serializable properties like `classpath: ConfigurableFileCollection`. We might split out stuff that's not serializable and pass it separately, but we'll still have to do some serde, and it'll break the abstraction.",
+            "Whether classpath: ConfigurableFileCollection is serializable by Gradle depends on how you instantiate it. With your current instantiation it should be",
+            "So if you do the following the serialization will work:\r\n```kotlin\r\ninterface Foo {\r\n    val conf: ConfigurableFileCollection\r\n}\r\n\r\ninterface Params : WorkParameters {\r\n    val prop: Property<Foo>\r\n}\r\n\r\nabstract class WorkerAction : WorkAction<Params> {\r\n    override fun execute() {\r\n        println(parameters.prop.get().conf.toList())\r\n    }\r\n}\r\n\r\nrun {\r\n    tasks.register(\"left\") {\r\n        val foo = project.objects.newInstance(Foo::class.java)\r\n        foo.conf.from(project.files(\"some\"))\r\n        val workExec = serviceOf<WorkerExecutor>()\r\n        doLast {\r\n            workExec.noIsolation().submit(WorkerAction::class) {\r\n                prop.set(foo)\r\n            }\r\n        }\r\n    }\r\n}\r\n```\r\nbut with the following it will fail trying to serialize `DefaultConfigurableFileCollection`:\r\n```kotlin\r\nclass Foo(\r\n    val conf: ConfigurableFileCollection\r\n) : java.io.Serializable\r\n\r\ninterface Params : WorkParameters {\r\n    val prop: Property<Foo>\r\n}\r\n\r\nabstract class WorkerAction : WorkAction<Params> {\r\n    override fun execute() {\r\n        println(parameters.prop.get().conf.toList())\r\n    }\r\n}\r\n\r\nrun {\r\n    tasks.register(\"passToWorker\") {\r\n        val files = project.files(\"some\")\r\n        val workExec = serviceOf<WorkerExecutor>()\r\n        doLast {\r\n            workExec.noIsolation().submit(WorkerAction::class) {\r\n                prop.set(Foo(files))\r\n            }\r\n        }\r\n    }\r\n}\r\n```",
+            "AI actually turns `FileCollection` to `Set<File>` for serialization (see [a6b8559](https://github.com/JetBrains/kotlin/pull/9226/commits/a6b8559b5c589ef13a0d5c6231f9b738772ab338)), though I'm not sure it's a good idea, IIUC if `FileCollection` represents a classpath then order matters. Let's see if this passes the build, but I think your solution is safer in any case.",
+            "It should be safe still. Gradle's [FileCollection.getFiles](https://docs.gradle.org/current/javadoc/org/gradle/api/file/FileCollection.html#getFiles()) should be a [LinkedHashSet<File>](https://github.com/gradle/gradle/blob/master/platforms/core-configuration/file-collections/src/main/java/org/gradle/api/internal/file/AbstractFileCollection.java#L121) and therefore we expect the order to be as in `FileCollection` itself (we were using this `getFiles` call anyway to pass the files to the compiler).\r\n\r\nLet's make the ToolSpec [constructor private](https://github.com/JetBrains/kotlin/pull/9226/changes#diff-f7ac4f0f2f1d21e80c4af1e7e9895022e4156334930aaf5061880b07c373ee6dR342)? Then you will only be able to initialize it with a `FileCollection` which will guarantee that an ordered Set is used in the ToolSpec.",
+            "> Let's make the ToolSpec [constructor private](https://github.com/JetBrains/kotlin/pull/9226/changes#diff-f7ac4f0f2f1d21e80c4af1e7e9895022e4156334930aaf5061880b07c373ee6dR342)? Then you will only be able to initialize it with a `FileCollection` which will guarantee that an ordered Set is used in the ToolSpec.\r\n\r\nAgreed!",
+            "[c8bd0b6](https://github.com/JetBrains/kotlin/pull/9226/commits/c8bd0b6b3a4f0604862d46e7fd433f7fe15a9963)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt\n@@ -330,9 +317,7 @@\n             try {\n                 runner.runTool(parameters.toolArguments.get())\n             } finally {\n-                parameters.taskPath.orNull?.let { taskPath ->\n-                    TaskExecutionResults[taskPath] = TaskExecutionResult(buildMetrics = metricsReporter.getMetrics())\n-                }\n+                TaskExecutionResults[parameters.taskPath.get()] = TaskExecutionResult(buildMetrics = metricsReporter.getMetrics())\n             }\n         }\n     }\n@@ -349,3 +334,28 @@\n     }\n }\n \n+@ConsistentCopyVisibility\n+internal data class ToolSpec private constructor(\n+    val displayName: String,\n+    val optionalToolName: String?,\n+    val mainClass: String,\n+    val daemonEntryPoint: String,\n+    val classpath: Set<File>,\n+    val jvmArgs: List<String>,\n+    val shouldPassArgumentsViaArgFile: Boolean,\n+    val collectNativeCompilerMetrics: Boolean,\n+    val systemProperties: Map<String, String> = emptyMap(),\n+    val environment: Map<String, String> = emptyMap(),\n+    val environmentBlacklist: Set<String> = emptySet(),\n+) : java.io.Serializable {\n+\n+    companion object {\n+        operator fun invoke(\n+            displayName: Provider<String>,\n+            optionalToolName: Provider<String>,\n+            mainClass: Provider<String>,\n+            daemonEntryPoint: Provider<String>,\n+            classpath: FileCollection,\n+            jvmArgs: Provider<List<String>>,\n+            shouldPassArgumentsViaArgFile: Provider<Boolean>,\n+            collectNativeCompilerMetrics: Provider<Boolean>,\n@@ -351,0 +367,7 @@\n+            optionalToolName = optionalToolName.orNull,\n+            mainClass = mainClass.get(),\n+            daemonEntryPoint = daemonEntryPoint.get(),\n+            classpath = classpath.files,\n+            jvmArgs = jvmArgs.get(),\n+            shouldPassArgumentsViaArgFile = shouldPassArgumentsViaArgFile.get(),\n+            collectNativeCompilerMetrics = collectNativeCompilerMetrics.get(),\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9226#discussion_r4425290192"
+    },
+    "label": "NEGATIVE",
+    "description": "The private primary constructor and matching copy visibility prevent callers from bypassing the classpath factory with an arbitrary set of files.",
+    "provenance": {
+        "workItemId": "pr-9226-cc73f0a6907fedef",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

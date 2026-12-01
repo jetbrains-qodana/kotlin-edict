@@ -1,0 +1,34 @@
+{
+    "id": "s-131ce082cb",
+    "idempotencyKey": "pr-8817-71d737581df2f916|0|NEGATIVE|native/native.tests/testData/standalone/kt90103.kt|f12d0b8172f47434d1ebf71e610371e002cc3f28|44:45,62:63",
+    "fileRevision": {
+        "path": "native/native.tests/testData/standalone/kt90103.kt",
+        "revision": "f12d0b8172f47434d1ebf71e610371e002cc3f28",
+        "expectedRanges": [
+            {
+                "start": 44,
+                "end": 45
+            },
+            {
+                "start": 62,
+                "end": 63
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8817,
+        "title": "[K/N][stdlib] Make k.math.round independent from global rounding mode",
+        "discussionMessages": [
+            "TODO: Add the same checks but for `Float`."
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/native/native.tests/testData/standalone/kt90103.kt\n@@ -0,0 +1,66 @@\n+// MODULE: cinterop\n+// FILE: fenv.def\n+package = fenv\n+headers = fenv.h\n+linkerOpts.linux = -lm\n+\n+// MODULE: main(cinterop)\n+// FILE: main.kt\n+import fenv.*\n+import kotlin.math.round\n+import kotlin.test.*\n+\n+// This tests only how the ambient rounding mode affects (or rather does not affect) kotlin.math.round, it's not a comprehensive rounding\n+// correctness test.\n+@OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)\n+fun main() {\n+    for (mode in intArrayOf(FE_DOWNWARD, FE_TONEAREST, FE_TOWARDZERO, FE_UPWARD)) {\n+        assertEquals(0, fesetround(mode), \"fesetround failed\")\n+\n+        // Double\n+        for (value in listOf(Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY, 0.0, 1.0, -10.0)) {\n+            assertEquals(value, round(value))\n+        }\n+        val data = arrayOf( //   v  round\n+                doubleArrayOf( 1.3,  1.0),\n+                doubleArrayOf(-1.3, -1.0),\n+                doubleArrayOf( 1.5,  2.0),\n+                doubleArrayOf(-1.5, -2.0),\n+                doubleArrayOf( 1.8,  2.0),\n+                doubleArrayOf(-1.8, -2.0),\n+\n+                doubleArrayOf( 2.3,  2.0),\n+                doubleArrayOf(-2.3, -2.0),\n+                doubleArrayOf( 2.5,  2.0),\n+                doubleArrayOf(-2.5, -2.0),\n+                doubleArrayOf( 2.8,  3.0),\n+                doubleArrayOf(-2.8, -3.0),\n+        )\n+        for ([v, r] in data) {\n+            assertEquals(r, round(v), \"round($v)\")\n+        }\n+\n+        // Float\n+        for (value in listOf(Float.NaN, Float.POSITIVE_INFINITY, Float.NEGATIVE_INFINITY, 0.0F, 1.0F, -10.0F)) {\n+            assertEquals(value, round(value))\n+        }\n+        val fdata = arrayOf( //  v   round\n+                floatArrayOf( 1.3F,  1.0F),\n+                floatArrayOf(-1.3F, -1.0F),\n+                floatArrayOf( 1.5F,  2.0F),\n+                floatArrayOf(-1.5F, -2.0F),\n+                floatArrayOf( 1.8F,  2.0F),\n+                floatArrayOf(-1.8F, -2.0F),\n+\n+                floatArrayOf( 2.3F,  2.0F),\n+                floatArrayOf(-2.3F, -2.0F),\n+                floatArrayOf( 2.5F,  2.0F),\n+                floatArrayOf(-2.5F, -2.0F),\n+                floatArrayOf( 2.8F,  3.0F),\n+                floatArrayOf(-2.8F, -3.0F),\n+        )\n+        for ([v, r] in fdata) {\n+            assertEquals(r, round(v), \"round($v)\")\n+        }\n+    }\n+}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8817#discussion_r4220871377"
+    },
+    "label": "NEGATIVE",
+    "description": "The ambient rounding-mode test checks the Float overload as well as Double, covering special values and finite examples including ties under each rounding mode.",
+    "provenance": {
+        "workItemId": "pr-8817-71d737581df2f916",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

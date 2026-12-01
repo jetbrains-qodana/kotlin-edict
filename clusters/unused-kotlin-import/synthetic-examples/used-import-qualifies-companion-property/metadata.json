@@ -1,0 +1,7 @@
+{
+    "id": "used-import-qualifies-companion-property",
+    "fileName": "DefaultTimeout.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "jps/jps-plugin/src/org/jetbrains/kotlin/jps/build/KotlinBuilder.kt"
+}

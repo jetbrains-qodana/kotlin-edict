@@ -1,0 +1,11 @@
+{
+    "id": "apply-copy-from-outer-instance",
+    "fileName": "ApplyCopyFromOuterInstance.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 11
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "id": "kdoc-repeats-summary-before-fenced-sample",
+    "fileName": "SortNamesKdoc.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 2
+        }
+    ]
+}

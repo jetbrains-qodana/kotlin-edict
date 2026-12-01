@@ -1,0 +1,7 @@
+{
+    "id": "used-import-qualifies-companion-extension",
+    "fileName": "removedCommonKlibBasedCompilerArguments.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/arguments/src/org/jetbrains/kotlin/arguments/description/removed/removedCommonKlibBasedCompilerArguments.kt"
+}

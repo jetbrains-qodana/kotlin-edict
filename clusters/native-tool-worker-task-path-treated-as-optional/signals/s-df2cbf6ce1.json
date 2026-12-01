@@ -1,0 +1,31 @@
+{
+    "id": "s-df2cbf6ce1",
+    "idempotencyKey": "pr-9226-9c7f23607e2a745d|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt|00a2d7ff1603152d7b9ea4bb1eff36660a97c873|333:333",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt",
+        "revision": "00a2d7ff1603152d7b9ea4bb1eff36660a97c873",
+        "expectedRanges": [
+            {
+                "start": 333,
+                "end": 333
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9226,
+        "title": "[Gradle] Migrate Native tasks to Worker API",
+        "discussionMessages": [
+            "You should be able to drop this orNull now",
+            "Done! 70e45268e854"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt\n@@ -99,7 +95,7 @@\n     private fun KotlinNativeToolWorkParameters.from(\n         runner: KotlinNativeToolRunner,\n         args: ToolArguments,\n-        taskPath: String?,\n+        taskPath: String,\n     ) {\n         classLoadersCachingService.set(runner.classLoadersCachingBuildServiceProvider)\n         fusService.set(runner.fusMetricsConsumer)\n@@ -330,6 +317,4 @@\n             try {\n                 runner.runTool(parameters.toolArguments.get())\n             } finally {\n-                parameters.taskPath.orNull?.let { taskPath ->\n-                    TaskExecutionResults[taskPath] = TaskExecutionResult(buildMetrics = metricsReporter.getMetrics())\n-                }\n+                TaskExecutionResults[parameters.taskPath.get()] = TaskExecutionResult(buildMetrics = metricsReporter.getMetrics())\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9226#discussion_r4425363752"
+    },
+    "label": "POSITIVE",
+    "description": "The worker reads a required task path as optional and silently skips publishing metrics when it is absent.",
+    "provenance": {
+        "workItemId": "pr-9226-9c7f23607e2a745d",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

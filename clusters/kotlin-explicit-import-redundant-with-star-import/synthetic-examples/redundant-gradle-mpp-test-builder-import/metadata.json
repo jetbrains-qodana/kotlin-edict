@@ -1,0 +1,11 @@
+{
+    "id": "redundant-gradle-mpp-test-builder-import",
+    "fileName": "GradleMppTestBuilderImportExample.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

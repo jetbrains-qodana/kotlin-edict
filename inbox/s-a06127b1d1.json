@@ -1,0 +1,39 @@
+{
+    "id": "s-a06127b1d1",
+    "idempotencyKey": "pr-8817-7116e702b9327a7a|1|NEGATIVE|kotlin-native/runtime/src/main/cpp/KotlinMath.cpp|f12d0b8172f47434d1ebf71e610371e002cc3f28|203:206,208:210,213:213",
+    "fileRevision": {
+        "path": "kotlin-native/runtime/src/main/cpp/KotlinMath.cpp",
+        "revision": "f12d0b8172f47434d1ebf71e610371e002cc3f28",
+        "expectedRanges": [
+            {
+                "start": 203,
+                "end": 206
+            },
+            {
+                "start": 208,
+                "end": 210
+            },
+            {
+                "start": 213,
+                "end": 213
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8817,
+        "title": "[K/N][stdlib] Make k.math.round independent from global rounding mode",
+        "discussionMessages": [
+            "Unfortunately this isn't supported on arm32 🫠 ",
+            "But arm32 is a deprecated platform, thus it should be okay to just keep the current implementation on it."
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/runtime/src/main/cpp/KotlinMath.cpp\n+++ b/kotlin-native/runtime/src/main/cpp/KotlinMath.cpp\n@@ -144,22 +183,34 @@\n KDouble Kotlin_math_ceil(KDouble x) { return ceil(x); }\n KDouble Kotlin_math_floor(KDouble x) { return floor(x); }\n KDouble Kotlin_math_round(KDouble x) {\n-#if __has_builtin(__builtin_roundeven) && (defined(__aarch64__) || defined(__SSE4_1__))\n-    // On aarch64 and on x86 with SSE 4.1, LLVM emits this directly as instructions, on other targets it emits a call\n-    // to the actual roundeven function, which is not present in the glib version(s) that Kotlin runtime currently\n-    // depends on Linux and Windows, leading to linking errors on those platforms, hence the fallback path.\n-    //\n-    // Once all platforms have roundeven available, the fallback path can be removed.\n+#if KONAN_USE_BUILTIN_ROUNDEVEN\n     return __builtin_roundeven(x);\n-#else\n-#pragma STDC FENV_ACCESS ON // Prevent compiler from moving the calls around.\n-    const int previous = std::fegetround();\n-    std::fesetround(FE_TONEAREST);\n+#elif KONAN_USE_RUNTIME_SSE41_ROUNDEVEN\n+    if (__builtin_cpu_supports(\"sse4.1\")) {\n+        return roundevenSse41(x);\n+    }\n+#endif\n+    // If |x| >= 2^52, x is already integral or infinity. The condition is inverted to also be true on NaN.\n+    // The check also guarantees that the cast of x to int64_t below is defined.\n+    if (!(fabs(x) < 0x1p52)) {\n+        if (__builtin_isnan(x)) {\n+            // Arithmetic quiets signaling NaNs, preserving the rest of their payload, just like roundeven.\n+            return x + x;\n+        }\n+        return x;\n+    }\n+\n+    KDouble rounded = __builtin_trunc(x);\n+    // The subtraction is exact according to https://en.wikipedia.org/wiki/Sterbenz_lemma.\n+    KDouble fraction = fabs(x - rounded);\n+    const bool isOdd = static_cast<int64_t>(rounded) % 2 != 0;\n \n-    double result = std::nearbyint(x);\n+    if (fraction > 0.5 || (fraction == 0.5 && isOdd)) {\n+        // Also exact because of the initial range check: all integers are exactly representable.\n+        rounded += copysign(1.0, x);\n+    }\n \n-    std::fesetround(previous);\n-#endif\n+    return copysign(rounded, x);\n }\n \n KDouble Kotlin_math_abs(KDouble x) { return fabs(x); }\n@@ -171,8 +222,8 @@\n KDouble Kotlin_math_Double_pow(KDouble thiz, KDouble x) {\n   // Kotlin corner cases\n   if (x == 0.0 || x == -0.0) return 1.0;\n-  if (isnan(x)) return NAN;\n-  if (isinf(x) && (thiz == 1.0 || thiz == -1.0)) return NAN;\n+  if (__builtin_isnan(x)) return NAN;\n+  if (__builtin_isinf(x) && (thiz == 1.0 || thiz == -1.0)) return NAN;\n   return pow(thiz, x);\n }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8817#discussion_r4221403426"
+    },
+    "label": "NEGATIVE",
+    "description": "The Double rounding fallback uses truncation and an explicit ties-to-even adjustment rather than changing the ambient rounding mode or relying on FENV_ACCESS.",
+    "provenance": {
+        "workItemId": "pr-8817-7116e702b9327a7a",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

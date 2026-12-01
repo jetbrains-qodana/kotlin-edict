@@ -1,0 +1,6 @@
+{
+    "id": "aliased-date-import-with-star",
+    "fileName": "AliasedDateImportExample.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,25 @@
+{
+    "id": "s-4b8de0016f",
+    "idempotencyKey": "git-history|github.com/JetBrains/kotlin|kdoc-repeats-implementation-details|commit-191bda7c44b11f8f|191bda7c44b11f8f3e01e2c0f67cf870cfd43086|1|NEGATIVE|compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtFile.kt|191bda7c44b11f8f3e01e2c0f67cf870cfd43086|19-19",
+    "fileRevision": {
+        "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtFile.kt",
+        "revision": "191bda7c44b11f8f3e01e2c0f67cf870cfd43086",
+        "expectedRanges": [
+            {
+                "start": 19,
+                "end": 19
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "191bda7c44b11f8f3e01e2c0f67cf870cfd43086",
+        "url": "https://github.com/JetBrains/kotlin/commit/191bda7c44b11f8f3e01e2c0f67cf870cfd43086"
+    },
+    "label": "NEGATIVE",
+    "description": "The KtFile class KDoc describes the exposed PsiClass values without promising the platform light-class representation.",
+    "provenance": {
+        "workItemId": "commit-191bda7c44b11f8f"
+    },
+    "syntheticExampleId": "kt-file-class-platform-neutral-kdoc"
+}

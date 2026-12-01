@@ -1,0 +1,33 @@
+{
+    "id": "s-831f5d27a5",
+    "idempotencyKey": "pr-9205-847506625314a798|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/federalCIExtensions.kt|42997d783e9cc7a9cb884a13d2fd8a269df50f9a|25:25",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/federalCIExtensions.kt",
+        "revision": "42997d783e9cc7a9cb884a13d2fd8a269df50f9a",
+        "expectedRanges": [
+            {
+                "start": 25,
+                "end": 25
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9205,
+        "title": "Mark tests with federal CI annotations",
+        "discussionMessages": [
+            "Have you thought about 'CompilerInfrastructure', 'Frontend' and 'CommonBackend'? Wouldn't a user of this annotation intuitively assume that this is covered as well?\n\nSecond challenge: How can we reason that this isn't too broad? Do we have a lot of tests that actually verify all compiler backends in one test? Where? ",
+            "> Have you thought about 'CompilerInfrastructure', 'Frontend' and 'CommonBackend'?\r\n\r\nYeah, these are the dependency domains of these platforms, so an impact in any of these will trigger these tests.\r\n\r\n> Wouldn't a user of this annotation intuitively assume that this is covered as well?\r\n\r\nExactly! But should this really be explicit here?",
+            "> Yeah, these are the dependency domains of these platforms, so an impact in any of these will trigger these tests.\r\n\r\nDomains have no 'dependency' semantics. Impact has to be listed explicitly.\r\nThe addition of such an annotation here is challenged in this review, though. ",
+            "Well, TIL. Thanks for explaining the philosophy behind these annotations one more time"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/federalCIExtensions.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/federalCIExtensions.kt\n@@ -6,21 +6,37 @@\n package org.jetbrains.kotlin.gradle.testbase\n \n import org.jetbrains.kotlin.testFederation.MustRunOnChangesInBuildToolsApi\n+import org.jetbrains.kotlin.testFederation.MustRunOnChangesInCommonBackend\n+import org.jetbrains.kotlin.testFederation.MustRunOnChangesInCompilerInfrastructure\n+import org.jetbrains.kotlin.testFederation.MustRunOnChangesInFrontend\n import org.jetbrains.kotlin.testFederation.MustRunOnChangesInGradle\n import org.jetbrains.kotlin.testFederation.MustRunOnChangesInJs\n import org.jetbrains.kotlin.testFederation.MustRunOnChangesInJvm\n import org.jetbrains.kotlin.testFederation.MustRunOnChangesInNative\n import org.jetbrains.kotlin.testFederation.MustRunOnChangesInWasm\n \n-@MustRunOnChangesInGradle\n+@RequiresOptIn(\n+    message = \"Marking test with a broad impact annotation impacts aggregate performance. Please use this only for select smoke tests\",\n+    level = RequiresOptIn.Level.ERROR,\n+)\n+annotation class ImpactsAggregatePerformance\n+\n+@ImpactsAggregatePerformance\n+@MustRunOnChangesInFrontend\n+@MustRunOnChangesInCompilerInfrastructure\n+@MustRunOnChangesInCommonBackend\n @MustRunOnChangesInNative\n @MustRunOnChangesInJvm\n @MustRunOnChangesInJs\n @MustRunOnChangesInWasm\n @MustRunOnChangesInBuildToolsApi\n-annotation class MustRunOnChangesInAnyCompiler\n+/**\n+ * Please use this sparingly to mark tests that are either:\n+ * - Broad smoke tests that cover a lot of ground across all compilations\n+ * - Tests that don't belong to Gradle team and should be moved out of KGP-IT test suite\n+ */\n+annotation class MustRunOnChangesInAnyCompiler(val reason: String)\n \n-@MustRunOnChangesInGradle\n @MustRunOnChangesInJs\n @MustRunOnChangesInBuildToolsApi\n annotation class MustRunOnChangesInJsIrCompiler\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9205#discussion_r4358557854"
+    },
+    "label": "NEGATIVE",
+    "description": "The all-compiler impact annotation explicitly lists frontend changes rather than assuming the platform triggers include frontend changes.",
+    "provenance": {
+        "workItemId": "pr-9205-847506625314a798",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-962ec9a775",
+    "idempotencyKey": "pr-9278-8de8e77cf29cfed0|0|POSITIVE|js/js.translator/testData/typescript-export/js/typealiases/typealiases.kt|a8b74afe30490fa88b3cdc250b2b3fbfa131d74d|8:8",
+    "fileRevision": {
+        "path": "js/js.translator/testData/typescript-export/js/typealiases/typealiases.kt",
+        "revision": "a8b74afe30490fa88b3cdc250b2b3fbfa131d74d",
+        "expectedRanges": [
+            {
+                "start": 8,
+                "end": 8
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9278,
+        "title": "[K/JS, KGP] Add diagnostic reporter to standalone .d.ts generator",
+        "discussionMessages": [
+            "Please finish the comment :)"
+        ],
+        "diffPositiveToNegative": "--- a/js/js.translator/testData/typescript-export/js/typealiases/typealiases.kt\n+++ b/js/js.translator/testData/typescript-export/js/typealiases/typealiases.kt\n@@ -1,11 +1,11 @@\n-// IGNORE_BACKEND: JS_IR, JS_IR_ES6\n+// DONT_TARGET_EXACT_BACKEND: JS_IR, JS_IR_ES6\n // ^^^^^^\n // The feature is supported only in the Analysis API based TypeScript export\n // since IR doesn't have typealiases\n \n // ES6_MODE\n // ^^^^^^\n-// Since we use suspend lambdas in the test that are supported only with usage of e\n+// Since we use suspend lambdas in the test that are supported only with usage of ES2015 generators\n \n // CHECK_TYPESCRIPT_DECLARATIONS\n // RUN_PLAIN_BOX_FUNCTION\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9278#discussion_r4379971978"
+    },
+    "label": "POSITIVE",
+    "description": "The test comment explaining ES6 mode for suspend lambdas ends in an unfinished reference instead of naming the required feature.",
+    "provenance": {
+        "workItemId": "pr-9278-8de8e77cf29cfed0",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-82097e5527",
+    "idempotencyKey": "pr-8983-78f112343f9bc684|0|POSITIVE|native/native.tests/testData/hair/types/isInstanceAfterUpcast.kt|09511c4b9d5049be57401d02e349e3447f53acdf|6:7",
+    "fileRevision": {
+        "path": "native/native.tests/testData/hair/types/isInstanceAfterUpcast.kt",
+        "revision": "09511c4b9d5049be57401d02e349e3447f53acdf",
+        "expectedRanges": [
+            {
+                "start": 6,
+                "end": 7
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8983,
+        "title": "Hair: Fix crashes in irToHair and Lower",
+        "discussionMessages": [
+            "What do we test here?",
+            "Replication of https://github.com/Kotlin/kotlinx-datetime/blob/1ee0daac9fc4c22a7da33b830c7cc60e625c49bb/core/common/src/LocalDateRange.kt#L78-L80\r\n\r\nThis function was causing the 4th error in the message: \r\n1 = CheckCast(x, 4) (value as? Any)\r\n2 = IsInstanceOf[Date](1)\r\n3 = IsInstanceOf[Date](4)\r\nVisit on the Check removes it and replaces its value uses which makes 2 become IsInstanceOf[Date](4), which GVN merges with 3, and then kills 2 (becomes -2). Later a `NullPointerException` is raised.\r\n\r\nI made a simple unit test that isolates this problem."
+        ],
+        "diffPositiveToNegative": "--- a/native/native.tests/testData/hair/types/isInstanceAfterUpcast.kt\n+++ /dev/null\n@@ -1,15 +0,0 @@\n-class Day(val n: Long)\n-\n-class DayRange(val first: Long, val last: Long) {\n-    fun contains(value: Day): Boolean {\n-        @Suppress(\"USELESS_CAST\")\n-        if ((value as Any?) !is Day) return false\n-        return value.n >= first && value.n <= last\n-    }\n-}\n-\n-fun main() {\n-    val r = DayRange(1, 3)\n-    if (!r.contains(Day(2))) error(\"2 should be in range\")\n-    if (r.contains(Day(5))) error(\"5 should not be in range\")\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8983#discussion_r4273552464"
+    },
+    "label": "POSITIVE",
+    "description": "The regression for merged instance checks is expressed indirectly through an upcast inside a date-range predicate and assertions on range membership.",
+    "provenance": {
+        "workItemId": "pr-8983-78f112343f9bc684",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

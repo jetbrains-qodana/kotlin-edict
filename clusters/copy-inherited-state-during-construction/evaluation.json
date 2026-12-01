@@ -1,0 +1,68 @@
+{
+    "inspectionHash": "31e7d4c06c64b9e08fd87cce2ae8dd8d5b2ecda50126f5755baa8ee320f34906",
+    "exampleSetDigest": "3e48e284b766692db3a25c83f4a4e6629e91696658c32dc697382d343a69ffde",
+    "examples": {
+        "apply-copy-from-outer-instance": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "build-operation-overridable-copy-mutator": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "build-operation-protected-copy-constructor": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "copy-delegated-mutable-property": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "fluent-overridable-peer-copy": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "jps-final-element-apply-changes": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "js-klib-deep-copy-constructor-delegation": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "js-klib-deep-copy-post-construction": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "8fd4c30c488254ab0a0d81493162a037e672af79",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/9E57wM"
+    },
+    "inspectionName": "State copy separated from construction",
+    "inspectionDescription": "<p>Reports an overridable method introduced by a class whose body directly assigns the class's\nmutable properties with backing fields or delegates from the corresponding properties of another\ninstance. The method may then return its own receiver for chaining. Also reports calls to\nthese same-file copy helpers when a newly constructed subclass instance copies from the current\ninstance, including inside standard <code>also</code> and <code>apply</code> blocks. A call finding\ntakes precedence over reporting its helper's declaration.</p>\n<p>Consider delegating to a superclass copy constructor so subclass copy paths do not have to\nremember a separate method call to copy superclass state.</p>",
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

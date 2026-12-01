@@ -1,0 +1,35 @@
+{
+    "id": "s-89c2a62fb3",
+    "idempotencyKey": "pr-9070-68a771b333ce61f5|0|POSITIVE|build-tools/libraries/AGENTS.md|295cd5adb8f94c6a014144d3e2586137f741ac6c|3:3,12:12",
+    "fileRevision": {
+        "path": "build-tools/libraries/AGENTS.md",
+        "revision": "295cd5adb8f94c6a014144d3e2586137f741ac6c",
+        "expectedRanges": [
+            {
+                "start": 3,
+                "end": 3
+            },
+            {
+                "start": 12,
+                "end": 12
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9070,
+        "title": "[Build] Add Kotlin Build Tools libraries ",
+        "discussionMessages": [
+            "\"Gradle or any other build tool\"",
+            "Fixed here and in other places"
+        ],
+        "diffPositiveToNegative": "--- a/build-tools/libraries/AGENTS.md\n+++ b/build-tools/libraries/AGENTS.md\n@@ -1,6 +1,6 @@\n # Kotlin Build Tools libraries\n \n-Gradle-independent libraries shared by Kotlin build tool integrations: the Kotlin Gradle plugin (KGP),\n+Build tool independent libraries shared by Kotlin build tool integrations: the Kotlin Gradle plugin (KGP),\n the Kotlin Maven plugin, JPS, kotlin-toolchain, Bazel rules and other integrations built on the\n Build Tools API (BTA). [README.md](README.md) has the layout and the module list.\n \n@@ -9,7 +9,7 @@\n \n ## Where code belongs\n \n-Put code here when it is build-tool logic that does not need Gradle:\n+Put code here when it is build-tool logic that does not need Gradle or any other build tool:\n - KGP logic that works on plain values (paths, strings, versions, metadata) and that another\n   integration could reuse, or that is easier to test outside Gradle;\n - operations built on BTA that several integrations would otherwise each implement;\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9070#discussion_r4403767936"
+    },
+    "label": "POSITIVE",
+    "description": "The library placement guidance rules out needing Gradle but does not rule out needing another build tool.",
+    "provenance": {
+        "workItemId": "pr-9070-68a771b333ce61f5",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

@@ -1,5 +1,11 @@
 {
     "id": "copy-inherited-state-during-construction",
     "language": "Kotlin",
-    "status": "Pending"
+    "status": "Generated",
+    "processedSignalIds": [
+        "s-0a9e08fd09",
+        "s-0efd872c04",
+        "s-15724c5d8c",
+        "s-f2ad32cc7c"
+    ]
 }

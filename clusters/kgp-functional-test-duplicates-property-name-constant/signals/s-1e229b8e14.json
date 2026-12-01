@@ -1,0 +1,35 @@
+{
+    "id": "s-1e229b8e14",
+    "idempotencyKey": "pr-9422-ea76b363938207d7|5|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/UnsafeOptimizationsForMultiplatformTest.kt|a65288aec9e60da6b12f6a660d7cc1d983d3998b|45:45,72:72",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/UnsafeOptimizationsForMultiplatformTest.kt",
+        "revision": "a65288aec9e60da6b12f6a660d7cc1d983d3998b",
+        "expectedRanges": [
+            {
+                "start": 45,
+                "end": 45
+            },
+            {
+                "start": 72,
+                "end": 72
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9422,
+        "title": "[KGP] Keep the deprecated unsafe KMP incremental property working",
+        "discussionMessages": [
+            "/final",
+            "Nit: functional tests should have an access to `PropertiesProvider.PropertyNames` object"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/UnsafeOptimizationsForMultiplatformTest.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/UnsafeOptimizationsForMultiplatformTest.kt\n@@ -5,3 +5,7 @@\n \n package org.jetbrains.kotlin.gradle.unitTests\n \n+import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider.PropertyNames.KOTLIN_JS_UNSAFE_MULTIPLATFORM_INCREMENTAL_COMPILATION\n+import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider.PropertyNames.KOTLIN_JVM_INCREMENTAL_COMPILATION_OF_COMMON_SOURCES\n+import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider.PropertyNames.KOTLIN_UNSAFE_MULTIPLATFORM_INCREMENTAL_COMPILATION\n+import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider.PropertyNames.KOTLIN_WASM_UNSAFE_MULTIPLATFORM_INCREMENTAL_COMPILATION\n@@ -38,7 +42,7 @@\n     @Test\n     fun jsPropertyAffectsOnlyJsTasks() {\n         assertEnabledTargets(\n-            properties = mapOf(JS_PROPERTY to true),\n+            properties = mapOf(KOTLIN_JS_UNSAFE_MULTIPLATFORM_INCREMENTAL_COMPILATION to true),\n             expectedJvm = false, expectedJs = true, expectedWasm = false,\n         )\n     }\n@@ -68,3 +70,5 @@\n-                JS_PROPERTY to false,\n+                KOTLIN_UNSAFE_MULTIPLATFORM_INCREMENTAL_COMPILATION to true,\n+                KOTLIN_JVM_INCREMENTAL_COMPILATION_OF_COMMON_SOURCES to false,\n+                KOTLIN_JS_UNSAFE_MULTIPLATFORM_INCREMENTAL_COMPILATION to false,\n+                KOTLIN_WASM_UNSAFE_MULTIPLATFORM_INCREMENTAL_COMPILATION to false,\n             ),\n-            expectedJvm = false, expectedJs = false, expectedWasm = true,\n@@ -117,7 +121,1 @@\n-    private companion object {\n-        const val DEPRECATED_GLOBAL_PROPERTY = \"kotlin.internal.incremental.enableUnsafeOptimizationsForMultiplatform\"\n-        const val JVM_PROPERTY = \"kotlin.jvm.enableIncrementalCompilationOfCommonSources\"\n-        const val JS_PROPERTY = \"kotlin.internal.js.enableUnsafeOptimizationsForMultiplatform\"\n-        const val WASM_PROPERTY = \"kotlin.internal.wasm.enableUnsafeOptimizationsForMultiplatform\"\n-    }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9422#discussion_r4422357798"
+    },
+    "label": "NEGATIVE",
+    "description": "The functional test uses the shared property-name constant for the JS unsafe multiplatform incremental compilation key.",
+    "provenance": {
+        "workItemId": "pr-9422-ea76b363938207d7",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

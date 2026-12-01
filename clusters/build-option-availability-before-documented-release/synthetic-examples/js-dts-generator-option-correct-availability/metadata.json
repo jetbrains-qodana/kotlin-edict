@@ -1,0 +1,6 @@
+{
+    "id": "js-dts-generator-option-correct-availability",
+    "fileName": "JsDtsGenerationOperation.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

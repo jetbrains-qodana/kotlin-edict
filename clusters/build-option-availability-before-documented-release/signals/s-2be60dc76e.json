@@ -1,0 +1,32 @@
+{
+    "id": "s-2be60dc76e",
+    "idempotencyKey": "pr-6411-69e72b6089563ca8|0|POSITIVE|compiler/arguments/src/org/jetbrains/kotlin/arguments/description/JsCompilerArguments.kt|33e42116aa731da44dacf52a1e6f85f6200c85b0|195:195",
+    "fileRevision": {
+        "path": "compiler/arguments/src/org/jetbrains/kotlin/arguments/description/JsCompilerArguments.kt",
+        "revision": "33e42116aa731da44dacf52a1e6f85f6200c85b0",
+        "expectedRanges": [
+            {
+                "start": 195,
+                "end": 195
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 6411,
+        "title": "[JS] Generate `let` and `const` instead of `var` in ES6 mode",
+        "discussionMessages": [
+            "Probably 2_5_20?",
+            "Right. Fixed."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/arguments/src/org/jetbrains/kotlin/arguments/description/JsCompilerArguments.kt\n+++ b/compiler/arguments/src/org/jetbrains/kotlin/arguments/description/JsCompilerArguments.kt\n@@ -192,7 +192,7 @@\n         valueType = BooleanType.defaultFalse\n \n         lifecycle(\n-            introducedVersion = KotlinReleaseVersion.v2_5_0,\n+            introducedVersion = KotlinReleaseVersion.v2_5_20,\n         )\n         restrictedToCompilerPhase = KotlinCompilerPhase.BACKEND_COMPILATION\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/6411#discussion_r4442569520"
+    },
+    "label": "POSITIVE",
+    "description": "The Xes-const-let option lists 2.5.0 as its introduction instead of the intended 2.5.20 release.",
+    "provenance": {
+        "workItemId": "pr-6411-69e72b6089563ca8",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    },
+    "syntheticExampleId": "js-es-const-let-early-introduction"
+}

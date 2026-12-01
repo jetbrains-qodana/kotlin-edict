@@ -1,0 +1,32 @@
+{
+    "id": "s-4c6aa3ab8c",
+    "idempotencyKey": "pr-8817-1a0af17801b9eb59|0|POSITIVE|kotlin-native/runtime/src/main/cpp/KotlinMath.cpp|4768e6cb6e0a3c934bf66e5a3c587bc9c93cf060|161:163",
+    "fileRevision": {
+        "path": "kotlin-native/runtime/src/main/cpp/KotlinMath.cpp",
+        "revision": "4768e6cb6e0a3c934bf66e5a3c587bc9c93cf060",
+        "expectedRanges": [
+            {
+                "start": 161,
+                "end": 163
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8817,
+        "title": "[K/N][stdlib] Make k.math.round independent from global rounding mode",
+        "discussionMessages": [
+            "/final",
+            "Explaining what this magic constant is (and similar one below) would be nice",
+            "Addressed, thanks."
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/runtime/src/main/cpp/KotlinMath.cpp\n+++ b/kotlin-native/runtime/src/main/cpp/KotlinMath.cpp\n@@ -157,10 +185,14 @@\n KDouble Kotlin_math_round(KDouble x) {\n #if KONAN_USE_BUILTIN_ROUNDEVEN\n     return __builtin_roundeven(x);\n-#else\n-    // Check if x is already integral, infinity or NaN. The inversion allows it to also catch NaNs.\n-    // It also guarantees that x can be cast to int64_t below without undefined behavior.\n+#elif KONAN_USE_RUNTIME_SSE41_ROUNDEVEN\n+    if (__builtin_cpu_supports(\"sse4.1\")) {\n+        return roundevenSse41(x);\n+    }\n+#endif\n+    // If |x| >= 2^52, x is already integral or infinity. The condition is inverted to also be true on NaN.\n+    // The check also guarantees that the cast of x to int64_t below is defined.\n     if (!(fabs(x) < 0x1p52)) {\n         if (__builtin_isnan(x)) {\n             // Arithmetic quiets signaling NaNs, preserving the rest of their payload, just like roundeven.\n             return x + x;\n@@ -179,7 +211,6 @@\n     }\n \n     return copysign(rounded, x);\n-#endif\n }\n \n KDouble Kotlin_math_abs(KDouble x) { return fabs(x); }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8817#discussion_r4441420667"
+    },
+    "label": "POSITIVE",
+    "description": "The double rounding fallback uses a hexadecimal floating-point threshold without explaining why values at or above that magnitude are already integral when finite.",
+    "provenance": {
+        "workItemId": "pr-8817-1a0af17801b9eb59",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

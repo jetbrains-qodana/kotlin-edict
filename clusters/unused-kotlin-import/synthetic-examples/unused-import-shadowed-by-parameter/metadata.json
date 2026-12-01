@@ -1,0 +1,11 @@
+{
+    "id": "unused-import-shadowed-by-parameter",
+    "fileName": "BackupFileName.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 1,
+            "end": 1
+        }
+    ]
+}

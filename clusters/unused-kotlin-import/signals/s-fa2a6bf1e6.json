@@ -1,0 +1,25 @@
+{
+    "id": "s-fa2a6bf1e6",
+    "idempotencyKey": "github.com/JetBrains/kotlin|edict-history|unused-kotlin-import|commit-8055f1b7a0df55d2|8055f1b7a0df55d2b1e9d3b874894766f563bcb0|POSITIVE|compiler/build-tools/kotlin-build-tools-api-tests/src/testClasspathMetadata/kotlin/ClasspathMetadataIncrementalTest.kt|160474543fc4d7a7d286177593be017fd6de8a76|9-9",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api-tests/src/testClasspathMetadata/kotlin/ClasspathMetadataIncrementalTest.kt",
+        "revision": "160474543fc4d7a7d286177593be017fd6de8a76",
+        "expectedRanges": [
+            {
+                "start": 9,
+                "end": 9
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "8055f1b7a0df55d2b1e9d3b874894766f563bcb0",
+        "url": "https://github.com/JetBrains/kotlin/commit/8055f1b7a0df55d2b1e9d3b874894766f563bcb0"
+    },
+    "label": "POSITIVE",
+    "description": "ClasspathMetadataIncrementalTest.kt imports KotlinToolchains without using it.",
+    "provenance": {
+        "workItemId": "commit-8055f1b7a0df55d2"
+    },
+    "syntheticExampleId": "unused-compiler-plugin-registrar-import"
+}

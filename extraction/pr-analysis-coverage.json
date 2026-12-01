@@ -10,10 +10,6 @@
             "analyzedDateRanges": [
                 {
                     "startDate": "2026-10-29",
-                    "endDate": "2026-11-01"
-                },
-                {
-                    "startDate": "2026-11-03",
                     "endDate": "2026-11-30"
                 }
             ]

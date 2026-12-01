@@ -1,0 +1,68 @@
+{
+    "inspectionHash": "9c20a230dfbcf66ea5df6da51435c5155531bc9f9df1a0e6cc140d9f9e9d83ac",
+    "exampleSetDigest": "a833056aee41e1e736cf63dba0ae0b8c1f1c39ba9854dff2f94ad4a55b2634e0",
+    "examples": {
+        "daemon-option-matches-property-since": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "js-dts-generator-option-correct-availability": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "js-dts-generator-option-early-availability": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "js-es-const-let-early-introduction": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "js-es-const-let-introduced-2-5-20": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "js-ir-per-class-correct-introduction": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "js-ir-per-class-early-introduction": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "kapt-option-before-property-since": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 18,
+            "weight": 18
+        }
+    },
+    "projectReview": {
+        "projectRevision": "8fd4c30c488254ab0a0d81493162a037e672af79",
+        "totalFindings": 18,
+        "reviewedFindings": 18,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/79WyGe"
+    },
+    "inspectionName": "Build option availability predates its documented release",
+    "inspectionDescription": "<html><body>\nReports a directly specified Build Tools option availability version that is earlier than the explicit\n<code>@since</code> version on the same option property. Review whether the documented API release\nand the supported compiler release are intentionally different or whether one needs correction.\nThis inspection does not infer a release from the branch or release schedule.\n</body></html>",
+    "tp": 18,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.8571428571428571,
+    "f1": 0.923076923076923
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-15f2d899d6",
+    "idempotencyKey": "pr-9226-9c7f23607e2a745d|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt|c8bd0b6b3a4f0604862d46e7fd433f7fe15a9963|320:320",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt",
+        "revision": "c8bd0b6b3a4f0604862d46e7fd433f7fe15a9963",
+        "expectedRanges": [
+            {
+                "start": 320,
+                "end": 320
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9226,
+        "title": "[Gradle] Migrate Native tasks to Worker API",
+        "discussionMessages": [
+            "You should be able to drop this orNull now",
+            "Done! 70e45268e854"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt\n@@ -99,7 +95,7 @@\n     private fun KotlinNativeToolWorkParameters.from(\n         runner: KotlinNativeToolRunner,\n         args: ToolArguments,\n-        taskPath: String?,\n+        taskPath: String,\n     ) {\n         classLoadersCachingService.set(runner.classLoadersCachingBuildServiceProvider)\n         fusService.set(runner.fusMetricsConsumer)\n@@ -324,15 +311,13 @@\n             val runner = objectFactory.newInstance<KotlinNativeToolRunner>(\n                 objectFactory.property<BuildMetricsReporter<BuildTimeMetric, BuildPerformanceMetric>>(metricsReporter),\n                 parameters.classLoadersCachingService,\n-                parameters,\n+                parameters.toolSpec.get(),\n                 parameters.fusService,\n             )\n             try {\n                 runner.runTool(parameters.toolArguments.get())\n             } finally {\n-                parameters.taskPath.orNull?.let { taskPath ->\n-                    TaskExecutionResults[taskPath] = TaskExecutionResult(buildMetrics = metricsReporter.getMetrics())\n-                }\n+                TaskExecutionResults[parameters.taskPath.get()] = TaskExecutionResult(buildMetrics = metricsReporter.getMetrics())\n             }\n         }\n     }\n@@ -349,3 +334,10 @@\n     }\n }\n \n+@ConsistentCopyVisibility\n+internal data class ToolSpec private constructor(\n+    val displayName: String,\n+    val optionalToolName: String?,\n+    val mainClass: String,\n+    val daemonEntryPoint: String,\n+    val classpath: Set<File>,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9226#discussion_r4425363752"
+    },
+    "label": "NEGATIVE",
+    "description": "The worker reads the required task path directly and records metrics without an unnecessary nullable guard.",
+    "provenance": {
+        "workItemId": "pr-9226-9c7f23607e2a745d",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

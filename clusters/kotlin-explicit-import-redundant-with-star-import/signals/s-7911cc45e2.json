@@ -1,0 +1,24 @@
+{
+    "id": "s-7911cc45e2",
+    "idempotencyKey": "github.com/JetBrains/kotlin|kotlin-explicit-import-redundant-with-star-import|commit-7c1807d3f07a7ac6|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/types/KaFirFunctionType.kt|e0dabf9b9a361706d98ac5de7d618b68c26702ff|30:30",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/types/KaFirFunctionType.kt",
+        "revision": "e0dabf9b9a361706d98ac5de7d618b68c26702ff",
+        "expectedRanges": [
+            {
+                "start": 30,
+                "end": 30
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "7c1807d3f07a7ac69d115bf736fa215127ad7c4d"
+    },
+    "label": "POSITIVE",
+    "description": "The explicit import of ConeClassLikeTypeImpl is redundant because the existing org.jetbrains.kotlin.fir.types.* import already provides it.",
+    "provenance": {
+        "workItemId": "commit-7c1807d3f07a7ac6"
+    },
+    "syntheticExampleId": "redundant-cone-class-like-type-import"
+}

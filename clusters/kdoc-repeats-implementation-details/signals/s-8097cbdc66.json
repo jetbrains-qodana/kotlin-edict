@@ -1,0 +1,25 @@
+{
+    "id": "s-8097cbdc66",
+    "idempotencyKey": "git-history|github.com/JetBrains/kotlin|kdoc-repeats-implementation-details|commit-191bda7c44b11f8f|191bda7c44b11f8f3e01e2c0f67cf870cfd43086|4|NEGATIVE|compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtFileClassProvider.kt|191bda7c44b11f8f3e01e2c0f67cf870cfd43086|30-30",
+    "fileRevision": {
+        "path": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtFileClassProvider.kt",
+        "revision": "191bda7c44b11f8f3e01e2c0f67cf870cfd43086",
+        "expectedRanges": [
+            {
+                "start": 30,
+                "end": 30
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "191bda7c44b11f8f3e01e2c0f67cf870cfd43086",
+        "url": "https://github.com/JetBrains/kotlin/commit/191bda7c44b11f8f3e01e2c0f67cf870cfd43086"
+    },
+    "label": "NEGATIVE",
+    "description": "The getFileClasses KDoc specifies the Java classes associated with the file and the empty result, without promising light classes.",
+    "provenance": {
+        "workItemId": "commit-191bda7c44b11f8f"
+    },
+    "syntheticExampleId": "file-class-provider-platform-neutral-kdoc"
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-cfd0d8ccd4",
+    "idempotencyKey": "pr-9070-e9968b71764b28bd|0|POSITIVE|.space/CODEOWNERS|295cd5adb8f94c6a014144d3e2586137f741ac6c|355:355",
+    "fileRevision": {
+        "path": ".space/CODEOWNERS",
+        "revision": "295cd5adb8f94c6a014144d3e2586137f741ac6c",
+        "expectedRanges": [
+            {
+                "start": 355,
+                "end": 355
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9070,
+        "title": "[Build] Add Kotlin Build Tools libraries ",
+        "discussionMessages": [
+            "I think whole `/build-tools/` should be under KBT",
+            "Fixed"
+        ],
+        "diffPositiveToNegative": "--- a/.space/CODEOWNERS\n+++ b/.space/CODEOWNERS\n@@ -93,7 +93,8 @@\n /benchmarks/frontend \"Kotlin Frontend\"\n /benchmarks/jvm \"Kotlin JVM\"\n \n /build-common/ \"Kotlin Build Tools\" \"Build Tools API\"\n+/build-tools/ \"Kotlin Build Tools\"\n \n /compiler/AGENTS.md \"Kotlin Compiler\"\n /compiler/CLAUDE.md \"Kotlin Compiler\"\n@@ -108,7 +109,6 @@\n /compiler/build-tools/kotlin-build-statistics/ \"Kotlin Build Tools\" \"Build Tools API\"\n /compiler/build-tools/kotlin-build-tools-api/gen/ \"Kotlin\"\n /compiler/build-tools/kotlin-build-tools-impl/gen/ \"Kotlin\"\n-/compiler/build-tools/kotlin-build-tools-compat/gen/ \"Kotlin\"\n /compiler/build-tools/kotlin-build-tools-api/api/kotlin-build-tools-api.api \"Kotlin\"\n /compiler/cli/ \"Kotlin Frontend\"\n /compiler/cli/cli-jklib/ \"JKlib\"\n@@ -352,7 +352,6 @@\n /libraries/tools/ide-plugin-dependencies-validator \"Kotlin Analysis API\"\n /libraries/kotlin-dom-api-compat/ ilya.goncharov@jetbrains.com stanislav.erokhin@jetbrains.com\n /libraries/tools/kotlin-build-tools-enum-compat/ \"Kotlin Build Tools\"\n-/build-tools/libraries/ \"Kotlin Build Tools\"\n /libraries/tools/gradle/ \"Kotlin Build Tools\"\n /libraries/tools/jdk-api-validator/ vsevolod.tolstopyatov@jetbrains.com filipp.zhinkin@jetbrains.com ilya.gorbunov@jetbrains.com\n /libraries/tools/klib-abi-reader/ \"Kotlin Common Backend\"\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9070#discussion_r4403713482"
+    },
+    "label": "POSITIVE",
+    "description": "The Kotlin Build Tools ownership rule covers only the libraries subdirectory rather than the entire build-tools tree.",
+    "provenance": {
+        "workItemId": "pr-9070-e9968b71764b28bd",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "id": "file-class-provider-platform-neutral-kdoc",
+    "fileName": "KtFileClassProvider.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

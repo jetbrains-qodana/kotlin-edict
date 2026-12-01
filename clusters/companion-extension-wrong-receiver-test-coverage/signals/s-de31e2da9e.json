@@ -1,0 +1,30 @@
+{
+    "id": "s-de31e2da9e",
+    "idempotencyKey": "pr-9381-c384446d84cb5546|0|NEGATIVE|compiler/testData/diagnostics/tests/companionExtensions/wrongReceiver.kt|36404992e9bb9f18a4ea0e5ba6235e53eaa36815|26:26",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/companionExtensions/wrongReceiver.kt",
+        "revision": "36404992e9bb9f18a4ea0e5ba6235e53eaa36815",
+        "expectedRanges": [
+            {
+                "start": 26,
+                "end": 26
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9381,
+        "title": "KT-90209: Fix unresolved reference wrong receiver argument for companion extension",
+        "discussionMessages": [
+            "Test where class has companion object would be nice"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/tests/companionExtensions/wrongReceiver.kt\n+++ b/compiler/testData/diagnostics/tests/companionExtensions/wrongReceiver.kt\n@@ -17,4 +17,14 @@\n fun onInstance(f: Foo): String = f.<!UNRESOLVED_REFERENCE!>pip<!>()\n companion fun Other.inOtherExtension(): String = <!UNRESOLVED_REFERENCE_WRONG_RECEIVER!>pip<!>()\n \n+open class HasCompanion {\n+    companion object\n+}\n+companion fun HasCompanion.pop(): String = \"pop\"\n+\n+fun testHasCompanion() {\n+    Other.<!UNRESOLVED_REFERENCE_WRONG_RECEIVER!>pop<!>()\n+    HasCompanion.<!UNRESOLVED_REFERENCE_WRONG_RECEIVER!>pip<!>()\n+}\n+\n /* GENERATED_FIR_TAGS: classDeclaration, funWithExtensionReceiver, functionDeclaration, stringLiteral */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9381#discussion_r4422384441"
+    },
+    "label": "NEGATIVE",
+    "description": "The diagnostic test checks that calling a companion extension declared for a class with a companion object through an unrelated class reports a wrong receiver.",
+    "provenance": {
+        "workItemId": "pr-9381-c384446d84cb5546",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-9241b6c080",
+    "idempotencyKey": "pr-9226-b862eb6547fc8d0f|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt|c8bd0b6b3a4f0604862d46e7fd433f7fe15a9963|296:296",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt",
+        "revision": "c8bd0b6b3a4f0604862d46e7fd433f7fe15a9963",
+        "expectedRanges": [
+            {
+                "start": 296,
+                "end": 296
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9226,
+        "title": "[Gradle] Migrate Native tasks to Worker API",
+        "discussionMessages": [
+            "The ToolArguments we can already make java.io.Serializable and then we should be able to pass it around as a Property<ToolArguments>",
+            "Good point: [0d567f9](https://github.com/JetBrains/kotlin/pull/9226/commits/0d567f99e518cf6a296fb709a2d57e8c84bd25ad)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt\n@@ -343,7 +279,5 @@\n         val shouldRunInProcessMode: Boolean,\n         val compilerArgumentsLogLevel: KotlinCompilerArgumentsLogLevel,\n         val arguments: List<String>,\n-    )\n+    ) : java.io.Serializable\n \n-    /**\n-     * Flat, worker-safe representation of a single [runTool] invocation: the [ToolSpec]/[ToolArguments] that\n@@ -374,9 +294,6 @@\n-        val environmentBlacklist: SetProperty<String>\n+        val toolSpec: Property<ToolSpec>\n \n-        // ToolArguments\n-        val shouldRunInProcessMode: Property<Boolean>\n-        val compilerArgumentsLogLevel: Property<KotlinCompilerArgumentsLogLevel>\n-        val arguments: ListProperty<String>\n+        val toolArguments: Property<ToolArguments>\n \n         // Task path to report collected metrics back to via TaskExecutionResults, if any - see runToolWithWorkers.\n         val taskPath: Property<String>\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9226#discussion_r4423513899"
+    },
+    "label": "NEGATIVE",
+    "description": "One typed worker property carries the serializable argument record intact instead of flattening its fields.",
+    "provenance": {
+        "workItemId": "pr-9226-b862eb6547fc8d0f",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

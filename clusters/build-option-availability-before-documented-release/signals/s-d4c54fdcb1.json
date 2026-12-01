@@ -1,0 +1,31 @@
+{
+    "id": "s-d4c54fdcb1",
+    "idempotencyKey": "pr-9278-7844a4211ac4135d|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation.kt|91d4bc9cc89e83d7d8b718905ff4e04a7f89d2ec|148:148",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation.kt",
+        "revision": "91d4bc9cc89e83d7d8b718905ff4e04a7f89d2ec",
+        "expectedRanges": [
+            {
+                "start": 148,
+                "end": 148
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9278,
+        "title": "[K/JS, KGP] Add diagnostic reporter to standalone .d.ts generator",
+        "discussionMessages": [
+            "will this be cherry-picked to 2.5.0 or should it be changed to KotlinReleaseVersion(2.5.20)?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation.kt\n@@ -145,7 +145,7 @@\n          * Exporting suspend lambdas (see [EXPORT_SUSPEND_LAMBDAS]) is only supported when this option is enabled.\n          */\n         @JvmField\n-        public val COMPILE_SUSPEND_AS_JS_GENERATOR: Option<Boolean> = Option(\"COMPILE_SUSPEND_AS_JS_GENERATOR\", KotlinReleaseVersion(2, 5, 0))\n+        public val COMPILE_SUSPEND_AS_JS_GENERATOR: Option<Boolean> = Option(\"COMPILE_SUSPEND_AS_JS_GENERATOR\", KotlinReleaseVersion(2, 5, 20))\n \n         /**\n          * Whether the generated `copy` of a data class respects the visibility of its primary constructor\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9278#discussion_r4398536721"
+    },
+    "label": "NEGATIVE",
+    "description": "The JS declaration generation option for compiling suspend functions as generators is marked as available starting in 2.5.20.",
+    "provenance": {
+        "workItemId": "pr-9278-7844a4211ac4135d",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    },
+    "syntheticExampleId": "js-dts-generator-option-correct-availability"
+}

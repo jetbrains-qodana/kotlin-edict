@@ -1,0 +1,13 @@
+{
+    "id": "build-option-availability-before-documented-release",
+    "language": "Kotlin",
+    "status": "Generated",
+    "processedSignalIds": [
+        "s-2be60dc76e",
+        "s-5d5438d532",
+        "s-b814a40977",
+        "s-d4c54fdcb1",
+        "s-e99e66f3a5",
+        "s-f75cef8878"
+    ]
+}

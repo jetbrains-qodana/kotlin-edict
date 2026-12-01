@@ -1,9 +1,14 @@
+import com.intellij.openapi.progress.ProgressManager
 import com.intellij.psi.PsiElement
-import org.jetbrains.kotlin.analysis.api.analyze
+import org.jetbrains.kotlin.analysis.api.components.resolveToCall
 import org.jetbrains.kotlin.analysis.api.resolution.singleFunctionCallOrNull
+import org.jetbrains.kotlin.analysis.api.session.analyze
 import org.jetbrains.kotlin.analysis.api.symbols.KaConstructorSymbol
+import org.jetbrains.kotlin.analysis.api.symbols.symbol
 import org.jetbrains.kotlin.analysis.api.types.KaErrorType
 import org.jetbrains.kotlin.analysis.api.types.KaFunctionType
+import org.jetbrains.kotlin.analysis.api.types.KaStandardTypeClassIds
+import org.jetbrains.kotlin.analysis.api.types.classId
 import org.jetbrains.kotlin.kdoc.psi.api.KDoc
 import org.jetbrains.kotlin.kdoc.psi.impl.KDocLink
 import org.jetbrains.kotlin.kdoc.psi.impl.KDocName
@@ -12,6 +17,7 @@ import org.jetbrains.kotlin.kdoc.psi.impl.KDocTag
 import org.jetbrains.kotlin.lexer.KtTokens
 import org.jetbrains.kotlin.psi.KtBlockExpression
 import org.jetbrains.kotlin.psi.KtCallExpression
+import org.jetbrains.kotlin.psi.KtClass
 import org.jetbrains.kotlin.psi.KtClassBody
 import org.jetbrains.kotlin.psi.KtClassOrObject
 import org.jetbrains.kotlin.psi.KtEnumEntry
@@ -27,12 +33,14 @@ import org.jetbrains.kotlin.psi.KtThisExpression
 import org.jetbrains.kotlin.psi.KtTypeParameter
 import org.jetbrains.kotlin.psi.KtUserType
 import org.jetbrains.kotlin.psi.KtValueArgument
+import org.jetbrains.kotlin.psi.KtWhenExpression
 
 val htmlDescription = """
     <html><body>
     Reports KDoc that appears to restate a function signature, spell out opposite values of a flag,
     or narrate identifiers and operations visible in the function body rather than explaining its contract.
-    Also reports parameter and return descriptions that repeat identifier wording, and unlabeled links to the documented class itself.
+    Also reports parameter and return descriptions that repeat identifier wording, unlabeled opening links to the documented class itself,
+    clauses that simply repeat a class or interface's declaration kind, and case lists that echo distinct getter results.
     These checks use wording and local source structure; review the marked text before removing it.
     </body></html>
 """.trimIndent()
@@ -42,6 +50,7 @@ val identifierPattern = Regex("[A-Za-z_][A-Za-z0-9_]*")
 val parameterDescription = Regex("[A-Za-z][A-Za-z0-9_]*(?:[ \t]+[A-Za-z][A-Za-z0-9_]*)*\\.?")
 val parameterRelation = Regex("\\b(?:as|at|by|for|from|in|into|on|to|with)\\b", RegexOption.IGNORE_CASE)
 val alternativeResult = Regex("\\b(?:either|or|otherwise)\\b", RegexOption.IGNORE_CASE)
+val resultRelation = Regex("\\b(?:by|from|in|into|on|to|with)\\b", RegexOption.IGNORE_CASE)
 val lowerUpper = Regex("([a-z0-9])([A-Z])")
 val acronymEnd = Regex("(?<=[A-Z])(?=[A-Z][a-z])")
 val linkPattern = Regex("\\[([A-Za-z_][A-Za-z0-9_]*)]")
@@ -62,39 +71,55 @@ val contractPattern = Regex(
 )
 val orderPattern = Regex("\\b(?:first|then|next|finally|otherwise)\\b", RegexOption.IGNORE_CASE)
 val sequentialOrder = Regex("\\b(?:first|then|next|finally)\\b", RegexOption.IGNORE_CASE)
-val helperStep = Regex("\\s*(?:calls?\\s+|invokes?\\s+)?\\[([A-Za-z_][A-Za-z0-9_]*)]\\s*[.,;]?\\s*(?:and\\s*)?", RegexOption.IGNORE_CASE)
+val helperStep = Regex("\\s*(?:calls?\\s+|invokes?\\s+)?\\[([A-Za-z_][A-Za-z0-9_]*)]\\s*+(?:[.,;]\\s*+)?(?:and\\s*+)?", RegexOption.IGNORE_CASE)
 val quantifiedSubject = Regex("^Whether\\s+(?:any|an?)\\s+", RegexOption.IGNORE_CASE)
 val rationaleClause = Regex("(?:[,;]\\s+so\\b|\\bso that\\b)", RegexOption.IGNORE_CASE)
-val flagValues = Regex("`(true|false)`\\s+([^`]+?)[,;]\\s*(?:and\\s+)?`(true|false)`\\s+([^`]+)$")
-val opposites = Regex("\\b(?:non|not)[ -]+([a-z]+)\\b")
+val flagValues = Regex("`(true|false)`\\s++([^`]+?)[,;]\\s*+(?:and\\s++)?`(true|false)`\\s++([^`]+)$")
+val opposites = Regex("\\b(non|not)[ -]++([a-z]+)\\b")
+val declarationKindClause = Regex(
+    "(?:^\\s*|[,;]\\s+)((?:this(?: declaration)?\\s+is|so)\\s+an?\\s+" +
+        "(fun interface|interface|annotation class|enum class|data class|class))(?=\\s*(?:[.;!?]|$))",
+    RegexOption.IGNORE_CASE,
+)
+val getterCaseItem = Regex("^[-*+]\\s+(?:for|when|if|otherwise)\\b", RegexOption.IGNORE_CASE)
+val bracketedLabel = Regex("\\[[^\\[\\]]++\\]")
 
-fun words(text: String): Set<String> {
+fun wordTokens(text: String, keepResultRelations: Boolean = false): Sequence<String> {
     val separated = acronymEnd.replace(lowerUpper.replace(text, "$1 $2"), " ")
-    return wordPattern.findAll(separated).map { it.value.lowercase() }.filterNot { it in generalWords }.map { word ->
+    fun isIgnored(word: String): Boolean = word in generalWords && (!keepResultRelations || !resultRelation.matches(word))
+    return wordPattern.findAll(separated).map { it.value.lowercase() }.filterNot(::isIgnored).map { word ->
         when {
             word.endsWith("ies") && word.length > 4 -> word.dropLast(3) + "y"
             word.endsWith("s") && word.length > 3 && !word.endsWith("ss") -> word.dropLast(1)
             else -> word
         }
-    }.filterNot { it in generalWords }.toSet()
+    }.filterNot(::isIgnored)
 }
 
-data class Passage(val offset: Int, val lines: List<String>) {
+fun words(text: String): Set<String> = wordTokens(text).toSet()
+
+data class Passage(val offset: Int, val lines: List<String>, val lineOffsets: List<Int> = emptyList()) {
     val prose: String = lines.joinToString(" ")
 }
 
 fun passages(text: String): List<Passage> {
     val result = mutableListOf<Passage>()
     val lines = mutableListOf<String>()
+    val lineOffsets = mutableListOf<Int>()
     var offset = 0
     var passageOffset = 0
+    var fence: Char? = null
+    var fenceWidth = 0
     fun flush() {
         if (lines.isNotEmpty()) {
-            result += Passage(passageOffset, lines.toList())
+            result += Passage(passageOffset, lines.toList(), lineOffsets.toList())
             lines.clear()
+            lineOffsets.clear()
         }
     }
     for (line in text.lineSequence()) {
+        val lineOffset = offset
+        offset += line.length + 1
         val start = line.indexOfFirst { !it.isWhitespace() }.coerceAtLeast(0)
         val marker = when {
             line.startsWith("/**", start) -> 3
@@ -104,32 +129,134 @@ fun passages(text: String): List<Passage> {
         }
         val afterMarker = line.substring(start + marker)
         val content = afterMarker.removeSuffix("*/").trim()
+        val first = content.firstOrNull()
+        val width = if (first == '`' || first == '~') content.indexOfFirst { it != first }.let {
+            if (it < 0) content.length else it
+        } else 0
+        if (fence != null) {
+            if (first == fence && width >= fenceWidth && width == content.length) fence = null
+            continue
+        }
+        if (width >= 3) {
+            flush()
+            fence = first
+            fenceWidth = width
+            continue
+        }
         if (content.startsWith("@")) break
-        if (content.startsWith("```") || content.startsWith("~~~")) return emptyList()
         if (content.isEmpty()) {
             flush()
         } else {
+            val contentOffset = lineOffset + start + marker + afterMarker.indexOfFirst { !it.isWhitespace() }
             if (lines.isEmpty()) {
-                passageOffset = offset + start + marker + afterMarker.indexOfFirst { !it.isWhitespace() }
+                passageOffset = contentOffset
             }
             lines += content
+            lineOffsets += contentOffset
         }
-        offset += line.length + 1
     }
     flush()
     return result
 }
 
+fun repeatedDeclarationKind(doc: KDoc, declaration: KtClass): Int? {
+    val kind = when {
+        declaration.isInterface() && declaration.hasModifier(KtTokens.FUN_KEYWORD) -> "fun interface"
+        declaration.isInterface() -> "interface"
+        declaration.isAnnotation() -> "annotation class"
+        declaration.isEnum() -> "enum class"
+        declaration.hasModifier(KtTokens.DATA_KEYWORD) -> "data class"
+        else -> "class"
+    }
+    for (passage in passages(doc.text)) {
+        if (passage.lines.any { it.startsWith(">") || '`' in it || '"' in it || '\\' in it }) continue
+        for ((index, line) in passage.lines.withIndex()) {
+            for (match in declarationKindClause.findAll(line)) {
+                val clause = match.groups[1] ?: continue
+                if (!match.groupValues[2].equals(kind, ignoreCase = true)) continue
+                if (line.drop(clause.range.last + 1).isBlank() && index < passage.lines.lastIndex) continue
+                val offset = passage.lineOffsets[index] + clause.range.first
+                return doc.textRange.startOffset + offset
+            }
+        }
+    }
+    return null
+}
+
 fun referencedDeclaration(element: PsiElement): PsiElement? = element.references.singleOrNull()?.resolve()?.navigationElement
+
+data class GetterCase(val offset: Int, val plainWords: Set<String>, val links: List<KDocName>)
+
+fun repeatedGetterCases(doc: KDoc, property: KtProperty): Int? {
+    if (!property.hasModifier(KtTokens.PRIVATE_KEYWORD)) return null
+    val getterBody = property.getter?.bodyExpression as? KtWhenExpression ?: return null
+    val entries = getterBody.entries
+    if (getterBody.textLength > 2000 || entries.size < 2) return null
+    val propertyWords = words(property.name.orEmpty())
+    val docStart = doc.textRange.startOffset
+    val linksByOffset by lazy { doc.descendantsOfType<KDocLink>().associateBy { it.textRange.startOffset - docStart } }
+    val caseLists = passages(doc.text).mapNotNull { passage ->
+        val caseLines = passage.lines.indices.filter { getterCaseItem.containsMatchIn(passage.lines[it]) }
+        if (caseLines.size < 2 || caseLines.first() == 0) return@mapNotNull null
+        caseLines.map { index ->
+            val line = passage.lines[index]
+            val offset = passage.lineOffsets[index]
+            val links = bracketedLabel.findAll(line).mapNotNull { match ->
+                val link = linksByOffset[offset + match.range.first]
+                if (link?.text == match.value) link.children.filterIsInstance<KDocName>().singleOrNull() else null
+            }.toList()
+            GetterCase(offset, words(bracketedLabel.replace(line, " ")) - propertyWords, links)
+        }
+    }
+    if (caseLists.isEmpty()) return null
+    val allCaseWords = caseLists.asSequence().flatten().flatMap { it.plainWords }.toSet()
+    val linkedNames = caseLists.asSequence().flatten().flatMap { item -> item.links.map { it.getNameText() } }.toSet()
+    val branchesByWord = mutableMapOf<String, MutableSet<Int>>()
+    val branchesByTarget = mutableMapOf<PsiElement, MutableSet<Int>>()
+    val namesInResults = mutableSetOf<String>()
+    for ((branch, entry) in entries.withIndex()) {
+        ProgressManager.checkCanceled()
+        val result = entry.expression ?: continue
+        val references = sequenceOf(result).filterIsInstance<KtNameReferenceExpression>() +
+            result.descendantsOfType<KtNameReferenceExpression>().asSequence()
+        for (reference in references) {
+            val name = reference.getReferencedName()
+            val word = name.lowercase()
+            val matchesPlain = word in allCaseWords && branch !in branchesByWord[word].orEmpty()
+            val matchesLink = name in linkedNames
+            if (!matchesPlain && !matchesLink) continue
+            val target = referencedDeclaration(reference) ?: continue
+            if (matchesPlain) branchesByWord.getOrPut(word) { mutableSetOf() }.add(branch)
+            if (matchesLink) {
+                namesInResults += name
+                branchesByTarget.getOrPut(target) { mutableSetOf() }.add(branch)
+            }
+        }
+    }
+    for (items in caseLists) {
+        val distinct = items.mapNotNull { item ->
+            val plainMatches = item.plainWords.asSequence().flatMap { branchesByWord[it].orEmpty() }
+            val linkMatches = item.links.asSequence().filter { it.getNameText() in namesInResults }
+                .mapNotNull(::referencedDeclaration).flatMap { branchesByTarget[it].orEmpty() }
+            (plainMatches + linkMatches).distinct().take(2).toList().singleOrNull()?.let { item.offset to it }
+        }
+        if (distinct.map { it.second }.distinct().size >= 2) {
+            return doc.textRange.startOffset + distinct.minOf { it.first }
+        }
+    }
+    return null
+}
 
 fun redundantSelfLink(doc: KDoc, declaration: KtClassOrObject): KDocLink? {
     val className = declaration.name ?: return null
     val section = doc.getDefaultSection()
     val docText = doc.text
+    val opening = docText.indexOfFirst { !it.isWhitespace() && it != '/' && it != '*' }
     return section.children.asSequence().filterIsInstance<KDocLink>().firstOrNull { link ->
+        val start = link.textRange.startOffset - doc.textRange.startOffset
+        if (start != opening) return@firstOrNull false
         val name = link.children.filterIsInstance<KDocName>().singleOrNull() ?: return@firstOrNull false
         if (name.getNameText() != className || link.text != "[${name.text}]") return@firstOrNull false
-        val start = link.textRange.startOffset - doc.textRange.startOffset
         val end = start + link.textLength
         if (docText.getOrNull(start - 1) == ']' || docText.getOrNull(start - 1) == '\\' ||
             docText.getOrNull(end) == '[' || docText.getOrNull(end) == '('
@@ -161,6 +288,11 @@ fun repeatedParameterDescription(
         val parameterName = tag.getSubjectName() ?: return@firstOrNull false
         val parameter = parameters[parameterName] ?: return@firstOrNull false
         val content = tag.getContent().trim()
+        fun subjectResolves(): Boolean {
+            val name = tag.getSubjectLink()?.children?.filterIsInstance<KDocName>()?.singleOrNull() ?: return false
+            return referencedDeclaration(name) == parameter
+        }
+        if (repeatsFlagValues(function, content, parameter, allowLeadingContext = false, ::subjectResolves)) return@firstOrNull true
         if (content.length > 100 || !parameterDescription.matches(content) || parameterRelation.containsMatchIn(content)) {
             return@firstOrNull false
         }
@@ -182,8 +314,7 @@ fun repeatedParameterDescription(
             }
             if (!repeatsCallWording) return@firstOrNull false
         }
-        val name = tag.getSubjectLink()?.children?.filterIsInstance<KDocName>()?.singleOrNull() ?: return@firstOrNull false
-        referencedDeclaration(name) == parameter
+        subjectResolves()
     }
 }
 
@@ -206,34 +337,42 @@ fun linkNames(prose: String): Set<String> = linkPattern.findAll(prose).map { it.
 
 fun repeatsFlagValues(
     function: KtNamedFunction,
-    passage: Passage,
-    parameters: Map<String, KtParameter>,
-    links: DocLinks,
+    content: String,
+    parameter: KtParameter,
+    allowLeadingContext: Boolean,
+    subjectResolves: () -> Boolean,
 ): Boolean {
-    val prose = passage.prose.lowercase()
-    val match = flagValues.find(prose) ?: return false
+    if (content.length > 600 || contractPattern.containsMatchIn(content) || rationaleClause.containsMatchIn(content)) return false
+    val prose = content.lowercase()
+    val match = (if (allowLeadingContext) flagValues.find(prose) else flagValues.matchEntire(prose)) ?: return false
     val (first, firstClause, second, secondClause) = match.destructured
     if (first == second) return false
-    val name = linkNames(passage.prose).filter { it in parameters }.singleOrNull() ?: return false
-    val parameter = parameters[name] ?: return false
-    val flagWords = words(name)
+    val flagWords = words(parameter.name ?: return false)
     val positive = if (first == "true") firstClause else secondClause
     val negative = if (first == "false") firstClause else secondClause
     val positiveWords = words(positive)
     val declarationWords = words(function.name.orEmpty())
     val echoedAction = words(wordPattern.find(firstClause)?.value.orEmpty()) intersect declarationWords
-    val mirrored = opposites.findAll(negative).any { opposite ->
-        val noun = opposite.groupValues[1]
-        if (noun !in flagWords || noun !in positiveWords) return@any false
-        val negativeWords = words(negative.replaceRange(opposite.range, noun))
-        val shared = positiveWords intersect negativeWords
-        if (shared.size < 2) return@any false
+    val wordCounts = wordTokens(negative).groupingBy { it }.eachCount()
+    val matchingNegators = listOf("non", "not").filterTo(mutableSetOf()) { negator ->
+        val negativeWords = if (wordCounts[negator] == 1) wordCounts.keys - negator else wordCounts.keys
+        if ((positiveWords intersect negativeWords).size < 2) return@filterTo false
         positiveWords == negativeWords ||
             if (first == "true") positiveWords - echoedAction == negativeWords
             else negativeWords - echoedAction == positiveWords
     }
-    if (!mirrored || links.target(name) != parameter) return false
-    return analyze(parameter) { parameter.symbol.returnType.isBooleanType }
+    val mirrored = matchingNegators.isNotEmpty() && opposites.findAll(negative).any { opposite ->
+        val (negator, noun) = opposite.destructured
+        negator in matchingNegators && noun in flagWords && noun in positiveWords
+    }
+    if (!mirrored || !subjectResolves()) return false
+    return analyze(parameter) { parameter.symbol.returnType.classId == KaStandardTypeClassIds.BOOLEAN }
+}
+
+fun repeatsResultRelation(prose: String, functionName: String): Boolean {
+    val proseTokens = wordTokens(prose, keepResultRelations = true).toList()
+    val nameTokens = wordTokens(functionName, keepResultRelations = true).toList()
+    return proseTokens == nameTokens || (nameTokens.firstOrNull() in genericActions && proseTokens == nameTokens.drop(1))
 }
 
 fun isShortRestatement(
@@ -247,9 +386,13 @@ fun isShortRestatement(
     val prose = passage.prose
     if (prose.length > 200 || contractPattern.containsMatchIn(prose) || prose.any { it in "<>+=;" }) return false
     val plainProse = linkPattern.replace(prose, "")
-    if (returnTag && alternativeResult.containsMatchIn(plainProse)) return false
     if (plainProse.isBlank()) return false
-    val nameWords = words(function.name ?: return false)
+    val functionName = function.name ?: return false
+    if (returnTag) {
+        if (alternativeResult.containsMatchIn(plainProse)) return false
+        if (resultRelation.containsMatchIn(plainProse) && !repeatsResultRelation(prose, functionName)) return false
+    }
+    val nameWords = words(functionName)
     val coreName = nameWords - genericActions
     val predicate = prose.startsWith("Whether ", ignoreCase = true) || prose.startsWith("Returns `true` when ", ignoreCase = true)
     if ('`' in prose && !predicate) return false
@@ -521,8 +664,21 @@ val kdocInspection = localInspection { psiFile, inspection ->
         if (declaration is KtObjectDeclaration || declaration is KtEnumEntry) continue
         val doc = declaration.docComment ?: continue
         if (doc.textLength > 6000) continue
-        val link = redundantSelfLink(doc, declaration) ?: continue
-        inspection.registerProblem(link, "This KDoc link points to the documented declaration itself")
+        val link = redundantSelfLink(doc, declaration)
+        if (link != null) {
+            inspection.registerProblem(link, "This KDoc link points to the documented declaration itself")
+        } else if (declaration is KtClass) {
+            val offset = repeatedDeclarationKind(doc, declaration) ?: continue
+            val highlight = psiFile.findElementAt(offset) ?: continue
+            inspection.registerProblem(highlight, "This KDoc clause repeats the declaration kind")
+        }
+    }
+    for (property in psiFile.descendantsOfType<KtProperty>()) {
+        val doc = property.docComment ?: continue
+        if (doc.textLength > 6000) continue
+        val offset = repeatedGetterCases(doc, property) ?: continue
+        val highlight = psiFile.findElementAt(offset) ?: continue
+        inspection.registerProblem(highlight, "This KDoc case list appears to repeat getter branch results")
     }
     for (function in psiFile.descendantsOfType<KtNamedFunction>()) {
         val doc = function.docComment ?: continue
@@ -531,7 +687,7 @@ val kdocInspection = localInspection { psiFile, inspection ->
         val parameterTag = repeatedParameterDescription(function, doc, parameters)
         if (parameterTag != null) {
             val subject = parameterTag.getSubjectLink() ?: parameterTag
-            inspection.registerProblem(subject, "This KDoc parameter description appears to repeat identifier wording")
+            inspection.registerProblem(subject, "This KDoc parameter description appears to repeat its name or mirror its flag values")
         }
         val links = DocLinks(doc)
         val returnTag = doc.descendantsOfType<KDocTag>().firstOrNull { it !is KDocSection && it.name == "return" }
@@ -542,7 +698,12 @@ val kdocInspection = localInspection { psiFile, inspection ->
         }
         val sections = passages(doc.text)
         if (sections.isEmpty()) continue
-        val passage = sections.firstOrNull { repeatsFlagValues(function, it, parameters, links) }
+        val passage = sections.firstOrNull { section ->
+            if ('`' !in section.prose) return@firstOrNull false
+            val name = linkNames(section.prose).filter { it in parameters }.singleOrNull() ?: return@firstOrNull false
+            val parameter = parameters.getValue(name)
+            repeatsFlagValues(function, section.prose, parameter, allowLeadingContext = true) { links.target(name) == parameter }
+        }
             ?: sections.singleOrNull()?.takeIf { isShortRestatement(function, it, parameters, links, ownerNames) }
             ?: walkThrough(function, sections, parameters, links)
             ?: continue

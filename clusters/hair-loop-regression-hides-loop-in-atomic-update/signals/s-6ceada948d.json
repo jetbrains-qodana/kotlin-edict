@@ -1,0 +1,31 @@
+{
+    "id": "s-6ceada948d",
+    "idempotencyKey": "pr-8983-7c0258d08a55153b|0|POSITIVE|native/native.tests/testData/hair/inline/infiniteLoopWithReturn.kt|09511c4b9d5049be57401d02e349e3447f53acdf|11:12",
+    "fileRevision": {
+        "path": "native/native.tests/testData/hair/inline/infiniteLoopWithReturn.kt",
+        "revision": "09511c4b9d5049be57401d02e349e3447f53acdf",
+        "expectedRanges": [
+            {
+                "start": 11,
+                "end": 12
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8983,
+        "title": "Hair: Fix crashes in irToHair and Lower",
+        "discussionMessages": [
+            "Maybe we could rewrite this test in a simpler way without atomics? It's named `infiniteLoopWithReturn` but it doesn't look like one.",
+            "Replication of \r\nhttps://github.com/JetBrains/kotlin/blob/master/kotlin-native/runtime/src/main/kotlin/kotlin/random/Random.kt\r\nthe infinite loop is inside the `updateAndFetch`. \r\n\r\nThis is also inline problem so I cannot replicate it in unit tests."
+        ],
+        "diffPositiveToNegative": "--- a/native/native.tests/testData/hair/inline/infiniteLoopWithReturn.kt\n+++ /dev/null\n@@ -1,20 +0,0 @@\n-@file:OptIn(kotlin.concurrent.atomics.ExperimentalAtomicApi::class)\n-\n-import kotlin.concurrent.atomics.*\n-\n-fun nextState(state: Long): Long = (state * 0x5DEECE66DL + 0xBL) and ((1L shl 48) - 1)\n-\n-object Seed {\n-    val state = AtomicLong(42L)\n-\n-    fun nextBits(bitCount: Int): Int {\n-        val nextState = state.updateAndFetch(::nextState)\n-        return (nextState ushr (48 - bitCount)).toInt()\n-    }\n-}\n-\n-fun main() {\n-    val expected = (nextState(42L) ushr 16).toInt()\n-    val actual = Seed.nextBits(32)\n-    if (actual != expected) error(\"expected $expected, got $actual\")\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8983#discussion_r4273471306"
+    },
+    "label": "POSITIVE",
+    "description": "The inline infinite-loop regression hides the loop inside an atomic update and surrounds it with unrelated random-state arithmetic.",
+    "provenance": {
+        "workItemId": "pr-8983-7c0258d08a55153b",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

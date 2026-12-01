@@ -1,0 +1,31 @@
+{
+    "id": "s-728db1eaaf",
+    "idempotencyKey": "pr-9414-312b61a2d09454eb|1|NEGATIVE|repo/gradle-build-conventions/test-federation-convention/src/main/kotlin/org/jetbrains/kotlin/test/federation/PlanTestFederationTask.kt|6a4c599d6d9408586e50ffa8b69a9dbc677ce83a|75:75",
+    "fileRevision": {
+        "path": "repo/gradle-build-conventions/test-federation-convention/src/main/kotlin/org/jetbrains/kotlin/test/federation/PlanTestFederationTask.kt",
+        "revision": "6a4c599d6d9408586e50ffa8b69a9dbc677ce83a",
+        "expectedRanges": [
+            {
+                "start": 75,
+                "end": 75
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9414,
+        "title": "Take forced subsets as input for `planTestFederation` task",
+        "discussionMessages": [
+            "Please check this if. It looks like there's going to be an error if test federation is enabled. ",
+            "Right, there was a bug (missing negation) - thanks for spotting that!\r\n\r\nFixed"
+        ],
+        "diffPositiveToNegative": "--- a/repo/gradle-build-conventions/test-federation-convention/src/main/kotlin/org/jetbrains/kotlin/test/federation/PlanTestFederationTask.kt\n+++ b/repo/gradle-build-conventions/test-federation-convention/src/main/kotlin/org/jetbrains/kotlin/test/federation/PlanTestFederationTask.kt\n@@ -72,7 +72,7 @@\n         val affectedDomains = if (isDefaultBranch) allDomains else affectedDomains.get()\n         val forcedSubsets = forcedSubsets.orNull.orEmpty()\n \n-        if (testFederationEnabled && forcedSubsets.isNotEmpty()) {\n+        if (!testFederationEnabled && forcedSubsets.isNotEmpty()) {\n             error(\"Illegal attempt to force subsets to $forcedSubsets while Test Federation is disabled\")\n         }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9414#discussion_r4442663104"
+    },
+    "label": "NEGATIVE",
+    "description": "The disabled-federation error is triggered only when forced subsets are nonempty and federation is disabled.",
+    "provenance": {
+        "workItemId": "pr-9414-312b61a2d09454eb",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

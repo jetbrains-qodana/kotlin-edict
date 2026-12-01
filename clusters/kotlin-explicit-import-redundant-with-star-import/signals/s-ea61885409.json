@@ -27,5 +27,6 @@
     "provenance": {
         "workItemId": "pr-9801-9bdaaeb1fbd81129",
         "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
-    }
+    },
+    "syntheticExampleId": "redundant-gradle-mpp-test-builder-import"
 }

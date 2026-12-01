@@ -1,0 +1,5 @@
+{
+    "id": "gradle-integration-test-uses-unnecessary-all-compiler-trigger",
+    "language": "Kotlin",
+    "status": "Pending"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "js-es-const-let-early-introduction",
+    "fileName": "JsCompilerArguments.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 14,
+            "end": 14
+        }
+    ]
+}

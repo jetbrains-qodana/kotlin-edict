@@ -1,5 +1,32 @@
 {
     "id": "kotlin-explicit-import-redundant-with-star-import",
     "language": "Kotlin",
-    "status": "Pending"
+    "status": "Generated",
+    "promotions": [
+        {
+            "id": "p-2b07b299c36a80eaea78c95b",
+            "inspectionDigest": "8db5c31cbaaf970b025f1800dbcacab4b5530e599ca6d359de6026a65957a440",
+            "targetBranch": "main",
+            "targetPath": "inspections/kotlin-explicit-import-redundant-with-star-import.inspection.kts",
+            "pullRequest": {
+                "provider": "github",
+                "owner": "jetbrains-qodana",
+                "repository": "kotlin-edict",
+                "id": "11",
+                "url": "https://github.com/jetbrains-qodana/kotlin-edict/pull/11"
+            },
+            "state": "ON_REVIEW",
+            "createdAt": "2026-12-01T12:05:20.706629709Z",
+            "updatedAt": "2026-12-01T12:05:20.706629709Z"
+        }
+    ],
+    "processedSignalIds": [
+        "s-259424265c",
+        "s-6a9a655dbf",
+        "s-7911cc45e2",
+        "s-b344c1ebb6",
+        "s-ea61885409",
+        "s-ec6ce1cbe0",
+        "s-ffb619121e"
+    ]
 }

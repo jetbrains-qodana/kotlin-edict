@@ -1,0 +1,25 @@
+{
+    "id": "s-2b957e5e68",
+    "idempotencyKey": "github.com/JetBrains/kotlin|edict-history|unused-kotlin-import|commit-8055f1b7a0df55d2|8055f1b7a0df55d2b1e9d3b874894766f563bcb0|POSITIVE|compiler/build-tools/kotlin-build-tools-api-tests/src/testClasspathMetadata/kotlin/ClasspathMetadataIncrementalTest.kt|160474543fc4d7a7d286177593be017fd6de8a76|22-22",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api-tests/src/testClasspathMetadata/kotlin/ClasspathMetadataIncrementalTest.kt",
+        "revision": "160474543fc4d7a7d286177593be017fd6de8a76",
+        "expectedRanges": [
+            {
+                "start": 22,
+                "end": 22
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "8055f1b7a0df55d2b1e9d3b874894766f563bcb0",
+        "url": "https://github.com/JetBrains/kotlin/commit/8055f1b7a0df55d2b1e9d3b874894766f563bcb0"
+    },
+    "label": "POSITIVE",
+    "description": "ClasspathMetadataIncrementalTest.kt imports Disabled without using it.",
+    "provenance": {
+        "workItemId": "commit-8055f1b7a0df55d2"
+    },
+    "syntheticExampleId": "unused-checker-import-in-ide-task"
+}

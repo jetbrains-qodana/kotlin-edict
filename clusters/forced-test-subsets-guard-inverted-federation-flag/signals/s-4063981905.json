@@ -1,0 +1,31 @@
+{
+    "id": "s-4063981905",
+    "idempotencyKey": "pr-9414-312b61a2d09454eb|0|POSITIVE|repo/gradle-build-conventions/test-federation-convention/src/main/kotlin/org/jetbrains/kotlin/test/federation/PlanTestFederationTask.kt|8b0fae4fee08c5056412320aaf1eb68a8815d830|75:75",
+    "fileRevision": {
+        "path": "repo/gradle-build-conventions/test-federation-convention/src/main/kotlin/org/jetbrains/kotlin/test/federation/PlanTestFederationTask.kt",
+        "revision": "8b0fae4fee08c5056412320aaf1eb68a8815d830",
+        "expectedRanges": [
+            {
+                "start": 75,
+                "end": 75
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9414,
+        "title": "Take forced subsets as input for `planTestFederation` task",
+        "discussionMessages": [
+            "Please check this if. It looks like there's going to be an error if test federation is enabled. ",
+            "Right, there was a bug (missing negation) - thanks for spotting that!\r\n\r\nFixed"
+        ],
+        "diffPositiveToNegative": "--- a/repo/gradle-build-conventions/test-federation-convention/src/main/kotlin/org/jetbrains/kotlin/test/federation/PlanTestFederationTask.kt\n+++ b/repo/gradle-build-conventions/test-federation-convention/src/main/kotlin/org/jetbrains/kotlin/test/federation/PlanTestFederationTask.kt\n@@ -72,7 +72,7 @@\n         val affectedDomains = if (isDefaultBranch) allDomains else affectedDomains.get()\n         val forcedSubsets = forcedSubsets.orNull.orEmpty()\n \n-        if (testFederationEnabled && forcedSubsets.isNotEmpty()) {\n+        if (!testFederationEnabled && forcedSubsets.isNotEmpty()) {\n             error(\"Illegal attempt to force subsets to $forcedSubsets while Test Federation is disabled\")\n         }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9414#discussion_r4442663104"
+    },
+    "label": "POSITIVE",
+    "description": "The disabled-federation error is triggered by nonempty forced subsets when federation is enabled.",
+    "provenance": {
+        "workItemId": "pr-9414-312b61a2d09454eb",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

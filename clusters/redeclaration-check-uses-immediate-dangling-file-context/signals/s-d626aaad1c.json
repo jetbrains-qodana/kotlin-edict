@@ -1,0 +1,36 @@
+{
+    "id": "s-d626aaad1c",
+    "idempotencyKey": "pr-9371-f450d2074c46e5d3|0|POSITIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/providers/LLFirConflictsFromDifferentModuleExtension.kt|4b88f74f1e62bebed00d214b5ae9ccdf2804b475|47:47,66:66",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/providers/LLFirConflictsFromDifferentModuleExtension.kt",
+        "revision": "4b88f74f1e62bebed00d214b5ae9ccdf2804b475",
+        "expectedRanges": [
+            {
+                "start": 47,
+                "end": 47
+            },
+            {
+                "start": 66,
+                "end": 66
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9371,
+        "title": "KT-79200: [LL] Report cross-file redeclarations in dangling files",
+        "discussionMessages": [
+            "Hmm, seems like this approach doesn't work when you have a copy of a dangling file? Because you don't unwrap `danglingFileContextFile` chains\n\nCheck out this case:\n```\nSubject: Dangling file copy test\n---\nIndex: analysis/analysis-api/testData/components/diagnosticsProvider/diagnostics/redeclaration/functionRedeclarationCopyOfDanglingFile.kt\nIDEA additional info:\nSubsystem: com.intellij.openapi.diff.impl.patch.CharsetEP\n<+>UTF-8\n===================================================================\ndiff --git a/analysis/analysis-api/testData/components/diagnosticsProvider/diagnostics/redeclaration/functionRedeclarationCopyOfDanglingFile.kt b/analysis/analysis-api/testData/components/diagnosticsProvider/diagnostics/redeclaration/functionRedeclarationCopyOfDanglingFile.kt\nnew file mode 100644\n--- /dev/null\t(date 1793366699103)\n+++ b/analysis/analysis-api/testData/components/diagnosticsProvider/diagnostics/redeclaration/functionRedeclarationCopyOfDanglingFile.kt\t(date 1793366699103)\n@@ -0,0 +1,10 @@\n+// COPY_OF_DANGLING_FILE\n+\n+// FILE: foo1.kt\n+fun foo(value: Int): String = \"\"\n+\n+// FILE: foo2.kt\n+fun foo(value: String): String = \"\"\n+\n+// FILE: foo3.kt\n+fun foo(value: Int): String = \"\"\n```",
+            "https://github.com/JetBrains/kotlin/commit/c2fdc118ceb9d2555b9a19e7523ea083937fdc05",
+            "Sorry I haven't added the directive implementation. But you got it right"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/providers/LLFirConflictsFromDifferentModuleExtension.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/providers/LLFirConflictsFromDifferentModuleExtension.kt\n@@ -10,7 +10,7 @@\n import org.jetbrains.kotlin.analysis.api.projectStructure.KaDanglingFileModule\n import org.jetbrains.kotlin.analysis.low.level.api.fir.projectStructure.LLFirModuleData\n import org.jetbrains.kotlin.analysis.low.level.api.fir.sessions.LLFirSession\n-import org.jetbrains.kotlin.analysis.low.level.api.fir.util.danglingFileContextFile\n+import org.jetbrains.kotlin.analysis.low.level.api.fir.util.baseDanglingFileContextFile\n import org.jetbrains.kotlin.fir.FirModuleData\n import org.jetbrains.kotlin.fir.analysis.checkers.FirConflictsFromDifferentModuleExtension\n import org.jetbrains.kotlin.fir.declarations.FirFile\n@@ -21,9 +21,9 @@\n /**\n  * [FirConflictsFromDifferentModuleExtension] for [KaDanglingFileModule]s.\n  *\n- * Declarations of a dangling file conflict with declarations of its context module, except for declarations of its context file, which\n- * the dangling file stands in for. This only applies when the dangling files stand in for files of the context module, see\n- * [conflictsWithContextModule].\n+ * Declarations of a dangling file conflict with declarations of its context module, except for declarations of its base context file\n+ * (see [baseDanglingFileContextFile]), which the dangling file stands in for. This only applies when the dangling files stand in for files\n+ * of the context module, see [conflictsWithContextModule].\n  *\n  * @param contextSession The session of [danglingFileModule]'s context module.\n  */\n@@ -32,7 +32,7 @@\n     val contextSession: LLFirSession,\n ) : FirConflictsFromDifferentModuleExtension() {\n     /**\n-     * Whether each dangling file stands in for a file of the context module, i.e., it has a context file which belongs to the context\n+     * Whether each dangling file stands in for a file of the context module, i.e., it has a base context file which belongs to the context\n      * module.\n      *\n      * Otherwise, the dangling files may be files of another module analyzed in the context module, e.g., a common file copied into\n@@ -44,7 +44,7 @@\n     val conflictsWithContextModule: Boolean by lazy(LazyThreadSafetyMode.PUBLICATION) {\n         val contextModule = danglingFileModule.contextModule\n         danglingFileModule.files.all { danglingFile ->\n-            val contextFile = danglingFile.danglingFileContextFile ?: return@all false\n+            val contextFile = danglingFile.baseDanglingFileContextFile ?: return@all false\n             KotlinProjectStructureProvider.getModule(contextFile.project, contextFile, useSiteModule = null) == contextModule\n         }\n     }\n@@ -63,7 +63,7 @@\n \n     override fun isAnalyzedInPlaceOf(useSiteFile: FirFile, targetFile: FirFile): Boolean {\n         val danglingFile = useSiteFile.psi as? KtFile ?: return false\n-        val contextFile = danglingFile.danglingFileContextFile ?: return false\n+        val contextFile = danglingFile.baseDanglingFileContextFile ?: return false\n         return targetFile.psi == contextFile && conflictsWithContextModule\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9371#discussion_r4424150315"
+    },
+    "label": "POSITIVE",
+    "description": "Redeclaration checks use only the immediate context file of a dangling copy, so a copy of another dangling file can be matched against the wrong file.",
+    "provenance": {
+        "workItemId": "pr-9371-f450d2074c46e5d3",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

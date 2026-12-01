@@ -1,0 +1,11 @@
+{
+    "id": "redundant-fir-session-import",
+    "fileName": "FirSessionImportExample.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 4,
+            "end": 4
+        }
+    ]
+}

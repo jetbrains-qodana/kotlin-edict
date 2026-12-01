@@ -1,0 +1,6 @@
+{
+    "id": "used-import-via-type-alias-name",
+    "fileName": "Workspace.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

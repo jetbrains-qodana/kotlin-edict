@@ -1,0 +1,24 @@
+{
+    "id": "s-ec6ce1cbe0",
+    "idempotencyKey": "github.com/JetBrains/kotlin|kotlin-explicit-import-redundant-with-star-import|commit-ac6633ebb71dd72d|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/tasks/DefaultKotlinJavaToolchain.kt|529811366bdb083d6a90afb81bfc393a190da3bb|26:29",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/tasks/DefaultKotlinJavaToolchain.kt",
+        "revision": "529811366bdb083d6a90afb81bfc393a190da3bb",
+        "expectedRanges": [
+            {
+                "start": 26,
+                "end": 29
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "ac6633ebb71dd72d8fa571b14148c6084e874f55"
+    },
+    "label": "POSITIVE",
+    "description": "The explicit imports of chainedFinalizeValueOnRead, property, propertyWithConvention, and providerWithLazyConvention are redundant because the existing org.jetbrains.kotlin.gradle.utils.* import already provides them.",
+    "provenance": {
+        "workItemId": "commit-ac6633ebb71dd72d"
+    },
+    "syntheticExampleId": "redundant-gradle-finalize-on-read-import"
+}

@@ -7,5 +7,6 @@
             "start": 5,
             "end": 5
         }
-    ]
+    ],
+    "contextPath": "compiler/cli/src/org/jetbrains/kotlin/cli/jvm/compiler/VfsBasedProjectEnvironment.kt"
 }

@@ -1,0 +1,11 @@
+{
+    "id": "get-classes-light-class-promise",
+    "fileName": "KtFile.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 17,
+            "end": 17
+        }
+    ]
+}

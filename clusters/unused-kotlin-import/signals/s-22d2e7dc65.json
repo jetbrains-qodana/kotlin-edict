@@ -1,0 +1,25 @@
+{
+    "id": "s-22d2e7dc65",
+    "idempotencyKey": "github.com/JetBrains/kotlin|edict-history|unused-kotlin-import|commit-8c53bf718faa015b|8c53bf718faa015beb8c32f5dd329eed3266ebec|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/ir/KotlinD8Ir.kt|32e72c24aa3530144f50bfe781622bdc5fa4d4a7|9-9",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/ir/KotlinD8Ir.kt",
+        "revision": "32e72c24aa3530144f50bfe781622bdc5fa4d4a7",
+        "expectedRanges": [
+            {
+                "start": 9,
+                "end": 9
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "8c53bf718faa015beb8c32f5dd329eed3266ebec",
+        "url": "https://github.com/JetBrains/kotlin/commit/8c53bf718faa015beb8c32f5dd329eed3266ebec"
+    },
+    "label": "POSITIVE",
+    "description": "KotlinD8Ir.kt imports ObjectFactory without using it.",
+    "provenance": {
+        "workItemId": "commit-8c53bf718faa015b"
+    },
+    "syntheticExampleId": "unused-gradle-usage-import-source-set-factory"
+}

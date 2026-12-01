@@ -1,0 +1,25 @@
+{
+    "id": "s-2ee4d2a28a",
+    "idempotencyKey": "github.com/JetBrains/kotlin|edict-history|unused-kotlin-import|commit-8c53bf718faa015b|8c53bf718faa015beb8c32f5dd329eed3266ebec|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/mpp/MppMetadataResolutionIT.kt|32e72c24aa3530144f50bfe781622bdc5fa4d4a7|32-32",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/mpp/MppMetadataResolutionIT.kt",
+        "revision": "32e72c24aa3530144f50bfe781622bdc5fa4d4a7",
+        "expectedRanges": [
+            {
+                "start": 32,
+                "end": 32
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "8c53bf718faa015beb8c32f5dd329eed3266ebec",
+        "url": "https://github.com/JetBrains/kotlin/commit/8c53bf718faa015beb8c32f5dd329eed3266ebec"
+    },
+    "label": "POSITIVE",
+    "description": "MppMetadataResolutionIT.kt imports ParameterizedTest without using it.",
+    "provenance": {
+        "workItemId": "commit-8c53bf718faa015b"
+    },
+    "syntheticExampleId": "unused-checker-import-in-ide-task"
+}

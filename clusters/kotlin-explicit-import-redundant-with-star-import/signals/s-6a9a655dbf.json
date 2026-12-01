@@ -1,0 +1,24 @@
+{
+    "id": "s-6a9a655dbf",
+    "idempotencyKey": "github.com/JetBrains/kotlin|kotlin-explicit-import-redundant-with-star-import|commit-f36fd6de4eb5c251|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/tasks/GradleCompileTaskProvider.kt|5a661b0bdb1cc1f21476acca65831ae8a48b9b8b|25:27",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/tasks/GradleCompileTaskProvider.kt",
+        "revision": "5a661b0bdb1cc1f21476acca65831ae8a48b9b8b",
+        "expectedRanges": [
+            {
+                "start": 25,
+                "end": 27
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "f36fd6de4eb5c251b4ed26bf69b9c7e768701cc6"
+    },
+    "label": "POSITIVE",
+    "description": "The explicit imports of kotlinErrorsDir, kotlinSessionsDir, and property are redundant because the existing org.jetbrains.kotlin.gradle.utils.* import already provides them.",
+    "provenance": {
+        "workItemId": "commit-f36fd6de4eb5c251"
+    },
+    "syntheticExampleId": "redundant-gradle-sessions-dir-import"
+}

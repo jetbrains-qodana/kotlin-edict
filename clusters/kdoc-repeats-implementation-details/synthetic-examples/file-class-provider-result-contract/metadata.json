@@ -1,0 +1,7 @@
+{
+    "id": "file-class-provider-result-contract",
+    "fileName": "FileClassProviderResultContract.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtFileClassProvider.kt"
+}

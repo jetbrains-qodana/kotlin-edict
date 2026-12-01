@@ -1,0 +1,32 @@
+{
+    "id": "s-d097d90cde",
+    "idempotencyKey": "pr-9453-943f09f3abbd31e1|0|NEGATIVE|libraries/stdlib/samples/test/samples/text/strings.kt|61bfede6929c9643ed1459a3671840daa9be51e3|170:170",
+    "fileRevision": {
+        "path": "libraries/stdlib/samples/test/samples/text/strings.kt",
+        "revision": "61bfede6929c9643ed1459a3671840daa9be51e3",
+        "expectedRanges": [
+            {
+                "start": 170,
+                "end": 170
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9453,
+        "title": "[stdlib] Added samples for CharSequence.find function",
+        "discussionMessages": [
+            "Thank you for your contribution! Just one note.",
+            "Let's have one more positive example, with `it.isDigit()` maybe. WDYT?",
+            "@nikolaykasyanov agreed. Added in [61bfede](https://github.com/JetBrains/kotlin/pull/9453/commits/61bfede6929c9643ed1459a3671840daa9be51e3)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/stdlib/samples/test/samples/text/strings.kt\n+++ b/libraries/stdlib/samples/test/samples/text/strings.kt\n@@ -167,6 +167,7 @@\n         val text = \"a1b2c3d4e5\"\n \n         assertPrints(text.find { it.isLetter() }, \"a\")\n+        assertPrints(text.find { it.isDigit() }, \"1\")\n         assertPrints(text.find { it.isUpperCase() }, \"null\")\n         assertPrints(\"\".find { it.isLowerCase() }, \"null\")\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9453#discussion_r4440274608"
+    },
+    "label": "NEGATIVE",
+    "description": "The CharSequence.find sample demonstrates a successful digit match and shows that it returns the first matching digit.",
+    "provenance": {
+        "workItemId": "pr-9453-943f09f3abbd31e1",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

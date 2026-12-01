@@ -1,0 +1,7 @@
+{
+    "id": "kdoc-return-tag-identifies-annotation-owner",
+    "fileName": "AnnotationOwnerClassId.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/annotations/AnnotationsProvider.kt"
+}

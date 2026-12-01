@@ -1,0 +1,11 @@
+{
+    "id": "redundant-gradle-finalize-on-read-import",
+    "fileName": "DefaultKotlinJavaToolchain.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 8,
+            "end": 8
+        }
+    ]
+}

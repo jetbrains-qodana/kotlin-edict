@@ -1,0 +1,6 @@
+{
+    "id": "used-import-qualifies-inherited-kdoc-member",
+    "fileName": "FileStreamBehavior.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

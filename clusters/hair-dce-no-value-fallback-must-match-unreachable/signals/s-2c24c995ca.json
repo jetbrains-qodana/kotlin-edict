@@ -1,0 +1,35 @@
+{
+    "id": "s-2c24c995ca",
+    "idempotencyKey": "pr-8983-9eb3dff4a50d615a|2|POSITIVE|native/hair/compiler/src/commonMain/kotlin/hair/ir/IrManipulation.kt|09511c4b9d5049be57401d02e349e3447f53acdf|62:62",
+    "fileRevision": {
+        "path": "native/hair/compiler/src/commonMain/kotlin/hair/ir/IrManipulation.kt",
+        "revision": "09511c4b9d5049be57401d02e349e3447f53acdf",
+        "expectedRanges": [
+            {
+                "start": 62,
+                "end": 62
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8983,
+        "title": "Hair: Fix crashes in irToHair and Lower",
+        "discussionMessages": [
+            "When can this happen?",
+            "When DCE eliminates a value node that is also controlled. \r\nThis was happening together with that infinite loop function but I didn't isolate it as its own bug. I made a unit test specifically for this",
+            "I still don't fully understand. DCE kills dead blocks by replaceing the BlockEntry with Unreachable, which causes transitive destruction of the block's control spine. Well, the `replacement is BlockExit` will hold for Unreachable replacement, true. But where does `replacement is BlockEntry` come from? Let's be more intentional here.",
+            "That might've been just my mistake. I'm removing the `replacement is BlockEntry` check. Thanks.",
+            "Then if we expect it to only be `Unreachable` and not other `BlockExit`s let's maybe write an explicit check for `Unreachable` and a comment on why this happens?",
+            "What I want to say is that we're clearly handling some corner case here"
+        ],
+        "diffPositiveToNegative": "--- a/native/hair/compiler/src/commonMain/kotlin/hair/ir/IrManipulation.kt\n+++ b/native/hair/compiler/src/commonMain/kotlin/hair/ir/IrManipulation.kt\n@@ -58,8 +58,9 @@\n                 (node as? Controlling)?.nextOrNull?.let {\n                     it.control = normal as Controlling\n                 }\n+                // DCE replaces ValueNodes with Unreachable\n                 val valueReplacement =\n-                    if (node is ValueNode && (replacement is BlockExit || replacement is BlockEntry)) context(nodeBuilder) { NoValue() }\n+                    if (node is ValueNode && (replacement is Unreachable)) context(nodeBuilder) { NoValue() }\n                     else replacement\n                 node.replaceValueUsesAndKill(valueReplacement)\n             } else {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8983#discussion_r4273424883"
+    },
+    "label": "POSITIVE",
+    "description": "The NoValue fallback matches every BlockExit even though the dead-code elimination corner case produces Unreachable specifically.",
+    "provenance": {
+        "workItemId": "pr-8983-9eb3dff4a50d615a",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

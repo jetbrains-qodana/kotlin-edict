@@ -1,0 +1,11 @@
+{
+    "id": "redundant-cone-class-like-type-import",
+    "fileName": "ConeClassLikeTypeImportExample.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

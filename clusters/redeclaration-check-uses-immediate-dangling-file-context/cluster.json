@@ -1,0 +1,5 @@
+{
+    "id": "redeclaration-check-uses-immediate-dangling-file-context",
+    "language": "Kotlin",
+    "status": "Pending"
+}

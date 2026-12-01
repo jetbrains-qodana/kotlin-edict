@@ -1,0 +1,212 @@
+{
+    "inspectionHash": "57dfb1058e7e9da1bada8273c1efdc9e151d523093454bab6dd3f4954b812446",
+    "exampleSetDigest": "29ba8aa9fe7ef9179dd66dc641555a7e5b19a9a74ab0b3c0ef69d88dea9168f5",
+    "examples": {
+        "unused-checker-import-in-ide-task": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 3,
+            "weight": 3
+        },
+        "unused-compiler-plugin-registrar-import": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 17,
+            "weight": 17
+        },
+        "unused-component-import-with-member-destructuring": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-extension-import-with-member-selector": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 3,
+            "weight": 3
+        },
+        "unused-extensions-storage-import": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 4,
+            "weight": 4
+        },
+        "unused-gradle-getvalue-with-explicit-creation": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "unused-gradle-usage-import-source-set-factory": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 2,
+            "weight": 2
+        },
+        "unused-ide-dependencies-checker-extension": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-ide-dependency-result-import": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 2,
+            "weight": 2
+        },
+        "unused-import-matching-kdoc-param": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-import-matching-qualified-kdoc-selector": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-import-shadowed-by-inherited-kdoc-qualifier": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-import-shadowed-by-parameter": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-import-with-fully-qualified-type": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-js-arguments-impl-import": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-js-module-es-constant-import": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-junit-static-assertion-import": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-maybe-create-resolvable-import-in-source-set-factory": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "unused-named-extension-with-gradle-member": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 3,
+            "weight": 3
+        },
+        "unused-path-writetext-import-in-diagnostics-test": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 3,
+            "weight": 3
+        },
+        "unused-projects-evaluated-checker-import-in-ide-task": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-setvalue-for-read-only-delegate": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unused-source-set-usage-by-name-extension": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 5,
+            "weight": 5
+        },
+        "unused-webpack-mode-import-in-swc-config": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "used-import-calls-companion-invoke": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "used-import-in-kdoc-link-only": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "used-import-qualifies-companion-extension": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "used-import-qualifies-companion-function": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 7,
+            "weight": 7
+        },
+        "used-import-qualifies-companion-property": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 6,
+            "weight": 6
+        },
+        "used-import-qualifies-inherited-kdoc-member": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "used-import-via-type-alias-name": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "used-path-division-operator-import": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "8fd4c30c488254ab0a0d81493162a037e672af79",
+        "totalFindings": 618,
+        "reviewedFindings": 45,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/88VvyP"
+    },
+    "inspectionName": "Unused explicit Kotlin import",
+    "inspectionDescription": "<html><body>Reports resolved explicit Kotlin imports with no detected use in the same file.\nThe inspection checks ordinary references, implicit convention calls, and KDoc names,\nand does not report an import when a potential use cannot be resolved.</body></html>",
+    "tp": 56,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9824561403508771,
+    "f1": 0.9911504424778761
+}

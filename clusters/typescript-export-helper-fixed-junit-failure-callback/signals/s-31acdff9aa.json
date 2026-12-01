@@ -1,0 +1,30 @@
+{
+    "id": "s-31acdff9aa",
+    "idempotencyKey": "pr-9278-8c987fcea5d77cf6|1|NEGATIVE|js/js.tests/testFixtures/org/jetbrains/kotlin/js/test/converters/AnalysisApiBasedDtsGeneratorFacade.kt|91d4bc9cc89e83d7d8b718905ff4e04a7f89d2ec|111:111",
+    "fileRevision": {
+        "path": "js/js.tests/testFixtures/org/jetbrains/kotlin/js/test/converters/AnalysisApiBasedDtsGeneratorFacade.kt",
+        "revision": "91d4bc9cc89e83d7d8b718905ff4e04a7f89d2ec",
+        "expectedRanges": [
+            {
+                "start": 111,
+                "end": 111
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9278,
+        "title": "[K/JS, KGP] Add diagnostic reporter to standalone .d.ts generator",
+        "discussionMessages": [
+            "I meant moving the `JUnit5Assertions.fail` call to `runTypeScriptExportOrFail` and deleting the functional parameter."
+        ],
+        "diffPositiveToNegative": "--- a/js/js.tests/testFixtures/org/jetbrains/kotlin/js/test/converters/AnalysisApiBasedDtsGeneratorFacade.kt\n+++ b/js/js.tests/testFixtures/org/jetbrains/kotlin/js/test/converters/AnalysisApiBasedDtsGeneratorFacade.kt\n@@ -46,15 +46,11 @@\n             additionalExportedDeclarationNames = configuration.additionalExportedDeclarationNames,\n         )\n \n-        inline fun runTypeScriptExportOrFail(\n-            klibs: List<KlibInputModule<TypeScriptModuleConfig>>,\n-            config: TypeScriptExportConfig,\n-            fail: (() -> String) -> Nothing,\n-        ): List<File> {\n+        fun runTypeScriptExportOrFail(klibs: List<KlibInputModule<TypeScriptModuleConfig>>, config: TypeScriptExportConfig): List<File> {\n             val diagnosticsCollector = DiagnosticsCollectorImpl()\n             val result = runTypeScriptExport(klibs, config, diagnosticsCollector)\n             if (diagnosticsCollector.hasErrors) {\n-                fail {\n+                JUnit5Assertions.fail {\n                     diagnosticsCollector.diagnostics.joinToString(separator = \"\\n\", prefix = \"TypeScript export reported errors:\\n\") {\n                         val location = (it as? KtDiagnosticWithoutSource)?.location?.let { location -> \" (at $location)\" }.orEmpty()\n                         \"${it.factoryName}: ${it.renderMessage()}$location\"\n@@ -112,7 +108,7 @@\n                 add(createInputModule(module))\n             }\n \n-            runTypeScriptExportOrFail(inputModules, config, JUnit5Assertions::fail)\n+            runTypeScriptExportOrFail(inputModules, config)\n         }\n \n         // TODO(KT-88562): This result is not used down the pipeline, so it doesn't matter what we put here. We need to refactor this\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9278#discussion_r4389199393"
+    },
+    "label": "NEGATIVE",
+    "description": "The TypeScript export test call has no failure-handler argument because the helper handles export errors with the JUnit 5 assertion itself.",
+    "provenance": {
+        "workItemId": "pr-9278-8c987fcea5d77cf6",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

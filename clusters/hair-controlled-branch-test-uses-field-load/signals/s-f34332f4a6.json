@@ -1,0 +1,30 @@
+{
+    "id": "s-f34332f4a6",
+    "idempotencyKey": "pr-8983-778de249befb0563|1|NEGATIVE|native/hair/compiler/src/commonTest/kotlin/hair/ir/opt/SimplificationTest.kt|b83d85902ce6e297d24129887f60127493d8a7eb|44:44",
+    "fileRevision": {
+        "path": "native/hair/compiler/src/commonTest/kotlin/hair/ir/opt/SimplificationTest.kt",
+        "revision": "b83d85902ce6e297d24129887f60127493d8a7eb",
+        "expectedRanges": [
+            {
+                "start": 44,
+                "end": 44
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8983,
+        "title": "Hair: Fix crashes in irToHair and Lower",
+        "discussionMessages": [
+            "`LoadField` is probably not the best candidate here, because we have plans to make it floating at some point. Let's replace it with a Call instead."
+        ],
+        "diffPositiveToNegative": "--- a/native/hair/compiler/src/commonTest/kotlin/hair/ir/opt/SimplificationTest.kt\n+++ b/native/hair/compiler/src/commonTest/kotlin/hair/ir/opt/SimplificationTest.kt\n@@ -6,6 +6,7 @@\n import hair.sym.HairType\n import hair.test.Cls\n import hair.test.Fld\n+import hair.test.Fun\n import hair.test.Var\n import hair.transform.buildSSA\n import hair.utils.printGraphviz\n@@ -34,14 +35,13 @@\n     // if (true) v = 42 else v = obj.value; return v\n     @Test\n     fun testIfTrueWithControlledValueInDeadBranch() = withTestSession {\n-        val field = Fld(\"value\", HairType.INT, Cls(\"C\"))\n+        val func = Fun(\"foo\")\n         buildInitialIR {\n             val v = Var.nextNumbered()\n-            val obj = Param(0)\n             branch(\n                 True(),\n                 { AssignVar(v)(Const(42)) },\n-                { AssignVar(v)(LoadField(field)(obj)) },   // controlled value in the dead branch\n+                { AssignVar(v)(InvokeStatic(func)(callArgs = arrayOf<Node>())) },   // controlled value in the dead branch\n             )\n             Return(ReadVar(v))\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8983#discussion_r4317324448"
+    },
+    "label": "NEGATIVE",
+    "description": "The dead-branch simplification test uses a static call to produce its controlled value without depending on field-load scheduling.",
+    "provenance": {
+        "workItemId": "pr-8983-778de249befb0563",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

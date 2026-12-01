@@ -1,0 +1,24 @@
+{
+    "id": "s-ffb619121e",
+    "idempotencyKey": "github.com/JetBrains/kotlin|kotlin-explicit-import-redundant-with-star-import|commit-7e99bf10d6dd04b0|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirSubstitutorProvider.kt|2035d586ae6e3e028cb762911217781e077efced|30:30",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirSubstitutorProvider.kt",
+        "revision": "2035d586ae6e3e028cb762911217781e077efced",
+        "expectedRanges": [
+            {
+                "start": 30,
+                "end": 30
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "7e99bf10d6dd04b037ffbf4b04b0ed7e89ec1929"
+    },
+    "label": "POSITIVE",
+    "description": "The explicit import of ConeTypeParameterLookupTag is redundant because the existing org.jetbrains.kotlin.fir.types.* import already provides it.",
+    "provenance": {
+        "workItemId": "commit-7e99bf10d6dd04b0"
+    },
+    "syntheticExampleId": "redundant-cone-class-like-type-import"
+}

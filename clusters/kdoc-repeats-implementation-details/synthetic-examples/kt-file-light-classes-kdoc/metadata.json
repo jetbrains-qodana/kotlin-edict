@@ -1,0 +1,11 @@
+{
+    "id": "kt-file-light-classes-kdoc",
+    "fileName": "KtFile.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 17,
+            "end": 17
+        }
+    ]
+}

@@ -1,0 +1,5 @@
+{
+    "id": "floating-point-rounding-tests-omit-integral-precision-boundaries",
+    "language": "Kotlin",
+    "status": "Pending"
+}

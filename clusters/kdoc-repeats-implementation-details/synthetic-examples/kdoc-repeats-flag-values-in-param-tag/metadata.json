@@ -1,0 +1,11 @@
+{
+    "id": "kdoc-repeats-flag-values-in-param-tag",
+    "fileName": "StrictValidationKdoc.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 2
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "id": "redundant-gradle-sessions-dir-import",
+    "fileName": "GradleSessionsDirImportExample.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 8,
+            "end": 8
+        }
+    ]
+}

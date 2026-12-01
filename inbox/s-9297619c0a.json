@@ -1,0 +1,30 @@
+{
+    "id": "s-9297619c0a",
+    "idempotencyKey": "pr-8817-f3fb4dcf8bb1d384|0|POSITIVE|kotlin-native/runtime/src/main/cpp/KotlinMath.cpp|f841debcc5af385b88cdf5461ce130ddc0ae06c0|262:262",
+    "fileRevision": {
+        "path": "kotlin-native/runtime/src/main/cpp/KotlinMath.cpp",
+        "revision": "f841debcc5af385b88cdf5461ce130ddc0ae06c0",
+        "expectedRanges": [
+            {
+                "start": 262,
+                "end": 262
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8817,
+        "title": "[K/N][stdlib] Make k.math.round independent from global rounding mode",
+        "discussionMessages": [
+            "```suggestion\n    // The check also guarantees that x can be cast to int32_t below without undefined behavior.\n```"
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/runtime/src/main/cpp/KotlinMath.cpp\n+++ b/kotlin-native/runtime/src/main/cpp/KotlinMath.cpp\n@@ -257,10 +292,18 @@\n KFloat Kotlin_math_roundf(KFloat x) {\n #if KONAN_USE_BUILTIN_ROUNDEVEN\n     return __builtin_roundevenf(x);\n-#else\n-    // Check if x is already integral, infinity or NaN. The inverted condition short-circuits NaNs.\n-    // It also guarantees that x can be cast to int32_t below without undefined behavior.\n+#elif KONAN_USE_RUNTIME_SSE41_ROUNDEVEN\n+    if (__builtin_cpu_supports(\"sse4.1\")) {\n+        return roundevenfSse41(x);\n+    }\n+#endif\n+    // If |x| >= 2^23, x is already integral or infinity. The condition is inverted to also be true on NaN.\n+    // The check also guarantees that the cast of x to int32_t below is defined.\n     if (!(fabsf(x) < 0x1p23f)) {\n+        if (__builtin_isnan(x)) {\n+            // Arithmetic quiets signaling NaNs, preserving the rest of their payload, just like roundevenf.\n+            return x + x;\n+        }\n         return x;\n     }\n \n@@ -275,7 +318,6 @@\n     }\n \n     return copysignf(rounded, x);\n-#endif\n }\n \n KFloat Kotlin_math_absf(KFloat x) { return fabsf(x); }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8817#discussion_r4284858334"
+    },
+    "label": "POSITIVE",
+    "description": "The float-rounding comment uses an unclear pronoun for the range check that makes the conversion to int32_t safe.",
+    "provenance": {
+        "workItemId": "pr-8817-f3fb4dcf8bb1d384",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

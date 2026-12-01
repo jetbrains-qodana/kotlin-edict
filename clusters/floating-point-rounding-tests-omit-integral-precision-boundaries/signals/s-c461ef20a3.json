@@ -1,0 +1,30 @@
+{
+    "id": "s-c461ef20a3",
+    "idempotencyKey": "pr-8817-72d71b214e605fc4|1|NEGATIVE|libraries/stdlib/test/numbers/MathTest.kt|f12d0b8172f47434d1ebf71e610371e002cc3f28|238:238",
+    "fileRevision": {
+        "path": "libraries/stdlib/test/numbers/MathTest.kt",
+        "revision": "f12d0b8172f47434d1ebf71e610371e002cc3f28",
+        "expectedRanges": [
+            {
+                "start": 238,
+                "end": 238
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8817,
+        "title": "[K/N][stdlib] Make k.math.round independent from global rounding mode",
+        "discussionMessages": [
+            "```suggestion\n        for (value in listOf(Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY, 0.0, 1.0, -10.0, intBoundary, -intBoundary)) {\n```"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/stdlib/test/numbers/MathTest.kt\n+++ b/libraries/stdlib/test/numbers/MathTest.kt\n@@ -235,7 +235,7 @@\n         val intBoundary = 2.0.pow(52)\n \n         // Special & integral values\n-        for (value in listOf(Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY, 0.0, 1.0, -10.0)) {\n+        for (value in listOf(Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY, 0.0, 1.0, -10.0, intBoundary, -intBoundary)) {\n             assertEquals(value, ceil(value))\n             assertEquals(value, floor(value))\n             assertEquals(value, truncate(value))\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8817#discussion_r4422063161"
+    },
+    "label": "NEGATIVE",
+    "description": "The Double rounding test checks that ceiling, floor, truncation, and rounding preserve both signs of the integral precision boundary.",
+    "provenance": {
+        "workItemId": "pr-8817-72d71b214e605fc4",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

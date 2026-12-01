@@ -96,6 +96,14 @@
         "precision": 1.0
     },
     {
+        "clusterId": "build-option-availability-before-documented-release",
+        "digest": "9c20a230dfbcf66ea5df6da51435c5155531bc9f9df1a0e6cc140d9f9e9d83ac",
+        "path": "inspections/build-option-availability-before-documented-release.inspection.kts",
+        "inspectionName": "Build option availability predates its documented release",
+        "inspectionDescription": "<html><body>\nReports a directly specified Build Tools option availability version that is earlier than the explicit\n<code>@since</code> version on the same option property. Review whether the documented API release\nand the supported compiler release are intentionally different or whether one needs correction.\nThis inspection does not infer a release from the branch or release schedule.\n</body></html>",
+        "precision": 1.0
+    },
+    {
         "clusterId": "builder-default-comment-omits-runtime-evaluation",
         "digest": "aa051d0163681e6965d01afbc829562cb28e51cb54fcb54edd073dee400dc38d",
         "path": "inspections/builder-default-comment-omits-runtime-evaluation.inspection.kts",
@@ -117,6 +125,14 @@
         "path": "inspections/compiler-diagnostic-supported-only-for-wording.inspection.kts",
         "inspectionName": "Placement of 'only' in compiler diagnostic wording",
         "inspectionDescription": "<html><body>\nReports forms such as <code>is supported only for</code> in literal message text, including adjacent\nstring literals, passed to recognized compiler diagnostic APIs or their direct same-file wrappers.\nFor consistent wording, use <code>is only supported for</code>.\n</body></html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "copy-inherited-state-during-construction",
+        "digest": "31e7d4c06c64b9e08fd87cce2ae8dd8d5b2ecda50126f5755baa8ee320f34906",
+        "path": "inspections/copy-inherited-state-during-construction.inspection.kts",
+        "inspectionName": "State copy separated from construction",
+        "inspectionDescription": "<p>Reports an overridable method introduced by a class whose body directly assigns the class's\nmutable properties with backing fields or delegates from the corresponding properties of another\ninstance. The method may then return its own receiver for chaining. Also reports calls to\nthese same-file copy helpers when a newly constructed subclass instance copies from the current\ninstance, including inside standard <code>also</code> and <code>apply</code> blocks. A call finding\ntakes precedence over reporting its helper's declaration.</p>\n<p>Consider delegating to a superclass copy constructor so subclass copy paths do not have to\nremember a separate method call to copy superclass state.</p>",
         "precision": 1.0
     },
     {

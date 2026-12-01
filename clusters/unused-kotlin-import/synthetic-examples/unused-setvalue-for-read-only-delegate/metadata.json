@@ -1,0 +1,11 @@
+{
+    "id": "unused-setvalue-for-read-only-delegate",
+    "fileName": "ReadOnlySettings.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 1,
+            "end": 1
+        }
+    ]
+}

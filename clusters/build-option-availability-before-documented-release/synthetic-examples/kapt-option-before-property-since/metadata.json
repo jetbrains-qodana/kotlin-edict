@@ -1,0 +1,12 @@
+{
+    "id": "kapt-option-before-property-since",
+    "fileName": "KaptConfiguration.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 22,
+            "end": 22
+        }
+    ],
+    "contextPath": "compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/jvm/operations/JvmCompilationOperation.kt"
+}

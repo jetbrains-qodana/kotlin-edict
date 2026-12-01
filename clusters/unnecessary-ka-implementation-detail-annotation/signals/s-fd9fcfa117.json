@@ -1,0 +1,31 @@
+{
+    "id": "s-fd9fcfa117",
+    "idempotencyKey": "pr-9242-0efba5603cf51bbb|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/resolution/KaFirImplicitInvokeCall.kt|060864985dbfd251fa05470c8781c611a8185335|20:20",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/resolution/KaFirImplicitInvokeCall.kt",
+        "revision": "060864985dbfd251fa05470c8781c611a8185335",
+        "expectedRanges": [
+            {
+                "start": 20,
+                "end": 20
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9242,
+        "title": "KT-90645: Clean up analysis-api-fir after the impl-base merge",
+        "discussionMessages": [
+            "/final",
+            "The `@KaImplementationDetail` looks unnecessary here."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/resolution/KaFirImplicitInvokeCall.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/resolution/KaFirImplicitInvokeCall.kt\n@@ -5,7 +5,6 @@\n \n package org.jetbrains.kotlin.analysis.api.fir.resolution\n \n-import org.jetbrains.kotlin.analysis.api.KaImplementationDetail\n import org.jetbrains.kotlin.analysis.api.lifetime.KaLifetimeToken\n import org.jetbrains.kotlin.analysis.api.lifetime.withValidityAssertion\n import org.jetbrains.kotlin.analysis.api.resolution.KaImplicitInvokeCall\n@@ -17,7 +16,6 @@\n import org.jetbrains.kotlin.analysis.api.types.KaType\n import org.jetbrains.kotlin.psi.KtExpression\n \n-@KaImplementationDetail\n // This suppression is required to preserve the semantic compatibility with KaSimpleFunctionCall.\n // It is safe since effectively type parameters are the same\n @Suppress(\"INCONSISTENT_TYPE_PARAMETER_VALUES\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9242#discussion_r4441578976"
+    },
+    "label": "POSITIVE",
+    "description": "The internal implicit-invoke call implementation unnecessarily carries @KaImplementationDetail.",
+    "provenance": {
+        "workItemId": "pr-9242-0efba5603cf51bbb",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

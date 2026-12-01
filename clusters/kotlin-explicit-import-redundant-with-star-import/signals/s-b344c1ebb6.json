@@ -1,0 +1,24 @@
+{
+    "id": "s-b344c1ebb6",
+    "idempotencyKey": "github.com/JetBrains/kotlin|kotlin-explicit-import-redundant-with-star-import|commit-ed16966589672954|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/annotations/firAnnotationUtils.kt|a626d730d05fb3de2813630ef2dc99f7b8bcabd1|29:29",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/annotations/firAnnotationUtils.kt",
+        "revision": "a626d730d05fb3de2813630ef2dc99f7b8bcabd1",
+        "expectedRanges": [
+            {
+                "start": 29,
+                "end": 29
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "ed1696658967295451c9bad399f59ca22d3218d0"
+    },
+    "label": "POSITIVE",
+    "description": "The explicit import of ClassId is redundant because the existing org.jetbrains.kotlin.name.* import already provides it.",
+    "provenance": {
+        "workItemId": "commit-ed16966589672954"
+    },
+    "syntheticExampleId": "redundant-cone-class-like-type-import"
+}

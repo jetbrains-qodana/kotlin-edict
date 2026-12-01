@@ -1,0 +1,31 @@
+{
+    "id": "s-2deec613fe",
+    "idempotencyKey": "pr-9226-b862eb6547fc8d0f|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt|d216bc22114bb0a0c2f24c110cc89b4add9a8d22|377:379",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt",
+        "revision": "d216bc22114bb0a0c2f24c110cc89b4add9a8d22",
+        "expectedRanges": [
+            {
+                "start": 377,
+                "end": 379
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9226,
+        "title": "[Gradle] Migrate Native tasks to Worker API",
+        "discussionMessages": [
+            "The ToolArguments we can already make java.io.Serializable and then we should be able to pass it around as a Property<ToolArguments>",
+            "Good point: [0d567f9](https://github.com/JetBrains/kotlin/pull/9226/commits/0d567f99e518cf6a296fb709a2d57e8c84bd25ad)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolRunner.kt\n@@ -343,7 +279,5 @@\n         val shouldRunInProcessMode: Boolean,\n         val compilerArgumentsLogLevel: KotlinCompilerArgumentsLogLevel,\n         val arguments: List<String>,\n-    )\n+    ) : java.io.Serializable\n \n-    /**\n-     * Flat, worker-safe representation of a single [runTool] invocation: the [ToolSpec]/[ToolArguments] that\n@@ -360,23 +291,9 @@\n         val classLoadersCachingService: Property<ClassLoadersCachingBuildService>\n         val fusService: Property<BuildFusService<out BuildFusService.Parameters>?>\n \n-        // ToolSpec\n-        val displayName: Property<String>\n-        val optionalToolName: Property<String>\n-        val mainClass: Property<String>\n-        val daemonEntryPoint: Property<String>\n-        val classpath: ConfigurableFileCollection\n-        val jvmArgs: ListProperty<String>\n-        val shouldPassArgumentsViaArgFile: Property<Boolean>\n-        val collectNativeCompilerMetrics: Property<Boolean>\n-        val systemProperties: MapProperty<String, String>\n-        val environment: MapProperty<String, String>\n-        val environmentBlacklist: SetProperty<String>\n+        val toolSpec: Property<ToolSpec>\n \n-        // ToolArguments\n-        val shouldRunInProcessMode: Property<Boolean>\n-        val compilerArgumentsLogLevel: Property<KotlinCompilerArgumentsLogLevel>\n-        val arguments: ListProperty<String>\n+        val toolArguments: Property<ToolArguments>\n \n         // Task path to report collected metrics back to via TaskExecutionResults, if any - see runToolWithWorkers.\n         val taskPath: Property<String>\n@@ -394,7 +311,7 @@\n             val runner = objectFactory.newInstance<KotlinNativeToolRunner>(\n                 objectFactory.property<BuildMetricsReporter<BuildTimeMetric, BuildPerformanceMetric>>(metricsReporter),\n                 parameters.classLoadersCachingService,\n-                parameters.toToolSpec(objectFactory),\n+                parameters.toolSpec.get(),\n                 parameters.fusService,\n             )\n             try {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9226#discussion_r4423513899"
+    },
+    "label": "POSITIVE",
+    "description": "Worker parameters flatten a single argument record into three Gradle properties that must be copied and reassembled separately.",
+    "provenance": {
+        "workItemId": "pr-9226-b862eb6547fc8d0f",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

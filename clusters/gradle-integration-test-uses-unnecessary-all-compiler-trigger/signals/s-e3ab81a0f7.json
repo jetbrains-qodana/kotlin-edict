@@ -1,0 +1,38 @@
+{
+    "id": "s-e3ab81a0f7",
+    "idempotencyKey": "pr-9205-603dae7cb300f766|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/mpp/SeparateKmpCompilationIT.kt|474484e78105bf304b84aea96d9b6ca27bc093de|259:259,266:266",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/mpp/SeparateKmpCompilationIT.kt",
+        "revision": "474484e78105bf304b84aea96d9b6ca27bc093de",
+        "expectedRanges": [
+            {
+                "start": 259,
+                "end": 259
+            },
+            {
+                "start": 266,
+                "end": 266
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9205,
+        "title": "Mark tests with federal CI annotations",
+        "discussionMessages": [
+            "I would again, like to challenge how we are testing the actual backends here? Isn't this testing the integration between KGP and CompilerInfrastrcture + Frontend?",
+            "Similar question for the remaining tests here in this class: \nCan you reason how those tests add value to the backends? What is it actually asserting?",
+            "> how we are testing the actual backends here?\r\n\r\nI want us to drop all annotations that are not specific to a set of platforms (e.g. `Native`) because I think that, gauging from a KGP IT, whether something is FE, CBE, or a specific platform BE (or especially CompilerInfrastructure) related is unnecessary complexity that doesn't save a lot of runtime. As a KGP IT maintainer, you need to have expertise in these domains to understand to what extent the assertions in the test are going to show a potential regression in either of these domains.\r\n\r\nSo I marked everything as either a Gradle integration test (which should be the majority of tests in `kotlin-gradle-plugin-integration-tests`) or a broad platform test, so that it runs as a smoke test for this platform and any of its dependency domains, regardless of whether an assertion in the test might be.\r\n\r\nI hope the next step we take with `kotlin-gradle-plugin-integration-tests` is that we split it into a base API for writing e2es and then other teams can move the majority of non `Gradle`-marked tests and maintain the impact annotations with necessary accuracy.",
+            "> I want us to drop all annotations that are not specific to a set of platforms (e.g., Native) because I think that, gauging from a KGP IT, whether something is FE, CBE, or a specific platform BE (or especially CompilerInfrastructure) related is unnecessary complexity that doesn't save a lot of runtime.\r\n\r\nYes, these KGP ITs should really not test those components. However, I would like to challenge your conclusion: If you're just writing a KGP IT, then you should **not** run this KGP on changes to the compiler. \r\nWhen in doubt, do **not** add contracts. If you know that a test or assertion depends on changes to another domain, then annotate it. A wildcard as proposed here is not idiomatic to our goals.",
+            "PTAL, I added a `reason` field and an opt-in. I will try to prioritize extracting the library for making KGP IT like tests and then we can move around these tests to the right teams"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/mpp/SeparateKmpCompilationIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/mpp/SeparateKmpCompilationIT.kt\n@@ -24,7 +24,6 @@\n import org.jetbrains.kotlin.gradle.util.capitalize\n import org.jetbrains.kotlin.gradle.util.resolveRepoArtifactPath\n import org.jetbrains.kotlin.statistics.metrics.BooleanMetrics\n-import org.jetbrains.kotlin.testFederation.MustRunOnChangesInFrontend\n import org.jetbrains.kotlin.testFederation.MustRunOnChangesInGradle\n import org.junit.jupiter.api.Disabled\n import org.junit.jupiter.api.DisplayName\n@@ -256,14 +255,12 @@\n \n     @DisplayName(\"inaccessible symbols: local kmp library -> compile consumer\")\n     @GradleTest\n-    @MustRunOnChangesInAnyCompiler\n     fun localKmpConsumer(gradleVersion: GradleVersion) {\n         doTestInaccessibleSymbols(gradleVersion)\n     }\n \n     @DisplayName(\"inaccessible symbols: published kmp library -> compile consumer\")\n     @GradleTest\n-    @MustRunOnChangesInAnyCompiler\n     fun remoteKmpConsumer(gradleVersion: GradleVersion, @TempDir localRepository: Path) {\n         doTestInaccessibleSymbols(gradleVersion, localRepository)\n     }\n@@ -699,7 +696,8 @@\n \n     @DisplayName(\"JVM metadata serialization for IC enabled with separate compilation\")\n     @GradleTest\n-    @MustRunOnChangesInAnyCompiler\n+    @OptIn(ImpactsAggregatePerformance::class)\n+    @MustRunOnChangesInAnyCompiler(reason = \"This was a compiler regression: https://github.com/jetbrains/kotlin/pull/7764. This test should be moved\")\n     fun jvmIcEnabledWithSeparateCompilation(gradleVersion: GradleVersion) {\n         defaultProject(\n             gradleVersion,\n@@ -739,7 +737,8 @@\n \n     @DisplayName(\"commonMain type implementing Continuation<K> is usable from commonTest with JS+Wasm targets\")\n     @GradleTest\n-    @MustRunOnChangesInAnyCompiler\n+    @OptIn(ImpactsAggregatePerformance::class)\n+    @MustRunOnChangesInAnyCompiler(reason = \"This was a combined compiler and KGP regression. It should be split and moved - https://github.com/jetbrains/kotlin/pull/8202\")\n     fun `commonMain Continuation subtype is usable from commonTest with js and wasm targets`(gradleVersion: GradleVersion) {\n         project(\n             \"empty\",\n@@ -777,7 +776,6 @@\n     @DisplayName(\"Non-default `concurrentMain` sourceSet in project with tests\")\n     @GradleTest\n     @Disabled(\"KT-89505\")\n-    @MustRunOnChangesInAnyCompiler\n     fun `test of concurrentMain sourceSet`(gradleVersion: GradleVersion) {\n         project(\n             \"empty\",\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9205#discussion_r4358515003"
+    },
+    "label": "POSITIVE",
+    "description": "The local and published multiplatform library consumer tests add an all-compiler trigger to the Gradle test class even though these cases exercise the same inaccessible-symbol integration behavior.",
+    "provenance": {
+        "workItemId": "pr-9205-603dae7cb300f766",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

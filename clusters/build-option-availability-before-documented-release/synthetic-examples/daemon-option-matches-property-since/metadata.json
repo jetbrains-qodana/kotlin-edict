@@ -1,0 +1,6 @@
+{
+    "id": "daemon-option-matches-property-since",
+    "fileName": "DaemonPolicy.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

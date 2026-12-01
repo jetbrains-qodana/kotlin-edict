@@ -1,0 +1,25 @@
+{
+    "id": "s-444f84667a",
+    "idempotencyKey": "github.com/JetBrains/kotlin|edict-history|unused-kotlin-import|commit-8055f1b7a0df55d2|8055f1b7a0df55d2b1e9d3b874894766f563bcb0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/mpp/JvmClasspathMetadataIncrementalIT.kt|160474543fc4d7a7d286177593be017fd6de8a76|9-9",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/mpp/JvmClasspathMetadataIncrementalIT.kt",
+        "revision": "160474543fc4d7a7d286177593be017fd6de8a76",
+        "expectedRanges": [
+            {
+                "start": 9,
+                "end": 9
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "8055f1b7a0df55d2b1e9d3b874894766f563bcb0",
+        "url": "https://github.com/JetBrains/kotlin/commit/8055f1b7a0df55d2b1e9d3b874894766f563bcb0"
+    },
+    "label": "POSITIVE",
+    "description": "JvmClasspathMetadataIncrementalIT.kt imports creating without using it.",
+    "provenance": {
+        "workItemId": "commit-8055f1b7a0df55d2"
+    },
+    "syntheticExampleId": "unused-extensions-storage-import"
+}

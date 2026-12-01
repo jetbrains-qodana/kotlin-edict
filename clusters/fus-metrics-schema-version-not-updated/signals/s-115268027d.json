@@ -1,0 +1,32 @@
+{
+    "id": "s-115268027d",
+    "idempotencyKey": "pr-9054-e0c939c7ace23a0d|0|POSITIVE|libraries/tools/kotlin-gradle-statistics/src/main/kotlin/org/jetbrains/kotlin/statistics/metrics/BooleanMetrics.kt|24d7267f8a2664b8a838184400675d3aa8f361f0|307:307",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-statistics/src/main/kotlin/org/jetbrains/kotlin/statistics/metrics/BooleanMetrics.kt",
+        "revision": "24d7267f8a2664b8a838184400675d3aa8f361f0",
+        "expectedRanges": [
+            {
+                "start": 307,
+                "end": 307
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9054,
+        "title": "Drop support for `-Xallow-pre-17-runtime-jdk` and update to `v2_5_20` release version",
+        "discussionMessages": [
+            "Please also update the version in this class",
+            "Btw, isn't it dangerous? There can be two asynchronous commits merging at the same time and bumping it up to a newer version, and we we'd miss the double increment.\r\n",
+            "usually if was a rare occurrences in the past. Version bump is required for FUS backend."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-statistics/src/main/kotlin/org/jetbrains/kotlin/statistics/metrics/BooleanMetrics.kt\n+++ b/libraries/tools/kotlin-gradle-statistics/src/main/kotlin/org/jetbrains/kotlin/statistics/metrics/BooleanMetrics.kt\n@@ -304,6 +304,6 @@\n     ;\n \n     companion object {\n-        const val VERSION = 35\n+        const val VERSION = 36\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9054#discussion_r4382782852"
+    },
+    "label": "POSITIVE",
+    "description": "The Boolean metrics schema keeps version 35 after the metric set changes, leaving the FUS backend without the required version bump.",
+    "provenance": {
+        "workItemId": "pr-9054-e0c939c7ace23a0d",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

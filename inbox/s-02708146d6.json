@@ -1,0 +1,30 @@
+{
+    "id": "s-02708146d6",
+    "idempotencyKey": "pr-8817-070e6c78c055732d|0|POSITIVE|kotlin-native/runtime/src/main/cpp/KotlinMath.cpp|f6f41ea34e3e57eda516a8a4ae7227bd3755537a|27:27",
+    "fileRevision": {
+        "path": "kotlin-native/runtime/src/main/cpp/KotlinMath.cpp",
+        "revision": "f6f41ea34e3e57eda516a8a4ae7227bd3755537a",
+        "expectedRanges": [
+            {
+                "start": 27,
+                "end": 27
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8817,
+        "title": "[K/N][stdlib] Make k.math.round independent from global rounding mode",
+        "discussionMessages": [
+            "```suggestion\n// to the actual roundeven function, which is not present in the libc version(s) that Kotlin runtime currently depends on\n```"
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/runtime/src/main/cpp/KotlinMath.cpp\n+++ b/kotlin-native/runtime/src/main/cpp/KotlinMath.cpp\n@@ -22,16 +22,30 @@\n #include \"Exceptions.h\"\n #include \"Types.h\"\n \n-#if __has_builtin(__builtin_roundeven) && (defined(__aarch64__) || defined(__SSE4_1__))\n-// On aarch64 and on x86 with SSE 4.1, LLVM emits __builtin_roundeven as instructions, on other targets it emits a call\n-// to the actual roundeven function, which is not present in the glibc version(s) that Kotlin runtime currently depends on\n-// on Linux and Windows, leading to linking errors on those platforms, hence the fallback path.\n+#if __has_builtin(__builtin_roundeven) && __has_builtin(__builtin_roundevenf) && \\\n+    (defined(__aarch64__) || defined(__SSE4_1__))\n+// On aarch64 and on x86 with SSE 4.1, LLVM emits __builtin_roundeven[f] as instructions, on other targets it emits a\n+// call to the actual roundeven function, which is not present in the libc version(s) that Kotlin runtime currently\n+// depends on on Linux and Windows, leading to linking errors on those platforms, hence the fallback path.\n //\n-// Once all platforms have roundeven available, the fallback path can be removed.\n+// Once all supported targets can use __builtin_roundeven[f] without relying on unavailable libc symbols, the runtime\n+// SSE 4.1 dispatch and fallback paths can be removed.\n #define KONAN_USE_BUILTIN_ROUNDEVEN 1\n #else\n #define KONAN_USE_BUILTIN_ROUNDEVEN 0\n #endif\n+// Even if we can't use the builtins unconditionally, we are still able to:\n+// - compile SSE 4.1-targeted functions calling the builtins\n+// - use __builtin_cpu_supports(\"sse4.1\") in runtime and call those if the check passes\n+#if !KONAN_USE_BUILTIN_ROUNDEVEN && defined(__x86_64__) && \\\n+    __has_builtin(__builtin_roundeven) && \\\n+    __has_builtin(__builtin_roundevenf) && \\\n+    __has_builtin(__builtin_cpu_supports) && \\\n+    __has_attribute(target)\n+#define KONAN_USE_RUNTIME_SSE41_ROUNDEVEN 1\n+#else\n+#define KONAN_USE_RUNTIME_SSE41_ROUNDEVEN 0\n+#endif\n \n #if (__MINGW32__ || __MINGW64__)\n #define KONAN_NEED_ASINH_ACOSH 1\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8817#discussion_r4422045241"
+    },
+    "label": "POSITIVE",
+    "description": "The roundeven fallback comment names glibc specifically even though it describes C library availability on both Linux and Windows.",
+    "provenance": {
+        "workItemId": "pr-8817-070e6c78c055732d",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

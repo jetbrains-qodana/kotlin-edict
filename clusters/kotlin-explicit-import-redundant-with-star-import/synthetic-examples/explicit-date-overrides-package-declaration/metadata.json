@@ -1,0 +1,6 @@
+{
+    "id": "explicit-date-overrides-package-declaration",
+    "fileName": "PackageDateImportExample.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

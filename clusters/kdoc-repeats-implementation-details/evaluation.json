@@ -1,14 +1,8 @@
 {
-    "inspectionHash": "d66b4d86e456b9145f4fa1f3db3389574330e6d7d7765c35459842e382ad675e",
-    "exampleSetDigest": "3888b439df922c453cc5be85f84e7deead65387db90edd9d85bfaa8801081578",
+    "inspectionHash": "10187e8c95a8d1bfc56c797727b6db5ad2ae9dd10efbc8740fe3352e403d16d8",
+    "exampleSetDigest": "80f1889db8fb7c928cf2d6a97d15a23c4234d2636ad61a40d9d0cd59d2234bc9",
     "examples": {
         "concise-fatal-diagnostic-compatibility-kdoc": {
-            "label": "NEGATIVE",
-            "satisfied": true,
-            "projectFindings": 0,
-            "weight": 1
-        },
-        "concise-mapped-collection-parameter-type-kdoc": {
             "label": "NEGATIVE",
             "satisfied": true,
             "projectFindings": 0,
@@ -32,6 +26,42 @@
             "projectFindings": 0,
             "weight": 1
         },
+        "field-visibility-detailed-kdoc": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "field-visibility-summary-kdoc": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "file-class-provider-light-class-claim": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "file-class-provider-platform-neutral-kdoc": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "file-class-provider-promises-light-classes": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "file-class-provider-result-contract": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
         "fir-syntax-component-api-boundary": {
             "label": "POSITIVE",
             "satisfied": false,
@@ -47,6 +77,18 @@
         "flatten-concatenation-stack-kdoc": {
             "label": "POSITIVE",
             "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "get-classes-light-class-promise": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "get-classes-platform-neutral-kdoc": {
+            "label": "NEGATIVE",
+            "satisfied": true,
             "projectFindings": 0,
             "weight": 1
         },
@@ -230,16 +272,22 @@
             "projectFindings": 0,
             "weight": 1
         },
+        "kdoc-getter-case-links-refer-to-input-enum": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
         "kdoc-links-clock-singleton-value": {
             "label": "NEGATIVE",
             "satisfied": true,
-            "projectFindings": 1,
+            "projectFindings": 0,
             "weight": 1
         },
         "kdoc-links-default-enum-entry": {
             "label": "NEGATIVE",
             "satisfied": true,
-            "projectFindings": 1,
+            "projectFindings": 0,
             "weight": 1
         },
         "kdoc-links-ecma-vlq-algorithm": {
@@ -290,6 +338,12 @@
             "projectFindings": 0,
             "weight": 1
         },
+        "kdoc-param-specifies-flag-applicability": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
         "kdoc-paraphrases-contains-package-directory": {
             "label": "POSITIVE",
             "satisfied": true,
@@ -302,7 +356,19 @@
             "projectFindings": 0,
             "weight": 1
         },
+        "kdoc-repeats-flag-values-in-param-tag": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
         "kdoc-repeats-reordered-parameter-words": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "kdoc-repeats-summary-before-fenced-sample": {
             "label": "POSITIVE",
             "satisfied": true,
             "projectFindings": 1,
@@ -317,14 +383,14 @@
         "kdoc-restates-filter-only": {
             "label": "POSITIVE",
             "satisfied": true,
-            "projectFindings": 0,
+            "projectFindings": 1,
             "weight": 1
         },
         "kdoc-restates-generic-get-contract": {
             "label": "POSITIVE",
             "satisfied": true,
-            "projectFindings": 4,
-            "weight": 4
+            "projectFindings": 5,
+            "weight": 5
         },
         "kdoc-restates-predicate-with-deictic-modifier": {
             "label": "POSITIVE",
@@ -335,14 +401,26 @@
         "kdoc-restates-signature-in-return-tag": {
             "label": "POSITIVE",
             "satisfied": true,
-            "projectFindings": 0,
+            "projectFindings": 1,
             "weight": 1
         },
         "kdoc-restates-summary-before-return-tag": {
             "label": "POSITIVE",
             "satisfied": true,
-            "projectFindings": 2,
-            "weight": 2
+            "projectFindings": 3,
+            "weight": 3
+        },
+        "kdoc-return-repeats-relational-identifier": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "kdoc-return-tag-identifies-annotation-owner": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
         },
         "kdoc-return-tag-specifies-identifier-fallback": {
             "label": "NEGATIVE",
@@ -371,12 +449,24 @@
         "kotlin-test-data-kdoc-redundant-links": {
             "label": "POSITIVE",
             "satisfied": true,
-            "projectFindings": 29,
-            "weight": 29
+            "projectFindings": 25,
+            "weight": 25
         },
         "kotlin-test-data-purpose-kdoc": {
             "label": "NEGATIVE",
             "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "kt-file-class-platform-neutral-kdoc": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "kt-file-light-classes-kdoc": {
+            "label": "POSITIVE",
+            "satisfied": false,
             "projectFindings": 0,
             "weight": 1
         },
@@ -428,9 +518,45 @@
             "projectFindings": 0,
             "weight": 1
         },
+        "native-worker-parameters-repeat-gradle-contract": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
         "package-json-task-cacheability-kdoc": {
             "label": "POSITIVE",
             "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "psi-parameter-type-kdoc-repeats-branches": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "psi-parameter-type-kdoc-unboxing-contract": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "public-api-field-contract-kdoc": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "public-api-field-detailed-kdoc": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "serializable-tooling-api-request-kdoc": {
+            "label": "POSITIVE",
+            "satisfied": true,
             "projectFindings": 0,
             "weight": 1
         },
@@ -475,26 +601,20 @@
             "satisfied": true,
             "projectFindings": 0,
             "weight": 1
-        },
-        "verbose-parameter-type-kdoc-repeats-implementation": {
-            "label": "POSITIVE",
-            "satisfied": true,
-            "projectFindings": 0,
-            "weight": 1
         }
     },
     "projectReview": {
-        "projectRevision": "aefb4b2e84040afff53ddcc3798c6e2b602d3d20",
-        "totalFindings": 513,
-        "reviewedFindings": 38,
-        "reportUrl": "https://qodana.cloud/projects/4064M/reports/4knMd4"
+        "projectRevision": "8fd4c30c488254ab0a0d81493162a037e672af79",
+        "totalFindings": 223,
+        "reviewedFindings": 39,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/O6JaWv"
     },
     "inspectionName": "KDoc appears to repeat declaration or implementation details",
-    "inspectionDescription": "<html><body>\nReports KDoc that appears to restate a function signature, spell out opposite values of a flag,\nor narrate identifiers and operations visible in the function body rather than explaining its contract.\nAlso reports parameter and return descriptions that repeat identifier wording, and unlabeled links to the documented class itself.\nThese checks use wording and local source structure; review the marked text before removing it.\n</body></html>",
-    "tp": 52,
+    "inspectionDescription": "<html><body>\nReports KDoc that appears to restate a function signature, spell out opposite values of a flag,\nor narrate identifiers and operations visible in the function body rather than explaining its contract.\nAlso reports parameter and return descriptions that repeat identifier wording, unlabeled opening links to the documented class itself,\nclauses that simply repeat a class or interface's declaration kind, and case lists that echo distinct getter results.\nThese checks use wording and local source structure; review the marked text before removing it.\n</body></html>",
+    "tp": 55,
     "fp": 0,
-    "fn": 14,
+    "fn": 20,
     "precision": 1.0,
-    "recall": 0.7878787878787878,
-    "f1": 0.8813559322033898
+    "recall": 0.7333333333333333,
+    "f1": 0.846153846153846
 }

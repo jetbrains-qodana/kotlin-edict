@@ -1,0 +1,11 @@
+{
+    "id": "js-ir-per-class-early-introduction",
+    "fileName": "JsCompilerArguments.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 12,
+            "end": 12
+        }
+    ]
+}

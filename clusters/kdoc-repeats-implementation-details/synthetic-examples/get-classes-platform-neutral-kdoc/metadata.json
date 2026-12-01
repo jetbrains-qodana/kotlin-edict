@@ -1,0 +1,6 @@
+{
+    "id": "get-classes-platform-neutral-kdoc",
+    "fileName": "KtFile.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

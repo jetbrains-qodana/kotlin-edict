@@ -1,0 +1,11 @@
+{
+    "id": "native-worker-parameters-repeat-gradle-contract",
+    "fileName": "KotlinNativeToolRunner.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 29,
+            "end": 31
+        }
+    ]
+}

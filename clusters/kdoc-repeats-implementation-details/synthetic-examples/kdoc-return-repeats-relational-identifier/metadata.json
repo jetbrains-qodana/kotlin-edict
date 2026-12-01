@@ -1,0 +1,11 @@
+{
+    "id": "kdoc-return-repeats-relational-identifier",
+    "fileName": "ConfigDirectoryPath.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 4,
+            "end": 4
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+{
+    "id": "kdoc-getter-case-links-refer-to-input-enum",
+    "fileName": "DeliveryStatusKdoc.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

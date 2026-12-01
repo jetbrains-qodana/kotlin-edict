@@ -1,0 +1,11 @@
+{
+    "id": "file-class-provider-promises-light-classes",
+    "fileName": "KtFileClassProvider.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

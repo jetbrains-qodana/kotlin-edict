@@ -1,0 +1,30 @@
+{
+    "id": "s-e7734a1ef4",
+    "idempotencyKey": "pr-9278-0693b6f084408c6b|1|NEGATIVE|js/typescript-export-standalone/src/org/jetbrains/kotlin/js/tsexport/TypeScriptExportContext.kt|91d4bc9cc89e83d7d8b718905ff4e04a7f89d2ec|43:43",
+    "fileRevision": {
+        "path": "js/typescript-export-standalone/src/org/jetbrains/kotlin/js/tsexport/TypeScriptExportContext.kt",
+        "revision": "91d4bc9cc89e83d7d8b718905ff4e04a7f89d2ec",
+        "expectedRanges": [
+            {
+                "start": 43,
+                "end": 43
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9278,
+        "title": "[K/JS, KGP] Add diagnostic reporter to standalone .d.ts generator",
+        "discussionMessages": [
+            "Note: we have `DeduplicatingDiagnosticReporter` just for that."
+        ],
+        "diffPositiveToNegative": "--- a/js/typescript-export-standalone/src/org/jetbrains/kotlin/js/tsexport/TypeScriptExportContext.kt\n+++ b/js/typescript-export-standalone/src/org/jetbrains/kotlin/js/tsexport/TypeScriptExportContext.kt\n@@ -5,8 +5,8 @@\n \n package org.jetbrains.kotlin.js.tsexport\n \n+import org.jetbrains.kotlin.KtIoFileSourceFile\n import org.jetbrains.kotlin.KtSourceFile\n-import org.jetbrains.kotlin.cli.common.messages.CompilerMessageSourceLocation\n import org.jetbrains.kotlin.config.LanguageVersionSettings\n import org.jetbrains.kotlin.config.LanguageVersionSettingsImpl\n import org.jetbrains.kotlin.diagnostics.DiagnosticContext\n@@ -14,15 +14,13 @@\n import org.jetbrains.kotlin.diagnostics.KtDiagnostic\n import org.jetbrains.kotlin.diagnostics.KtSourcelessDiagnosticFactory\n import org.jetbrains.kotlin.diagnostics.report\n+import java.io.File\n \n internal class TypeScriptExportContext(\n     val config: TypeScriptExportConfig,\n     val diagnosticReporter: DiagnosticReporter,\n ) : DiagnosticContext {\n-    private val reportedDiagnostics = hashSetOf<Triple<KtSourcelessDiagnosticFactory, String, CompilerMessageSourceLocation?>>()\n-\n-    // Those two properties are not used inside the TypeScript standalone exporter\n-    override val containingFile: KtSourceFile? get() = null\n+    override var containingFile: KtSourceFile? = null\n     override val languageVersionSettings: LanguageVersionSettings get() = LanguageVersionSettingsImpl.DEFAULT\n \n     override fun isDiagnosticSuppressed(diagnostic: KtDiagnostic): Boolean = false\n@@ -31,26 +29,17 @@\n      * KLIBs don't contain the exact source positions of the declarations, so the best location we can provide is the source file\n      * of the top-level declaration that is currently being exported.\n      */\n-    private var currentLocation: CompilerMessageSourceLocation? = null\n-\n-    fun <T> withLocation(location: CompilerMessageSourceLocation?, block: () -> T): T {\n-        val previousLocation = currentLocation\n-        currentLocation = location\n+    fun <T> withSourceFile(sourceFileName: String?, block: () -> T): T {\n+        val previousFile = containingFile\n+        containingFile = sourceFileName?.let { KtIoFileSourceFile(File(it)) }\n         try {\n             return block()\n         } finally {\n-            currentLocation = previousLocation\n+            containingFile = previousFile\n         }\n     }\n \n-    /**\n-     * The same failure type may be met many times while exporting a single file. Because, we don't have info about lines and columns,\n-     * to not spam with identical diagnostics on a file the identical diagnostics are reported only once.\n-     */\n     fun report(factory: KtSourcelessDiagnosticFactory, message: String = \"\") {\n-        val location = currentLocation\n-        if (reportedDiagnostics.add(Triple(factory, message, location))) {\n-            diagnosticReporter.report(factory, message, location)\n-        }\n+        diagnosticReporter.report(factory, message)\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9278#discussion_r4380005060"
+    },
+    "label": "NEGATIVE",
+    "description": "The TypeScript export context forwards diagnostics directly to its injected reporter without maintaining a second deduplication set.",
+    "provenance": {
+        "workItemId": "pr-9278-0693b6f084408c6b",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-a45af6756d",
+    "idempotencyKey": "pr-8983-d5213ec9b5c7bec5|0|POSITIVE|native/native.tests/testData/hair/inline/nonLocalReturnInIfBranch.kt|09511c4b9d5049be57401d02e349e3447f53acdf|13:15",
+    "fileRevision": {
+        "path": "native/native.tests/testData/hair/inline/nonLocalReturnInIfBranch.kt",
+        "revision": "09511c4b9d5049be57401d02e349e3447f53acdf",
+        "expectedRanges": [
+            {
+                "start": 13,
+                "end": 15
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8983,
+        "title": "Hair: Fix crashes in irToHair and Lower",
+        "discussionMessages": [
+            "Can we simplify this test to just a functionality we test: non-local return in If branch. Without object allocation and other things.",
+            "Replication of https://github.com/Kotlin/kotlinx.coroutines/blob/113ee1f3c0b0ca0b7a809e75dd8d2340290121c6/kotlinx-coroutines-core/common/src/internal/ConcurrentLinkedList.kt#L103-L111\r\n\r\nI removed this test completely, because BlackBox cannot fail the test because HaIR silently falls back to IR when an error is thrown. "
+        ],
+        "diffPositiveToNegative": "--- a/native/native.tests/testData/hair/inline/nonLocalReturnInIfBranch.kt\n+++ /dev/null\n@@ -1,16 +0,0 @@\n-object CLOSED\n-\n-class Node(var nextOrClosed: Any?) {\n-    private inline fun nextOrIfClosed(onClosedAction: () -> Nothing): Node? =\n-        nextOrClosed.let { if (it === CLOSED) onClosedAction() else it as Node? }\n-\n-    val next: Node? get() = nextOrIfClosed { return null }\n-}\n-\n-fun main() {\n-    val tail = Node(null)\n-    val head = Node(tail)\n-    if (head.next !== tail) error(\"next of head should be tail\")\n-    if (tail.next != null) error(\"next of tail should be null\")\n-    if (Node(CLOSED).next != null) error(\"next of closed node should be null\")\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8983#discussion_r4273483763"
+    },
+    "label": "POSITIVE",
+    "description": "The HaIR regression asserts only black-box runtime results for the non-local return, which can still pass when compilation falls back to IR.",
+    "provenance": {
+        "workItemId": "pr-8983-d5213ec9b5c7bec5",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

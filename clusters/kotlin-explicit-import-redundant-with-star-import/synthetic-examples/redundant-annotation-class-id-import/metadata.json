@@ -1,0 +1,11 @@
+{
+    "id": "redundant-annotation-class-id-import",
+    "fileName": "AnnotationClassIdImportExample.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 4,
+            "end": 4
+        }
+    ]
+}

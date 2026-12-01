@@ -1,0 +1,32 @@
+{
+    "id": "s-3af7e96c78",
+    "idempotencyKey": "pr-9070-bb7a1a4d37bd40ed|0|POSITIVE|repo/gradle-build-conventions/kotlin-build-tools-library/src/main/kotlin/kotlin-build-tools-library.gradle.kts|fcdf86d6bf86f356445d2cf8cc9e38842fce1435|61:61",
+    "fileRevision": {
+        "path": "repo/gradle-build-conventions/kotlin-build-tools-library/src/main/kotlin/kotlin-build-tools-library.gradle.kts",
+        "revision": "fcdf86d6bf86f356445d2cf8cc9e38842fce1435",
+        "expectedRanges": [
+            {
+                "start": 61,
+                "end": 61
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9070,
+        "title": "[Build] Add Kotlin Build Tools libraries ",
+        "discussionMessages": [
+            "/final",
+            "Nit: better to use just:\n```kotlin\nprojectTests {\n    testTask()\n}\n```\nAFAIK JUnit platform is configured as well automatically",
+            "fixed"
+        ],
+        "diffPositiveToNegative": "--- a/repo/gradle-build-conventions/kotlin-build-tools-library/src/main/kotlin/kotlin-build-tools-library.gradle.kts\n+++ b/repo/gradle-build-conventions/kotlin-build-tools-library/src/main/kotlin/kotlin-build-tools-library.gradle.kts\n@@ -7,10 +7,10 @@\n // See README.md next to this project and build-tools/libraries/AGENTS.md for the rules these modules follow.\n \n import org.gradle.accessors.dm.LibrariesForLibs\n+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation\n \n plugins {\n     kotlin(\"jvm\")\n-    id(\"org.jetbrains.kotlinx.binary-compatibility-validator\")\n     id(\"test-inputs-check\")\n }\n \n@@ -24,6 +24,9 @@\n \n kotlin {\n     explicitApi()\n+\n+    @OptIn(ExperimentalAbiValidation::class)\n+    abiValidation()\n }\n \n publish {\n@@ -52,14 +55,8 @@\n     testRuntimeOnly(libs.junit.platform.launcher)\n }\n \n-// Dump the API from the jar, as the other KGP-compatible libraries do\n-tasks.apiBuild {\n-    inputJar.value(tasks.jar.flatMap { it.archiveFile })\n-}\n-\n-// The repository's test task factory attaches the instrumenting agent that test-inputs-check relies on\n-extensions.configure<ProjectTestsExtension>(\"projectTests\") {\n-    testTask {\n-        useJUnitPlatform()\n-    }\n+// The repository's test task factory attaches the instrumenting agent that test-inputs-check relies on.\n+// There is no `projectTests {}` accessor here: generating it fails the same way as for common-configuration.\n+configure<ProjectTestsExtension> {\n+    testTask()\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9070#discussion_r4425426617"
+    },
+    "label": "POSITIVE",
+    "description": "The convention configures the project test extension using both its type and a hard-coded extension name.",
+    "provenance": {
+        "workItemId": "pr-9070-bb7a1a4d37bd40ed",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

@@ -1,0 +1,38 @@
+{
+    "id": "s-32a0a97126",
+    "idempotencyKey": "pr-8817-7fabebdabd1fe887|0|NEGATIVE|kotlin-native/runtime/src/main/cpp/KotlinMath.cpp|f12d0b8172f47434d1ebf71e610371e002cc3f28|196:198,304:306",
+    "fileRevision": {
+        "path": "kotlin-native/runtime/src/main/cpp/KotlinMath.cpp",
+        "revision": "f12d0b8172f47434d1ebf71e610371e002cc3f28",
+        "expectedRanges": [
+            {
+                "start": 196,
+                "end": 198
+            },
+            {
+                "start": 304,
+                "end": 306
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8817,
+        "title": "[K/N][stdlib] Make k.math.round independent from global rounding mode",
+        "discussionMessages": [
+            "Just in case, could you please compare the results produced by this implementation with some \"golden\" implementation on the whole range of floats?",
+            "Otherwise, the change looks good to me",
+            "Here's the acceptance test, comparing the fallback implementation with `__builtin_rint[f]`.\r\nThe only difference is that the fallback doesn't silence signaling NaNs.\r\n[KT-90103-acceptance.cpp](https://github.com/user-attachments/files/33544406/KT-90103-acceptance.cpp)\r\n",
+            "Sounds good to me. Thanks!",
+            "Updated acceptance test, now also comparing NaN results bit-by-bit: [KT-90103-acceptance.cpp](https://github.com/user-attachments/files/34173416/KT-90103-acceptance.cpp).\r\n"
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/runtime/src/main/cpp/KotlinMath.cpp\n+++ b/kotlin-native/runtime/src/main/cpp/KotlinMath.cpp\n@@ -157,11 +185,19 @@\n KDouble Kotlin_math_round(KDouble x) {\n #if KONAN_USE_BUILTIN_ROUNDEVEN\n     return __builtin_roundeven(x);\n-#else\n-    // Check if x is already integral, infinity or NaN. The inverted condition short-circuits NaNs.\n-    // The check also guarantees that x can be cast to int64_t below without undefined behavior.\n+#elif KONAN_USE_RUNTIME_SSE41_ROUNDEVEN\n+    if (__builtin_cpu_supports(\"sse4.1\")) {\n+        return roundevenSse41(x);\n+    }\n+#endif\n+    // If |x| >= 2^52, x is already integral or infinity. The condition is inverted to also be true on NaN.\n+    // The check also guarantees that the cast of x to int64_t below is defined.\n     if (!(fabs(x) < 0x1p52)) {\n+        if (__builtin_isnan(x)) {\n+            // Arithmetic quiets signaling NaNs, preserving the rest of their payload, just like roundeven.\n+            return x + x;\n+        }\n         return x;\n     }\n \n     KDouble rounded = __builtin_trunc(x);\n@@ -175,7 +211,6 @@\n     }\n \n     return copysign(rounded, x);\n-#endif\n }\n \n KDouble Kotlin_math_abs(KDouble x) { return fabs(x); }\n@@ -257,11 +292,19 @@\n KFloat Kotlin_math_roundf(KFloat x) {\n #if KONAN_USE_BUILTIN_ROUNDEVEN\n     return __builtin_roundevenf(x);\n-#else\n-    // Check if x is already integral, infinity or NaN. The inverted condition short-circuits NaNs.\n-    // The check also guarantees that x can be cast to int32_t below without undefined behavior.\n+#elif KONAN_USE_RUNTIME_SSE41_ROUNDEVEN\n+    if (__builtin_cpu_supports(\"sse4.1\")) {\n+        return roundevenfSse41(x);\n+    }\n+#endif\n+    // If |x| >= 2^23, x is already integral or infinity. The condition is inverted to also be true on NaN.\n+    // The check also guarantees that the cast of x to int32_t below is defined.\n     if (!(fabsf(x) < 0x1p23f)) {\n+        if (__builtin_isnan(x)) {\n+            // Arithmetic quiets signaling NaNs, preserving the rest of their payload, just like roundevenf.\n+            return x + x;\n+        }\n         return x;\n     }\n \n     KFloat rounded = __builtin_truncf(x);\n@@ -275,7 +318,6 @@\n     }\n \n     return copysignf(rounded, x);\n-#endif\n }\n \n KFloat Kotlin_math_absf(KFloat x) { return fabsf(x); }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8817#discussion_r4286277825"
+    },
+    "label": "NEGATIVE",
+    "description": "The float and double rounding fallbacks quiet signaling NaNs while preserving their payload instead of returning the signaling input unchanged.",
+    "provenance": {
+        "workItemId": "pr-8817-7fabebdabd1fe887",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

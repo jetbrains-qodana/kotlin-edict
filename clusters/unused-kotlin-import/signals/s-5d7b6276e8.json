@@ -1,0 +1,25 @@
+{
+    "id": "s-5d7b6276e8",
+    "idempotencyKey": "github.com/JetBrains/kotlin|edict-history|unused-kotlin-import|commit-c841027e69238c33|c841027e69238c3328d241cc2b1d96787eba7a03|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/statistics/FusMetrics.kt|a97be615925662a60bccdf1338de6b7a2c8c495f|16-16",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/statistics/FusMetrics.kt",
+        "revision": "a97be615925662a60bccdf1338de6b7a2c8c495f",
+        "expectedRanges": [
+            {
+                "start": 16,
+                "end": 16
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "c841027e69238c3328d241cc2b1d96787eba7a03",
+        "url": "https://github.com/JetBrains/kotlin/commit/c841027e69238c3328d241cc2b1d96787eba7a03"
+    },
+    "label": "POSITIVE",
+    "description": "FusMetrics.kt imports MODULE_ES without using it.",
+    "provenance": {
+        "workItemId": "commit-c841027e69238c33"
+    },
+    "syntheticExampleId": "unused-js-module-es-constant-import"
+}

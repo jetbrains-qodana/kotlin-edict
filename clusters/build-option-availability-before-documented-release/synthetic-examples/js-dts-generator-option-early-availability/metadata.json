@@ -1,0 +1,11 @@
+{
+    "id": "js-dts-generator-option-early-availability",
+    "fileName": "JsDtsGenerationOperation.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 22,
+            "end": 22
+        }
+    ]
+}

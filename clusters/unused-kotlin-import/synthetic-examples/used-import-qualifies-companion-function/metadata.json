@@ -1,0 +1,7 @@
+{
+    "id": "used-import-qualifies-companion-function",
+    "fileName": "ConfiguredTimeout.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/sessions/cache/LLFirSessionCacheStorageInvalidator.kt"
+}

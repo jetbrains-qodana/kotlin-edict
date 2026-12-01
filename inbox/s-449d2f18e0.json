@@ -1,0 +1,31 @@
+{
+    "id": "s-449d2f18e0",
+    "idempotencyKey": "pr-9070-dabc51097b4b221c|2|POSITIVE|build-tools/libraries/README.md|295cd5adb8f94c6a014144d3e2586137f741ac6c|19:19",
+    "fileRevision": {
+        "path": "build-tools/libraries/README.md",
+        "revision": "295cd5adb8f94c6a014144d3e2586137f741ac6c",
+        "expectedRanges": [
+            {
+                "start": 19,
+                "end": 19
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9070,
+        "title": "[Build] Add Kotlin Build Tools libraries ",
+        "discussionMessages": [
+            "As far as I see every artifact in `kotlin.git` uses the same group `org.jetbrains.kotlin`. I think `build-tools` should be used as artifact prefix instead",
+            "Fixed"
+        ],
+        "diffPositiveToNegative": "--- a/build-tools/libraries/README.md\n+++ b/build-tools/libraries/README.md\n@@ -2,32 +2,35 @@\n \n Libraries shared by Kotlin build tool integrations: the Kotlin Gradle plugin (KGP), the Kotlin\n Maven plugin, JPS, kotlin-toolchain, Bazel rules, and whatever else is built on the\n-[Build Tools API](../../compiler/build-tools/README.md) (BTA). None of them depend on Gradle.\n+[Build Tools API](../../compiler/build-tools/README.md) (BTA). None of them depend on a particular build tool.\n \n BTA (`org.jetbrains.kotlin:kotlin-build-tools-api`) is the interface the compiler exposes to build\n tools. The libraries here sit on top of it. They hold the logic each integration would otherwise\n have to write for itself.\n \n-They ship with Kotlin releases. There is no compatibility promise. Each library does have a\n-binary-compatibility-validator dump, though, so an API change can't slip through review unnoticed.\n+The libraries ship with Kotlin releases and are meant for Kotlin's build tool integrations, which\n+use the library version released with them. The API can change in any Kotlin release, without a\n+deprecation cycle. Each library has an ABI dump that records every change, so changes are visible\n+in review.\n \n ## Layout\n \n | What        | Value                                        |\n |-------------|----------------------------------------------|\n-| Group       | `org.jetbrains.kotlin.build-tools`           |\n-| Artifact    | `<tool>`                                     |\n+| Group       | `org.jetbrains.kotlin`                       |\n+| Artifact    | `build-tools-<tool>`                         |\n | Directory   | `build-tools/libraries/<tool>`               |\n-| Gradle path | `:kotlin-build-tools:<tool>`                 |\n+| Gradle path | `:build-tools:libraries:<tool>`              |\n | Package     | `org.jetbrains.kotlin.buildtools.<tool>`     |\n | API dump    | `<tool>/api/<tool>.api`                      |\n \n-The group already says \"build tools\", so the artifact and the Gradle project are just the tool\n-name. The package is a sibling of BTA's `org.jetbrains.kotlin.buildtools.api`.\n+Like every artifact in the repository, the libraries use the group `org.jetbrains.kotlin`; the\n+`build-tools-` prefix keeps them together. The package is a sibling of BTA's\n+`org.jetbrains.kotlin.buildtools.api`.\n \n Every module applies the `kotlin-build-tools-library` convention plugin, which lives in\n `repo/gradle-build-conventions/kotlin-build-tools-library`. A library's own build script needs little more\n-than `id(\"kotlin-build-tools-library\")` and a `description` (the POM description): the plugin takes care of the group,\n+than `id(\"kotlin-build-tools-library\")` and a `description` (the POM description): the plugin takes care of the artifact name,\n compiling the way KGP does, explicit API mode, publishing, JUnit 5 with `test-inputs-check` and\n the API dump.\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9070#discussion_r4403838480"
+    },
+    "label": "POSITIVE",
+    "description": "The documented Maven artifact ID for a Build Tools library uses the bare tool name without the build-tools- family prefix.",
+    "provenance": {
+        "workItemId": "pr-9070-dabc51097b4b221c",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

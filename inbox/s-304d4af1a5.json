@@ -1,0 +1,31 @@
+{
+    "id": "s-304d4af1a5",
+    "idempotencyKey": "pr-8817-bd4cdeffa464998f|0|POSITIVE|kotlin-native/runtime/src/main/cpp/KotlinMath.cpp|806fd8a4015b85a97e4513ef713f89d7a9718e01|146:146",
+    "fileRevision": {
+        "path": "kotlin-native/runtime/src/main/cpp/KotlinMath.cpp",
+        "revision": "806fd8a4015b85a97e4513ef713f89d7a9718e01",
+        "expectedRanges": [
+            {
+                "start": 146,
+                "end": 146
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8817,
+        "title": "[K/N][stdlib] Make k.math.round independent from global rounding mode",
+        "discussionMessages": [
+            "Does anything speak against using LLVM intrinsics via Clang's `__builtin_*`?",
+            "It looks like this leads to linking failures on Windows and Linux 🫠 "
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/runtime/src/main/cpp/KotlinMath.cpp\n+++ b/kotlin-native/runtime/src/main/cpp/KotlinMath.cpp\n@@ -21,4 +21,8 @@\n #include \"DoubleConversions.h\"\n #include \"Exceptions.h\"\n #include \"Types.h\"\n \n+#if __has_builtin(__builtin_roundeven) && __has_builtin(__builtin_roundevenf) && \\\n+    (defined(__aarch64__) || defined(__SSE4_1__))\n+// On aarch64 and on x86 with SSE 4.1, LLVM emits __builtin_roundeven[f] as instructions, on other targets it emits a\n+// call to the actual roundeven function, which is not present in the libc version(s) that Kotlin runtime currently\n@@ -24,0 +36,12 @@\n+#endif\n+// Even if we can't use the builtins unconditionally, we are still able to:\n+// - compile SSE 4.1-targeted functions calling the builtins\n+// - use __builtin_cpu_supports(\"sse4.1\") in runtime and call those if the check passes\n+#if !KONAN_USE_BUILTIN_ROUNDEVEN && defined(__x86_64__) && \\\n+    __has_builtin(__builtin_roundeven) && \\\n+    __has_builtin(__builtin_roundevenf) && \\\n+    __has_builtin(__builtin_cpu_supports) && \\\n+    __has_attribute(target)\n+#define KONAN_USE_RUNTIME_SSE41_ROUNDEVEN 1\n+#else\n+#define KONAN_USE_RUNTIME_SSE41_ROUNDEVEN 0\n@@ -92,3 +117,9 @@\n }\n #endif\n \n+#if KONAN_USE_RUNTIME_SSE41_ROUNDEVEN\n+namespace {\n+    __attribute__((target(\"sse4.1\")))\n+    KDouble roundevenSse41(KDouble x) {\n+        return __builtin_roundeven(x);\n+    }\n@@ -127,8 +166,8 @@\n KDouble Kotlin_math_atanh(KDouble x) { return atanh(x); }\n \n KDouble Kotlin_math_hypot(KDouble x, KDouble y) {\n-  if (isinf(x) || isinf(y)) return INFINITY;\n-  if (isnan(x) || isnan(y)) return NAN;\n+  if (__builtin_isinf(x) || __builtin_isinf(y)) return INFINITY;\n+  if (__builtin_isnan(x) || __builtin_isnan(y)) return NAN;\n   return hypot(x, y);\n }\n \n@@ -143,7 +182,36 @@\n \n KDouble Kotlin_math_ceil(KDouble x) { return ceil(x); }\n KDouble Kotlin_math_floor(KDouble x) { return floor(x); }\n-KDouble Kotlin_math_round(KDouble x) { return __builtin_roundeven(x); }\n+KDouble Kotlin_math_round(KDouble x) {\n+#if KONAN_USE_BUILTIN_ROUNDEVEN\n+    return __builtin_roundeven(x);\n+#elif KONAN_USE_RUNTIME_SSE41_ROUNDEVEN\n+    if (__builtin_cpu_supports(\"sse4.1\")) {\n+        return roundevenSse41(x);\n+    }\n+#endif\n+    // If |x| >= 2^52, x is already integral or infinity. The condition is inverted to also be true on NaN.\n+    // The check also guarantees that the cast of x to int64_t below is defined.\n+    if (!(fabs(x) < 0x1p52)) {\n+        if (__builtin_isnan(x)) {\n+            // Arithmetic quiets signaling NaNs, preserving the rest of their payload, just like roundeven.\n+            return x + x;\n+        }\n+        return x;\n+    }\n+\n+    KDouble rounded = __builtin_trunc(x);\n+    // The subtraction is exact according to https://en.wikipedia.org/wiki/Sterbenz_lemma.\n+    KDouble fraction = fabs(x - rounded);\n+    const bool isOdd = static_cast<int64_t>(rounded) % 2 != 0;\n+\n+    if (fraction > 0.5 || (fraction == 0.5 && isOdd)) {\n+        // Also exact because of the initial range check: all integers are exactly representable.\n+        rounded += copysign(1.0, x);\n+    }\n+\n+    return copysign(rounded, x);\n+}\n \n KDouble Kotlin_math_abs(KDouble x) { return fabs(x); }\n \n@@ -154,8 +222,8 @@\n KDouble Kotlin_math_Double_pow(KDouble thiz, KDouble x) {\n   // Kotlin corner cases\n   if (x == 0.0 || x == -0.0) return 1.0;\n-  if (isnan(x)) return NAN;\n-  if (isinf(x) && (thiz == 1.0 || thiz == -1.0)) return NAN;\n+  if (__builtin_isnan(x)) return NAN;\n+  if (__builtin_isinf(x) && (thiz == 1.0 || thiz == -1.0)) return NAN;\n   return pow(thiz, x);\n }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8817#discussion_r4217979472"
+    },
+    "label": "POSITIVE",
+    "description": "Double rounding calls the Clang round-to-even builtin unconditionally, allowing it to lower to an unavailable libc symbol on targets without direct instruction support.",
+    "provenance": {
+        "workItemId": "pr-8817-bd4cdeffa464998f",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

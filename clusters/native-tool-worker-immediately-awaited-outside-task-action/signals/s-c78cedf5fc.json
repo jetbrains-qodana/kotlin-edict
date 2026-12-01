@@ -1,0 +1,31 @@
+{
+    "id": "s-c78cedf5fc",
+    "idempotencyKey": "pr-9226-6812c948d68651eb|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/internal/PlatformLibrariesGenerator.kt|c8bd0b6b3a4f0604862d46e7fd433f7fe15a9963|175:181",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/internal/PlatformLibrariesGenerator.kt",
+        "revision": "c8bd0b6b3a4f0604862d46e7fd433f7fe15a9963",
+        "expectedRanges": [
+            {
+                "start": 175,
+                "end": 181
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9226,
+        "title": "[Gradle] Migrate Native tasks to Worker API",
+        "discussionMessages": [
+            "Is it a global `.await()` ? if yes, then does it block the other parallel running workers ? ",
+            "I actually did a more thorough analysis and came to the conclusion that this scenario does not benefit from using workers, since this code does not run during a task action. But to answer the question - no, `await()` does not block any other workers, only the one servicing this specific call."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/internal/PlatformLibrariesGenerator.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/internal/PlatformLibrariesGenerator.kt\n@@ -172,13 +172,13 @@\n                 args.addArg(\"-cache-arg\", it)\n             }\n         }\n-        libraryGenerationRunner.runToolWithWorkers(\n+        libraryGenerationRunner.runTool(\n             KotlinNativeToolRunner.ToolArguments(\n                 shouldRunInProcessMode = false,\n                 compilerArgumentsLogLevel = kotlinCompilerArgumentsLogLevel.get(),\n                 arguments = args\n             )\n-        ).await()\n+        )\n     }\n \n     fun generatePlatformLibsIfNeeded() {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9226#discussion_r4359747810"
+    },
+    "label": "NEGATIVE",
+    "description": "Platform library generation outside a Gradle task action invokes the tool directly instead of submitting a worker and immediately awaiting it.",
+    "provenance": {
+        "workItemId": "pr-9226-6812c948d68651eb",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

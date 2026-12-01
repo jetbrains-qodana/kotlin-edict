@@ -1,0 +1,30 @@
+{
+    "id": "s-1fb05391fa",
+    "idempotencyKey": "pr-8817-fa62b2287b9ba9e6|1|NEGATIVE|kotlin-native/runtime/src/main/cpp/KotlinMath.cpp|f12d0b8172f47434d1ebf71e610371e002cc3f28|194:194",
+    "fileRevision": {
+        "path": "kotlin-native/runtime/src/main/cpp/KotlinMath.cpp",
+        "revision": "f12d0b8172f47434d1ebf71e610371e002cc3f28",
+        "expectedRanges": [
+            {
+                "start": 194,
+                "end": 194
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8817,
+        "title": "[K/N][stdlib] Make k.math.round independent from global rounding mode",
+        "discussionMessages": [
+            "```suggestion\n    // The check also guarantees that x can be cast to int64_t below without undefined behavior.\n```"
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/runtime/src/main/cpp/KotlinMath.cpp\n+++ b/kotlin-native/runtime/src/main/cpp/KotlinMath.cpp\n@@ -157,10 +185,18 @@\n KDouble Kotlin_math_round(KDouble x) {\n #if KONAN_USE_BUILTIN_ROUNDEVEN\n     return __builtin_roundeven(x);\n-#else\n-    // Check if x is already integral, infinity or NaN. The inverted condition short-circuits NaNs.\n-    // It also guarantees that x can be cast to int64_t below without undefined behavior.\n+#elif KONAN_USE_RUNTIME_SSE41_ROUNDEVEN\n+    if (__builtin_cpu_supports(\"sse4.1\")) {\n+        return roundevenSse41(x);\n+    }\n+#endif\n+    // If |x| >= 2^52, x is already integral or infinity. The condition is inverted to also be true on NaN.\n+    // The check also guarantees that the cast of x to int64_t below is defined.\n     if (!(fabs(x) < 0x1p52)) {\n+        if (__builtin_isnan(x)) {\n+            // Arithmetic quiets signaling NaNs, preserving the rest of their payload, just like roundeven.\n+            return x + x;\n+        }\n         return x;\n     }\n \n@@ -175,7 +211,6 @@\n     }\n \n     return copysign(rounded, x);\n-#endif\n }\n \n KDouble Kotlin_math_abs(KDouble x) { return fabs(x); }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8817#discussion_r4284852568"
+    },
+    "label": "NEGATIVE",
+    "description": "The double-rounding comment explicitly names the range check as the reason the conversion to int64_t is defined.",
+    "provenance": {
+        "workItemId": "pr-8817-fa62b2287b9ba9e6",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

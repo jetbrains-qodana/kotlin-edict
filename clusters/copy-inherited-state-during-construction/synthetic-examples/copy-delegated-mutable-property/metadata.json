@@ -1,0 +1,11 @@
+{
+    "id": "copy-delegated-mutable-property",
+    "fileName": "CopyDelegatedMutableProperty.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-4d52fa8e7b",
+    "idempotencyKey": "pr-9278-07a6aa27a9a8d651|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/Kotlin2JsGradlePluginIT.kt|c688e1bc49b3cfbe5f7e85cf264815d1a51e51b8|91:91",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/Kotlin2JsGradlePluginIT.kt",
+        "revision": "c688e1bc49b3cfbe5f7e85cf264815d1a51e51b8",
+        "expectedRanges": [
+            {
+                "start": 91,
+                "end": 91
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9278,
+        "title": "[K/JS, KGP] Add diagnostic reporter to standalone .d.ts generator",
+        "discussionMessages": [
+            "what is this comment about?",
+            "Ah, I missed one digit, sorry. It's just for referencing the KT ticket we tested. I could drop it if it has no value"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/Kotlin2JsGradlePluginIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/Kotlin2JsGradlePluginIT.kt\n@@ -70,6 +70,29 @@\n     fun generateDtsWithRichTypeScriptSchema(gradleVersion: GradleVersion) {\n         project(\"kotlin2JsIrDtsGeneration\", gradleVersion) {\n             gradleProperties.appendText(\"\\nkotlin.js.generateRichTypeScriptDeclarations=true\\n\")\n+            buildScriptInjection {\n+                kotlinMultiplatform.js {\n+                    compilerOptions {\n+                        freeCompilerArgs.set(listOf(\"-Xexport-kdoc\"))\n+                    }\n+                }\n+            }\n+            build(\"assemble\") {\n+                val dts = projectPath.resolve(\"build/js/packages/kotlin2JsIrDtsGeneration/kotlin/kotlin2JsIrDtsGeneration.d.ts\")\n+\n+                assertOutputContains(\"GenerateTypeScriptDefinitions\")\n+\n+                assertFileExists(dts)\n+                assertFileContains(dts, \"function bar(): string\")\n+                assertFileContains(dts, \"A declaration generated from KLIB metadata.\")\n+            }\n+            buildScriptInjection {\n+                kotlinMultiplatform.js {\n+                    compilerOptions {\n+                        freeCompilerArgs.set(listOf(\"-XXLanguage:+ExportKDocDocumentationToKlib\"))\n+                    }\n+                }\n+            }\n             build(\"assemble\") {\n                 val dts = projectPath.resolve(\"build/js/packages/kotlin2JsIrDtsGeneration/kotlin/kotlin2JsIrDtsGeneration.d.ts\")\n \n@@ -88,7 +111,6 @@\n     fun richDtsEmitDiagnostics(gradleVersion: GradleVersion) {\n         project(\"kotlin2JsIrDtsGeneration\", gradleVersion) {\n             gradleProperties.appendText(\"\\nkotlin.js.generateRichTypeScriptDeclarations=true\\n\")\n-            // KT-9053\n             buildScriptInjection {\n                 kotlinMultiplatform.js {\n                     compilerOptions {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9278#discussion_r4400366577"
+    },
+    "label": "POSITIVE",
+    "description": "The rich TypeScript export diagnostics test contains a misleading issue reference with a digit missing from the intended ticket number.",
+    "provenance": {
+        "workItemId": "pr-9278-07a6aa27a9a8d651",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

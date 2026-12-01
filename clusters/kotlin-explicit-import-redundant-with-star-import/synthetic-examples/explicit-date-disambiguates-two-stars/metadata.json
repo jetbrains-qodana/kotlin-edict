@@ -1,0 +1,6 @@
+{
+    "id": "explicit-date-disambiguates-two-stars",
+    "fileName": "TwoStarDateImportExample.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

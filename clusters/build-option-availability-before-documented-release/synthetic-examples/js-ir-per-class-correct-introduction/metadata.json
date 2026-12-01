@@ -1,0 +1,6 @@
+{
+    "id": "js-ir-per-class-correct-introduction",
+    "fileName": "JsCompilerArguments.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

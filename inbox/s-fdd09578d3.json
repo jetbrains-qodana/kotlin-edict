@@ -1,0 +1,30 @@
+{
+    "id": "s-fdd09578d3",
+    "idempotencyKey": "pr-8817-6d97445f84c47fc5|2|POSITIVE|kotlin-native/runtime/src/main/cpp/KotlinMath.cpp|b055fc474f8e50815b3275a9ef80a49d48a6054d|127:127",
+    "fileRevision": {
+        "path": "kotlin-native/runtime/src/main/cpp/KotlinMath.cpp",
+        "revision": "b055fc474f8e50815b3275a9ef80a49d48a6054d",
+        "expectedRanges": [
+            {
+                "start": 127,
+                "end": 127
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8817,
+        "title": "[K/N][stdlib] Make k.math.round independent from global rounding mode",
+        "discussionMessages": [
+            "```suggestion\n    constexpr UInt oneBits  = UInt{exponentBias} << fractionBits;\n    constexpr UInt halfBits = UInt{exponentBias - 1} << fractionBits;\n```"
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/runtime/src/main/cpp/KotlinMath.cpp\n+++ b/kotlin-native/runtime/src/main/cpp/KotlinMath.cpp\n@@ -104,47 +117,10 @@\n }\n #endif\n \n-#if !KONAN_USE_BUILTIN_ROUNDEVEN\n-template <typename Float> Float roundevenFallback(Float x) {\n-    static_assert(std::is_same_v<Float, KFloat> ||\n-                  std::is_same_v<Float, KDouble>);\n-\n-    using UInt = std::conditional_t<\n-        std::is_same_v<Float, float>,\n-        std::uint32_t,\n-        std::uint64_t>;\n-\n-    using Limits = std::numeric_limits<Float>;\n-    static_assert(Limits::is_iec559 && Limits::radix == 2);\n-    static_assert(sizeof(Float) == sizeof(UInt));\n-\n-    constexpr int fractionBits = Limits::digits - 1;\n-    constexpr int exponentBias = Limits::max_exponent - 1;\n-    constexpr int storageBits = std::numeric_limits<UInt>::digits;\n-\n-    constexpr UInt signMask = UInt{1} << (storageBits - 1);\n-    constexpr UInt oneBits  = UInt{1023} << fractionBits;\n-    constexpr UInt halfBits = UInt{1022} << fractionBits;\n-\n-    UInt bits;\n-    std::memcpy(&bits, &x, sizeof(bits));\n-\n-    const auto sign = bits & signMask;\n-    const auto magnitude = bits & ~signMask;\n-    const int exponent = static_cast<int>(magnitude >> fractionBits) - exponentBias;\n-\n-    if (exponent >= fractionBits) {\n-        // Already integral, infinity, or NaN.\n-        return x;\n+#if KONAN_USE_RUNTIME_SSE41_ROUNDEVEN\n+namespace {\n+    __attribute__((target(\"sse4.1\")))\n+    KDouble roundevenSse41(KDouble x) {\n+        return __builtin_roundeven(x);\n     }\n \n-    if (exponent < 0) {\n-        // |x| <= 0.5 -> signed zero; 0.5 < |x| < 1 -> signed one.\n-        bits = sign | (magnitude > halfBits ? oneBits : UInt{0});\n-    } else {\n-        // The bit corresponding to an increment of 1.0.\n-        const auto unit = UInt{1} << (fractionBits - exponent);\n-        const auto fractionMask = unit - 1;\n-        const auto fraction = magnitude & fractionMask;\n-        auto rounded = magnitude & ~fractionMask;\n-\n@@ -306,0 +310,10 @@\n+    KFloat rounded = __builtin_truncf(x);\n+    // The subtraction is exact according to https://en.wikipedia.org/wiki/Sterbenz_lemma.\n+    KFloat fraction = fabsf(x - rounded);\n+    const bool isOdd = static_cast<int32_t>(rounded) % 2 != 0;\n+\n+    if (fraction > 0.5f || (fraction == 0.5f && isOdd)) {\n+        // Also exact because of the initial range check: all integers are exactly representable.\n+        rounded += copysignf(1.0f, x);\n+    }\n+\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8817#discussion_r4233261440"
+    },
+    "label": "POSITIVE",
+    "description": "The generic rounding fallback uses a binary64 exponent literal to encode the half threshold even when instantiated for binary32.",
+    "provenance": {
+        "workItemId": "pr-8817-6d97445f84c47fc5",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}

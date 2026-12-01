@@ -1,0 +1,11 @@
+{
+    "id": "redundant-cone-type-parameter-lookup-tag-import",
+    "fileName": "KaFirSubstitutorProvider.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ]
+}

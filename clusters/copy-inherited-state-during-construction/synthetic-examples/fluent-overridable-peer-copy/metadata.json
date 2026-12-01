@@ -1,0 +1,11 @@
+{
+    "id": "fluent-overridable-peer-copy",
+    "fileName": "FluentOverridablePeerCopy.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 4,
+            "end": 4
+        }
+    ]
+}

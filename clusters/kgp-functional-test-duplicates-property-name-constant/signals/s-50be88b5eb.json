@@ -1,0 +1,31 @@
+{
+    "id": "s-50be88b5eb",
+    "idempotencyKey": "pr-9422-ea76b363938207d7|7|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/UnsafeOptimizationsForMultiplatformTest.kt|a65288aec9e60da6b12f6a660d7cc1d983d3998b|53:53",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/UnsafeOptimizationsForMultiplatformTest.kt",
+        "revision": "a65288aec9e60da6b12f6a660d7cc1d983d3998b",
+        "expectedRanges": [
+            {
+                "start": 53,
+                "end": 53
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9422,
+        "title": "[KGP] Keep the deprecated unsafe KMP incremental property working",
+        "discussionMessages": [
+            "/final",
+            "Nit: functional tests should have an access to `PropertiesProvider.PropertyNames` object"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/UnsafeOptimizationsForMultiplatformTest.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/UnsafeOptimizationsForMultiplatformTest.kt\n@@ -8,3 +8,7 @@\n+import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider.PropertyNames.KOTLIN_JS_UNSAFE_MULTIPLATFORM_INCREMENTAL_COMPILATION\n+import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider.PropertyNames.KOTLIN_JVM_INCREMENTAL_COMPILATION_OF_COMMON_SOURCES\n+import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider.PropertyNames.KOTLIN_UNSAFE_MULTIPLATFORM_INCREMENTAL_COMPILATION\n+import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider.PropertyNames.KOTLIN_WASM_UNSAFE_MULTIPLATFORM_INCREMENTAL_COMPILATION\n import org.jetbrains.kotlin.gradle.plugin.diagnostics.KotlinToolingDiagnostics\n import org.jetbrains.kotlin.gradle.plugin.extraProperties\n import org.jetbrains.kotlin.gradle.tasks.Kotlin2JsCompile\n@@ -30,7 +34,7 @@\n     @Test\n     fun jvmPropertyAffectsOnlyJvmTasks() {\n         assertEnabledTargets(\n-            properties = mapOf(JVM_PROPERTY to true),\n+            properties = mapOf(KOTLIN_JVM_INCREMENTAL_COMPILATION_OF_COMMON_SOURCES to true),\n             expectedJvm = true, expectedJs = false, expectedWasm = false,\n         )\n     }\n@@ -38,7 +42,7 @@\n     @Test\n     fun jsPropertyAffectsOnlyJsTasks() {\n         assertEnabledTargets(\n-            properties = mapOf(JS_PROPERTY to true),\n+            properties = mapOf(KOTLIN_JS_UNSAFE_MULTIPLATFORM_INCREMENTAL_COMPILATION to true),\n             expectedJvm = false, expectedJs = true, expectedWasm = false,\n         )\n     }\n@@ -46,7 +50,7 @@\n     @Test\n     fun wasmPropertyAffectsOnlyWasmTasks() {\n         assertEnabledTargets(\n-            properties = mapOf(WASM_PROPERTY to true),\n+            properties = mapOf(KOTLIN_WASM_UNSAFE_MULTIPLATFORM_INCREMENTAL_COMPILATION to true),\n             expectedJvm = false, expectedJs = false, expectedWasm = true,\n         )\n     }\n@@ -54,7 +58,7 @@\n     @Test\n     fun deprecatedGlobalPropertyStillEnablesEveryTarget() {\n         assertEnabledTargets(\n-            properties = mapOf(DEPRECATED_GLOBAL_PROPERTY to true),\n+            properties = mapOf(KOTLIN_UNSAFE_MULTIPLATFORM_INCREMENTAL_COMPILATION to true),\n             expectedJvm = true, expectedJs = true, expectedWasm = true,\n         )\n     }\n@@ -63,8 +67,9 @@\n     fun perTargetPropertyOverridesDeprecatedGlobalProperty() {\n         assertEnabledTargets(\n             properties = mapOf(\n-                DEPRECATED_GLOBAL_PROPERTY to true,\n-                JVM_PROPERTY to false,\n-                JS_PROPERTY to false,\n+                KOTLIN_UNSAFE_MULTIPLATFORM_INCREMENTAL_COMPILATION to true,\n+                KOTLIN_JVM_INCREMENTAL_COMPILATION_OF_COMMON_SOURCES to false,\n+                KOTLIN_JS_UNSAFE_MULTIPLATFORM_INCREMENTAL_COMPILATION to false,\n+                KOTLIN_WASM_UNSAFE_MULTIPLATFORM_INCREMENTAL_COMPILATION to false,\n             ),\n-            expectedJvm = false, expectedJs = false, expectedWasm = true,\n+            expectedJvm = false, expectedJs = false, expectedWasm = false,\n@@ -118,6 +121,1 @@\n-        const val DEPRECATED_GLOBAL_PROPERTY = \"kotlin.internal.incremental.enableUnsafeOptimizationsForMultiplatform\"\n-        const val JVM_PROPERTY = \"kotlin.jvm.enableIncrementalCompilationOfCommonSources\"\n-        const val JS_PROPERTY = \"kotlin.internal.js.enableUnsafeOptimizationsForMultiplatform\"\n-        const val WASM_PROPERTY = \"kotlin.internal.wasm.enableUnsafeOptimizationsForMultiplatform\"\n-    }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9422#discussion_r4422357798"
+    },
+    "label": "NEGATIVE",
+    "description": "The functional test uses the shared property-name constant for the Wasm unsafe multiplatform incremental compilation key.",
+    "provenance": {
+        "workItemId": "pr-9422-ea76b363938207d7",
+        "analysisBatchId": "100fdf20a821a87debe65a19"
+    }
+}
