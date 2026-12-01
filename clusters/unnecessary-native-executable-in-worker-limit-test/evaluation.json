@@ -1,0 +1,50 @@
+{
+    "inspectionHash": "47bf472d3690dcc7eaa3939846d7a001d05ba9b59eba8f1aad689c187c0c997c",
+    "exampleSetDigest": "db6dc4e6bf178e29f9ba8ea35e287464b8120627ac7957d73bf79169c55db254",
+    "examples": {
+        "functional-asserts-executable-task-also": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "functional-fixture-executable": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "functional-inline-fixture-receiver": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "integration-fixture-executable": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "integration-registration-presence-lookup": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/vPYab4"
+    },
+    "inspectionName": "Native executable setup in a worker-limit registration test",
+    "inspectionDescription": "<p>Reports Native executable setup in Gradle tests whose recognized assertions read shared-service worker limits\nor registration status. These values can be inspected during project evaluation. In a build-script-return test,\nconsider replacing a dry-run executable link task with an evaluation task such as <code>tasks</code>.</p>",
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

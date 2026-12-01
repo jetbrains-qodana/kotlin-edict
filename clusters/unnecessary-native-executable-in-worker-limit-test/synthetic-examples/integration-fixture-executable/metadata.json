@@ -1,0 +1,12 @@
+{
+    "id": "integration-fixture-executable",
+    "fileName": "KotlinNativeSettingsDslIT.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 28,
+            "end": 28
+        }
+    ],
+    "contextPath": "libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/KotlinNativeSettingsDslTest.kt"
+}

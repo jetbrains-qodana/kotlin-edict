@@ -1,0 +1,32 @@
+{
+    "id": "s-828f08776b",
+    "idempotencyKey": "pr-9527-86a6190066ddd2e0|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/Message.kt|57c567b5d655ee4a643acac76de98cecc80a419e|54:54",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/Message.kt",
+        "revision": "57c567b5d655ee4a643acac76de98cecc80a419e",
+        "expectedRanges": [
+            {
+                "start": 54,
+                "end": 54
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9527,
+        "title": "Daemon-over-BTA 3: JVM compilation operation serialization",
+        "discussionMessages": [
+            "nit: just `events`?",
+            "done",
+            "done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/Message.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/Message.kt\n@@ -51,7 +51,7 @@\n     public object IcEventCollector {\n         @Serializable\n         public data class CollectEvents(\n-            public val eventsFromBta: List<@Serializable(with = IcEventSerializer::class) IcEvent>,\n+            public val events: List<@Serializable(with = IcEventSerializer::class) IcEvent>,\n         ) : Message()\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9527#discussion_r4492624051"
+    },
+    "label": "NEGATIVE",
+    "description": "The CollectEvents message names its event-list property events without repeating the BTA context.",
+    "provenance": {
+        "workItemId": "pr-9527-86a6190066ddd2e0",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

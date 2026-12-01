@@ -1,0 +1,11 @@
+{
+    "id": "module-info-path-before-snapshot",
+    "fileName": "ClasspathEntrySnapshotter.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 17
+        }
+    ]
+}

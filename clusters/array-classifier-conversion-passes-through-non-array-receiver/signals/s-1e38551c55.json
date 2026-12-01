@@ -1,0 +1,31 @@
+{
+    "id": "s-1e38551c55",
+    "idempotencyKey": "pr-9532-d9e46a674c9f4584|1|NEGATIVE|core/reflection.jvm/src/kotlin/reflect/jvm/internal/util.kt|97c274d5156592083e7bf5ed85f04ae08b82bd08|151:151",
+    "fileRevision": {
+        "path": "core/reflection.jvm/src/kotlin/reflect/jvm/internal/util.kt",
+        "revision": "97c274d5156592083e7bf5ed85f04ae08b82bd08",
+        "expectedRanges": [
+            {
+                "start": 151,
+                "end": 151
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9532,
+        "title": "Reflection: fix classifier for Array types in createType",
+        "discussionMessages": [
+            "Maybe return `null` if it's not an array? Or pick a better name for the function (I failed)?",
+            "Now it's `computeArrayClassifier`, hopefully it's clearer."
+        ],
+        "diffPositiveToNegative": "--- a/core/reflection.jvm/src/kotlin/reflect/jvm/internal/util.kt\n+++ b/core/reflection.jvm/src/kotlin/reflect/jvm/internal/util.kt\n@@ -148,11 +148,8 @@\n internal fun Class<*>.createArrayType(): Class<*> =\n     java.lang.reflect.Array.newInstance(this, 0)::class.java\n \n-internal fun KClass<*>.toArrayClassifier(arguments: List<KTypeProjection>): KClass<*> {\n-    val componentType = java.componentType ?: return this\n-    if (componentType.isPrimitive) return this\n-\n-    val elementType = arguments.singleOrNull()?.type ?: StandardKTypes.ANY\n+internal fun computeArrayClassifier(arguments: List<KTypeProjection>): KClass<*> {\n+    val elementType = arguments.singleOrNull()?.takeUnless { it.variance == KVariance.IN }?.type ?: StandardKTypes.ANY\n     return elementType.jvmErasure.javaObjectType.createArrayType().kotlin\n }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9532#discussion_r4472764878"
+    },
+    "label": "NEGATIVE",
+    "description": "The computeArrayClassifier helper takes type projections rather than an arbitrary KClass receiver, so its interface no longer suggests that a non-array class can be converted or passed through.",
+    "provenance": {
+        "workItemId": "pr-9532-d9e46a674c9f4584",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

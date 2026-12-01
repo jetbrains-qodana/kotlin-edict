@@ -1,0 +1,6 @@
+{
+    "id": "abi-maven-publication-suite-build-tools-trigger",
+    "fileName": "AbiValidationKmpMavenPublicationsIT.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

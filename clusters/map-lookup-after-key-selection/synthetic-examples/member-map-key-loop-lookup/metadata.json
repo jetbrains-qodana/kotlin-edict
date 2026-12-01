@@ -1,0 +1,11 @@
+{
+    "id": "member-map-key-loop-lookup",
+    "fileName": "MemberMapKeyLoopLookup.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 4,
+            "end": 4
+        }
+    ]
+}

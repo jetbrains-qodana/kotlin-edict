@@ -4,8 +4,8 @@
     "label": "POSITIVE",
     "expectedRanges": [
         {
-            "start": 21,
-            "end": 22
+            "start": 10,
+            "end": 11
         }
     ]
 }

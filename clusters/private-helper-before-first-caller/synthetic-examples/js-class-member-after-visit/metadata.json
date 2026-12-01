@@ -1,0 +1,6 @@
+{
+    "id": "js-class-member-after-visit",
+    "fileName": "JsToStringGenerationVisitor.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

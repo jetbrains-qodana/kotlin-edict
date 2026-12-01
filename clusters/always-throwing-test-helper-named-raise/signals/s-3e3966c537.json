@@ -1,0 +1,32 @@
+{
+    "id": "s-3e3966c537",
+    "idempotencyKey": "pr-8374-6692b73eb85b3387|0|POSITIVE|compiler/build-tools/kotlin-build-tools-api-tests/src/main/resources/modules/ic-scenarios/module-info-modification/a.kt|006f3982f957ab3aa10001effd16abaa69efe032|5:5",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api-tests/src/main/resources/modules/ic-scenarios/module-info-modification/a.kt",
+        "revision": "006f3982f957ab3aa10001effd16abaa69efe032",
+        "expectedRanges": [
+            {
+                "start": 5,
+                "end": 5
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8374,
+        "title": "IC: fix package-info and module-info handling",
+        "discussionMessages": [
+            "Would it be possible to track how often these files trigger a full rebuild? Having that data would help us evaluate whether further processing of these files is worth the effort.\n\nMany of the comments are nits - it's your call to decide if you want to apply them.\nFor the rest, we can have a call to speed things up, if you want.",
+            "nit: throw()? ",
+            "throw is a keyword and cannot be used as a function name. I named it `throwException`"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api-tests/src/main/resources/modules/ic-scenarios/module-info-modification/a.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api-tests/src/main/resources/modules/ic-scenarios/module-info-modification/a.kt\n@@ -2,4 +2,4 @@\n \n import java.sql.SQLException\n \n-fun raise(): Nothing = throw SQLException(\"boom\")\n+fun throwException(): Nothing = throw SQLException(\"boom\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8374#discussion_r4093849074"
+    },
+    "label": "POSITIVE",
+    "description": "The test fixture calls its always-throwing helper raise, which does not explicitly say that it throws an exception.",
+    "provenance": {
+        "workItemId": "pr-8374-6692b73eb85b3387",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

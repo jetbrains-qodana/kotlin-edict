@@ -1,0 +1,11 @@
+{
+    "id": "same-map-entry-accessor-prefix-positive",
+    "fileName": "SameMapEntryAccessorPrefix.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "id": "node-selects-wasm-test-export",
+    "fileName": "KotlinWasmNode.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 14
+        }
+    ]
+}

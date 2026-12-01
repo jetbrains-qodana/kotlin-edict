@@ -1,0 +1,5 @@
+{
+    "id": "dependency-package-nullability-regression-through-local-factory",
+    "language": "Kotlin",
+    "status": "Pending"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "selected-key-lookup-after-guard",
+    "fileName": "SelectedKeyLookupAfterGuard.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 4,
+            "end": 4
+        }
+    ]
+}

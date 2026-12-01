@@ -1,0 +1,31 @@
+{
+    "id": "s-3236fbfb57",
+    "idempotencyKey": "pr-9571-3f3626cdd81bf35f|0|NEGATIVE|plugins/lombok/testData/diagnostics/kotlin/dataToStringCallSuperWithConfig.kt|815a1594fa6677835c027a570f33f8eba456af1e|14:16",
+    "fileRevision": {
+        "path": "plugins/lombok/testData/diagnostics/kotlin/dataToStringCallSuperWithConfig.kt",
+        "revision": "815a1594fa6677835c027a570f33f8eba456af1e",
+        "expectedRanges": [
+            {
+                "start": 14,
+                "end": 16
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9571,
+        "title": "Lombok: various fixes around Data and NoArgs annotation (KT-91183, KT-89392, KT-91266, KT-91272, part of KT-91320)",
+        "discussionMessages": [
+            "Just a minor test request and some thoughts on potential new warnings to help simplify annotation usage.\n\n/final",
+            "Can we add a test class which applies these suggestions to verify they do not cause a warning? It would be something like this, correct?\n\n```kotlin\n@Data\n@ToString(callSuper = false)\nclass C(code: Int, val extra: String) : A(code)\n```"
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/testData/diagnostics/kotlin/dataToStringCallSuperWithConfig.kt\n+++ b/plugins/lombok/testData/diagnostics/kotlin/dataToStringCallSuperWithConfig.kt\n@@ -4,14 +4,19 @@\n // FILE: test.kt\n \n import lombok.Data\n+import lombok.ToString\n \n open class A(val code: Int)\n \n // Only the `toString` warning is expected here, and it should suggest '@ToString(callSuper=false)'.\n <!CALL_SUPER_NOT_CALLED!>@Data<!>\n class B(code: Int, val extra: String) : A(code)\n \n+@Data\n+@ToString(callSuper = false)\n+class C(code: Int, val extra: String) : A(code)\n+\n // FILE: lombok.config\n \n lombok.toString.callSuper=warn\n-lombok.equalsAndHashCode.callSuper=skip\n\\ No newline at end of file\n+lombok.equalsAndHashCode.callSuper=skip\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9571#discussion_r4485296184"
+    },
+    "label": "NEGATIVE",
+    "description": "The diagnostic fixture verifies that a subclass annotated with Lombok @Data does not get the toString super-call warning when it explicitly opts out with @ToString(callSuper = false).",
+    "provenance": {
+        "workItemId": "pr-9571-3f3626cdd81bf35f",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

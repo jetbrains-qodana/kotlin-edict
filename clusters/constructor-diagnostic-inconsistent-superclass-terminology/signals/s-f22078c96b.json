@@ -1,0 +1,31 @@
+{
+    "id": "s-f22078c96b",
+    "idempotencyKey": "pr-9559-a68e27c38bdc67a2|1|NEGATIVE|compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/diagnostics/native/FirNativeErrorsDefaultMessages.kt|629f177da1d55ac0688d32c7cf77a8938c881c12|164:164",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/diagnostics/native/FirNativeErrorsDefaultMessages.kt",
+        "revision": "629f177da1d55ac0688d32c7cf77a8938c881c12",
+        "expectedRanges": [
+            {
+                "start": 164,
+                "end": 164
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9559,
+        "title": "[FIR] Fix grammar in some diagnostic messages",
+        "discussionMessages": [
+            "/final\n\nHappy with everything, but noted a few nits and thoughts (just me thinking out loud).",
+            "thought: I think this wording would be better and more consistent, but not a strong opinion.\n```suggestion\n            \"Constructor with ''@{0}'' matches more than one superclass constructor.\",\n```"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/diagnostics/native/FirNativeErrorsDefaultMessages.kt\n+++ b/compiler/fir/checkers/checkers.native/src/org/jetbrains/kotlin/fir/analysis/diagnostics/native/FirNativeErrorsDefaultMessages.kt\n@@ -161,7 +161,7 @@\n         )\n         map.put(\n             CONSTRUCTOR_MATCHES_SEVERAL_SUPER_CONSTRUCTORS,\n-            \"Constructor with ''@{0}'' matches more than one of the super constructors.\",\n+            \"Constructor with ''@{0}'' matches more than one superclass constructor.\",\n             TO_STRING\n         )\n         map.put(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9559#discussion_r4480875966"
+    },
+    "label": "NEGATIVE",
+    "description": "The ambiguous constructor-match diagnostic says 'more than one superclass constructor', using the same terminology as the no-match diagnostic.",
+    "provenance": {
+        "workItemId": "pr-9559-a68e27c38bdc67a2",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

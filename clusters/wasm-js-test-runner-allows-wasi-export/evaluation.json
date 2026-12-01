@@ -1,0 +1,74 @@
+{
+    "inspectionHash": "d5845e756d11a43bc62ab857ee68eff83cf490f12bbf1887fc2ddfbd97f4ee1e",
+    "exampleSetDigest": "fd1c6d81a3649e10e4ea56ca78e8980bc6e6ca959a95271a5d32130261cf8386",
+    "examples": {
+        "launcher-interpolates-caller-export": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "launcher-selects-dynamically-imported-export": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "launcher-selects-export-from-mutable-options": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "launcher-selects-export-from-options": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "launcher-uses-fixed-wasm-js-export": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "node-calls-wasm-js-launcher": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "node-selects-wasi-in-launcher-argument": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "node-selects-wasi-with-if": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "node-selects-wasm-test-export": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/Y7v1NQ"
+    },
+    "inspectionName": "Variable entry exports in JavaScript launchers",
+    "inspectionDescription": "<html><body>\nThe Wasm/JS test launcher should use the fixed JavaScript unit-test entry point rather than select the WASI export.\nThis inspection reports a WASI export selected from the Wasm target type in the JavaScript test framework\nand optional calls to caller-selected namespace exports in generated JavaScript modules in the Gradle JS target.\nAn optional call can do nothing when the requested export is absent.\n</body></html>",
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

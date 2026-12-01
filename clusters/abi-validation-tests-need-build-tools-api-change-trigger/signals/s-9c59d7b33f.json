@@ -1,0 +1,25 @@
+{
+    "id": "s-9c59d7b33f",
+    "idempotencyKey": "github.com/JetBrains/kotlin|abi-validation-tests-need-build-tools-api-change-trigger|commit-881132cbaa957ab6|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationAndroidIT.kt|881132cbaa957ab6ba88b3280d33b07d5a8cc8ee|53:53",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationAndroidIT.kt",
+        "revision": "881132cbaa957ab6ba88b3280d33b07d5a8cc8ee",
+        "expectedRanges": [
+            {
+                "start": 53,
+                "end": 53
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "881132cbaa957ab6ba88b3280d33b07d5a8cc8ee",
+        "url": "https://github.com/JetBrains/kotlin/commit/881132cbaa957ab6ba88b3280d33b07d5a8cc8ee"
+    },
+    "label": "NEGATIVE",
+    "description": "AbiValidationAndroidIT.testForEnabledAbiValidation adds the Build Tools API change trigger for a test that runs the ABI tool.",
+    "provenance": {
+        "workItemId": "commit-881132cbaa957ab6"
+    },
+    "syntheticExampleId": "android-enabled-abi-check-with-trigger"
+}

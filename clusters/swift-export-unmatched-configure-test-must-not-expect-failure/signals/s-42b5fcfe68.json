@@ -1,0 +1,35 @@
+{
+    "id": "s-42b5fcfe68",
+    "idempotencyKey": "pr-9497-9bf798d183383db1|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/ExportDslIT.kt|de83c424b12ea91ef8adb915d69d33b2cc1b07b1|304:304,308:309",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/ExportDslIT.kt",
+        "revision": "de83c424b12ea91ef8adb915d69d33b2cc1b07b1",
+        "expectedRanges": [
+            {
+                "start": 304,
+                "end": 304
+            },
+            {
+                "start": 308,
+                "end": 309
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9497,
+        "title": "KT-90135 Reporting SwiftExportModuleResolutionError doesn't fail the build",
+        "discussionMessages": [
+            "Curious what the reasoning is for hard-failing the build for an unmatched dependency override. While this is a misconfiguration, I think it's reasonable for the build to simply ignore the unmatched dependency and report an error. Or can this type of misconfig lead to worse outcomes?",
+            "Yes, you are right. I've recalled that we discussed that `configure(\":some-dependency\")` doesn't resolve anything and is harmless when there is no such a dependency. So this means it's semantically different from the legacy `export(\":some-dependency\")`. I have made the changes"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/ExportDslIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/ExportDslIT.kt\n@@ -9,6 +9,7 @@\n import org.gradle.kotlin.dsl.kotlin\n import org.gradle.util.GradleVersion\n import org.jetbrains.kotlin.gradle.plugin.diagnostics.KotlinToolingDiagnostics\n+import org.jetbrains.kotlin.gradle.plugin.diagnostics.KotlinToolingDiagnosticsSeverity.ERROR\n import org.jetbrains.kotlin.gradle.plugin.diagnostics.KotlinToolingDiagnosticsSeverity.FATAL\n import org.jetbrains.kotlin.gradle.plugin.mpp.export.SwiftExportVisibility\n import org.jetbrains.kotlin.gradle.swiftexport.ExperimentalSwiftExportDsl\n@@ -276,9 +277,9 @@\n         }\n     }\n \n-    @DisplayName(\"KT-90135: An override matching no dependency fails the build with the diagnostic\")\n+    @DisplayName(\"KT-90135: An override matching no dependency is reported but does not fail the build\")\n     @GradleTest\n-    fun testUnmatchedOverrideFailsTheBuild(\n+    fun testUnmatchedOverrideDoesNotFailTheBuild(\n         gradleVersion: GradleVersion,\n         @TempDir testBuildDir: Path,\n     ) {\n@@ -299,12 +300,13 @@\n                 }\n             }\n \n-            buildAndFail(\n+            // configure() only selects dependencies, so a selector that matches nothing breaks nothing.\n+            build(\n                 \":$EMBED_SWIFT_EXPORT_TASK_NAME\",\n                 environmentVariables = swiftExportEmbedAndSignEnvVariables(testBuildDir)\n             ) {\n-                assertTasksFailed(\":iosArm64SwiftExport\")\n-                assertHasDiagnostic(KotlinToolingDiagnostics.SwiftExportModuleResolutionError, expectedSeverity = FATAL)\n+                assertTasksExecuted(\":iosArm64SwiftExport\")\n+                assertHasDiagnostic(KotlinToolingDiagnostics.SwiftExportModuleResolutionError, expectedSeverity = ERROR)\n             }\n         }\n     }\n@@ -421,7 +423,7 @@\n             ) {\n                 assertTasksExecuted(\":iosArm64SwiftExport\")\n \n-                val files = projectPath.resolve(\"build/SwiftExport/iosArm64/files\")\n+                val files = projectPath.resolve(\"build/SwiftExport/iosArm64/output/files\")\n                 // The derived name for `:sub` would have been `Sub`.\n                 assertDirectoryDoesNotExist(files.resolve(\"Sub\"))\n                 val renamedSwift = files.resolve(\"Renamed/Renamed.swift\")\n@@ -430,7 +432,7 @@\n                 // Flattening the package exposes `com.example.sub.One` at the top level of the module.\n                 assertContains(renamedSwift.readText(), \"public typealias One = ExportedKotlinPackages.com.example.sub.One\")\n \n-                val modules = parseJsonToMap(projectPath.resolve(\"build/SwiftExport/iosArm64/modules.json\"))\n+                val modules = parseJsonToMap(projectPath.resolve(\"build/SwiftExport/iosArm64/output/modules.json\"))\n                     .getNestedList(\"modules\")\n                     .orEmpty()\n                     .map { it[\"name\"]?.jsonPrimitive?.content }\n@@ -836,7 +838,7 @@\n             include(mid, \"mid\")\n \n             val swiftApiFiles = {\n-                projectPath.resolve(\"build/SwiftExport/iosArm64/files\").toFile().walk()\n+                projectPath.resolve(\"build/SwiftExport/iosArm64/output/files\").toFile().walk()\n                     .filter { it.extension == \"swift\" }.map { it.toPath() }.toList()\n             }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9497#discussion_r4466812833"
+    },
+    "label": "NEGATIVE",
+    "description": "The Swift export integration test expects a successful build with an error diagnostic when configure selects no dependency.",
+    "provenance": {
+        "workItemId": "pr-9497-9bf798d183383db1",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

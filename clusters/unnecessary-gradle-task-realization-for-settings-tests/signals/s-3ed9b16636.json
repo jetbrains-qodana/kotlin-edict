@@ -1,0 +1,32 @@
+{
+    "id": "s-3ed9b16636",
+    "idempotencyKey": "pr-9548-e9b2e34739047f3a|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/KotlinNativeSettingsDslTest.kt|b4754fd8e890b9ef486ed5c37d05eefae5d82326|77:78",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/KotlinNativeSettingsDslTest.kt",
+        "revision": "b4754fd8e890b9ef486ed5c37d05eefae5d82326",
+        "expectedRanges": [
+            {
+                "start": 77,
+                "end": 78
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9548,
+        "title": "[KT-91040] Add Native worker-limit DSL properties to the settings plugin",
+        "discussionMessages": [
+            "The approach looks good, but I think we should change a few things in the implementation.",
+            "What does this do? IMO it's not really clear from code, probably warrants an explanatory comment.",
+            "They are leftover from the state, where we were registering limit service from tasks. Removed. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/KotlinNativeSettingsDslTest.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/KotlinNativeSettingsDslTest.kt\n@@ -6,16 +6,15 @@\n package org.jetbrains.kotlin.gradle.unitTests\n \n import org.gradle.api.Project\n-import org.gradle.api.internal.project.ProjectInternal\n import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi\n import org.jetbrains.kotlin.gradle.InternalKotlinGradlePluginApi\n import org.jetbrains.kotlin.gradle.dsl.KotlinNativeSettingsDsl\n+import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider.PropertyNames.KOTLIN_NATIVE_COMPILE_MAX_WORKERS\n import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider.PropertyNames.KOTLIN_NATIVE_LINK_MAX_WORKERS\n import org.jetbrains.kotlin.gradle.tasks.KotlinNativeCompile\n import org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink\n import org.jetbrains.kotlin.gradle.util.buildProjectWithMPP\n import org.jetbrains.kotlin.gradle.util.isParallelismLimitServiceRegistered\n-import org.jetbrains.kotlin.gradle.util.kotlin\n import org.jetbrains.kotlin.gradle.util.maxParallelUsagesOf\n import org.jetbrains.kotlin.gradle.util.propertiesExtension\n import org.jetbrains.kotlin.internal.compilerRunner.native.KotlinNativeSettingsDslImpl\n@@ -30,6 +29,18 @@\n     fun `settings DSL value overrides the Gradle property`() {\n         val project = nativeProject(gradleProperties = mapOf(KOTLIN_NATIVE_LINK_MAX_WORKERS to \"2\")) { linkMaxWorkers.set(4) }\n \n+        assertEquals(4, project.maxParallelUsagesOf<KotlinNativeLink>())\n+    }\n+\n+    @Test\n+    fun `Gradle property applies to a value the settings DSL does not set`() {\n+        val project = nativeProject(\n+            gradleProperties = mapOf(KOTLIN_NATIVE_COMPILE_MAX_WORKERS to \"1\", KOTLIN_NATIVE_LINK_MAX_WORKERS to \"2\"),\n+        ) {\n+            linkMaxWorkers.set(4)\n+        }\n+\n+        assertEquals(1, project.maxParallelUsagesOf<KotlinNativeCompile>())\n         assertEquals(4, project.maxParallelUsagesOf<KotlinNativeLink>())\n     }\n \n@@ -60,23 +71,11 @@\n                 gradleProperties.forEach { (name, value) -> propertiesExtension.set(name, value) }\n                 val dsl = KotlinNativeSettingsDslImpl(objects, providers, gradle)\n                 dsl.configureDsl(this)\n                 dsl.registerParallelismLimitServices()\n             }\n-        ) {\n-            kotlin {\n-                linuxX64 {\n-                    binaries.executable()\n-                }\n-            }\n-        }\n-        return project.evaluateWithNativeTasks()\n-    }\n-\n-    private fun ProjectInternal.evaluateWithNativeTasks(): Project {\n-        evaluate()\n-        tasks.withType(KotlinNativeCompile::class.java).toList()\n-        tasks.withType(KotlinNativeLink::class.java).toList()\n-        return this\n+        )\n+        project.evaluate()\n+        return project\n     }\n \n     private companion object {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9548#discussion_r4479057546"
+    },
+    "label": "POSITIVE",
+    "description": "The functional test discards lists of Native compile and link tasks to force their realization after the settings DSL has already registered the worker-limit services.",
+    "provenance": {
+        "workItemId": "pr-9548-e9b2e34739047f3a",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

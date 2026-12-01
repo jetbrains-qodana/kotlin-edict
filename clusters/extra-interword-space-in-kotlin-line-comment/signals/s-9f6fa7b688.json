@@ -1,0 +1,31 @@
+{
+    "id": "s-9f6fa7b688",
+    "idempotencyKey": "pr-9425-9ee0e9a081add76e|0|POSITIVE|compiler/fir/entrypoint/src/org/jetbrains/kotlin/fir/pipeline/convertToIr.kt|e0a6e3fc96d98c7a550bab2b75a22a389fb215c5|546:546",
+    "fileRevision": {
+        "path": "compiler/fir/entrypoint/src/org/jetbrains/kotlin/fir/pipeline/convertToIr.kt",
+        "revision": "e0a6e3fc96d98c7a550bab2b75a22a389fb215c5",
+        "expectedRanges": [
+            {
+                "start": 546,
+                "end": 546
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9425,
+        "title": "IR: Deserialize nested IR annotations as `IrAnnotation` not `IrConstructorCall`",
+        "discussionMessages": [
+            "Extra space",
+            "Fixed"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/entrypoint/src/org/jetbrains/kotlin/fir/pipeline/convertToIr.kt\n+++ b/compiler/fir/entrypoint/src/org/jetbrains/kotlin/fir/pipeline/convertToIr.kt\n@@ -529,6 +529,9 @@\n                     IrVisibilityChecker.Strict,\n                     IrClassSuperTypesChecker,\n                 )\n+                // Annotations nested in annotation arguments are serialized as ordinary constructor calls,\n+                // and are deserialized back as IrAnnotation only if they were IrAnnotation in the first place.\n+                .withCheckers(IrAnnotationUsageChecker)\n                 .applyIf(extension == null) {\n                     // KT-80065: This checker is known to trigger on a lot of internal and external compiler plugins,\n                     //  while most of them, somehow, work. It is disabled for now, not to cause too much breakage.\n@@ -542,11 +545,6 @@\n                     // Serializing IrExpressionBody in IrFunction.body is not supported.\n                     withCheckers(IrExpressionBodyInFunctionChecker)\n                 }\n-                .applyIf(validateForKlibSerialization) {\n-                    // Annotations nested in annotation arguments  are serialized as ordinary constructor calls,\n-                    // and are deserialized back as IrAnnotation only if they were IrAnnotation in the first place.\n-                    withCheckers(IrAnnotationUsageChecker)\n-                }\n                 .applyIf(validateForKlibSerialization && languageVersionSettings.supportsFeature(LanguageFeature.IrRichCallableReferencesInKlibs)) {\n                     // Only rich callable references are serialized to KLIBs, legacy ones must not reach the serializer.\n                     withCheckers(IrLegacyCallableReferenceChecker)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9425#discussion_r4442851723"
+    },
+    "label": "POSITIVE",
+    "description": "The explanatory line comment has an unintended double space between adjacent words.",
+    "provenance": {
+        "workItemId": "pr-9425-9ee0e9a081add76e",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

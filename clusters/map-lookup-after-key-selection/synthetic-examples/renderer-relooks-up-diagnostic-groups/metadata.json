@@ -1,0 +1,11 @@
+{
+    "id": "renderer-relooks-up-diagnostic-groups",
+    "fileName": "RendererRelooksUpDiagnosticGroups.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 32,
+            "end": 33
+        }
+    ]
+}

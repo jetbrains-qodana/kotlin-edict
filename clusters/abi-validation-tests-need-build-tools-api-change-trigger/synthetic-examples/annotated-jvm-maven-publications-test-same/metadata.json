@@ -1,0 +1,6 @@
+{
+    "id": "annotated-jvm-maven-publications-test-same",
+    "fileName": "AbiValidationJvmMavenPublicationsIT.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

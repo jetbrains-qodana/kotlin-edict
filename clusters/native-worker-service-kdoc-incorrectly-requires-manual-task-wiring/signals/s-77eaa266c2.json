@@ -1,0 +1,32 @@
+{
+    "id": "s-77eaa266c2",
+    "idempotencyKey": "pr-9548-9f6892e379f21681|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt|47eb2b3e77560ae90048d4364902e63c042b5ef8|34:34",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt",
+        "revision": "47eb2b3e77560ae90048d4364902e63c042b5ef8",
+        "expectedRanges": [
+            {
+                "start": 34,
+                "end": 34
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9548,
+        "title": "[KT-91040] Add Native worker-limit DSL properties to the settings plugin",
+        "discussionMessages": [
+            "The approach looks good, but I think we should change a few things in the implementation.",
+            "I think we should delete this whole line, tasks don't need to declare `usesService` anymore, it's done by `KotlinNativeToolParallelismLimitSetupAction`.",
+            " Done."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt\n@@ -31,7 +31,6 @@\n \n /**\n  * Registers (or reuses) the service that caps parallel tasks of [taskType] at [maxParallelUsages].\n- * Tasks of [taskType] must declare [Task.usesService] with the returned provider. First registration wins.\n  */\n internal fun Gradle.registerKotlinNativeParallelismLimitService(\n     taskType: Class<out Task>,\n@@ -61,5 +60,5 @@\n     val limitService = gradle.sharedServices.registrations.findByName(parallelismLimitServiceName(T::class.java))?.service\n         ?: maxParallelUsages?.let { gradle.registerKotlinNativeParallelismLimitService(T::class.java, it) }\n         ?: return\n     tasks.withType<T>().configureEach { it.usesService(limitService) }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9548#discussion_r4478791148"
+    },
+    "label": "POSITIVE",
+    "description": "The registration KDoc incorrectly tells tasks to declare service usage themselves even though the project setup action already attaches the service to those tasks.",
+    "provenance": {
+        "workItemId": "pr-9548-9f6892e379f21681",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

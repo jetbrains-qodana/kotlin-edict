@@ -1,0 +1,31 @@
+{
+    "id": "s-887f74c910",
+    "idempotencyKey": "pr-9350-a02131b8ede0f94b|1|NEGATIVE|libraries/scripting/jvm/src/kotlin/script/experimental/jvm/jsr223/propertiesFromContext.kt|4eb1587714676712818500c92aacf70e2980407d|238:238",
+    "fileRevision": {
+        "path": "libraries/scripting/jvm/src/kotlin/script/experimental/jvm/jsr223/propertiesFromContext.kt",
+        "revision": "4eb1587714676712818500c92aacf70e2980407d",
+        "expectedRanges": [
+            {
+                "start": 238,
+                "end": 238
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9350,
+        "title": "REPL: find most specific accessible type for provided properties...",
+        "discussionMessages": [
+            "`hasPublicKotlinVisibility()` seems undefined, please fix",
+            "I forgot to add the file to the commit. But on reviewing it again, I decided that the approach of manual parsing of the kotlin annotation (same approach as in [user's PR](https://github.com/JetBrains/kotlin/pull/9246)) was too fragile, and implemented it via a hook with default implementation based on the optional kotlin reflection. So some ifra changes needed to be added. See the fixup commit."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/scripting/jvm/src/kotlin/script/experimental/jvm/jsr223/propertiesFromContext.kt\n+++ b/libraries/scripting/jvm/src/kotlin/script/experimental/jvm/jsr223/propertiesFromContext.kt\n@@ -157,6 +184,6 @@\n  */\n-private fun findBindingTypeName(valueClass: Class<*>): String? {\n-    valueClass.renderIfAccessibleFromSnippet()?.let { return it }\n+private fun findBindingTypeName(valueClass: Class<*>, hasPublicKotlinVisibility: (Class<*>) -> Boolean): String? {\n+    valueClass.renderIfAccessibleFromSnippet(hasPublicKotlinVisibility)?.let { return it }\n     var superclass: Class<*>? = valueClass.superclass\n     var superclassTypeName: String? = null\n     // Proxy classes (handled by the interface lookup below) extend `java.lang.reflect.Proxy`, which is not a useful type.\n@@ -201,5 +229,6 @@\n+ * A class that is deprecated with the `ERROR` or `HIDDEN` level, or is nested in such a class, is not referenceable.\n  */\n-private fun Class<*>.renderIfAccessibleFromSnippet(): String? {\n+private fun Class<*>.renderIfAccessibleFromSnippet(hasPublicKotlinVisibility: (Class<*>) -> Boolean): String? {\n     if (isArray) return if (componentType.isPrimitive) kotlin.qualifiedName else \"kotlin.Array<*>\"\n     // Proxy and synthetic classes have no class files the compiler could resolve.\n     if (isSynthetic || Proxy.isProxyClass(this)) return null\n@@ -208,4 +235,7 @@\n+    val qualifiedName = kotlin.qualifiedName?.let(::renderKotlinQualifiedName) ?: return null\n     var c: Class<*>? = this\n     while (c != null) {\n-        if (!Modifier.isPublic(c.modifiers) || !c.isPackageExported() || !c.hasPublicKotlinVisibility()) return null\n+        if (!Modifier.isPublic(c.modifiers) || !c.isPackageExported() || !hasPublicKotlinVisibility(c) || c.isDeprecatedWithError()) {\n+            return null\n+        }\n         c = c.enclosingClass\n@@ -406,1 +438,9 @@\n-        // local/anonymous classes, stay reachable only via `bindings[\"...\"]`.\n+        val untypedNewBindings = context.compilationConfiguration[ScriptCompilationConfiguration.jsr223UntypedNewBindings] == true\n+        val rejectedTypes = context.compilationConfiguration[ScriptCompilationConfiguration.rejectedBindingTypes].orEmpty().toMutableSet()\n+        val hasPublicKotlinVisibility =\n+            context.compilationConfiguration[ScriptCompilationConfiguration.hostConfiguration]\n+                ?.get(ScriptingHostConfiguration.jsr223.hasPublicKotlinVisibility)\n+                ?: ::hasPublicKotlinVisibilityViaReflection\n+        // Every binding whose name is a usable identifier is exposed as a property, typed with the nearest type of its value\n+        // that a snippet can reference (see [findBindingTypeName]), or `Any?` if there is none. E.g. a lambda or a value of a\n+        // local/anonymous class is exposed with its accessible supertype.\n@@ -412,1 +451,7 @@\n+            // TODO: find out how this is implemented in other JSR-223 engines for typed languages, since\n+            //  this approach prevents certain usage scenarios, e.g. assigning back a value of a \"sibling\" type.\n+            val typeName =\n+                if (v == null) null else findBindingTypeName(v::class.java, hasPublicKotlinVisibility)?.takeIf { it !in rejectedTypes }\n+            if (typeName != null && untypedNewBindings && knownBindings[k] != KotlinType(typeName)) {\n+                rejectedTypes.add(typeName)\n                 currentBindings[k] = KotlinType(Any::class, isNullable = true)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9350#discussion_r4411169621"
+    },
+    "label": "NEGATIVE",
+    "description": "The REPL accessibility check calls a supplied Kotlin visibility predicate selected from the host configuration or the reflection fallback.",
+    "provenance": {
+        "workItemId": "pr-9350-a02131b8ede0f94b",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

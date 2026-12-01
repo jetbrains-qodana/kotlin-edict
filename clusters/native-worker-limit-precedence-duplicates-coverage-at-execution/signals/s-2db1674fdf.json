@@ -1,0 +1,32 @@
+{
+    "id": "s-2db1674fdf",
+    "idempotencyKey": "pr-9548-843beb75fe3830e2|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt|b4754fd8e890b9ef486ed5c37d05eefae5d82326|83:83",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt",
+        "revision": "b4754fd8e890b9ef486ed5c37d05eefae5d82326",
+        "expectedRanges": [
+            {
+                "start": 83,
+                "end": 83
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9548,
+        "title": "[KT-91040] Add Native worker-limit DSL properties to the settings plugin",
+        "discussionMessages": [
+            "The approach looks good, but I think we should change a few things in the implementation.",
+            "I think we likely don't need this test, it's enough to verify that settings DSL overrides properties (which the test above does), actually executing a build feels unnecessary.",
+            "Agreed, removed after https://github.com/JetBrains/kotlin/pull/9548#discussion_r4478957199"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt\n@@ -50,7 +40,9 @@\n+                compileMaxWorkers.set(4)\n+            }\n \n             assertEquals(\n-                listOf(1, 4),\n-                registeredMaxParallelUsages(\"-Pkotlin.native.compileMaxWorkers=1\", \"-Pkotlin.native.linkMaxWorkers=2\"),\n+                listOf(4, 3, null),\n+                registeredMaxParallelUsages(\"-Pkotlin.native.compileMaxWorkers=2\", \"-Pkotlin.native.linkMaxWorkers=3\"),\n             )\n         }\n     }\n@@ -60,47 +50,4 @@\n-    @OsCondition(supportedOn = [OS.MAC], enabledOnCI = [OS.MAC])\n-    fun testLinkTasksRespectSettingsDslLimitAtExecution(gradleVersion: GradleVersion) {\n-        val linkMaxWorkers = 2\n-        val buildOptions = configurationCacheBuildOptions.copy(\n-            isolatedProjects = IsolatedProjectsMode.DISABLED,\n-            maxWorkers = linkMaxWorkers + 1,\n-        )\n-        project(\"empty\", gradleVersion, buildOptions) {\n-            applySettingsDsl(linkMaxWorkers = linkMaxWorkers)\n-            plugins {\n-                kotlin(\"multiplatform\")\n-            }\n-            val reportDir = projectPath.resolve(\"build/parallelismReports\").toFile()\n-            buildScriptInjection {\n-                project.applyMultiplatform {\n-                    listOf(iosX64(), iosArm64(), iosSimulatorArm64()).forEach {\n-                        it.binaries.framework { baseName = \"libFramework\" }\n-                    }\n-                    sourceSets.commonMain.get().compileStubSourceWithSourceSetName()\n-                }\n-                project.registerParallelismProbeServiceIfAbsent<KotlinNativeLink>(reportDir, expectedRunning = linkMaxWorkers)\n-            }\n-\n-            build(\"assemble\", \"-Pkotlin.native.linkMaxWorkers=1\")\n-\n-            assertEquals(linkMaxWorkers, reportDir.observedMaxParallelWorkers<KotlinNativeLink>())\n-        }\n-    }\n-\n-    @OptIn(ExperimentalKotlinGradlePluginApi::class)\n-    private fun TestProject.applySettingsDsl(linkMaxWorkers: Int) {\n+    private fun TestProject.applySettingsDsl(configure: KotlinNativeSettingsDsl.() -> Unit) {\n         addEcosystemPluginToBuildScriptCompilationClasspath()\n         settingsBuildScriptInjection {\n             settings.plugins.apply(\"org.jetbrains.kotlin.ecosystem\")\n-            settings.extensions.getByType(KotlinEcosystemExtension::class.java).native.linkMaxWorkers.set(linkMaxWorkers)\n-        }\n-    }\n-\n-    private fun TestProject.applyLinuxExecutable() {\n-        plugins {\n-            kotlin(\"multiplatform\")\n-        }\n-        buildScriptInjection {\n-            project.applyMultiplatform {\n-                linuxX64 {\n-                    binaries.executable()\n-                }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9548#discussion_r4478981642"
+    },
+    "label": "POSITIVE",
+    "description": "A separate integration test executes a full Native assemble build to recheck settings DSL precedence already covered by the worker-limit registration test.",
+    "provenance": {
+        "workItemId": "pr-9548-843beb75fe3830e2",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

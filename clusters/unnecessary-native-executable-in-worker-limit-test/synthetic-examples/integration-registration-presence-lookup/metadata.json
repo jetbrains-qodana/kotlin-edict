@@ -1,0 +1,12 @@
+{
+    "id": "integration-registration-presence-lookup",
+    "fileName": "KotlinNativeSettingsDslIT.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 20,
+            "end": 20
+        }
+    ],
+    "contextPath": "libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/KotlinNativeSettingsDslTest.kt"
+}

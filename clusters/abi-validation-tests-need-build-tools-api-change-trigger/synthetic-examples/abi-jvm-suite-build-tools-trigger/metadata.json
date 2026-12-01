@@ -1,0 +1,6 @@
+{
+    "id": "abi-jvm-suite-build-tools-trigger",
+    "fileName": "AbiValidationJvmIT.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

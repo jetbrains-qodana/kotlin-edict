@@ -1,0 +1,6 @@
+{
+    "id": "js-print-constructor-after-visit-class",
+    "fileName": "JsToStringGenerationVisitor.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

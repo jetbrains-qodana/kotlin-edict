@@ -1,0 +1,6 @@
+{
+    "id": "js-parameter-list-after-callers",
+    "fileName": "JsToStringGenerationVisitor.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

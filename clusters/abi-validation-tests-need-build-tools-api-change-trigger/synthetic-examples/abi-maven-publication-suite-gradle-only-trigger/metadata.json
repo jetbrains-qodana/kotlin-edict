@@ -1,0 +1,11 @@
+{
+    "id": "abi-maven-publication-suite-gradle-only-trigger",
+    "fileName": "AbiValidationKmpMavenPublicationsIT.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 6
+        }
+    ]
+}

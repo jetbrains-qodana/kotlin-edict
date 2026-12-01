@@ -1,0 +1,32 @@
+{
+    "id": "s-a4e8aa1142",
+    "idempotencyKey": "pr-8374-001717e496580677|0|POSITIVE|build-common/src/org/jetbrains/kotlin/incremental/ClasspathChanges.kt|4aed68454f6d4c7523955c99bb4b6267f53ced24|49:49",
+    "fileRevision": {
+        "path": "build-common/src/org/jetbrains/kotlin/incremental/ClasspathChanges.kt",
+        "revision": "4aed68454f6d4c7523955c99bb4b6267f53ced24",
+        "expectedRanges": [
+            {
+                "start": 49,
+                "end": 49
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8374,
+        "title": "IC: fix package-info and module-info handling",
+        "discussionMessages": [
+            "Would it be possible to track how often these files trigger a full rebuild? Having that data would help us evaluate whether further processing of these files is worth the effort.\n\nMany of the comments are nits - it's your call to decide if you want to apply them.\nFor the rest, we can have a call to speed things up, if you want.",
+            "Same for this one.",
+            "I like the suggestion. It works good for package-info.class. "
+        ],
+        "diffPositiveToNegative": "--- a/build-common/src/org/jetbrains/kotlin/incremental/ClasspathChanges.kt\n+++ b/build-common/src/org/jetbrains/kotlin/incremental/ClasspathChanges.kt\n@@ -44,10 +44,6 @@\n \n     val shrunkPreviousClasspathSnapshotFile: File = File(classpathSnapshotDir, \"shrunk-classpath-snapshot.bin\")\n \n-    val previousModuleInfoHashesFile: File = File(classpathSnapshotDir, \"module-info-hashes.bin\")\n-\n-    val previousPackageInfoHashesFile: File = File(classpathSnapshotDir, \"package-info-hashes.bin\")\n-\n     companion object {\n         private const val serialVersionUID = 0L\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8374#discussion_r4094144546"
+    },
+    "label": "POSITIVE",
+    "description": "The classpath snapshot files declare a separate persistence file for previous package descriptor hashes instead of storing descriptors in the classpath snapshot.",
+    "provenance": {
+        "workItemId": "pr-8374-001717e496580677",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

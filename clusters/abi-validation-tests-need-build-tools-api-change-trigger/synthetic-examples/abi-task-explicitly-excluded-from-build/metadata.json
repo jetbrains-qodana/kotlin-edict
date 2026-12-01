@@ -1,0 +1,6 @@
+{
+    "id": "abi-task-explicitly-excluded-from-build",
+    "fileName": "AbiExcludedTaskIT.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

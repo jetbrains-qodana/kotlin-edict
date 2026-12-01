@@ -1,0 +1,25 @@
+{
+    "id": "s-0b028aa977",
+    "idempotencyKey": "github.com/JetBrains/kotlin|abi-validation-tests-need-build-tools-api-change-trigger|commit-e6afddb690ae2032|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationJvmIT.kt|e6afddb690ae2032ab9de2f19702a25cfba93ded|27:27",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationJvmIT.kt",
+        "revision": "e6afddb690ae2032ab9de2f19702a25cfba93ded",
+        "expectedRanges": [
+            {
+                "start": 27,
+                "end": 27
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "e6afddb690ae2032ab9de2f19702a25cfba93ded",
+        "url": "https://github.com/JetBrains/kotlin/commit/e6afddb690ae2032ab9de2f19702a25cfba93ded"
+    },
+    "label": "NEGATIVE",
+    "description": "The AbiValidationJvmIT suite adds the Build Tools API change trigger for its tests that run the JVM ABI tool.",
+    "provenance": {
+        "workItemId": "commit-e6afddb690ae2032"
+    },
+    "syntheticExampleId": "abi-jvm-suite-build-tools-trigger"
+}

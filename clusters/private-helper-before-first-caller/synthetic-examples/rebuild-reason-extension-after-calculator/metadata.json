@@ -1,0 +1,6 @@
+{
+    "id": "rebuild-reason-extension-after-calculator",
+    "fileName": "JvmSourcesToCompileCalculator.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

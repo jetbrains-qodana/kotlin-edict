@@ -1,0 +1,11 @@
+{
+    "id": "inline-map-key-selection-lookup",
+    "fileName": "InlineMapKeySelectionLookup.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 2
+        }
+    ]
+}

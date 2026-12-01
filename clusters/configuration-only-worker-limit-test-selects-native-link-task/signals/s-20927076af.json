@@ -1,0 +1,33 @@
+{
+    "id": "s-20927076af",
+    "idempotencyKey": "pr-9548-d6d5974672b62ba9|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt|ae68cbcbf4026704941f5770538146d6daacfec5|67:67",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt",
+        "revision": "ae68cbcbf4026704941f5770538146d6daacfec5",
+        "expectedRanges": [
+            {
+                "start": 67,
+                "end": 67
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9548,
+        "title": "[KT-91040] Add Native worker-limit DSL properties to the settings plugin",
+        "discussionMessages": [
+            "The approach looks good, but I think we should change a few things in the implementation.",
+            "Since this IT runs the build with `--dry-run`, can we actually refactor it into a simple functional test? Or it does need to specifically invoke a link task?",
+            "Extracted tests to be functional test. However left one test case as IT, I think it would be useful to how at least one IT test applying the ecosystem plugin.",
+            "Fair point!"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt\n@@ -55,56 +47,11 @@\n         }\n     }\n \n-    @DisplayName(\"Link tasks run in parallel up to the settings DSL limit, not the Gradle property limit\")\n-    @GradleTest\n-    @OsCondition(supportedOn = [OS.MAC], enabledOnCI = [OS.MAC])\n-    fun testLinkTasksRespectSettingsDslLimitAtExecution(gradleVersion: GradleVersion) {\n-        val linkMaxWorkers = 2\n-        val buildOptions = configurationCacheBuildOptions.copy(\n-            isolatedProjects = IsolatedProjectsMode.DISABLED,\n-            maxWorkers = linkMaxWorkers + 1,\n-        )\n-        project(\"empty\", gradleVersion, buildOptions) {\n-            applySettingsDsl(linkMaxWorkers = linkMaxWorkers)\n-            plugins {\n-                kotlin(\"multiplatform\")\n-            }\n-            val reportDir = projectPath.resolve(\"build/parallelismReports\").toFile()\n-            buildScriptInjection {\n-                project.applyMultiplatform {\n-                    listOf(iosX64(), iosArm64(), iosSimulatorArm64()).forEach {\n-                        it.binaries.framework { baseName = \"libFramework\" }\n-                    }\n-                    sourceSets.commonMain.get().compileStubSourceWithSourceSetName()\n-                }\n-                project.registerParallelismProbeServiceIfAbsent<KotlinNativeLink>(reportDir, expectedRunning = linkMaxWorkers)\n-            }\n-\n-            build(\"assemble\", \"-Pkotlin.native.linkMaxWorkers=1\")\n-\n-            assertEquals(linkMaxWorkers, reportDir.observedMaxParallelWorkers<KotlinNativeLink>())\n-        }\n-    }\n-\n-    @OptIn(ExperimentalKotlinGradlePluginApi::class)\n-    private fun TestProject.applySettingsDsl(linkMaxWorkers: Int) {\n+    private fun TestProject.applySettingsDsl(configure: KotlinNativeSettingsDsl.() -> Unit) {\n         addEcosystemPluginToBuildScriptCompilationClasspath()\n         settingsBuildScriptInjection {\n             settings.plugins.apply(\"org.jetbrains.kotlin.ecosystem\")\n-            settings.extensions.getByType(KotlinEcosystemExtension::class.java).native.linkMaxWorkers.set(linkMaxWorkers)\n-        }\n-    }\n-\n-    private fun TestProject.applyLinuxExecutable() {\n-        plugins {\n-            kotlin(\"multiplatform\")\n-        }\n-        buildScriptInjection {\n-            project.applyMultiplatform {\n-                linuxX64 {\n-                    binaries.executable()\n-                }\n-            }\n+            settings.extensions.getByType(KotlinEcosystemExtension::class.java).native(configure)\n         }\n     }\n \n@@ -113,6 +60,13 @@\n             fun limit(taskType: Class<out Task>): Int? = project.gradle.sharedServices.registrations\n                 .findByName(parallelismLimitServiceName(taskType))\n                 ?.maxParallelUsages?.orNull\n-            listOf(limit(KotlinNativeCompile::class.java), limit(KotlinNativeLink::class.java))\n-        }.buildAndReturn(\"linkDebugExecutableLinuxX64\", \"--dry-run\", *gradleProperties)\n+            listOf(\n+                limit(KotlinNativeCompile::class.java),\n+                limit(KotlinNativeLink::class.java),\n+                limit(CInteropCommonizerTask::class.java),\n+            )\n+        }.buildAndReturn(\"tasks\", *gradleProperties) {\n+            assertOutputContains(\"Kotlin/Native settings DSL value 4 overrides Gradle property kotlin.native.compileMaxWorkers=2\")\n+            assertOutputDoesNotContain(\"overrides Gradle property kotlin.native.linkMaxWorkers\")\n+        }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9548#discussion_r4478957199"
+    },
+    "label": "NEGATIVE",
+    "description": "The integration test reads configured worker limits using the generic Gradle tasks command without selecting a Native link task.",
+    "provenance": {
+        "workItemId": "pr-9548-d6d5974672b62ba9",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

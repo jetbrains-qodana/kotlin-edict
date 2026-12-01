@@ -1,0 +1,11 @@
+{
+    "id": "implicit-property-receiver-accessor-prefix-positive",
+    "fileName": "ImplicitPropertyReceiverAccessorPrefix.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 6
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-cfec5e5c74",
+    "idempotencyKey": "pr-9560-c3185bbed431cc6f|0|POSITIVE|compiler/test-infrastructure-utils/testFixtures/org/jetbrains/kotlin/codeMetaInfo/model/DiagnosticCodeMetaInfo.kt|c9dd5238ee94822c2f763bdad094f0bb80dc3d35|12:16",
+    "fileRevision": {
+        "path": "compiler/test-infrastructure-utils/testFixtures/org/jetbrains/kotlin/codeMetaInfo/model/DiagnosticCodeMetaInfo.kt",
+        "revision": "c9dd5238ee94822c2f763bdad094f0bb80dc3d35",
+        "expectedRanges": [
+            {
+                "start": 12,
+                "end": 16
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9560,
+        "title": "KT-85310: Remove dependencies on K1 frontend",
+        "discussionMessages": [
+            "/final",
+            "I believe the `DiagnosticCodeMetaInfo` class can be deleted entirely — it is never constructed. ",
+            "I already did it in `[Test] Remove dependency on K1 from test modules` commit."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/test-infrastructure-utils/testFixtures/org/jetbrains/kotlin/codeMetaInfo/model/DiagnosticCodeMetaInfo.kt\n+++ /dev/null\n@@ -1,37 +0,0 @@\n-/*\n- * Copyright 2010-2020 JetBrains s.r.o. and Kotlin Programming Language contributors.\n- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n- */\n-\n-package org.jetbrains.kotlin.codeMetaInfo.model\n-\n-import com.intellij.openapi.util.TextRange\n-import org.jetbrains.kotlin.codeMetaInfo.renderConfigurations.DiagnosticCodeMetaInfoRenderConfiguration\n-import org.jetbrains.kotlin.diagnostics.Diagnostic\n-\n-class DiagnosticCodeMetaInfo(\n-    override val start: Int,\n-    override val end: Int,\n-    renderConfiguration: DiagnosticCodeMetaInfoRenderConfiguration,\n-    val diagnostic: Diagnostic\n-) : CodeMetaInfo {\n-    constructor(\n-        range: TextRange,\n-        renderConfiguration: DiagnosticCodeMetaInfoRenderConfiguration,\n-        diagnostic: Diagnostic\n-    ) : this(range.startOffset, range.endOffset, renderConfiguration, diagnostic)\n-\n-    override var renderConfiguration: DiagnosticCodeMetaInfoRenderConfiguration = renderConfiguration\n-        private set\n-\n-    fun replaceRenderConfiguration(renderConfiguration: DiagnosticCodeMetaInfoRenderConfiguration) {\n-        this.renderConfiguration = renderConfiguration\n-    }\n-\n-    override val tag: String\n-        get() = renderConfiguration.getTag(this)\n-\n-    override val attributes: MutableList<String> = mutableListOf()\n-\n-    override fun asString(): String = renderConfiguration.asString(this)\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9560#discussion_r4482233033"
+    },
+    "label": "POSITIVE",
+    "description": "The test fixtures retain the K1-specific DiagnosticCodeMetaInfo class, which the test pipeline no longer needs after moving to FIR diagnostics.",
+    "provenance": {
+        "workItemId": "pr-9560-c3185bbed431cc6f",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

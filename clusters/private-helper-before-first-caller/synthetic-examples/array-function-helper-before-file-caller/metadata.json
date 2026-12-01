@@ -1,0 +1,12 @@
+{
+    "id": "array-function-helper-before-file-caller",
+    "fileName": "ArrayOfUtils.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ],
+    "contextPath": "native/objcexport-header-generator/impl/k1/src/org/jetbrains/kotlin/backend/konan/objcexport/ObjCExportTranslator.kt"
+}

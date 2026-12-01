@@ -1,0 +1,24 @@
+{
+    "id": "s-d6f1fd5a7c",
+    "idempotencyKey": "commit-enrichment|github.com/JetBrains/kotlin|private-helper-before-first-caller|commit-3d9faf36c75083c3|1|POSITIVE|js/js.ast/src/org/jetbrains/kotlin/js/backend/JsToStringGenerationVisitor.kt|2076ab95c71e7add0c5fbbf6e903f9fb36a3dfaa|718-718",
+    "fileRevision": {
+        "path": "js/js.ast/src/org/jetbrains/kotlin/js/backend/JsToStringGenerationVisitor.kt",
+        "revision": "2076ab95c71e7add0c5fbbf6e903f9fb36a3dfaa",
+        "expectedRanges": [
+            {
+                "start": 718,
+                "end": 718
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "3d9faf36c75083c30b57af5cde1d825d615f9a3d"
+    },
+    "label": "POSITIVE",
+    "description": "The private printFunctionParameterList helper is declared before its first call, in printFunction.",
+    "provenance": {
+        "workItemId": "commit-3d9faf36c75083c3"
+    },
+    "syntheticExampleId": "js-parameter-list-before-callers"
+}

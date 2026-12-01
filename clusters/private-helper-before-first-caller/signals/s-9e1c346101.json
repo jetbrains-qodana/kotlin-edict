@@ -1,0 +1,24 @@
+{
+    "id": "s-9e1c346101",
+    "idempotencyKey": "commit-enrichment|github.com/JetBrains/kotlin|private-helper-before-first-caller|commit-3d9faf36c75083c3|1|NEGATIVE|js/js.ast/src/org/jetbrains/kotlin/js/backend/JsToStringGenerationVisitor.kt|3d9faf36c75083c30b57af5cde1d825d615f9a3d|1448-1448",
+    "fileRevision": {
+        "path": "js/js.ast/src/org/jetbrains/kotlin/js/backend/JsToStringGenerationVisitor.kt",
+        "revision": "3d9faf36c75083c30b57af5cde1d825d615f9a3d",
+        "expectedRanges": [
+            {
+                "start": 1448,
+                "end": 1448
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "3d9faf36c75083c30b57af5cde1d825d615f9a3d"
+    },
+    "label": "NEGATIVE",
+    "description": "The private printFunctionParameterList helper is declared after its first call, in printEs6Arrow.",
+    "provenance": {
+        "workItemId": "commit-3d9faf36c75083c3"
+    },
+    "syntheticExampleId": "js-parameter-list-after-callers"
+}

@@ -1,0 +1,7 @@
+{
+    "id": "functional-asserts-executable-task-also",
+    "fileName": "KotlinNativeSettingsDslTest.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/unitTests/KotlinNativeSettingsDslTest.kt"
+}

@@ -1,0 +1,6 @@
+{
+    "id": "renderer-destructures-diagnostic-map",
+    "fileName": "RendererDestructuresDiagnosticMap.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

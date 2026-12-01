@@ -1,0 +1,11 @@
+{
+    "id": "launcher-selects-dynamically-imported-export",
+    "fileName": "utils.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ]
+}

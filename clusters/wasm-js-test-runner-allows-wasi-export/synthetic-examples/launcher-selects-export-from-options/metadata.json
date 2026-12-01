@@ -1,0 +1,11 @@
+{
+    "id": "launcher-selects-export-from-options",
+    "fileName": "utils.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 11
+        }
+    ]
+}

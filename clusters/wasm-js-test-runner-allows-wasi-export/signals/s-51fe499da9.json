@@ -31,5 +31,6 @@
     "provenance": {
         "workItemId": "pr-9627-b8218183de9165cb",
         "analysisBatchId": "caaf94ddb1ab73f096aff229"
-    }
+    },
+    "syntheticExampleId": "node-selects-wasm-test-export"
 }

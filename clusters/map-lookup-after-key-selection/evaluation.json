@@ -1,0 +1,74 @@
+{
+    "inspectionHash": "00ea21f10a63f986a58224ecc17f7b611dd6c739a70c0a3ccf099d57252a1aa6",
+    "exampleSetDigest": "78beb1f8f492bbc37c914c463da9fa76c79fc9a0b1ba7b3635103e67c56ff925",
+    "examples": {
+        "direct-key-loop-value-lookup": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "inline-map-key-selection-lookup": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "key-foreach-value-lookup": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "member-map-key-loop-lookup": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "most-specific-interface-entry-search": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "most-specific-interface-key-lookup": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "renderer-destructures-diagnostic-map": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "renderer-relooks-up-diagnostic-groups": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 2,
+            "weight": 2
+        },
+        "selected-key-lookup-after-guard": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 2,
+        "reviewedFindings": 2,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/DgO1vx"
+    },
+    "inspectionName": "Map lookup after key selection",
+    "inspectionDescription": "<p>Reports a map value lookup by a key selected from that map's keys or obtained by iterating that\nmap's keys or a key view filtered to keys present in that map.</p>\n<p>Consider selecting or iterating map entries to read their keys and values together. Preserve the\nintended key order, filtering, missing-key handling, and any map updates when changing the code.</p>",
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

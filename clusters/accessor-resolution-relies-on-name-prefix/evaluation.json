@@ -1,0 +1,140 @@
+{
+    "inspectionHash": "46f2ec11c62a825e917d85e093e1717652e79d4a6e826ad785d2245f2ec4aa70",
+    "exampleSetDigest": "e353b919d53ff0f698e80538087f9d31eac0f9884859c83129b2a244cbf09c79",
+    "examples": {
+        "accessor-method-call-selection-positive": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "accessor-name-classification-negative": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "accessor-resolution-by-name-prefix-positive": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "accessor-resolution-by-signature-negative": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "branch-local-symbol-accessor-prefix-positive": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "command-prefix-routing-negative": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "different-property-lookup-receivers-negative": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "filename-prefix-routing-negative": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "guard-return-accessor-prefix-positive": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "implicit-property-receiver-accessor-prefix-positive": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "inline-accessor-prefix-condition-positive": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "path-prefix-routing-negative": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "qualified-property-owner-accessor-prefix-positive": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "same-constant-map-key-accessor-prefix-positive": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "same-map-entry-accessor-prefix-positive": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "subjectless-when-accessor-classification-negative": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "subjectless-when-accessor-prefix-positive": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "suffixed-accessor-candidates-positive": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "validated-prefix-fallback-accessor-selection-positive": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "when-accessor-prefix-selection-positive": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/QX81JQ"
+    },
+    "inspectionName": "Accessor selection by name prefix",
+    "inspectionDescription": "<html><body>\nReports branches that use an accessor name prefix to select between a getter and a setter on matching receiver paths,\nincluding standard map lookups on the same map receiver with the same immutable key reference.\nWhen resolving a requested accessor, match its full signature against the candidates rather than using a naming convention.\n</body></html>",
+    "tp": 12,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9230769230769231,
+    "f1": 0.9600000000000001
+}

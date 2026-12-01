@@ -1,0 +1,24 @@
+{
+    "id": "s-48ed250429",
+    "idempotencyKey": "commit-enrichment|github.com/JetBrains/kotlin|private-helper-before-first-caller|commit-3d9faf36c75083c3|2|NEGATIVE|js/js.ast/src/org/jetbrains/kotlin/js/backend/JsToStringGenerationVisitor.kt|3d9faf36c75083c30b57af5cde1d825d615f9a3d|1346-1346",
+    "fileRevision": {
+        "path": "js/js.ast/src/org/jetbrains/kotlin/js/backend/JsToStringGenerationVisitor.kt",
+        "revision": "3d9faf36c75083c30b57af5cde1d825d615f9a3d",
+        "expectedRanges": [
+            {
+                "start": 1346,
+                "end": 1346
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "3d9faf36c75083c30b57af5cde1d825d615f9a3d"
+    },
+    "label": "NEGATIVE",
+    "description": "The private printConstructor helper is declared after its first call, in visitClass.",
+    "provenance": {
+        "workItemId": "commit-3d9faf36c75083c3"
+    },
+    "syntheticExampleId": "js-print-constructor-after-visit-class"
+}

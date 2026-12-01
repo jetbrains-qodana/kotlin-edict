@@ -1,0 +1,24 @@
+{
+    "id": "s-77f0fe1d5c",
+    "idempotencyKey": "commit-enrichment|github.com/JetBrains/kotlin|private-helper-before-first-caller|commit-3d9faf36c75083c3|3|POSITIVE|js/js.ast/src/org/jetbrains/kotlin/js/backend/JsToStringGenerationVisitor.kt|2076ab95c71e7add0c5fbbf6e903f9fb36a3dfaa|760-760",
+    "fileRevision": {
+        "path": "js/js.ast/src/org/jetbrains/kotlin/js/backend/JsToStringGenerationVisitor.kt",
+        "revision": "2076ab95c71e7add0c5fbbf6e903f9fb36a3dfaa",
+        "expectedRanges": [
+            {
+                "start": 760,
+                "end": 760
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "3d9faf36c75083c30b57af5cde1d825d615f9a3d"
+    },
+    "label": "POSITIVE",
+    "description": "The private printClassMember helper is declared before its first call, in visitClass.",
+    "provenance": {
+        "workItemId": "commit-3d9faf36c75083c3"
+    },
+    "syntheticExampleId": "js-print-class-member-before-visit-class"
+}

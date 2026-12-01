@@ -1,0 +1,11 @@
+{
+    "id": "helper-before-bound-callback-reference",
+    "fileName": "LineNormalizer.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 2
+        }
+    ]
+}

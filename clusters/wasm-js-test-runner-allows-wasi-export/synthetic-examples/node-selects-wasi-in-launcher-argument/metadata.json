@@ -1,0 +1,11 @@
+{
+    "id": "node-selects-wasi-in-launcher-argument",
+    "fileName": "KotlinWasmNode.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ]
+}

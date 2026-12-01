@@ -1,0 +1,31 @@
+{
+    "id": "s-e7c1da41e0",
+    "idempotencyKey": "pr-9190-c689906ff147c9bf|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/ir/KotlinJsIrTarget.kt|fb20a89ffcf8ed8361b8f709f723598ce7830f28|366:369",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/ir/KotlinJsIrTarget.kt",
+        "revision": "fb20a89ffcf8ed8361b8f709f723598ce7830f28",
+        "expectedRanges": [
+            {
+                "start": 366,
+                "end": 369
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9190,
+        "title": "[K/JS, KGP] Remove unnecessary dependency to link task for the new .d…",
+        "discussionMessages": [
+            "/final",
+            "generally we should avoid using explicit \"dependsOn\" on another task.\n\nInstead, task's output -> inputs mappings should be used.\n\nWhat output of `compileTaskProvider` is needed for KotlinJsDtsGenerationTask?\nif klib then simply map it to input of KotlinJsDtsGenerationTask.\n\nIf KotlinJsDtsGenerationTask doesn't directly use anything from compileTask, then remove it please."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/ir/KotlinJsIrTarget.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/ir/KotlinJsIrTarget.kt\n@@ -1,5 +1,5 @@\n /*\n- * Copyright 2010-2021 JetBrains s.r.o. and Kotlin Programming Language contributors.\n+ * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.\n  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n  */\n \n@@ -337,6 +337,7 @@\n                                 dtsTask.flatMap { it.outputDirectory },\n                             )\n                             dtsTask.configure { it.finalizedBy(tsValidationTask) }\n+                            binary.typeScriptDeclarations.from(dtsTask)\n                             binary.linkSyncTask.configure { it.from.from(dtsTask) }\n                         } else {\n                             val tsValidationTask = registerTypeScriptCheckTask(\n@@ -347,6 +348,11 @@\n                                 linkTask.compilerOptions.freeCompilerArgs.add(GENERATE_D_TS)\n                                 linkTask.finalizedBy(tsValidationTask)\n                             }\n+                            binary.typeScriptDeclarations.from(\n+                                binary.defaultLinkSyncTaskInput.map { dir ->\n+                                    dir.asFileTree.matching { it.include(\"**/*.d.ts\", \"**/*.d.mts\") }\n+                                }\n+                            )\n                         }\n                     }\n             }\n@@ -357,10 +363,11 @@\n         val configurations = project.configurations\n \n         return project.locateOrRegisterTask<KotlinJsDtsGenerationTask>(binary.dtsGenerationTaskName) { task ->\n-            task.dependsOn(binary.compilation.compileTaskProvider)\n-            task.linkCompilerOptions.moduleKind.convention(linkTask.flatMap { it.compilerOptions.moduleKind })\n-            task.linkCompilerOptions.freeCompilerArgs.convention(linkTask.flatMap { it.compilerOptions.freeCompilerArgs })\n-            task.klibs.from(linkTask.flatMap { it.libraries.elements })\n+            task.klibs.from(\n+                binary.compilation.compileTaskProvider.flatMap { it.libraries.elements },\n+                binary.compilation.compileTaskProvider.map { it.destinationDirectory }\n+            )\n+            KotlinJsCompilerOptionsHelper.syncOptionsAsConvention(linkTask.get().compilerOptions, task.linkCompilerOptions)\n             task.entryModule.set(linkTask.flatMap { it.entryModule })\n             task.granularity.set(propertiesProvider.jsIrOutputGranularity)\n             task.kotlinBuildToolsApiClasspath.from(configurations.named(BUILD_TOOLS_API_CLASSPATH_CONFIGURATION_NAME))\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9190#discussion_r4420926505"
+    },
+    "label": "NEGATIVE",
+    "description": "The TypeScript declaration task takes the Kotlin/JS compile task's libraries and KLIB output through providers, so the output-to-input wiring carries the task dependency.",
+    "provenance": {
+        "workItemId": "pr-9190-c689906ff147c9bf",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

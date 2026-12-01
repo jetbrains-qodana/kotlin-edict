@@ -1,10 +1,26 @@
 [
     {
+        "clusterId": "abi-validation-tests-need-build-tools-api-change-trigger",
+        "digest": "a940f12f96a6b2dd4827aae05df15ccdde4f81dc3a4dec429c204d5dca1a2152",
+        "path": "inspections/abi-validation-tests-need-build-tools-api-change-trigger.inspection.kts",
+        "inspectionName": "Kotlin ABI Gradle test without a Build Tools API change trigger",
+        "inspectionDescription": "<p>Reports Kotlin Gradle plugin integration tests that explicitly request a Kotlin ABI task with\nthe test build DSL but have no recognized Build Tools API change trigger. Requesting an ABI task\nexercises functionality that depends on the Build Tools API; the Gradle change trigger alone does\nnot select the test for Build Tools API changes.</p>\n<p>Add <code>@MustRunOnChangesInBuildToolsApi</code> to the test method or the test class, as appropriate.</p>",
+        "precision": 1.0
+    },
+    {
         "clusterId": "abstraction-with-one-same-file-implementing-class",
         "digest": "64af082094687a79b16f8dc6dbdeb8d3b2143ff74ad4a56cf3a1e2d80890aab1",
         "path": "inspections/abstraction-with-one-same-file-implementing-class.inspection.kts",
         "inspectionName": "Abstraction with one implementing class in the same file",
         "inspectionDescription": "<html><body>\n<p>Reports a Kotlin interface or abstract API class when its only direct subtype in the same file is a sibling\nclass that explicitly implements all the abstract members declared by the abstraction.</p>\n<p>If the separate contract is not needed, consider exposing the operations on the implementing class.\nCheck callers and subtypes in other files before changing the API; this inspection does not search for them.</p>\n</body></html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "accessor-resolution-relies-on-name-prefix",
+        "digest": "46f2ec11c62a825e917d85e093e1717652e79d4a6e826ad785d2245f2ec4aa70",
+        "path": "inspections/accessor-resolution-relies-on-name-prefix.inspection.kts",
+        "inspectionName": "Accessor selection by name prefix",
+        "inspectionDescription": "<html><body>\nReports branches that use an accessor name prefix to select between a getter and a setter on matching receiver paths,\nincluding standard map lookups on the same map receiver with the same immutable key reference.\nWhen resolving a requested accessor, match its full signature against the candidates rather than using a naming convention.\n</body></html>",
         "precision": 1.0
     },
     {
@@ -184,6 +200,14 @@
         "precision": 1.0
     },
     {
+        "clusterId": "map-lookup-after-key-selection",
+        "digest": "00ea21f10a63f986a58224ecc17f7b611dd6c739a70c0a3ccf099d57252a1aa6",
+        "path": "inspections/map-lookup-after-key-selection.inspection.kts",
+        "inspectionName": "Map lookup after key selection",
+        "inspectionDescription": "<p>Reports a map value lookup by a key selected from that map's keys or obtained by iterating that\nmap's keys or a key view filtered to keys present in that map.</p>\n<p>Consider selecting or iterating map entries to read their keys and values together. Preserve the\nintended key order, filtering, missing-key handling, and any map updates when changing the code.</p>",
+        "precision": 1.0
+    },
+    {
         "clusterId": "mixed-tagged-codec-for-fixed-subtype",
         "digest": "4da55bf2733b1eebcbdfd4db10b68ddb031bfbe1389a772c9b55fb308f56b929",
         "path": "inspections/mixed-tagged-codec-for-fixed-subtype.inspection.kts",
@@ -240,6 +264,14 @@
         "precision": 1.0
     },
     {
+        "clusterId": "private-helper-before-first-caller",
+        "digest": "7232813b8e6b886ffcf1900a2b04b57fa353b65361e994457be28ed443b38256",
+        "path": "inspections/private-helper-before-first-caller.inspection.kts",
+        "inspectionName": "Private function before its first use",
+        "inspectionDescription": "<p>Reports a private Kotlin function declared above its first named call or callable reference\nin the file, when that use is within the file or class body containing the declaration.</p>\n<p>Named calls include explicit calls to operator functions and identifier infix calls.\nImplicit operator syntax and references within the function's own declaration are ignored.\nPlacing the helper after the code that first uses it supports top-down reading.</p>",
+        "precision": 1.0
+    },
+    {
         "clusterId": "psi-only-compiler-configuration-factory-argument",
         "digest": "5a38ef4631fbae588076a7e758527afd30018f3a876668b437cff84b49984433",
         "path": "inspections/psi-only-compiler-configuration-factory-argument.inspection.kts",
@@ -288,6 +320,14 @@
         "precision": 1.0
     },
     {
+        "clusterId": "unnecessary-native-executable-in-worker-limit-test",
+        "digest": "47bf472d3690dcc7eaa3939846d7a001d05ba9b59eba8f1aad689c187c0c997c",
+        "path": "inspections/unnecessary-native-executable-in-worker-limit-test.inspection.kts",
+        "inspectionName": "Native executable setup in a worker-limit registration test",
+        "inspectionDescription": "<p>Reports Native executable setup in Gradle tests whose recognized assertions read shared-service worker limits\nor registration status. These values can be inspected during project evaluation. In a build-script-return test,\nconsider replacing a dry-run executable link task with an evaluation task such as <code>tasks</code>.</p>",
+        "precision": 1.0
+    },
+    {
         "clusterId": "unused-private-kotlin-function",
         "digest": "5f12b999722a154ba9a641aef8eb15c0a27861139b7a14782b8a0f3a39170baa",
         "path": "inspections/unused-private-kotlin-function.inspection.kts",
@@ -301,6 +341,14 @@
         "path": "inspections/wasm-compiler-integration-test-missing-change-trigger.inspection.kts",
         "inspectionName": "Wasm Gradle plugin test class without an explicit Wasm change trigger",
         "inspectionDescription": "<p>Reports a class-level Gradle change trigger on a Kotlin Gradle plugin test class tagged for Wasm,\nor declaring a Wasm-tagged test method, when the class has no explicit Wasm change trigger.</p>\n<p>Use <code>@MustRunOnChangesInWasm</code> at class scope for Wasm coverage. A platform test tag or\na trigger on an individual method does not declare this trigger on the class itself.</p>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "wasm-js-test-runner-allows-wasi-export",
+        "digest": "d5845e756d11a43bc62ab857ee68eff83cf490f12bbf1887fc2ddfbd97f4ee1e",
+        "path": "inspections/wasm-js-test-runner-allows-wasi-export.inspection.kts",
+        "inspectionName": "Variable entry exports in JavaScript launchers",
+        "inspectionDescription": "<html><body>\nThe Wasm/JS test launcher should use the fixed JavaScript unit-test entry point rather than select the WASI export.\nThis inspection reports a WASI export selected from the Wasm target type in the JavaScript test framework\nand optional calls to caller-selected namespace exports in generated JavaScript modules in the Gradle JS target.\nAn optional call can do nothing when the requested export is absent.\n</body></html>",
         "precision": 1.0
     }
 ]

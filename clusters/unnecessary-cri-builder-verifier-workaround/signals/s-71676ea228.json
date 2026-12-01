@@ -1,0 +1,32 @@
+{
+    "id": "s-71676ea228",
+    "idempotencyKey": "pr-9250-04a9bf9f1691ce85|0|POSITIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/cri/CompilerRefIndexConfigurationImpl.kt|bce761b82eb9fbbf3e2a398b3088c86bd95159b5|16:17",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/cri/CompilerRefIndexConfigurationImpl.kt",
+        "revision": "bce761b82eb9fbbf3e2a398b3088c86bd95159b5",
+        "expectedRanges": [
+            {
+                "start": 16,
+                "end": 17
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9250,
+        "title": "[BTA][JPS] Write the CRI for JPS-managed compilation",
+        "discussionMessages": [
+            "LGTM, just take a look at the wrapper. I’d also suggest adding two tests:\n- A forward compatibility test to verify that setting BaseCompilationOperation.GENERATE_COMPILER_REF_INDEX doesn’t break anything.\n- A test to verify that COMPILER_REF_INDEX takes precedence over GENERATE_COMPILER_REF_INDEX when both are set.",
+            "Have you verified that it's needed? I just don't see anything like this added in a recent KAPT configuration (on master), so I'm wondering if we have a bug. ",
+            "Only with a javac model, not with BTA, and a resolved impl classpath should have the API jar anyway. So I dropped it, like KAPT"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/cri/CompilerRefIndexConfigurationImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/cri/CompilerRefIndexConfigurationImpl.kt\n@@ -12,10 +12,6 @@\n import org.jetbrains.kotlin.buildtools.internal.checkOptionIsAvailableForVersion\n import java.nio.file.Path\n \n-// The API return type keeps the verifier from loading `CompilerRefIndexConfiguration.Builder`, which an older consumer API lacks\n-internal fun createCompilerRefIndexConfigurationBuilder(outputDirectory: Path): CompilerRefIndexConfiguration.Builder =\n-    CompilerRefIndexConfigurationImpl(outputDirectory)\n-\n internal class CompilerRefIndexConfigurationImpl(\n     override val outputDirectory: Path,\n     private val options: Options = Options(CompilerRefIndexConfiguration::class),\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9250#discussion_r4413095216"
+    },
+    "label": "POSITIVE",
+    "description": "An internal compiler reference index builder factory adds a forwarding layer solely to avoid a verifier-loading concern that does not apply to the resolved Build Tools API classpath.",
+    "provenance": {
+        "workItemId": "pr-9250-04a9bf9f1691ce85",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

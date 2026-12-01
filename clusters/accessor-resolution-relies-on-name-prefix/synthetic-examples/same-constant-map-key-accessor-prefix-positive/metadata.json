@@ -1,0 +1,11 @@
+{
+    "id": "same-constant-map-key-accessor-prefix-positive",
+    "fileName": "SameConstantMapKeyAccessorPrefix.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ]
+}

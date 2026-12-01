@@ -1,0 +1,31 @@
+{
+    "id": "s-3da402014f",
+    "idempotencyKey": "pr-9560-20b78f5f3720e75a|0|NEGATIVE|compiler/psi/psi-api/api/psi-api.api|12a8469897d585ea019d52959b6c215c3a16f907|169:171",
+    "fileRevision": {
+        "path": "compiler/psi/psi-api/api/psi-api.api",
+        "revision": "12a8469897d585ea019d52959b6c215c3a16f907",
+        "expectedRanges": [
+            {
+                "start": 169,
+                "end": 171
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9560,
+        "title": "KT-85310: Remove dependencies on K1 frontend",
+        "discussionMessages": [
+            "/final",
+            "`psi-api.api` regeneration is missed"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/psi/psi-api/api/psi-api.api\n+++ b/compiler/psi/psi-api/api/psi-api.api\n@@ -166,6 +166,9 @@\n \tpublic static fun atLocation (Lcom/intellij/psi/PsiFile;Lcom/intellij/openapi/util/TextRange;)Ljava/lang/String;\n \tpublic static fun atLocation (Lcom/intellij/psi/PsiFile;Lcom/intellij/openapi/util/TextRange;Lcom/intellij/openapi/editor/Document;)Ljava/lang/String;\n \tpublic static fun atLocation (Lorg/jetbrains/kotlin/psi/KtExpression;)Ljava/lang/String;\n+\tpublic static fun getLineAndColumnInPsiFile (Lcom/intellij/psi/PsiFile;Lcom/intellij/openapi/util/TextRange;)Lorg/jetbrains/kotlin/diagnostics/PsiDiagnosticUtils$LineAndColumn;\n+\tpublic static fun getLineAndColumnRange (Lcom/intellij/psi/PsiFile;Ljava/util/List;)Lorg/jetbrains/kotlin/diagnostics/PsiDiagnosticUtils$LineAndColumnRange;\n+\tpublic static fun getLineAndColumnRangeInPsiFile (Lcom/intellij/psi/PsiFile;Lcom/intellij/openapi/util/TextRange;)Lorg/jetbrains/kotlin/diagnostics/PsiDiagnosticUtils$LineAndColumnRange;\n \tpublic static fun offsetToLineAndColumn (Lcom/intellij/openapi/editor/Document;I)Lorg/jetbrains/kotlin/diagnostics/PsiDiagnosticUtils$LineAndColumn;\n }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9560#discussion_r4479002449"
+    },
+    "label": "NEGATIVE",
+    "description": "The PSI API baseline records the three new public line-and-column lookup methods on PsiDiagnosticUtils rather than omitting them from the checked-in API surface.",
+    "provenance": {
+        "workItemId": "pr-9560-20b78f5f3720e75a",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

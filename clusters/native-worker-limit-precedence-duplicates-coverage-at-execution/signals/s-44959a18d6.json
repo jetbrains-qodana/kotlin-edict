@@ -1,0 +1,33 @@
+{
+    "id": "s-44959a18d6",
+    "idempotencyKey": "pr-9548-70382fd702c31bca|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt|b4754fd8e890b9ef486ed5c37d05eefae5d82326|83:85",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt",
+        "revision": "b4754fd8e890b9ef486ed5c37d05eefae5d82326",
+        "expectedRanges": [
+            {
+                "start": 83,
+                "end": 85
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9548,
+        "title": "[KT-91040] Add Native worker-limit DSL properties to the settings plugin",
+        "discussionMessages": [
+            "The approach looks good, but I think we should change a few things in the implementation.",
+            "Looking at the functional test below, I don't think this IT is necessary.",
+            "I think we cover well enough with functional test. What do you think about https://github.com/JetBrains/kotlin/pull/9548#discussion_r4484016419 ? Would it make us catch the thing, we might miss with functional tests? ",
+            "I think having one actual IT test is a good idea!"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt\n@@ -45,63 +35,20 @@\n+    @DisplayName(\"Max workers come from the settings DSL, then the Gradle property, and stay unset when neither is set\")\n     @GradleTest\n-    fun testSettingsDslOverridesGradlePropertiesAndFallsBackForUnsetValues(gradleVersion: GradleVersion) {\n-        project(\"empty\", gradleVersion, configurationCacheBuildOptions) {\n-            applySettingsDsl(linkMaxWorkers = 4)\n-            applyLinuxExecutable()\n+    fun testMaxWorkersResolveFromSettingsDslThenGradleProperty(gradleVersion: GradleVersion) {\n+        project(\"empty\", gradleVersion) {\n+            applySettingsDsl {\n+                compileMaxWorkers.set(4)\n+            }\n \n             assertEquals(\n-                listOf(1, 4),\n-                registeredMaxParallelUsages(\"-Pkotlin.native.compileMaxWorkers=1\", \"-Pkotlin.native.linkMaxWorkers=2\"),\n+                listOf(4, 3, null),\n+                registeredMaxParallelUsages(\"-Pkotlin.native.compileMaxWorkers=2\", \"-Pkotlin.native.linkMaxWorkers=3\"),\n             )\n         }\n     }\n \n-    @DisplayName(\"Link tasks run in parallel up to the settings DSL limit, not the Gradle property limit\")\n-    @GradleTest\n-    @OsCondition(supportedOn = [OS.MAC], enabledOnCI = [OS.MAC])\n-    fun testLinkTasksRespectSettingsDslLimitAtExecution(gradleVersion: GradleVersion) {\n-        val linkMaxWorkers = 2\n-        val buildOptions = configurationCacheBuildOptions.copy(\n-            isolatedProjects = IsolatedProjectsMode.DISABLED,\n-            maxWorkers = linkMaxWorkers + 1,\n-        )\n-        project(\"empty\", gradleVersion, buildOptions) {\n-            applySettingsDsl(linkMaxWorkers = linkMaxWorkers)\n-            plugins {\n-                kotlin(\"multiplatform\")\n-            }\n-            val reportDir = projectPath.resolve(\"build/parallelismReports\").toFile()\n-            buildScriptInjection {\n-                project.applyMultiplatform {\n-                    listOf(iosX64(), iosArm64(), iosSimulatorArm64()).forEach {\n-                        it.binaries.framework { baseName = \"libFramework\" }\n-                    }\n-                    sourceSets.commonMain.get().compileStubSourceWithSourceSetName()\n-                }\n-                project.registerParallelismProbeServiceIfAbsent<KotlinNativeLink>(reportDir, expectedRunning = linkMaxWorkers)\n-            }\n-\n-            build(\"assemble\", \"-Pkotlin.native.linkMaxWorkers=1\")\n-\n-            assertEquals(linkMaxWorkers, reportDir.observedMaxParallelWorkers<KotlinNativeLink>())\n-        }\n-    }\n-\n-    @OptIn(ExperimentalKotlinGradlePluginApi::class)\n-    private fun TestProject.applySettingsDsl(linkMaxWorkers: Int) {\n+    private fun TestProject.applySettingsDsl(configure: KotlinNativeSettingsDsl.() -> Unit) {\n         addEcosystemPluginToBuildScriptCompilationClasspath()\n         settingsBuildScriptInjection {\n             settings.plugins.apply(\"org.jetbrains.kotlin.ecosystem\")\n-            settings.extensions.getByType(KotlinEcosystemExtension::class.java).native.linkMaxWorkers.set(linkMaxWorkers)\n-        }\n-    }\n-\n-    private fun TestProject.applyLinuxExecutable() {\n-        plugins {\n-            kotlin(\"multiplatform\")\n-        }\n-        buildScriptInjection {\n-            project.applyMultiplatform {\n-                linuxX64 {\n-                    binaries.executable()\n-                }\n-            }\n+            settings.extensions.getByType(KotlinEcosystemExtension::class.java).native(configure)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9548#discussion_r4479064967"
+    },
+    "label": "POSITIVE",
+    "description": "The Native settings DSL suite adds a second, macOS-only build and parallelism probe for link-worker precedence instead of limiting integration coverage to one settings DSL test.",
+    "provenance": {
+        "workItemId": "pr-9548-70382fd702c31bca",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

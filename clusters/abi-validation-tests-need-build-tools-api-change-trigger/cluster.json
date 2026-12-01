@@ -1,5 +1,20 @@
 {
     "id": "abi-validation-tests-need-build-tools-api-change-trigger",
     "language": "Kotlin",
-    "status": "Pending"
+    "status": "Generated",
+    "processedSignalIds": [
+        "s-0b028aa977",
+        "s-1444cebf72",
+        "s-2d270528d9",
+        "s-3f61938afb",
+        "s-4d16e3a8f3",
+        "s-585cd6b551",
+        "s-8fbbe3e2c2",
+        "s-9830f9476e",
+        "s-9c59d7b33f",
+        "s-b4aad6c3f2",
+        "s-daebec8aa6",
+        "s-fc7f663062",
+        "s-fe6f081a2e"
+    ]
 }

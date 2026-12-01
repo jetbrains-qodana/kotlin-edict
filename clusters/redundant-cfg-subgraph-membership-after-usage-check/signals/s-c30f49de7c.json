@@ -1,0 +1,32 @@
+{
+    "id": "s-c30f49de7c",
+    "idempotencyKey": "pr-9508-52712c3ca78ceb88|1|NEGATIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/cfa/util/PropertyInitializationInfoCollector.kt|3ee444bc5b907b225c1b17e6510c962af7ca0243|162:162",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/cfa/util/PropertyInitializationInfoCollector.kt",
+        "revision": "3ee444bc5b907b225c1b17e6510c962af7ca0243",
+        "expectedRanges": [
+            {
+                "start": 162,
+                "end": 162
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9508,
+        "title": "[FIR] Improve CFG check performance for used sub-graphs",
+        "discussionMessages": [
+            "Anyway, I think your approach is fine\n\n/final",
+            "Did you consider speeding up the check instead? I believe the main problem here is that `subGraphs` are a `List` rather than a `Set`. We could store `Set` of `container`'s subgraphs right in the `Data`, maybe it could help",
+            "I did, but I only thought about changing the `subGraph` property to a `Set`, not about it being a `Set` in the `Data`. We could go that direction, but this check is only needed when the container is a class since we need to distinguish between the class-level and static-level CFGs. It's entirely redundant for all other containers. Thought it better to remove this check entirely and try and limit any additional checks to only that specific case."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/cfa/util/PropertyInitializationInfoCollector.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/cfa/util/PropertyInitializationInfoCollector.kt\n@@ -159,9 +159,7 @@\n                 // Recusing to a CFG-independent element is a navigation violation in the Analysis API.\n                 if (element.isUsedInControlFlowGraph(container = data.container)) {\n                     val container = element.controlFlowGraphReference?.controlFlowGraph ?: data.container\n-                    if (container === data.container || container in data.container.subGraphs) {\n-                        element.acceptChildren(this, data.copy(container = container))\n-                    }\n+                    element.acceptChildren(this, data.copy(container = container))\n                 }\n             }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9508#discussion_r4478865207"
+    },
+    "label": "NEGATIVE",
+    "description": "The property declaration visitor relies on its CFG-usage guard and descends using the child graph without a second subgraph-list membership check.",
+    "provenance": {
+        "workItemId": "pr-9508-52712c3ca78ceb88",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

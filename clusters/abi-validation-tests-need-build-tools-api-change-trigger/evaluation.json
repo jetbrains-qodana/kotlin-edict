@@ -1,0 +1,122 @@
+{
+    "inspectionHash": "a940f12f96a6b2dd4827aae05df15ccdde4f81dc3a4dec429c204d5dca1a2152",
+    "exampleSetDigest": "9ef8e6f8412aa155f2d0de26c29079e5b9b68a13cd2b6e6a00e17c695aef69ae",
+    "examples": {
+        "abi-android-kmp-bcv-method-trigger": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "abi-jvm-maven-classifier-method-trigger": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "abi-jvm-suite-build-tools-trigger": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "abi-maven-publication-suite-build-tools-trigger": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "abi-maven-publication-suite-gradle-only-trigger": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "abi-task-after-boolean-gradle-flag": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "abi-task-after-interpolated-project-property": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "abi-task-explicitly-excluded-from-build": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "abi-task-in-project-dsl-without-trigger": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "android-abi-change-failed-check-with-trigger": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "android-bcv-update-and-check-with-trigger": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "android-enabled-abi-check-with-trigger": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "android-kmp-abi-task-with-method-trigger": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "android-native-abi-task-with-method-trigger": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "annotated-android-kmp-mixed-jvm-targets": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "annotated-android-kmp-non-test-compilations": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "annotated-jvm-maven-publications-test-same": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/Pg81PY"
+    },
+    "inspectionName": "Kotlin ABI Gradle test without a Build Tools API change trigger",
+    "inspectionDescription": "<p>Reports Kotlin Gradle plugin integration tests that explicitly request a Kotlin ABI task with\nthe test build DSL but have no recognized Build Tools API change trigger. Requesting an ABI task\nexercises functionality that depends on the Build Tools API; the Gradle change trigger alone does\nnot select the test for Build Tools API changes.</p>\n<p>Add <code>@MustRunOnChangesInBuildToolsApi</code> to the test method or the test class, as appropriate.</p>",
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

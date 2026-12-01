@@ -26,5 +26,6 @@
     "provenance": {
         "workItemId": "pr-9202-c453463419609bf7",
         "analysisBatchId": "afb953e4b8bec7018304b341"
-    }
+    },
+    "syntheticExampleId": "abi-maven-publication-suite-gradle-only-trigger"
 }

@@ -1,0 +1,5 @@
+{
+    "id": "copy-constructor-elvis-reads-destination-property",
+    "language": "Kotlin",
+    "status": "Pending"
+}

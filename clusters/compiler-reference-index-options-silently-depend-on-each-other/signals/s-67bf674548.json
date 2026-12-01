@@ -1,0 +1,33 @@
+{
+    "id": "s-67bf674548",
+    "idempotencyKey": "pr-9250-b3074bfffa776486|0|POSITIVE|compiler/build-tools/kotlin-build-tools-api-jps/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/jps/jvm/JvmJpsManagedIncrementalCompilationConfiguration.kt|3c79414884a7ad00a0ec9ce7929daaa753680c2b|151:152",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api-jps/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/jps/jvm/JvmJpsManagedIncrementalCompilationConfiguration.kt",
+        "revision": "3c79414884a7ad00a0ec9ce7929daaa753680c2b",
+        "expectedRanges": [
+            {
+                "start": 151,
+                "end": 152
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9250,
+        "title": "[BTA][JPS] Write the CRI for JPS-managed compilation",
+        "discussionMessages": [
+            "> Takes effect only when [org.jetbrains.kotlin.buildtools.api.BaseCompilationOperation.GENERATE_COMPILER_REF_INDEX]\n\nI’d really like to avoid dependencies between options (“if you enable this, don’t forget to set that”). That’s something I wanted to avoid when designing this API.\n\nShould this live in BaseCompilationOperation then?\n\nAlternatively, what about introducing a CRI configuration as part of BaseCompilationOperation? Similar to the IC configuration, it would group all the CRI-related options together.",
+            "Agree, and the current `GENERATE_COMPILER_REF_INDEX` already depends on `INCREMENTAL_COMPILATION` silently (it uses `<IC working dir>/cri` now). I'd go with the CRI configuration that works like the IC one: `BaseCompilationOperation.COMPILER_REF_INDEX: Option<CompilerRefIndexConfiguration?>`, built with something like `compilerRefIndexConfigurationBuilder(outputDirectory)`, and its presence enables the index on both the IC and the JPS-managed paths. The boolean gets deprecated, and I'd move Gradle and Maven off it in a follow-up ticket. Wdyt?",
+            "> the current GENERATE_COMPILER_REF_INDEX already depends on INCREMENTAL_COMPILATION silently (it uses <IC working dir>/cri now)\r\n\r\nIs CRI supposed to work without IC? If not, what about moving the configuration to the IC configuration? If yes, then keeping it in BaseCompilationOperation makes sense. ",
+            "Yes, eventually it should. This PR covers only the JPS-managed case, and there the data already comes from the lookup tracker and the class files, not from the BTA IC caches. So I'd keep it in `BaseCompilationOperation` and support compilation without IC in KT-90875"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api-jps/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/jps/jvm/JvmJpsManagedIncrementalCompilationConfiguration.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api-jps/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/jps/jvm/JvmJpsManagedIncrementalCompilationConfiguration.kt\n@@ -13,7 +13,6 @@\n import org.jetbrains.kotlin.buildtools.api.jps.jvm.incremental.trackers.*\n import org.jetbrains.kotlin.buildtools.api.jvm.JvmIncrementalCompilationConfiguration\n import org.jetbrains.kotlin.buildtools.api.trackers.CompilerLookupTracker\n-import java.nio.file.Path\n \n /**\n  * A configuration for an incremental build whose state is owned by the API consumer.\n@@ -136,19 +135,5 @@\n         @JvmField\n         public val INLINE_CONST_TRACKER: Option<CompilerInlineConstTracker?> =\n             Option(\"INLINE_CONST_TRACKER\", KotlinReleaseVersion(2, 5, 0))\n-\n-        /**\n-         * A directory the compiler reference index of this compilation is written to.\n-         *\n-         * Takes effect only when [org.jetbrains.kotlin.buildtools.api.BaseCompilationOperation.GENERATE_COMPILER_REF_INDEX]\n-         * is enabled and the compilation runs in-process. Each successful compilation appends its data to the files in\n-         * this directory, with the names from [org.jetbrains.kotlin.buildtools.api.cri.CriToolchain]. Source files are\n-         * recorded by their absolute paths.\n-         *\n-         * When the index is requested without a directory, nothing is written and a warning is logged.\n-         */\n-        @JvmField\n-        public val COMPILER_REF_INDEX_DIRECTORY: Option<Path?> =\n-            Option(\"COMPILER_REF_INDEX_DIRECTORY\", KotlinReleaseVersion(2, 5, 20))\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9250#discussion_r4386720699"
+    },
+    "label": "POSITIVE",
+    "description": "The JPS-managed compiler reference index output directory is a separate option that has no effect unless a Boolean option on the compilation operation is also enabled.",
+    "provenance": {
+        "workItemId": "pr-9250-b3074bfffa776486",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

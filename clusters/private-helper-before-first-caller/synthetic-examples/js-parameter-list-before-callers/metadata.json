@@ -1,0 +1,11 @@
+{
+    "id": "js-parameter-list-before-callers",
+    "fileName": "JsToStringGenerationVisitor.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 11
+        }
+    ]
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-705dec4fc5",
+    "idempotencyKey": "pr-9532-d9e46a674c9f4584|0|POSITIVE|core/reflection.jvm/src/kotlin/reflect/jvm/internal/util.kt|e4519f01938c5523f9bbc9d0d0a9a0c405735e22|152:152",
+    "fileRevision": {
+        "path": "core/reflection.jvm/src/kotlin/reflect/jvm/internal/util.kt",
+        "revision": "e4519f01938c5523f9bbc9d0d0a9a0c405735e22",
+        "expectedRanges": [
+            {
+                "start": 152,
+                "end": 152
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9532,
+        "title": "Reflection: fix classifier for Array types in createType",
+        "discussionMessages": [
+            "Maybe return `null` if it's not an array? Or pick a better name for the function (I failed)?",
+            "Now it's `computeArrayClassifier`, hopefully it's clearer."
+        ],
+        "diffPositiveToNegative": "--- a/core/reflection.jvm/src/kotlin/reflect/jvm/internal/util.kt\n+++ b/core/reflection.jvm/src/kotlin/reflect/jvm/internal/util.kt\n@@ -148,11 +148,8 @@\n internal fun Class<*>.createArrayType(): Class<*> =\n     java.lang.reflect.Array.newInstance(this, 0)::class.java\n \n-internal fun KClass<*>.toArrayClassifier(arguments: List<KTypeProjection>): KClass<*> {\n-    val componentType = java.componentType ?: return this\n-    if (componentType.isPrimitive) return this\n-\n-    val elementType = arguments.singleOrNull()?.type ?: StandardKTypes.ANY\n+internal fun computeArrayClassifier(arguments: List<KTypeProjection>): KClass<*> {\n+    val elementType = arguments.singleOrNull()?.takeUnless { it.variance == KVariance.IN }?.type ?: StandardKTypes.ANY\n     return elementType.jvmErasure.javaObjectType.createArrayType().kotlin\n }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9532#discussion_r4472764878"
+    },
+    "label": "POSITIVE",
+    "description": "The toArrayClassifier extension accepts any KClass and returns a non-array receiver unchanged despite its name implying an array result.",
+    "provenance": {
+        "workItemId": "pr-9532-d9e46a674c9f4584",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

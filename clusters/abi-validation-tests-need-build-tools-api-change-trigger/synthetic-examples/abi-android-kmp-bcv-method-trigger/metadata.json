@@ -1,0 +1,6 @@
+{
+    "id": "abi-android-kmp-bcv-method-trigger",
+    "fileName": "AbiValidationAndroidIT.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

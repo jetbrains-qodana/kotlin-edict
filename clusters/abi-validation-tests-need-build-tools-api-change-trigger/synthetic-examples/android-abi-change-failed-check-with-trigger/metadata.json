@@ -1,0 +1,6 @@
+{
+    "id": "android-abi-change-failed-check-with-trigger",
+    "fileName": "AbiValidationAndroidKmpIT.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

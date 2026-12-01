@@ -1,0 +1,6 @@
+{
+    "id": "module-info-path-helper-after-snapshot",
+    "fileName": "ClasspathEntrySnapshotter.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

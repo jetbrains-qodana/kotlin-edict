@@ -1,7 +1,8 @@
 {
     "id": "positional-boolean-argument-obscures-meaning",
     "language": "Kotlin",
-    "status": "Generated",
+    "status": "Pending",
+    "predecessorId": "positional-boolean-argument-obscures-meaning",
     "processedSignalIds": [
         "s-03eb50a8d2",
         "s-0b828d07a6",

@@ -1,0 +1,34 @@
+{
+    "id": "s-9ad02a0792",
+    "idempotencyKey": "pr-9530-fce4b810897f7894|0|POSITIVE|compiler/multiplatform-parsing/common/src/org/jetbrains/kotlin/kmp/parser/utils/KotlinExpressionParsing.kt|06858df7beec3a71099f38363b0a02684fe04a38|1872:1872",
+    "fileRevision": {
+        "path": "compiler/multiplatform-parsing/common/src/org/jetbrains/kotlin/kmp/parser/utils/KotlinExpressionParsing.kt",
+        "revision": "06858df7beec3a71099f38363b0a02684fe04a38",
+        "expectedRanges": [
+            {
+                "start": 1872,
+                "end": 1872
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9530,
+        "title": "[Parser] Parse calls named like modifiers after local classifiers KT-90782",
+        "discussionMessages": [
+            "/final",
+            "Please use named arguments at least for boolean values: `optionalBody = false` (in Java the following can be used `/* optionalBody = */ false`)",
+            "Good call. I always forget we can do that in the KMP Parser because it's not Java.",
+            "Maybe it makes sense to add an instruction for AI agents about mandatory named arguments for boolean values and nulls. As far as I see the code is written with Claude.",
+            "Sounds good."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/multiplatform-parsing/common/src/org/jetbrains/kotlin/kmp/parser/utils/KotlinExpressionParsing.kt\n+++ b/compiler/multiplatform-parsing/common/src/org/jetbrains/kotlin/kmp/parser/utils/KotlinExpressionParsing.kt\n@@ -1869,7 +1869,7 @@\n         // Body is not optional because of foo(object : A, B).\n         // Object expressions keep the regular parsing of primary constructor modifiers on the next line.\n         kotlinParsing.parseObject(\n-            KotlinParsing.NameParsingMode.PROHIBITED, false, KotlinParsing.DeclarationParsingMode.MEMBER_OR_TOPLEVEL\n+            KotlinParsing.NameParsingMode.PROHIBITED, optionalBody = false, KotlinParsing.DeclarationParsingMode.MEMBER_OR_TOPLEVEL\n         )\n         declaration.done(KtNodeTypes.OBJECT_DECLARATION)\n         literal.done(KtNodeTypes.OBJECT_LITERAL)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9530#discussion_r4483190342"
+    },
+    "label": "POSITIVE",
+    "description": "A positional false in the object parser call does not show that the object body is required.",
+    "provenance": {
+        "workItemId": "pr-9530-fce4b810897f7894",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

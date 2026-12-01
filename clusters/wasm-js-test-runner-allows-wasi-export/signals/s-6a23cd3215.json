@@ -30,5 +30,6 @@
     "provenance": {
         "workItemId": "pr-9627-a1b48074b1dad1e6",
         "analysisBatchId": "caaf94ddb1ab73f096aff229"
-    }
+    },
+    "syntheticExampleId": "launcher-interpolates-caller-export"
 }

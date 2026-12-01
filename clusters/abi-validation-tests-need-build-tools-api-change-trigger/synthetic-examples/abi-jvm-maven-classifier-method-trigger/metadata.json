@@ -1,0 +1,6 @@
+{
+    "id": "abi-jvm-maven-classifier-method-trigger",
+    "fileName": "AbiValidationJvmMavenPublicationsIT.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

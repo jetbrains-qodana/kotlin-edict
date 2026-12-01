@@ -1,0 +1,36 @@
+{
+    "id": "s-30342f36f1",
+    "idempotencyKey": "pr-9445-de6e560782b894d9|0|POSITIVE|compiler/ir/backend.jvm/lower/src/org/jetbrains/kotlin/backend/jvm/lower/InterfaceLowering.kt|9c7f10eb67c194aecc556830ca8c5aba9249bc03|73:73",
+    "fileRevision": {
+        "path": "compiler/ir/backend.jvm/lower/src/org/jetbrains/kotlin/backend/jvm/lower/InterfaceLowering.kt",
+        "revision": "9c7f10eb67c194aecc556830ca8c5aba9249bc03",
+        "expectedRanges": [
+            {
+                "start": 73,
+                "end": 73
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9445,
+        "title": "JVM: Never move synthetic methods for companion block properties annotations to DefaultImpls",
+        "discussionMessages": [
+            "Is origin check really needed? In theory, later we may discover some plugin-generated properties here, and this check may exclude them.",
+            "So my reasoning was exactly that - do not change behavior for some plugin(or backend)-generated properties, only do this for companion block properties.",
+            "In general, if reflection implementation in 2.6 will be able to find `$annotations` method in both the interface and DefaultImpls, then in 2.7, all `$annotations` methods can be moved out of DefaultImpls?",
+            "Oh, and admittedly, I did not filter by defined origin in #7886, so maybe it really isn't necessary.. At least currently it is inconsistent.",
+            "> In general, if reflection implementation in 2.6 will be able to find `$annotations` method in both the interface and DefaultImpls, then in 2.7, all `$annotations` methods can be moved out of DefaultImpls?\r\n\r\nI'm not sure, because kotlin-reflect can also be used to inspect code compiled by older compilers (starting from 1.0).",
+            "But removing origin check is a good thing. :)",
+            "> I'm not sure, because kotlin-reflect can also be used to inspect code compiled by older compilers (starting from 1.0).\r\n\r\nTrue, but can it inspect new code by newer compilers?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.jvm/lower/src/org/jetbrains/kotlin/backend/jvm/lower/InterfaceLowering.kt\n+++ b/compiler/ir/backend.jvm/lower/src/org/jetbrains/kotlin/backend/jvm/lower/InterfaceLowering.kt\n@@ -69,15 +69,15 @@\n                     (jvmDefaultMode == JvmDefaultMode.NO_COMPATIBILITY && irClass.hasAnnotation(JVM_DEFAULT_WITH_COMPATIBILITY_FQ_NAME))\n         // There are 5 cases for functions on interfaces:\n         for (function in irClass.functions) {\n-            val isSyntheticMethodForCompanionBlockProperty = function.syntheticMethodForProperty\n-                ?.let { it.origin == DEFINED && (it.getter?.isStatic == true || it.backingField?.isStatic == true) } == true\n+            val isSyntheticMethodForStaticProperty = function.syntheticMethodForProperty\n+                ?.let { it.getter?.isStatic == true || it.backingField?.isStatic == true } == true\n             when {\n                 /**\n                  * 1) They are plain abstract interface functions or static/companion-block functions, in which case we leave them.\n                  *    Also leave synthetic methods for property annotations for companion-block properties.\n                  */\n                 function.modality == Modality.ABSTRACT ||\n-                        isSyntheticMethodForCompanionBlockProperty ||\n+                        isSyntheticMethodForStaticProperty ||\n                         (function.isStatic && function.origin != JvmLoweredDeclarationOrigin.SYNTHETIC_METHOD_FOR_PROPERTY_OR_TYPEALIAS_ANNOTATIONS) ->\n                     continue\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9445#discussion_r4481139310"
+    },
+    "label": "POSITIVE",
+    "description": "The interface lowering's exemption for static property annotation methods requires the property to have DEFINED origin, excluding static properties with other origins.",
+    "provenance": {
+        "workItemId": "pr-9445-de6e560782b894d9",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

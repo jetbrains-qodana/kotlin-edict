@@ -1,6 +1,9 @@
 {
     "id": "accessor-resolution-relies-on-name-prefix",
     "language": "Kotlin",
-    "status": "Pending",
-    "predecessorId": "accessor-resolution-relies-on-name-prefix"
+    "status": "Generated",
+    "processedSignalIds": [
+        "s-55706aae8d",
+        "s-71f5ae35d7"
+    ]
 }

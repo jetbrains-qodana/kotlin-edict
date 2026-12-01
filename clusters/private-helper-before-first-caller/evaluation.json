@@ -1,0 +1,110 @@
+{
+    "inspectionHash": "7232813b8e6b886ffcf1900a2b04b57fa353b65361e994457be28ed443b38256",
+    "exampleSetDigest": "eb41101734da04aa0fc2ec4eb3247e4f303d470c1bf670474a1257576a715603",
+    "examples": {
+        "array-function-helper-before-file-caller": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 8,
+            "weight": 8
+        },
+        "earlier-call-to-different-overload": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 2,
+            "weight": 2
+        },
+        "helper-before-bound-callback-reference": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "js-class-member-after-visit": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "js-parameter-list-after-callers": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "js-parameter-list-before-callers": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 8,
+            "weight": 8
+        },
+        "js-print-class-member-before-visit-class": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 6,
+            "weight": 6
+        },
+        "js-print-constructor-after-visit-class": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "js-print-constructor-before-visit-class": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 5,
+            "weight": 5
+        },
+        "module-info-path-before-snapshot": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 3,
+            "weight": 3
+        },
+        "module-info-path-helper-after-snapshot": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "private-operator-before-explicit-named-call": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "rebuild-reason-before-calculation": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 8,
+            "weight": 8
+        },
+        "rebuild-reason-extension-after-calculator": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "recursive-helper-before-external-caller": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 3039,
+        "reviewedFindings": 40,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/O6J1jv"
+    },
+    "inspectionName": "Private function before its first use",
+    "inspectionDescription": "<p>Reports a private Kotlin function declared above its first named call or callable reference\nin the file, when that use is within the file or class body containing the declaration.</p>\n<p>Named calls include explicit calls to operator functions and identifier infix calls.\nImplicit operator syntax and references within the function's own declaration are ignored.\nPlacing the helper after the code that first uses it supports top-down reading.</p>",
+    "tp": 43,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

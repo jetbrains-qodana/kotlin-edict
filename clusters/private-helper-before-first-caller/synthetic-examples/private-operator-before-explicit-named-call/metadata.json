@@ -1,0 +1,11 @@
+{
+    "id": "private-operator-before-explicit-named-call",
+    "fileName": "VersionOrder.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 2
+        }
+    ]
+}

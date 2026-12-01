@@ -1,0 +1,11 @@
+{
+    "id": "recursive-helper-before-external-caller",
+    "fileName": "RoutePrinter.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 2
+        }
+    ]
+}

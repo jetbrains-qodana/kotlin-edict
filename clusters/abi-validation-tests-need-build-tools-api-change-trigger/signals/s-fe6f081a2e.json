@@ -1,0 +1,25 @@
+{
+    "id": "s-fe6f081a2e",
+    "idempotencyKey": "github.com/JetBrains/kotlin|abi-validation-tests-need-build-tools-api-change-trigger|commit-7f188793206ab4d3|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationAndroidKmpIT.kt|7f188793206ab4d36c108c8e996309f2185c5192|60:60",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationAndroidKmpIT.kt",
+        "revision": "7f188793206ab4d36c108c8e996309f2185c5192",
+        "expectedRanges": [
+            {
+                "start": 60,
+                "end": 60
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "7f188793206ab4d36c108c8e996309f2185c5192",
+        "url": "https://github.com/JetBrains/kotlin/commit/7f188793206ab4d36c108c8e996309f2185c5192"
+    },
+    "label": "NEGATIVE",
+    "description": "AbiValidationAndroidKmpIT.testMixed adds the Build Tools API change trigger for a test that runs the ABI tool.",
+    "provenance": {
+        "workItemId": "commit-7f188793206ab4d3"
+    },
+    "syntheticExampleId": "annotated-android-kmp-mixed-jvm-targets"
+}

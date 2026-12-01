@@ -1,0 +1,32 @@
+{
+    "id": "s-c173ce0f2e",
+    "idempotencyKey": "pr-9527-d637fe57ec5dd56d|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/jvm/operations/JvmCompilationOperationImpl.kt|57c567b5d655ee4a643acac76de98cecc80a419e|86:86",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/jvm/operations/JvmCompilationOperationImpl.kt",
+        "revision": "57c567b5d655ee4a643acac76de98cecc80a419e",
+        "expectedRanges": [
+            {
+                "start": 86,
+                "end": 86
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9527,
+        "title": "Daemon-over-BTA 3: JVM compilation operation serialization",
+        "discussionMessages": [
+            "Should it be `other.incrementalCompilation`? Like, `incrementalCompilation` will still be null at this point, no?",
+            "Yes!",
+            "done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/jvm/operations/JvmCompilationOperationImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/jvm/operations/JvmCompilationOperationImpl.kt\n@@ -83,7 +83,7 @@\n         compilerVersion = other.compilerVersion\n         @Suppress(\"UNCHECKED_CAST\")\n         incrementalCompilation = (other.incrementalCompilation as? DeepCopyable<JvmIncrementalCompilationConfiguration>)?.deepCopy()\n-            ?: incrementalCompilation\n+            ?: other.incrementalCompilation\n         kotlinScriptExtensions = other.kotlinScriptExtensions?.copyOf()\n         kaptConfiguration = other.kaptConfiguration?.deepCopy()\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9527#discussion_r4492663468"
+    },
+    "label": "NEGATIVE",
+    "description": "The JVM operation copy constructor preserves the source's incremental compilation configuration when it cannot be deep-copied.",
+    "provenance": {
+        "workItemId": "pr-9527-d637fe57ec5dd56d",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

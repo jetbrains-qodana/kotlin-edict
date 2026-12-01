@@ -1,0 +1,32 @@
+{
+    "id": "s-e8e3548b64",
+    "idempotencyKey": "pr-9250-969f72bc3e05c011|0|POSITIVE|compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/BaseCompilationOperation.kt|bce761b82eb9fbbf3e2a398b3088c86bd95159b5|83:83",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/BaseCompilationOperation.kt",
+        "revision": "bce761b82eb9fbbf3e2a398b3088c86bd95159b5",
+        "expectedRanges": [
+            {
+                "start": 83,
+                "end": 83
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9250,
+        "title": "[BTA][JPS] Write the CRI for JPS-managed compilation",
+        "discussionMessages": [
+            "LGTM, just take a look at the wrapper. I’d also suggest adding two tests:\n- A forward compatibility test to verify that setting BaseCompilationOperation.GENERATE_COMPILER_REF_INDEX doesn’t break anything.\n- A test to verify that COMPILER_REF_INDEX takes precedence over GENERATE_COMPILER_REF_INDEX when both are set.",
+            "It works, but it's not how we handle backward compatibility. \n\nYou should add the error handling to the `KotlinWrapperPre2_5_20` wrapper instead. Those wrappers are centralized components for all backward-compatibility rules. \n\n",
+            "Done: rebased onto master, and `KotlinWrapperPre2_5_20` now wraps all six compilation operation builders"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/BaseCompilationOperation.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/BaseCompilationOperation.kt\n@@ -10,6 +10,7 @@\n import org.jetbrains.kotlin.buildtools.api.internal.BaseOption\n import org.jetbrains.kotlin.buildtools.api.jvm.operations.JvmCompilationOperation.CompilerArgumentsLogLevel\n import org.jetbrains.kotlin.buildtools.api.trackers.CompilerLookupTracker\n+import org.jetbrains.kotlin.buildtools.api.trackers.IcEventCollector\n import java.nio.file.Path\n import kotlin.contracts.ExperimentalContracts\n import kotlin.contracts.InvocationKind\n@@ -79,9 +80,7 @@\n          * @throws IllegalStateException if the implementation is older than 2.5.20\n          * @since 2.5.20\n          */\n-        public fun compilerRefIndexConfigurationBuilder(outputDirectory: Path): CompilerRefIndexConfiguration.Builder {\n-            error(\"The compiler reference index configuration is supported from compiler version 2.5.20.\")\n-        }\n+        public fun compilerRefIndexConfigurationBuilder(outputDirectory: Path): CompilerRefIndexConfiguration.Builder\n     }\n \n     public companion object {\n@@ -92,6 +91,12 @@\n         public val LOOKUP_TRACKER: Option<CompilerLookupTracker?> = Option(\"LOOKUP_TRACKER\", KotlinReleaseVersion(2, 3, 0))\n \n         /**\n+         * Adds a collector that allows BTA-impl to pass IC events from the incremental compiler to the Build Tool consumer.\n+         */\n+        @JvmField\n+        public val IC_EVENT_COLLECTOR: Option<IcEventCollector?> = Option(\"IC_EVENT_COLLECTOR\", KotlinReleaseVersion(2, 5, 20))\n+\n+        /**\n          * Controls at which logging level to display the command line arguments passed to the compiler.\n          *\n          * Defaults to [CompilerArgumentsLogLevel.DEBUG].\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9250#discussion_r4412688347"
+    },
+    "label": "POSITIVE",
+    "description": "The public compiler reference index builder interface embeds the unsupported-compiler-version error as a default implementation instead of leaving that compatibility check to the wrapper.",
+    "provenance": {
+        "workItemId": "pr-9250-969f72bc3e05c011",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-6de229a85c",
+    "idempotencyKey": "pr-9497-b533f8946f265a66|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt|de83c424b12ea91ef8adb915d69d33b2cc1b07b1|1904:1905",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt",
+        "revision": "de83c424b12ea91ef8adb915d69d33b2cc1b07b1",
+        "expectedRanges": [
+            {
+                "start": 1904,
+                "end": 1905
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9497,
+        "title": "KT-90135 Reporting SwiftExportModuleResolutionError doesn't fail the build",
+        "discussionMessages": [
+            "I'm thinking that since we use this diagnostic for both explicitly specified and derived module names, it might be worth making the messaging here more detailed and provide different solutions for each case, e.g.:\n\n### For a module name override\n\n**Description:** The provided Swift module name '$moduleName' for module ':$modulePath' is invalid.\n**Solution:** The module name should be a valid Swift identifier, see https://kotl.in/swift-identifiers. Please change the module name to a valid one.\n\n### For a derived module name\n\n**Description:** The Swift module name '$moduleName' generated for module ':$modulePath' is invalid.\n**Solution:** The module name should be a valid Swift identifier, see https://kotl.in/swift-identifiers. Please rename the module, or provide a valid module name using the `export { swift { moduleName = ... } }` DSL.",
+            "Yes, good idea. I have added corresponding changes"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/diagnostics/KotlinToolingDiagnostics.kt\n@@ -1889,31 +1889,40 @@\n \n     object SwiftExportInvalidModuleName : ToolingDiagnosticFactory(ERROR, DiagnosticGroup.Kgp.Misconfiguration) {\n         /**\n-         * @param severity FATAL when reported while the Swift Export task runs, see [SwiftExportModuleResolutionError]\n+         * @param module the project path or coordinates of the module the name is for\n+         * @param dsl where to provide a name instead of the one generated from [module], `null` if the name was provided\n+         * @param severity FATAL when reported while the Swift Export task runs, where an ERROR is only logged\n          */\n         operator fun invoke(\n             moduleName: String,\n+            module: String,\n+            dsl: String? = null,\n             severity: KotlinToolingDiagnosticsSeverity = ERROR,\n         ) = build(severity = severity) {\n             title(\"Invalid Swift Module Name\")\n                 .description {\n-                    \"The Swift module name '$moduleName' is invalid\"\n+                    if (dsl == null) \"The provided Swift module name '$moduleName' for module '$module' is invalid.\"\n+                    else \"The Swift module name '$moduleName' generated for module '$module' is invalid.\"\n                 }\n                 .solution {\n-                    \"The module name should be a valid Swift identifier, see https://kotl.in/swift-identifiers\"\n+                    val requirement = \"The module name should be a valid Swift identifier, see https://kotl.in/swift-identifiers.\"\n+                    if (dsl == null) \"$requirement Please change the module name to a valid one.\"\n+                    else \"$requirement Please rename the module, or provide a valid module name using the $dsl DSL.\"\n                 }\n         }\n     }\n \n-    /**\n-     * FATAL because it is reported while the Swift Export task runs, after `checkKotlinGradlePluginConfigurationErrors`,\n-     * where an ERROR would only be logged.\n-     */\n-    object SwiftExportModuleResolutionError : ToolingDiagnosticFactory(FATAL, DiagnosticGroup.Kgp.Misconfiguration) {\n+    object SwiftExportModuleResolutionError : ToolingDiagnosticFactory(ERROR, DiagnosticGroup.Kgp.Misconfiguration) {\n         /**\n          * @param modules the modules that were requested but not found, rendered for the user\n          * @param dsl the DSL snippet the request came from, so the message points at the right place\n+         * @param severity FATAL for a missing `export()` module. The diagnostic is reported while the Swift Export task\n+         * runs, after `checkKotlinGradlePluginConfigurationErrors`, so an ERROR is only logged and the build goes on.\n          */\n-        operator fun invoke(modules: List<String>, dsl: String = \"swiftExport { export() }\") = build {\n+        operator fun invoke(\n+            modules: List<String>,\n+            dsl: String = \"swiftExport { export() }\",\n+            severity: KotlinToolingDiagnosticsSeverity = ERROR,\n+        ) = build(severity = severity) {\n             title(\"Swift Module Resolution Error\")\n                 .description {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9497#discussion_r4466932942"
+    },
+    "label": "NEGATIVE",
+    "description": "The invalid Swift module-name diagnostic identifies the affected module and says whether the invalid name was provided or generated.",
+    "provenance": {
+        "workItemId": "pr-9497-b533f8946f265a66",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

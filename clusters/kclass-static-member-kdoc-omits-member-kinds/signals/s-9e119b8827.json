@@ -1,0 +1,31 @@
+{
+    "id": "s-9e119b8827",
+    "idempotencyKey": "pr-8659-5a491c95ae2f687f|0|NEGATIVE|core/reflection.jvm/src/kotlin/reflect/full/KClasses.kt|362f008d5d5b0dc332a9c3e06e06c4535610bd71|100:104",
+    "fileRevision": {
+        "path": "core/reflection.jvm/src/kotlin/reflect/full/KClasses.kt",
+        "revision": "362f008d5d5b0dc332a9c3e06e06c4535610bd71",
+        "expectedRanges": [
+            {
+                "start": 100,
+                "end": 104
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8659,
+        "title": "[Reflect] Update KClass.staticProperties docs",
+        "discussionMessages": [
+            "Maybe document `staticFunctions` in the same way?",
+            "While we're here, maybe also add \"Does not include static members declared in supertypes.\", just to make it a bit clearer why there's `memberProperties`/`declaredMemberProperties`, and `staticProperties` but NO `declaredStaticProperties`?"
+        ],
+        "diffPositiveToNegative": "--- a/core/reflection.jvm/src/kotlin/reflect/full/KClasses.kt\n+++ b/core/reflection.jvm/src/kotlin/reflect/full/KClasses.kt\n@@ -94,6 +94,14 @@\n \n /**\n  * Returns static functions declared in this class.\n+ *\n+ * The result does not include static functions declared in supertypes.\n+ *\n+ * The following functions are considered static:\n+ * - functions representing static methods of Java classes.\n+ * - static enum functions, such as `valueOf`.\n+ * - experimental companion block functions (refer to [KEEP-449](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0449-companions-block-extension.md)\n+ *   for more details on the experimental \"companion blocks\" feature).\n  */\n @SinceKotlin(\"1.1\")\n val KClass<*>.staticFunctions: Collection<KFunction<*>>\n@@ -139,8 +147,11 @@\n /**\n  * Returns static properties declared in this class.\n  *\n+ * The result does not include static properties declared in supertypes.\n+ *\n  * The following properties are considered static:\n  * - properties representing static fields of Java classes.\n+ * - static enum properties, such as `entries`.\n  * - experimental companion block properties (refer to [KEEP-449](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0449-companions-block-extension.md)\n  *   for more details on the experimental \"companion blocks\" feature).\n  */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8659#discussion_r4486030030"
+    },
+    "label": "NEGATIVE",
+    "description": "The KClass.staticFunctions KDoc lists what counts as static, including Java static methods, static enum functions, and experimental companion block functions.",
+    "provenance": {
+        "workItemId": "pr-8659-5a491c95ae2f687f",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "js-print-constructor-before-visit-class",
+    "fileName": "JsToStringGenerationVisitor.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 12,
+            "end": 12
+        }
+    ]
+}

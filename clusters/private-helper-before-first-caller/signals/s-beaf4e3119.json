@@ -1,0 +1,32 @@
+{
+    "id": "s-beaf4e3119",
+    "idempotencyKey": "pr-8374-95b44f3687c78481|0|POSITIVE|compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/dirtyFiles/JvmSourcesToCompileCalculator.kt|006f3982f957ab3aa10001effd16abaa69efe032|32:35",
+    "fileRevision": {
+        "path": "compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/dirtyFiles/JvmSourcesToCompileCalculator.kt",
+        "revision": "006f3982f957ab3aa10001effd16abaa69efe032",
+        "expectedRanges": [
+            {
+                "start": 32,
+                "end": 35
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8374,
+        "title": "IC: fix package-info and module-info handling",
+        "discussionMessages": [
+            "Would it be possible to track how often these files trigger a full rebuild? Having that data would help us evaluate whether further processing of these files is worth the effort.\n\nMany of the comments are nits - it's your call to decide if you want to apply them.\nFor the rest, we can have a call to speed things up, if you want.",
+            "nit: Add function definition under its first usage so that you can read it top-down."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/dirtyFiles/JvmSourcesToCompileCalculator.kt\n+++ b/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/dirtyFiles/JvmSourcesToCompileCalculator.kt\n@@ -6,6 +6,7 @@\n package org.jetbrains.kotlin.incremental.dirtyFiles\n \n import org.jetbrains.kotlin.build.report.BuildReporter\n+import org.jetbrains.kotlin.build.report.events.ScopeExpansionReason\n import org.jetbrains.kotlin.build.report.info\n import org.jetbrains.kotlin.build.report.metrics.*\n import org.jetbrains.kotlin.build.report.metrics.measure\n@@ -14,7 +15,6 @@\n import org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.CompilationMode\n import org.jetbrains.kotlin.incremental.javaInterop.JavaInteropCoordinator\n import org.jetbrains.kotlin.incremental.snapshots.LazyClasspathSnapshot\n-import java.io.File\n \n internal interface ImpactedFilesDeterminer {\n     fun determineChangedAndImpactedSymbols(): ChangesEither\n@@ -29,16 +29,10 @@\n     private val dirtyFilesProvider: DirtyFilesProvider,\n     private val reporter: BuildReporter<BuildTimeMetric, BuildPerformanceMetric>,\n ) {\n-    private fun DeterminableFiles.Known.findFullRebuildReasonOnSpecificFilesChange(): BuildAttribute? {\n-        modified.forEach { fullRebuildOnSpecificFilesChangeReasons[it.name]?.let { reason -> return reason } }\n-        removed.forEach { fullRebuildOnSpecificFilesChangeReasons[it.name]?.let { reason -> return reason } }\n-        return null\n-    }\n-\n     private fun calculateSourcesToCompileImpl(\n         impactedFilesDeterminer: ImpactedFilesDeterminer,\n     ): CompilationMode {\n-        changedFiles.findFullRebuildReasonOnSpecificFilesChange()?.let { return CompilationMode.Rebuild(it) }\n+        changedFiles.findRebuildReasonByFileName()?.let { return CompilationMode.Rebuild(it) }\n \n         val changedAndImpactedSymbols = impactedFilesDeterminer.determineChangedAndImpactedSymbols()\n \n@@ -56,6 +50,9 @@\n         }\n     }\n \n+    private fun DeterminableFiles.Known.findRebuildReasonByFileName(): BuildAttribute? =\n+        (modified + removed).firstNotNullOfOrNull { rebuildReasonsByFileName[it.name] }\n+\n     private fun calculateSourcesToCompileWithKnownChanges(\n         changedFiles: DeterminableFiles.Known,\n         changedAndImpactedSymbols: ChangesEither.Known,\n@@ -79,10 +76,10 @@\n             getRemovedClassesChanges(caches, changedFiles, kotlinSourceFilesExtensions, reporter)\n         }\n \n-        dirtyFiles.addByDirtySymbols(androidLayoutChanges)\n-        dirtyFiles.addByDirtySymbols(removedClassesChanges.dirtyLookupSymbols)\n-        dirtyFiles.addByDirtyClasses(removedClassesChanges.dirtyClassesFqNames)\n-        dirtyFiles.addByDirtyClasses(removedClassesChanges.dirtyClassesFqNamesForceRecompile)\n+        dirtyFiles.addByDirtySymbols(androidLayoutChanges, ScopeExpansionReason.ANDROID_LAYOUT_USED)\n+        dirtyFiles.addByDirtySymbols(removedClassesChanges.dirtyLookupSymbols, ScopeExpansionReason.REMOVED_CLASS_USED)\n+        dirtyFiles.addByDirtyClasses(removedClassesChanges.dirtyClassesFqNames, ScopeExpansionReason.REMOVED_CLASS_SUPERTYPE)\n+        dirtyFiles.addByDirtyClasses(removedClassesChanges.dirtyClassesFqNamesForceRecompile, ScopeExpansionReason.REMOVED_CLASS_SUPERTYPE)\n         return CompilationMode.Incremental(dirtyFiles)\n     }\n \n@@ -102,8 +99,9 @@\n     }\n \n     companion object {\n-        private val fullRebuildOnSpecificFilesChangeReasons: Map<String, BuildAttribute> = mapOf(\n+        private val rebuildReasonsByFileName: Map<String, BuildAttribute> = mapOf(\n             \"module-info.java\" to BuildAttribute.MODULE_INFO_CHANGED,\n+            \"package-info.java\" to BuildAttribute.PACKAGE_INFO_CHANGED,\n         )\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8374#discussion_r4093903792"
+    },
+    "label": "POSITIVE",
+    "description": "The private rebuild-reason helper is defined before the source-calculation method that first uses it, interrupting top-down reading of the calculation.",
+    "provenance": {
+        "workItemId": "pr-8374-95b44f3687c78481",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    },
+    "syntheticExampleId": "rebuild-reason-before-calculation"
+}

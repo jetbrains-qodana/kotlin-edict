@@ -1,0 +1,32 @@
+{
+    "id": "s-7b32799d48",
+    "idempotencyKey": "pr-9548-0c1e0780ea389024|0|POSITIVE|libraries/tools/gradle/kotlin-gradle-ecosystem-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/ecosystem/KotlinEcosystemExtension.kt|47eb2b3e77560ae90048d4364902e63c042b5ef8|54:54",
+    "fileRevision": {
+        "path": "libraries/tools/gradle/kotlin-gradle-ecosystem-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/ecosystem/KotlinEcosystemExtension.kt",
+        "revision": "47eb2b3e77560ae90048d4364902e63c042b5ef8",
+        "expectedRanges": [
+            {
+                "start": 54,
+                "end": 54
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9548,
+        "title": "[KT-91040] Add Native worker-limit DSL properties to the settings plugin",
+        "discussionMessages": [
+            "The approach looks good, but I think we should change a few things in the implementation.",
+            "I believe it's more idiomatic for this to be a function rather than a property:\n\n```kotlin\nfun native(configure: KotlinNativeSettingsDsl.() -> Unit)\n```",
+            "Done. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/gradle/kotlin-gradle-ecosystem-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/ecosystem/KotlinEcosystemExtension.kt\n+++ b/libraries/tools/gradle/kotlin-gradle-ecosystem-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/ecosystem/KotlinEcosystemExtension.kt\n@@ -46,21 +46,23 @@\n interface KotlinEcosystemExtension {\n \n     /**\n-     * Build-wide Kotlin/Native settings. See [KotlinNativeSettingsDsl].\n+     * Configures build-wide Kotlin/Native settings. See [KotlinNativeSettingsDsl].\n      *\n      * @since 2.5.20\n      */\n     @ExperimentalKotlinGradlePluginApi\n-    val native: KotlinNativeSettingsDsl\n+    fun native(configure: KotlinNativeSettingsDsl.() -> Unit)\n \n     /**\n-     * Configures [native].\n+     * [Action] based version of [native] above.\n      *\n      * @since 2.5.20\n      */\n     @ExperimentalKotlinGradlePluginApi\n     fun native(configure: Action<KotlinNativeSettingsDsl>) {\n-        configure.execute(native)\n+        native {\n+            configure.execute(this)\n+        }\n     }\n \n     /**\n@@ -356,9 +358,13 @@\n     objects: ObjectFactory,\n ) : KotlinEcosystemExtension {\n \n+    @OptIn(InternalKotlinGradlePluginApi::class, ExperimentalKotlinGradlePluginApi::class)\n+    private val nativeDsl: KotlinNativeSettingsDsl = KotlinNativeSettingsDslImpl(objects, settings.providers, settings.gradle)\n+\n-    @OptIn(InternalKotlinGradlePluginApi::class)\n     @ExperimentalKotlinGradlePluginApi\n-    override val native: KotlinNativeSettingsDsl = KotlinNativeSettingsDslImpl(objects, settings.providers, settings.gradle)\n+    override fun native(configure: KotlinNativeSettingsDsl.() -> Unit) {\n+        nativeDsl.configure()\n+    }\n \n     @OptIn(InternalKotlinGradlePluginApi::class, ExperimentalWasmDsl::class)\n     @ExperimentalNodeJsToolchainDsl\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9548#discussion_r4478883958"
+    },
+    "label": "POSITIVE",
+    "description": "The Kotlin settings DSL exposes the nested Native settings as a property instead of a receiver-lambda configuration function.",
+    "provenance": {
+        "workItemId": "pr-9548-0c1e0780ea389024",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

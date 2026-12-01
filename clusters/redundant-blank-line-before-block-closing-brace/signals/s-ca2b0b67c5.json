@@ -1,0 +1,31 @@
+{
+    "id": "s-ca2b0b67c5",
+    "idempotencyKey": "pr-9527-621bbf43a96d6bcf|0|POSITIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/BtaSerializersModule.kt|0a22f56f9bbbaa95db8c767d76ad3a08af2e77ee|26:26",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/BtaSerializersModule.kt",
+        "revision": "0a22f56f9bbbaa95db8c767d76ad3a08af2e77ee",
+        "expectedRanges": [
+            {
+                "start": 26,
+                "end": 26
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9527,
+        "title": "Daemon-over-BTA 3: JVM compilation operation serialization",
+        "discussionMessages": [
+            "```suggestion\n```",
+            "applied locally"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/BtaSerializersModule.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/BtaSerializersModule.kt\n@@ -23,5 +23,4 @@\n             JvmSnapshotBasedIncrementalCompilationConfigurationImplSerializer\n         )\n     }\n-\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9527#discussion_r4492619723"
+    },
+    "label": "POSITIVE",
+    "description": "An extra blank line separates the last serializer registration block from the enclosing SerializersModule closing brace.",
+    "provenance": {
+        "workItemId": "pr-9527-621bbf43a96d6bcf",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "id": "s-4d38b17ef1",
+    "idempotencyKey": "pr-9548-d6d5974672b62ba9|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt|b4754fd8e890b9ef486ed5c37d05eefae5d82326|117:117",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt",
+        "revision": "b4754fd8e890b9ef486ed5c37d05eefae5d82326",
+        "expectedRanges": [
+            {
+                "start": 117,
+                "end": 117
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9548,
+        "title": "[KT-91040] Add Native worker-limit DSL properties to the settings plugin",
+        "discussionMessages": [
+            "The approach looks good, but I think we should change a few things in the implementation.",
+            "Since this IT runs the build with `--dry-run`, can we actually refactor it into a simple functional test? Or it does need to specifically invoke a link task?",
+            "Extracted tests to be functional test. However left one test case as IT, I think it would be useful to how at least one IT test applying the ecosystem plugin.",
+            "Fair point!"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt\n@@ -94,17 +54,4 @@\n-            settings.extensions.getByType(KotlinEcosystemExtension::class.java).native.linkMaxWorkers.set(linkMaxWorkers)\n-        }\n-    }\n-\n-    private fun TestProject.applyLinuxExecutable() {\n-        plugins {\n-            kotlin(\"multiplatform\")\n-        }\n-        buildScriptInjection {\n-            project.applyMultiplatform {\n-                linuxX64 {\n-                    binaries.executable()\n-                }\n-            }\n+            settings.extensions.getByType(KotlinEcosystemExtension::class.java).native(configure)\n         }\n     }\n \n@@ -113,6 +60,13 @@\n             fun limit(taskType: Class<out Task>): Int? = project.gradle.sharedServices.registrations\n                 .findByName(parallelismLimitServiceName(taskType))\n                 ?.maxParallelUsages?.orNull\n-            listOf(limit(KotlinNativeCompile::class.java), limit(KotlinNativeLink::class.java))\n-        }.buildAndReturn(\"linkDebugExecutableLinuxX64\", \"--dry-run\", *gradleProperties)\n+            listOf(\n+                limit(KotlinNativeCompile::class.java),\n+                limit(KotlinNativeLink::class.java),\n+                limit(CInteropCommonizerTask::class.java),\n+            )\n+        }.buildAndReturn(\"tasks\", *gradleProperties) {\n+            assertOutputContains(\"Kotlin/Native settings DSL value 4 overrides Gradle property kotlin.native.compileMaxWorkers=2\")\n+            assertOutputDoesNotContain(\"overrides Gradle property kotlin.native.linkMaxWorkers\")\n+        }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9548#discussion_r4478957199"
+    },
+    "label": "POSITIVE",
+    "description": "The integration test selects a target-specific Native link task in dry-run mode even though its assertion only reads worker limits registered during configuration.",
+    "provenance": {
+        "workItemId": "pr-9548-d6d5974672b62ba9",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-6d5bff6cf9",
+    "idempotencyKey": "pr-8374-192d6f3c4470c183|1|NEGATIVE|compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/classpathDiff/ClasspathEntrySnapshotter.kt|c7cd90a5f0886a492bb257c810d3a409d07312c6|81:82",
+    "fileRevision": {
+        "path": "compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/classpathDiff/ClasspathEntrySnapshotter.kt",
+        "revision": "c7cd90a5f0886a492bb257c810d3a409d07312c6",
+        "expectedRanges": [
+            {
+                "start": 81,
+                "end": 82
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8374,
+        "title": "IC: fix package-info and module-info handling",
+        "discussionMessages": [
+            "Would it be possible to track how often these files trigger a full rebuild? Having that data would help us evaluate whether further processing of these files is worth the effort.\n\nMany of the comments are nits - it's your call to decide if you want to apply them.\nFor the rest, we can have a call to speed things up, if you want.",
+            "nit: move definition after its first call."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/classpathDiff/ClasspathEntrySnapshotter.kt\n+++ b/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/classpathDiff/ClasspathEntrySnapshotter.kt\n@@ -39,11 +41,3 @@\n     }\n \n-    private fun isModuleInfoClassPath(unixStyleRelativePath: String): Boolean {\n-        val path = unixStyleRelativePath.lowercase()\n-        if (path == \"module-info.class\") return true\n-        if (!path.startsWith(\"meta-inf/versions/\") || !path.endsWith(\"/module-info.class\")) return false\n-        val version = path.removePrefix(\"meta-inf/versions/\").removeSuffix(\"/module-info.class\")\n-        return version.toIntOrNull() != null\n-    }\n-\n     fun snapshot(\n@@ -69,7 +63,2 @@\n                 classListSnapshotter.snapshot()\n             }\n-            val moduleInfoPaths = directoryOrJarReader\n-                .getUnixStyleRelativePaths { path, isDirectory -> !isDirectory && isModuleInfoClassPath(path) }\n-            val moduleInfoHash = moduleInfoPaths.takeIf { it.isNotEmpty() }?.let { paths ->\n-                // `paths` is already sorted by getUnixStyleRelativePaths, so the combined hash is deterministic.\n-                val buffer = ByteArrayOutputStream()\n@@ -80,1 +65,6 @@\n-                    }\n+            val classSnapshots = classes.map { it.classFile.unixStyleRelativePath }.zip(snapshots).toMap(LinkedHashMap())\n+\n+            selectModuleInfoPath(directoryOrJarReader)?.let { moduleInfoPath ->\n+                val packages: Set<FqName> = snapshots.mapNotNullTo(mutableSetOf()) { (it as? AccessibleClassSnapshot)?.classId?.packageFqName }\n+                snapshotModuleInfoClass(directoryOrJarReader.readBytes(moduleInfoPath), packages)?.let { moduleInfoSnapshot ->\n+                    classSnapshots[moduleInfoPath] = moduleInfoSnapshot\n@@ -88,1 +78,8 @@\n+     * Selects the `module-info.class` the compiler reads for this classpath entry, see [ModuleInfoClassSelection].\n+     */\n+    private fun selectModuleInfoPath(reader: DirectoryOrJarReader): String? {\n+        val candidates = reader.getUnixStyleRelativePaths { path, isDirectory ->\n+            !isDirectory && (path == MODULE_INFO_CLASS || path == MANIFEST_PATH || versionDirectoryName(path) != null)\n         }\n+        return ModuleInfoClassSelection.select(\n+            rootModuleInfo = MODULE_INFO_CLASS.takeIf { it in candidates },\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8374#discussion_r4094089579"
+    },
+    "label": "NEGATIVE",
+    "description": "The snapshot operation calls the replacement module descriptor path helper before the helper is defined.",
+    "provenance": {
+        "workItemId": "pr-8374-192d6f3c4470c183",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    },
+    "syntheticExampleId": "module-info-path-helper-after-snapshot"
+}

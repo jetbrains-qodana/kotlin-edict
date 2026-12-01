@@ -1,0 +1,32 @@
+{
+    "id": "s-66a7e49388",
+    "idempotencyKey": "pr-9548-f1ca1fb7527a6656|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt|b4754fd8e890b9ef486ed5c37d05eefae5d82326|42:42",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt",
+        "revision": "b4754fd8e890b9ef486ed5c37d05eefae5d82326",
+        "expectedRanges": [
+            {
+                "start": 42,
+                "end": 42
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9548,
+        "title": "[KT-91040] Add Native worker-limit DSL properties to the settings plugin",
+        "discussionMessages": [
+            "The approach looks good, but I think we should change a few things in the implementation.",
+            "`configurationCache = ConfigurationCacheValue.ENABLED` is the default value, so this isn't really necessary: \n\nhttps://github.com/JetBrains/kotlin/blob/a79c393c9d00440e15780c4333179641b432077d/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/BuildOptions.kt#L31-L38",
+            "Right."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt\n@@ -19,47 +16,34 @@\n import org.jetbrains.kotlin.gradle.testbase.GradleTest\n import org.jetbrains.kotlin.gradle.testbase.KGPBaseTest\n import org.jetbrains.kotlin.gradle.testbase.NativeGradlePluginTests\n-import org.jetbrains.kotlin.gradle.testbase.OsCondition\n import org.jetbrains.kotlin.gradle.testbase.TestProject\n import org.jetbrains.kotlin.gradle.testbase.addEcosystemPluginToBuildScriptCompilationClasspath\n-import org.jetbrains.kotlin.gradle.testbase.build\n-import org.jetbrains.kotlin.gradle.testbase.buildScriptInjection\n+import org.jetbrains.kotlin.gradle.testbase.assertOutputContains\n+import org.jetbrains.kotlin.gradle.testbase.assertOutputDoesNotContain\n import org.jetbrains.kotlin.gradle.testbase.buildScriptReturn\n-import org.jetbrains.kotlin.gradle.testbase.compileStubSourceWithSourceSetName\n-import org.jetbrains.kotlin.gradle.testbase.plugins\n import org.jetbrains.kotlin.gradle.testbase.project\n import org.jetbrains.kotlin.gradle.testbase.settingsBuildScriptInjection\n-import org.jetbrains.kotlin.gradle.uklibs.applyMultiplatform\n import org.jetbrains.kotlin.internal.compilerRunner.native.parallelismLimitServiceName\n import org.junit.jupiter.api.DisplayName\n-import org.junit.jupiter.api.condition.OS\n import kotlin.test.assertEquals\n \n @DisplayName(\"Kotlin/Native max workers configured in the settings plugin\")\n @NativeGradlePluginTests\n+@OptIn(ExperimentalKotlinGradlePluginApi::class)\n class KotlinNativeSettingsDslIT : KGPBaseTest() {\n \n-    private val configurationCacheBuildOptions = defaultBuildOptions.copy(configurationCache = ConfigurationCacheValue.ENABLED)\n-\n-    @DisplayName(\"Settings DSL values override Gradle properties, and Gradle properties apply to values the DSL does not set\")\n+    @DisplayName(\"Max workers come from the settings DSL, then the Gradle property, and stay unset when neither is set\")\n     @GradleTest\n-    fun testSettingsDslOverridesGradlePropertiesAndFallsBackForUnsetValues(gradleVersion: GradleVersion) {\n-        project(\"empty\", gradleVersion, configurationCacheBuildOptions) {\n-            applySettingsDsl(linkMaxWorkers = 4)\n-            applyLinuxExecutable()\n+    fun testMaxWorkersResolveFromSettingsDslThenGradleProperty(gradleVersion: GradleVersion) {\n+        project(\"empty\", gradleVersion) {\n+            applySettingsDsl {\n+                compileMaxWorkers.set(4)\n+            }\n \n             assertEquals(\n-                listOf(1, 4),\n-                registeredMaxParallelUsages(\"-Pkotlin.native.compileMaxWorkers=1\", \"-Pkotlin.native.linkMaxWorkers=2\"),\n+                listOf(4, 3, null),\n+                registeredMaxParallelUsages(\"-Pkotlin.native.compileMaxWorkers=2\", \"-Pkotlin.native.linkMaxWorkers=3\"),\n             )\n         }\n     }\n \n-    @DisplayName(\"Link tasks run in parallel up to the settings DSL limit, not the Gradle property limit\")\n-    @GradleTest\n-    @OsCondition(supportedOn = [OS.MAC], enabledOnCI = [OS.MAC])\n-    fun testLinkTasksRespectSettingsDslLimitAtExecution(gradleVersion: GradleVersion) {\n-        val linkMaxWorkers = 2\n-        val buildOptions = configurationCacheBuildOptions.copy(\n-            isolatedProjects = IsolatedProjectsMode.DISABLED,\n-            maxWorkers = linkMaxWorkers + 1,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9548#discussion_r4478909520"
+    },
+    "label": "POSITIVE",
+    "description": "The integration test copies its default build options solely to enable configuration cache even though it is already enabled by default.",
+    "provenance": {
+        "workItemId": "pr-9548-f1ca1fb7527a6656",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

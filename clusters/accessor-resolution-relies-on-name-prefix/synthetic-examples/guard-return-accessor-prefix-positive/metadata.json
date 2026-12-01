@@ -1,0 +1,11 @@
+{
+    "id": "guard-return-accessor-prefix-positive",
+    "fileName": "GuardReturnAccessorPrefix.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 6
+        }
+    ]
+}

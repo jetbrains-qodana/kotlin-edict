@@ -1,0 +1,25 @@
+{
+    "id": "s-daebec8aa6",
+    "idempotencyKey": "github.com/JetBrains/kotlin|abi-validation-tests-need-build-tools-api-change-trigger|commit-8ee1f718d0d52c1e|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationJvmMavenPublicationsIT.kt|8ee1f718d0d52c1ebb7937fe175f44d8ed717911|48:48",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationJvmMavenPublicationsIT.kt",
+        "revision": "8ee1f718d0d52c1ebb7937fe175f44d8ed717911",
+        "expectedRanges": [
+            {
+                "start": 48,
+                "end": 48
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "8ee1f718d0d52c1ebb7937fe175f44d8ed717911",
+        "url": "https://github.com/JetBrains/kotlin/commit/8ee1f718d0d52c1ebb7937fe175f44d8ed717911"
+    },
+    "label": "NEGATIVE",
+    "description": "AbiValidationJvmMavenPublicationsIT.testSame adds the Build Tools API change trigger for a test that runs the ABI tool.",
+    "provenance": {
+        "workItemId": "commit-8ee1f718d0d52c1e"
+    },
+    "syntheticExampleId": "annotated-jvm-maven-publications-test-same"
+}

@@ -1,0 +1,11 @@
+{
+    "id": "rebuild-reason-before-calculation",
+    "fileName": "JvmSourcesToCompileCalculator.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 15
+        }
+    ]
+}

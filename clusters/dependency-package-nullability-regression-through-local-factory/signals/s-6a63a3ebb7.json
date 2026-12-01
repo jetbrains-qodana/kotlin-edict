@@ -1,0 +1,36 @@
+{
+    "id": "s-6a63a3ebb7",
+    "idempotencyKey": "pr-8374-669c85896173916e|0|NEGATIVE|compiler/build-tools/kotlin-build-tools-api-tests/src/testInputChangesTracking/kotlin/PackageInfoChangesTest.kt|c7cd90a5f0886a492bb257c810d3a409d07312c6|267:267,269:269",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api-tests/src/testInputChangesTracking/kotlin/PackageInfoChangesTest.kt",
+        "revision": "c7cd90a5f0886a492bb257c810d3a409d07312c6",
+        "expectedRanges": [
+            {
+                "start": 267,
+                "end": 267
+            },
+            {
+                "start": 269,
+                "end": 269
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8374,
+        "title": "IC: fix package-info and module-info handling",
+        "discussionMessages": [
+            "Would it be possible to track how often these files trigger a full rebuild? Having that data would help us evaluate whether further processing of these files is worth the effort.\n\nMany of the comments are nits - it's your call to decide if you want to apply them.\nFor the rest, we can have a call to speed things up, if you want.",
+            "Is a class signature change enough?\n\nWhat will happen with the following:\n\nYou define this in package descriptor\n```\n@NotNull\npackage org.example.compiler\n```\n\nSo all classes in `org.example.compiler` will get recompiled. Let's say a class A with a method foo got affected and recompiled.\n\nThen let's say you have this in `org.example.util`\n```\nFactory.create().foo(null)\n```\n\nWill it also be recompiled?\n\n\n",
+            "Yes, it should be enough"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api-tests/src/testInputChangesTracking/kotlin/PackageInfoChangesTest.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api-tests/src/testInputChangesTracking/kotlin/PackageInfoChangesTest.kt\n@@ -66,15 +246,47 @@\n     }\n \n     @DefaultStrategyAgnosticCompilationTest\n-    @DisplayName(\"Adding an annotation to a dependency's package-info.java recompiles the consumer non-incrementally (internally tracked)\")\n-    @TestMetadata(\"ic-scenarios/dependency-package-info-modification\")\n-    fun testDependencyPackageInfoChangeCausesConsumerRecompilationInternallyTracked(strategyConfig: CompilerExecutionStrategyConfiguration) {\n+    @DisplayName(\"Changing dependency package-info nullability recompiles a consumer that reaches the annotated type through its own factory\")\n+    @TestMetadata(\"ic-scenarios/dependency-package-info-nullability\")\n+    fun testDependencyPackageInfoNullabilityChangeRecompilesLocalFactoryConsumer(\n+        strategyConfig: CompilerExecutionStrategyConfiguration,\n+    ) {\n         jvmScenario(strategyConfig) {\n             val dependency = module(\n-                moduleName = \"ic-scenarios/dependency-package-info-modification/module-a\",\n+                moduleName = \"ic-scenarios/dependency-package-info-nullability/dependency\",\n                 compileJavaSources = true,\n             )\n-            val consumer = trackedModule(\n-                moduleName = \"ic-scenarios/dependency-package-info-modification/module-b\",\n+            val consumer = module(\n+                moduleName = \"ic-scenarios/dependency-package-info-nullability/consumer-local-factory\",\n                 dependencies = listOf(dependency),\n+                compilationConfigAction = jsr305StrictConfigAction,\n+            )\n+            dependency.replaceFileWithVersion(\"package-info.java\", \"add-nonnull-api\")\n+            dependency.compile()\n+            consumer.compile {\n+                expectFailWithError(\".*UseKotlinFactory\\\\.kt:\\\\d+:\\\\d+ Null cannot be a value of a non-null type 'String'.*\".toRegex())\n+                // `bpkg/Other.kt` must stay untouched: the assertion has to distinguish a precise dirty set from a full module rebuild.\n+                assertCompiledSources(\"bpkg/KotlinFactory.kt\", \"bpkg/UseKotlinFactory.kt\")\n+            }\n+        }\n+    }\n+\n+    @DefaultStrategyAgnosticCompilationTest\n+    @DisplayName(\"Only the package-info of the first classpath entry declaring the package is tracked\")\n+    @TestMetadata(\"ic-scenarios/dependency-package-info-first-wins\")\n+    fun testOnlyFirstDependencyPackageInfoIsTracked(\n+        strategyConfig: CompilerExecutionStrategyConfiguration,\n+    ) {\n+        jvmScenario(strategyConfig) {\n+            val first = module(\n+                moduleName = \"ic-scenarios/dependency-package-info-first-wins/module-first\",\n+                compileJavaSources = true,\n+            )\n+            val second = module(\n+                moduleName = \"ic-scenarios/dependency-package-info-first-wins/module-second\",\n+                compileJavaSources = true,\n+            )\n+            val consumer = module(\n+                moduleName = \"ic-scenarios/dependency-package-info-first-wins/module-consumer\",\n+                dependencies = listOf(first, second),\n             )\n@@ -89,4 +306,7 @@\n-            assertCompiledSources(\"bpkg/UseA.kt\")\n+    companion object {\n+        @OptIn(ExperimentalCompilerArgument::class)\n+        private val jsr305StrictConfigAction: (JvmCompilationOperation.Builder) -> Unit = {\n+            it.compilerArguments[JvmCompilerArguments.X_JSR305] = listOf(Jsr305.Global(Jsr305.Mode.STRICT))\n         }\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8374#discussion_r4094261831"
+    },
+    "label": "NEGATIVE",
+    "description": "A package nullability regression test checks that the local factory and its callers recompile and that passing null through the factory result produces a diagnostic.",
+    "provenance": {
+        "workItemId": "pr-8374-669c85896173916e",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

@@ -1,0 +1,36 @@
+{
+    "id": "s-7c831420d4",
+    "idempotencyKey": "pr-9425-fbecce390179c723|3|NEGATIVE|compiler/ir/ir.validation/src/org/jetbrains/kotlin/ir/validation/IrValidator.kt|205402145ff665ec2dc1f1e816c34f6670e5712d|153:153",
+    "fileRevision": {
+        "path": "compiler/ir/ir.validation/src/org/jetbrains/kotlin/ir/validation/IrValidator.kt",
+        "revision": "205402145ff665ec2dc1f1e816c34f6670e5712d",
+        "expectedRanges": [
+            {
+                "start": 153,
+                "end": 153
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9425,
+        "title": "IR: Deserialize nested IR annotations as `IrAnnotation` not `IrConstructorCall`",
+        "discussionMessages": [
+            "`IrDeclaration` declares `var annotations: List<IrAnnotation>`, so there cannot be an `IrConstructorCall`. The problem is only when the static type is `IrExpression`, because both `IrConstructorCall` and `IrAnnotation` are expressions.",
+            "Thanks",
+            "I think, I would prefer to leave it as is because it allows me to see the declaration that has a problematic annotation (see below)\r\n```\r\ntest.kt (0:0): error: [IR VALIDATION] IrValidatorTest: Annotation must be represented by IrAnnotation, not by a plain IrConstructorCall: CONSTRUCTOR_CALL 'public constructor <init> () [primary] declared in org.sample.Inner' type=org.sample.Inner origin=null\r\nFUN name:foo visibility:public modality:FINAL <> () returnType:kotlin.Unit\r\n  inside FILE fqName:org.sample fileName:test.kt\r\n```\r\nand not just the problematic annotation (see below)\r\n```\r\ntest.kt (0:0): error: [IR VALIDATION] IrValidatorTest: Annotation must be represented by IrAnnotation, not by a plain IrConstructorCall: CONSTRUCTOR_CALL 'public constructor <init> () [primary] declared in org.sample.Inner' type=org.sample.Inner origin=null\r\nCONSTRUCTOR_CALL 'public constructor <init> () [primary] declared in org.sample.Inner' type=org.sample.Inner origin=null\r\n  inside FILE fqName:org.sample fileName:test.kt\r\n```",
+            "Sorry, I changed the original comment since. The main thing is that there is no need to validate `IrDeclaration.annotations`, just annotation arguments themselves. And then it could be just annotation checker.\r\nIt's strange that it causes the annotated declaration to not be reported, probably a bug, but ok, visiting declarations is also fine.",
+            "I've submitted an attempt to fix updating path context for annotations, but frankly I don't like it much. Too verbose.",
+            "Yeah, though if my comments above are true maybe it'd be good enough.",
+            "But if you go with the current approach, it should be an IrAnnotationContainer, not IrDeclaration, to visit file annotations. And you also need to make it an `IrTypeChecker` to visit annotation on types. So maybe it's still cleaner with the proposed fix."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/ir.validation/src/org/jetbrains/kotlin/ir/validation/IrValidator.kt\n+++ b/compiler/ir/ir.validation/src/org/jetbrains/kotlin/ir/validation/IrValidator.kt\n@@ -11,14 +11,16 @@\n import org.jetbrains.kotlin.ir.IrBuiltIns\n import org.jetbrains.kotlin.ir.IrDiagnosticReporter\n import org.jetbrains.kotlin.ir.IrElement\n+import org.jetbrains.kotlin.ir.declarations.IrAnnotationContainer\n+import org.jetbrains.kotlin.ir.declarations.IrDeclaration\n import org.jetbrains.kotlin.ir.declarations.IrDeclarationBase\n import org.jetbrains.kotlin.ir.declarations.IrFile\n import org.jetbrains.kotlin.ir.declarations.IrModuleFragment\n-import org.jetbrains.kotlin.ir.declarations.IrReplSnippet\n import org.jetbrains.kotlin.ir.expressions.IrAnnotation\n-import org.jetbrains.kotlin.ir.expressions.IrConstructorCall\n import org.jetbrains.kotlin.ir.symbols.IrSymbol\n+import org.jetbrains.kotlin.ir.types.IrSimpleType\n import org.jetbrains.kotlin.ir.types.IrType\n+import org.jetbrains.kotlin.ir.types.IrTypeProjection\n import org.jetbrains.kotlin.ir.util.IrTreeSymbolsVisitor\n import org.jetbrains.kotlin.ir.util.file\n import org.jetbrains.kotlin.ir.util.render\n@@ -93,7 +95,12 @@\n     override fun visitElement(element: IrElement) {\n         // We use all context updaters for the `IrElement`, not only those required for `IrElementChecker`.\n         // This is because the children of a given element may have their own properties that need context-specific validation.\n-        contextUpdaters.runWithContextUpdaters(element) { element.acceptChildrenVoid(this) }\n+        contextUpdaters.runWithContextUpdaters(element) {\n+            if (element is IrAnnotationContainer) {\n+                element.annotations.forEach { visitAnnotationUsage(it) }\n+            }\n+            element.acceptChildrenVoid(this)\n+        }\n \n         for (checker in getCheckersFor(element.javaClass)) {\n             @Suppress(\"UNCHECKED_CAST\")\n@@ -113,6 +120,29 @@\n         }\n     }\n \n+    override fun visitDeclaration(declaration: IrDeclarationBase) {\n+        // Annotations are visited in visitElement().\n+        visitElement(declaration)\n+    }\n+\n+    override fun visitFile(declaration: IrFile) {\n+        // Annotations are visited in visitElement().\n+        visitDeclaredFile(declaration, declaration.symbol)\n+        visitPackageFragment(declaration)\n+    }\n+\n+    override fun visitTypeRecursively(container: IrElement, type: IrType) {\n+        // Annotations are visited in visitType().\n+        visitType(container, type)\n+        if (type is IrSimpleType) {\n+            type.arguments.forEach {\n+                if (it is IrTypeProjection) {\n+                    visitTypeRecursively(container, it.type)\n+                }\n+            }\n+        }\n+    }\n+\n     override fun visitType(container: IrElement, type: IrType) {\n         // Types might be visited before their containing element's `visitElement` function is called and the type is added to the context.\n         // This is an expected outcome because the type, even though introduced by the element, is its property, not its child.\n@@ -120,6 +150,7 @@\n         // otherwise the type would be seen as out-of-scope.\n         typeContextUpdaters.runWithContextUpdaters(container) {\n             super.visitType(container, type)\n+            type.annotations.forEach { visitAnnotationUsage(it) }\n             for (checker in typeCheckers) {\n                 checker.check(type, container, context)\n             }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9425#discussion_r4444448678"
+    },
+    "label": "NEGATIVE",
+    "description": "Type validation explicitly visits annotations attached to IR types, including types reached recursively through type projections.",
+    "provenance": {
+        "workItemId": "pr-9425-fbecce390179c723",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

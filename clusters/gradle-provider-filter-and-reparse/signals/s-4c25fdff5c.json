@@ -1,0 +1,31 @@
+{
+    "id": "s-4c25fdff5c",
+    "idempotencyKey": "pr-9548-d96366f0db6b9de2|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeSettingsDslImpl.kt|ae68cbcbf4026704941f5770538146d6daacfec5|71:71",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeSettingsDslImpl.kt",
+        "revision": "ae68cbcbf4026704941f5770538146d6daacfec5",
+        "expectedRanges": [
+            {
+                "start": 71,
+                "end": 71
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9548,
+        "title": "[KT-91040] Add Native worker-limit DSL properties to the settings plugin",
+        "discussionMessages": [
+            "The approach looks good, but I think we should change a few things in the implementation.",
+            "nit:\n\n\n```suggestion\n            providers.gradleProperty(gradlePropertyName).map { it.toIntOrNull() }\n```"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeSettingsDslImpl.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeSettingsDslImpl.kt\n@@ -7,8 +7,10 @@\n \n import org.gradle.api.Task\n import org.gradle.api.invocation.Gradle\n+import org.gradle.api.logging.Logging\n import org.gradle.api.model.ObjectFactory\n import org.gradle.api.provider.Property\n+import org.gradle.api.provider.Provider\n import org.gradle.api.provider.ProviderFactory\n import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi\n import org.jetbrains.kotlin.gradle.InternalKotlinGradlePluginApi\n@@ -32,31 +34,39 @@\n @InternalKotlinGradlePluginApi\n class KotlinNativeSettingsDslImpl(\n     objects: ObjectFactory,\n-    providers: ProviderFactory,\n+    private val providers: ProviderFactory,\n     private val gradle: Gradle,\n ) : KotlinNativeSettingsDsl {\n \n-    override val compileMaxWorkers: Property<Int> = objects.maxWorkersProperty(providers, KOTLIN_NATIVE_COMPILE_MAX_WORKERS)\n-    override val linkMaxWorkers: Property<Int> = objects.maxWorkersProperty(providers, KOTLIN_NATIVE_LINK_MAX_WORKERS)\n-    override val commonizeCInteropMaxWorkers: Property<Int> =\n-        objects.maxWorkersProperty(providers, KOTLIN_NATIVE_COMMONIZE_CINTEROP_MAX_WORKERS)\n+    private val logger = Logging.getLogger(KotlinNativeSettingsDslImpl::class.java)\n+\n+    override val compileMaxWorkers: Property<Int> = objects.maxWorkersProperty(KOTLIN_NATIVE_COMPILE_MAX_WORKERS)\n+    override val linkMaxWorkers: Property<Int> = objects.maxWorkersProperty(KOTLIN_NATIVE_LINK_MAX_WORKERS)\n+    override val commonizeCInteropMaxWorkers: Property<Int> = objects.maxWorkersProperty(KOTLIN_NATIVE_COMMONIZE_CINTEROP_MAX_WORKERS)\n \n     init {\n         gradle.settingsEvaluated { registerParallelismLimitServices() }\n     }\n \n     internal fun registerParallelismLimitServices() {\n-        registerIfSet(KotlinNativeCompile::class.java, compileMaxWorkers)\n-        registerIfSet(KotlinNativeLink::class.java, linkMaxWorkers)\n-        registerIfSet(CInteropCommonizerTask::class.java, commonizeCInteropMaxWorkers)\n+        registerIfSet(KotlinNativeCompile::class.java, compileMaxWorkers, KOTLIN_NATIVE_COMPILE_MAX_WORKERS)\n+        registerIfSet(KotlinNativeLink::class.java, linkMaxWorkers, KOTLIN_NATIVE_LINK_MAX_WORKERS)\n+        registerIfSet(CInteropCommonizerTask::class.java, commonizeCInteropMaxWorkers, KOTLIN_NATIVE_COMMONIZE_CINTEROP_MAX_WORKERS)\n     }\n \n-    private fun registerIfSet(taskType: Class<out Task>, maxWorkers: Property<Int>) {\n-        maxWorkers.orNull?.let { gradle.registerKotlinNativeParallelismLimitService(taskType, it) }\n+    private fun registerIfSet(taskType: Class<out Task>, maxWorkers: Property<Int>, gradlePropertyName: String) {\n+        if (!maxWorkers.isPresent) return\n+        val value = maxWorkers.get()\n+        val overridden = gradlePropertyValue(gradlePropertyName)\n+        if (overridden.isPresent && overridden.get() != value) {\n+            logger.lifecycle(\"Kotlin/Native settings DSL value $value overrides Gradle property $gradlePropertyName=${overridden.get()}\")\n+        }\n+        gradle.registerKotlinNativeParallelismLimitService(taskType, value)\n     }\n \n-    private fun ObjectFactory.maxWorkersProperty(providers: ProviderFactory, gradlePropertyName: String): Property<Int> =\n-        propertyWithConvention(\n-            providers.gradleProperty(gradlePropertyName).filter { it.toIntOrNull() != null }.map { it.toInt() }\n-        )\n+    private fun ObjectFactory.maxWorkersProperty(gradlePropertyName: String): Property<Int> =\n+        propertyWithConvention(gradlePropertyValue(gradlePropertyName))\n+\n+    private fun gradlePropertyValue(gradlePropertyName: String): Provider<Int> =\n+        providers.gradleProperty(gradlePropertyName).map { it.toIntOrNull() }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9548#discussion_r4478729390"
+    },
+    "label": "NEGATIVE",
+    "description": "The Gradle property provider converts the string to an integer with a single nullable parse instead of filtering and reparsing it.",
+    "provenance": {
+        "workItemId": "pr-9548-d96366f0db6b9de2",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

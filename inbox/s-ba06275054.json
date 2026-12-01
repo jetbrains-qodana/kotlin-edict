@@ -1,0 +1,32 @@
+{
+    "id": "s-ba06275054",
+    "idempotencyKey": "pr-9560-4460a2f33d9e59a7|0|POSITIVE|compiler/fir/entrypoint/build.gradle.kts|9b1ece8473efc653321ca56da5f6ee341b1719d7|25:25",
+    "fileRevision": {
+        "path": "compiler/fir/entrypoint/build.gradle.kts",
+        "revision": "9b1ece8473efc653321ca56da5f6ee341b1719d7",
+        "expectedRanges": [
+            {
+                "start": 25,
+                "end": 25
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9560,
+        "title": "KT-85310: Remove dependencies on K1 frontend",
+        "discussionMessages": [
+            "/final",
+            "I'm really surprised we were missing an `api` dependency.\nWaiting for the report.",
+            "My bad, changed to `implementation`."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/entrypoint/build.gradle.kts\n+++ b/compiler/fir/entrypoint/build.gradle.kts\n@@ -22,8 +22,8 @@\n     api(project(\":compiler:fir:fir-deserialization\"))\n     api(project(\":compiler:fir:plugin.api\"))\n     api(project(\":compiler:ir.actualization\"))\n-    api(project(\":core:language.targets.jvm\"))\n \n+    implementation(project(\":core:language.targets.jvm\"))\n     implementation(project(\":wasm:wasm.frontend\"))\n     implementation(project(\":native:frontend.native\"))\n     implementation(project(\":core:compiler.common.native\"))\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9560#discussion_r4482589818"
+    },
+    "label": "POSITIVE",
+    "description": "The FIR entry-point build exposes the internal JVM language-target dependency to consumers by declaring it as api.",
+    "provenance": {
+        "workItemId": "pr-9560-4460a2f33d9e59a7",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

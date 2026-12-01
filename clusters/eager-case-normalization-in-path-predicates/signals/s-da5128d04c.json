@@ -1,0 +1,37 @@
+{
+    "id": "s-da5128d04c",
+    "idempotencyKey": "pr-8374-6214ff8d54e6e425|1|NEGATIVE|compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/classpathDiff/ClasspathEntrySnapshotter.kt|c7cd90a5f0886a492bb257c810d3a409d07312c6|82:82,100:100",
+    "fileRevision": {
+        "path": "compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/classpathDiff/ClasspathEntrySnapshotter.kt",
+        "revision": "c7cd90a5f0886a492bb257c810d3a409d07312c6",
+        "expectedRanges": [
+            {
+                "start": 82,
+                "end": 82
+            },
+            {
+                "start": 100,
+                "end": 100
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8374,
+        "title": "IC: fix package-info and module-info handling",
+        "discussionMessages": [
+            "Would it be possible to track how often these files trigger a full rebuild? Having that data would help us evaluate whether further processing of these files is worth the effort.\n\nMany of the comments are nits - it's your call to decide if you want to apply them.\nFor the rest, we can have a call to speed things up, if you want.",
+            "A minor thing, but here you define a new string for every entry. What about comparing using `ignoreCase` instead? Would that be cheaper?",
+            "same below",
+            "I'm not sure about being cheaper, but let's apply the suggestion. `ignoreCase` anyways works like putting the characters into a same case."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/classpathDiff/ClasspathEntrySnapshotter.kt\n+++ b/compiler/incremental-compilation-impl/src/org/jetbrains/kotlin/incremental/classpathDiff/ClasspathEntrySnapshotter.kt\n@@ -39,9 +41,2 @@\n     }\n \n-    private fun isModuleInfoClassPath(unixStyleRelativePath: String): Boolean {\n-        val path = unixStyleRelativePath.lowercase()\n-        if (path == \"module-info.class\") return true\n-        if (!path.startsWith(\"meta-inf/versions/\") || !path.endsWith(\"/module-info.class\")) return false\n-        val version = path.removePrefix(\"meta-inf/versions/\").removeSuffix(\"/module-info.class\")\n-        return version.toIntOrNull() != null\n-    }\n@@ -88,1 +79,7 @@\n+     */\n+    private fun selectModuleInfoPath(reader: DirectoryOrJarReader): String? {\n+        val candidates = reader.getUnixStyleRelativePaths { path, isDirectory ->\n+            !isDirectory && (path == MODULE_INFO_CLASS || path == MANIFEST_PATH || versionDirectoryName(path) != null)\n         }\n+        return ModuleInfoClassSelection.select(\n+            rootModuleInfo = MODULE_INFO_CLASS.takeIf { it in candidates },\n@@ -89,4 +97,13 @@\n+\n+    /** Returns `<n>` for a `META-INF/versions/<n>/module-info.class` path, or `null` for any other path. */\n+    private fun versionDirectoryName(unixStyleRelativePath: String): String? {\n+        if (!unixStyleRelativePath.startsWith(VERSIONS_PREFIX) || !unixStyleRelativePath.endsWith(\"/$MODULE_INFO_CLASS\")) return null\n+        return unixStyleRelativePath.substring(VERSIONS_PREFIX.length, unixStyleRelativePath.length - MODULE_INFO_CLASS.length - 1)\n+            .takeIf { '/' !in it }\n     }\n+\n+    private const val MANIFEST_PATH = \"META-INF/MANIFEST.MF\"\n+    private const val VERSIONS_PREFIX = \"META-INF/versions/\"\n }\n \n private sealed interface DirectoryOrJarReader : Closeable {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8374#discussion_r4094127564"
+    },
+    "label": "NEGATIVE",
+    "description": "The module descriptor filter checks the original path directly for root and versioned descriptors, without lowercasing each entry.",
+    "provenance": {
+        "workItemId": "pr-8374-6214ff8d54e6e425",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

@@ -1,0 +1,36 @@
+{
+    "id": "s-5683fea135",
+    "idempotencyKey": "pr-9425-fbecce390179c723|1|NEGATIVE|compiler/ir/ir.validation/src/org/jetbrains/kotlin/ir/validation/checkers/declaration/IrAnnotationUsageChecker.kt|205402145ff665ec2dc1f1e816c34f6670e5712d|21:23",
+    "fileRevision": {
+        "path": "compiler/ir/ir.validation/src/org/jetbrains/kotlin/ir/validation/checkers/declaration/IrAnnotationUsageChecker.kt",
+        "revision": "205402145ff665ec2dc1f1e816c34f6670e5712d",
+        "expectedRanges": [
+            {
+                "start": 21,
+                "end": 23
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9425,
+        "title": "IR: Deserialize nested IR annotations as `IrAnnotation` not `IrConstructorCall`",
+        "discussionMessages": [
+            "`IrDeclaration` declares `var annotations: List<IrAnnotation>`, so there cannot be an `IrConstructorCall`. The problem is only when the static type is `IrExpression`, because both `IrConstructorCall` and `IrAnnotation` are expressions.",
+            "Thanks",
+            "I think, I would prefer to leave it as is because it allows me to see the declaration that has a problematic annotation (see below)\r\n```\r\ntest.kt (0:0): error: [IR VALIDATION] IrValidatorTest: Annotation must be represented by IrAnnotation, not by a plain IrConstructorCall: CONSTRUCTOR_CALL 'public constructor <init> () [primary] declared in org.sample.Inner' type=org.sample.Inner origin=null\r\nFUN name:foo visibility:public modality:FINAL <> () returnType:kotlin.Unit\r\n  inside FILE fqName:org.sample fileName:test.kt\r\n```\r\nand not just the problematic annotation (see below)\r\n```\r\ntest.kt (0:0): error: [IR VALIDATION] IrValidatorTest: Annotation must be represented by IrAnnotation, not by a plain IrConstructorCall: CONSTRUCTOR_CALL 'public constructor <init> () [primary] declared in org.sample.Inner' type=org.sample.Inner origin=null\r\nCONSTRUCTOR_CALL 'public constructor <init> () [primary] declared in org.sample.Inner' type=org.sample.Inner origin=null\r\n  inside FILE fqName:org.sample fileName:test.kt\r\n```",
+            "Sorry, I changed the original comment since. The main thing is that there is no need to validate `IrDeclaration.annotations`, just annotation arguments themselves. And then it could be just annotation checker.\r\nIt's strange that it causes the annotated declaration to not be reported, probably a bug, but ok, visiting declarations is also fine.",
+            "I've submitted an attempt to fix updating path context for annotations, but frankly I don't like it much. Too verbose.",
+            "Yeah, though if my comments above are true maybe it'd be good enough.",
+            "But if you go with the current approach, it should be an IrAnnotationContainer, not IrDeclaration, to visit file annotations. And you also need to make it an `IrTypeChecker` to visit annotation on types. So maybe it's still cleaner with the proposed fix."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/ir.validation/src/org/jetbrains/kotlin/ir/validation/checkers/declaration/IrAnnotationUsageChecker.kt\n+++ b/compiler/ir/ir.validation/src/org/jetbrains/kotlin/ir/validation/checkers/declaration/IrAnnotationUsageChecker.kt\n@@ -6,39 +6,26 @@\n package org.jetbrains.kotlin.ir.validation.checkers.declaration\n \n import org.jetbrains.kotlin.ir.IrElement\n-import org.jetbrains.kotlin.ir.declarations.IrDeclaration\n import org.jetbrains.kotlin.ir.expressions.IrAnnotation\n import org.jetbrains.kotlin.ir.expressions.IrConstructorCall\n import org.jetbrains.kotlin.ir.util.render\n-import org.jetbrains.kotlin.ir.validation.checkers.IrChecker\n import org.jetbrains.kotlin.ir.validation.checkers.IrElementChecker\n import org.jetbrains.kotlin.ir.validation.checkers.context.CheckerContext\n import org.jetbrains.kotlin.ir.visitors.IrVisitorVoid\n import org.jetbrains.kotlin.ir.visitors.acceptChildrenVoid\n-import org.jetbrains.kotlin.ir.visitors.acceptVoid\n \n /**\n  * Makes sure that all annotations of declarations are [IrAnnotation]s, not plain [IrConstructorCall]s.\n  * This includes annotations passed as arguments of other annotations.\n  */\n-object IrAnnotationUsageChecker : IrElementChecker<IrDeclaration>(IrDeclaration::class) {\n-    override fun check(element: IrDeclaration, context: CheckerContext) {\n-        element.annotations.forEach { checkAllAnnotationsAreIrAnnotations(root = it, declaration = element, context) }\n+object IrAnnotationUsageChecker : IrElementChecker<IrAnnotation>(IrAnnotation::class) {\n+    override fun check(element: IrAnnotation, context: CheckerContext) {\n+        element.acceptChildrenVoid(PlainConstructorCallFinder(element, context))\n     }\n }\n \n-/**\n- * Reports every plain [IrConstructorCall] (i.e., not an [IrAnnotation]) found in the [root] subtree,\n- * which is expected to contain only annotations and their arguments.\n- */\n-context(checker: IrChecker)\n-private fun checkAllAnnotationsAreIrAnnotations(root: IrElement, declaration: IrDeclaration, context: CheckerContext) {\n-    root.acceptVoid(PlainConstructorCallFinder(declaration, checker, context))\n-}\n-\n private class PlainConstructorCallFinder(\n-    private val declaration: IrDeclaration,\n-    private val checker: IrChecker,\n+    private val annotation: IrAnnotation,\n     private val context: CheckerContext,\n ) : IrVisitorVoid() {\n     override fun visitElement(element: IrElement) {\n@@ -48,8 +35,8 @@\n     override fun visitConstructorCall(expression: IrConstructorCall) {\n         if (expression !is IrAnnotation) {\n             context.error(\n-                declaration,\n-                checker,\n+                annotation,\n+                IrAnnotationUsageChecker,\n                 \"Annotation must be represented by IrAnnotation, not by a plain IrConstructorCall: ${expression.render()}\"\n             )\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9425#discussion_r4444448678"
+    },
+    "label": "NEGATIVE",
+    "description": "The checker runs on each IrAnnotation and visits only its children to find plain constructor calls among annotation arguments.",
+    "provenance": {
+        "workItemId": "pr-9425-fbecce390179c723",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

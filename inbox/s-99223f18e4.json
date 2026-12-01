@@ -1,0 +1,32 @@
+{
+    "id": "s-99223f18e4",
+    "idempotencyKey": "pr-9593-72dd79cbfd7ebbbc|1|NEGATIVE|compiler/arguments/build.gradle.kts|4ab55c22df0d369b718a3f2ce0d6b9c0f15c92d2|80:81",
+    "fileRevision": {
+        "path": "compiler/arguments/build.gradle.kts",
+        "revision": "4ab55c22df0d369b718a3f2ce0d6b9c0f15c92d2",
+        "expectedRanges": [
+            {
+                "start": 80,
+                "end": 81
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9593,
+        "title": "[Build] Update Dependency Analysis Gradle Plugin to 3.19.2",
+        "discussionMessages": [
+            "/final",
+            "Out of curiosity - why do we need this change for bumping dependency analysis plugin?",
+            "Actually I don't know why it failed now, but it did, and for a good reason."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/arguments/build.gradle.kts\n+++ b/compiler/arguments/build.gradle.kts\n@@ -74,11 +74,11 @@\n     systemProperties[\"teamcity\"] = kotlinBuildProperties.isTeamcityBuild.get()\n }\n \n-tasks.named(\"processResources\") {\n-    dependsOn(generateJson)\n-}\n-tasks.named(\"sourcesJar\") {\n-    dependsOn(generateJson)\n+sourceSets.named(\"main\") {\n+    val generatedResourcesDir = file(\"resources\")\n+    // generatedResourcesDir are commited to be reviewed, but we need to declare the dependency to generateJson\n+    resources.setSrcDirs(resources.srcDirs - generatedResourcesDir)\n+    resources.srcDir(objects.fileCollection().from(generatedResourcesDir).builtBy(generateJson))\n }\n \n val stableReleaseSsotDecl = configurations.dependencyScope(\"stableReleaseCompilerArguments\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9593#discussion_r4493033991"
+    },
+    "label": "NEGATIVE",
+    "description": "The main resource source set replaces the plain directory entry with a file collection built by generateJson, so the dependency follows the resource input.",
+    "provenance": {
+        "workItemId": "pr-9593-72dd79cbfd7ebbbc",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

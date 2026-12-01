@@ -1,0 +1,6 @@
+{
+    "id": "annotated-android-kmp-non-test-compilations",
+    "fileName": "AbiValidationAndroidKmpIT.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

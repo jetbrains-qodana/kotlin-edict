@@ -1,0 +1,35 @@
+{
+    "id": "s-337e2a2852",
+    "idempotencyKey": "pr-9250-fb1d472004901f43|0|POSITIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/jps/JvmJpsManagedIncrementalCompilationConfigurationImpl.kt|bce761b82eb9fbbf3e2a398b3088c86bd95159b5|137:139,148:150",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/jps/JvmJpsManagedIncrementalCompilationConfigurationImpl.kt",
+        "revision": "bce761b82eb9fbbf3e2a398b3088c86bd95159b5",
+        "expectedRanges": [
+            {
+                "start": 137,
+                "end": 139
+            },
+            {
+                "start": 148,
+                "end": 150
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9250,
+        "title": "[BTA][JPS] Write the CRI for JPS-managed compilation",
+        "discussionMessages": [
+            "LGTM, just take a look at the wrapper. I’d also suggest adding two tests:\n- A forward compatibility test to verify that setting BaseCompilationOperation.GENERATE_COMPILER_REF_INDEX doesn’t break anything.\n- A test to verify that COMPILER_REF_INDEX takes precedence over GENERATE_COMPILER_REF_INDEX when both are set.",
+            "nit: could we keep the compilerReferenceIndexCollector-related logic together? Right now, it’s interleaved with the import tracker and other tracker logic, which makes it harder to follow."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/jps/JvmJpsManagedIncrementalCompilationConfigurationImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/jps/JvmJpsManagedIncrementalCompilationConfigurationImpl.kt\n@@ -114,6 +114,6 @@\n \n     val lookupTracker = this[LOOKUP_TRACKER]?.let { tracker ->\n-        if (operation[BASE_LOOKUP_TRACKER] != null) {\n+        if (operation.lookupTracker != null) {\n             logger.warn(\n                 \"A lookup tracker is set both as BaseCompilationOperation.LOOKUP_TRACKER and as \" +\n                         \"JvmJpsManagedIncrementalCompilationConfiguration.LOOKUP_TRACKER. The latter takes precedence.\"\n@@ -124,30 +124,31 @@\n     }\n     val fileMappingTracker = this[FILE_MAPPING_TRACKER]?.let(::FileMappingTrackerAdapter)\n     val compilerReferenceIndexCollector = createCompilerReferenceIndexCollector(\n-        lookupTracker ?: operation[BASE_LOOKUP_TRACKER]?.let(::LookupTrackerAdapter),\n+        lookupTracker ?: operation.lookupTracker?.let(::LookupTrackerAdapter),\n         fileMappingTracker,\n     )\n \n     (compilerReferenceIndexCollector?.lookupTracker ?: lookupTracker)?.let { tracker ->\n         serviceBuilder.register(LookupTracker::class.java, tracker)\n     }\n+    (compilerReferenceIndexCollector?.fileMappingTracker ?: fileMappingTracker)?.let { tracker ->\n+        serviceBuilder.register(ICFileMappingTracker::class.java, tracker)\n+    }\n+    // Lets [org.jetbrains.kotlin.buildtools.internal.BaseCompilationOperationImpl] write the index after a successful\n+    // compilation; the compiler never reads it\n+    compilerReferenceIndexCollector?.let { collector ->\n+        serviceBuilder.register(CompilerReferenceIndexCollector::class.java, collector)\n+    }\n+\n     this[IMPORT_TRACKER]?.let { tracker ->\n         serviceBuilder.register(ImportTracker::class.java, ImportTrackerAdapter(tracker))\n     }\n-    (compilerReferenceIndexCollector?.fileMappingTracker ?: fileMappingTracker)?.let { tracker ->\n-        serviceBuilder.register(ICFileMappingTracker::class.java, tracker)\n-    }\n     this[ENUM_WHEN_TRACKER]?.let { tracker ->\n         serviceBuilder.register(EnumWhenTracker::class.java, EnumWhenTrackerAdapter(tracker))\n     }\n     this[INLINE_CONST_TRACKER]?.let { tracker ->\n         serviceBuilder.register(InlineConstTracker::class.java, InlineConstTrackerAdapter(tracker))\n     }\n-    // Lets [org.jetbrains.kotlin.buildtools.internal.BaseCompilationOperationImpl] write the index after a successful\n-    // compilation; the compiler never reads it\n-    compilerReferenceIndexCollector?.let { collector ->\n-        serviceBuilder.register(CompilerReferenceIndexCollector::class.java, collector)\n-    }\n }\n \n context(operation: JvmCompilationOperationImpl)\n@@ -155,7 +156,7 @@\n     lookupTracker: LookupTracker?,\n     fileMappingTracker: ICFileMappingTracker?,\n ): CompilerReferenceIndexCollector? {\n-    val directory = operation[COMPILER_REF_INDEX]?.outputDirectory ?: return null\n+    val directory = operation.compilerRefIndexConfiguration?.outputDirectory ?: return null\n     return CompilerReferenceIndexCollector(\n         directory,\n         lookupTrackerDelegate = lookupTracker ?: LookupTracker.DO_NOTHING,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9250#discussion_r4413301450"
+    },
+    "label": "POSITIVE",
+    "description": "The reference-index collector's file-mapping and collector registrations are scattered among unrelated tracker registrations instead of staying with its lookup tracker.",
+    "provenance": {
+        "workItemId": "pr-9250-fb1d472004901f43",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

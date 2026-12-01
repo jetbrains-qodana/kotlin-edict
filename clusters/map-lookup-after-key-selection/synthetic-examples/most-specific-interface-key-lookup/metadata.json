@@ -1,0 +1,11 @@
+{
+    "id": "most-specific-interface-key-lookup",
+    "fileName": "MostSpecificInterfaceKeyLookup.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 26,
+            "end": 28
+        }
+    ]
+}

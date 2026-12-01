@@ -1,0 +1,6 @@
+{
+    "id": "launcher-uses-fixed-wasm-js-export",
+    "fileName": "utils.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

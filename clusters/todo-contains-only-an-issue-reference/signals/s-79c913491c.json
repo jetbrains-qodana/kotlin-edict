@@ -1,0 +1,31 @@
+{
+    "id": "s-79c913491c",
+    "idempotencyKey": "pr-8374-e75dbc667cd8c854|0|POSITIVE|compiler/build-tools/kotlin-build-tools-api-tests/src/main/kotlin/compilation/assertions/logAssertions.kt|006f3982f957ab3aa10001effd16abaa69efe032|14:14",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api-tests/src/main/kotlin/compilation/assertions/logAssertions.kt",
+        "revision": "006f3982f957ab3aa10001effd16abaa69efe032",
+        "expectedRanges": [
+            {
+                "start": 14,
+                "end": 14
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8374,
+        "title": "IC: fix package-info and module-info handling",
+        "discussionMessages": [
+            "Not related to this PR, but it would be really nice to make a proper object from `strategyConfig` or maybe introduce some extension property to avoid non-informative calls like `strategyConfig.second` here.",
+            "nit: what about adding a short description to the TODO so it's not necessary to search for the issue on YT?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api-tests/src/main/kotlin/compilation/assertions/logAssertions.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api-tests/src/main/kotlin/compilation/assertions/logAssertions.kt\n@@ -10,8 +10,9 @@\n import org.jetbrains.kotlin.buildtools.tests.compilation.model.CompilationOutcome\n import org.jetbrains.kotlin.buildtools.tests.compilation.model.LogLevel\n \n+// TODO: KT-85024 — the daemon forwards IC messages as plain build report lines, so they always land on the DEBUG level\n fun expectedLogLevelForRebuildReason(strategyConfig: CompilerExecutionStrategyConfiguration): LogLevel =\n-    if (strategyConfig.second is ExecutionPolicy.WithDaemon) LogLevel.DEBUG else LogLevel.INFO // TODO: KT-85024\n+    if (strategyConfig.second is ExecutionPolicy.WithDaemon) LogLevel.DEBUG else LogLevel.INFO\n \n fun CompilationOutcome.assertLogContainsLines(logLevel: LogLevel, vararg expectedLines: String) {\n     assertLogContainsLines(logLevel, expectedLines.toSet())\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8374#discussion_r4093826060"
+    },
+    "label": "POSITIVE",
+    "description": "The TODO beside the rebuild-reason log-level conditional gives only an issue ID and does not explain the daemon-specific DEBUG level.",
+    "provenance": {
+        "workItemId": "pr-8374-e75dbc667cd8c854",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

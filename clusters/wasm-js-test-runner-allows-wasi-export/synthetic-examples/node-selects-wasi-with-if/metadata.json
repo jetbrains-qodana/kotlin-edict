@@ -1,0 +1,11 @@
+{
+    "id": "node-selects-wasi-with-if",
+    "fileName": "KotlinWasmNode.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

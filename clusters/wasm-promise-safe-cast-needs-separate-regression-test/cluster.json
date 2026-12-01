@@ -1,0 +1,5 @@
+{
+    "id": "wasm-promise-safe-cast-needs-separate-regression-test",
+    "language": "Kotlin",
+    "status": "Pending"
+}

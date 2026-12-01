@@ -1,0 +1,11 @@
+{
+    "id": "abi-task-in-project-dsl-without-trigger",
+    "fileName": "AbiProjectDslIT.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 5,
+            "end": 5
+        }
+    ]
+}

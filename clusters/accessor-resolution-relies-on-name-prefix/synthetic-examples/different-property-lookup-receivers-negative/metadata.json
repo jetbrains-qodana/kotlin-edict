@@ -1,0 +1,6 @@
+{
+    "id": "different-property-lookup-receivers-negative",
+    "fileName": "DifferentPropertyLookupReceivers.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

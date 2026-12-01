@@ -1,0 +1,32 @@
+{
+    "id": "s-610dcda975",
+    "idempotencyKey": "pr-9544-1b768ea865a78344|1|NEGATIVE|compiler/testData/codegen/boxWasmJsInterop/jsExceptionPromise.kt|7819560da476b49ce8a80fee061a40ae3cfa2917|28:28",
+    "fileRevision": {
+        "path": "compiler/testData/codegen/boxWasmJsInterop/jsExceptionPromise.kt",
+        "revision": "7819560da476b49ce8a80fee061a40ae3cfa2917",
+        "expectedRanges": [
+            {
+                "start": 28,
+                "end": 28
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9544,
+        "title": "[test] Add another test for JS promise rejection",
+        "discussionMessages": [
+            "Why isn't it a separate case?",
+            "Do you think there's value in keeping the previous version of this test? If yes, I'll add a new one.",
+            "On second thought, yes, let me just add a new one."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/codegen/boxWasmJsInterop/jsExceptionPromise.kt\n+++ b/compiler/testData/codegen/boxWasmJsInterop/jsExceptionPromise.kt\n@@ -1,8 +1,9 @@\n // WITH_STDLIB\n // WITH_COROUTINES\n-\n+// TARGET_BACKEND: WASM\n+// ^^ For JS_IR and JS_IR_ES6, the test doesn't work since we don't expect that non Error could came to the catch block\n // IGNORE_BACKEND: WASM_JS, WASM_WASI\n-// ^ Kotlin/Wasm test infra doesn't support `suspend box()`.\n+// ^^ Kotlin/Wasm test infra doesn't support `suspend box()`, but using `suspend box()` is essential here, see KT-91288\n \n import kotlin.coroutines.*\n import helpers.*\n@@ -10,9 +11,11 @@\n fun thenPromise(\n     p: JsAny?,\n     ok: (JsAny?) -> Unit,\n-    err: (JsPromiseError?) -> Unit\n+    err: (JsAny?) -> Unit\n ): Unit = js(\"{ p.then(ok, err); }\")\n \n+fun throwJsValueBack(v: JsAny?): Nothing = js(\"{ throw v; }\")\n+\n fun promiseRejectString(): JsAny? = js(\"{ return Promise.reject('Test'); }\")\n \n fun promiseRejectNumber(): JsAny? = js(\"{ return Promise.reject(42); }\")\n@@ -21,12 +24,8 @@\n \n fun jsCtorName(v: JsAny?): String? = js(\"(v && v.constructor && v.constructor.name) || null\")\n \n-// Do the same thing as kotlinx.coroutines does\n-// https://github.com/Kotlin/kotlinx.coroutines/blob/b872360a0d322654e8b89972aef26668245f2bbe/kotlinx-coroutines-core/js/src/Promise.js.kt#L4-L5\n-// In Kotlin/JS, this is a cast to the same type, which normally should always succeed, but not here!\n-// We MUST support this case, otherwise we'll break kotlinx.coroutines.\n-private fun jsValueToThrowable(v: JsPromiseError?): Throwable =\n-    v as? Throwable ?: Exception(\"Promise resolved with a non-Throwable exception '$v'\")\n+private fun jsValueToThrowable(v: JsAny?): Throwable =\n+    try { throwJsValueBack(v) } catch (t: Throwable) { t }\n \n suspend fun awaitJs(p: JsAny?): JsAny? =\n     suspendCoroutine { cont ->\n@@ -45,8 +44,9 @@\n         awaitJs(promiseRejectString())\n         return false\n     } catch (e: Throwable) {\n-        return e is Exception &&\n-                e.message == \"Promise resolved with a non-Throwable exception 'Test'\"\n+        return e is JsException &&\n+                e.message == \"Exception was thrown while running JavaScript code\" &&\n+                e.thrownValue == TEST_JS_STRING\n     }\n }\n \n@@ -56,7 +56,8 @@\n         return false\n     } catch (e: Throwable) {\n         return e is JsException &&\n-                e.message == \"Promise resolved with a non-Throwable exception '42'\"\n+                e.message == \"Exception was thrown while running JavaScript code\" &&\n+                e.thrownValue == JS_42\n     }\n }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9544#discussion_r4485102371"
+    },
+    "label": "NEGATIVE",
+    "description": "The existing Wasm test retains the raw JavaScript throw-and-catch path and checks the exception wrapper and original rejection values instead of being repurposed for the safe-cast regression.",
+    "provenance": {
+        "workItemId": "pr-9544-1b768ea865a78344",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

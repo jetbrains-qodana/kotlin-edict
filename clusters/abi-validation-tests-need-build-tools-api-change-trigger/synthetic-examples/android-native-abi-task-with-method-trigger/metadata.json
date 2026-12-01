@@ -1,0 +1,6 @@
+{
+    "id": "android-native-abi-task-with-method-trigger",
+    "fileName": "AbiValidationAndroidKmpIT.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

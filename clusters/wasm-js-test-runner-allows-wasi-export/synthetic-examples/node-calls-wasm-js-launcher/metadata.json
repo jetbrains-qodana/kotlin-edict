@@ -1,0 +1,6 @@
+{
+    "id": "node-calls-wasm-js-launcher",
+    "fileName": "KotlinWasmNode.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

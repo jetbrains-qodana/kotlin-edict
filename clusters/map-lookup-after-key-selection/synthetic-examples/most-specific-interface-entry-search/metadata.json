@@ -1,0 +1,6 @@
+{
+    "id": "most-specific-interface-entry-search",
+    "fileName": "MostSpecificInterfaceEntrySearch.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

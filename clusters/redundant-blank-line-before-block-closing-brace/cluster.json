@@ -1,0 +1,5 @@
+{
+    "id": "redundant-blank-line-before-block-closing-brace",
+    "language": "Kotlin",
+    "status": "Pending"
+}

@@ -1,0 +1,6 @@
+{
+    "id": "annotated-android-kmp-mixed-jvm-targets",
+    "fileName": "AbiValidationAndroidKmpIT.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

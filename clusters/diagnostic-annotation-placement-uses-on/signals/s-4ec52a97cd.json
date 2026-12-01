@@ -1,0 +1,31 @@
+{
+    "id": "s-4ec52a97cd",
+    "idempotencyKey": "pr-9559-c54974302caa7fbc|0|POSITIVE|compiler/fir/checkers/checkers.wasm/src/org/jetbrains/kotlin/fir/analysis/diagnostics/wasm/FirWasmErrorsDefaultMessages.kt|d36bbef5a86fade785cfe649956cc0f30a2b3bc2|78:78",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.wasm/src/org/jetbrains/kotlin/fir/analysis/diagnostics/wasm/FirWasmErrorsDefaultMessages.kt",
+        "revision": "d36bbef5a86fade785cfe649956cc0f30a2b3bc2",
+        "expectedRanges": [
+            {
+                "start": 78,
+                "end": 78
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9559,
+        "title": "[FIR] Fix grammar in some diagnostic messages",
+        "discussionMessages": [
+            "/final\n\nHappy with everything, but noted a few nits and thoughts (just me thinking out loud).",
+            "thought: \"on\" instead of \"for\"?\n```suggestion\n        map.put(JS_AND_WASM_EXPORTS_ON_SAME_DECLARATION, \"Cannot use '@WasmExport' and '@JsExport' on the same function.\")\n```"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.wasm/src/org/jetbrains/kotlin/fir/analysis/diagnostics/wasm/FirWasmErrorsDefaultMessages.kt\n+++ b/compiler/fir/checkers/checkers.wasm/src/org/jetbrains/kotlin/fir/analysis/diagnostics/wasm/FirWasmErrorsDefaultMessages.kt\n@@ -75,7 +75,7 @@\n             \"Declaration of such kind ({0}) cannot be exported with ''@WasmExport''.\",\n             TO_STRING,\n         )\n-        map.put(JS_AND_WASM_EXPORTS_ON_SAME_DECLARATION, \"Cannot use '@WasmExport' and '@JsExport' for the same function.\")\n+        map.put(JS_AND_WASM_EXPORTS_ON_SAME_DECLARATION, \"Cannot use '@WasmExport' and '@JsExport' on the same function.\")\n         map.put(NESTED_WASM_IMPORT, \"Only top-level functions can be imported with '@WasmImport'.\")\n         map.put(WASM_IMPORT_ON_NON_EXTERNAL_DECLARATION, \"Functions annotated with '@WasmImport' must be external.\")\n         map.put(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9559#discussion_r4480886798"
+    },
+    "label": "POSITIVE",
+    "description": "The conflicting export-annotation diagnostic says the annotations cannot be used 'for' the same function, although they are placed on the declaration.",
+    "provenance": {
+        "workItemId": "pr-9559-c54974302caa7fbc",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

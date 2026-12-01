@@ -1,0 +1,31 @@
+{
+    "id": "s-2295a13c30",
+    "idempotencyKey": "pr-9532-03a3dbf12d8ee342|1|NEGATIVE|core/reflection.jvm/src/kotlin/reflect/jvm/internal/ConvertFromMetadata.kt|97c274d5156592083e7bf5ed85f04ae08b82bd08|213:213",
+    "fileRevision": {
+        "path": "core/reflection.jvm/src/kotlin/reflect/jvm/internal/ConvertFromMetadata.kt",
+        "revision": "97c274d5156592083e7bf5ed85f04ae08b82bd08",
+        "expectedRanges": [
+            {
+                "start": 213,
+                "end": 213
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9532,
+        "title": "Reflection: fix classifier for Array types in createType",
+        "discussionMessages": [
+            "Revering this particular change does not affect the test you added.",
+            "Yeah, this function almost didn't use its receiver parameter. I've refactored it."
+        ],
+        "diffPositiveToNegative": "--- a/core/reflection.jvm/src/kotlin/reflect/jvm/internal/ConvertFromMetadata.kt\n+++ b/core/reflection.jvm/src/kotlin/reflect/jvm/internal/ConvertFromMetadata.kt\n@@ -210,7 +210,7 @@\n ): KClassifier = when (this) {\n     is KmClassifier.Class ->\n         if (name == \"kotlin/Array\")\n-            Array<Any>::class.toArrayClassifier(typeArguments)\n+            computeArrayClassifier(typeArguments)\n         else\n             classLoader.loadKClass(name, forceWrapperClass)\n                 ?: throw KotlinReflectionInternalError(\"Class not found: $name\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9532#discussion_r4472709442"
+    },
+    "label": "NEGATIVE",
+    "description": "Metadata conversion computes the array classifier directly from the type projections without supplying a fixed class as a receiver.",
+    "provenance": {
+        "workItemId": "pr-9532-03a3dbf12d8ee342",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

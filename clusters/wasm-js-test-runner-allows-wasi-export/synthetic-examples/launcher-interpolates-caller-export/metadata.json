@@ -1,0 +1,11 @@
+{
+    "id": "launcher-interpolates-caller-export",
+    "fileName": "utils.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 14,
+            "end": 14
+        }
+    ]
+}

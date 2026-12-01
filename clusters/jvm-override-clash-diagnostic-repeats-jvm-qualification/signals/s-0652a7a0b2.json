@@ -1,0 +1,31 @@
+{
+    "id": "s-0652a7a0b2",
+    "idempotencyKey": "pr-9559-ba4224a4c21ba77f|2|POSITIVE|compiler/fir/checkers/checkers.jvm/src/org/jetbrains/kotlin/fir/analysis/diagnostics/jvm/FirJvmErrorsDefaultMessages.kt|d36bbef5a86fade785cfe649956cc0f30a2b3bc2|224:224",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.jvm/src/org/jetbrains/kotlin/fir/analysis/diagnostics/jvm/FirJvmErrorsDefaultMessages.kt",
+        "revision": "d36bbef5a86fade785cfe649956cc0f30a2b3bc2",
+        "expectedRanges": [
+            {
+                "start": 224,
+                "end": 224
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9559,
+        "title": "[FIR] Fix grammar in some diagnostic messages",
+        "discussionMessages": [
+            "/final\n\nHappy with everything, but noted a few nits and thoughts (just me thinking out loud).",
+            "thought: Is \"from the JVM point of view\" needed given the following sentence says this \"provokes a JVM clash\"? Also, \"accidentally\" seems a bit assumptive/presumptuous and also not needed.\n\n```suggestion\n            \"This function overrides both {0} and {1} {2} because of mixed Java/Kotlin hierarchy.\\n\" +\n```"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.jvm/src/org/jetbrains/kotlin/fir/analysis/diagnostics/jvm/FirJvmErrorsDefaultMessages.kt\n+++ b/compiler/fir/checkers/checkers.jvm/src/org/jetbrains/kotlin/fir/analysis/diagnostics/jvm/FirJvmErrorsDefaultMessages.kt\n@@ -221,7 +221,7 @@\n \n         map.put(\n             ACCIDENTAL_OVERRIDE_CLASH_BY_JVM_SIGNATURE,\n-            \"This function accidentally overrides both {0} and {1} {2} from the JVM point of view because of mixed Java/Kotlin hierarchy.\\n\" +\n+            \"This function overrides both {0} and {1} {2} because of mixed Java/Kotlin hierarchy.\\n\" +\n                     \"This situation provokes a JVM clash and is forbidden. To fix it, delete either this or one of the overridden functions.\",\n             SYMBOL_WITH_CONTAINING_DECLARATION,\n             STRING,\n@@ -401,7 +401,7 @@\n         )\n         map.put(\n             JVM_EXPOSE_BOXED_CANNOT_EXPOSE_OPEN_ABSTRACT,\n-            \"'@JvmExposeBoxed' cannot expose functions which are open or abstract, or members of an interface.\"\n+            \"'@JvmExposeBoxed' cannot expose functions which are open, abstract, or members of an interface.\"\n         )\n         map.put(\n             JVM_EXPOSE_BOXED_CANNOT_EXPOSE_SYNTHETIC,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9559#discussion_r4480825622"
+    },
+    "label": "POSITIVE",
+    "description": "The override-clash diagnostic qualifies the override as being from the JVM point of view immediately before identifying it as a JVM clash.",
+    "provenance": {
+        "workItemId": "pr-9559-ba4224a4c21ba77f",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

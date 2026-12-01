@@ -1,0 +1,33 @@
+{
+    "id": "s-f34352b863",
+    "idempotencyKey": "pr-9548-1a7da426e1f1ccde|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt|b4754fd8e890b9ef486ed5c37d05eefae5d82326|49:49",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt",
+        "revision": "b4754fd8e890b9ef486ed5c37d05eefae5d82326",
+        "expectedRanges": [
+            {
+                "start": 49,
+                "end": 49
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9548,
+        "title": "[KT-91040] Add Native worker-limit DSL properties to the settings plugin",
+        "discussionMessages": [
+            "The approach looks good, but I think we should change a few things in the implementation.",
+            "Why does this test need a linux executable? ",
+            "I removed it. I wanted to run the full pipeline with link task, but we actually do not need it. We only need the evaluation."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeSettingsDslIT.kt\n@@ -46,4 +37,3 @@\n-    fun testSettingsDslOverridesGradlePropertiesAndFallsBackForUnsetValues(gradleVersion: GradleVersion) {\n-        project(\"empty\", gradleVersion, configurationCacheBuildOptions) {\n-            applySettingsDsl(linkMaxWorkers = 4)\n-            applyLinuxExecutable()\n+    fun testMaxWorkersResolveFromSettingsDslThenGradleProperty(gradleVersion: GradleVersion) {\n+        project(\"empty\", gradleVersion) {\n+            applySettingsDsl {\n@@ -100,9 +54,2 @@\n-            kotlin(\"multiplatform\")\n-        }\n-        buildScriptInjection {\n-            project.applyMultiplatform {\n-                linuxX64 {\n-                    binaries.executable()\n-                }\n-            }\n+            settings.extensions.getByType(KotlinEcosystemExtension::class.java).native(configure)\n         }\n@@ -117,0 +64,7 @@\n+                limit(KotlinNativeCompile::class.java),\n+                limit(KotlinNativeLink::class.java),\n+                limit(CInteropCommonizerTask::class.java),\n+            )\n+        }.buildAndReturn(\"tasks\", *gradleProperties) {\n+            assertOutputContains(\"Kotlin/Native settings DSL value 4 overrides Gradle property kotlin.native.compileMaxWorkers=2\")\n+            assertOutputDoesNotContain(\"overrides Gradle property kotlin.native.linkMaxWorkers\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9548#discussion_r4479023182"
+    },
+    "label": "POSITIVE",
+    "description": "The worker-limit integration test configures a Linux executable even though it only needs project evaluation to inspect shared-service registrations.",
+    "provenance": {
+        "workItemId": "pr-9548-1a7da426e1f1ccde",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    },
+    "syntheticExampleId": "integration-fixture-executable"
+}

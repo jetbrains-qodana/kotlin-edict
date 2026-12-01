@@ -1,0 +1,11 @@
+{
+    "id": "key-foreach-value-lookup",
+    "fileName": "KeyForEachValueLookup.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ]
+}

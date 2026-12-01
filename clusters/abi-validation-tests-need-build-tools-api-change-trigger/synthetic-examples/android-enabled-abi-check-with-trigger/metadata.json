@@ -1,0 +1,6 @@
+{
+    "id": "android-enabled-abi-check-with-trigger",
+    "fileName": "AbiValidationAndroidIT.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

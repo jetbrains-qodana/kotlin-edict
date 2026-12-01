@@ -1,0 +1,11 @@
+{
+    "id": "validated-prefix-fallback-accessor-selection-positive",
+    "fileName": "ValidatedPrefixFallbackAccessorSelection.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 8
+        }
+    ]
+}

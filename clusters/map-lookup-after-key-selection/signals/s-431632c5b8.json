@@ -1,0 +1,32 @@
+{
+    "id": "s-431632c5b8",
+    "idempotencyKey": "pr-9350-83790e1785e8c4ec|0|POSITIVE|libraries/scripting/jvm/src/kotlin/script/experimental/jvm/jsr223/propertiesFromContext.kt|e1d9ea80e93dc68d9f5cd12e0d4a53dd6cb7b8d8|194:196",
+    "fileRevision": {
+        "path": "libraries/scripting/jvm/src/kotlin/script/experimental/jvm/jsr223/propertiesFromContext.kt",
+        "revision": "e1d9ea80e93dc68d9f5cd12e0d4a53dd6cb7b8d8",
+        "expectedRanges": [
+            {
+                "start": 194,
+                "end": 196
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9350,
+        "title": "REPL: find most specific accessible type for provided properties...",
+        "discussionMessages": [
+            "Minor: you probably may find the whole entry with one operation.\n",
+            "fixed"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/scripting/jvm/src/kotlin/script/experimental/jvm/jsr223/propertiesFromContext.kt\n+++ b/libraries/scripting/jvm/src/kotlin/script/experimental/jvm/jsr223/propertiesFromContext.kt\n@@ -174,14 +201,17 @@\n  * accessible interfaces, with its rendered type reference, or null if there is no such interface. Marker interfaces\n  * without methods (e.g. `Serializable`, `RandomAccess`, `kotlin.jvm.internal.markers.KMappedMarker`) are ignored.\n  */\n-private fun findMostSpecificAccessibleInterface(valueClass: Class<*>): Pair<Class<*>, String>? {\n+private fun findMostSpecificAccessibleInterface(\n+    valueClass: Class<*>,\n+    hasPublicKotlinVisibility: (Class<*>) -> Boolean,\n+): Pair<Class<*>, String>? {\n     val candidates = LinkedHashMap<Class<*>, String>()\n     val visited = HashSet<Class<*>>()\n     fun collect(c: Class<*>) {\n         for (iface in c.interfaces) {\n             if (!visited.add(iface)) continue\n             if (iface.methods.isNotEmpty()) {\n-                iface.renderIfAccessibleFromSnippet()?.let { candidates[iface] = it }\n+                iface.renderIfAccessibleFromSnippet(hasPublicKotlinVisibility)?.let { candidates[iface] = it }\n             }\n             collect(iface)\n         }\n@@ -191,28 +221,31 @@\n         collect(c)\n         c = c.superclass\n     }\n-    val mostSpecific = candidates.keys.singleOrNull { candidate -> candidates.keys.all { it.isAssignableFrom(candidate) } }\n-        ?: return null\n-    return mostSpecific to candidates.getValue(mostSpecific)\n+    return candidates.entries.singleOrNull { entry -> candidates.keys.all { it.isAssignableFrom(entry.key) } }?.toPair()\n }\n \n /**\n  * Renders this class as a type reference (see [renderBindingTypeName]) if a snippet can reference it, or returns null.\n+ * A class that is deprecated with the `ERROR` or `HIDDEN` level, or is nested in such a class, is not referenceable.\n  */\n-private fun Class<*>.renderIfAccessibleFromSnippet(): String? {\n+private fun Class<*>.renderIfAccessibleFromSnippet(hasPublicKotlinVisibility: (Class<*>) -> Boolean): String? {\n     if (isArray) return if (componentType.isPrimitive) kotlin.qualifiedName else \"kotlin.Array<*>\"\n     // Proxy and synthetic classes have no class files the compiler could resolve.\n     if (isSynthetic || Proxy.isProxyClass(this)) return null\n-    val qualifiedName = kotlin.qualifiedName ?: return null\n-    if (!isParseableKotlinQualifiedName(qualifiedName)) return null\n+    val qualifiedName = kotlin.qualifiedName?.let(::renderKotlinQualifiedName) ?: return null\n     var c: Class<*>? = this\n     while (c != null) {\n-        if (!Modifier.isPublic(c.modifiers) || !c.isPackageExported() || !c.hasPublicKotlinVisibility()) return null\n+        if (!Modifier.isPublic(c.modifiers) || !c.isPackageExported() || !hasPublicKotlinVisibility(c) || c.isDeprecatedWithError()) {\n+            return null\n+        }\n         c = c.enclosingClass\n     }\n     return renderBindingTypeName(qualifiedName, kotlin)\n }\n \n+private fun Class<*>.isDeprecatedWithError(): Boolean =\n+    getAnnotation(Deprecated::class.java)?.level.let { it == DeprecationLevel.ERROR || it == DeprecationLevel.HIDDEN }\n+\n // `Class.getModule` and `Module.isExported` are only available since JDK 9, while this module targets JDK 8.\n private val classGetModuleMethod: Method? =\n     runCatching { Class::class.java.getMethod(\"getModule\") }.getOrNull()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9350#discussion_r4406346225"
+    },
+    "label": "POSITIVE",
+    "description": "The function searches the map keys for a unique match, then performs a separate lookup of the selected key to return its value.",
+    "provenance": {
+        "workItemId": "pr-9350-83790e1785e8c4ec",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    },
+    "syntheticExampleId": "most-specific-interface-key-lookup"
+}

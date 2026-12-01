@@ -1,0 +1,31 @@
+{
+    "id": "s-69b32baac5",
+    "idempotencyKey": "pr-8374-e5d2f14294d77451|0|POSITIVE|compiler/build-tools/kotlin-build-statistics/src/org/jetbrains/kotlin/build/report/metrics/BuildAttribute.kt|a6e3821ae0977f7cbcc5180b222de45c6ee5fbc9|46:46",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-statistics/src/org/jetbrains/kotlin/build/report/metrics/BuildAttribute.kt",
+        "revision": "a6e3821ae0977f7cbcc5180b222de45c6ee5fbc9",
+        "expectedRanges": [
+            {
+                "start": 46,
+                "end": 46
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8374,
+        "title": "IC: fix package-info and module-info handling",
+        "discussionMessages": [
+            "Would it be possible to track how often these files trigger a full rebuild? Having that data would help us evaluate whether further processing of these files is worth the effort.\n\nMany of the comments are nits - it's your call to decide if you want to apply them.\nFor the rest, we can have a call to speed things up, if you want.",
+            "`module-info.java` -> `module-info.class` ?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-statistics/src/org/jetbrains/kotlin/build/report/metrics/BuildAttribute.kt\n+++ b/compiler/build-tools/kotlin-build-statistics/src/org/jetbrains/kotlin/build/report/metrics/BuildAttribute.kt\n@@ -18,8 +18,6 @@\n \n enum class BuildAttribute(val kind: BuildAttributeKind, val readableString: String) : Serializable {\n     NO_BUILD_HISTORY(BuildAttributeKind.REBUILD_REASON, \"Build history file not found\"),\n-    NO_ABI_SNAPSHOT(BuildAttributeKind.REBUILD_REASON, \"ABI snapshot not found\"),\n-    NO_LAST_BUILD_INFO(BuildAttributeKind.REBUILD_REASON, \"Last build info not found\"),\n     INVALID_LAST_BUILD_INFO(BuildAttributeKind.REBUILD_REASON, \"Last build info corrupted\"),\n     CLASSPATH_SNAPSHOT_NOT_FOUND(BuildAttributeKind.REBUILD_REASON, \"Classpath snapshot not found\"),\n     IC_FAILED_TO_GET_CHANGED_FILES(BuildAttributeKind.REBUILD_REASON, \"Failed to get changed files\"),\n@@ -43,7 +41,6 @@\n     INCREMENTAL_COMPILATION_CONFIGURATION_CHANGED(BuildAttributeKind.REBUILD_REASON, \"Incremental compilation configuration changed\"),\n     MODULE_INFO_CHANGED(BuildAttributeKind.REBUILD_REASON, \"module-info.java changed\"),\n     PACKAGE_INFO_CHANGED(BuildAttributeKind.REBUILD_REASON, \"a package-info.java changed\"),\n-    DEPENDENCY_MODULE_INFO_CHANGED(BuildAttributeKind.REBUILD_REASON, \"module-info.java in a dependency changed\"),\n     ;\n \n     companion object {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8374#discussion_r4094047995"
+    },
+    "label": "POSITIVE",
+    "description": "The dependency module descriptor rebuild reason names the Java source file even though the observed dependency change is to a compiled class.",
+    "provenance": {
+        "workItemId": "pr-8374-e5d2f14294d77451",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

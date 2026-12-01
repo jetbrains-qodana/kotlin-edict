@@ -1,0 +1,25 @@
+{
+    "id": "s-9830f9476e",
+    "idempotencyKey": "github.com/JetBrains/kotlin|abi-validation-tests-need-build-tools-api-change-trigger|commit-881132cbaa957ab6|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationAndroidIT.kt|881132cbaa957ab6ba88b3280d33b07d5a8cc8ee|83:83",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationAndroidIT.kt",
+        "revision": "881132cbaa957ab6ba88b3280d33b07d5a8cc8ee",
+        "expectedRanges": [
+            {
+                "start": 83,
+                "end": 83
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "881132cbaa957ab6ba88b3280d33b07d5a8cc8ee",
+        "url": "https://github.com/JetBrains/kotlin/commit/881132cbaa957ab6ba88b3280d33b07d5a8cc8ee"
+    },
+    "label": "NEGATIVE",
+    "description": "AbiValidationAndroidIT.testAndroidCompatibilityWithBcv adds the Build Tools API change trigger for a test that runs the ABI tool.",
+    "provenance": {
+        "workItemId": "commit-881132cbaa957ab6"
+    },
+    "syntheticExampleId": "android-bcv-update-and-check-with-trigger"
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-22bad6bdeb",
+    "idempotencyKey": "pr-9527-d637fe57ec5dd56d|0|POSITIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/jvm/operations/JvmCompilationOperationImpl.kt|0a22f56f9bbbaa95db8c767d76ad3a08af2e77ee|86:86",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/jvm/operations/JvmCompilationOperationImpl.kt",
+        "revision": "0a22f56f9bbbaa95db8c767d76ad3a08af2e77ee",
+        "expectedRanges": [
+            {
+                "start": 86,
+                "end": 86
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9527,
+        "title": "Daemon-over-BTA 3: JVM compilation operation serialization",
+        "discussionMessages": [
+            "Should it be `other.incrementalCompilation`? Like, `incrementalCompilation` will still be null at this point, no?",
+            "Yes!",
+            "done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/jvm/operations/JvmCompilationOperationImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/jvm/operations/JvmCompilationOperationImpl.kt\n@@ -83,7 +83,7 @@\n         compilerVersion = other.compilerVersion\n         @Suppress(\"UNCHECKED_CAST\")\n         incrementalCompilation = (other.incrementalCompilation as? DeepCopyable<JvmIncrementalCompilationConfiguration>)?.deepCopy()\n-            ?: incrementalCompilation\n+            ?: other.incrementalCompilation\n         kotlinScriptExtensions = other.kotlinScriptExtensions?.copyOf()\n         kaptConfiguration = other.kaptConfiguration?.deepCopy()\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9527#discussion_r4492663468"
+    },
+    "label": "POSITIVE",
+    "description": "The JVM operation copy constructor falls back to the destination's still-null configuration, dropping a source configuration that cannot be deep-copied.",
+    "provenance": {
+        "workItemId": "pr-9527-d637fe57ec5dd56d",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

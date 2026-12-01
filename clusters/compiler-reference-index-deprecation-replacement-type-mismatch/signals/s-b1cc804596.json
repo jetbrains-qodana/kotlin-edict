@@ -1,0 +1,32 @@
+{
+    "id": "s-b1cc804596",
+    "idempotencyKey": "pr-9250-b563eb0c82c26436|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/jvm/operations/JvmCompilationOperation.kt|ebf608f11c1a19544f392994dce125c03488d2e7|237:240",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/jvm/operations/JvmCompilationOperation.kt",
+        "revision": "ebf608f11c1a19544f392994dce125c03488d2e7",
+        "expectedRanges": [
+            {
+                "start": 237,
+                "end": 240
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9250,
+        "title": "[BTA][JPS] Write the CRI for JPS-managed compilation",
+        "discussionMessages": [
+            "LGTM, just take a look at the wrapper. I’d also suggest adding two tests:\n- A forward compatibility test to verify that setting BaseCompilationOperation.GENERATE_COMPILER_REF_INDEX doesn’t break anything.\n- A test to verify that COMPILER_REF_INDEX takes precedence over GENERATE_COMPILER_REF_INDEX when both are set.",
+            "I'm not sure if it's correct to change the deprecation message. \n\nFrom another perspective, it'd be weird to refer to a different deprecated property. 😅\n\nThe original property was deprecated in 2.4.0, so based on our [guidelines](https://youtrack.jetbrains.com/articles/KT-A-1075), you can promote this deprecation to ERROR.\n\n[KT-90893](https://youtrack.jetbrains.com/issue/KT-90893) BTA: promote JvmCompilationOperation.GENERATE_COMPILER_REF_INDEX deprecation to ERROR",
+            "Done, reverted the message"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/jvm/operations/JvmCompilationOperation.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api/src/main/kotlin/org/jetbrains/kotlin/buildtools/api/jvm/operations/JvmCompilationOperation.kt\n@@ -11,6 +11,7 @@\n import org.jetbrains.kotlin.buildtools.api.jvm.JvmIncrementalCompilationConfiguration\n import org.jetbrains.kotlin.buildtools.api.jvm.JvmPlatformToolchain\n import org.jetbrains.kotlin.buildtools.api.jvm.JvmSnapshotBasedIncrementalCompilationConfiguration\n+import org.jetbrains.kotlin.buildtools.api.jvm.KaptConfiguration\n import org.jetbrains.kotlin.buildtools.api.trackers.CompilerLookupTracker\n import java.nio.file.Path\n import kotlin.contracts.ExperimentalContracts\n@@ -232,9 +233,28 @@\n          *\n          * @since 2.3.20\n          */\n-        @Deprecated(\"Use `BaseCompilationOperation.COMPILER_REF_INDEX` instead\")\n+        @Deprecated(\n+            \"Use `BaseCompilationOperation.GENERATE_COMPILER_REF_INDEX` instead\",\n+            ReplaceWith(\n+                \"BaseCompilationOperation.GENERATE_COMPILER_REF_INDEX\",\n+                \"org.jetbrains.kotlin.buildtools.api.BaseCompilationOperation\"\n+            )\n+        )\n         @JvmField\n         public val GENERATE_COMPILER_REF_INDEX: Option<Boolean> = Option(\"GENERATE_COMPILER_REF_INDEX\", KotlinReleaseVersion(2, 3, 20))\n+\n+        /**\n+         * Represents an option for configuring the KAPT (Kotlin Annotation Processing Tool) behavior\n+         * in a [JvmCompilationOperation].\n+         *\n+         * Obtain a builder for [KaptConfiguration] from [JvmPlatformToolchain.kaptCompilerPluginBuilder].\n+         *\n+         * @since 2.5.20\n+         */\n+        @JvmField\n+        @ExperimentalBuildToolsApi\n+        public val KAPT_CONFIGURATION: Option<KaptConfiguration?> = Option(\"KAPT_CONFIGURATION\", KotlinReleaseVersion(2, 5, 0))\n+\n     }\n \n     // KT-86102 [BTA] Move CompilerArgumentsLogLevel to BaseCompilationOperation\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9250#discussion_r4412590207"
+    },
+    "label": "NEGATIVE",
+    "description": "The deprecated JVM Boolean compiler reference index option points to the equivalent base operation Boolean option in both its message and ReplaceWith expression.",
+    "provenance": {
+        "workItemId": "pr-9250-b563eb0c82c26436",
+        "analysisBatchId": "289b907fbb675c71989882f7"
+    }
+}

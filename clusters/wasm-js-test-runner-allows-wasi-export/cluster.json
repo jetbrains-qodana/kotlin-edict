@@ -1,5 +1,11 @@
 {
     "id": "wasm-js-test-runner-allows-wasi-export",
     "language": "Kotlin",
-    "status": "Pending"
+    "status": "Generated",
+    "processedSignalIds": [
+        "s-51fe499da9",
+        "s-6a23cd3215",
+        "s-bc29e2af88",
+        "s-da47bd3ed3"
+    ]
 }
