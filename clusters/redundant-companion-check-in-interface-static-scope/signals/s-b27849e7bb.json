@@ -1,0 +1,31 @@
+{
+    "id": "s-b27849e7bb",
+    "idempotencyKey": "pr-9468-7f8ddb8777cbed42|0|POSITIVE|analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/SymbolLightClassForInterfaceOrAnnotationClass.kt|6f3927283185faaede7a7ab756bb539fcd09d9ed|104:104",
+    "fileRevision": {
+        "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/SymbolLightClassForInterfaceOrAnnotationClass.kt",
+        "revision": "6f3927283185faaede7a7ab756bb539fcd09d9ed",
+        "expectedRanges": [
+            {
+                "start": 104,
+                "end": 104
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9468,
+        "title": "KT-90856, KT-90857, KT-90878, KT-91107, KT-91110, KT-91127: [SLC] Small companion block-related fixes",
+        "discussionMessages": [
+            "`isCompanion` seems redundant",
+            "94ffadfa323b"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/SymbolLightClassForInterfaceOrAnnotationClass.kt\n+++ b/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/SymbolLightClassForInterfaceOrAnnotationClass.kt\n@@ -22,7 +22,6 @@\n import org.jetbrains.kotlin.light.classes.symbol.modifierLists.with\n import org.jetbrains.kotlin.light.classes.symbol.utils.cachedValue\n import org.jetbrains.kotlin.light.classes.symbol.utils.isConstOrJvmField\n-import org.jetbrains.kotlin.psi.KtClass\n import org.jetbrains.kotlin.psi.KtClassOrObject\n \n internal abstract class SymbolLightClassForInterfaceOrAnnotationClass : SymbolLightClassForNamedClassLike {\n@@ -37,17 +36,6 @@\n         require(classKind == KaClassKind.INTERFACE || classKind == KaClassKind.ANNOTATION_CLASS)\n     }\n \n-    constructor(\n-        classOrObject: KtClassOrObject,\n-        useSiteModule: KaModule,\n-    ) : this(\n-        classOrObjectDeclaration = classOrObject,\n-        classSymbolPointer = classOrObject.createSymbolPointer(useSiteModule),\n-        useSiteModule = useSiteModule,\n-    ) {\n-        require(classOrObject is KtClass && (classOrObject.isInterface() || classOrObject.isAnnotation()))\n-    }\n-\n     protected constructor(\n         classOrObjectDeclaration: KtClassOrObject?,\n         classSymbolPointer: KaSymbolPointer<KaNamedClassSymbol>,\n@@ -101,7 +89,7 @@\n         classSymbol.staticDeclaredMemberScope\n             .callables\n             .filterIsInstance<KaPropertySymbol>()\n-            .filter { it.isCompanion && it.isConstOrJvmField }\n+            .filter { it.isConstOrJvmField }\n             .forEach {\n                 createAndAddField(\n                     lightClass = this@SymbolLightClassForInterfaceOrAnnotationClass,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9468#discussion_r4466155230"
+    },
+    "label": "POSITIVE",
+    "description": "Interface light-field collection redundantly checks the companion flag on properties already obtained from the interface's declared static scope.",
+    "provenance": {
+        "workItemId": "pr-9468-7f8ddb8777cbed42",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

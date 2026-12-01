@@ -1,0 +1,31 @@
+{
+    "id": "s-3d1e662f35",
+    "idempotencyKey": "pr-9301-d239c76e8b501923|4|POSITIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt|891fc74297abfcc11c9afdbaa32be5753a48746e|409:409",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt",
+        "revision": "891fc74297abfcc11c9afdbaa32be5753a48746e",
+        "expectedRanges": [
+            {
+                "start": 409,
+                "end": 409
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9301,
+        "title": "IR Linker: Simplify the API for work with fake overrides",
+        "discussionMessages": [
+            "Probably this KDoc is slightly off, and there's a suggestion to improve. PTAL?\n[\\[Test\\]\\[Native\\]_Add_Native_IC_regression_test_for_fake_overrides_simplification__Co-Authore.patch](https://github.com/user-attachments/files/34176494/Test.Native._Add_Native_IC_regression_test_for_fake_overrides_simplification__Co-Authore.patch)",
+            "Thanks"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt\n@@ -390,11 +390,14 @@\n  * the same strategy to the whole module.\n  *\n  * Regardless of the strategy, a top-level declaration referenced from any other already deserialized\n- * declaration is always deserialized on demand. The strategy decides what is loaded *in addition* to that,\n- * and whether function bodies are loaded.\n+ * declaration is always deserialized on demand. Also regardless of the strategy, once any top-level declaration\n+ * of a file is deserialized, the declarations that the serializer recorded as explicitly exported in that file\n+ * are deserialized as well. The strategy decides what is loaded *in addition* to that, and whether function bodies\n+ * are loaded.\n  *\n- * @property onDemand The file is not added to [IrModuleFragment.files] and is not reported among\n- *   [IrModuleDeserializer.fileDeserializers]. Its declarations are deserialized only when something refers to them.\n+ * @property onDemand The file is not added to [IrModuleFragment.files], however it is reported among\n+ *   [IrModuleDeserializer.fileDeserializers]. Nothing from the file is deserialized until something refers to one of\n+ *   its declarations.\n  *   For example, when Kotlin/Native builds a per-file cache for a single file of `stdlib`, all other files\n  *   of `stdlib` are [onDemand]: they must not get into the module fragment (otherwise code would be generated\n  *   for them as well), but a function from such a file that is called from the cached file still has to be\n@@ -406,10 +409,11 @@\n  *   inline the body of `kotlin.collections.map` into the call site, so it needs that body even if `stdlib` itself\n  *   is not going to be compiled.\n  * @property explicitlyExported Declarations that the serializer recorded as explicitly exported to the compiler\n- *   are deserialized even if nothing refers to them. These are the roots required by the platform rather than by\n- *   Kotlin code: `@JsExport` declarations on JS, or functions annotated with `@ExportForCppRuntime` on Native that\n- *   are called from the C++ runtime. Without this flag, a `@JsExport fun greet()` in a dependency that no Kotlin\n- *   code calls would be silently dropped from the resulting JS module.\n+ *   are deserialized even if nothing in the file is referenced. These are the roots required by the platform rather\n+ *   than by Kotlin code: `@JsExport` declarations on JS, or functions annotated with `@ExportForCppRuntime` on Native\n+ *   that are called from the C++ runtime. Without this flag, they are deserialized only together with some other\n+ *   referenced declaration of the same file. So a `@JsExport fun greet()` in a file of a dependency that no Kotlin\n+ *   code uses anything from would be silently dropped from the resulting JS module.\n  * @property theWholeWorld All top-level declarations of the file are deserialized, whether referenced or not.\n  *   For example, the `dump-ir` command of the `klib` tool must show every declaration of the library, not only\n  *   those reachable from somewhere.\n@@ -422,8 +426,8 @@\n     val theWholeWorld: Boolean = false,\n ) : DeserializationStrategyResolver {\n     /**\n-     * The file is hidden from the module fragment. Its declarations are deserialized only when referenced,\n-     * and without function bodies.\n+     * The file is hidden from the module fragment. Nothing from it is deserialized until one of its declarations\n+     * is referenced. No function bodies are loaded.\n      *\n      * Used for files of a library that are not being compiled right now but may still be referenced,\n      * e.g. all files except the cached ones when Kotlin/Native builds a per-file cache.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9301#discussion_r4422618843"
+    },
+    "label": "POSITIVE",
+    "description": "The explicitly-exported flag KDoc mentions unreferenced exports but leaves unclear that the flag also covers files with no referenced declaration at all.",
+    "provenance": {
+        "workItemId": "pr-9301-d239c76e8b501923",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

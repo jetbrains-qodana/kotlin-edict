@@ -1,0 +1,32 @@
+{
+    "id": "s-d19e2a33fa",
+    "idempotencyKey": "pr-9471-05ee6a2e416f2339|1|NEGATIVE|native/cinterop.deserialization/src/main/kotlin/org/jetbrains/kotlin/backend/konan/library/KlibDAG.kt|f953adb75d433e46d46a8f67765702f71b47252b|185:186",
+    "fileRevision": {
+        "path": "native/cinterop.deserialization/src/main/kotlin/org/jetbrains/kotlin/backend/konan/library/KlibDAG.kt",
+        "revision": "f953adb75d433e46d46a8f67765702f71b47252b",
+        "expectedRanges": [
+            {
+                "start": 185,
+                "end": 186
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9471,
+        "title": "[KLIB] Detect cycles in Klib DAG eagerly and report them as compilation errors",
+        "discussionMessages": [
+            "More tests are really appreciated",
+            "Possible source of tests instability: cycle reporting is non-deterministic on branching cycles. \nKlibDAG.kt:179 picks the next left-over dependency from a HashSet of libraries that use identity hashing, so a node with two left-over dependencies reports a different cycle on different JVM runs. Both current tests have exactly one left-over dependency per node, so they are stable, but any future exact-text test on a richer graph would be flaky.\nCheap fix: pick by load order, for example iterate the load-ordered notEmitted set and take the first that is a direct dependency.\n\nTest to add: \nAdd a second parameterized case next to the existing cycle test in KlibDAGBuilderTest.kt, with a graph where the first left-over library has two left-over dependencies. The existing test is a simple ring, so each node has exactly one left-over dependency and the walk has no choice to make.\n\nGraph: A depends on both B and C, and B and C each depend on A. Load order A, B, C.\n\n    +---> B ---+\n    |          |\n    A <--------+\n    |          |\n    +---> C ---+\n\nKahn's algorithm emits nothing, so the walk starts at A. At KlibDAG.kt:179 it takes the first left-over element of A's directDependencies, a HashSet of libraries with identity hashing. On some JVM runs that is B, on others C, so the message is either \"A -> B -> A\" or \"A -> C -> A\".",
+            "Addressed"
+        ],
+        "diffPositiveToNegative": "--- a/native/cinterop.deserialization/src/main/kotlin/org/jetbrains/kotlin/backend/konan/library/KlibDAG.kt\n+++ b/native/cinterop.deserialization/src/main/kotlin/org/jetbrains/kotlin/backend/konan/library/KlibDAG.kt\n@@ -166,6 +166,12 @@\n          * So, walking from any of them to any of such dependencies never gets stuck, and since the number of libraries\n          * is finite, the walk eventually comes back to an already visited library. Everything on the walked path\n          * starting from that library forms the cycle.\n+         *\n+         * The walk starts from the first library in [notEmitted] and always proceeds to the dependency that comes first\n+         * in [notEmitted], which preserves the load order. So the reported cycle depends only on the DAG and the load order,\n+         * not on the iteration order of [KlibDAGNode.directDependencies]: it is a [HashSet] of [KotlinLibrary]s, which\n+         * use identity hash codes. Picking the next dependency costs O(|notEmitted|), so the walk is quadratic\n+         * in the worst case. This is acceptable, as it runs only once, right before the compilation fails.\n          */\n         private fun throwCyclicDependencyException(\n             dag: Map<KotlinLibrary, KlibDAGNode>,\n@@ -176,7 +182,8 @@\n \n             var current = notEmitted.first()\n             while (librariesOnPath.add(current)) {\n-                current = dag.getValue(current).directDependencies.first { it in notEmitted }\n+                val directDependencies = dag.getValue(current).directDependencies\n+                current = notEmitted.first { it in directDependencies }\n             }\n \n             throw KlibDAGCyclicDependencyException(librariesOnPath.dropWhile { it != current })\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9471#discussion_r4453174975"
+    },
+    "label": "NEGATIVE",
+    "description": "The cycle walk selects the first direct dependency in the remaining libraries' load order, making the reported branch independent of hash-set iteration order.",
+    "provenance": {
+        "workItemId": "pr-9471-05ee6a2e416f2339",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

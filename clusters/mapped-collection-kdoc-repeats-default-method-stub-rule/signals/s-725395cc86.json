@@ -1,0 +1,31 @@
+{
+    "id": "s-725395cc86",
+    "idempotencyKey": "pr-9490-f61484a2128b8eea|1|NEGATIVE|analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt|f0ed766a9388eb039080cf68cfa147f13a9503ce|387:387",
+    "fileRevision": {
+        "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt",
+        "revision": "f0ed766a9388eb039080cf68cfa147f13a9503ce",
+        "expectedRanges": [
+            {
+                "start": 387,
+                "end": 387
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9490,
+        "title": "KT-90802, KT-90803, KT-90808: [SLC] Generate missing stubs in mapped collections",
+        "discussionMessages": [
+            "/final",
+            "Probably this part doesn't belong here – other sites already repeat kind of the same information"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt\n+++ b/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt\n@@ -380,8 +384,7 @@\n  * Empty if this collection is not read-only.\n  *\n  * The JVM backend generates a throwing stub for each such function that a class implementing the read-only collection doesn't implement,\n- * even if the read-only collection declares the function too, like `iterator` (`CollectionStubComputer`, see KT-36724),\n- * or the JDK collection has a default method for it, like `remove` of `java.util.Iterator`.\n+ * even if the read-only collection declares the function too, like `iterator` (`CollectionStubComputer`, see KT-36724).\n  */\n context(_: KaSession)\n private val KaClassSymbol.functionNamesDeclaredByMutableCounterpart: Set<String>\n@@ -396,12 +399,10 @@\n  * like the default method `stream` of `java.util.Collection` in the member scope of `kotlin.collections.Collection`.\n  */\n private val KaScope.kotlinFunctionNames: Set<String>\n-    get() {\n-        return callables\n-            .filter { it is KaNamedFunctionSymbol && it.origin != KaSymbolOrigin.JAVA_SOURCE && it.origin != KaSymbolOrigin.JAVA_LIBRARY }\n-            .mapNotNull { it.name?.asString() }\n-            .toSet()\n-    }\n+    get() = callables\n+        .filter { it is KaNamedFunctionSymbol && it.origin != KaSymbolOrigin.JAVA_SOURCE && it.origin != KaSymbolOrigin.JAVA_LIBRARY }\n+        .mapNotNull { it.name?.asString() }\n+        .toSet()\n \n private fun createWrappersForJavaCollectionMethod(\n     containingClass: SymbolLightClassForClassOrObject,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9490#discussion_r4467674840"
+    },
+    "label": "NEGATIVE",
+    "description": "The documentation retains the Kotlin redeclaration example without repeating how stub generation handles JDK default methods.",
+    "provenance": {
+        "workItemId": "pr-9490-f61484a2128b8eea",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

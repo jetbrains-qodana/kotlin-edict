@@ -27,5 +27,6 @@
     "provenance": {
         "workItemId": "pr-10110-53cc40b494fb2527",
         "analysisBatchId": "95eb5f3869059c9d2ef09f67"
-    }
+    },
+    "syntheticExampleId": "duplicate-inline-rendering"
 }

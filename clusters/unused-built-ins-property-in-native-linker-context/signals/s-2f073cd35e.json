@@ -1,0 +1,31 @@
+{
+    "id": "s-2f073cd35e",
+    "idempotencyKey": "pr-9485-4e38289b3ddff412|0|POSITIVE|kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/linkKlibs.kt|995875e90240a99443c8c7ba709b2dd892d9959b|43:43",
+    "fileRevision": {
+        "path": "kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/linkKlibs.kt",
+        "revision": "995875e90240a99443c8c7ba709b2dd892d9959b",
+        "expectedRanges": [
+            {
+                "start": 43,
+                "end": 43
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9485,
+        "title": "KT-89438: Remove KonanBuiltIns and simplify dependencies in native frontend",
+        "discussionMessages": [
+            "/final",
+            "This property seems to be unused. Consider removing it instead of retyping."
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/linkKlibs.kt\n+++ b/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/linkKlibs.kt\n@@ -11,8 +11,7 @@\n import org.jetbrains.kotlin.backend.konan.ir.BackendNativeSymbols\n import org.jetbrains.kotlin.backend.konan.library.KlibDAG\n import org.jetbrains.kotlin.backend.konan.serialization.*\n import org.jetbrains.kotlin.backend.konan.util.sortDeclarationsInFunctionInterfaceFile\n-import org.jetbrains.kotlin.builtins.KotlinBuiltIns\n import org.jetbrains.kotlin.cli.common.diagnosticsCollector\n import org.jetbrains.kotlin.config.languageVersionSettings\n import org.jetbrains.kotlin.descriptors.ModuleDescriptor\n@@ -40,7 +39,6 @@\n \n internal interface LinkKlibsContext : NativeBackendPhaseContext {\n     val symbolTable: SymbolTable?\n-    val builtIns: KotlinBuiltIns\n }\n \n data class LinkKlibsInput(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9485#discussion_r4468746032"
+    },
+    "label": "POSITIVE",
+    "description": "The Native KLIB linker context declares an unused built-ins property instead of dropping it when migrating its type.",
+    "provenance": {
+        "workItemId": "pr-9485-4e38289b3ddff412",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

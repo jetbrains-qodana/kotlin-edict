@@ -1,0 +1,5 @@
+{
+    "id": "functional-test-gradle-property-mutates-jvm-global-state",
+    "language": "Kotlin",
+    "status": "Pending"
+}

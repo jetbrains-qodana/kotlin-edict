@@ -1,0 +1,33 @@
+{
+    "id": "s-636e403356",
+    "idempotencyKey": "pr-9428-4a16a38c9be6f8da|0|POSITIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirInlineValueClassSyntaxChecker.kt|f8321f5be773a2d2c29cef9ea64a401e5f8320a5|58:59",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirInlineValueClassSyntaxChecker.kt",
+        "revision": "f8321f5be773a2d2c29cef9ea64a401e5f8320a5",
+        "expectedRanges": [
+            {
+                "start": 58,
+                "end": 59
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9428,
+        "title": "[FIR] Inline value class: migration warnings / errors",
+        "discussionMessages": [
+            "What happens if we have here an inline modifier instead of an annotation?",
+            "This diagnostic is somewhat suspicious to me itself. Should we try to get rid of it?\r\n\r\n+ We need to check `expect inline value object` case, I think",
+            "Not sure about getting rid, but at least make it consistent. We may discuss it tomorrow if you wish.",
+            "I think I'll just try to fix it as a separate commit then"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirInlineValueClassSyntaxChecker.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirInlineValueClassSyntaxChecker.kt\n@@ -35,12 +34,12 @@\n \n         val hasInlineModifier = declaration.hasModifier(KtTokens.INLINE_KEYWORD)\n-        val valueModifier = declaration.getModifier(KtTokens.VALUE_KEYWORD)\n+        val hasValueModifier = declaration.hasModifier(KtTokens.VALUE_KEYWORD)\n         val annotation = declaration.getAnnotationByClassId(StandardClassIds.Annotations.JvmInline, context.session)\n \n         @OptIn(LegacyJvmInlineHandling::class)\n         val platformRequiresJvmInline = context.session.annotationPlatformSupport.hasJvmInlineAnnotation\n \n-        if (hasInlineModifier && (LanguageFeature.ExplicitInlineValueClassesSyntax.isDisabled() || valueModifier == null)) {\n+        if (hasInlineModifier && (LanguageFeature.ExplicitInlineValueClassesSyntax.isDisabled() || !hasValueModifier)) {\n             val replacement = when {\n                 LanguageFeature.ExplicitInlineValueClassesSyntax.isEnabled() -> \"'inline value'\"\n                 platformRequiresJvmInline && !declaration.isExpect -> \"'@JvmInline value'\"\n@@ -54,26 +53,15 @@\n             reporter.reportOn(source, diagnostic, replacement)\n         }\n \n-        if (\n-            annotation != null && valueModifier != null && declaration.classKind == OBJECT &&\n-            LanguageFeature.FullValueClasses.isEnabled()\n-        ) {\n-            // Value objects are full value classes rather than inline single-field classes.\n-            reporter.reportOn(annotation.source, FirErrors.JVM_INLINE_ON_VALUE_OBJECT)\n-        } else if (\n-            annotation != null &&\n-            valueModifier != null &&\n-            hasInlineModifier &&\n-            LanguageFeature.ExplicitInlineValueClassesSyntax.isEnabled()\n-        ) {\n-            reporter.reportOn(annotation.source, FirErrors.REDUNDANT_JVM_INLINE)\n-        } else if (annotation != null && valueModifier == null) {\n-            @OptIn(LegacyJvmInlineHandling::class)\n-            val diagnostic =\n-                if (\n-                    context.session.annotationPlatformSupport.hasJvmInlineAnnotation ||\n-                    LanguageFeature.ExplicitInlineValueClassesSyntaxRequiredOnAllPlatforms.isEnabled()\n-                ) {\n-                    FirErrors.JVM_INLINE_WITHOUT_VALUE_CLASS\n-                } else {\n-                    FirErrors.JVM_INLINE_WITHOUT_VALUE_CLASS_WARNING\n+        when {\n+            annotation != null && hasValueModifier -> when {\n+                // This is a case that is not covered by `WRONG_MODIFIER_TARGET` and so we need a separate diagnostic for it:\n+                //   - `inline value object` is WRONG_MODIFIER_TARGET on `inline`\n+                //   - `@JvmInline value interface` is wrong modifier target on `value`\n+                //   - `@JvmInline object`: see below (JVM_INLINE_WITHOUT_VALUE_CLASS)\n+                //   - `@JvmInline value object` is neither (value object is allowed with FVC)\n+                declaration.classKind == OBJECT && LanguageFeature.FullValueClasses.isEnabled() && !hasInlineModifier ->\n+                    reporter.reportOn(annotation.source, FirErrors.JVM_INLINE_ON_VALUE_OBJECT)\n+                hasInlineModifier && LanguageFeature.ExplicitInlineValueClassesSyntax.isEnabled() ->\n+                    reporter.reportOn(annotation.source, FirErrors.REDUNDANT_JVM_INLINE)\n+            }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9428#discussion_r4444164782"
+    },
+    "label": "POSITIVE",
+    "description": "The @JvmInline-on-value-object check also matches objects with an explicit inline modifier, even though that modifier is checked separately.",
+    "provenance": {
+        "workItemId": "pr-9428-4a16a38c9be6f8da",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

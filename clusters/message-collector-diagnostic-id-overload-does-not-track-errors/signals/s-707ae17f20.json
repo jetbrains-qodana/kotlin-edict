@@ -1,0 +1,31 @@
+{
+    "id": "s-707ae17f20",
+    "idempotencyKey": "pr-9352-9b78129bf689e5da|0|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/MessageReportingMessageCollectorWithDiagnosticId.kt|c3a9378c15e96140af363504bfa5697dd518f272|37:37",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/MessageReportingMessageCollectorWithDiagnosticId.kt",
+        "revision": "c3a9378c15e96140af363504bfa5697dd518f272",
+        "expectedRanges": [
+            {
+                "start": 37,
+                "end": 37
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9352,
+        "title": "Daemon-over-BTA 2: Make base operation classes Serializable",
+        "discussionMessages": [
+            "```suggestion\n        messageReporter(Message.CompilerMessage.Report(severity, message, location, diagnosticId))\n        hasErrors = hasErrors || severity.isError\n```",
+            "applied locally. nice catch!\r\n"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/MessageReportingMessageCollectorWithDiagnosticId.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/MessageReportingMessageCollectorWithDiagnosticId.kt\n@@ -34,5 +34,6 @@\n         diagnosticId: String?,\n     ) {\n         messageReporter(Message.CompilerMessage.Report(severity, message, location, diagnosticId))\n+        hasErrors = hasErrors || severity.isError\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9352#discussion_r4465364334"
+    },
+    "label": "NEGATIVE",
+    "description": "The reporting overload that accepts a diagnostic ID updates the accumulated error flag just as the overload without an ID does.",
+    "provenance": {
+        "workItemId": "pr-9352-9b78129bf689e5da",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

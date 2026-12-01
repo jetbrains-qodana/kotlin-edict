@@ -1,0 +1,31 @@
+{
+    "id": "s-58166878b1",
+    "idempotencyKey": "pr-9468-2c3324645d57e8ee|0|POSITIVE|analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/fields/SymbolLightFieldForProperty.kt|618b8b49d96198c201ac20b7b4b047e67f9a9d46|183:187",
+    "fileRevision": {
+        "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/fields/SymbolLightFieldForProperty.kt",
+        "revision": "618b8b49d96198c201ac20b7b4b047e67f9a9d46",
+        "expectedRanges": [
+            {
+                "start": 183,
+                "end": 187
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9468,
+        "title": "KT-90856, KT-90857, KT-90878, KT-91107, KT-91110, KT-91127: [SLC] Small companion block-related fixes",
+        "discussionMessages": [
+            "This can be a top-level property, so the callable reference will still be applicable to it",
+            "c7f127e4cb39"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/fields/SymbolLightFieldForProperty.kt\n+++ b/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/fields/SymbolLightFieldForProperty.kt\n@@ -150,7 +150,7 @@\n                 classSymbol.declaredMemberScope\n                     .callables(propertyName)\n                     .filterIsInstance<KaPropertySymbol>()\n-                    .any { it.hasPublicApiField } ||\n+                    .any(KaPropertySymbol::hasPublicApiField) ||\n                         (containingClass.isEnum &&\n                                 classSymbol.staticDeclaredMemberScope\n                                     .callables(propertyName)\n@@ -158,7 +158,7 @@\n                                     .any())\n             } else {\n                 val companionObjectProperties = classSymbol.companionObject?.declaredMemberScope?.callables(propertyName).orEmpty()\n-                val companionBlockProperties = classSymbol.staticDeclaredMemberScope.callables(propertyName).filter { it.isCompanion }\n+                val companionBlockProperties = classSymbol.staticDeclaredMemberScope.callables(propertyName)\n                 (companionObjectProperties + companionBlockProperties)\n                     .filterIsInstance<KaPropertySymbol>()\n                     .any { it.hasFieldWithSameName(isDelegated) }\n@@ -175,17 +175,6 @@\n     private fun KaPropertySymbol.hasFieldWithSameName(isDelegated: Boolean): Boolean =\n         this.isDelegated == isDelegated && hasFieldInClassFile\n \n-    /**\n-     * Whether the field of this property is public API, so `RenameFieldsLowering` never renames it: a field with the public or\n-     * protected visibility, which only `const`, `@JvmField` and `lateinit` fields can have. An `internal` field is public in the class\n-     * file, but it isn't public API.\n-     */\n-    private val KaPropertySymbol.hasPublicApiField: Boolean\n-        get() = when (fieldVisibility) {\n-            KaSymbolVisibility.PUBLIC, KaSymbolVisibility.PROTECTED -> true\n-            else -> false\n-        }\n-\n     override fun getName(): String = _name\n \n     private fun computeModifiers(modifier: String): Map<String, Boolean>? = when (modifier) {\n@@ -321,13 +310,19 @@\n }\n \n /**\n- * The Kotlin visibility of the field of this property:\n- * - For a `const` or `@JvmField` property, the visibility of the property.\n- * - For a `lateinit` property, the visibility of its setter.\n- * - For any other property, `private`.\n+ * The Kotlin visibility of the field of this property.\n  */\n private val KaPropertySymbol.fieldVisibility: KaSymbolVisibility\n     get() = when {\n         visibility == KaSymbolVisibility.PRIVATE || !canHaveNonPrivateField -> KaSymbolVisibility.PRIVATE\n         else -> (setter ?: this).visibility\n     }\n+\n+/**\n+ * Whether the field of this property is public API, i.e., public or protected, so the JVM backend keeps its name on a clash.\n+ */\n+private val KaPropertySymbol.hasPublicApiField: Boolean\n+    get() = when (fieldVisibility) {\n+        KaSymbolVisibility.PUBLIC, KaSymbolVisibility.PROTECTED -> true\n+        else -> false\n+    }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9468#discussion_r4466315247"
+    },
+    "label": "POSITIVE",
+    "description": "The field-visibility predicate is a member extension that does not use its enclosing light-field instance, so its caller wraps the property access in a lambda instead of using an unbound property reference.",
+    "provenance": {
+        "workItemId": "pr-9468-2c3324645d57e8ee",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

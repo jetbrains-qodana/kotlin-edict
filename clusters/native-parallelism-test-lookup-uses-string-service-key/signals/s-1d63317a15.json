@@ -1,0 +1,31 @@
+{
+    "id": "s-1d63317a15",
+    "idempotencyKey": "pr-9317-c9cb8fc160133e9c|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/util/parallelismLimitServiceTestUtils.kt|d832f9d2a318e6be803056b271da7a9f49f3d7b3|16:17",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/util/parallelismLimitServiceTestUtils.kt",
+        "revision": "d832f9d2a318e6be803056b271da7a9f49f3d7b3",
+        "expectedRanges": [
+            {
+                "start": 16,
+                "end": 17
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9317,
+        "title": "[Gradle] Introduce a BuildService for limiting parallelism of Native tasks",
+        "discussionMessages": [
+            "nit : should be `serviceName` or `taskName` ? ",
+            "Good callout, renamed in [fefa1e7](https://github.com/JetBrains/kotlin/pull/9317/commits/fefa1e743c2993de915953e0fca64cd3813b479c)! In the future we might use a single service for different task types (e.g. one service for all Native tasks), but for now `taskName` better describes the existing use cases."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/util/parallelismLimitServiceTestUtils.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/util/parallelismLimitServiceTestUtils.kt\n@@ -6,29 +6,15 @@\n package org.jetbrains.kotlin.gradle.util\n \n import org.gradle.api.Project\n+import org.gradle.api.Task\n+import org.jetbrains.kotlin.internal.compilerRunner.native.parallelismLimitServiceName\n \n /**\n- * Executes [test] with the Gradle property [propertyName] set to [value] (or cleared, if [value] is `null`), restoring\n- * the previous value (or absence of it) afterward.\n- *\n- * `ProviderFactory.gradleProperty` doesn't pick up values set via [Project]'s extra properties or a `gradle.properties`\n- * file written into a [org.gradle.testfixtures.ProjectBuilder]-based test project, so a system property is used instead,\n- * following the convention Gradle properties use to look up their value (`org.gradle.project.<name>`).\n+ * Returns the [org.gradle.api.services.BuildServiceSpec.getMaxParallelUsages] configured for the\n+ * `KotlinNativeToolParallelismLimitService` registered for task type [T].\n  */\n-internal fun withGradleProperty(propertyName: String, value: String?, test: () -> Unit) {\n-    val systemPropertyName = \"org.gradle.project.$propertyName\"\n-    val previousValue = System.getProperty(systemPropertyName)\n-    if (value != null) System.setProperty(systemPropertyName, value) else System.clearProperty(systemPropertyName)\n-    try {\n-        test()\n-    } finally {\n-        if (previousValue != null) System.setProperty(systemPropertyName, previousValue) else System.clearProperty(systemPropertyName)\n-    }\n-}\n+internal inline fun <reified T : Task> Project.maxParallelUsagesOf(): Int? =\n+    gradle.sharedServices.registrations.getByName(parallelismLimitServiceName(T::class.java)).maxParallelUsages.orNull\n \n-/**\n- * Returns the [org.gradle.api.services.BuildServiceSpec.getMaxParallelUsages] configured for the\n- * `KotlinNativeToolParallelismLimitService` registered under [serviceName], or `null` if no limit was set.\n- */\n-internal fun Project.maxParallelUsagesOf(serviceName: String): Int? =\n-    gradle.sharedServices.registrations.getByName(\"KotlinNativeToolParallelismLimitService$serviceName\").maxParallelUsages.orNull\n+internal inline fun <reified T : Task> Project.isParallelismLimitServiceRegistered(): Boolean =\n+    gradle.sharedServices.registrations.findByName(parallelismLimitServiceName(T::class.java)) != null\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9317#discussion_r4411504856"
+    },
+    "label": "NEGATIVE",
+    "description": "The test helper takes a task type and derives the service name from it rather than accepting a misleading service-name string.",
+    "provenance": {
+        "workItemId": "pr-9317-c9cb8fc160133e9c",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

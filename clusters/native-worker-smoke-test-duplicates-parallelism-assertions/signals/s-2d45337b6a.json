@@ -1,0 +1,32 @@
+{
+    "id": "s-2d45337b6a",
+    "idempotencyKey": "pr-9391-cb4c3d84db54d615|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeWorkersIT.kt|3cf1cded6ee836e82c11cfd8283075962c18dc05|92:100",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeWorkersIT.kt",
+        "revision": "3cf1cded6ee836e82c11cfd8283075962c18dc05",
+        "expectedRanges": [
+            {
+                "start": 92,
+                "end": 100
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9391,
+        "title": "[KT-90663] Introduce a testing strategy for Native tasks parallelism",
+        "discussionMessages": [
+            "Nice, I like it! One can argue this tests Gradle internals, but IMO it's a nice regression test for the plugin code, as well as for changes in Gradle's newer versions.",
+            "I think this test renders the one above it useless, it runs a similar build under similar conditions and just record more data. Let's delete the existing test?",
+            "Removed. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeWorkersIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeWorkersIT.kt\n@@ -58,5 +40,3 @@\n-                    \"\"\".trimIndent()\n-                )\n+    fun testNativeTaskParallelismIsCappedWithConfigurationCacheDisabled(gradleVersion: GradleVersion) =\n+        assertNativeTaskParallelismIsCapped(gradleVersion, IsolatedProjectsMode.DISABLED,ConfigurationCacheValue.DISABLED)\n \n-                project.applyMultiplatform {\n-                    iosX64 {\n@@ -69,50 +43,21 @@\n-                            it.definitionFile.set(defFile)\n-                        }\n-                    }\n-                    iosArm64 {\n-                        binaries {\n-                            framework {\n-                                baseName = \"libFramework\"\n-                            }\n-                        }\n-                        compilations.getByName(\"main\").cinterops.create(\"myInterop\") {\n-                            it.definitionFile.set(defFile)\n-                        }\n-                    }\n-\n-                    sourceSets.commonMain.get().compileStubSourceWithSourceSetName()\n-                }\n-            }\n-\n-            build(\n-                \"assemble\",\n-                // CInteropCommonizerTask is only registered when c-interop commonization is enabled.\n-                \"-Pkotlin.mpp.enableCInteropCommonization=true\",\n-            ) {\n-                assertTasksExecuted(\n-                    \":compileKotlinIosArm64\",\n-                    \":compileKotlinIosX64\",\n-                    \":linkDebugFrameworkIosArm64\",\n-                    \":linkDebugFrameworkIosX64\",\n-                    \":linkReleaseFrameworkIosArm64\",\n-                    \":linkReleaseFrameworkIosX64\",\n-                    \":commonizeCInterop\",\n-                )\n-            }\n-        }\n-    }\n-\n-    @DisplayName(\"KT-90663: Native compile, link and cinterop commonizer tasks run in parallel up to their maxWorkers limit\")\n+    @DisplayName(\"Native compile, link and cinterop commonizer tasks run in parallel up to their maxWorkers limit with configuration cache enabled\")\n     @GradleTest\n     @OsCondition(supportedOn = [OS.MAC], enabledOnCI = [OS.MAC])\n-    fun testNativeTaskParallelismIsCappedByMaxWorkersProperties(gradleVersion: GradleVersion) {\n+    fun testNativeTaskParallelismIsCappedWithConfigurationCacheEnabled(gradleVersion: GradleVersion) =\n+        assertNativeTaskParallelismIsCapped(gradleVersion, IsolatedProjectsMode.ENABLED, ConfigurationCacheValue.ENABLED)\n+\n+    private fun assertNativeTaskParallelismIsCapped(\n+        gradleVersion: GradleVersion,\n+        isolatedProjectsMode: IsolatedProjectsMode,\n+        configurationCache: ConfigurationCacheValue,\n+    ) {\n         val compileMaxWorkers = 2\n         val linkMaxWorkers = 2\n         val commonizeCInteropMaxWorkers = 2\n         val buildOptions = defaultBuildOptions.copy(\n-            configurationCache = ConfigurationCacheValue.DISABLED,\n-            isolatedProjects = IsolatedProjectsMode.DISABLED,\n-            maxWorkers = maxOf(compileMaxWorkers, linkMaxWorkers, commonizeCInteropMaxWorkers) + 1,\n+            configurationCache = configurationCache,\n+            isolatedProjects = isolatedProjectsMode,\n+            maxWorkers = compileMaxWorkers + linkMaxWorkers + commonizeCInteropMaxWorkers + 1,\n         )\n         project(\"empty\", gradleVersion, buildOptions) {\n             plugins {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9391#discussion_r4413862053"
+    },
+    "label": "POSITIVE",
+    "description": "A separate cache-disabled smoke test duplicates task-execution assertions already covered by the Native worker-parallelism test.",
+    "provenance": {
+        "workItemId": "pr-9391-cb4c3d84db54d615",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

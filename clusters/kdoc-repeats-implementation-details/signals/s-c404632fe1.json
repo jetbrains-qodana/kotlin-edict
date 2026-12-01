@@ -30,5 +30,6 @@
     "provenance": {
         "workItemId": "pr-9881-dbc6ae6df75a0cf5",
         "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
-    }
+    },
+    "syntheticExampleId": "serializable-tooling-api-request-kdoc"
 }

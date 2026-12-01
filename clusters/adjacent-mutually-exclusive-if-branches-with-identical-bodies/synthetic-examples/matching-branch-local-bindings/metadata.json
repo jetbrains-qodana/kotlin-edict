@@ -1,0 +1,11 @@
+{
+    "id": "matching-branch-local-bindings",
+    "fileName": "MatchingBranchLocalBindings.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 6
+        }
+    ]
+}

@@ -1,0 +1,36 @@
+{
+    "id": "s-61b6508341",
+    "idempotencyKey": "pr-9471-05ee6a2e416f2339|2|NEGATIVE|native/native.tests/klib-ir-inliner/tests/org/jetbrains/kotlin/konan/test/klib/KlibDAGBuilderTest.kt|f953adb75d433e46d46a8f67765702f71b47252b|415:418,420:423",
+    "fileRevision": {
+        "path": "native/native.tests/klib-ir-inliner/tests/org/jetbrains/kotlin/konan/test/klib/KlibDAGBuilderTest.kt",
+        "revision": "f953adb75d433e46d46a8f67765702f71b47252b",
+        "expectedRanges": [
+            {
+                "start": 415,
+                "end": 418
+            },
+            {
+                "start": 420,
+                "end": 423
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9471,
+        "title": "[KLIB] Detect cycles in Klib DAG eagerly and report them as compilation errors",
+        "discussionMessages": [
+            "More tests are really appreciated",
+            "Possible source of tests instability: cycle reporting is non-deterministic on branching cycles. \nKlibDAG.kt:179 picks the next left-over dependency from a HashSet of libraries that use identity hashing, so a node with two left-over dependencies reports a different cycle on different JVM runs. Both current tests have exactly one left-over dependency per node, so they are stable, but any future exact-text test on a richer graph would be flaky.\nCheap fix: pick by load order, for example iterate the load-ordered notEmitted set and take the first that is a direct dependency.\n\nTest to add: \nAdd a second parameterized case next to the existing cycle test in KlibDAGBuilderTest.kt, with a graph where the first left-over library has two left-over dependencies. The existing test is a simple ring, so each node has exactly one left-over dependency and the walk has no choice to make.\n\nGraph: A depends on both B and C, and B and C each depend on A. Load order A, B, C.\n\n    +---> B ---+\n    |          |\n    A <--------+\n    |          |\n    +---> C ---+\n\nKahn's algorithm emits nothing, so the walk starts at A. At KlibDAG.kt:179 it takes the first left-over element of A's directDependencies, a HashSet of libraries with identity hashing. On some JVM runs that is B, on others C, so the message is either \"A -> B -> A\" or \"A -> C -> A\".",
+            "Addressed"
+        ],
+        "diffPositiveToNegative": "--- a/native/native.tests/klib-ir-inliner/tests/org/jetbrains/kotlin/konan/test/klib/KlibDAGBuilderTest.kt\n+++ b/native/native.tests/klib-ir-inliner/tests/org/jetbrains/kotlin/konan/test/klib/KlibDAGBuilderTest.kt\n@@ -339,10 +392,55 @@\n+        /*\n+         * First compiling:\n+         * A <-- B\n+         * ^\n+         * +---- C\n+         *\n+         * Then making A depend on both B and C:\n+         * +---> B ---+\n+         * |          |\n+         * A <--------+\n+         * |          |\n+         * +---> C ---+\n+         */\n+        val moduleNameToLibraryPath = compileModulesWithBackEdges(\n+            backEdges = listOf(\"A\" to \"B\", \"A\" to \"C\"),\n+        ) {\n+            addRegularModule(\"A\")\n+            addRegularModule(\"B\") { dependsOn(\"A\") }\n+            addRegularModule(\"C\") { dependsOn(\"A\") }\n         }\n \n+        // A depends on both B and C, so the walk from A proceeds to whichever of them comes first in the load order.\n+        // Note: Checking both load orders makes it unlikely that the test passes by chance if the choice is not stable.\n+        assertCycleReported(\n+            moduleNameToLibraryPath,\n+            loadOrder = listOf(\"A\", \"B\", \"C\"),\n+            expectedCycle = listOf(\"A\", \"B\"),\n+        )\n+        assertCycleReported(\n+            moduleNameToLibraryPath,\n+            loadOrder = listOf(\"A\", \"C\", \"B\"),\n+            expectedCycle = listOf(\"A\", \"C\"),\n+        )\n+    }\n+\n-        // A depends on C, C depends on B, B depends on A.\n-        val expectedMessage = \"\"\"\n-            Cyclic dependency detected while computing DAG of KLIB dependencies:\n-            ${moduleNameToLibraryPath[\"A\"]} ->\n-            ${moduleNameToLibraryPath[\"C\"]} ->\n-            ${moduleNameToLibraryPath[\"B\"]} ->\n-            ${moduleNameToLibraryPath[\"A\"]}\n-        \"\"\".trimIndent()\n+    @ParameterizedTest\n+    @EnumSource\n+    fun `only the first cycle in the load order is reported`(mode: KlibDAGBuildingMode) = context(mode) {\n+        /*\n+         * First compiling:\n+         * A <-- B\n+         * C <-- D\n+         *\n+         * Then adding one more edge between A and B, and one more edge between C and D:\n+         * +-- A <-- B <--+\n+         * |              |\n+         * +--------------+\n+         * +-- C <-- D <--+\n+         * |              |\n+         * +--------------+\n+         */\n+        val moduleNameToLibraryPath = compileModulesWithBackEdges(\n+            backEdges = listOf(\"A\" to \"B\", \"C\" to \"D\"),\n+        ) {\n+            addRegularModule(\"A\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9471#discussion_r4453174975"
+    },
+    "label": "NEGATIVE",
+    "description": "The branching-cycle regression test reverses the two eligible dependencies' load order and asserts the corresponding different cycle each time.",
+    "provenance": {
+        "workItemId": "pr-9471-05ee6a2e416f2339",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

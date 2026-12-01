@@ -1,0 +1,30 @@
+{
+    "id": "s-d74d90cbf1",
+    "idempotencyKey": "pr-9352-34977bd262828ae2|0|POSITIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/BuildOperationImpl.kt|e10d2cb901adbc5b8d3d4109de73bb9c6b8824af|59:61",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/BuildOperationImpl.kt",
+        "revision": "e10d2cb901adbc5b8d3d4109de73bb9c6b8824af",
+        "expectedRanges": [
+            {
+                "start": 59,
+                "end": 61
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9352,
+        "title": "Daemon-over-BTA 2: Make base operation classes Serializable",
+        "discussionMessages": [
+            "(super)nit: change the order of beforeSerialization vs afterDeserialization."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/BuildOperationImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/BuildOperationImpl.kt\n@@ -36,30 +44,26 @@\n     internal var kgpMetricsCollectorOut: ByteArray? = null\n \n-    internal var enableClassloaderCache: Boolean = true\n-\n-    internal open fun copyFrom(other: BuildOperationImpl<R>) {\n-        metricsCollector = other.metricsCollector\n-        kgpMetricsCollector = other.kgpMetricsCollector\n-        kgpMetricsCollectorOut = other.kgpMetricsCollectorOut\n-        enableClassloaderCache = other.enableClassloaderCache\n-    }\n+    internal var enableClassloaderCache: Boolean = false\n \n     @Transient\n     private val executionStarted = AtomicBoolean(false)\n \n+    protected open val warningsAsError: Boolean\n+        get() = false\n+\n     @Transient\n     open val compilerMessageRenderer: CompilerMessageRenderer = DefaultCompilerMessageRenderer\n \n+    override fun beforeSerialization(logger: KotlinLogger): List<MessageVisitor> = buildList {\n+        metricsCollector?.let { add(MetricsCollectorVisitor(it)) }\n+    }\n+\n     override fun afterDeserialization(messageReporter: (Message) -> Unit, compilerFacade: CompilerServicesFacadeBase?) {\n         if (hasMetricsCollector) {\n             metricsCollector = MessageReportingMetricsCollector(messageReporter)\n         }\n     }\n \n-    override fun beforeSerialization(logger: KotlinLogger): List<MessageVisitor> = buildList {\n-        metricsCollector?.let { add(MetricsCollectorVisitor(it)) }\n-    }\n-\n     @Suppress(\"UNCHECKED_CAST\")\n     @UseFromImplModuleRestricted\n     override fun <V> get(key: BuildOperation.Option<V>): V = when (key.id) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9352#discussion_r4440254842"
+    },
+    "label": "POSITIVE",
+    "description": "The build operation declares its pre-serialization hook after the post-deserialization hook, reversing their lifecycle order in the source.",
+    "provenance": {
+        "workItemId": "pr-9352-34977bd262828ae2",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

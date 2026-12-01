@@ -1,0 +1,31 @@
+{
+    "id": "s-71c4bb141b",
+    "idempotencyKey": "pr-9428-4fcd91d30a144794|0|NEGATIVE|core/names/api/names.api|24ab32f0a30ae8d6a73cea238ec749137cb99dab|344:344",
+    "fileRevision": {
+        "path": "core/names/api/names.api",
+        "revision": "24ab32f0a30ae8d6a73cea238ec749137cb99dab",
+        "expectedRanges": [
+            {
+                "start": 344,
+                "end": 344
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9428,
+        "title": "[FIR] Inline value class: migration warnings / errors",
+        "discussionMessages": [
+            "For the cli flag, do we plan to add that to 2.5.20 or only to 2.6? And people should use the -XXLanguage / -progressive to switch to errors?",
+            "[GLM review]\n\n> Adding `StandardClassIds.Annotations.JvmInline` requires updating `core/names/api/names.api`.\n> I ran `:core:names:checkKotlinAbi`, and it fails with the missing `getJvmInline()` ABI entry."
+        ],
+        "diffPositiveToNegative": "--- a/core/names/api/names.api\n+++ b/core/names/api/names.api\n@@ -341,6 +341,7 @@\n \tpublic final fun getJsNoDispatchReceiver ()Lorg/jetbrains/kotlin/name/ClassId;\n \tpublic final fun getJsNoRuntime ()Lorg/jetbrains/kotlin/name/ClassId;\n \tpublic final fun getJvmBuiltin ()Lorg/jetbrains/kotlin/name/ClassId;\n+\tpublic final fun getJvmInline ()Lorg/jetbrains/kotlin/name/ClassId;\n \tpublic final fun getJvmName ()Lorg/jetbrains/kotlin/name/ClassId;\n \tpublic final fun getJvmStatic ()Lorg/jetbrains/kotlin/name/ClassId;\n \tpublic final fun getKotlinActual ()Lorg/jetbrains/kotlin/name/ClassId;\n@@ -375,11 +376,14 @@\n \tpublic final fun getActualizations ()Lorg/jetbrains/kotlin/name/Name;\n \tpublic final fun getDeprecatedLevel ()Lorg/jetbrains/kotlin/name/Name;\n \tpublic final fun getDeprecatedMessage ()Lorg/jetbrains/kotlin/name/Name;\n+\tpublic final fun getDeprecatedReplaceWith ()Lorg/jetbrains/kotlin/name/Name;\n \tpublic final fun getDeprecatedSinceKotlinErrorSince ()Lorg/jetbrains/kotlin/name/Name;\n \tpublic final fun getDeprecatedSinceKotlinHiddenSince ()Lorg/jetbrains/kotlin/name/Name;\n \tpublic final fun getDeprecatedSinceKotlinWarningSince ()Lorg/jetbrains/kotlin/name/Name;\n \tpublic final fun getEqualityBound ()Lorg/jetbrains/kotlin/name/Name;\n \tpublic final fun getParameterNameName ()Lorg/jetbrains/kotlin/name/Name;\n+\tpublic final fun getReplaceWithExpression ()Lorg/jetbrains/kotlin/name/Name;\n+\tpublic final fun getReplaceWithImports ()Lorg/jetbrains/kotlin/name/Name;\n \tpublic final fun getRetentionValue ()Lorg/jetbrains/kotlin/name/Name;\n \tpublic final fun getSinceKotlinVersion ()Lorg/jetbrains/kotlin/name/Name;\n \tpublic final fun getSuppressNames ()Lorg/jetbrains/kotlin/name/Name;\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9428#discussion_r4443938734"
+    },
+    "label": "NEGATIVE",
+    "description": "The checked-in public ABI dump includes the getter for the newly exposed StandardClassIds.Annotations.JvmInline property.",
+    "provenance": {
+        "workItemId": "pr-9428-4fcd91d30a144794",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

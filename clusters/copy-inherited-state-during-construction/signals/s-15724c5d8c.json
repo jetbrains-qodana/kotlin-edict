@@ -1,0 +1,32 @@
+{
+    "id": "s-15724c5d8c",
+    "idempotencyKey": "pr-9352-ae5fd466ff5d8d45|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/js/operations/JsKlibCompilationOperationImpl.kt|c3a9378c15e96140af363504bfa5697dd518f272|93:93",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/js/operations/JsKlibCompilationOperationImpl.kt",
+        "revision": "c3a9378c15e96140af363504bfa5697dd518f272",
+        "expectedRanges": [
+            {
+                "start": 93,
+                "end": 93
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9352,
+        "title": "Daemon-over-BTA 2: Make base operation classes Serializable",
+        "discussionMessages": [
+            "I think this will become a source of bugs. It's very easy to forget to add `copyFrom` if you're not aware of the need.\n\nIdea: What about adding base fields to the base class constructor? That way, you'd be forced by the compiler to add it. Or creating some `state` object that'd be `deepcopiable` similar to `Option`?\n\n",
+            "see my answers in https://github.com/JetBrains/kotlin/pull/9352#discussion_r4441467295"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/js/operations/JsKlibCompilationOperationImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/js/operations/JsKlibCompilationOperationImpl.kt\n@@ -56,0 +55,7 @@\n+    override val destination: Path\n+    override val compilerArguments: JsArgumentsImpl\n+    private val compilerVersion: String\n+\n+    private constructor(other: JsKlibCompilationOperationImpl) : super(other) {\n+        options = other.options.deepCopy()\n+        sources = other.sources.toList()\n@@ -67,5 +72,9 @@\n-        compilerVersion = compilerVersion,\n-    ) {\n+    ) : super() {\n+        this.options = Options(JsKlibCompilationOperation::class)\n+        this.sources = sources\n+        this.destination = destination\n+        this.compilerArguments = compilerArguments\n+        this.compilerVersion = compilerVersion\n         initializeOptions(this::class, options)\n     }\n \n@@ -81,13 +90,7 @@\n     override fun toBuilder(): JsKlibCompilationOperation.Builder = deepCopy()\n \n     override fun deepCopy(): JsKlibCompilationOperationImpl {\n-        return JsKlibCompilationOperationImpl(\n-            options.deepCopy(),\n-            sources,\n-            destination,\n-            compilerArguments.deepCopy(),\n-            compilerVersion\n-        ).also { it.copyFrom(this) }\n+        return JsKlibCompilationOperationImpl(this)\n     }\n \n     @UseFromImplModuleRestricted\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9352#discussion_r4440365970"
+    },
+    "label": "NEGATIVE",
+    "description": "The subclass deep copy uses a copy constructor that delegates inherited-state copying to the superclass copy constructor.",
+    "provenance": {
+        "workItemId": "pr-9352-ae5fd466ff5d8d45",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    },
+    "syntheticExampleId": "js-klib-deep-copy-constructor-delegation"
+}

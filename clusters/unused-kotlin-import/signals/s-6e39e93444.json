@@ -1,0 +1,32 @@
+{
+    "id": "s-6e39e93444",
+    "idempotencyKey": "pr-9428-954cac45bd811e9e|0|POSITIVE|analysis/decompiled/decompiler/src/org/jetbrains/kotlin/analysis/decompiler/stub/ClassClsStubBuilder.kt|f8321f5be773a2d2c29cef9ea64a401e5f8320a5|26:26",
+    "fileRevision": {
+        "path": "analysis/decompiled/decompiler/src/org/jetbrains/kotlin/analysis/decompiler/stub/ClassClsStubBuilder.kt",
+        "revision": "f8321f5be773a2d2c29cef9ea64a401e5f8320a5",
+        "expectedRanges": [
+            {
+                "start": 26,
+                "end": 26
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9428,
+        "title": "[FIR] Inline value class: migration warnings / errors",
+        "discussionMessages": [
+            "Requesting changes for two concrete issues: the public ABI dump is stale, and the pre-2.6 `JVM_INLINE_WITHOUT_VALUE_CLASS_WARNING` factory has error severity.\n\nI reviewed `f8321f5` in a temporary worktree. These checks passed:\n\n- `:compiler:fir:checkers:checkers.common:compileKotlin`\n- `generateTests`\n- the targeted metadata/MPP/JVM diagnostics in `:compiler:fir:analysis-tests:test` (9 tests)\n- the targeted JS/LL diagnostics in `:analysis:low-level-api-fir:low-level-api-fir-compiler-tests:test` (3 tests)\n\nHowever, `:core:names:checkKotlinAbi` fails because `StandardClassIds.Annotations.JvmInline` is missing from `core/names/api/names.api`.\n\nI also left a few smaller comments about diagnostic positioning and message wording. The bot checklist also asks for a quickfix evaluation; if an IDE quickfix is expected for the new migration diagnostics, please link or create the corresponding KTIJ ticket.",
+            "The `JvmStandardClassIds` import is now unused."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/decompiled/decompiler/src/org/jetbrains/kotlin/analysis/decompiler/stub/ClassClsStubBuilder.kt\n+++ b/analysis/decompiled/decompiler/src/org/jetbrains/kotlin/analysis/decompiler/stub/ClassClsStubBuilder.kt\n@@ -23,7 +23,6 @@\n import org.jetbrains.kotlin.metadata.jvm.deserialization.JvmProtoBufUtil\n import org.jetbrains.kotlin.name.ClassId\n import org.jetbrains.kotlin.name.ClassIdBasedLocality\n-import org.jetbrains.kotlin.name.JvmStandardClassIds\n import org.jetbrains.kotlin.name.Name\n import org.jetbrains.kotlin.name.StandardClassIds\n import org.jetbrains.kotlin.psi.KtClassBody\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9428#discussion_r4443890272"
+    },
+    "label": "POSITIVE",
+    "description": "The decompiler stub builder retains an unused JvmStandardClassIds import after switching to StandardClassIds.",
+    "provenance": {
+        "workItemId": "pr-9428-954cac45bd811e9e",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    },
+    "syntheticExampleId": "unused-compiler-plugin-registrar-import"
+}

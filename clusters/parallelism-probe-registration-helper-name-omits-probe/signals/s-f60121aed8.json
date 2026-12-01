@@ -1,0 +1,32 @@
+{
+    "id": "s-f60121aed8",
+    "idempotencyKey": "pr-9391-b8623bcd07cd84da|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeToolParallelismTestProbeService.kt|ecb1fd508a51fc1818337aa2ded50d88351cc887|73:73",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeToolParallelismTestProbeService.kt",
+        "revision": "ecb1fd508a51fc1818337aa2ded50d88351cc887",
+        "expectedRanges": [
+            {
+                "start": 73,
+                "end": 73
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9391,
+        "title": "[KT-90663] Introduce a testing strategy for Native tasks parallelism",
+        "discussionMessages": [
+            "Nice, I like it! One can argue this tests Gradle internals, but IMO it's a nice regression test for the plugin code, as well as for changes in Gradle's newer versions.",
+            "nit: should it be called `registerParallelismProbeServiceIfAbsent`?",
+            "Fixed. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeToolParallelismTestProbeService.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeToolParallelismTestProbeService.kt\n@@ -20,7 +20,7 @@\n \n /**\n  * Records max concurrent Kotlin/Native tool workers.\n- * Each worker waits for [Parameters.expectedRunning] workers to start, so overlap does not depend on timing.\n+ * Each worker waits for [Parameters.expectedRunning] workers to start, and fails if more than that run at once.\n  */\n internal abstract class KotlinNativeToolParallelismTestProbeService :\n     BuildService<KotlinNativeToolParallelismTestProbeService.Parameters>, KotlinNativeToolParallelismProbe, AutoCloseable {\n@@ -35,7 +35,11 @@\n     private val expectedRunningReached by lazy { CountDownLatch(parameters.expectedRunning.get()) }\n \n     override fun workerStarted() {\n-        maxRunning.accumulateAndGet(running.incrementAndGet(), ::maxOf)\n+        val nowRunning = running.incrementAndGet()\n+        maxRunning.accumulateAndGet(nowRunning, ::maxOf)\n+        check(nowRunning <= parameters.expectedRunning.get()) {\n+            \"$nowRunning parallel workers running, but the limit is ${parameters.expectedRunning.get()}\"\n+        }\n         expectedRunningReached.countDown()\n         check(expectedRunningReached.await(EXPECTED_RUNNING_WAIT_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {\n             \"Expected ${parameters.expectedRunning.get()} parallel workers, but only ${maxRunning.get()} overlapped \" +\n@@ -66,7 +70,7 @@\n             return reportFile.readText().toInt()\n         }\n \n-        internal inline fun <reified T : UsesKotlinNativeToolParallelismProbe> Project.registerParallelismProjectServiceIfAbsent(\n+        internal inline fun <reified T : UsesKotlinNativeToolParallelismProbe> Project.registerParallelismProbeServiceIfAbsent(\n             reportDir: File,\n             expectedRunning: Int,\n         ): Provider<KotlinNativeToolParallelismTestProbeService> =\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9391#discussion_r4413704128"
+    },
+    "label": "NEGATIVE",
+    "description": "The shared-service registration helper names the parallelism probe service it registers.",
+    "provenance": {
+        "workItemId": "pr-9391-b8623bcd07cd84da",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

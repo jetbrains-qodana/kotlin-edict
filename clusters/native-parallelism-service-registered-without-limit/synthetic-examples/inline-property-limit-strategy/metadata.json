@@ -1,0 +1,11 @@
+{
+    "id": "inline-property-limit-strategy",
+    "fileName": "InlinePropertyLimitStrategy.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 10,
+            "end": 10
+        }
+    ]
+}

@@ -1,0 +1,34 @@
+{
+    "id": "s-4fc57b5a1f",
+    "idempotencyKey": "pr-9317-57dc35d77092fabb|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt|9f6d84b71cc229214001848dd88ca9a5b348e355|20:20",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt",
+        "revision": "9f6d84b71cc229214001848dd88ca9a5b348e355",
+        "expectedRanges": [
+            {
+                "start": 20,
+                "end": 20
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9317,
+        "title": "[Gradle] Introduce a BuildService for limiting parallelism of Native tasks",
+        "discussionMessages": [
+            "Is it a standard value ? ",
+            "Not really, just an estimate, let me know if you have thoughts around changing the value, or maybe even removing the buffer.",
+            "Tbh, I do not have a better option for that value. But please see [my previous comment](https://github.com/JetBrains/kotlin/pull/9317#discussion_r4424753018). If we remove it, we would not even need it. ",
+            "We'll still need to come up with a default value though, specifically for `KotlinNativeLink` tasks - `org.gradle.workers.max` is likely too high and will lead to OOMs (essentially what [KT-70915](https://youtrack.jetbrains.com/issue/KT-70915/Limit-parallelism-on-KotlinNativeLink-tasks) is about). Link tasks are RAM-bound, so feels like it makes sense to limit them based on available RAM. Perhaps there's a more straightforward approach?",
+            "I resolve this thread, since we removed this constant."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt\n@@ -6,38 +6,26 @@\n package org.jetbrains.kotlin.internal.compilerRunner.native\n \n import org.gradle.api.Project\n+import org.gradle.api.Task\n import org.gradle.api.provider.Provider\n-import org.gradle.api.provider.ProviderFactory\n import org.gradle.api.services.BuildService\n import org.gradle.api.services.BuildServiceParameters\n+import org.jetbrains.kotlin.gradle.plugin.KotlinProjectSetupAction\n+import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider.Companion.kotlinPropertiesProvider\n+import org.jetbrains.kotlin.gradle.targets.native.internal.CInteropCommonizerTask\n+import org.jetbrains.kotlin.gradle.tasks.KotlinNativeCompile\n+import org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink\n+import org.jetbrains.kotlin.gradle.tasks.withType\n \n private const val PARALLELISM_LIMIT_SERVICE_NAME = \"KotlinNativeToolParallelismLimitService\"\n \n /**\n- * A fraction of the Gradle daemon's max heap that [maxParallelUsagesFromAvailableRam] is allowed to assume is\n- * usable for running tool instances, leaving the rest as a buffer for everything else happening in the daemon.\n- */\n-private const val AVAILABLE_RAM_USAGE_BUFFER_FACTOR = 0.7\n-\n-private const val BYTES_IN_MEGABYTE = 1024 * 1024\n-\n-/**\n  * Build service used to cap how many instances of a given task type (e.g. [KotlinNativeLink]) are allowed\n  * to execute at the same time, regardless of how much parallelism (Workers API, Configuration Cache) would\n  * otherwise be available.\n  *\n- * Users should register the service using the [registerKotlinNativeParallelismLimitService] helper, providing\n- * a unique name. There's no limitation on multiple task types using the same service to limit parallelism, but\n- * the canonical use case is one service instance per task type.\n+ * Register via [registerKotlinNativeParallelismLimitService], one service per task type.\n  */\n private abstract class KotlinNativeToolParallelismLimitService : BuildService<BuildServiceParameters.None>\n \n /**\n- * Registers (or reuses) the build service that caps how many instances of the calling task (identified by\n- * [name], used as a suffix of the shared service name) are allowed to execute in parallel. Callers\n- * (e.g. [KotlinNativeLink]) are meant to call this once at task *configuration* time, for their own task\n- * type/[name], and declare [org.gradle.api.Task.usesService] with the returned provider - Gradle's own\n- * task scheduling (driven by [org.gradle.api.services.BuildServiceSpec.getMaxParallelUsages]) then takes\n- * care of capping parallelism, so every task type ends up with its own, independently-limited instance\n- * of the service.\n- *\n@@ -104,7 +59,2 @@\n-    approximateTaskInstanceRamUsageMb: Long,\n-): MaxParallelUsagesCalculatorStrategy =\n-    MaxParallelUsagesCalculatorStrategy {\n-        val daemonMaxMemoryMb = Runtime.getRuntime().maxMemory() / BYTES_IN_MEGABYTE\n-        val usableMemoryMb = (daemonMaxMemoryMb * AVAILABLE_RAM_USAGE_BUFFER_FACTOR).toLong()\n-        (usableMemoryMb / approximateTaskInstanceRamUsageMb).toInt().coerceAtLeast(1)\n-    }\n+private inline fun <reified T : Task> Project.limitParallelismOf(maxParallelUsages: Int?) {\n+    if (maxParallelUsages == null) return\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9317#discussion_r4411354695"
+    },
+    "label": "POSITIVE",
+    "description": "The heap-based worker-limit calculation relies on an estimated constant that treats 70% of the Gradle daemon heap as available to Native tasks.",
+    "provenance": {
+        "workItemId": "pr-9317-57dc35d77092fabb",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

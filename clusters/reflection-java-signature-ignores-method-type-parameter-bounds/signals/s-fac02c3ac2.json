@@ -1,0 +1,32 @@
+{
+    "id": "s-fac02c3ac2",
+    "idempotencyKey": "pr-8910-96c4ed20ca97db31|3|NEGATIVE|core/reflection.jvm/src/kotlin/reflect/jvm/internal/fakeOverrides.kt|5fb1b15b46c9bf9cc3053a8c1b2355636059fd9a|387:388",
+    "fileRevision": {
+        "path": "core/reflection.jvm/src/kotlin/reflect/jvm/internal/fakeOverrides.kt",
+        "revision": "5fb1b15b46c9bf9cc3053a8c1b2355636059fd9a",
+        "expectedRanges": [
+            {
+                "start": 387,
+                "end": 388
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 8910,
+        "title": "Reflection: do not merge overloads with different generic types ",
+        "discussionMessages": [
+            "```\n// FILE: P4c.java\npublic abstract class P4c implements P4i1, P4i2 {\n}\n\n// FILE: box.kt\nimport kotlin.test.assertEquals\n\ninterface P4i1 {\n    fun f(x: List<String>): CharSequence\n}\n\ninterface P4i2 {\n    fun f(x: MutableList<String>): CharSequence\n}\n\nfun box(): String {\n    assertEquals(1, P4c::class.members.filter { it.name == \"f\" }.size)\n    return \"OK\"\n}\n```\nLet's also add this as a test to pin the behaviour: it has changed it 2.5.0-Beta1 and back after your changes.",
+            "```\n    fun <T> f(x: Collection<T>): CharSequence = \"a\"\n    fun f(x: Collection<String>): String = \"b\"\n```\nIt is still incorrect for this case, is it?",
+            "You're right, thanks. Apparently, equality of Java signatures is much more complicated. I've added a new commit. But TBH these seem like very rare corner cases already."
+        ],
+        "diffPositiveToNegative": "--- a/core/reflection.jvm/src/kotlin/reflect/jvm/internal/fakeOverrides.kt\n+++ b/core/reflection.jvm/src/kotlin/reflect/jvm/internal/fakeOverrides.kt\n@@ -375,24 +379,30 @@\n         return if (isJavaFunctionSignature) equalsByJavaSignature(other) else equalsByKotlinSignature(other)\n     }\n \n-    private fun equalsByJavaSignature(other: EquatableCallableSignature<*>): Boolean =\n-        jvmNameIfFunction == other.jvmNameIfFunction &&\n-                javaErasedParameterTypes.indices.all { i -> areEqualJavaParameterTypes(i, other) }\n+    private fun equalsByJavaSignature(other: EquatableCallableSignature<*>): Boolean {\n+        if (jvmNameIfFunction != other.jvmNameIfFunction) return false\n+        val substitutor = typeParameters.substitutedWith(other.typeParameters)\n+            ?: return isOverrideEquivalentByErasure(other)\n+        // Per JLS 8.4.4, methods have the same type parameters only if their bounds are equal after renaming.\n+        return areEqualTypeParameterBounds(substitutor, other) &&\n+                javaErasedParameterTypes.indices.all { i -> areEqualJavaParameterTypes(i, other, substitutor) }\n+    }\n+\n+    // Per JLS 8.4.2, methods with different type parameters are override-equivalent only if the signature of one of them is the erasure\n+    // of the signature of the other. This is only possible in Java, see `EqualityMode.JavaSignature`.\n+    private fun isOverrideEquivalentByErasure(other: EquatableCallableSignature<*>): Boolean =\n+        !(equalityMode as EqualityMode.JavaSignature).isKotlinClass &&\n+                (isErasedSignature || other.isErasedSignature) &&\n+                javaErasedParameterTypes.indices.all { i -> areEqualErasedJavaParameterTypes(i, other) }\n \n-    private fun areEqualJavaParameterTypes(i: Int, other: EquatableCallableSignature<*>): Boolean =\n-        if (javaGenericParameterTypes[i].isClassTypeParameter || other.javaGenericParameterTypes[i].isClassTypeParameter) {\n-            javaErasedParameterTypes[i].isPrimitive == other.javaErasedParameterTypes[i].isPrimitive &&\n-                    // Since we don't have type substitutors for Java types, here we abuse KTypes for this purpose\n-                    areEqualKTypes(kotlinParameterTypes[i], other.kotlinParameterTypes[i])\n-        } else {\n-            javaErasedParameterTypes[i] == other.javaErasedParameterTypes[i] &&\n-                    areEqualGenericArgumentsIfBothParameterized(i, other)\n-        }\n+    private val isErasedSignature: Boolean\n+        get() = typeParameters.isEmpty() && javaGenericParameterTypes.all { it is Class<*> }\n \n-    private fun areEqualGenericArgumentsIfBothParameterized(i: Int, other: EquatableCallableSignature<*>): Boolean {\n-        // If one of parameter types is raw, they are considered equal, because in Java, it's possible to override generic with raw.\n+    private fun areEqualJavaParameterTypes(i: Int, other: EquatableCallableSignature<*>, substitutor: KTypeSubstitutor): Boolean {\n+        if (!areEqualErasedJavaParameterTypes(i, other)) return false\n+        // Non-generic types are compared only by erasure. If one of parameter types is raw, they are considered equal,\n+        // because in Java, it's possible to override generic with raw.\n         if (javaGenericParameterTypes[i] !is ParameterizedType || other.javaGenericParameterTypes[i] !is ParameterizedType) return true\n-        val substitutor = typeParameters.substitutedWith(other.typeParameters) ?: return true\n         return areEqualKTypes(\n             substitutor.substituteTopLevelType(kotlinParameterTypes[i], name),\n             other.kotlinParameterTypes[i],\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/8910#discussion_r4457426678"
+    },
+    "label": "NEGATIVE",
+    "description": "Reflection compares method type-parameter upper bounds after substitution before treating two equal-arity Java signatures as equal.",
+    "provenance": {
+        "workItemId": "pr-8910-96c4ed20ca97db31",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

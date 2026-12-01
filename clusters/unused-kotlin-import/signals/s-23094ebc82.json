@@ -1,0 +1,25 @@
+{
+    "id": "s-23094ebc82",
+    "idempotencyKey": "github.com/JetBrains/kotlin|unused-kotlin-import|commit-daab74f1554d98f3|daab74f1554d98f3e750dd7b2ac6a1dc19a5afb0|4|POSITIVE|compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/arguments/MetadataCompilerArgumentConversionTest.kt|b43acb70b9eabda38d6b775ce4bcdc2a585dbcee|25:25",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/arguments/MetadataCompilerArgumentConversionTest.kt",
+        "revision": "b43acb70b9eabda38d6b775ce4bcdc2a585dbcee",
+        "expectedRanges": [
+            {
+                "start": 25,
+                "end": 25
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "daab74f1554d98f3e750dd7b2ac6a1dc19a5afb0",
+        "url": "https://github.com/JetBrains/kotlin/commit/daab74f1554d98f3e750dd7b2ac6a1dc19a5afb0"
+    },
+    "label": "POSITIVE",
+    "description": "MetadataCompilerArgumentConversionTest.kt imports Disabled without using it.",
+    "provenance": {
+        "workItemId": "commit-daab74f1554d98f3"
+    },
+    "syntheticExampleId": "unused-checker-import-in-ide-task"
+}

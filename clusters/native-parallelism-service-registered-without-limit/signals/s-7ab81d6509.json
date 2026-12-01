@@ -1,0 +1,32 @@
+{
+    "id": "s-7ab81d6509",
+    "idempotencyKey": "pr-9317-ad7908e66c624874|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt|d832f9d2a318e6be803056b271da7a9f49f3d7b3|60:62",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt",
+        "revision": "d832f9d2a318e6be803056b271da7a9f49f3d7b3",
+        "expectedRanges": [
+            {
+                "start": 60,
+                "end": 62
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9317,
+        "title": "[Gradle] Introduce a BuildService for limiting parallelism of Native tasks",
+        "discussionMessages": [
+            "I think we can skip registering the service for given task type if the value of its `maxParallelUsages` parameter is null, cause then the service is practically a no-op.",
+            "Addressed. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt\n@@ -41,10 +37,27 @@\n+    maxParallelUsages: Int,\n ): Provider<out BuildService<*>> =\n     gradle.sharedServices.registerIfAbsent(\n-        \"$PARALLELISM_LIMIT_SERVICE_NAME$name\",\n+        parallelismLimitServiceName(taskType),\n         KotlinNativeToolParallelismLimitService::class.java\n     ) { spec ->\n-        if (maxParallelUsages != null) {\n-            spec.maxParallelUsages.set(maxParallelUsages)\n-        }\n+        spec.maxParallelUsages.set(maxParallelUsages)\n     }\n \n+internal fun parallelismLimitServiceName(taskType: Class<out Task>): String =\n+    \"$PARALLELISM_LIMIT_SERVICE_NAME${taskType.simpleName}\"\n+\n+/**\n+ * Makes [KotlinNativeCompile], [KotlinNativeLink] and [CInteropCommonizerTask] use their parallelism limit service,\n+ * when the matching `kotlin.native.*MaxWorkers` property is set.\n+ */\n+internal val KotlinNativeToolParallelismLimitSetupAction = KotlinProjectSetupAction {\n+    limitParallelismOf<KotlinNativeCompile>(kotlinPropertiesProvider.nativeCompileMaxWorkers)\n+    limitParallelismOf<KotlinNativeLink>(kotlinPropertiesProvider.nativeLinkMaxWorkers)\n+    limitParallelismOf<CInteropCommonizerTask>(kotlinPropertiesProvider.nativeCommonizeCInteropMaxWorkers)\n+}\n+\n+private inline fun <reified T : Task> Project.limitParallelismOf(maxParallelUsages: Int?) {\n+    if (maxParallelUsages == null) return\n+    val limitService = registerKotlinNativeParallelismLimitService(T::class.java, maxParallelUsages)\n+    tasks.withType<T>().configureEach { it.usesService(limitService) }\n+}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9317#discussion_r4452935914"
+    },
+    "label": "NEGATIVE",
+    "description": "Parallelism setup returns on a null maximum before registering or attaching the service for that task type.",
+    "provenance": {
+        "workItemId": "pr-9317-ad7908e66c624874",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    },
+    "syntheticExampleId": "cinterop-guarded-registration-s-7ab81d6509"
+}

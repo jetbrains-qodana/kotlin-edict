@@ -1,0 +1,31 @@
+{
+    "id": "s-2e8ca951c1",
+    "idempotencyKey": "pr-9317-94e49b5886864beb|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/internal/CInteropCommonizerTask.kt|08490f63a5a21afd034c6c274cb0ce330aedbefe|62:63",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/internal/CInteropCommonizerTask.kt",
+        "revision": "08490f63a5a21afd034c6c274cb0ce330aedbefe",
+        "expectedRanges": [
+            {
+                "start": 62,
+                "end": 63
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9317,
+        "title": "[Gradle] Introduce a BuildService for limiting parallelism of Native tasks",
+        "discussionMessages": [
+            "It's unconventional to put random code in an init of a task. Is there a strong reason we need to do this? The general way we add features to KGP is in a `KotlinProjectSetupAction`; this mechanism is not great (it's just a bunch of side effects), but still better than writing code in init blocks.\n\nYou could use any of [these extension points](https://github.com/JetBrains/kotlin/blob/master/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/registerKotlinPluginExtensions.kt#L68) as a reference and just to `tasks.withType<CInteropCommonizerTask>.configureEach { usesService(...) }`",
+            "I have created another `SetupAction` for the purpose. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/internal/CInteropCommonizerTask.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/internal/CInteropCommonizerTask.kt\n@@ -26,7 +26,6 @@\n import org.jetbrains.kotlin.gradle.internal.UsesClassLoadersCachingBuildService\n import org.jetbrains.kotlin.gradle.internal.properties.nativeProperties\n import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet\n-import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider.Companion.kotlinPropertiesProvider\n import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget\n import org.jetbrains.kotlin.gradle.plugin.sources.DefaultKotlinSourceSet\n import org.jetbrains.kotlin.gradle.plugin.sources.withDependsOnClosure\n@@ -39,7 +38,6 @@\n import org.jetbrains.kotlin.gradle.targets.native.toolchain.UsesKotlinNativeBundleBuildService\n import org.jetbrains.kotlin.gradle.tasks.CInteropProcess\n import org.jetbrains.kotlin.gradle.utils.*\n-import org.jetbrains.kotlin.internal.compilerRunner.native.registerKotlinNativeParallelismLimitService\n import org.jetbrains.kotlin.konan.target.KonanTarget\n import java.io.File\n import javax.inject.Inject\n@@ -58,12 +56,6 @@\n     UsesClassLoadersCachingBuildService,\n     UsesKotlinNativeBundleBuildService {\n \n-    init {\n-        project.kotlinPropertiesProvider.nativeCommonizeCInteropMaxWorkers?.let { maxParallelUsages ->\n-            usesService(project.registerKotlinNativeParallelismLimitService(name = \"CInteropCommonizerTask\", maxParallelUsages))\n-        }\n-    }\n-\n     internal class CInteropGist(\n         @get:Input val identifier: CInteropIdentifier,\n         @get:Input val konanTarget: KonanTarget,\n@@ -247,10 +239,19 @@\n         outputDirectory.deleteRecursively()\n         if (cinteropsForTarget.isEmpty()) return\n \n-        GradleCliCommonizer(\n-            commonizerToolRunner.get(),\n-            kotlinCompilerArgumentsLogLevel.get(),\n-        ).commonizeLibraries(\n+        val runner = commonizerToolRunner.get()\n+        val compilerArgumentsLogLevel = kotlinCompilerArgumentsLogLevel.get()\n+\n+        CliCommonizer { arguments ->\n+            runner.runToolWithWorkers(\n+                KotlinNativeToolRunner.ToolArguments(\n+                    shouldRunInProcessMode = false,\n+                    compilerArgumentsLogLevel = compilerArgumentsLogLevel,\n+                    arguments = arguments,\n+                ),\n+                taskPath = path,\n+            )\n+        }.commonizeLibraries(\n             konanHome = konanHome.get(),\n             outputTargets = group.targets,\n             inputLibraries = cinteropsForTarget.map { it.libraryFile.get() }.filter { it.exists() }.toSet(),\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9317#discussion_r4457407936"
+    },
+    "label": "POSITIVE",
+    "description": "The CInterop commonizer task initializer performs project-level service registration and attaches the service to the task.",
+    "provenance": {
+        "workItemId": "pr-9317-94e49b5886864beb",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

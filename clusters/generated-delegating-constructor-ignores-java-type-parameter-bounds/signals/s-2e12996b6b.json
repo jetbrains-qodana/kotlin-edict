@@ -1,0 +1,34 @@
+{
+    "id": "s-2e12996b6b",
+    "idempotencyKey": "pr-9440-992351bf3099cb1b|0|POSITIVE|plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/kotlin/ir/ConstructorBodyBuilder.kt|57746ef2be4d5e5e0886abe94774f8347f78e43f|103:103",
+    "fileRevision": {
+        "path": "plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/kotlin/ir/ConstructorBodyBuilder.kt",
+        "revision": "57746ef2be4d5e5e0886abe94774f8347f78e43f",
+        "expectedRanges": [
+            {
+                "start": 103,
+                "end": 103
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9440,
+        "title": "Lombok: fix of KT-90741 and various problems with type arguments around it",
+        "discussionMessages": [
+            "Is it safe to just pick `Any?`? What if there is a bound on the constructor type parameter? Nullness annotations for some extra spice.\n\n```java\npublic class JavaBase<T> {\n    public <U extends @NonNull CharSequence> JavaBase() {}\n    public <U extends @NonNull CharSequence> JavaBase(U u) {}\n}\n```",
+            "> Is it safe to just pick Any?\r\n\r\nI would say it should be fine. This value is not used. Probably even null could work.\r\n\r\nBut to be correct here, I think we must create a new type parameter for noarg constructor to force the user to specify it explicitly. Otherwise it is not clear that we should pass.",
+            "> I think we must create a new type parameter for noarg constructor ...\r\n\r\nHonestly, can't understand the idea. \r\n\r\n- if we have a Kotlin class, as in these tests, then its constructor never has type parameters, so it seems very inconsistent to introduce it in this plugin-bound case\r\n- if we have a Java class, then yes, its constructor may have their own type parameters, but for these plugin-generated constructors it still looks strange for me to use them, as e.g. noarg constructor should be probably as simple as possible to call. \r\n\r\n",
+            "However, I replaced Any? with more precise type, both here and in NoArg plugin. Probably it's safer in case we later decide to use / check these type arguments.",
+            "> if we have a Kotlin class, as in these tests, then its constructor never has type parameters, so it seems very inconsistent to introduce it in this plugin-bound case\r\n\r\nTrue. I missed that part.\r\n\r\nJust to reiterate and explain it a bit better. In the given test with JavaBase I don't understand that it is the \"correct\" value for `U` type parameter. The same way as in example\r\n```\r\nfun <T> foo() {}\r\n\r\nfun box() {  \r\n    foo() // <- CANNOT_INFER_TYPE_PARAMETER\r\n}\r\n``` \r\nWhat should we pass as a type parameter to the constructor of JavaBase? It is something that the user must specify, but as you mentioned, we can't do it for Kotlin constructor's. I think it is fine to push this as is, but please create an investigation ticket."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/kotlin/ir/ConstructorBodyBuilder.kt\n+++ b/plugins/lombok/lombok.k2/src/org/jetbrains/kotlin/lombok/generators/kotlin/ir/ConstructorBodyBuilder.kt\n@@ -19,13 +19,15 @@\n import org.jetbrains.kotlin.ir.expressions.impl.IrDelegatingConstructorCallImpl\n import org.jetbrains.kotlin.ir.symbols.UnsafeDuringIrConstructionAPI\n import org.jetbrains.kotlin.ir.types.IrSimpleType\n-import org.jetbrains.kotlin.ir.types.IrType\n import org.jetbrains.kotlin.ir.types.classOrNull\n import org.jetbrains.kotlin.ir.types.defaultType\n import org.jetbrains.kotlin.ir.types.getClass\n+import org.jetbrains.kotlin.ir.types.makeNullable\n+import org.jetbrains.kotlin.ir.types.starProjectedType\n import org.jetbrains.kotlin.ir.types.typeOrFail\n import org.jetbrains.kotlin.ir.util.allTypeParameters\n import org.jetbrains.kotlin.ir.util.constructors\n+import org.jetbrains.kotlin.ir.util.erasedUpperBound\n import org.jetbrains.kotlin.ir.util.primaryConstructor\n import org.jetbrains.kotlin.ir.util.render\n import org.jetbrains.kotlin.lombok.generators.ConstructorGeneratorKey\n@@ -96,11 +98,14 @@\n \n         // The class's type arguments come from the supertype (`Base<String>` gives `<String>`);\n         // a generic Java constructor's own type parameters like U in `public <U> constructor(...)`\n-        // can't be inferred from no arguments, so they get `Any?`, as in `canEqual`.\n+        // can't be inferred from no arguments, so they get their erased upper bound, as javac infers them\n+        // (`Number?` for `<U extends Number>`, `Any?` for an unbounded one).\n         val superTypeArguments = (superType as? IrSimpleType)?.arguments.orEmpty()\n             .take(superClass.typeParameters.size)\n             .map { it.typeOrFail }\n-        val constructorTypeArguments = superConstructor.typeParameters.map { context.irBuiltIns.anyNType }\n+        val constructorTypeArguments = superConstructor.typeParameters.map {\n+            it.erasedUpperBound.symbol.starProjectedType.makeNullable()\n+        }\n \n         constructor.body = context.irFactory.createBlockBody(\n             constructor.startOffset, constructor.endOffset,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9440#discussion_r4442995971"
+    },
+    "label": "POSITIVE",
+    "description": "The generated no-argument delegating call supplies nullable Any for every Java superclass constructor type parameter, ignoring narrower upper bounds.",
+    "provenance": {
+        "workItemId": "pr-9440-992351bf3099cb1b",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

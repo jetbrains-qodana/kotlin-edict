@@ -1,0 +1,30 @@
+{
+    "id": "s-4ad8b0081e",
+    "idempotencyKey": "pr-9123-f09a111e83264c95|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/kotlin2JsIrDtsGeneration/src/jsMain/kotlin/HelloWorld.kt|a8b51415e45a2e8b0dc3de9f69cb5c9f115f6367|14:15",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/kotlin2JsIrDtsGeneration/src/jsMain/kotlin/HelloWorld.kt",
+        "revision": "a8b51415e45a2e8b0dc3de9f69cb5c9f115f6367",
+        "expectedRanges": [
+            {
+                "start": 14,
+                "end": 15
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9123,
+        "title": "KT-90366: Fix flag usage in AA-based DTS generator and add related test",
+        "discussionMessages": [
+            "could be removed now the KGP IT is gone?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/kotlin2JsIrDtsGeneration/src/jsMain/kotlin/HelloWorld.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/kotlin2JsIrDtsGeneration/src/jsMain/kotlin/HelloWorld.kt\n@@ -10,6 +10,3 @@\n fun bar(): BarResult = \"OK\"\n \n typealias BarResult = String\n-\n-@JsExport\n-fun identity(value: Any): Any = value\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9123#discussion_r4415410097"
+    },
+    "label": "POSITIVE",
+    "description": "The DTS integration fixture still exports the identity function after the test that used that export was removed.",
+    "provenance": {
+        "workItemId": "pr-9123-f09a111e83264c95",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

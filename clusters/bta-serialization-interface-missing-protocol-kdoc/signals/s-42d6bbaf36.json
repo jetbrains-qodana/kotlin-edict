@@ -1,0 +1,37 @@
+{
+    "id": "s-42d6bbaf36",
+    "idempotencyKey": "pr-9352-09a97e750233a4ee|0|NEGATIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/BtaSerializable.kt|c3a9378c15e96140af363504bfa5697dd518f272|12:18",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/BtaSerializable.kt",
+        "revision": "c3a9378c15e96140af363504bfa5697dd518f272",
+        "expectedRanges": [
+            {
+                "start": 12,
+                "end": 18
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9352,
+        "title": "Daemon-over-BTA 2: Make base operation classes Serializable",
+        "discussionMessages": [
+            "Nit: Can all interfaces be internal?\n\nAlso, could you add a short kdoc explaining why each of them is needed?",
+            "Is there any reason why you used the default implementation? \nI'd prefer not to use the default implementation here, just to make sure any inheritor is forced to override it. ",
+            "What about using some better names, e.g., createCallbackReceivers / installCallbackSenders or clientMessageHandlers() / bindDaemonCallbacks?",
+            "> Nit: Can all interfaces be internal?\r\n\r\nno, there are parts in impl that have to be public because they are (will be) used from the Daemon\r\n\r\n> Is there any reason why you used the default implementation?\r\nyes, not every class is required to have special handling for before/after serialization. Some of them might simply not need to do anything special, while still needing to be serialized in a `BtaSerializable` polymorphic scope. By that I mean in the next commits there will be a SerializersModule like this that needs to list all serializable subclasses:\r\n\r\n```\r\npolymorphic(BtaSerializable::class) {\r\n        subclass(JvmCompilationOperationImpl::class)\r\n        // more\r\n}\r\n```\r\n\r\n> What about using some better names, e.g., createCallbackReceivers / installCallbackSenders or clientMessageHandlers() / bindDaemonCallbacks?\r\n\r\nthey're generic names for a reason - it's not specified what a class can/should do in these callbacks, it can use them however it needs to prepare for / restore after serialization. I can rename them as you suggest, but then what if a class starts doing other stuff it needs to prepare for serialization / to restore state after serialization? then would it be abusing those methods, as it won't adhere to the name?",
+            "> no, there are parts in impl that have to be public because they are (will be) used from the Daemon\r\n\r\nShould it be the other way around? 🤔 I mean, why should the daemon depend on (know about) its users?\r\n\r\nBut I'm not aware of the overall architecture here, so if it follows established patterns, it's not necessary to invent something new.\r\n\r\nAlso, a reminder to the Kdoc.",
+            "yeah.... ideally maybe we'd need some kind of separate module for the parts that are part of the communication protocol, that both daemon and BTA could depend upon\r\nbut maybe it's enough to move some stuff to daemon-common as part of the daemon communication protocol, I'll see if that's doable",
+            "[KT-91251](https://youtrack.jetbrains.com/issue/KT-91251) BTA: refactor parts of BTA to daemon-common",
+            "> Also, a reminder to the Kdoc\r\n\r\nadded (locally, will upload soon)"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/BtaSerializable.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/serializability/BtaSerializable.kt\n@@ -8,10 +8,26 @@\n import org.jetbrains.kotlin.buildtools.api.KotlinLogger\n import org.jetbrains.kotlin.daemon.common.CompilerServicesFacadeBase\n \n+/**\n+ * Marker interface for classes that can be serialized and deserialized for communication between BTA and the Daemon.\n+ *\n+ * It provides hooks for custom processing before serialization (usually on the BTA side) and after deserialization (usually in Daemon)\n+ * happens, in order for an object to prepare its state for crossing the process boundary and restore it.\n+ *\n+ * For example, in [beforeSerialization] any in-process callbacks can be removed and their presence recorded. Then, in the daemon process,\n+ * these callbacks can be reconstructed based on the recorded information, and using a mechanism for sending remote [Message]s.\n+ */\n public interface BtaSerializable {\n     public fun beforeSerialization(logger: KotlinLogger): List<MessageVisitor> {\n         return emptyList()\n     }\n \n+    /**\n+     * Called after deserialization, usually in the daemon process. Can be used to reconstruct any callbacks or other state that was removed\n+     * during serialization.\n+     *\n+     * The new mechanism using [messageReporter] should be preferred for new callbacks. The [compilerFacade] is provided as a fallback for\n+     * operations that cannot be performed using the new mechanism at this time, such as JPS incremental caches passing.\n+     */\n     public fun afterDeserialization(messageReporter: (Message) -> Unit, compilerFacade: CompilerServicesFacadeBase? = null) {}\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9352#discussion_r4439967349"
+    },
+    "label": "NEGATIVE",
+    "description": "The serialization interface documents which objects cross the build-tools/daemon boundary and how its hooks let those objects prepare and restore process-local state.",
+    "provenance": {
+        "workItemId": "pr-9352-09a97e750233a4ee",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

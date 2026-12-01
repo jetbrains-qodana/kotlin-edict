@@ -1,0 +1,5 @@
+{
+    "id": "light-class-mangling-skips-companion-block-receiver",
+    "language": "Kotlin",
+    "status": "Pending"
+}

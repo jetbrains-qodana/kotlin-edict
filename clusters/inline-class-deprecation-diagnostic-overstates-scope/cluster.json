@@ -1,0 +1,5 @@
+{
+    "id": "inline-class-deprecation-diagnostic-overstates-scope",
+    "language": "Kotlin",
+    "status": "Pending"
+}

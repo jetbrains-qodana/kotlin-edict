@@ -1,0 +1,32 @@
+{
+    "id": "s-c0d48ab04d",
+    "idempotencyKey": "pr-9468-de26d7fe77cc791d|1|NEGATIVE|analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/fields/SymbolLightFieldForProperty.kt|9ae83dc66a46403d5120db3dbce994214fa26929|313:313",
+    "fileRevision": {
+        "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/fields/SymbolLightFieldForProperty.kt",
+        "revision": "9ae83dc66a46403d5120db3dbce994214fa26929",
+        "expectedRanges": [
+            {
+                "start": 313,
+                "end": 313
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9468,
+        "title": "KT-90856, KT-90857, KT-90878, KT-91107, KT-91110, KT-91127: [SLC] Small companion block-related fixes",
+        "discussionMessages": [
+            "This looks like the implementation details (even with recursion), which doesn't seem right on KDocs",
+            "c482b6c3c308"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/fields/SymbolLightFieldForProperty.kt\n+++ b/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/fields/SymbolLightFieldForProperty.kt\n@@ -111,7 +111,7 @@\n     private val _name: String by lazyPub {\n         withPropertySymbol { symbol ->\n             val propertyName = symbol.name\n-            if (symbol.isJvmField) {\n+            if (symbol.hasPublicApiField) {\n                 return@withPropertySymbol propertyName.asString()\n             }\n \n@@ -134,10 +134,10 @@\n      *\n      * `RenameFieldsLowering` lets public API fields claim their names first, then static fields, and then instance fields, and it renames a\n      * field whose name is already claimed:\n-     * - A `@JvmField` field keeps its name, so it isn't checked here.\n-     * - The static field of a companion object or companion block property is renamed if a `@JvmField` instance field or an enum\n-     *   entry has the same name. Neither of them is delegated, so the `$delegate` field of a delegated property never clashes with\n-     *   them.\n+     * - A public API field, see [hasPublicApiField], keeps its name, so it isn't checked here.\n+     * - The static field of a companion object or companion block property is renamed if a public API instance field, such as a `@JvmField`\n+     *   or `lateinit` one, or an enum entry has the same name. Neither of them is delegated, so the `$delegate` field of a delegated\n+     *   property never clashes with them.\n      * - An instance field is renamed if a static field has the same name, see [hasFieldWithSameName].\n      *\n      * [isDelegated] tells whether this property is delegated, which gives its field the `$delegate` suffix.\n@@ -150,7 +150,7 @@\n                 classSymbol.declaredMemberScope\n                     .callables(propertyName)\n                     .filterIsInstance<KaPropertySymbol>()\n-                    .any(KaPropertySymbol::isJvmField) ||\n+                    .any(KaPropertySymbol::hasPublicApiField) ||\n                         (containingClass.isEnum &&\n                                 classSymbol.staticDeclaredMemberScope\n                                     .callables(propertyName)\n@@ -158,7 +158,7 @@\n                                     .any())\n             } else {\n                 val companionObjectProperties = classSymbol.companionObject?.declaredMemberScope?.callables(propertyName).orEmpty()\n-                val companionBlockProperties = classSymbol.staticDeclaredMemberScope.callables(propertyName).filter { it.isCompanion }\n+                val companionBlockProperties = classSymbol.staticDeclaredMemberScope.callables(propertyName)\n                 (companionObjectProperties + companionBlockProperties)\n                     .filterIsInstance<KaPropertySymbol>()\n                     .any { it.hasFieldWithSameName(isDelegated) }\n@@ -310,13 +310,19 @@\n }\n \n /**\n- * The Kotlin visibility of the field of this property:\n- * - For a `const` or `@JvmField` property, the visibility of the property.\n- * - For a `lateinit` property, the visibility of its setter.\n- * - For any other property, `private`.\n+ * The Kotlin visibility of the field of this property.\n  */\n private val KaPropertySymbol.fieldVisibility: KaSymbolVisibility\n     get() = when {\n         visibility == KaSymbolVisibility.PRIVATE || !canHaveNonPrivateField -> KaSymbolVisibility.PRIVATE\n         else -> (setter ?: this).visibility\n     }\n+\n+/**\n+ * Whether the field of this property is public API, i.e., public or protected, so the JVM backend keeps its name on a clash.\n+ */\n+private val KaPropertySymbol.hasPublicApiField: Boolean\n+    get() = when (fieldVisibility) {\n+        KaSymbolVisibility.PUBLIC, KaSymbolVisibility.PROTECTED -> true\n+        else -> false\n+    }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9468#discussion_r4466299713"
+    },
+    "label": "NEGATIVE",
+    "description": "The field-visibility property's KDoc states that it returns the property's JVM field visibility without restating the implementation's branches.",
+    "provenance": {
+        "workItemId": "pr-9468-de26d7fe77cc791d",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    },
+    "syntheticExampleId": "field-visibility-summary-kdoc"
+}

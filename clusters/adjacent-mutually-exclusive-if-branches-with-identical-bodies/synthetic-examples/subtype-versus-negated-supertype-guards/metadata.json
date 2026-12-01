@@ -1,0 +1,11 @@
+{
+    "id": "subtype-versus-negated-supertype-guards",
+    "fileName": "SubtypeVersusNegatedSupertypeGuards.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ]
+}

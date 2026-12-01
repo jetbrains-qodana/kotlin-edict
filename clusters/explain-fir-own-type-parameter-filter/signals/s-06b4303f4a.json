@@ -1,0 +1,31 @@
+{
+    "id": "s-06b4303f4a",
+    "idempotencyKey": "pr-9416-baac5881fdca2537|0|POSITIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/lazy/resolve/RawFirNonLocalDeclarationBuilder.kt|bf9bb9f6298b5644fb6c5d7cfa7fcebc2eb2c4be|313:313",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/lazy/resolve/RawFirNonLocalDeclarationBuilder.kt",
+        "revision": "bf9bb9f6298b5644fb6c5d7cfa7fcebc2eb2c4be",
+        "expectedRanges": [
+            {
+                "start": 313,
+                "end": 313
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9416,
+        "title": "KT-75375: [FIR] Synthesize type parameters for undeclared constraint names",
+        "discussionMessages": [
+            "/final",
+            "Minor: It's non-trivial to understand the necessity of the comment unless you inspect the commit that added it."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/lazy/resolve/RawFirNonLocalDeclarationBuilder.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/lazy/resolve/RawFirNonLocalDeclarationBuilder.kt\n@@ -310,7 +310,8 @@\n \n         val psi = parent.psi\n         val typeParameters = when (psi) {\n-            // Own type parameters include dangling ones, which have no PSI type parameter\n+            // Own type parameters without the `FirOuterClassTypeParameterRef`s of an inner class.\n+            // Unlike the PSI count, this includes the ones synthesized for undeclared constraint names\n             is KtClassOrObject -> parent.typeParameters.filterIsInstance<FirTypeParameter>()\n             else -> errorWithFirSpecificEntries(\n                 message = \"Expected ${KtClassOrObject::class.simpleName} is not found\",\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9416#discussion_r4466339888"
+    },
+    "label": "POSITIVE",
+    "description": "The comment calls some class type parameters dangling without explaining why the FIR filter differs from counting the PSI declarations.",
+    "provenance": {
+        "workItemId": "pr-9416-baac5881fdca2537",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

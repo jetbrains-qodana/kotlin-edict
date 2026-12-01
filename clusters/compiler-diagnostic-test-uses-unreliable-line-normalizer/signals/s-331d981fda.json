@@ -1,0 +1,32 @@
+{
+    "id": "s-331d981fda",
+    "idempotencyKey": "pr-9529-b1ff1e1887fe949d|0|POSITIVE|native/native.tests/klib-ir-inliner/tests/org/jetbrains/kotlin/konan/test/klib/KlibCliSanityTest.kt|ed2a22e568db66cf4d84bfd52be1424e488499c4|507:507",
+    "fileRevision": {
+        "path": "native/native.tests/klib-ir-inliner/tests/org/jetbrains/kotlin/konan/test/klib/KlibCliSanityTest.kt",
+        "revision": "ed2a22e568db66cf4d84bfd52be1424e488499c4",
+        "expectedRanges": [
+            {
+                "start": 507,
+                "end": 507
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9529,
+        "title": "Introduce `fun softRefCached()` + post-AI-review fixed in the `KlibDAG` machineery",
+        "discussionMessages": [
+            "/final",
+            "I think `convertLineSeparators` is broken \nhttps://pl.kotl.in/BplGwJumP\nCan you fix it and add a dedicated test for it?",
+            "I will use a more reliable replacement here.\r\n\r\n`convertLineSeparators` is better to fix in a separate PR."
+        ],
+        "diffPositiveToNegative": "--- a/native/native.tests/klib-ir-inliner/tests/org/jetbrains/kotlin/konan/test/klib/KlibCliSanityTest.kt\n+++ b/native/native.tests/klib-ir-inliner/tests/org/jetbrains/kotlin/konan/test/klib/KlibCliSanityTest.kt\n@@ -5,6 +5,7 @@\n \n package org.jetbrains.kotlin.konan.test.klib\n \n+import com.intellij.openapi.util.text.StringUtil.convertLineSeparators\n import org.jetbrains.kotlin.backend.common.signatureIndex\n import org.jetbrains.kotlin.cli.common.ExitCode\n import org.jetbrains.kotlin.cli.common.arguments.K2NativeCompilerArguments\n@@ -33,7 +34,6 @@\n import org.jetbrains.kotlin.library.metadata.parsePackageFragment\n import org.jetbrains.kotlin.library.packageFqName\n import org.jetbrains.kotlin.test.services.JUnit5Assertions\n-import org.jetbrains.kotlin.test.util.convertLineSeparators\n import org.jetbrains.kotlin.test.utils.patchManifestAsMap\n import org.jetbrains.kotlin.test.utils.patchManifestToBumpAbiVersion\n import org.jetbrains.kotlin.testFederation.HostDependent\n@@ -503,8 +503,9 @@\n             ${moduleNameToKlibPath.getValue(\"a\")}\n         \"\"\".trimIndent()\n \n-\n-        assertTrue(expectedDiagnostic in compilationToolCall.toolOutput.convertLineSeparators())\n+        assertTrue(expectedDiagnostic in convertLineSeparators(compilationToolCall.toolOutput)) {\n+            \"[$expectedDiagnostic] is not contained in [${compilationToolCall.toolOutput}]\"\n+        }\n     }\n \n     @Test\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9529#discussion_r4472277894"
+    },
+    "label": "POSITIVE",
+    "description": "The multiline compiler diagnostic assertion relies on the unreliable Kotlin test utility for normalizing line separators in tool output.",
+    "provenance": {
+        "workItemId": "pr-9529-b1ff1e1887fe949d",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

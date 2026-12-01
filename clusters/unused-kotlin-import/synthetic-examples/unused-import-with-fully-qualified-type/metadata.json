@@ -1,0 +1,11 @@
+{
+    "id": "unused-import-with-fully-qualified-type",
+    "fileName": "CounterReader.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 1,
+            "end": 1
+        }
+    ]
+}

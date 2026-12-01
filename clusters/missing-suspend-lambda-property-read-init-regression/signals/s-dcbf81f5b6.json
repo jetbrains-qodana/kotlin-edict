@@ -1,0 +1,34 @@
+{
+    "id": "s-dcbf81f5b6",
+    "idempotencyKey": "pr-9500-5e05ea1a25e435fa|0|NEGATIVE|compiler/testData/codegen/box/topLevelInitializtion/suspendLambdaWithSuspendCallReadsPrivateTopLevelProperty.kt|bb8d8927efa9c69296480061bc8ac9da44ecd5b3|27:28,44:47",
+    "fileRevision": {
+        "path": "compiler/testData/codegen/box/topLevelInitializtion/suspendLambdaWithSuspendCallReadsPrivateTopLevelProperty.kt",
+        "revision": "bb8d8927efa9c69296480061bc8ac9da44ecd5b3",
+        "expectedRanges": [
+            {
+                "start": 27,
+                "end": 28
+            },
+            {
+                "start": 44,
+                "end": 47
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9500,
+        "title": "[Wasm] Do not trigger file initialization from bridged doResume",
+        "discussionMessages": [
+            "Shall we test that lambda also sees top level properties initialized?"
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/compiler/testData/codegen/box/topLevelInitializtion/suspendLambdaWithSuspendCallReadsPrivateTopLevelProperty.kt\n@@ -0,0 +1,49 @@\n+// ISSUE: KT-91167\n+// WITH_STDLIB\n+// WITH_COROUTINES\n+// FILE: log.kt\n+\n+var l = \"\"\n+fun log(a: String) {\n+    l += a + \";\"\n+}\n+\n+suspend fun suspendLog(a: String) {\n+    log(a)\n+}\n+\n+// FILE: main.kt\n+import helpers.*\n+import kotlin.coroutines.*\n+\n+fun box(): String {\n+    log(\"S\")\n+    val t = Foo()\n+    log(\"M\")\n+    var result: String? = null\n+    t.action.startCoroutine(handleResultContinuation { result = it })\n+    log(\"E\")\n+\n+    if (result != \"prop value\") return \"Fail result: $result\"\n+    if (l != \"S;Foo init;M;Foo lambda;top-level prop;after read;E;\") return l\n+    return \"OK\"\n+}\n+\n+// FILE: another.kt\n+\n+private val prop = run {\n+    log(\"top-level prop\")\n+    \"prop value\"\n+}\n+\n+class Foo {\n+    init {\n+        log(\"Foo init\")\n+    }\n+    val action: suspend () -> String = {\n+        suspendLog(\"Foo lambda\")\n+        val value = prop\n+        suspendLog(\"after read\")\n+        value\n+    }\n+}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9500#discussion_r4469967207"
+    },
+    "label": "NEGATIVE",
+    "description": "The regression checks that an actual private top-level property read inside a suspend lambda triggers initialization at that read and returns the initialized value.",
+    "provenance": {
+        "workItemId": "pr-9500-5e05ea1a25e435fa",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

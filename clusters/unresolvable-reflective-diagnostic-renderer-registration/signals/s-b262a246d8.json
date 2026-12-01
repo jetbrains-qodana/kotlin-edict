@@ -1,0 +1,31 @@
+{
+    "id": "s-b262a246d8",
+    "idempotencyKey": "pr-9485-a63d2c7f158c2be5|0|POSITIVE|compiler/frontend/src/org/jetbrains/kotlin/diagnostics/rendering/DefaultErrorMessages.java|995875e90240a99443c8c7ba709b2dd892d9959b|45:45",
+    "fileRevision": {
+        "path": "compiler/frontend/src/org/jetbrains/kotlin/diagnostics/rendering/DefaultErrorMessages.java",
+        "revision": "995875e90240a99443c8c7ba709b2dd892d9959b",
+        "expectedRanges": [
+            {
+                "start": 45,
+                "end": 45
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9485,
+        "title": "KT-89438: Remove KonanBuiltIns and simplify dependencies in native frontend",
+        "discussionMessages": [
+            "/final",
+            "This is still referenced in `compiler/frontend/src/org/jetbrains/kotlin/diagnostics/rendering/DefaultErrorMessages.java`"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/frontend/src/org/jetbrains/kotlin/diagnostics/rendering/DefaultErrorMessages.java\n+++ b/compiler/frontend/src/org/jetbrains/kotlin/diagnostics/rendering/DefaultErrorMessages.java\n@@ -41,8 +41,7 @@\n     private static final DiagnosticFactoryToRendererMap MAP = new DiagnosticFactoryToRendererMap(\"Default\");\n \n     private static final List<String> RENDERER_PLATFORM_EXTENSIONS = CollectionsKt.listOf(\n-            \"org.jetbrains.kotlin.resolve.jvm.diagnostics.DefaultErrorMessagesJvm\",\n-            \"org.jetbrains.kotlin.resolve.konan.diagnostics.DefaultErrorMessagesNative\"\n+            \"org.jetbrains.kotlin.resolve.jvm.diagnostics.DefaultErrorMessagesJvm\"\n     );\n \n     private static final List<DiagnosticFactoryToRendererMap> RENDERER_MAPS;\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9485#discussion_r4468851056"
+    },
+    "label": "POSITIVE",
+    "description": "The diagnostic renderer registry still lists a removed Native extension and attempts to load it reflectively during initialization.",
+    "provenance": {
+        "workItemId": "pr-9485-a63d2c7f158c2be5",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

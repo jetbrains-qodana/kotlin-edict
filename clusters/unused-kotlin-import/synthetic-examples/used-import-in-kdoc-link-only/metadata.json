@@ -1,0 +1,6 @@
+{
+    "id": "used-import-in-kdoc-link-only",
+    "fileName": "ConfigLocation.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

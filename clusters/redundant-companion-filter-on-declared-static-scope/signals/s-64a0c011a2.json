@@ -1,0 +1,31 @@
+{
+    "id": "s-64a0c011a2",
+    "idempotencyKey": "pr-9468-dd31bbc9089fb5c0|0|POSITIVE|analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/fields/SymbolLightFieldForProperty.kt|882e2ba37183166c5fc1379d0b790d9322ebd14d|166:166",
+    "fileRevision": {
+        "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/fields/SymbolLightFieldForProperty.kt",
+        "revision": "882e2ba37183166c5fc1379d0b790d9322ebd14d",
+        "expectedRanges": [
+            {
+                "start": 166,
+                "end": 166
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9468,
+        "title": "KT-90856, KT-90857, KT-90878, KT-91107, KT-91110, KT-91127: [SLC] Small companion block-related fixes",
+        "discussionMessages": [
+            "`it.isCompanion` seems redundant",
+            "0eb91f480d26, bd0b94da9a12"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/fields/SymbolLightFieldForProperty.kt\n+++ b/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/fields/SymbolLightFieldForProperty.kt\n@@ -147,23 +150,18 @@\n                 classSymbol.declaredMemberScope\n                     .callables(propertyName)\n                     .filterIsInstance<KaPropertySymbol>()\n-                    .any(KaPropertySymbol::isJvmField) ||\n+                    .any(KaPropertySymbol::hasPublicApiField) ||\n                         (containingClass.isEnum &&\n                                 classSymbol.staticDeclaredMemberScope\n                                     .callables(propertyName)\n                                     .filterIsInstance<KaEnumEntrySymbol>()\n                                     .any())\n             } else {\n-                classSymbol.companionObject\n-                    ?.declaredMemberScope\n-                    ?.callables(propertyName)\n-                    ?.filterIsInstance<KaPropertySymbol>()\n-                    .orEmpty()\n-                    .any() ||\n-                        classSymbol.staticDeclaredMemberScope\n-                            .callables(propertyName)\n-                            .filterIsInstance<KaPropertySymbol>()\n-                            .any { it.isCompanion && it.hasFieldWithSameName(isDelegated) }\n+                val companionObjectProperties = classSymbol.companionObject?.declaredMemberScope?.callables(propertyName).orEmpty()\n+                val companionBlockProperties = classSymbol.staticDeclaredMemberScope.callables(propertyName)\n+                (companionObjectProperties + companionBlockProperties)\n+                    .filterIsInstance<KaPropertySymbol>()\n+                    .any { it.hasFieldWithSameName(isDelegated) }\n             }\n         }\n     }\n@@ -181,9 +179,3 @@\n \n     private fun computeModifiers(modifier: String): Map<String, Boolean>? = when (modifier) {\n         in GranularModifiersBox.VISIBILITY_MODIFIERS -> {\n-            val visibility = withPropertySymbol { propertySymbol ->\n-                when {\n-                    propertySymbol.visibility == KaSymbolVisibility.PRIVATE -> PsiModifier.PRIVATE\n-                    propertySymbol.canHaveNonPrivateField -> {\n-                        val declaration = propertySymbol.setter ?: propertySymbol\n-                        declaration.toPsiVisibilityForMember()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9468#discussion_r4466215133"
+    },
+    "label": "POSITIVE",
+    "description": "Instance-field clash detection redundantly checks the companion flag when testing same-name properties already obtained from the class's declared static scope.",
+    "provenance": {
+        "workItemId": "pr-9468-dd31bbc9089fb5c0",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

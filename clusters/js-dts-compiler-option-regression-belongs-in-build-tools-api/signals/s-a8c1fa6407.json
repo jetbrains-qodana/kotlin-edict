@@ -1,0 +1,39 @@
+{
+    "id": "s-a8c1fa6407",
+    "idempotencyKey": "pr-9123-6d583701652055a6|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/Kotlin2JsGradlePluginIT.kt|b6e51c20563e52b28c7efc14ee69442f01922638|76:76,81:81,91:91",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/Kotlin2JsGradlePluginIT.kt",
+        "revision": "b6e51c20563e52b28c7efc14ee69442f01922638",
+        "expectedRanges": [
+            {
+                "start": 76,
+                "end": 76
+            },
+            {
+                "start": 81,
+                "end": 81
+            },
+            {
+                "start": 91,
+                "end": 91
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9123,
+        "title": "KT-90366: Fix flag usage in AA-based DTS generator and add related test",
+        "discussionMessages": [
+            "Can the fix be tested in BTA instead of KGP?\n\nKotlin Support Helper created an example test `compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/NonIncrementalCompilationSmokeTest.kt`.\nhttps://youtrack.jetbrains.com/issue/KT-90366/Xdts-use-unknown-instead-any-is-ignored-by-the-new-GenerateTypeScriptDefinitions-task#focus=Change-27-14537623.0-0",
+            "Done ✅"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/Kotlin2JsGradlePluginIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/Kotlin2JsGradlePluginIT.kt\n@@ -60,39 +64,48 @@\n         }\n     }\n \n+    @MustRunOnChangesInJs\n     @DisplayName(\"TS type declarations are generated using the rich TypeScript schema\")\n     @GradleTest\n     fun generateDtsWithRichTypeScriptSchema(gradleVersion: GradleVersion) {\n         project(\"kotlin2JsIrDtsGeneration\", gradleVersion) {\n-            val dts = projectPath.resolve(\"build/js/packages/kotlin2JsIrDtsGeneration/kotlin/kotlin2JsIrDtsGeneration.d.ts\")\n-\n             gradleProperties.appendText(\"\\nkotlin.js.generateRichTypeScriptDeclarations=true\\n\")\n+            buildScriptInjection {\n+                kotlinMultiplatform.js {\n+                    compilerOptions {\n+                        freeCompilerArgs.set(listOf(\"-Xexport-kdoc\"))\n+                    }\n+                }\n+            }\n             build(\"assemble\") {\n+                val dts = projectPath.resolve(\"build/js/packages/kotlin2JsIrDtsGeneration/kotlin/kotlin2JsIrDtsGeneration.d.ts\")\n+\n                 assertOutputContains(\"GenerateTypeScriptDefinitions\")\n \n                 assertFileExists(dts)\n                 assertFileContains(dts, \"function bar(): string\")\n                 assertFileContains(dts, \"A declaration generated from KLIB metadata.\")\n-                assertFileContains(dts, \"function identity(value: any): any\")\n             }\n-\n             buildScriptInjection {\n                 kotlinMultiplatform.js {\n-                    compilerOptions.freeCompilerArgs.add(\"-Xdts-use-unknown-instead-any\")\n+                    compilerOptions {\n+                        freeCompilerArgs.set(listOf(\"-XXLanguage:+ExportKDocDocumentationToKlib\"))\n+                    }\n                 }\n             }\n+            build(\"assemble\") {\n+                val dts = projectPath.resolve(\"build/js/packages/kotlin2JsIrDtsGeneration/kotlin/kotlin2JsIrDtsGeneration.d.ts\")\n \n-            build(\"assemble\") {\n                 assertOutputContains(\"GenerateTypeScriptDefinitions\")\n \n                 assertFileExists(dts)\n                 assertFileContains(dts, \"function bar(): string\")\n                 assertFileContains(dts, \"A declaration generated from KLIB metadata.\")\n-                assertFileContains(dts, \"function identity(value: NonNullable<unknown>): NonNullable<unknown>\")\n             }\n         }\n     }\n \n+    @MustRunOnChangesInJs\n     @DisplayName(\"TS type declarations are generated with the right extension for ES modules\")\n     @GradleTest\n     fun generateDtsWithEsModules(gradleVersion: GradleVersion) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9123#discussion_r4399588400"
+    },
+    "label": "POSITIVE",
+    "description": "The regression for the rich TypeScript generator's unknown-instead-of-any option is tested through Gradle assemble rather than at the Build Tools API layer that forwards the option.",
+    "provenance": {
+        "workItemId": "pr-9123-6d583701652055a6",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

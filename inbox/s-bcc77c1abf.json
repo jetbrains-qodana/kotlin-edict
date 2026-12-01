@@ -1,0 +1,30 @@
+{
+    "id": "s-bcc77c1abf",
+    "idempotencyKey": "pr-9483-837f3db57688430f|1|NEGATIVE|repo/gradle-build-conventions/buildsrc-compat/src/main/kotlin/share-foreign-java-nullability-annotations.gradle.kts|4e10721a34d14029556bd985a486b28d2644b59d|21:21",
+    "fileRevision": {
+        "path": "repo/gradle-build-conventions/buildsrc-compat/src/main/kotlin/share-foreign-java-nullability-annotations.gradle.kts",
+        "revision": "4e10721a34d14029556bd985a486b28d2644b59d",
+        "expectedRanges": [
+            {
+                "start": 21,
+                "end": 21
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9483,
+        "title": "Merge analysis tests into jvm tests module and clean up test configurations",
+        "discussionMessages": [
+            "```suggestion\ntasks.withType<Test>().configureEach {\n```"
+        ],
+        "diffPositiveToNegative": "--- a/repo/gradle-build-conventions/buildsrc-compat/src/main/kotlin/share-foreign-java-nullability-annotations.gradle.kts\n+++ b/repo/gradle-build-conventions/buildsrc-compat/src/main/kotlin/share-foreign-java-nullability-annotations.gradle.kts\n@@ -18,7 +18,7 @@\n     extendsFrom(thirdPartyAnnotationsClasspath)\n }\n \n-tasks.withType<Test> {\n+tasks.withType<Test>().configureEach {\n     val annotationsFiles: FileCollection =\n         thirdPartyAnnotationsClasspathResolver\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9483#discussion_r4454954689"
+    },
+    "label": "NEGATIVE",
+    "description": "Using configureEach on the filtered Gradle Test tasks defers configuration until each task is realized.",
+    "provenance": {
+        "workItemId": "pr-9483-837f3db57688430f",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

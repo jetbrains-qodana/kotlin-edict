@@ -1,0 +1,33 @@
+{
+    "id": "s-415550fedf",
+    "idempotencyKey": "pr-9428-9621ddd2d9dfca8e|1|NEGATIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt|24ab32f0a30ae8d6a73cea238ec749137cb99dab|2677:2681",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt",
+        "revision": "24ab32f0a30ae8d6a73cea238ec749137cb99dab",
+        "expectedRanges": [
+            {
+                "start": 2677,
+                "end": 2681
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9428,
+        "title": "[FIR] Inline value class: migration warnings / errors",
+        "discussionMessages": [
+            "This seems quite long to me, I'd rather go straight to the point. Also note that the names of features are considered more or less internal.\n\n```suggestion\n                Value classes will no longer be inline by default in a future release.\n                - To preserve the inline behavior, mark it as 'inline value class'.\n                - To migrate to a full value class, add '${featureToEnablingFlagMap[FullValueClasses]}' to the compiler arguments.\n                \n                For more information, see the corresponding https://kotl.in/inline-value-classes and\n                https://kotl.in/full-value-classes language proposals.\n```",
+            "> Also note that the names of features are considered more or less internal.\r\n\r\nWell, we use them in `UNSUPPORTED_FEATURE` and this diagnostic somewhat resembles it",
+            "I'll stick to \r\n```\r\nValue classes will no longer be inline by default in a future release.\r\n    - To preserve the inline behavior, mark it as 'inline value class'.\r\n    - To migrate to a full value class, enable the experimental 'full value classes' feature by supplying the '${featureToEnablingFlagMap[FullValueClasses]}' compiler argument, but note that no stability guarantees are provided for it.\r\n                \r\nFor more information, see the corresponding https://kotl.in/inline-value-classes and\r\nhttps://kotl.in/full-value-classes language proposals.\r\n```",
+            "Sounds good to me :+1:"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt\n@@ -2670,18 +2670,15 @@\n         map.put(INNER_CLASS_INSIDE_VALUE_CLASS, \"{0} class cannot have inner classes.\", STRING)\n         map.put(VALUE_CLASS_CANNOT_BE_CLONEABLE, \"Value class cannot be 'Cloneable'.\")\n \n-        map.put(VALUE_CLASS_WITHOUT_JVM_INLINE_ANNOTATION, \"Value classes without '@JvmInline' annotation are not yet supported.\")\n+        map.put(VALUE_CLASS_WITHOUT_JVM_INLINE_ANNOTATION, \"Value classes without '@JvmInline' annotation are not supported.\")\n         map.put(\n             INLINE_VALUE_CLASS_WITHOUT_EXPLICIT_INLINE,\n             \"\"\"\n-                This declaration will change its behavior in a future release.\n-\n-                A class declared as 'value class' is implicitly an inline value class.\n-                However, with full value classes support enabled, it will become a full value class instead.\n-                 - To preserve the current behavior, use explicit 'inline value class' syntax.\n-                 - To enable experimental '${LanguageFeature.FullValueClasses.presentableName}' feature,\n-                supply the '${featureToEnablingFlagMap[FullValueClasses]}' compiler argument,\n-                but note that no stability guarantees are provided for it.\n+                Value classes will no longer be inline by default in a future release.\n+                 - To preserve the inline behavior, mark it as 'inline value class'.\n+                 - To migrate to a full value class, enable the experimental\n+                   '${LanguageFeature.FullValueClasses.presentableName}' feature by supplying the '${featureToEnablingFlagMap[FullValueClasses]}'\n+                   compiler argument, but note that no stability guarantees are provided for it.\n \n                 For more information, see the corresponding https://kotl.in/inline-value-classes and\n                 https://kotl.in/full-value-classes language proposals.\n@@ -3009,13 +3006,13 @@\n         )\n         map.put(\n             INLINE_CLASS_DEPRECATED,\n-            \"''inline'' modifier is deprecated. Use {0} instead.\"\n+            \"Standalone ''inline'' modifier for classes is deprecated. Use {0} instead.\"\n                 .toDeprecationWarningMessage(LanguageFeature.ExplicitInlineValueClassesSyntaxRequiredOnAllPlatforms),\n             STRING,\n         )\n         map.put(\n             INLINE_CLASS_DEPRECATED_ERROR,\n-            \"''inline'' modifier is deprecated. Use {0} instead.\",\n+            \"Standalone ''inline'' modifier for classes is deprecated. Use {0} instead.\",\n             STRING,\n         )\n         map.put(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9428#discussion_r4465578171"
+    },
+    "label": "NEGATIVE",
+    "description": "The migration warning leads with the end of implicit inline behavior and gives separate actions for preserving it and opting into experimental full value classes.",
+    "provenance": {
+        "workItemId": "pr-9428-9621ddd2d9dfca8e",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

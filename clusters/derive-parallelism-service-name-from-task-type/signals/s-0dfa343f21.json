@@ -1,0 +1,35 @@
+{
+    "id": "s-0dfa343f21",
+    "idempotencyKey": "pr-9317-447e90381dcbea1a|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt|d832f9d2a318e6be803056b271da7a9f49f3d7b3|36:36,40:40",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt",
+        "revision": "d832f9d2a318e6be803056b271da7a9f49f3d7b3",
+        "expectedRanges": [
+            {
+                "start": 36,
+                "end": 36
+            },
+            {
+                "start": 40,
+                "end": 40
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9317,
+        "title": "[Gradle] Introduce a BuildService for limiting parallelism of Native tasks",
+        "discussionMessages": [
+            "Can we redo this to not take a String parameter and make it instead derive the id from the task type that will be passed as something like `inline fun <reified T: Task> T.limitParallelism(taskType = T::class, maxParallelUsages: Int)`?",
+            "Sure, addressed."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt\n@@ -37,12 +33,18 @@\n+ * Tasks of [taskType] must declare [Task.usesService] with the returned provider.\n  */\n internal fun Project.registerKotlinNativeParallelismLimitService(\n-    name: String,\n+    taskType: Class<out Task>,\n     maxParallelUsages: Int,\n ): Provider<out BuildService<*>> =\n     gradle.sharedServices.registerIfAbsent(\n-        \"$PARALLELISM_LIMIT_SERVICE_NAME$name\",\n+        parallelismLimitServiceName(taskType),\n         KotlinNativeToolParallelismLimitService::class.java\n     ) { spec ->\n         spec.maxParallelUsages.set(maxParallelUsages)\n     }\n \n+internal fun parallelismLimitServiceName(taskType: Class<out Task>): String =\n+    \"$PARALLELISM_LIMIT_SERVICE_NAME${taskType.simpleName}\"\n+\n+/**\n+ * Makes [KotlinNativeCompile], [KotlinNativeLink] and [CInteropCommonizerTask] use their parallelism limit service,\n@@ -48,0 +58,6 @@\n+\n+private inline fun <reified T : Task> Project.limitParallelismOf(maxParallelUsages: Int?) {\n+    if (maxParallelUsages == null) return\n+    val limitService = registerKotlinNativeParallelismLimitService(T::class.java, maxParallelUsages)\n+    tasks.withType<T>().configureEach { it.usesService(limitService) }\n+}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9317#discussion_r4457533969"
+    },
+    "label": "NEGATIVE",
+    "description": "The task-specific parallelism service takes the task class and derives its registration name suffix from that class.",
+    "provenance": {
+        "workItemId": "pr-9317-447e90381dcbea1a",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

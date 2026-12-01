@@ -1,0 +1,32 @@
+{
+    "id": "s-99d6553388",
+    "idempotencyKey": "pr-9440-1ea5f3cbf1805247|1|NEGATIVE|compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/util/IrUtils.kt|5335cf664e5dc5fb62d8d3ba74a8e74d518a1700|1421:1424",
+    "fileRevision": {
+        "path": "compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/util/IrUtils.kt",
+        "revision": "5335cf664e5dc5fb62d8d3ba74a8e74d518a1700",
+        "expectedRanges": [
+            {
+                "start": 1421,
+                "end": 1424
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9440,
+        "title": "Lombok: fix of KT-90741 and various problems with type arguments around it",
+        "discussionMessages": [
+            "Maybe worth renaming it to `isEquals` and dropping the old version.",
+            "I agree we should merge `isEqualsInheritedFromAny` and `isEquals` in some way. The `hasShape` should probably be added to all of the `Any`-inherited `isX()` functions above and this function removed. Might have a wider impact, though, not sure if it's something the frontend team should tackle.",
+            "Agree about unification. Feel free to create a ticket for the common BE team if this is out of scope of this MR"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/util/IrUtils.kt\n+++ b/compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/util/IrUtils.kt\n@@ -1,5 +1,5 @@\n /*\n- * Copyright 2010-2024 JetBrains s.r.o. and Kotlin Programming Language contributors.\n+ * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.\n  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n  */\n \n@@ -419,10 +419,10 @@\n inline fun <reified T : IrDeclaration> IrDeclarationContainer.findDeclaration(predicate: (T) -> Boolean): T? =\n     declarations.find { it is T && predicate(it) } as? T\n \n-fun IrValueParameter.hasDefaultValue(): Boolean = DFS.ifAny(\n+fun IrValueParameter.hasDefaultValue(predicate: (IrValueParameter) -> Boolean = { it.defaultValue != null }): Boolean = DFS.ifAny(\n     listOf(this),\n     { current -> (current.parent as? IrSimpleFunction)?.overriddenSymbols?.map { it.owner.parameters[current.indexInParameters] } ?: listOf() },\n-    { current -> current.defaultValue != null }\n+    predicate,\n )\n \n @ObsoleteDescriptorBasedAPI\n@@ -1411,18 +1411,17 @@\n }\n \n fun IrFunction.isToString(): Boolean =\n-    name == OperatorNameConventions.TO_STRING && nonDispatchParameters.isEmpty()\n+    name == OperatorNameConventions.TO_STRING &&\n+            hasShape(dispatchReceiver = true, regularParameters = 0)\n \n fun IrFunction.isHashCode() =\n-    name == OperatorNameConventions.HASH_CODE && nonDispatchParameters.isEmpty()\n+    name == OperatorNameConventions.HASH_CODE &&\n+            hasShape(dispatchReceiver = true, regularParameters = 0)\n \n-fun IrFunction.isEquals() =\n-    name == OperatorNameConventions.EQUALS && nonDispatchParameters.singleOrNull()?.type?.isNullableAny() == true\n-\n-fun IrFunction.isEqualsInheritedFromAny(): Boolean =\n+fun IrFunction.isEquals(): Boolean =\n     name == OperatorNameConventions.EQUALS &&\n             hasShape(dispatchReceiver = true, regularParameters = 1) &&\n             parameters[1].type.isNullableAny()\n \n val IrFunction.isValueClassTypedEquals: Boolean\n     get() {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9440#discussion_r4424921162"
+    },
+    "label": "NEGATIVE",
+    "description": "A single IR equals predicate checks for a dispatch receiver and exactly one regular nullable-Any parameter, replacing the two inconsistent predicates.",
+    "provenance": {
+        "workItemId": "pr-9440-1ea5f3cbf1805247",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

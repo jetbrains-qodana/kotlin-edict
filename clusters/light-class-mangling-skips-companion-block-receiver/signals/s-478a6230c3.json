@@ -1,0 +1,31 @@
+{
+    "id": "s-478a6230c3",
+    "idempotencyKey": "pr-9468-1b4916687ab8f43d|1|NEGATIVE|analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/symbolLightClassUtils.kt|9ae83dc66a46403d5120db3dbce994214fa26929|816:816",
+    "fileRevision": {
+        "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/symbolLightClassUtils.kt",
+        "revision": "9ae83dc66a46403d5120db3dbce994214fa26929",
+        "expectedRanges": [
+            {
+                "start": 816,
+                "end": 816
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9468,
+        "title": "KT-90856, KT-90857, KT-90878, KT-91107, KT-91110, KT-91127: [SLC] Small companion block-related fixes",
+        "discussionMessages": [
+            "`isCompanion` is not only about companion extensions, but also about companion blocks, where the receiver is a regular parameter.",
+            "c62d1f70eb0e"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/symbolLightClassUtils.kt\n+++ b/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/symbolLightClassUtils.kt\n@@ -797,7 +806,6 @@\n  * or a value parameter picked by [valueParameterPickMask], unless [skipValueParametersCheck] is `true`. A companion extension has no\n  * receiver parameter on the JVM, see `SymbolLightParameterForReceiver`.\n  */\n-context(_: KaSession)\n private inline fun hasInlineClassInParameterPosition(\n     callableSymbol: KaCallableSymbol,\n     skipValueParametersCheck: Boolean,\n@@ -805,7 +813,7 @@\n     predicate: (KaType) -> Boolean,\n ): Boolean {\n     val receiverType = callableSymbol.receiverType\n-    if (receiverType != null && !callableSymbol.isCompanion && predicate(receiverType)) return true\n+    if (receiverType != null && !callableSymbol.isCompanionExtension && predicate(receiverType)) return true\n     if (callableSymbol.contextParameters.any { predicate(it.returnType) }) return true\n     if (!skipValueParametersCheck && callableSymbol is KaFunctionSymbol) {\n         return callableSymbol.valueParameters.withIndex().any { [index, valueParameter] ->\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9468#discussion_r4466088244"
+    },
+    "label": "NEGATIVE",
+    "description": "The inline-class mangling check skips the receiver only for companion extensions, whose receiver is not a JVM parameter.",
+    "provenance": {
+        "workItemId": "pr-9468-1b4916687ab8f43d",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

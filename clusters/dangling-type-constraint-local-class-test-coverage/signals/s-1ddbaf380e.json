@@ -1,0 +1,35 @@
+{
+    "id": "s-1ddbaf380e",
+    "idempotencyKey": "pr-9416-a32cb4216f7a9ffe|0|NEGATIVE|compiler/testData/diagnostics/tests/typeParameters/danglingTypeConstraints.kt|e3010c7537be9ef52bdf007e86105511ea5a4629|93:94,96:97",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/typeParameters/danglingTypeConstraints.kt",
+        "revision": "e3010c7537be9ef52bdf007e86105511ea5a4629",
+        "expectedRanges": [
+            {
+                "start": 93,
+                "end": 94
+            },
+            {
+                "start": 96,
+                "end": 97
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9416,
+        "title": "KT-75375: [FIR] Synthesize type parameters for undeclared constraint names",
+        "discussionMessages": [
+            "/final",
+            "I would also add a test with a local class."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/tests/typeParameters/danglingTypeConstraints.kt\n+++ b/compiler/testData/diagnostics/tests/typeParameters/danglingTypeConstraints.kt\n@@ -89,6 +89,14 @@\n     local(1, \"\")\n }\n \n+fun <R> localClass(r: R) {\n+    class Local<T> where <!NAME_IN_CONSTRAINT_IS_NOT_A_TYPE_PARAMETER(\"AA; Local\")!>AA<!> : Number {\n+        fun get(a: AA, t: T, r: R): AA = a\n+    }\n+    Local<String, Int>().get(1, \"\", r)\n+    <!CANNOT_INFER_PARAMETER_TYPE(\"AA\")!>Local<!><!WRONG_NUMBER_OF_TYPE_ARGUMENTS(\"2; constructor<T, AA : Number>(): Local<T, AA, R>\")!><String><!>().get(1, \"\", r)\n+}\n+\n class EmptyTypeParameters<<!SYNTAX(\": Type parameter declaration expected\")!><!>> where <!NAME_IN_CONSTRAINT_IS_NOT_A_TYPE_PARAMETER(\"AA; EmptyTypeParameters\")!>AA<!> : Any\n \n class GenericThrowable<<!SYNTAX(\": Type parameter declaration expected\")!><!>> : Throwable() where <!NAME_IN_CONSTRAINT_IS_NOT_A_TYPE_PARAMETER(\"AA; GenericThrowable\")!>AA<!> : Any\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9416#discussion_r4466641222"
+    },
+    "label": "NEGATIVE",
+    "description": "The diagnostic test covers an undeclared constraint name on a local class, including member use and constructor calls with both complete and insufficient type arguments.",
+    "provenance": {
+        "workItemId": "pr-9416-a32cb4216f7a9ffe",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

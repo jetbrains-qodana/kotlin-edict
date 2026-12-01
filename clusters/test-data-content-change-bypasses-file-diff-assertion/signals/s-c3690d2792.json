@@ -1,0 +1,34 @@
+{
+    "id": "s-c3690d2792",
+    "idempotencyKey": "pr-9557-f726a626329bdb86|0|POSITIVE|compiler/tests-common-new/testFixtures/org/jetbrains/kotlin/test/frontend/fir/TagsGeneratorChecker.kt|07b5c525e2f4369c19b2ccc6fe5a867e42dd365b|95:98",
+    "fileRevision": {
+        "path": "compiler/tests-common-new/testFixtures/org/jetbrains/kotlin/test/frontend/fir/TagsGeneratorChecker.kt",
+        "revision": "07b5c525e2f4369c19b2ccc6fe5a867e42dd365b",
+        "expectedRanges": [
+            {
+                "start": 95,
+                "end": 98
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9557,
+        "title": "[Test Infra] Use assertEqualsToFile in tag generator",
+        "discussionMessages": [
+            "How would it work in practice if I have some test data difference (e.g. some diagnostic must be inserted)  _and_ don't have tags at the same time. Would I need to run the test twice with `updateTestData=true` in this case? ",
+            "If you're using `updateTestData=true`, you'd need to run it twice. But currently, you also have to run it twice, so it doesn't become worse. My prefferred approach is to use `Apply Diffs` from the devkit plugin. It will merge the diffs if they're not conflicting.",
+            "Btw, it's not uncommon to have multiple diffs in one failure and `updateTestData=true` is never working well, which is why I'm never using it.",
+            "> But currently, you also have to run it twice, so it doesn't become worse.\r\n\r\nYes, sure\r\n\r\n> My prefferred approach is to use Apply Diffs from the devkit plugin.\r\n\r\nYep, that's what I'm doing, but I believe agents normally run with `updateTestData=true`",
+            "Actually, I probably should update `AGENTS.md`."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/tests-common-new/testFixtures/org/jetbrains/kotlin/test/frontend/fir/TagsGeneratorChecker.kt\n+++ b/compiler/tests-common-new/testFixtures/org/jetbrains/kotlin/test/frontend/fir/TagsGeneratorChecker.kt\n@@ -83,20 +83,11 @@\n             val testDataFileContent = testDataFile.readText()\n             if (testDataFileContent.contains(TAG_PREFIX)) return\n \n-            if (isTeamCityBuild) {\n-                testServices.assertions.fail {\n-                    \"\"\"GENERATED_FIR_TAGS are missing for file ${testDataFile.name}.\n-                        |Please rerun the test locally to generate tags.\"\"\".trimMargin()\n-                }\n-            }\n-\n-            val wrappedTagComment = formatTagsAsMultilineComment()\n-\n-            testDataFile.writer().use {\n-                it.append(testDataFileContent.trim())\n-                it.append(\"\\n\\n\")\n-                it.appendLine(wrappedTagComment)\n-            }\n+            testServices.assertions.assertEqualsToFile(testDataFile, buildString {\n+                append(testDataFileContent.trim())\n+                append(\"\\n\\n\")\n+                appendLine(formatTagsAsMultilineComment())\n+            })\n         }\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9557#discussion_r4478919033"
+    },
+    "label": "POSITIVE",
+    "description": "The FIR tag checker writes the golden file directly in a local run and reports a text-only failure in CI, rather than exposing the missing tags as a file comparison diff.",
+    "provenance": {
+        "workItemId": "pr-9557-f726a626329bdb86",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-c3303cbc0f",
+    "idempotencyKey": "pr-9428-0cf78073d19fa570|0|POSITIVE|core/language.version-settings/src/org/jetbrains/kotlin/config/LanguageVersionSettings.kt|2c46fb6aecf9610203b08e3ed3ea1948cc7e9547|581:581",
+    "fileRevision": {
+        "path": "core/language.version-settings/src/org/jetbrains/kotlin/config/LanguageVersionSettings.kt",
+        "revision": "2c46fb6aecf9610203b08e3ed3ea1948cc7e9547",
+        "expectedRanges": [
+            {
+                "start": 581,
+                "end": 581
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9428,
+        "title": "[FIR] Inline value class: migration warnings / errors",
+        "discussionMessages": [
+            "Should we bind this feature with `ExplicitInlineValueClassesSyntax`? Probably it should be a required base."
+        ],
+        "diffPositiveToNegative": "--- a/core/language.version-settings/src/org/jetbrains/kotlin/config/LanguageVersionSettings.kt\n+++ b/core/language.version-settings/src/org/jetbrains/kotlin/config/LanguageVersionSettings.kt\n@@ -572,13 +572,21 @@\n \n     // 2.6\n \n+    CallableReferencesWithBoundCompanionDontWinOverDefaultImports(sinceVersion = KOTLIN_2_6, \"KT-86000\"),\n     ReportReificationProblemsInDnnAndFlexible(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, \"KTLC-399\"),\n     ForbidSamConstructorCallsWithMissingDependencySupertype(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, \"KT-81075\"),\n     ExplicitContextArguments(sinceVersion = KOTLIN_2_6, issue = \"KT-81684\"),\n     ForbidJavaClassPropertyReferences(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, \"KTLC-375\"),\n     ForbidNonTopLevelEagerInitialization(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, \"KT-89476\"),\n     ReportSubclassCantCallCompanionProtectedNonStaticWithGenerics(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, \"KTLC-412\"),\n-    ExplicitInlineValueClassesSyntaxRequiredOnAllPlatforms(KOTLIN_2_6, enabledInProgressiveMode = true, issue = \"KT-89772\"),\n+    AvoidStarProjectingSupertypeOfRecursiveCapturedTypes(sinceVersion = KOTLIN_2_6, \"KT-88674\"),\n+    ConsiderUseSiteRecursiveBoundsOnCapturedTypes(sinceVersion = KOTLIN_2_6, \"KT-90176\"),\n+    ExplicitInlineValueClassesSyntaxRequiredOnAllPlatforms(KOTLIN_2_6, enabledInProgressiveMode = true, issue = \"KT-89772\") {\n+        context(context: CrossFeatureChecksResultsCollector)\n+        override fun crossFeatureChecks() {\n+            checkEnabledLaterThan(ExplicitInlineValueClassesSyntax)\n+        }\n+    },\n     ConcurrentMapPurelyImplemented(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, \"KTLC-416\"),\n     ForbidUselessTypeArgumentsIn26(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, \"KTLC-390\"),\n     EnforceMissingNamedArgumentsOnJavaAnnotation(sinceVersion = KOTLIN_2_6, enabledInProgressiveMode = true, \"KTLC-418\"),\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9428#discussion_r4444002598"
+    },
+    "label": "POSITIVE",
+    "description": "The feature requiring explicit inline value class syntax declares no ordering constraint on the feature that introduces the syntax.",
+    "provenance": {
+        "workItemId": "pr-9428-0cf78073d19fa570",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

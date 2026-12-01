@@ -1,0 +1,32 @@
+{
+    "id": "s-9ee304c714",
+    "idempotencyKey": "pr-9391-18dcd0ee93cdd564|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeWorkersIT.kt|ecb1fd508a51fc1818337aa2ded50d88351cc887|47:47",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeWorkersIT.kt",
+        "revision": "ecb1fd508a51fc1818337aa2ded50d88351cc887",
+        "expectedRanges": [
+            {
+                "start": 47,
+                "end": 47
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9391,
+        "title": "[KT-90663] Introduce a testing strategy for Native tasks parallelism",
+        "discussionMessages": [
+            "Nice, I like it! One can argue this tests Gradle internals, but IMO it's a nice regression test for the plugin code, as well as for changes in Gradle's newer versions.",
+            "Let's run a copy of this test with CC enabled as well? With CC disabled, this test allows us to verify that tasks are parallelized when we use Workers (they'd otherwise run serially), and with CC enabled we can verify that our parallelism limiting logic works correctly (without it all tasks would run in parallel, assuming org.gradle.workers.max is higher than task instances count).",
+            "I have added the test case. I think it is a good test to check both CC disabled and enabled respect the set `# maxWorker` for tasks. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeWorkersIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeWorkersIT.kt\n@@ -58,5 +40,3 @@\n-                    \"\"\".trimIndent()\n-                )\n+    fun testNativeTaskParallelismIsCappedWithConfigurationCacheDisabled(gradleVersion: GradleVersion) =\n+        assertNativeTaskParallelismIsCapped(gradleVersion, IsolatedProjectsMode.DISABLED,ConfigurationCacheValue.DISABLED)\n \n-                project.applyMultiplatform {\n-                    iosX64 {\n@@ -107,2 +45,6 @@\n     @OsCondition(supportedOn = [OS.MAC], enabledOnCI = [OS.MAC])\n-    fun testNativeTaskParallelismIsCappedByMaxWorkersProperties(gradleVersion: GradleVersion) {\n+    fun testNativeTaskParallelismIsCappedWithConfigurationCacheEnabled(gradleVersion: GradleVersion) =\n+        assertNativeTaskParallelismIsCapped(gradleVersion, IsolatedProjectsMode.ENABLED, ConfigurationCacheValue.ENABLED)\n+\n+    private fun assertNativeTaskParallelismIsCapped(\n+        gradleVersion: GradleVersion,\n@@ -110,7 +55,7 @@\n         val linkMaxWorkers = 2\n         val commonizeCInteropMaxWorkers = 2\n         val buildOptions = defaultBuildOptions.copy(\n-            configurationCache = ConfigurationCacheValue.DISABLED,\n-            isolatedProjects = IsolatedProjectsMode.DISABLED,\n-            maxWorkers = maxOf(compileMaxWorkers, linkMaxWorkers, commonizeCInteropMaxWorkers) + 1,\n+            configurationCache = configurationCache,\n+            isolatedProjects = isolatedProjectsMode,\n+            maxWorkers = compileMaxWorkers + linkMaxWorkers + commonizeCInteropMaxWorkers + 1,\n         )\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9391#discussion_r4414054817"
+    },
+    "label": "NEGATIVE",
+    "description": "The cache-enabled case runs the same Native worker-limit assertions as the cache-disabled case.",
+    "provenance": {
+        "workItemId": "pr-9391-18dcd0ee93cdd564",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

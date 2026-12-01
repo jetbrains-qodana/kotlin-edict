@@ -1,0 +1,6 @@
+{
+    "id": "used-path-division-operator-import",
+    "fileName": "CacheDirectory.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

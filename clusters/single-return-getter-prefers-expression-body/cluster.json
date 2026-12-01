@@ -1,0 +1,5 @@
+{
+    "id": "single-return-getter-prefers-expression-body",
+    "language": "Kotlin",
+    "status": "Pending"
+}

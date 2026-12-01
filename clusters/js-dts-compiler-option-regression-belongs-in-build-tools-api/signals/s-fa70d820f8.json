@@ -1,0 +1,35 @@
+{
+    "id": "s-fa70d820f8",
+    "idempotencyKey": "pr-9123-6d583701652055a6|1|NEGATIVE|compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/NonIncrementalCompilationSmokeTest.kt|3f3069e778cad0c556e059116af418e2102c6d37|194:194,199:200",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/NonIncrementalCompilationSmokeTest.kt",
+        "revision": "3f3069e778cad0c556e059116af418e2102c6d37",
+        "expectedRanges": [
+            {
+                "start": 194,
+                "end": 194
+            },
+            {
+                "start": 199,
+                "end": 200
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9123,
+        "title": "KT-90366: Fix flag usage in AA-based DTS generator and add related test",
+        "discussionMessages": [
+            "Can the fix be tested in BTA instead of KGP?\n\nKotlin Support Helper created an example test `compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/NonIncrementalCompilationSmokeTest.kt`.\nhttps://youtrack.jetbrains.com/issue/KT-90366/Xdts-use-unknown-instead-any-is-ignored-by-the-new-GenerateTypeScriptDefinitions-task#focus=Change-27-14537623.0-0",
+            "Done ✅"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/NonIncrementalCompilationSmokeTest.kt\n+++ b/compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/NonIncrementalCompilationSmokeTest.kt\n@@ -8,6 +8,7 @@\n import org.jetbrains.kotlin.buildtools.api.RemovedCompilerArgument\n import org.jetbrains.kotlin.buildtools.api.arguments.ExperimentalCompilerArgument\n import org.jetbrains.kotlin.buildtools.api.arguments.JsCompilerArguments.Companion.X_EXPORT_KDOC\n+import org.jetbrains.kotlin.buildtools.api.arguments.JsCompilerLinkingArguments.Companion.X_DTS_USE_UNKNOWN_INSTEAD_ANY\n import org.jetbrains.kotlin.buildtools.api.arguments.JvmCompilerArguments\n import org.jetbrains.kotlin.buildtools.tests.compilation.BaseCompilationTest\n import org.jetbrains.kotlin.buildtools.tests.compilation.assertions.assertLogContainsSubstringExactlyTimes\n@@ -170,4 +173,31 @@\n             assertTrue(\"* A declaration generated from KLIB metadata.\" in dts)\n         }\n     }\n+\n+    @DisplayName(\"Rich d.ts generation exports Any and dynamic as unknown when EXPORT_UNTYPED_AS_UNKNOWN is set\")\n+    @BtaV2StrategyAgnosticCompilationTest\n+    @TestMetadata(\"js-only-ic-basic-app\")\n+    fun richDtsUseUnknownInsteadAny(strategyConfig: CompilerExecutionStrategyConfiguration) {\n+        if (strategyConfig.first.getCompilerVersion() < \"2.5.0\") {\n+            return\n+        }\n+\n+        jsProject(strategyConfig, useRichDtsGenerator = true) {\n+            val libModule = module(\"js-ic-basic-lib\")\n+            val appModule = module(\"js-only-ic-basic-app\", listOf(libModule))\n+            libModule.compile()\n+            appModule.compile()\n+            appModule.link(\n+                destinationDirectory = appModule.outputDirectory.resolve(\"out\"),\n+                compilationConfigAction = {\n+                    @OptIn(ExperimentalCompilerArgument::class)\n+                    it.compilerArguments[X_DTS_USE_UNKNOWN_INSTEAD_ANY] = true\n+                }\n+            )\n+\n+            val dts = appModule.outputDirectory.resolve(\"out/js-only-ic-basic-app.d.ts\").readText()\n+            assertTrue(\"function takeAny(x: NonNullable<unknown>): NonNullable<unknown>\" in dts, dts)\n+            assertTrue(\"function takeDynamic(x: unknown): unknown\" in dts, dts)\n+        }\n+    }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9123#discussion_r4399588400"
+    },
+    "label": "NEGATIVE",
+    "description": "The Build Tools API regression sets the unknown-instead-of-any linking option directly and verifies the generated TypeScript declarations for both Any and dynamic.",
+    "provenance": {
+        "workItemId": "pr-9123-6d583701652055a6",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

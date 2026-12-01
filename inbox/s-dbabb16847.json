@@ -1,0 +1,31 @@
+{
+    "id": "s-dbabb16847",
+    "idempotencyKey": "pr-9394-3612b13aa885c4aa|1|NEGATIVE|prepare/compiler-native-image/README.md|fb3afabf84ca0fbb22473664ad5b6a1d084ee9fc|41:41",
+    "fileRevision": {
+        "path": "prepare/compiler-native-image/README.md",
+        "revision": "fb3afabf84ca0fbb22473664ad5b6a1d084ee9fc",
+        "expectedRanges": [
+            {
+                "start": 41,
+                "end": 41
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9394,
+        "title": "[NI] Performance improvements: G1 gc and PGO",
+        "discussionMessages": [
+            "As in \"use supplied iprof\" or as in \"collects pgo data\"?",
+            "\"Use supplied iprof\""
+        ],
+        "diffPositiveToNegative": "--- a/prepare/compiler-native-image/README.md\n+++ b/prepare/compiler-native-image/README.md\n@@ -38,7 +38,8 @@\n Additional build properties that require Oracle GraalVM:\n * `-Pkotlin.build.native-image.use-g1=true` enables the G1 garbage collector for the compiler native image. It provides significant performance benefits.\n * `-Pkotlin.build.native-image.dynamic-plugins=true` enables dynamic plugin loading support, see [Plugins](#plugins) for more details.\n-* `-Pkotlin.build.native-image.use-pgo=true` enables profile-guided optimizations.\n+* `-Pkotlin.build.native-image.pgo-profile=file.iprof` enable profile-guided optimizations using `file.iprof` as an input profile. \n+See [Profile-Guided Optimizations](#profile-guided-optimizations) for more details.\n \n ## Running\n \n@@ -140,3 +141,31 @@\n dynamically loading currently bundled compiler plugins. This list may not be complete, meaning that attmpting to load other compiler plugins\n may result in a runtime error. In that case, you may need to add the missing packages to the file and rebuild the native image.\n \n+## Profile-Guided Optimizations\n+\n+GraalVM Native Image supports [Profile-Guided Optimizations](https://www.graalvm.org/latest/reference-manual/native-image/optimizations-and-performance/PGO/).\n+PGO provides native image a way to compete with JVM's JIT compiler: a way to optimize the performance and size of the native image based\n+on the execution profile of the application. However, while JIT can do that at the runtime using the actual runtime behaviour, native image\n+requires the profile to be collected ahead of time.\n+\n+Currently, we do not provide a ready-to-use profile, however our experiments show that even basic up-to-date profile can provide some\n+[performance benefits](https://youtrack.jetbrains.com/issue/KT-90902/Native-Image-enable-g1-garbage-collector#focus=Comments-27-14594504.0-0).\n+We are planning to collect and provide a comprehensive profile for the Kotlin compiler in the future, for now one can collect a custom profile\n+if necessary.\n+\n+### Collecting a custom profile\n+\n+To collect a custom profile you need to rebuild the compiler native image with `--pgo-instrument` option. You may use `-Pkotlin.build.native-image.pgo-instrument=true`\n+option to do so:\n+```bash\n+./gradlew -Pkotlin.build.native-image.pgo-instrument=true :kotlin-compiler-native-image:kotlincNativeImageArtifacts\n+```\n+\n+After that, you can use the newly built image to collect a profile on a given workload. You can also specify where to\n+store the collected profile using `-XX:ProfilesDumpFile=file.iprof` option, be default it will produce a `default.iprof` file.\n+```bash\n+./prepare/compiler-native-image/build/dist/bin/kotlinc-native-image.sh -XX:ProfilesDumpFile=prepare/compiler-native-image/kotlin-compiler-embeddable.iprof HelloWorld.kt\n+```\n+\n+You can also collect multiple profiles and merge them into a single file using `native-image-utils`, see [GraalVM documentation](https://www.graalvm.org/latest/reference-manual/native-image/optimizations-and-performance/PGO/merging-profiles/)\n+for more details.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9394#discussion_r4424230158"
+    },
+    "label": "NEGATIVE",
+    "description": "The PGO option takes a profile filename and explicitly documents that it consumes that file as input.",
+    "provenance": {
+        "workItemId": "pr-9394-3612b13aa885c4aa",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

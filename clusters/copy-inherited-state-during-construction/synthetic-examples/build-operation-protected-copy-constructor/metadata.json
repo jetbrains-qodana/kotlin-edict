@@ -1,0 +1,6 @@
+{
+    "id": "build-operation-protected-copy-constructor",
+    "fileName": "BuildOperationCopyConstructor.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

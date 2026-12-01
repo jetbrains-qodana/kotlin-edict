@@ -1,0 +1,31 @@
+{
+    "id": "s-6e94b768e8",
+    "idempotencyKey": "pr-9526-705135763334121f|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirSyntheticJavaPropertySymbol.kt|d1f90d88be31ada5731764cf484019f0dba2364a|117:117",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirSyntheticJavaPropertySymbol.kt",
+        "revision": "d1f90d88be31ada5731764cf484019f0dba2364a",
+        "expectedRanges": [
+            {
+                "start": 117,
+                "end": 117
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9526,
+        "title": "KT-69962 [Analysis API] Compare synthetic Java properties by their Java accessors",
+        "discussionMessages": [
+            "The same here – the logic is overcomplicated",
+            "https://github.com/JetBrains/kotlin/pull/9526/changes/63d61c49793ee04f5e05e7206be18cce97d5f82c"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirSyntheticJavaPropertySymbol.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirSyntheticJavaPropertySymbol.kt\n@@ -59,7 +59,7 @@\n \n     override val getter: KaPropertyGetterSymbol\n         get() = withValidityAssertion {\n-            KaFirSyntheticPropertyGetterSymbol(firSymbol.getterSymbol!!, analysisSession)\n+            KaFirSyntheticPropertyGetterSymbol(this)\n         }\n \n     override val javaGetterSymbol: KaNamedFunctionSymbol\n@@ -77,7 +77,7 @@\n     override val setter: KaPropertySetterSymbol?\n         get() = withValidityAssertion {\n             firSymbol.setterSymbol?.let {\n-                KaFirSyntheticPropertySetterSymbol(it, analysisSession)\n+                KaFirSyntheticPropertySetterSymbol(this)\n             }\n         }\n \n@@ -101,18 +101,18 @@\n     /**\n      * Synthetic properties are built anew on each scope lookup, so two symbols of the same property usually have different\n      * [firSymbol]s. The property is defined by its name and its Java accessors, which are stable.\n+     *\n+     * This is a workaround for KT-91296: once the compiler reuses synthetic properties, [symbolEquals] is enough.\n      */\n     override fun equals(other: Any?): Boolean {\n         if (this === other) return true\n         if (other !is KaFirSyntheticJavaPropertySymbol) return false\n         if (firSymbol == other.firSymbol) return true\n \n-        val fir = firSymbol.fir as FirSyntheticProperty\n-        val otherFir = other.firSymbol.fir as FirSyntheticProperty\n-        return fir.name == otherFir.name &&\n-                fir.getter.delegate.symbol == otherFir.getter.delegate.symbol &&\n-                fir.setter?.delegate?.symbol == otherFir.setter?.delegate?.symbol\n+        return firSymbol.name == other.firSymbol.name &&\n+                firSymbol.getterSymbol?.delegateFunctionSymbol == other.firSymbol.getterSymbol?.delegateFunctionSymbol &&\n+                firSymbol.setterSymbol?.delegateFunctionSymbol == other.firSymbol.setterSymbol?.delegateFunctionSymbol\n     }\n \n-    override fun hashCode(): Int = (firSymbol.fir as FirSyntheticProperty).getter.delegate.symbol.hashCode()\n+    override fun hashCode(): Int = firSymbol.getterSymbol?.delegateFunctionSymbol.hashCode()\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9526#discussion_r4470371937"
+    },
+    "label": "POSITIVE",
+    "description": "The synthetic property hash code unwraps and casts the FIR declaration just to reach the Java getter delegate already available through the property symbol.",
+    "provenance": {
+        "workItemId": "pr-9526-705135763334121f",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

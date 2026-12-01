@@ -1,0 +1,25 @@
+{
+    "id": "s-dc0437fcb0",
+    "idempotencyKey": "github.com/JetBrains/kotlin|unused-kotlin-import|commit-9bb3f875f6e36670|9bb3f875f6e36670c71d5abd01637a5c4c6a89d9|4|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/swc/GenerateSwcConfig.kt|ff16eb62f95594cb8ca106af191dd12eb5a5ee44|26:26",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/swc/GenerateSwcConfig.kt",
+        "revision": "ff16eb62f95594cb8ca106af191dd12eb5a5ee44",
+        "expectedRanges": [
+            {
+                "start": 26,
+                "end": 26
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "9bb3f875f6e36670c71d5abd01637a5c4c6a89d9",
+        "url": "https://github.com/JetBrains/kotlin/commit/9bb3f875f6e36670c71d5abd01637a5c4c6a89d9"
+    },
+    "label": "POSITIVE",
+    "description": "GenerateSwcConfig.kt imports property without using it.",
+    "provenance": {
+        "workItemId": "commit-9bb3f875f6e36670"
+    },
+    "syntheticExampleId": "unused-maybe-create-resolvable-import-in-source-set-factory"
+}

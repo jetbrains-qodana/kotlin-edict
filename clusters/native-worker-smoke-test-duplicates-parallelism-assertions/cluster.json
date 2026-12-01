@@ -1,0 +1,5 @@
+{
+    "id": "native-worker-smoke-test-duplicates-parallelism-assertions",
+    "language": "Kotlin",
+    "status": "Pending"
+}

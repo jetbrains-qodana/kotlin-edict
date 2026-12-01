@@ -1,0 +1,32 @@
+{
+    "id": "s-1c04f11fc3",
+    "idempotencyKey": "pr-9317-39a996ba84f76e9a|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/tasks/KotlinNativeTasks.kt|9f6d84b71cc229214001848dd88ca9a5b348e355|272:275",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/tasks/KotlinNativeTasks.kt",
+        "revision": "9f6d84b71cc229214001848dd88ca9a5b348e355",
+        "expectedRanges": [
+            {
+                "start": 272,
+                "end": 275
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9317,
+        "title": "[Gradle] Introduce a BuildService for limiting parallelism of Native tasks",
+        "discussionMessages": [
+            "Why do not we pass `maxParallelUsagesFromAvailableRam(approximateTaskInstanceRamUsageMb = 500)` here as in other tasks ? ",
+            "Compile tasks don't really use a lot of RAM, so not worth limiting them. In fact, @Tapchicoma suggested that we shouldn't be registering the limiting service for compile tasks whatsoever, so I might remove this code."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/tasks/KotlinNativeTasks.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/tasks/KotlinNativeTasks.kt\n@@ -39,7 +39,6 @@\n import org.jetbrains.kotlin.gradle.plugin.KotlinCompilationInfo\n import org.jetbrains.kotlin.gradle.plugin.KotlinCompilerArgumentsProducer.CreateCompilerArgumentsContext\n import org.jetbrains.kotlin.gradle.plugin.KotlinCompilerArgumentsProducer.CreateCompilerArgumentsContext.Companion.create\n-import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider.PropertyNames.KOTLIN_NATIVE_COMPILE_MAX_WORKERS\n import org.jetbrains.kotlin.gradle.plugin.diagnostics.UsesKotlinToolingDiagnostics\n import org.jetbrains.kotlin.gradle.plugin.diagnostics.filterAndReportUnsupportedKotlinArchiveLibraries\n import org.jetbrains.kotlin.gradle.plugin.mpp.*\n@@ -56,11 +55,10 @@\n import org.jetbrains.kotlin.gradle.targets.native.toolchain.KotlinNativeProvider\n import org.jetbrains.kotlin.gradle.targets.native.toolchain.NoopKotlinNativeProvider\n import org.jetbrains.kotlin.gradle.targets.native.toolchain.UsesKotlinNativeBundleBuildService\n+import org.jetbrains.kotlin.gradle.targets.native.tasks.readHeaderHashes\n import org.jetbrains.kotlin.gradle.utils.*\n import org.jetbrains.kotlin.internal.compilerRunner.native.KotlinNativeCompilerRunner\n import org.jetbrains.kotlin.internal.compilerRunner.native.KotlinNativeToolRunner\n-import org.jetbrains.kotlin.internal.compilerRunner.native.maxParallelUsagesFromGradleProperty\n-import org.jetbrains.kotlin.internal.compilerRunner.native.registerKotlinNativeParallelismLimitService\n import org.jetbrains.kotlin.konan.target.CompilerOutputKind\n import org.jetbrains.kotlin.konan.target.CompilerOutputKind.*\n import org.jetbrains.kotlin.konan.target.KonanTarget\n@@ -268,15 +266,6 @@\n     UsesKonanPropertiesBuildService,\n     UsesKotlinToolingDiagnostics {\n \n-    init {\n-        usesService(\n-            project.registerKotlinNativeParallelismLimitService(\n-                name = \"KotlinNativeCompile\",\n-                maxParallelUsagesFromGradleProperty(project.providers, KOTLIN_NATIVE_COMPILE_MAX_WORKERS),\n-            )\n-        )\n-    }\n-\n     @get:Input\n     override val outputKind = LIBRARY\n \n@@ -507,12 +496,13 @@\n                 buildArguments\n             }\n \n-            nativeCompilerRunner.runTool(\n+            nativeCompilerRunner.runToolWithWorkers(\n                 KotlinNativeToolRunner.ToolArguments(\n                     shouldRunInProcessMode = !forceDisableRunningInProcess.get(),\n                     compilerArgumentsLogLevel = kotlinCompilerArgumentsLogLevel.get(),\n                     arguments = buildArguments,\n-                )\n+                ),\n+                taskPath = path,\n             )\n         }\n \n@@ -957,7 +947,7 @@\n         if (!allHeadersHashesFile.get().asFile.exists()) {\n             return false\n         }\n-        val previousBuildHeaders = JsonUtils.toMap<String, String>(allHeadersHashesFile.get().asFile.readText())\n+        val previousBuildHeaders = allHeadersHashesFile.get().asFile.readHeaderHashes()\n \n         val currentBuildHeaders = createHeadersHashByPathMap()\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9317#discussion_r4411340031"
+    },
+    "label": "POSITIVE",
+    "description": "Kotlin/Native compile tasks register and attach a parallelism-limit service even when the compile worker property provides no limit.",
+    "provenance": {
+        "workItemId": "pr-9317-39a996ba84f76e9a",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    },
+    "syntheticExampleId": "native-compile-property-only-s-1c04f11fc3"
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-c29b3f2ad3",
+    "idempotencyKey": "pr-9428-8ae3ef813436ccb1|4|NEGATIVE|analysis/analysis-api/testData/symbols/singleSymbolByPsi/valueClasses/inlineClassFeatureEnabledJsWasm.kt|24ab32f0a30ae8d6a73cea238ec749137cb99dab|7:8",
+    "fileRevision": {
+        "path": "analysis/analysis-api/testData/symbols/singleSymbolByPsi/valueClasses/inlineClassFeatureEnabledJsWasm.kt",
+        "revision": "24ab32f0a30ae8d6a73cea238ec749137cb99dab",
+        "expectedRanges": [
+            {
+                "start": 7,
+                "end": 8
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9428,
+        "title": "[FIR] Inline value class: migration warnings / errors",
+        "discussionMessages": [
+            "`@JvmInline` now makes the class inline regardless of the platform. That's intended (KT-90517, option 2), but the `KaNamedClassSymbol.isInline` KDoc (`KaClassLikeSymbol.kt:234-236`) still says it matters only in modules targeting JVM and has no effect on JS/Wasm/Native. That's wrong now, also for valid code: common without JVM. Please update it, and add an AA test, e.g. `analysis/analysis-api/testData/symbols/singleSymbolByPsi/valueClasses/inlineClassFeatureEnabledJsWasm.kt` (`// TARGET_PLATFORM: JS, Wasm`, `+FullValueClasses`, `@JvmInline value class`, expected `isInline: true`). The existing `inlineClassFeatureEnabledCommon.kt` can't catch the change, because `Common` includes JVM in AA tests."
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/analysis/analysis-api/testData/symbols/singleSymbolByPsi/valueClasses/inlineClassFeatureEnabledJsWasm.kt\n@@ -0,0 +1,8 @@\n+// LANGUAGE: +FullValueClasses\n+// TARGET_PLATFORM: JS, Wasm\n+// WITH_STDLIB\n+\n+import kotlin.jvm.JvmInline\n+\n+@JvmInline\n+value class ValueClassJvmInline<caret>JsWasm(val value: Int)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9428#discussion_r4453484201"
+    },
+    "label": "NEGATIVE",
+    "description": "The symbol test declares a @JvmInline value class with FullValueClasses enabled on JS and Wasm only, so JVM cannot mask a platform-dependent isInline result.",
+    "provenance": {
+        "workItemId": "pr-9428-8ae3ef813436ccb1",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

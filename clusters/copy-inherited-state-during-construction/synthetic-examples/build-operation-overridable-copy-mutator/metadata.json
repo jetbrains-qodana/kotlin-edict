@@ -1,0 +1,11 @@
+{
+    "id": "build-operation-overridable-copy-mutator",
+    "fileName": "BuildOperationCopyMutator.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 22,
+            "end": 27
+        }
+    ]
+}

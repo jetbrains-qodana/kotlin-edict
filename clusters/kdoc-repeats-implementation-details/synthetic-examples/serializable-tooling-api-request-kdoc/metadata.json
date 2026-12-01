@@ -1,0 +1,12 @@
+{
+    "id": "serializable-tooling-api-request-kdoc",
+    "fileName": "importModelsToolingApi.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 8,
+            "end": 8
+        }
+    ],
+    "contextPath": "compiler/util/src/org/jetbrains/kotlin/modules/TargetId.kt"
+}

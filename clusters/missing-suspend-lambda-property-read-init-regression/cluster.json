@@ -1,0 +1,5 @@
+{
+    "id": "missing-suspend-lambda-property-read-init-regression",
+    "language": "Kotlin",
+    "status": "Pending"
+}

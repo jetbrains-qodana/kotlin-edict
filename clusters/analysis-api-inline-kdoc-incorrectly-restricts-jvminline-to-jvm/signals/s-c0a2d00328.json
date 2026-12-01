@@ -1,0 +1,30 @@
+{
+    "id": "s-c0a2d00328",
+    "idempotencyKey": "pr-9428-8ae3ef813436ccb1|0|POSITIVE|analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/symbols/KaClassLikeSymbol.kt|f8321f5be773a2d2c29cef9ea64a401e5f8320a5|234:236",
+    "fileRevision": {
+        "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/symbols/KaClassLikeSymbol.kt",
+        "revision": "f8321f5be773a2d2c29cef9ea64a401e5f8320a5",
+        "expectedRanges": [
+            {
+                "start": 234,
+                "end": 236
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9428,
+        "title": "[FIR] Inline value class: migration warnings / errors",
+        "discussionMessages": [
+            "`@JvmInline` now makes the class inline regardless of the platform. That's intended (KT-90517, option 2), but the `KaNamedClassSymbol.isInline` KDoc (`KaClassLikeSymbol.kt:234-236`) still says it matters only in modules targeting JVM and has no effect on JS/Wasm/Native. That's wrong now, also for valid code: common without JVM. Please update it, and add an AA test, e.g. `analysis/analysis-api/testData/symbols/singleSymbolByPsi/valueClasses/inlineClassFeatureEnabledJsWasm.kt` (`// TARGET_PLATFORM: JS, Wasm`, `+FullValueClasses`, `@JvmInline value class`, expected `isInline: true`). The existing `inlineClassFeatureEnabledCommon.kt` can't catch the change, because `Common` includes JVM in AA tests."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/symbols/KaClassLikeSymbol.kt\n+++ b/analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/symbols/KaClassLikeSymbol.kt\n@@ -231,9 +231,8 @@\n      *\n      * - A single-property `inline value class` on every target, with the experimental `FullValueClasses` language feature either enabled\n      *   or disabled. This syntax requires language version 2.5 or later.\n-     * - A single-property `@JvmInline value class` in a module whose target platform includes JVM, with the experimental\n-     *   `FullValueClasses` language feature either enabled or disabled. This covers JVM modules and common modules that target JVM among\n-     *   other platforms. On a JS, Wasm, or Native module, the annotation has no effect on this property.\n+     * - A single-property `@JvmInline value class` on every target, with the experimental `FullValueClasses` language feature either\n+     *   enabled or disabled. This covers JVM modules as well as common modules, including ones that do not target JVM.\n      * - An unannotated single-property `value class` on Common or a non-JVM target with `FullValueClasses` disabled.\n      * - The deprecated `inline class` form on every target, with `FullValueClasses` either enabled or disabled.\n      *\n@@ -254,9 +253,9 @@\n      *\n      * For valid declarations, this property is `true` for all of the following:\n      *\n-     * - A single-property inline value class. This includes an `inline value class` on every target, a `@JvmInline value class` on JVM\n-     *   and Common targets, an unannotated `value class` on Common or a non-JVM target with the experimental `FullValueClasses` language\n-     *   feature disabled, and the deprecated `inline class` form on every target.\n+     * - A single-property inline value class. This includes an `inline value class` on every target, a `@JvmInline value class` on every\n+     *   target, an unannotated `value class` on Common or a non-JVM target with the experimental `FullValueClasses` language feature\n+     *   disabled, and the deprecated `inline class` form on every target.\n      * - A `value class` with neither the `inline` modifier nor `@JvmInline` compiled with `FullValueClasses` enabled, regardless of its\n      *   number of primary properties or target platform.\n      * - A `value object` compiled with `FullValueClasses` enabled.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9428#discussion_r4453484201"
+    },
+    "label": "POSITIVE",
+    "description": "The isInline KDoc incorrectly says @JvmInline has no effect on a single-property value class when the module does not target JVM.",
+    "provenance": {
+        "workItemId": "pr-9428-8ae3ef813436ccb1",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

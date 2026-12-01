@@ -1,0 +1,32 @@
+{
+    "id": "s-2e18522f94",
+    "idempotencyKey": "pr-9317-39a996ba84f76e9a|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt|d832f9d2a318e6be803056b271da7a9f49f3d7b3|54:54",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt",
+        "revision": "d832f9d2a318e6be803056b271da7a9f49f3d7b3",
+        "expectedRanges": [
+            {
+                "start": 54,
+                "end": 54
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9317,
+        "title": "[Gradle] Introduce a BuildService for limiting parallelism of Native tasks",
+        "discussionMessages": [
+            "Why do not we pass `maxParallelUsagesFromAvailableRam(approximateTaskInstanceRamUsageMb = 500)` here as in other tasks ? ",
+            "Compile tasks don't really use a lot of RAM, so not worth limiting them. In fact, @Tapchicoma suggested that we shouldn't be registering the limiting service for compile tasks whatsoever, so I might remove this code."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt\n@@ -82,3 +53,5 @@\n-internal fun interface MaxParallelUsagesCalculatorStrategy {\n-    fun calculateMaxParallelUsages(): Int?\n+internal val KotlinNativeToolParallelismLimitSetupAction = KotlinProjectSetupAction {\n+    limitParallelismOf<KotlinNativeCompile>(kotlinPropertiesProvider.nativeCompileMaxWorkers)\n+    limitParallelismOf<KotlinNativeLink>(kotlinPropertiesProvider.nativeLinkMaxWorkers)\n+    limitParallelismOf<CInteropCommonizerTask>(kotlinPropertiesProvider.nativeCommonizeCInteropMaxWorkers)\n }\n@@ -109,2 +59,5 @@\n-        (usableMemoryMb / approximateTaskInstanceRamUsageMb).toInt().coerceAtLeast(1)\n-    }\n+private inline fun <reified T : Task> Project.limitParallelismOf(maxParallelUsages: Int?) {\n+    if (maxParallelUsages == null) return\n+    val limitService = registerKotlinNativeParallelismLimitService(T::class.java, maxParallelUsages)\n+    tasks.withType<T>().configureEach { it.usesService(limitService) }\n+}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9317#discussion_r4411340031"
+    },
+    "label": "NEGATIVE",
+    "description": "Kotlin/Native compile tasks use a parallelism-limit service only when the compile worker property supplies a limit.",
+    "provenance": {
+        "workItemId": "pr-9317-39a996ba84f76e9a",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    },
+    "syntheticExampleId": "native-compile-guarded-setup-s-2e18522f94"
+}

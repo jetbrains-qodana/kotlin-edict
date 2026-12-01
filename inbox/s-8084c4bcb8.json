@@ -1,0 +1,34 @@
+{
+    "id": "s-8084c4bcb8",
+    "idempotencyKey": "pr-9483-a61384a8c1cc1a1d|0|POSITIVE|compiler/jvm.tests/build.gradle.kts|f87d80d41dded29ae4a7a8a1e2d4b062d75bbd9c|97:97,107:107",
+    "fileRevision": {
+        "path": "compiler/jvm.tests/build.gradle.kts",
+        "revision": "f87d80d41dded29ae4a7a8a1e2d4b062d75bbd9c",
+        "expectedRanges": [
+            {
+                "start": 97,
+                "end": 97
+            },
+            {
+                "start": 107,
+                "end": 107
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9483,
+        "title": "Merge analysis tests into jvm tests module and clean up test configurations",
+        "discussionMessages": [
+            "After we remove `testFederationDomains = listOf(Domain.Jvm)`, this function could be inlined, like:\r\n```diff\r\n-configure {\r\n+useJUnitPlatform\r\n    excludeTags(\"FirPsiCodegenTest\")\r\n}\r\n```"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/jvm.tests/build.gradle.kts\n+++ b/compiler/jvm.tests/build.gradle.kts\n@@ -1,7 +1,3 @@\n-import org.jetbrains.kotlin.testFederation.DelicateTestFederationApi\n-import org.jetbrains.kotlin.testFederation.Domain\n-import org.jetbrains.kotlin.testFederation.testFederationDomains\n-\n plugins {\n     id(\"common-configuration\")\n     id(\"com.autonomousapps.dependency-analysis\")\n@@ -53,18 +49,9 @@\n optInToObsoleteDescriptorBasedAPI()\n \n sourceSets {\n-    \"main\" { none() }\n-    \"testFixtures\" { projectDefault() }\n-    \"test\" { projectDefault() }\n-}\n-\n-fun Test.configure(configureJUnit: JUnitPlatformOptions.() -> Unit = {}) {\n-    useJUnitPlatform {\n-        configureJUnit()\n-    }\n-\n-    @OptIn(DelicateTestFederationApi::class)\n-    testFederationDomains = listOf(Domain.Jvm)\n+    main { none() }\n+    testFixtures { projectDefault() }\n+    test { projectDefault() }\n }\n \n projectTests {\n@@ -84,9 +71,7 @@\n     testTask(\n         defineJDKEnvVariables = environment,\n         maxHeapSize = testMaxHeapSizeLarge,\n-    ) {\n-        configure()\n-    }\n+    )\n \n     testTask(\n         \"aggregateTests\",\n@@ -94,7 +79,7 @@\n         skipInLocalBuild = true,\n         maxHeapSize = testMaxHeapSizeLarge,\n     ) {\n-        configure {\n+        useJUnitPlatform {\n             excludeTags(\"FirPsiCodegenTest\")\n         }\n     }\n@@ -104,7 +89,7 @@\n         defineJDKEnvVariables = environment,\n         skipInLocalBuild = true,\n     ) {\n-        configure {\n+        useJUnitPlatform {\n             includeTags(\"FirPsiCodegenTest\")\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9483#discussion_r4455380231"
+    },
+    "label": "POSITIVE",
+    "description": "The tasks route their JUnit Platform tag filters through a local helper whose only other function is a redundant federation-domain override.",
+    "provenance": {
+        "workItemId": "pr-9483-a61384a8c1cc1a1d",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

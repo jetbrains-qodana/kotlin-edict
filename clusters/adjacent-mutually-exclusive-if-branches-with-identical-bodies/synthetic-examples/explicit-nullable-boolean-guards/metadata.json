@@ -1,0 +1,11 @@
+{
+    "id": "explicit-nullable-boolean-guards",
+    "fileName": "ExplicitNullableBooleanGuards.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ]
+}

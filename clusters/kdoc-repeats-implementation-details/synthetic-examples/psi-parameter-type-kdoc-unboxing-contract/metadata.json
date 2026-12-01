@@ -1,0 +1,6 @@
+{
+    "id": "psi-parameter-type-kdoc-unboxing-contract",
+    "fileName": "ParameterTypeKDocUnboxingContract.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

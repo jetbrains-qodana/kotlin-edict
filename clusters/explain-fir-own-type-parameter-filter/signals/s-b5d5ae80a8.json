@@ -1,0 +1,31 @@
+{
+    "id": "s-b5d5ae80a8",
+    "idempotencyKey": "pr-9416-baac5881fdca2537|1|NEGATIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/lazy/resolve/RawFirNonLocalDeclarationBuilder.kt|e3010c7537be9ef52bdf007e86105511ea5a4629|313:314",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/lazy/resolve/RawFirNonLocalDeclarationBuilder.kt",
+        "revision": "e3010c7537be9ef52bdf007e86105511ea5a4629",
+        "expectedRanges": [
+            {
+                "start": 313,
+                "end": 314
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9416,
+        "title": "KT-75375: [FIR] Synthesize type parameters for undeclared constraint names",
+        "discussionMessages": [
+            "/final",
+            "Minor: It's non-trivial to understand the necessity of the comment unless you inspect the commit that added it."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/lazy/resolve/RawFirNonLocalDeclarationBuilder.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/lazy/resolve/RawFirNonLocalDeclarationBuilder.kt\n@@ -310,7 +310,8 @@\n \n         val psi = parent.psi\n         val typeParameters = when (psi) {\n-            // Own type parameters include dangling ones, which have no PSI type parameter\n+            // Own type parameters without the `FirOuterClassTypeParameterRef`s of an inner class.\n+            // Unlike the PSI count, this includes the ones synthesized for undeclared constraint names\n             is KtClassOrObject -> parent.typeParameters.filterIsInstance<FirTypeParameter>()\n             else -> errorWithFirSpecificEntries(\n                 message = \"Expected ${KtClassOrObject::class.simpleName} is not found\",\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9416#discussion_r4466339888"
+    },
+    "label": "NEGATIVE",
+    "description": "The comment explains that filtering FIR type parameters keeps parameters synthesized for undeclared constraint names while excluding an inner class’s outer-class type parameter references.",
+    "provenance": {
+        "workItemId": "pr-9416-baac5881fdca2537",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

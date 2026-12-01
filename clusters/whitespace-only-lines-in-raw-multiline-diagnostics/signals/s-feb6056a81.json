@@ -1,0 +1,33 @@
+{
+    "id": "s-feb6056a81",
+    "idempotencyKey": "pr-9428-e3def7724a85d219|9|NEGATIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt|24ab32f0a30ae8d6a73cea238ec749137cb99dab|2682:2682",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt",
+        "revision": "24ab32f0a30ae8d6a73cea238ec749137cb99dab",
+        "expectedRanges": [
+            {
+                "start": 2682,
+                "end": 2682
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9428,
+        "title": "[FIR] Inline value class: migration warnings / errors",
+        "discussionMessages": [
+            "Requesting changes for two concrete issues: the public ABI dump is stale, and the pre-2.6 `JVM_INLINE_WITHOUT_VALUE_CLASS_WARNING` factory has error severity.\n\nI reviewed `f8321f5` in a temporary worktree. These checks passed:\n\n- `:compiler:fir:checkers:checkers.common:compileKotlin`\n- `generateTests`\n- the targeted metadata/MPP/JVM diagnostics in `:compiler:fir:analysis-tests:test` (9 tests)\n- the targeted JS/LL diagnostics in `:analysis:low-level-api-fir:low-level-api-fir-compiler-tests:test` (3 tests)\n\nHowever, `:core:names:checkKotlinAbi` fails because `StandardClassIds.Annotations.JvmInline` is missing from `core/names/api/names.api`.\n\nI also left a few smaller comments about diagnostic positioning and message wording. The bot checklist also asks for a quickfix evaluation; if an IDE quickfix is expected for the new migration diagnostics, please link or create the corresponding KTIJ ticket.",
+            "Could we proofread this message before merging? In particular:\n\n- “in the future releases” reads better as “in a future release”;\n- “Class declared as…” is missing an article (“A class declared as…”);\n- “supply ‘…’ compiler argument” should be “supply the ‘…’ compiler argument”;\n- “see corresponding …” should be “see the corresponding …”.\n\nThe raw string also has trailing spaces on the blank lines. This matters because the rendered `.fir.diag.txt` files preserve those blank lines.",
+            "Actually, let's wait for @serras review here. We kind of have rules to avoid articles as much as possible, but I'll check once again against other similar messages",
+            "For now, applied your suggestions"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt\n@@ -2670,20 +2670,17 @@\n         map.put(INNER_CLASS_INSIDE_VALUE_CLASS, \"{0} class cannot have inner classes.\", STRING)\n         map.put(VALUE_CLASS_CANNOT_BE_CLONEABLE, \"Value class cannot be 'Cloneable'.\")\n \n-        map.put(VALUE_CLASS_WITHOUT_JVM_INLINE_ANNOTATION, \"Value classes without '@JvmInline' annotation are not yet supported.\")\n+        map.put(VALUE_CLASS_WITHOUT_JVM_INLINE_ANNOTATION, \"Value classes without '@JvmInline' annotation are not supported.\")\n         map.put(\n             INLINE_VALUE_CLASS_WITHOUT_EXPLICIT_INLINE,\n             \"\"\"\n-                This declaration will change its behavior in the future releases.\n-                \n-                Class declared as 'value class' is implicitly inline value class.\n-                However, with full value classes support enabled, it will become a full value class instead.\n-                 - To preserve the current behavior, use explicit 'inline value class' syntax.\n-                 - To enable experimental '${LanguageFeature.FullValueClasses.presentableName}' feature,\n-                supply '${featureToEnablingFlagMap[LanguageFeature.FullValueClasses]}' compiler argument,\n-                but note that no stability guarantees are provided for it.\n-                \n-                For more information, see corresponding https://kotl.in/inline-value-classes and\n+                Value classes will no longer be inline by default in a future release.\n+                 - To preserve the inline behavior, mark it as 'inline value class'.\n+                 - To migrate to a full value class, enable the experimental\n+                   '${LanguageFeature.FullValueClasses.presentableName}' feature by supplying the '${featureToEnablingFlagMap[FullValueClasses]}'\n+                   compiler argument, but note that no stability guarantees are provided for it.\n+\n+                For more information, see the corresponding https://kotl.in/inline-value-classes and\n                 https://kotl.in/full-value-classes language proposals.\n             \"\"\".trimIndent()\n         )\n@@ -3009,12 +3006,13 @@\n         )\n         map.put(\n             INLINE_CLASS_DEPRECATED,\n-            \"''inline'' modifier is deprecated. Use {0} instead.\",\n+            \"Standalone ''inline'' modifier for classes is deprecated. Use {0} instead.\"\n+                .toDeprecationWarningMessage(LanguageFeature.ExplicitInlineValueClassesSyntaxRequiredOnAllPlatforms),\n             STRING,\n         )\n         map.put(\n             INLINE_CLASS_DEPRECATED_ERROR,\n-            \"''inline'' modifier is deprecated. Use {0} instead.\",\n+            \"Standalone ''inline'' modifier for classes is deprecated. Use {0} instead.\",\n             STRING,\n         )\n         map.put(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9428#discussion_r4443890259"
+    },
+    "label": "NEGATIVE",
+    "description": "The remaining paragraph separator inside the raw multiline migration diagnostic is an empty line with no trailing spaces.",
+    "provenance": {
+        "workItemId": "pr-9428-e3def7724a85d219",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

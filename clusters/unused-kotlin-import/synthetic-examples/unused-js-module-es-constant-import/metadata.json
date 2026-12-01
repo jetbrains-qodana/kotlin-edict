@@ -7,5 +7,6 @@
             "start": 5,
             "end": 5
         }
-    ]
+    ],
+    "contextPath": "compiler/cli/cli-js/src/org/jetbrains/kotlin/cli/pipeline/web/js/JsConfigurationUpdater.kt"
 }

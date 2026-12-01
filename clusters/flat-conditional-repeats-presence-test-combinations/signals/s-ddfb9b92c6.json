@@ -1,0 +1,30 @@
+{
+    "id": "s-ddfb9b92c6",
+    "idempotencyKey": "pr-9428-b4526cee8b791ed3|0|POSITIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirInlineValueClassSyntaxChecker.kt|f8321f5be773a2d2c29cef9ea64a401e5f8320a5|57:58",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirInlineValueClassSyntaxChecker.kt",
+        "revision": "f8321f5be773a2d2c29cef9ea64a401e5f8320a5",
+        "expectedRanges": [
+            {
+                "start": 57,
+                "end": 58
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9428,
+        "title": "[FIR] Inline value class: migration warnings / errors",
+        "discussionMessages": [
+            "The following `if ... else` chain may look more clear if we take `annotation` and `valueModifier` as a base, writing a when like\n```\n    when {\n        annotation != null && valueModifier != null ->\n        annotation != null && valueModifier == null ->\n        annotation == null && valueModifier != null ->\n    }\n```\n\n... and then consider additional necessary conditions inside when branches. "
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirInlineValueClassSyntaxChecker.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirInlineValueClassSyntaxChecker.kt\n@@ -54,20 +53,3 @@\n             reporter.reportOn(source, diagnostic, replacement)\n         }\n \n-        if (\n-            annotation != null && valueModifier != null && declaration.classKind == OBJECT &&\n-            LanguageFeature.FullValueClasses.isEnabled()\n-        ) {\n-            // Value objects are full value classes rather than inline single-field classes.\n-            reporter.reportOn(annotation.source, FirErrors.JVM_INLINE_ON_VALUE_OBJECT)\n-        } else if (\n-            annotation != null &&\n-            valueModifier != null &&\n-            hasInlineModifier &&\n-            LanguageFeature.ExplicitInlineValueClassesSyntax.isEnabled()\n-        ) {\n-            reporter.reportOn(annotation.source, FirErrors.REDUNDANT_JVM_INLINE)\n-        } else if (annotation != null && valueModifier == null) {\n-            @OptIn(LegacyJvmInlineHandling::class)\n-            val diagnostic =\n-                if (\n@@ -79,0 +66,7 @@\n+                    reporter.reportOn(annotation.source, FirErrors.REDUNDANT_JVM_INLINE)\n+            }\n+\n+            annotation != null && !hasValueModifier -> {\n+                @OptIn(LegacyJvmInlineHandling::class)\n+                val diagnostic =\n+                    if (\n@@ -79,0 +81,7 @@\n+            }\n+\n+            // Only an explicit 'value' modifier needs '@JvmInline' / 'inline': deprecated 'inline class' syntax does not.\n+            annotation == null && hasValueModifier -> {\n+                // 'inline value class' syntax (since 2.5) already states that the class is inline.\n+                if (hasInlineModifier && LanguageFeature.ExplicitInlineValueClassesSyntax.isEnabled()) return\n+                // Value objects are never inline single-field classes.\n@@ -80,8 +106,2 @@\n+                    reporter.reportOn(source, it)\n                 }\n-            reporter.reportOn(annotation.source, diagnostic)\n-        } else if (\n-            annotation == null &&\n-            valueModifier != null &&\n-            !(hasInlineModifier && LanguageFeature.ExplicitInlineValueClassesSyntax.isEnabled()) &&\n-            declaration.classKind == CLASS &&\n-            LanguageFeature.FullValueClasses.isDisabled() &&\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9428#discussion_r4444227448"
+    },
+    "label": "POSITIVE",
+    "description": "The checker repeats annotation and value-modifier presence tests across a flat if/else chain that mixes them with case-specific conditions.",
+    "provenance": {
+        "workItemId": "pr-9428-b4526cee8b791ed3",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

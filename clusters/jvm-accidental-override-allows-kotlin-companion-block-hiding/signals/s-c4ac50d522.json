@@ -1,0 +1,30 @@
+{
+    "id": "s-c4ac50d522",
+    "idempotencyKey": "pr-9482-f8ee942fe92a2521|0|NEGATIVE|compiler/testData/diagnostics/tests/jvm/companionBlocksAndExtensions/accidentalOverride.kt|e4719ebeedb2bc31585e47dbc14daba1416aad2e|61:62",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/jvm/companionBlocksAndExtensions/accidentalOverride.kt",
+        "revision": "e4719ebeedb2bc31585e47dbc14daba1416aad2e",
+        "expectedRanges": [
+            {
+                "start": 61,
+                "end": 62
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9482,
+        "title": "JVM: fix false positive \"accidental override\" errors for hidden companion block members",
+        "discussionMessages": [
+            "This code used to trigger accidental overrides error, but not anymore. This should be fine, because it is only observable when `A::compFoo` is companion block (experimental) member. For statics from Java this is still forbidden and `@JvmStatic` statics are not detected (unrelated)."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/tests/jvm/companionBlocksAndExtensions/accidentalOverride.kt\n+++ b/compiler/testData/diagnostics/tests/jvm/companionBlocksAndExtensions/accidentalOverride.kt\n@@ -17,8 +17,8 @@\n \n     companion {\n         val prop3 get() = \"\"\n \n         fun compFoo(x: List<Int>) {}\n         fun compBar(x: List<Int>) {}\n         fun compBaz(x: List<Int>) {}\n         fun compBaz2(x: List<Int>) {}\n@@ -57,4 +57,9 @@\n     }\n }\n \n+class C : A() {\n+    @JvmOverloads\n+    fun compFoo(x: List<Int>, y: Int = 0) {}\n+}\n+\n /* GENERATED_FIR_TAGS: classDeclaration, functionDeclaration */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9482#discussion_r4452971436"
+    },
+    "label": "NEGATIVE",
+    "description": "A subclass overload may hide an inherited Kotlin companion-block member without an accidental-override diagnostic when its JVM overload matches the companion member's signature.",
+    "provenance": {
+        "workItemId": "pr-9482-f8ee942fe92a2521",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "native-compile-property-only-s-1c04f11fc3",
+    "fileName": "NativeCompilePropertyOnly.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 28,
+            "end": 31
+        }
+    ]
+}

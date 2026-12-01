@@ -1,0 +1,31 @@
+{
+    "id": "s-ff770c39e5",
+    "idempotencyKey": "pr-9317-94e49b5886864beb|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt|d832f9d2a318e6be803056b271da7a9f49f3d7b3|56:56",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt",
+        "revision": "d832f9d2a318e6be803056b271da7a9f49f3d7b3",
+        "expectedRanges": [
+            {
+                "start": 56,
+                "end": 56
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9317,
+        "title": "[Gradle] Introduce a BuildService for limiting parallelism of Native tasks",
+        "discussionMessages": [
+            "It's unconventional to put random code in an init of a task. Is there a strong reason we need to do this? The general way we add features to KGP is in a `KotlinProjectSetupAction`; this mechanism is not great (it's just a bunch of side effects), but still better than writing code in init blocks.\n\nYou could use any of [these extension points](https://github.com/JetBrains/kotlin/blob/master/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/registerKotlinPluginExtensions.kt#L68) as a reference and just to `tasks.withType<CInteropCommonizerTask>.configureEach { usesService(...) }`",
+            "I have created another `SetupAction` for the purpose. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt\n@@ -37,12 +33,31 @@\n+ * Tasks of [taskType] must declare [Task.usesService] with the returned provider.\n  */\n internal fun Project.registerKotlinNativeParallelismLimitService(\n-    name: String,\n+    taskType: Class<out Task>,\n     maxParallelUsages: Int,\n ): Provider<out BuildService<*>> =\n     gradle.sharedServices.registerIfAbsent(\n-        \"$PARALLELISM_LIMIT_SERVICE_NAME$name\",\n+        parallelismLimitServiceName(taskType),\n         KotlinNativeToolParallelismLimitService::class.java\n     ) { spec ->\n         spec.maxParallelUsages.set(maxParallelUsages)\n     }\n \n+internal fun parallelismLimitServiceName(taskType: Class<out Task>): String =\n+    \"$PARALLELISM_LIMIT_SERVICE_NAME${taskType.simpleName}\"\n+\n+/**\n+ * Makes [KotlinNativeCompile], [KotlinNativeLink] and [CInteropCommonizerTask] use their parallelism limit service,\n+ * when the matching `kotlin.native.*MaxWorkers` property is set.\n+ */\n+internal val KotlinNativeToolParallelismLimitSetupAction = KotlinProjectSetupAction {\n+    limitParallelismOf<KotlinNativeCompile>(kotlinPropertiesProvider.nativeCompileMaxWorkers)\n+    limitParallelismOf<KotlinNativeLink>(kotlinPropertiesProvider.nativeLinkMaxWorkers)\n+    limitParallelismOf<CInteropCommonizerTask>(kotlinPropertiesProvider.nativeCommonizeCInteropMaxWorkers)\n+}\n+\n+private inline fun <reified T : Task> Project.limitParallelismOf(maxParallelUsages: Int?) {\n+    if (maxParallelUsages == null) return\n+    val limitService = registerKotlinNativeParallelismLimitService(T::class.java, maxParallelUsages)\n+    tasks.withType<T>().configureEach { it.usesService(limitService) }\n+}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9317#discussion_r4457407936"
+    },
+    "label": "NEGATIVE",
+    "description": "A Kotlin project setup action configures the parallelism service for CInterop commonizer tasks and attaches it via task-type configuration.",
+    "provenance": {
+        "workItemId": "pr-9317-94e49b5886864beb",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

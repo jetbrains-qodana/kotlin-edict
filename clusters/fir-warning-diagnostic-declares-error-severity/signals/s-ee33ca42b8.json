@@ -1,0 +1,31 @@
+{
+    "id": "s-ee33ca42b8",
+    "idempotencyKey": "pr-9428-59ebbcd6954b269d|0|POSITIVE|compiler/fir/checkers/checkers-component-generator/src/org/jetbrains/kotlin/fir/checkers/generator/diagnostics/FirDiagnosticsList.kt|f8321f5be773a2d2c29cef9ea64a401e5f8320a5|845:845",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers-component-generator/src/org/jetbrains/kotlin/fir/checkers/generator/diagnostics/FirDiagnosticsList.kt",
+        "revision": "f8321f5be773a2d2c29cef9ea64a401e5f8320a5",
+        "expectedRanges": [
+            {
+                "start": 845,
+                "end": 845
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9428,
+        "title": "[FIR] Inline value class: migration warnings / errors",
+        "discussionMessages": [
+            "Requesting changes for two concrete issues: the public ABI dump is stale, and the pre-2.6 `JVM_INLINE_WITHOUT_VALUE_CLASS_WARNING` factory has error severity.\n\nI reviewed `f8321f5` in a temporary worktree. These checks passed:\n\n- `:compiler:fir:checkers:checkers.common:compileKotlin`\n- `generateTests`\n- the targeted metadata/MPP/JVM diagnostics in `:compiler:fir:analysis-tests:test` (9 tests)\n- the targeted JS/LL diagnostics in `:analysis:low-level-api-fir:low-level-api-fir-compiler-tests:test` (3 tests)\n\nHowever, `:core:names:checkKotlinAbi` fails because `StandardClassIds.Annotations.JvmInline` is missing from `core/names/api/names.api`.\n\nI also left a few smaller comments about diagnostic positioning and message wording. The bot checklist also asks for a quickfix evaluation; if an IDE quickfix is expected for the new migration diagnostics, please link or create the corresponding KTIJ ticket.",
+            "Should this be `warning<PsiElement>()` rather than `error<PsiElement>()`?\n\nThe checker selects this factory specifically when `ExplicitInlineValueClassesSyntaxRequiredOnAllPlatforms` is disabled, and its message is built with `toDeprecationWarningMessage(...)`. As written, the pre-2.6 diagnostic is already an error, but its rendered message says it will become an error in 2.6. Regeneration also puts this name into `FIR_NON_SUPPRESSIBLE_ERROR_NAMES`, which does not look intended for the warning phase."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers-component-generator/src/org/jetbrains/kotlin/fir/checkers/generator/diagnostics/FirDiagnosticsList.kt\n+++ b/compiler/fir/checkers/checkers-component-generator/src/org/jetbrains/kotlin/fir/checkers/generator/diagnostics/FirDiagnosticsList.kt\n@@ -839,10 +839,13 @@\n         val WILL_BECOME_VALUE_CLASS_CANNOT_BE_RECURSIVE_VIA_TYPE_PARAMETERS by error<KtElement>()\n         val WILL_BECOME_VALUE_CLASS_CANNOT_BE_CLONEABLE by error<KtDeclaration>(PositioningStrategy.INLINE_OR_VALUE_MODIFIER)\n \n-        val VALUE_CLASS_WITHOUT_JVM_INLINE_ANNOTATION by error<PsiElement>()\n-        val INLINE_VALUE_CLASS_WITHOUT_EXPLICIT_INLINE by deprecationError<PsiElement>(ExplicitInlineValueClassesSyntaxRequiredOnAllPlatforms)\n+        val VALUE_CLASS_WITHOUT_JVM_INLINE_ANNOTATION by error<KtDeclaration>(PositioningStrategy.VALUE_MODIFIER)\n+        val INLINE_VALUE_CLASS_WITHOUT_EXPLICIT_INLINE by deprecationError<KtDeclaration>(\n+            ExplicitInlineValueClassesSyntaxRequiredOnAllPlatforms,\n+            PositioningStrategy.VALUE_MODIFIER,\n+        )\n         val JVM_INLINE_WITHOUT_VALUE_CLASS by error<PsiElement>()\n-        val JVM_INLINE_WITHOUT_VALUE_CLASS_WARNING by error<PsiElement>()\n+        val JVM_INLINE_WITHOUT_VALUE_CLASS_WARNING by warning<PsiElement>()\n         val REDUNDANT_JVM_INLINE by warning<PsiElement>()\n         val JVM_INLINE_ON_VALUE_OBJECT by error<PsiElement>()\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9428#discussion_r4443890239"
+    },
+    "label": "POSITIVE",
+    "description": "The migration-phase diagnostic for @JvmInline on a non-value class is registered as an error even though it is selected before enforcement is enabled.",
+    "provenance": {
+        "workItemId": "pr-9428-59ebbcd6954b269d",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

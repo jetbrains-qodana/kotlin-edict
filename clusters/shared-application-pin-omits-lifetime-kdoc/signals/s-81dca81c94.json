@@ -1,0 +1,31 @@
+{
+    "id": "s-81dca81c94",
+    "idempotencyKey": "pr-9486-c98514546c664df1|0|NEGATIVE|compiler/test-infrastructure/grouping-test-engine/testFixtures/org/jetbrains/kotlin/test/grouping/CompilerTestGroupingTestEngine.kt|7b2861a14747d603f746071f2d92b503494f94dd|94:94",
+    "fileRevision": {
+        "path": "compiler/test-infrastructure/grouping-test-engine/testFixtures/org/jetbrains/kotlin/test/grouping/CompilerTestGroupingTestEngine.kt",
+        "revision": "7b2861a14747d603f746071f2d92b503494f94dd",
+        "expectedRanges": [
+            {
+                "start": 94,
+                "end": 94
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9486,
+        "title": "Fix race condition in disposeRootInWriteAction",
+        "discussionMessages": [
+            "How this disposable corresponds with `ApplicationEnvironmentDisposer.ROOT_DISPOSABLE` and finalization logic in `ExecutionListenerBasedDisposableProvider`?",
+            "They are unrelated. \r\n`ROOT_DISPOSABLE` does not hold the application environment. It is a run-wide parent for things tests want to keep until the end of the test plan: \r\n-`CompiledLibraryCache`,\r\n- the temp directories of `CustomNativeCompilerFirstStageFacade`,\r\n- the Analysis API application services.\r\n`ExecutionListenerBasedDisposableProvider` exposes it to tests as a service.\r\n\r\n`applicationPin` is hold by \"Disposable for the KotlinCoreApplicationEnvironment\" and it's just a dummy used to keep the counter `KotlinCoreEnvironment.ourProjectCount` above zero during whole lifetime of ExecutionContext. This prevents the shared application environment from being disposed and re-created every time the last live test project is disposed, which under this engine happens many times per run.\r\n\r\nFor ex, during CustomWasmJsCompilerSecondStageTestGenerated, in KotlinCoreEnvironment, the pair `<createApplicationEnvironment(), disposeApplicationEnvironment()>` is invoked: \r\n- in master: 11 times (which also leads to the race condition with `disposeRootInWriteAction()` which checks `ApplicationManager.getApplication()` and then hope it won't be changed through invocation of `runWriteAction{}` )\r\n- in this branch: 1 times"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/test-infrastructure/grouping-test-engine/testFixtures/org/jetbrains/kotlin/test/grouping/CompilerTestGroupingTestEngine.kt\n+++ b/compiler/test-infrastructure/grouping-test-engine/testFixtures/org/jetbrains/kotlin/test/grouping/CompilerTestGroupingTestEngine.kt\n@@ -51,10 +51,9 @@\n  * Tests of different top-level classes never share a batch: such classes may configure different targets or runners\n  * for the grouping stage, which the engine has no generic way to compare.\n  *\n- * The planning pass disposes hundreds of never-used runner roots while other classes are executing, so without an extra\n- * holder the shared application environment would be torn down and re-created many times per run, whenever the last\n- * live test project happens to be disposed. The engine therefore holds it (see [pinApplicationEnvironment]) for the\n- * whole run.\n+ * The shared application environment is disposed when the last live test project is disposed. The planning pass disposes\n+ * many test projects, so the environment would be re-created many times per run. To avoid this, the engine pins it for\n+ * the whole run, see [pinApplicationEnvironment].\n  */\n class CompilerTestGroupingTestEngine : TestEngine {\n     companion object {\n@@ -91,6 +90,8 @@\n \n     private class ExecutionContext(params: ConfigurationParameters) : Closeable {\n         private val workerPool: ExecutorService\n+\n+        /** Keeps the shared application environment alive for the whole run, see [pinApplicationEnvironment]. */\n         private val applicationPin = Disposer.newDisposable(\"CompilerTestGroupingTestEngine.applicationPin\")\n         val dispatcher: ExecutorCoroutineDispatcher\n         val activeBatches: Semaphore\n@@ -116,7 +117,7 @@\n                 require(it > 0) { \"Number of methods in a group must be positive, but was $it\" }\n             } ?: DEFAULT_SIMULTANEOUS_METHODS_GROUP_SIZE\n \n-            // Last, so that the pin cannot leak if the context fails to initialize and `close()` is never called.\n+            // Pin last: if initialization fails, `close()` is never called, and the pin would leak.\n             pinApplicationEnvironment(applicationPin)\n         }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9486#discussion_r4455364100"
+    },
+    "label": "NEGATIVE",
+    "description": "The disposable used to pin the shared application environment documents that it keeps the environment alive for the whole test run.",
+    "provenance": {
+        "workItemId": "pr-9486-c98514546c664df1",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

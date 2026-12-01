@@ -1,0 +1,11 @@
+{
+    "id": "cinterop-nullable-limit-s-6b8d7d8002",
+    "fileName": "CInteropNullableLimit.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 24,
+            "end": 27
+        }
+    ]
+}

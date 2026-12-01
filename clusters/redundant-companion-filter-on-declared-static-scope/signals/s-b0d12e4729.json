@@ -1,0 +1,31 @@
+{
+    "id": "s-b0d12e4729",
+    "idempotencyKey": "pr-9468-dd31bbc9089fb5c0|1|NEGATIVE|analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/fields/SymbolLightFieldForProperty.kt|9ae83dc66a46403d5120db3dbce994214fa26929|164:164",
+    "fileRevision": {
+        "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/fields/SymbolLightFieldForProperty.kt",
+        "revision": "9ae83dc66a46403d5120db3dbce994214fa26929",
+        "expectedRanges": [
+            {
+                "start": 164,
+                "end": 164
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9468,
+        "title": "KT-90856, KT-90857, KT-90878, KT-91107, KT-91110, KT-91127: [SLC] Small companion block-related fixes",
+        "discussionMessages": [
+            "`it.isCompanion` seems redundant",
+            "0eb91f480d26, bd0b94da9a12"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/fields/SymbolLightFieldForProperty.kt\n+++ b/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/fields/SymbolLightFieldForProperty.kt\n@@ -142,28 +143,25 @@\n      * [isDelegated] tells whether this property is delegated, which gives its field the `$delegate` suffix.\n      */\n     private fun hasClash(propertyName: Name, isDelegated: Boolean, containingClass: SymbolLightClassForNamedClassLike): Boolean {\n+        if (isStatic && isDelegated) return false\n+\n         return containingClass.withClassSymbol { classSymbol ->\n             if (isStatic) {\n                 classSymbol.declaredMemberScope\n                     .callables(propertyName)\n                     .filterIsInstance<KaPropertySymbol>()\n-                    .any(KaPropertySymbol::isJvmField) ||\n+                    .any(KaPropertySymbol::hasPublicApiField) ||\n                         (containingClass.isEnum &&\n                                 classSymbol.staticDeclaredMemberScope\n                                     .callables(propertyName)\n                                     .filterIsInstance<KaEnumEntrySymbol>()\n                                     .any())\n             } else {\n-                classSymbol.companionObject\n-                    ?.declaredMemberScope\n-                    ?.callables(propertyName)\n-                    ?.filterIsInstance<KaPropertySymbol>()\n-                    .orEmpty()\n-                    .any() ||\n-                        classSymbol.staticDeclaredMemberScope\n-                            .callables(propertyName)\n-                            .filterIsInstance<KaPropertySymbol>()\n-                            .any { it.isCompanion && it.hasFieldWithSameName(isDelegated) }\n+                val companionObjectProperties = classSymbol.companionObject?.declaredMemberScope?.callables(propertyName).orEmpty()\n+                val companionBlockProperties = classSymbol.staticDeclaredMemberScope.callables(propertyName)\n+                (companionObjectProperties + companionBlockProperties)\n+                    .filterIsInstance<KaPropertySymbol>()\n+                    .any { it.hasFieldWithSameName(isDelegated) }\n             }\n         }\n     }\n@@ -181,16 +179,7 @@\n \n     private fun computeModifiers(modifier: String): Map<String, Boolean>? = when (modifier) {\n         in GranularModifiersBox.VISIBILITY_MODIFIERS -> {\n-            val visibility = withPropertySymbol { propertySymbol ->\n-                when {\n-                    propertySymbol.visibility == KaSymbolVisibility.PRIVATE -> PsiModifier.PRIVATE\n-                    propertySymbol.canHaveNonPrivateField -> {\n-                        val declaration = propertySymbol.setter ?: propertySymbol\n-                        declaration.toPsiVisibilityForMember()\n-                    }\n-                    else -> PsiModifier.PRIVATE\n-                }\n-            }\n-\n+            val visibility = withPropertySymbol { it.fieldVisibility.toPsiVisibilityForMember() }\n             GranularModifiersBox.VISIBILITY_MODIFIERS_MAP.with(visibility)\n         }\n+\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9468#discussion_r4466215133"
+    },
+    "label": "NEGATIVE",
+    "description": "Instance-field clash detection tests the actual field names of same-name static-scope properties without rechecking their companion flag.",
+    "provenance": {
+        "workItemId": "pr-9468-dd31bbc9089fb5c0",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

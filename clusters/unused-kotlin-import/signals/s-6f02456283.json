@@ -1,0 +1,25 @@
+{
+    "id": "s-6f02456283",
+    "idempotencyKey": "github.com/JetBrains/kotlin|unused-kotlin-import|commit-9bb3f875f6e36670|9bb3f875f6e36670c71d5abd01637a5c4c6a89d9|1|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/KotlinJsCompilation.kt|ff16eb62f95594cb8ca106af191dd12eb5a5ee44|24:24",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/KotlinJsCompilation.kt",
+        "revision": "ff16eb62f95594cb8ca106af191dd12eb5a5ee44",
+        "expectedRanges": [
+            {
+                "start": 24,
+                "end": 24
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "9bb3f875f6e36670c71d5abd01637a5c4c6a89d9",
+        "url": "https://github.com/JetBrains/kotlin/commit/9bb3f875f6e36670c71d5abd01637a5c4c6a89d9"
+    },
+    "label": "POSITIVE",
+    "description": "KotlinJsCompilation.kt imports KotlinWasmTargetType without using it.",
+    "provenance": {
+        "workItemId": "commit-9bb3f875f6e36670"
+    },
+    "syntheticExampleId": "unused-gradle-usage-import-source-set-factory"
+}

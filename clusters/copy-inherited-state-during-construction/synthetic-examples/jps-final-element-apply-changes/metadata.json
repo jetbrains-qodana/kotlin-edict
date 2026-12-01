@@ -1,0 +1,7 @@
+{
+    "id": "jps-final-element-apply-changes",
+    "fileName": "JpsFinalElementApplyChanges.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "jps/jps-plugin/src/org/jetbrains/kotlin/jps/model/ModuleSettings.kt"
+}

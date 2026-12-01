@@ -1,0 +1,30 @@
+{
+    "id": "s-982e91be30",
+    "idempotencyKey": "pr-9483-70b29c84da0ae975|1|NEGATIVE|compiler/jvm.tests/build.gradle.kts|4e10721a34d14029556bd985a486b28d2644b59d|52:54",
+    "fileRevision": {
+        "path": "compiler/jvm.tests/build.gradle.kts",
+        "revision": "4e10721a34d14029556bd985a486b28d2644b59d",
+        "expectedRanges": [
+            {
+                "start": 52,
+                "end": 54
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9483,
+        "title": "Merge analysis tests into jvm tests module and clean up test configurations",
+        "discussionMessages": [
+            "```suggestion\n    main { none() }\n    testFixtures { projectDefault() }\n    test { projectDefault() }\n```"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/jvm.tests/build.gradle.kts\n+++ b/compiler/jvm.tests/build.gradle.kts\n@@ -1,7 +1,3 @@\n-import org.jetbrains.kotlin.testFederation.DelicateTestFederationApi\n-import org.jetbrains.kotlin.testFederation.Domain\n-import org.jetbrains.kotlin.testFederation.testFederationDomains\n-\n plugins {\n     id(\"common-configuration\")\n     id(\"com.autonomousapps.dependency-analysis\")\n@@ -53,18 +49,9 @@\n optInToObsoleteDescriptorBasedAPI()\n \n sourceSets {\n-    \"main\" { none() }\n-    \"testFixtures\" { projectDefault() }\n-    \"test\" { projectDefault() }\n-}\n-\n-fun Test.configure(configureJUnit: JUnitPlatformOptions.() -> Unit = {}) {\n-    useJUnitPlatform {\n-        configureJUnit()\n-    }\n-\n-    @OptIn(DelicateTestFederationApi::class)\n-    testFederationDomains = listOf(Domain.Jvm)\n+    main { none() }\n+    testFixtures { projectDefault() }\n+    test { projectDefault() }\n }\n \n projectTests {\n@@ -84,9 +71,7 @@\n     testTask(\n         defineJDKEnvVariables = environment,\n         maxHeapSize = testMaxHeapSizeLarge,\n-    ) {\n-        configure()\n-    }\n+    )\n \n     testTask(\n         \"aggregateTests\",\n@@ -94,7 +79,7 @@\n         skipInLocalBuild = true,\n         maxHeapSize = testMaxHeapSizeLarge,\n     ) {\n-        configure {\n+        useJUnitPlatform {\n             excludeTags(\"FirPsiCodegenTest\")\n         }\n     }\n@@ -104,7 +89,7 @@\n         defineJDKEnvVariables = environment,\n         skipInLocalBuild = true,\n     ) {\n-        configure {\n+        useJUnitPlatform {\n             includeTags(\"FirPsiCodegenTest\")\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9483#discussion_r4455389373"
+    },
+    "label": "NEGATIVE",
+    "description": "The Gradle Kotlin DSL configures the same source sets through their type-safe accessors rather than string names.",
+    "provenance": {
+        "workItemId": "pr-9483-70b29c84da0ae975",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

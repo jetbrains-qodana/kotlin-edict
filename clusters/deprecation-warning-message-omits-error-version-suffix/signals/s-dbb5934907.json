@@ -1,0 +1,31 @@
+{
+    "id": "s-dbb5934907",
+    "idempotencyKey": "pr-9428-7bf4c06c0cde3dc3|1|NEGATIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt|24ab32f0a30ae8d6a73cea238ec749137cb99dab|3010:3010",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt",
+        "revision": "24ab32f0a30ae8d6a73cea238ec749137cb99dab",
+        "expectedRanges": [
+            {
+                "start": 3010,
+                "end": 3010
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9428,
+        "title": "[FIR] Inline value class: migration warnings / errors",
+        "discussionMessages": [
+            "Probably we should add suffix `toDeprecationWarningMessage`",
+            "We had plans to add the opt-out flag to turn out this feature in 2.6, in which case I'm not sure message will always be reasonable (i.e. we will maybe report \"this will be deprecated in 2.6\" already in 2.6), but I agree, since the flag will only be added in 2.6, let's add the proper suffix for now"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/diagnostics/FirErrorsDefaultMessages.kt\n@@ -2977,12 +3006,13 @@\n         )\n         map.put(\n             INLINE_CLASS_DEPRECATED,\n-            \"''inline'' modifier is deprecated. Use {0} instead.\",\n+            \"Standalone ''inline'' modifier for classes is deprecated. Use {0} instead.\"\n+                .toDeprecationWarningMessage(LanguageFeature.ExplicitInlineValueClassesSyntaxRequiredOnAllPlatforms),\n             STRING,\n         )\n         map.put(\n             INLINE_CLASS_DEPRECATED_ERROR,\n-            \"''inline'' modifier is deprecated. Use {0} instead.\",\n+            \"Standalone ''inline'' modifier for classes is deprecated. Use {0} instead.\",\n             STRING,\n         )\n         map.put(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9428#discussion_r4443628332"
+    },
+    "label": "NEGATIVE",
+    "description": "The warning for standalone 'inline' on a class appends the deprecation suffix derived from the feature that turns it into an error.",
+    "provenance": {
+        "workItemId": "pr-9428-7bf4c06c0cde3dc3",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

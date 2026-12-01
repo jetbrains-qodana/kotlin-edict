@@ -1,0 +1,30 @@
+{
+    "id": "s-a92a261495",
+    "idempotencyKey": "pr-9483-837f3db57688430f|0|POSITIVE|repo/gradle-build-conventions/buildsrc-compat/src/main/kotlin/share-foreign-java-nullability-annotations.gradle.kts|f87d80d41dded29ae4a7a8a1e2d4b062d75bbd9c|21:21",
+    "fileRevision": {
+        "path": "repo/gradle-build-conventions/buildsrc-compat/src/main/kotlin/share-foreign-java-nullability-annotations.gradle.kts",
+        "revision": "f87d80d41dded29ae4a7a8a1e2d4b062d75bbd9c",
+        "expectedRanges": [
+            {
+                "start": 21,
+                "end": 21
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9483,
+        "title": "Merge analysis tests into jvm tests module and clean up test configurations",
+        "discussionMessages": [
+            "```suggestion\ntasks.withType<Test>().configureEach {\n```"
+        ],
+        "diffPositiveToNegative": "--- a/repo/gradle-build-conventions/buildsrc-compat/src/main/kotlin/share-foreign-java-nullability-annotations.gradle.kts\n+++ b/repo/gradle-build-conventions/buildsrc-compat/src/main/kotlin/share-foreign-java-nullability-annotations.gradle.kts\n@@ -18,7 +18,7 @@\n     extendsFrom(thirdPartyAnnotationsClasspath)\n }\n \n-tasks.withType<Test> {\n+tasks.withType<Test>().configureEach {\n     val annotationsFiles: FileCollection =\n         thirdPartyAnnotationsClasspathResolver\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9483#discussion_r4454954689"
+    },
+    "label": "POSITIVE",
+    "description": "Passing the configuration action directly to withType eagerly configures matching Gradle Test tasks.",
+    "provenance": {
+        "workItemId": "pr-9483-837f3db57688430f",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

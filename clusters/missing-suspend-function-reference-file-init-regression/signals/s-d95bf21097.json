@@ -1,0 +1,38 @@
+{
+    "id": "s-d95bf21097",
+    "idempotencyKey": "pr-9500-1a67ca8b4b5079b4|0|NEGATIVE|compiler/testData/codegen/box/topLevelInitializtion/suspendFunctionReferenceDoesNotTriggerFileInit.kt|bb8d8927efa9c69296480061bc8ac9da44ecd5b3|19:19,22:22,36:36",
+    "fileRevision": {
+        "path": "compiler/testData/codegen/box/topLevelInitializtion/suspendFunctionReferenceDoesNotTriggerFileInit.kt",
+        "revision": "bb8d8927efa9c69296480061bc8ac9da44ecd5b3",
+        "expectedRanges": [
+            {
+                "start": 19,
+                "end": 19
+            },
+            {
+                "start": 22,
+                "end": 22
+            },
+            {
+                "start": 36,
+                "end": 36
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9500,
+        "title": "[Wasm] Do not trigger file initialization from bridged doResume",
+        "discussionMessages": [
+            "Issue also mentions suspend function references. Could/should we add a test for it? "
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/compiler/testData/codegen/box/topLevelInitializtion/suspendFunctionReferenceDoesNotTriggerFileInit.kt\n@@ -0,0 +1,47 @@\n+// ISSUE: KT-91167\n+// WITH_STDLIB\n+// WITH_COROUTINES\n+// FILE: log.kt\n+\n+var l = \"\"\n+fun log(a: String) {\n+    l += a + \";\"\n+}\n+\n+// FILE: main.kt\n+import helpers.*\n+import kotlin.coroutines.*\n+\n+fun box(): String {\n+    log(\"S\")\n+    val t = Foo()\n+    log(\"M\")\n+    t.reference.startCoroutine(EmptyContinuation)\n+    log(\"E\")\n+\n+    if (l != \"S;Foo init;M;target prop;target;E;\") return l\n+    return \"OK\"\n+}\n+\n+// FILE: another.kt\n+\n+private val prop = run {\n+    log(\"top-level prop\")\n+}\n+\n+class Foo {\n+    init {\n+        log(\"Foo init\")\n+    }\n+    val reference: suspend () -> Unit = ::target\n+}\n+\n+// FILE: target.kt\n+\n+private val targetProp = run {\n+    log(\"target prop\")\n+}\n+\n+suspend fun target() {\n+    log(\"target\")\n+}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9500#discussion_r4469946951"
+    },
+    "label": "NEGATIVE",
+    "description": "The regression invokes a suspend function reference and checks that the target file initializes for the call without initializing the file that holds the reference.",
+    "provenance": {
+        "workItemId": "pr-9500-1a67ca8b4b5079b4",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

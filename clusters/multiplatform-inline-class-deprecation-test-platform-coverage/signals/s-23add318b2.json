@@ -1,0 +1,30 @@
+{
+    "id": "s-23add318b2",
+    "idempotencyKey": "pr-9428-dbc3a5cede55e2cf|0|NEGATIVE|compiler/testData/diagnostics/tests/multiplatform/inlineClasses/expectInlineClassMessage.kt|24ab32f0a30ae8d6a73cea238ec749137cb99dab|14:14",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/multiplatform/inlineClasses/expectInlineClassMessage.kt",
+        "revision": "24ab32f0a30ae8d6a73cea238ec749137cb99dab",
+        "expectedRanges": [
+            {
+                "start": 14,
+                "end": 14
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9428,
+        "title": "[FIR] Inline value class: migration warnings / errors",
+        "discussionMessages": [
+            "Honestly I don't understand this test, as it seems not covering the case you changed in this commit. Revert of the change does not change anything for this test. Can you explain and/or change the test?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/testData/diagnostics/tests/multiplatform/inlineClasses/expectInlineClassMessage.kt\n+++ b/compiler/testData/diagnostics/tests/multiplatform/inlineClasses/expectInlineClassMessage.kt\n@@ -11,4 +11,6 @@\n @JvmInline\n actual value class CommonSomething(val value: Int)\n \n+<!INLINE_CLASS_DEPRECATED!>inline<!> class PlatformSomething(val value: Int)\n+\n /* GENERATED_FIR_TAGS: actual, classDeclaration, expect, primaryConstructor, propertyDeclaration, value */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9428#discussion_r4443834823"
+    },
+    "label": "NEGATIVE",
+    "description": "The multiplatform diagnostic test explicitly asserts the standalone 'inline' deprecation in a platform class as well as in the common expect class.",
+    "provenance": {
+        "workItemId": "pr-9428-dbc3a5cede55e2cf",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

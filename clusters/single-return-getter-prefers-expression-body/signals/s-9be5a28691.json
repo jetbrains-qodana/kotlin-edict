@@ -1,0 +1,31 @@
+{
+    "id": "s-9be5a28691",
+    "idempotencyKey": "pr-9490-3a8a30c169b5e4e5|0|POSITIVE|analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt|f4fd958ec0405ef7d2a0581a38e8493209d22470|398:401",
+    "fileRevision": {
+        "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt",
+        "revision": "f4fd958ec0405ef7d2a0581a38e8493209d22470",
+        "expectedRanges": [
+            {
+                "start": 398,
+                "end": 401
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9490,
+        "title": "KT-90802, KT-90803, KT-90808: [SLC] Generate missing stubs in mapped collections",
+        "discussionMessages": [
+            "/final",
+            "Minor: it can be converted into the expression body"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt\n+++ b/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/mappedCollectionClassUtils.kt\n@@ -394,12 +399,10 @@\n  * like the default method `stream` of `java.util.Collection` in the member scope of `kotlin.collections.Collection`.\n  */\n private val KaScope.kotlinFunctionNames: Set<String>\n-    get() {\n-        return callables\n-            .filter { it is KaNamedFunctionSymbol && it.origin != KaSymbolOrigin.JAVA_SOURCE && it.origin != KaSymbolOrigin.JAVA_LIBRARY }\n-            .mapNotNull { it.name?.asString() }\n-            .toSet()\n-    }\n+    get() = callables\n+        .filter { it is KaNamedFunctionSymbol && it.origin != KaSymbolOrigin.JAVA_SOURCE && it.origin != KaSymbolOrigin.JAVA_LIBRARY }\n+        .mapNotNull { it.name?.asString() }\n+        .toSet()\n \n private fun createWrappersForJavaCollectionMethod(\n     containingClass: SymbolLightClassForClassOrObject,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9490#discussion_r4467641503"
+    },
+    "label": "POSITIVE",
+    "description": "The property getter uses a block and an explicit return for a single call chain that computes the set of function names.",
+    "provenance": {
+        "workItemId": "pr-9490-3a8a30c169b5e4e5",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

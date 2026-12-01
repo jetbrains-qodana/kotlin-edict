@@ -1,0 +1,31 @@
+{
+    "id": "s-297c69008a",
+    "idempotencyKey": "pr-9488-514ee627d30d35be|0|POSITIVE|libraries/stdlib/wasm/src/kotlin/reflect/KClassImpl.kt|59947db2fd0a7d0d4560c780a50e55cbb31ba808|33:33",
+    "fileRevision": {
+        "path": "libraries/stdlib/wasm/src/kotlin/reflect/KClassImpl.kt",
+        "revision": "59947db2fd0a7d0d4560c780a50e55cbb31ba808",
+        "expectedRanges": [
+            {
+                "start": 33,
+                "end": 33
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9488,
+        "title": "[wasm]: Hash by rtti ID instead of qualified name for KClasses.",
+        "discussionMessages": [
+            "Probably `hashCode` would be better than `toInt` here, unless there's a significant performance difference.",
+            "I agree with Zalim here. Otherwise, the change looks good."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/stdlib/wasm/src/kotlin/reflect/KClassImpl.kt\n+++ b/libraries/stdlib/wasm/src/kotlin/reflect/KClassImpl.kt\n@@ -30,7 +30,7 @@\n     override fun equals(other: Any?): Boolean =\n         (other !== null) && ((this === other) || (other is KClassImpl<*> && wasm_ref_eq(rtti, other.rtti)))\n \n-    override fun hashCode(): Int = getTypeId(rtti).toInt()\n+    override fun hashCode(): Int = getTypeId(rtti).hashCode()\n \n     override fun toString(): String = \"class ${getQualifiedName(rtti)}\"\n-}\n\\ No newline at end of file\n+}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9488#discussion_r4457411470"
+    },
+    "label": "POSITIVE",
+    "description": "The WebAssembly class hash narrows the runtime type ID to an Int instead of hashing the ID.",
+    "provenance": {
+        "workItemId": "pr-9488-514ee627d30d35be",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

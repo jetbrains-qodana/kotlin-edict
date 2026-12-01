@@ -1,0 +1,11 @@
+{
+    "id": "psi-parameter-type-kdoc-repeats-branches",
+    "fileName": "ParameterTypeKDocRepeatsBranches.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 48,
+            "end": 60
+        }
+    ]
+}

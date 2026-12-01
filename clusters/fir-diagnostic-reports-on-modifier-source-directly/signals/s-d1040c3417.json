@@ -1,0 +1,33 @@
+{
+    "id": "s-d1040c3417",
+    "idempotencyKey": "pr-9428-ec7561914920edab|0|POSITIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirInlineValueClassSyntaxChecker.kt|f8321f5be773a2d2c29cef9ea64a401e5f8320a5|108:108",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirInlineValueClassSyntaxChecker.kt",
+        "revision": "f8321f5be773a2d2c29cef9ea64a401e5f8320a5",
+        "expectedRanges": [
+            {
+                "start": 108,
+                "end": 108
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9428,
+        "title": "[FIR] Inline value class: migration warnings / errors",
+        "discussionMessages": [
+            "Requesting changes for two concrete issues: the public ABI dump is stale, and the pre-2.6 `JVM_INLINE_WITHOUT_VALUE_CLASS_WARNING` factory has error severity.\n\nI reviewed `f8321f5` in a temporary worktree. These checks passed:\n\n- `:compiler:fir:checkers:checkers.common:compileKotlin`\n- `generateTests`\n- the targeted metadata/MPP/JVM diagnostics in `:compiler:fir:analysis-tests:test` (9 tests)\n- the targeted JS/LL diagnostics in `:analysis:low-level-api-fir:low-level-api-fir-compiler-tests:test` (3 tests)\n\nHowever, `:core:names:checkKotlinAbi` fails because `StandardClassIds.Annotations.JvmInline` is missing from `core/names/api/names.api`.\n\nI also left a few smaller comments about diagnostic positioning and message wording. The bot checklist also asks for a quickfix evaluation; if an IDE quickfix is expected for the new migration diagnostics, please link or create the corresponding KTIJ ticket.",
+            "`FirKeywordUtils` explicitly says not to report directly on `FirModifier.source`; diagnostics on a modifier should use a positioning strategy instead.\n\nCould this diagnostic use `PositioningStrategy.INLINE_OR_VALUE_MODIFIER` and be reported on `source`, or get a dedicated value-modifier strategy if highlighting `value` is required even when `inline` is also present?",
+            "I guess it is some legacy here, I'll fix it as a separate commit",
+            "I think this particular use-case was fine, but fixed it nevertheless"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirInlineValueClassSyntaxChecker.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirInlineValueClassSyntaxChecker.kt\n@@ -34,7 +33,7 @@\n         val source = declaration.source?.takeIf { it.kind is KtRealSourceElementKind } ?: return\n \n         val hasInlineModifier = declaration.hasModifier(KtTokens.INLINE_KEYWORD)\n-        val valueModifier = declaration.getModifier(KtTokens.VALUE_KEYWORD)\n+        val hasValueModifier = declaration.hasModifier(KtTokens.VALUE_KEYWORD)\n         val annotation = declaration.getAnnotationByClassId(StandardClassIds.Annotations.JvmInline, context.session)\n \n         @OptIn(LegacyJvmInlineHandling::class)\n@@ -85,27 +108,3 @@\n-            !(hasInlineModifier && LanguageFeature.ExplicitInlineValueClassesSyntax.isEnabled()) &&\n-            declaration.classKind == CLASS &&\n-            LanguageFeature.FullValueClasses.isDisabled() &&\n-            declaration.canBeInlineByNumberOfParameters\n-        ) {\n-            // If FVCs are disabled (otherwise, such a class would be considered full) and a class\n-            //   - has explicit 'value' modifier (because deprecated 'inline class' syntax does not require '@JvmInline' anyway)\n-            //   - has no '@JvmInline' annotation\n-            //   - is not 'inline value class' syntax in >= 2.5\n-            // it is an inline class that requires '@JvmInline' / 'inline'.\n-            // Other conditions are just to filter out cases when we know other diagnostics will be reported.\n-            // TODO: hint to use FVCs if class has > 1 parameters\n-            val diagnostic = when {\n-                LanguageFeature.ExplicitInlineValueClassesSyntax.isEnabled() && !declaration.isExpect &&\n-                        (LanguageFeature.ExplicitInlineValueClassesSyntaxRequiredOnAllPlatforms.isEnabled() || platformRequiresJvmInline) ->\n-                    FirErrors.INLINE_VALUE_CLASS_WITHOUT_EXPLICIT_INLINE.errorFactory\n-                LanguageFeature.ExplicitInlineValueClassesSyntax.isEnabled() ->\n-                    FirErrors.INLINE_VALUE_CLASS_WITHOUT_EXPLICIT_INLINE.warningFactory\n-                platformRequiresJvmInline && !declaration.isExpect ->\n-                    FirErrors.VALUE_CLASS_WITHOUT_JVM_INLINE_ANNOTATION\n-                else -> null // no syntax pre-ExplicitInlineValueClassesSyntax\n-            }\n-            diagnostic?.let {\n-                reporter.reportOn(valueModifier.source, it)\n             }\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9428#discussion_r4443890245"
+    },
+    "label": "POSITIVE",
+    "description": "The FIR checker reports an inline value class migration diagnostic directly on a modifier's source instead of letting the diagnostic's positioning strategy select the keyword.",
+    "provenance": {
+        "workItemId": "pr-9428-ec7561914920edab",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

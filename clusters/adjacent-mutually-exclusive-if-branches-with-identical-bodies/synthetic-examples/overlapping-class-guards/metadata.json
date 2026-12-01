@@ -1,0 +1,6 @@
+{
+    "id": "overlapping-class-guards",
+    "fileName": "OverlappingClassGuards.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

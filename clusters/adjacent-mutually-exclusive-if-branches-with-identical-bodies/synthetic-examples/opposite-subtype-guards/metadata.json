@@ -1,0 +1,12 @@
+{
+    "id": "opposite-subtype-guards",
+    "fileName": "OppositeSubtypeGuards.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ],
+    "contextPath": "compiler/resolution.common/src/org/jetbrains/kotlin/resolve/calls/inference/components/TrivialConstraintTypeInferenceOracle.kt"
+}

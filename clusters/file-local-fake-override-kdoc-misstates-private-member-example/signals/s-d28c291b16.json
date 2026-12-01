@@ -1,0 +1,31 @@
+{
+    "id": "s-d28c291b16",
+    "idempotencyKey": "pr-9301-0c288094434d8a69|0|POSITIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/overrides/FakeOverrides.kt|891fc74297abfcc11c9afdbaa32be5753a48746e|53:53",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/overrides/FakeOverrides.kt",
+        "revision": "891fc74297abfcc11c9afdbaa32be5753a48746e",
+        "expectedRanges": [
+            {
+                "start": 53,
+                "end": 53
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9301,
+        "title": "IR Linker: Simplify the API for work with fake overrides",
+        "discussionMessages": [
+            "Are there fake overrides for private members on this path? \nIf not, probably this can be reworded as \n```\ne.g. fake overrides in local classes and anonymous objects, or, for klibs with ABI 1.5.0 or older, in private classes\n```",
+            "Thanks"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/overrides/FakeOverrides.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/overrides/FakeOverrides.kt\n@@ -50,24 +50,24 @@\n  * (i.e., signatures that are not publicly visible and therefore can't be looked up in the global [SymbolTable]).\n  *\n  * Used during fake override construction to obtain symbols for fake overrides with file-local signatures,\n- * e.g. fake overrides of private members or members of local/private classes.\n+ * e.g. fake overrides in local classes and anonymous objects.\n  */\n interface FileLocalSymbolProvider {\n     /**\n      * Returns a symbol of the simple function with the file-local [signature] in the scope of the given [file].\n-     * Throws an exception, if [file] isn't known to this provider.\n+     * If the symbol hasn't been referenced in the [file] yet, it is created.\n      *\n-     * If the symbol hasn't been referenced in the [file] yet, it is created.\n+     * Returns `null`, if [file] isn't known to this provider.\n      */\n-    fun referenceSimpleFunction(file: IrFile, signature: IdSignature.FileLocalSignature): IrSimpleFunctionSymbol\n+    fun referenceSimpleFunction(file: IrFile, signature: IdSignature.FileLocalSignature): IrSimpleFunctionSymbol?\n \n     /**\n      * Returns a symbol of the property with the file-local [signature] in the scope of the given [file].\n-     * Throws an exception, if [file] isn't known to this provider.\n+     * If the symbol hasn't been referenced in the [file] yet, it is created.\n      *\n-     * If the symbol hasn't been referenced in the [file] yet, it is created.\n+     * Returns `null`, if [file] isn't known to this provider.\n      */\n-    fun referenceProperty(file: IrFile, signature: IdSignature.FileLocalSignature): IrPropertySymbol\n+    fun referenceProperty(file: IrFile, signature: IdSignature.FileLocalSignature): IrPropertySymbol?\n }\n \n object DefaultFakeOverrideClassFilter : FakeOverrideClassFilter {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9301#discussion_r4422686304"
+    },
+    "label": "POSITIVE",
+    "description": "The file-local symbol provider KDoc misleadingly lists private members as an example of fake overrides with file-local signatures.",
+    "provenance": {
+        "workItemId": "pr-9301-0c288094434d8a69",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "id": "s-aea8e57ebb",
+    "idempotencyKey": "pr-9470-d530a6bd8400f0e4|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirContainingDeclarationProvider.kt|7384d7e2dfeb10c201f39fb8fb58ee2d293db497|240:240",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirContainingDeclarationProvider.kt",
+        "revision": "7384d7e2dfeb10c201f39fb8fb58ee2d293db497",
+        "expectedRanges": [
+            {
+                "start": 240,
+                "end": 240
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9470,
+        "title": "KT-90645: Split analysis-api-fir components into focused files",
+        "discussionMessages": [
+            "/final",
+            "After 71884d806c6ec0abee77fd59c8b5903d4f1436e7, the message became adding the simple name of the `KaSymbolRelationProvider` itself instead of the `symbol` type. With the migration, you preserved this behavior.\nMaybe fix it by replacing it with `symbol::class.simpleName` along with these commits?",
+            "Nice catch 😄 ",
+            "https://github.com/JetBrains/kotlin/commit/9b5ae35719a8ed746d80e45586f6c70c5d968d63"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirContainingDeclarationProvider.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/components/KaFirContainingDeclarationProvider.kt\n@@ -237,7 +237,7 @@\n internal fun computeContainingModule(symbol: KaSymbol): KaModule = when (symbol) {\n     is KaFirSymbol<*> -> symbol.firSymbol.getContainingKtModule(resolutionFacade)\n     is KaPackageSymbol -> analysisSession.useSiteModule\n-    else -> errorWithAttachment(\"Unsupported symbol type: ${relationProvider::class.simpleName}\") {\n+    else -> errorWithAttachment(\"Unsupported symbol type: ${symbol::class.simpleName}\") {\n         withSymbolAttachment(\"symbol\", analysisSession, symbol)\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9470#discussion_r4477846394"
+    },
+    "label": "POSITIVE",
+    "description": "The unsupported-symbol error reports the relation provider's class name instead of the class of the symbol it rejected.",
+    "provenance": {
+        "workItemId": "pr-9470-d530a6bd8400f0e4",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

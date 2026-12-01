@@ -1,0 +1,38 @@
+{
+    "id": "s-475a10db7b",
+    "idempotencyKey": "pr-9317-16d5ed1ccaef752c|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/internal/CInteropCommonizerTask.kt|9f6d84b71cc229214001848dd88ca9a5b348e355|68:68",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/internal/CInteropCommonizerTask.kt",
+        "revision": "9f6d84b71cc229214001848dd88ca9a5b348e355",
+        "expectedRanges": [
+            {
+                "start": 68,
+                "end": 68
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9317,
+        "title": "[Gradle] Introduce a BuildService for limiting parallelism of Native tasks",
+        "discussionMessages": [
+            "Just wondering, what is the specific reason picking `500` ? ",
+            "I added some diagnostics in my local builds and saw that these tasks are using a couple hundred Mbs of RAM per instance, so 500 Mb seemed like a reasonable upper bound. It'd be great to have more metrics, ideally from real world builds, to have a more precise default, but I don't think we have these metrics?",
+            "It's a bit strange that this would use hundreds of Mbs of RAM. Commonizer runs out of process, so it shouldn't impact Java heap at all. \n\nDoes it make sense to limit parallelism here at all? Commonizer only runs on the project which declares cinterops (e.g. consumes SwiftPM dependencies directly) which I would generally expect to be 1 or 2 projects in the entire build",
+            "Though there is the case of Firebase KMP library where they model each Firebase library as a separate Gradle subproject  ",
+            "Would it make sense to not limit parallelism here based on RAM and just leave it to be overridable via a property?",
+            "It feels like we need to guess or foresee a lot of variables before doing such a calculation, like the number of tasks that might potentially run in parallel, or the project structure (for example Firebase KMP). Is putting all of those variables into the calculation feasible? I believe this is also one of the main motivations behind [KT-91040](https://youtrack.jetbrains.com/issue/KT-91040), so users could technically have their own calculations and plug them into settings. what if we just remove `maxParallelUsagesFromAvailableRam` ? \r\ncc @timofeys1 @Tapchicoma ",
+            "Can we try to run these without any limits on the UP builds? Do we see any OOMs there because of these changes?",
+            "The CI is triggered here : https://buildserver.labs.intellij.net/buildConfiguration/Kotlin_KotlinDev_UserProjectsAggregateK2/1114992752\r\n\r\nPS: There were not OOM related issues on CI. ",
+            "@timofeys1 , @Egorand \r\nGiven the [internal discussion ](https://jetbrains.slack.com/archives/C0C9NKGB1MH/p1793632681801149), I have removed the ram based strategy completely. Hence, I resolve this thread."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/internal/CInteropCommonizerTask.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/internal/CInteropCommonizerTask.kt\n@@ -26,7 +26,6 @@\n import org.jetbrains.kotlin.gradle.internal.UsesClassLoadersCachingBuildService\n import org.jetbrains.kotlin.gradle.internal.properties.nativeProperties\n import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet\n-import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider.PropertyNames.KOTLIN_NATIVE_COMMONIZE_CINTEROP_MAX_WORKERS\n import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget\n import org.jetbrains.kotlin.gradle.plugin.sources.DefaultKotlinSourceSet\n import org.jetbrains.kotlin.gradle.plugin.sources.withDependsOnClosure\n@@ -39,9 +38,6 @@\n import org.jetbrains.kotlin.gradle.targets.native.toolchain.UsesKotlinNativeBundleBuildService\n import org.jetbrains.kotlin.gradle.tasks.CInteropProcess\n import org.jetbrains.kotlin.gradle.utils.*\n-import org.jetbrains.kotlin.internal.compilerRunner.native.maxParallelUsagesFromAvailableRam\n-import org.jetbrains.kotlin.internal.compilerRunner.native.maxParallelUsagesFromGradleProperty\n-import org.jetbrains.kotlin.internal.compilerRunner.native.registerKotlinNativeParallelismLimitService\n import org.jetbrains.kotlin.konan.target.KonanTarget\n import java.io.File\n import javax.inject.Inject\n@@ -60,16 +56,6 @@\n     UsesClassLoadersCachingBuildService,\n     UsesKotlinNativeBundleBuildService {\n \n-    init {\n-        usesService(\n-            project.registerKotlinNativeParallelismLimitService(\n-                name = \"CInteropCommonizerTask\",\n-                maxParallelUsagesFromGradleProperty(project.providers, KOTLIN_NATIVE_COMMONIZE_CINTEROP_MAX_WORKERS),\n-                maxParallelUsagesFromAvailableRam(approximateTaskInstanceRamUsageMb = 500),\n-            )\n-        )\n-    }\n-\n     internal class CInteropGist(\n         @get:Input val identifier: CInteropIdentifier,\n         @get:Input val konanTarget: KonanTarget,\n@@ -253,10 +239,19 @@\n         outputDirectory.deleteRecursively()\n         if (cinteropsForTarget.isEmpty()) return\n \n+        val runner = commonizerToolRunner.get()\n+        val compilerArgumentsLogLevel = kotlinCompilerArgumentsLogLevel.get()\n+\n-        GradleCliCommonizer(\n-            commonizerToolRunner.get(),\n-            kotlinCompilerArgumentsLogLevel.get(),\n-        ).commonizeLibraries(\n+        CliCommonizer { arguments ->\n+            runner.runToolWithWorkers(\n+                KotlinNativeToolRunner.ToolArguments(\n+                    shouldRunInProcessMode = false,\n+                    compilerArgumentsLogLevel = compilerArgumentsLogLevel,\n+                    arguments = arguments,\n+                ),\n+                taskPath = path,\n+            )\n+        }.commonizeLibraries(\n             konanHome = konanHome.get(),\n             outputTargets = group.targets,\n             inputLibraries = cinteropsForTarget.map { it.libraryFile.get() }.filter { it.exists() }.toSet(),\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9317#discussion_r4411329036"
+    },
+    "label": "POSITIVE",
+    "description": "The CInterop commonizer falls back to a daemon-heap-based parallelism cap using a hard-coded 500 MB estimate per task.",
+    "provenance": {
+        "workItemId": "pr-9317-16d5ed1ccaef752c",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

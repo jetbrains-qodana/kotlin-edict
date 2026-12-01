@@ -1,0 +1,11 @@
+{
+    "id": "field-visibility-detailed-kdoc",
+    "fileName": "FieldVisibilityDetailedKDoc.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 2,
+            "end": 5
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-b0580b7314",
+    "idempotencyKey": "pr-9391-eae9af1f701085a9|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeToolParallelismTestProbeService.kt|ecb1fd508a51fc1818337aa2ded50d88351cc887|40:42",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeToolParallelismTestProbeService.kt",
+        "revision": "ecb1fd508a51fc1818337aa2ded50d88351cc887",
+        "expectedRanges": [
+            {
+                "start": 40,
+                "end": 42
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9391,
+        "title": "[KT-90663] Introduce a testing strategy for Native tasks parallelism",
+        "discussionMessages": [
+            "Looks good! Waiting for the base PRs to merge.\n\n/final",
+            "Nice!",
+            "I thought, it would be also nice to check it does not exceed the limit neither. "
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/native/KotlinNativeToolParallelismTestProbeService.kt\n@@ -0,0 +17,49 @@\n+import java.util.concurrent.CountDownLatch\n+import java.util.concurrent.TimeUnit\n+import java.util.concurrent.atomic.AtomicInteger\n+\n+/**\n+ * Records max concurrent Kotlin/Native tool workers.\n+ * Each worker waits for [Parameters.expectedRunning] workers to start, and fails if more than that run at once.\n+ */\n+internal abstract class KotlinNativeToolParallelismTestProbeService :\n+    BuildService<KotlinNativeToolParallelismTestProbeService.Parameters>, KotlinNativeToolParallelismProbe, AutoCloseable {\n+\n+    internal interface Parameters : BuildServiceParameters {\n+        val expectedRunning: Property<Int>\n+        val parallelismReportFile: RegularFileProperty\n+    }\n+\n+    private val running = AtomicInteger()\n+    private val maxRunning = AtomicInteger()\n+    private val expectedRunningReached by lazy { CountDownLatch(parameters.expectedRunning.get()) }\n+\n+    override fun workerStarted() {\n+        val nowRunning = running.incrementAndGet()\n+        maxRunning.accumulateAndGet(nowRunning, ::maxOf)\n+        check(nowRunning <= parameters.expectedRunning.get()) {\n+            \"$nowRunning parallel workers running, but the limit is ${parameters.expectedRunning.get()}\"\n+        }\n+        expectedRunningReached.countDown()\n+        check(expectedRunningReached.await(EXPECTED_RUNNING_WAIT_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {\n+            \"Expected ${parameters.expectedRunning.get()} parallel workers, but only ${maxRunning.get()} overlapped \" +\n+                    \"within $EXPECTED_RUNNING_WAIT_TIMEOUT_SECONDS seconds\"\n+        }\n+    }\n+\n+    override fun workerFinished() {\n+        running.decrementAndGet()\n+    }\n+\n+    override fun close() {\n+        val reportFile = parameters.parallelismReportFile.get().asFile\n+        reportFile.parentFile.mkdirs()\n+        reportFile.writeText(maxRunning.get().toString())\n+    }\n+\n+    internal companion object {\n+        private const val EXPECTED_RUNNING_WAIT_TIMEOUT_SECONDS = 60L\n+        internal const val TEST_PROBE_NAME_PREFIX = \"kotlinNativeToolParallelismTestProbe\"\n+\n+        internal inline fun <reified T : UsesKotlinNativeToolParallelismProbe> File.reportFile(): File =\n+            resolve(\"${T::class.java.simpleName}.txt\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9391#discussion_r4425275078"
+    },
+    "label": "NEGATIVE",
+    "description": "The worker-start probe fails immediately when concurrent workers exceed the expected limit, rather than only waiting for the expected overlap.",
+    "provenance": {
+        "workItemId": "pr-9391-eae9af1f701085a9",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

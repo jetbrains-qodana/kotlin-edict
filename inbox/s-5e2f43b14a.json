@@ -1,0 +1,31 @@
+{
+    "id": "s-5e2f43b14a",
+    "idempotencyKey": "pr-9428-d2e0699dec6339ea|0|NEGATIVE|core/names/api/names.api|24ab32f0a30ae8d6a73cea238ec749137cb99dab|344:344",
+    "fileRevision": {
+        "path": "core/names/api/names.api",
+        "revision": "24ab32f0a30ae8d6a73cea238ec749137cb99dab",
+        "expectedRanges": [
+            {
+                "start": 344,
+                "end": 344
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9428,
+        "title": "[FIR] Inline value class: migration warnings / errors",
+        "discussionMessages": [
+            "Requesting changes for two concrete issues: the public ABI dump is stale, and the pre-2.6 `JVM_INLINE_WITHOUT_VALUE_CLASS_WARNING` factory has error severity.\n\nI reviewed `f8321f5` in a temporary worktree. These checks passed:\n\n- `:compiler:fir:checkers:checkers.common:compileKotlin`\n- `generateTests`\n- the targeted metadata/MPP/JVM diagnostics in `:compiler:fir:analysis-tests:test` (9 tests)\n- the targeted JS/LL diagnostics in `:analysis:low-level-api-fir:low-level-api-fir-compiler-tests:test` (3 tests)\n\nHowever, `:core:names:checkKotlinAbi` fails because `StandardClassIds.Annotations.JvmInline` is missing from `core/names/api/names.api`.\n\nI also left a few smaller comments about diagnostic positioning and message wording. The bot checklist also asks for a quickfix evaluation; if an IDE quickfix is expected for the new migration diagnostics, please link or create the corresponding KTIJ ticket.",
+            "This new public property needs to be reflected in the ABI dump. Locally, `./gradlew :core:names:checkKotlinAbi` fails with:\n\n```diff\n+ public final fun getJvmInline ()Lorg/jetbrains/kotlin/name/ClassId;\n```\n\nPlease run `:core:names:updateKotlinAbi` (or the equivalent generator task) and include the updated `core/names/api/names.api`."
+        ],
+        "diffPositiveToNegative": "--- a/core/names/api/names.api\n+++ b/core/names/api/names.api\n@@ -341,6 +341,7 @@\n \tpublic final fun getJsNoDispatchReceiver ()Lorg/jetbrains/kotlin/name/ClassId;\n \tpublic final fun getJsNoRuntime ()Lorg/jetbrains/kotlin/name/ClassId;\n \tpublic final fun getJvmBuiltin ()Lorg/jetbrains/kotlin/name/ClassId;\n+\tpublic final fun getJvmInline ()Lorg/jetbrains/kotlin/name/ClassId;\n \tpublic final fun getJvmName ()Lorg/jetbrains/kotlin/name/ClassId;\n \tpublic final fun getJvmStatic ()Lorg/jetbrains/kotlin/name/ClassId;\n \tpublic final fun getKotlinActual ()Lorg/jetbrains/kotlin/name/ClassId;\n@@ -375,11 +376,14 @@\n \tpublic final fun getActualizations ()Lorg/jetbrains/kotlin/name/Name;\n \tpublic final fun getDeprecatedLevel ()Lorg/jetbrains/kotlin/name/Name;\n \tpublic final fun getDeprecatedMessage ()Lorg/jetbrains/kotlin/name/Name;\n+\tpublic final fun getDeprecatedReplaceWith ()Lorg/jetbrains/kotlin/name/Name;\n \tpublic final fun getDeprecatedSinceKotlinErrorSince ()Lorg/jetbrains/kotlin/name/Name;\n \tpublic final fun getDeprecatedSinceKotlinHiddenSince ()Lorg/jetbrains/kotlin/name/Name;\n \tpublic final fun getDeprecatedSinceKotlinWarningSince ()Lorg/jetbrains/kotlin/name/Name;\n \tpublic final fun getEqualityBound ()Lorg/jetbrains/kotlin/name/Name;\n \tpublic final fun getParameterNameName ()Lorg/jetbrains/kotlin/name/Name;\n+\tpublic final fun getReplaceWithExpression ()Lorg/jetbrains/kotlin/name/Name;\n+\tpublic final fun getReplaceWithImports ()Lorg/jetbrains/kotlin/name/Name;\n \tpublic final fun getRetentionValue ()Lorg/jetbrains/kotlin/name/Name;\n \tpublic final fun getSinceKotlinVersion ()Lorg/jetbrains/kotlin/name/Name;\n \tpublic final fun getSuppressNames ()Lorg/jetbrains/kotlin/name/Name;\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9428#discussion_r4443890223"
+    },
+    "label": "NEGATIVE",
+    "description": "The checked-in ABI dump includes the public getter exposed by the JvmInline property on StandardClassIds.Annotations.",
+    "provenance": {
+        "workItemId": "pr-9428-d2e0699dec6339ea",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

@@ -1,0 +1,38 @@
+{
+    "id": "s-08f9001b2e",
+    "idempotencyKey": "pr-9317-16d5ed1ccaef752c|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt|d832f9d2a318e6be803056b271da7a9f49f3d7b3|56:56",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt",
+        "revision": "d832f9d2a318e6be803056b271da7a9f49f3d7b3",
+        "expectedRanges": [
+            {
+                "start": 56,
+                "end": 56
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9317,
+        "title": "[Gradle] Introduce a BuildService for limiting parallelism of Native tasks",
+        "discussionMessages": [
+            "Just wondering, what is the specific reason picking `500` ? ",
+            "I added some diagnostics in my local builds and saw that these tasks are using a couple hundred Mbs of RAM per instance, so 500 Mb seemed like a reasonable upper bound. It'd be great to have more metrics, ideally from real world builds, to have a more precise default, but I don't think we have these metrics?",
+            "It's a bit strange that this would use hundreds of Mbs of RAM. Commonizer runs out of process, so it shouldn't impact Java heap at all. \n\nDoes it make sense to limit parallelism here at all? Commonizer only runs on the project which declares cinterops (e.g. consumes SwiftPM dependencies directly) which I would generally expect to be 1 or 2 projects in the entire build",
+            "Though there is the case of Firebase KMP library where they model each Firebase library as a separate Gradle subproject  ",
+            "Would it make sense to not limit parallelism here based on RAM and just leave it to be overridable via a property?",
+            "It feels like we need to guess or foresee a lot of variables before doing such a calculation, like the number of tasks that might potentially run in parallel, or the project structure (for example Firebase KMP). Is putting all of those variables into the calculation feasible? I believe this is also one of the main motivations behind [KT-91040](https://youtrack.jetbrains.com/issue/KT-91040), so users could technically have their own calculations and plug them into settings. what if we just remove `maxParallelUsagesFromAvailableRam` ? \r\ncc @timofeys1 @Tapchicoma ",
+            "Can we try to run these without any limits on the UP builds? Do we see any OOMs there because of these changes?",
+            "The CI is triggered here : https://buildserver.labs.intellij.net/buildConfiguration/Kotlin_KotlinDev_UserProjectsAggregateK2/1114992752\r\n\r\nPS: There were not OOM related issues on CI. ",
+            "@timofeys1 , @Egorand \r\nGiven the [internal discussion ](https://jetbrains.slack.com/archives/C0C9NKGB1MH/p1793632681801149), I have removed the ram based strategy completely. Hence, I resolve this thread."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/internal/compilerRunner/native/KotlinNativeToolParallelismLimitService.kt\n@@ -84,3 +53,6 @@\n+internal val KotlinNativeToolParallelismLimitSetupAction = KotlinProjectSetupAction {\n+    limitParallelismOf<KotlinNativeCompile>(kotlinPropertiesProvider.nativeCompileMaxWorkers)\n+    limitParallelismOf<KotlinNativeLink>(kotlinPropertiesProvider.nativeLinkMaxWorkers)\n+    limitParallelismOf<CInteropCommonizerTask>(kotlinPropertiesProvider.nativeCommonizeCInteropMaxWorkers)\n }\n \n-/**\n@@ -109,2 +59,5 @@\n-        (usableMemoryMb / approximateTaskInstanceRamUsageMb).toInt().coerceAtLeast(1)\n-    }\n+private inline fun <reified T : Task> Project.limitParallelismOf(maxParallelUsages: Int?) {\n+    if (maxParallelUsages == null) return\n+    val limitService = registerKotlinNativeParallelismLimitService(T::class.java, maxParallelUsages)\n+    tasks.withType<T>().configureEach { it.usesService(limitService) }\n+}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9317#discussion_r4411329036"
+    },
+    "label": "NEGATIVE",
+    "description": "The CInterop commonizer uses only its configured worker limit and has no heap-based fallback when the property is absent.",
+    "provenance": {
+        "workItemId": "pr-9317-16d5ed1ccaef752c",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

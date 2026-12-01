@@ -1,0 +1,11 @@
+{
+    "id": "unused-component-import-with-member-destructuring",
+    "fileName": "PairDisplayKey.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 1,
+            "end": 1
+        }
+    ]
+}

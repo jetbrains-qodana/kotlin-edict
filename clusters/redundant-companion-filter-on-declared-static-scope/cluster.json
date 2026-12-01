@@ -1,0 +1,5 @@
+{
+    "id": "redundant-companion-filter-on-declared-static-scope",
+    "language": "Kotlin",
+    "status": "Pending"
+}

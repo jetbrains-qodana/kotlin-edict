@@ -1,0 +1,31 @@
+{
+    "id": "s-ede304d90c",
+    "idempotencyKey": "pr-9428-01094cd3d9d742e0|1|NEGATIVE|compiler/fir/checkers/checkers-component-generator/src/org/jetbrains/kotlin/fir/checkers/generator/diagnostics/FirDiagnosticsList.kt|24ab32f0a30ae8d6a73cea238ec749137cb99dab|848:848",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers-component-generator/src/org/jetbrains/kotlin/fir/checkers/generator/diagnostics/FirDiagnosticsList.kt",
+        "revision": "24ab32f0a30ae8d6a73cea238ec749137cb99dab",
+        "expectedRanges": [
+            {
+                "start": 848,
+                "end": 848
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9428,
+        "title": "[FIR] Inline value class: migration warnings / errors",
+        "discussionMessages": [
+            "For the cli flag, do we plan to add that to 2.5.20 or only to 2.6? And people should use the -XXLanguage / -progressive to switch to errors?",
+            "[GLM review]\n\n> `JVM_INLINE_WITHOUT_VALUE_CLASS_WARNING` is declared with `error<PsiElement>()`.\n> It is selected for the pre-2.6 deprecation phase and uses `toDeprecationWarningMessage(...)`, so it appears intended to be a warning."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers-component-generator/src/org/jetbrains/kotlin/fir/checkers/generator/diagnostics/FirDiagnosticsList.kt\n+++ b/compiler/fir/checkers/checkers-component-generator/src/org/jetbrains/kotlin/fir/checkers/generator/diagnostics/FirDiagnosticsList.kt\n@@ -839,10 +839,13 @@\n         val WILL_BECOME_VALUE_CLASS_CANNOT_BE_RECURSIVE_VIA_TYPE_PARAMETERS by error<KtElement>()\n         val WILL_BECOME_VALUE_CLASS_CANNOT_BE_CLONEABLE by error<KtDeclaration>(PositioningStrategy.INLINE_OR_VALUE_MODIFIER)\n \n-        val VALUE_CLASS_WITHOUT_JVM_INLINE_ANNOTATION by error<PsiElement>()\n-        val INLINE_VALUE_CLASS_WITHOUT_EXPLICIT_INLINE by deprecationError<PsiElement>(ExplicitInlineValueClassesSyntaxRequiredOnAllPlatforms)\n+        val VALUE_CLASS_WITHOUT_JVM_INLINE_ANNOTATION by error<KtDeclaration>(PositioningStrategy.VALUE_MODIFIER)\n+        val INLINE_VALUE_CLASS_WITHOUT_EXPLICIT_INLINE by deprecationError<KtDeclaration>(\n+            ExplicitInlineValueClassesSyntaxRequiredOnAllPlatforms,\n+            PositioningStrategy.VALUE_MODIFIER,\n+        )\n         val JVM_INLINE_WITHOUT_VALUE_CLASS by error<PsiElement>()\n-        val JVM_INLINE_WITHOUT_VALUE_CLASS_WARNING by error<PsiElement>()\n+        val JVM_INLINE_WITHOUT_VALUE_CLASS_WARNING by warning<PsiElement>()\n         val REDUNDANT_JVM_INLINE by warning<PsiElement>()\n         val JVM_INLINE_ON_VALUE_OBJECT by error<PsiElement>()\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9428#discussion_r4444102151"
+    },
+    "label": "NEGATIVE",
+    "description": "The warning-phase diagnostic for @JvmInline without a value class uses a warning factory, distinct from the error-phase factory.",
+    "provenance": {
+        "workItemId": "pr-9428-01094cd3d9d742e0",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

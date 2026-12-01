@@ -1,0 +1,30 @@
+{
+    "id": "s-4b7dd31c69",
+    "idempotencyKey": "pr-9462-2ad38633833e4522|0|POSITIVE|compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/calls/tower/FirTowerResolveTask.kt|dca278910495286e7c885645a741e8a7abad0923|328:328",
+    "fileRevision": {
+        "path": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/calls/tower/FirTowerResolveTask.kt",
+        "revision": "dca278910495286e7c885645a741e8a7abad0923",
+        "expectedRanges": [
+            {
+                "start": 328,
+                "end": 328
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9462,
+        "title": "[FIR] KT-86000 : `String?::hashCode`",
+        "discussionMessages": [
+            "Sorry, but it feels that it should be done under a language feature"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/calls/tower/FirTowerResolveTask.kt\n+++ b/compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/calls/tower/FirTowerResolveTask.kt\n@@ -17,6 +17,7 @@\n import org.jetbrains.kotlin.fir.expressions.FirResolvedQualifier\n import org.jetbrains.kotlin.fir.expressions.builder.buildExpressionStub\n import org.jetbrains.kotlin.fir.isEnabled\n+import org.jetbrains.kotlin.fir.languageVersionSettings\n import org.jetbrains.kotlin.fir.resolve.BodyResolveComponents\n import org.jetbrains.kotlin.fir.resolve.calls.*\n import org.jetbrains.kotlin.fir.resolve.calls.candidate.*\n@@ -322,10 +323,16 @@\n                     this.coneTypeOrNull = info.lhsAsType.type\n                 }\n \n+                val fixedTowerGroupForLhsAsType =\n+                    components.session.languageVersionSettings.supportsFeature(CallableReferencesWithBoundCompanionDontWinOverDefaultImports)\n+\n                 runResolverForExpressionReceiver(\n                     info.replaceExplicitReceiver(stubReceiver),\n                     stubReceiver,\n-                    parentGroup = TowerGroup.QualifierAsTypeLhsForCallableReference,\n+                    parentGroup = when {\n+                        fixedTowerGroupForLhsAsType -> TowerGroup.QualifierAsTypeLhsForCallableReference\n+                        else -> TowerGroup.QualifierValue\n+                    },\n                 )\n             }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9462#discussion_r4445362707"
+    },
+    "label": "POSITIVE",
+    "description": "Resolution of a callable reference with a type qualifier unconditionally uses the new tower group, changing precedence even when the language feature is disabled.",
+    "provenance": {
+        "workItemId": "pr-9462-2ad38633833e4522",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

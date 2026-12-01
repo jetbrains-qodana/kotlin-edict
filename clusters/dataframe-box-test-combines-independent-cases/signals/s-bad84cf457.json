@@ -1,0 +1,46 @@
+{
+    "id": "s-bad84cf457",
+    "idempotencyKey": "pr-9429-c7285b1ded33f68b|0|POSITIVE|plugins/kotlin-dataframe/testData/box/addToLib/columnOfFrames.kt|5342cdf269896ee15f7a1203ad6c2ff1647af20e|14:16,18:24,26:31,33:38,40:42",
+    "fileRevision": {
+        "path": "plugins/kotlin-dataframe/testData/box/addToLib/columnOfFrames.kt",
+        "revision": "5342cdf269896ee15f7a1203ad6c2ff1647af20e",
+        "expectedRanges": [
+            {
+                "start": 14,
+                "end": 16
+            },
+            {
+                "start": 18,
+                "end": 24
+            },
+            {
+                "start": 26,
+                "end": 31
+            },
+            {
+                "start": 33,
+                "end": 38
+            },
+            {
+                "start": 40,
+                "end": 42
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9429,
+        "title": "[KDF] Support columnOf(vararg DataFrame) FrameColumn creation",
+        "discussionMessages": [
+            "Lately i prefer to split cases in individual files, it's easier to debug later and somewhat easier to grasp what's being tested"
+        ],
+        "diffPositiveToNegative": "--- a/plugins/kotlin-dataframe/testData/box/addToLib/columnOfFrames.kt\n+++ /dev/null\n@@ -1,44 +0,0 @@\n-// CHECK_TYPE_WITH_EXACT\n-\n-import org.jetbrains.kotlinx.dataframe.*\n-import org.jetbrains.kotlinx.dataframe.annotations.*\n-import org.jetbrains.kotlinx.dataframe.api.*\n-import org.jetbrains.kotlinx.dataframe.columns.*\n-import org.jetbrains.kotlinx.dataframe.io.*\n-\n-@Refine\n-@Interpretable(\"ColumnOfFrames\")\n-public fun <T> myColumnOf(vararg frames: DataFrame<T>): FrameColumn<T> = columnOf(*frames)\n-\n-fun box(): String {\n-    val single = myColumnOf(dataFrameOf(\"a\" to columnOf(1)))\n-    checkExactType<Int>(single[0].a[0])\n-    dataFrameOf(\"frames\" to single).compareSchemas(strict = true)\n-\n-    val col = myColumnOf(\n-        dataFrameOf(\"a\" to columnOf(1), \"b\" to columnOf(\"x\")),\n-        dataFrameOf(\"a\" to columnOf(2)),\n-    )\n-    checkExactType<Int>(col[0].a[0])\n-    checkExactType<Int>(col[1].a[0])\n-    dataFrameOf(\"frames\" to col).compareSchemas(strict = true)\n-\n-    val commonType = myColumnOf(\n-        dataFrameOf(\"value\" to columnOf(1)),\n-        dataFrameOf(\"value\" to columnOf(2.0)),\n-    )\n-    checkExactType<Number>(commonType[0].value[0])\n-    dataFrameOf(\"frames\" to commonType).compareSchemas(strict = true)\n-\n-    val nested = myColumnOf(\n-        dataFrameOf(\"group\" to columnOf(\"x\" to columnOf(1), \"y\" to columnOf(\"a\"))),\n-        dataFrameOf(\"group\" to columnOf(\"x\" to columnOf(2))),\n-    )\n-    checkExactType<Int>(nested[0].group.x[0])\n-    dataFrameOf(\"frames\" to nested).compareSchemas(strict = true)\n-\n-    val df = dataFrameOf(\"id\" to columnOf(1, 2), \"frames\" to col)\n-    checkExactType<Int>(df.frames[0].a[0])\n-    df.compareSchemas(strict = true)\n-    return \"OK\"\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9429#discussion_r4424209474"
+    },
+    "label": "POSITIVE",
+    "description": "One box test groups single-frame, schema intersection, numeric type widening, nested schema, and frame-column embedding cases, making failures harder to isolate.",
+    "provenance": {
+        "workItemId": "pr-9429-c7285b1ded33f68b",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

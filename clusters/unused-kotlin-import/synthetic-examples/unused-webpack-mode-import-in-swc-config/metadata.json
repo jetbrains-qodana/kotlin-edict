@@ -1,0 +1,12 @@
+{
+    "id": "unused-webpack-mode-import-in-swc-config",
+    "fileName": "GenerateSwcConfig.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ],
+    "contextPath": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/swc/GenerateSwcConfig.kt"
+}

@@ -1,0 +1,33 @@
+{
+    "id": "s-cf60819913",
+    "idempotencyKey": "pr-9526-35a25d26cc1034d9|0|NEGATIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirSyntheticJavaPropertySymbol.kt|81949a2405add34bcdb9cfd9d8142decebb5fed3|105:105",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirSyntheticJavaPropertySymbol.kt",
+        "revision": "81949a2405add34bcdb9cfd9d8142decebb5fed3",
+        "expectedRanges": [
+            {
+                "start": 105,
+                "end": 105
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9526,
+        "title": "KT-69962 [Analysis API] Compare synthetic Java properties by their Java accessors",
+        "discussionMessages": [
+            "Shouldn't the problem be fixed on the compiler side? This looks like a hack",
+            "FIR builds a new `FirSyntheticProperty` on every lookup by design, and the compiler itself identifies them by their Java accessors too (`FirSyntheticPropertyKey` in `Fir2IrDeclarationStorage`, `FirCallCompletionResultsWriterTransformer.updateSubstitutedMemberIfReceiverContainsTypeVariable`), so this follows the same convention.\r\n\r\nI would rather merge this fix on our side now, and create a follow-up issue for the compiler team (with an example patch attached).\r\n\r\nI also pushed a second commit: the getter and setter symbols of a synthetic property were still unequal, so they are now compared by their owning property. The first commit was only rebased onto the current master; nothing in it changed.",
+            "Then create a ticket and add it as a comment next to the implementation",
+            "https://youtrack.jetbrains.com/issue/KT-91296\r\n\r\nhttps://github.com/JetBrains/kotlin/pull/9526/commits/4e77e1803f3359348a46c4a22239fae6ba521ac5"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirSyntheticJavaPropertySymbol.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirSyntheticJavaPropertySymbol.kt\n@@ -59,7 +59,7 @@\n \n     override val getter: KaPropertyGetterSymbol\n         get() = withValidityAssertion {\n-            KaFirSyntheticPropertyGetterSymbol(firSymbol.getterSymbol!!, analysisSession)\n+            KaFirSyntheticPropertyGetterSymbol(this)\n         }\n \n     override val javaGetterSymbol: KaNamedFunctionSymbol\n@@ -77,7 +77,7 @@\n     override val setter: KaPropertySetterSymbol?\n         get() = withValidityAssertion {\n             firSymbol.setterSymbol?.let {\n-                KaFirSyntheticPropertySetterSymbol(it, analysisSession)\n+                KaFirSyntheticPropertySetterSymbol(this)\n             }\n         }\n \n@@ -101,18 +101,18 @@\n     /**\n      * Synthetic properties are built anew on each scope lookup, so two symbols of the same property usually have different\n      * [firSymbol]s. The property is defined by its name and its Java accessors, which are stable.\n+     *\n+     * This is a workaround for KT-91296: once the compiler reuses synthetic properties, [symbolEquals] is enough.\n      */\n     override fun equals(other: Any?): Boolean {\n         if (this === other) return true\n         if (other !is KaFirSyntheticJavaPropertySymbol) return false\n         if (firSymbol == other.firSymbol) return true\n \n-        val fir = firSymbol.fir as FirSyntheticProperty\n-        val otherFir = other.firSymbol.fir as FirSyntheticProperty\n-        return fir.name == otherFir.name &&\n-                fir.getter.delegate.symbol == otherFir.getter.delegate.symbol &&\n-                fir.setter?.delegate?.symbol == otherFir.setter?.delegate?.symbol\n+        return firSymbol.name == other.firSymbol.name &&\n+                firSymbol.getterSymbol?.delegateFunctionSymbol == other.firSymbol.getterSymbol?.delegateFunctionSymbol &&\n+                firSymbol.setterSymbol?.delegateFunctionSymbol == other.firSymbol.setterSymbol?.delegateFunctionSymbol\n     }\n \n-    override fun hashCode(): Int = (firSymbol.fir as FirSyntheticProperty).getter.delegate.symbol.hashCode()\n+    override fun hashCode(): Int = firSymbol.getterSymbol?.delegateFunctionSymbol.hashCode()\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9526#discussion_r4467783840"
+    },
+    "label": "NEGATIVE",
+    "description": "The synthetic property equality workaround documents its tracking issue and when ordinary symbol equality can replace it.",
+    "provenance": {
+        "workItemId": "pr-9526-35a25d26cc1034d9",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

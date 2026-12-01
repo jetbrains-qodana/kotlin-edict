@@ -1,0 +1,11 @@
+{
+    "id": "public-api-field-detailed-kdoc",
+    "fileName": "PublicApiFieldDetailedKDoc.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 5
+        }
+    ]
+}

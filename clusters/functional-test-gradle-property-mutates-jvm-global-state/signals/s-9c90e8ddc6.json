@@ -1,0 +1,31 @@
+{
+    "id": "s-9c90e8ddc6",
+    "idempotencyKey": "pr-9317-4e86821893a7e135|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/util/parallelismLimitServiceTestUtils.kt|08490f63a5a21afd034c6c274cb0ce330aedbefe|19:25",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/util/parallelismLimitServiceTestUtils.kt",
+        "revision": "08490f63a5a21afd034c6c274cb0ce330aedbefe",
+        "expectedRanges": [
+            {
+                "start": 19,
+                "end": 25
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9317,
+        "title": "[Gradle] Introduce a BuildService for limiting parallelism of Native tasks",
+        "discussionMessages": [
+            "I am a bit confused. We normally use [this mechanism](https://github.com/JetBrains/kotlin/blob/14e300746fd2575504b56d4a442e2c37ec934eb7/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/util/buildProject.kt#L145-L147) for writing properties in FT. Why do we need this mechanism?",
+            "I believe, it is probably overlooked, please confirm or mention if that is not the case @Egorand. \r\nAddressed. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/util/parallelismLimitServiceTestUtils.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/util/parallelismLimitServiceTestUtils.kt\n@@ -6,35 +6,15 @@\n package org.jetbrains.kotlin.gradle.util\n \n import org.gradle.api.Project\n-\n-/**\n- * Executes [test] with the Gradle property [propertyName] set to [value] (or cleared, if [value] is `null`), restoring\n- * the previous value (or absence of it) afterward.\n- *\n- * `ProviderFactory.gradleProperty` doesn't pick up values set via [Project]'s extra properties or a `gradle.properties`\n- * file written into a [org.gradle.testfixtures.ProjectBuilder]-based test project, so a system property is used instead,\n- * following the convention Gradle properties use to look up their value (`org.gradle.project.<name>`).\n- */\n-internal fun withGradleProperty(propertyName: String, value: String?, test: () -> Unit) {\n-    val systemPropertyName = \"org.gradle.project.$propertyName\"\n-    val previousValue = System.getProperty(systemPropertyName)\n-    if (value != null) System.setProperty(systemPropertyName, value) else System.clearProperty(systemPropertyName)\n-    try {\n-        test()\n-    } finally {\n-        if (previousValue != null) System.setProperty(systemPropertyName, previousValue) else System.clearProperty(systemPropertyName)\n-    }\n-}\n+import org.gradle.api.Task\n+import org.jetbrains.kotlin.internal.compilerRunner.native.parallelismLimitServiceName\n \n /**\n  * Returns the [org.gradle.api.services.BuildServiceSpec.getMaxParallelUsages] configured for the\n- * `KotlinNativeToolParallelismLimitService` registered under [taskName], or `null` if no limit was set.\n+ * `KotlinNativeToolParallelismLimitService` registered for task type [T].\n  */\n-internal fun Project.maxParallelUsagesOf(taskName: String): Int? =\n-    gradle.sharedServices.registrations.getByName(\"KotlinNativeToolParallelismLimitService$taskName\").maxParallelUsages.orNull\n+internal inline fun <reified T : Task> Project.maxParallelUsagesOf(): Int? =\n+    gradle.sharedServices.registrations.getByName(parallelismLimitServiceName(T::class.java)).maxParallelUsages.orNull\n \n-/**\n- * Returns `true` if a `KotlinNativeToolParallelismLimitService` is registered under [taskName].\n- */\n-internal fun Project.isParallelismLimitServiceRegistered(taskName: String): Boolean =\n-    gradle.sharedServices.registrations.findByName(\"KotlinNativeToolParallelismLimitService$taskName\") != null\n+internal inline fun <reified T : Task> Project.isParallelismLimitServiceRegistered(): Boolean =\n+    gradle.sharedServices.registrations.findByName(parallelismLimitServiceName(T::class.java)) != null\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9317#discussion_r4457303528"
+    },
+    "label": "POSITIVE",
+    "description": "The functional-test helper changes JVM-wide system properties to supply Gradle properties instead of configuring them on the test project.",
+    "provenance": {
+        "workItemId": "pr-9317-4e86821893a7e135",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

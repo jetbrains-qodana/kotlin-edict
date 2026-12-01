@@ -1,0 +1,12 @@
+{
+    "id": "unused-junit-static-assertion-import",
+    "fileName": "MetadataCompilerArgumentConversionTest.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 4,
+            "end": 4
+        }
+    ],
+    "contextPath": "compiler/build-tools/kotlin-build-tools-api-tests/src/testCompatibility/kotlin/arguments/MetadataCompilerArgumentConversionTest.kt"
+}

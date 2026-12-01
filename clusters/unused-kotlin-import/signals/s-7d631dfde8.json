@@ -20,5 +20,6 @@
     "description": "VfsBasedProjectEnvironment.kt imports JavaClassFinderFactory without using it.",
     "provenance": {
         "workItemId": "commit-2ef79e865f9fdca3"
-    }
+    },
+    "syntheticExampleId": "unused-compiler-plugin-registrar-import"
 }

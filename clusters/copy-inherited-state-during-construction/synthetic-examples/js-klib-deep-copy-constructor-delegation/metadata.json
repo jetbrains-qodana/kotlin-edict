@@ -1,0 +1,6 @@
+{
+    "id": "js-klib-deep-copy-constructor-delegation",
+    "fileName": "JsKlibCopyConstructor.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

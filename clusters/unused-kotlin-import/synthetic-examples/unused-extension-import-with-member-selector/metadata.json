@@ -1,0 +1,11 @@
+{
+    "id": "unused-extension-import-with-member-selector",
+    "fileName": "FileDisplayName.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 1,
+            "end": 1
+        }
+    ]
+}

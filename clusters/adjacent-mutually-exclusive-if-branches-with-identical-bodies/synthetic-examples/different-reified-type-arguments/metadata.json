@@ -1,0 +1,6 @@
+{
+    "id": "different-reified-type-arguments",
+    "fileName": "DifferentReifiedTypeArguments.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

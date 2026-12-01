@@ -1,0 +1,11 @@
+{
+    "id": "concrete-native-service-provider",
+    "fileName": "ConcreteNativeServiceProvider.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ]
+}

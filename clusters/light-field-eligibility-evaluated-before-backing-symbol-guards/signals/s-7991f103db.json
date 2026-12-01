@@ -1,0 +1,31 @@
+{
+    "id": "s-7991f103db",
+    "idempotencyKey": "pr-9468-23e93ccc40ef798f|0|POSITIVE|analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/symbolLightClassUtils.kt|a6e0fc3cc9569d2d57d6674e18805a183aa16225|483:486",
+    "fileRevision": {
+        "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/symbolLightClassUtils.kt",
+        "revision": "a6e0fc3cc9569d2d57d6674e18805a183aa16225",
+        "expectedRanges": [
+            {
+                "start": 483,
+                "end": 486
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9468,
+        "title": "KT-90856, KT-90857, KT-90878, KT-91107, KT-91110, KT-91127: [SLC] Small companion block-related fixes",
+        "discussionMessages": [
+            "It would be more optimal to move these two lines before `if (!hasBackingField(declaration)) return null`",
+            "6d0a203aa3ce"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/symbolLightClassUtils.kt\n+++ b/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/classes/symbolLightClassUtils.kt\n@@ -480,10 +481,10 @@\n     ProgressManager.checkCanceled()\n \n     if (declaration.name.isSpecial) return null\n-    if (!hasBackingField(declaration)) return null\n \n     val backingFieldSymbol = declaration.backingFieldSymbol ?: return null\n     if (backingFieldSymbol.hasJvmSyntheticAnnotation()) return null\n+    if (!declaration.hasFieldInClassFile) return null\n \n     val fieldName = nameGenerator.generateUniqueFieldName(declaration.name.asString())\n     return SymbolLightFieldForProperty(\n@@ -497,10 +498,9 @@\n }\n \n /**\n- * Whether [property] has a backing field in the class file. A `@JvmSynthetic` backing field counts, although it gets no light field,\n- * see [createField].\n+ * Whether this property has a backing field in the class file. A `@JvmSynthetic` backing field counts, although it gets no light\n+ * field, see [createField].\n  */\n-private fun hasBackingField(property: KaPropertySymbol): Boolean {\n-    // Backing field for KaSyntheticJavaPropertySymbol is always `null`.\n-    // Thus, there is no point in proceeding further as `SymbolLightFieldForProperty` expects a non-null backing field pointer.\n-    if (property is KaSyntheticJavaPropertySymbol) return false\n+internal val KaPropertySymbol.hasFieldInClassFile: Boolean\n+    get() {\n+        // Backing field for KaSyntheticJavaPropertySymbol is always `null`.\n@@ -514,8 +516,13 @@\n+            }\n+        )\n+\n+        if (origin.cannotHaveBackingField() || isStatic) return false\n+        if (isLateInit || isDelegated || primaryConstructorParameter != null) return true\n+        val hasBackingFieldByPsi: Boolean? = psi?.hasBackingField()\n+        if (hasBackingFieldByPsi == false) {\n+            return hasBackingFieldByPsi\n         }\n-    )\n \n-    if (property.origin.cannotHaveBackingField() || property.isStatic) return false\n-    if (property.isLateInit || property.isDelegated || property.primaryConstructorParameter != null) return true\n-    val hasBackingFieldByPsi: Boolean? = property.psi?.hasBackingField()\n-    if (hasBackingFieldByPsi == false) {\n-        return hasBackingFieldByPsi\n+        if (isExpect || modality == KaSymbolModality.ABSTRACT) return false\n+\n+        return hasBackingFieldByPsi ?: hasBackingField\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9468#discussion_r4466197456"
+    },
+    "label": "POSITIVE",
+    "description": "Light-field creation runs the class-file field eligibility check, which may inspect PSI, before it rejects a missing or JvmSynthetic backing-field symbol.",
+    "provenance": {
+        "workItemId": "pr-9468-23e93ccc40ef798f",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

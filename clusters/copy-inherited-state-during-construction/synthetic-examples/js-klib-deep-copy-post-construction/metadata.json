@@ -1,0 +1,11 @@
+{
+    "id": "js-klib-deep-copy-post-construction",
+    "fileName": "JsKlibPostConstructionCopy.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 43,
+            "end": 43
+        }
+    ]
+}

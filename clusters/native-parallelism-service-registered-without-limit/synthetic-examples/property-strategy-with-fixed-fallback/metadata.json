@@ -1,0 +1,6 @@
+{
+    "id": "property-strategy-with-fixed-fallback",
+    "fileName": "PropertyStrategyWithFixedFallback.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

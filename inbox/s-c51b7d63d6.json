@@ -1,0 +1,30 @@
+{
+    "id": "s-c51b7d63d6",
+    "idempotencyKey": "pr-9394-9f4b44d6903b329f|0|POSITIVE|prepare/compiler-native-image/build.gradle.kts|32e14c0c0de08aaf2985d80f7baaf6ab67cb7b99|170:170",
+    "fileRevision": {
+        "path": "prepare/compiler-native-image/build.gradle.kts",
+        "revision": "32e14c0c0de08aaf2985d80f7baaf6ab67cb7b99",
+        "expectedRanges": [
+            {
+                "start": 170,
+                "end": 170
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9394,
+        "title": "[NI] Performance improvements: G1 gc and PGO",
+        "discussionMessages": [
+            "This shouldn't be needed anymore."
+        ],
+        "diffPositiveToNegative": "--- a/prepare/compiler-native-image/build.gradle.kts\n+++ b/prepare/compiler-native-image/build.gradle.kts\n@@ -167,7 +167,6 @@\n     val launcher = graalLauncher\n     val resources = layout.projectDirectory.dir(\"resources\")\n     val preservedPackagesFile = layout.projectDirectory.file(\"preserved-packages.txt\")\n-    val pgoFile = layout.projectDirectory.file(\"kotlin-compiler-embeddable.iprof\")\n     val classpathFiles = files(nativeImageClasspath, resources)\n \n     val basicNativeArgs = listOf(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9394#discussion_r4467727323"
+    },
+    "label": "POSITIVE",
+    "description": "The native-image task still declares a local for the old fixed PGO profile path after switching its arguments and inputs to the configured profile.",
+    "provenance": {
+        "workItemId": "pr-9394-9f4b44d6903b329f",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    }
+}

@@ -1,0 +1,39 @@
+{
+    "id": "s-f2ad32cc7c",
+    "idempotencyKey": "pr-9352-747d9a20c21c80c5|0|POSITIVE|compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/BuildOperationImpl.kt|e10d2cb901adbc5b8d3d4109de73bb9c6b8824af|40:45",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/BuildOperationImpl.kt",
+        "revision": "e10d2cb901adbc5b8d3d4109de73bb9c6b8824af",
+        "expectedRanges": [
+            {
+                "start": 40,
+                "end": 45
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9352,
+        "title": "Daemon-over-BTA 2: Make base operation classes Serializable",
+        "discussionMessages": [
+            "We already have `deepCopy`. Would it be possible to use that one so that there are not two functions responsible for copying objects?",
+            "not really, as you can't deepcopy an abstract class (as it can't be instantiated)\nso while I could move `copyFrom` contents into `deepCopy` in a leaf class, I still need some method to copy all superclass properties. So either something in the superclass (hence `copyFrom`), or every leaf class duplicates the code from each superclass in its own `deepCopy` (leading to more possibility of errors)\n\nhonestly I've been struggling with this for a while to satisfy kotlinx.serialization requirements for a hierarchy of classes (one example is - a superclass of a `@Serializable` class cannot have constructor parameters that are not properties), and this is the best I came up with... \n\nI'd be very open to making this better if you can come up with suggestions that will work in this situation, but I'm out of ideas for now",
+            "one potential idea is to move to composition and e.g. JvmCompilationOperationImpl would contain data objects for something like `BuildOperationProperties`, `BaseCompilationProperties` and any other superclasses, but it might be more disruptive at this stage, as we'll need to delegate properties into those objects (our public API will still be inheritance-based)... basically it would make the refactor even bigger. Any thoughts?",
+            "actually let me try again with secondary constructors, maybe I can still go around the requirements somehow ",
+            "solved!",
+            "Q: Could deep copy be removed since it's now replaced by the secondary constructor?",
+            "This looks better - the only issue I see is that now you can't forget to update the secondary constructor anytime you add a new property. But at least it's within the same scope.",
+            "In theory, this could be (partially) solved if all properties were in their own `state` class. It could be a data class, which would handle copying by design. \r\n\r\nBut those are just thoughts; it does not have to be solved now.",
+            "> Q: Could deep copy be removed since it's now replaced by the secondary constructor?\r\n\r\ntechnically it could, but it's actually useful to have a marker interface saying that something can be deeply copied, and you can then call `(something as? DeepCopyable)?.deepCopy()` which I'm using in a few places"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/BuildOperationImpl.kt\n+++ b/compiler/build-tools/kotlin-build-tools-impl/src/main/kotlin/org/jetbrains/kotlin/buildtools/internal/BuildOperationImpl.kt\n@@ -19,6 +20,13 @@\n @OptIn(ExperimentalAtomicApi::class)\n @Serializable\n internal abstract class BuildOperationImpl<R> : BuildOperation<R>, BuildOperation.Builder, BtaSerializable {\n+    protected constructor() : super()\n+    protected constructor(other: BuildOperationImpl<R>) {\n+        metricsCollector = other.metricsCollector\n+        kgpMetricsCollector = other.kgpMetricsCollector\n+        kgpMetricsCollectorOut = other.kgpMetricsCollectorOut\n+        enableClassloaderCache = other.enableClassloaderCache\n+    }\n \n     protected abstract val options: Options // to be removed when subclasses are also converted to serializable\n \n@@ -35,31 +43,27 @@\n \n     internal var kgpMetricsCollectorOut: ByteArray? = null\n \n-    internal var enableClassloaderCache: Boolean = true\n-\n-    internal open fun copyFrom(other: BuildOperationImpl<R>) {\n-        metricsCollector = other.metricsCollector\n-        kgpMetricsCollector = other.kgpMetricsCollector\n-        kgpMetricsCollectorOut = other.kgpMetricsCollectorOut\n-        enableClassloaderCache = other.enableClassloaderCache\n-    }\n+    internal var enableClassloaderCache: Boolean = false\n \n     @Transient\n     private val executionStarted = AtomicBoolean(false)\n \n+    protected open val warningsAsError: Boolean\n+        get() = false\n+\n     @Transient\n     open val compilerMessageRenderer: CompilerMessageRenderer = DefaultCompilerMessageRenderer\n \n+    override fun beforeSerialization(logger: KotlinLogger): List<MessageVisitor> = buildList {\n+        metricsCollector?.let { add(MetricsCollectorVisitor(it)) }\n+    }\n+\n     override fun afterDeserialization(messageReporter: (Message) -> Unit, compilerFacade: CompilerServicesFacadeBase?) {\n         if (hasMetricsCollector) {\n             metricsCollector = MessageReportingMetricsCollector(messageReporter)\n         }\n     }\n \n-    override fun beforeSerialization(logger: KotlinLogger): List<MessageVisitor> = buildList {\n-        metricsCollector?.let { add(MetricsCollectorVisitor(it)) }\n-    }\n-\n     @Suppress(\"UNCHECKED_CAST\")\n     @UseFromImplModuleRestricted\n     override fun <V> get(key: BuildOperation.Option<V>): V = when (key.id) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9352#discussion_r4440307830"
+    },
+    "label": "POSITIVE",
+    "description": "The abstract build operation copies inherited state through an overridable mutator, separating that part of copying from object construction.",
+    "provenance": {
+        "workItemId": "pr-9352-747d9a20c21c80c5",
+        "analysisBatchId": "5a13ba11ed83a5b441910172"
+    },
+    "syntheticExampleId": "build-operation-overridable-copy-mutator"
+}

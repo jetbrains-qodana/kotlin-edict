@@ -1,0 +1,30 @@
+{
+    "id": "s-1c9ff55151",
+    "idempotencyKey": "pr-9428-caf0ba79ed239480|0|POSITIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirInlineValueClassSyntaxChecker.kt|f8321f5be773a2d2c29cef9ea64a401e5f8320a5|85:88",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirInlineValueClassSyntaxChecker.kt",
+        "revision": "f8321f5be773a2d2c29cef9ea64a401e5f8320a5",
+        "expectedRanges": [
+            {
+                "start": 85,
+                "end": 88
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9428,
+        "title": "[FIR] Inline value class: migration warnings / errors",
+        "discussionMessages": [
+            "I'd probably add some comment to this long condition, explaining why its parts are needed (maybe even instead of comments below, as they in fact are duplicating the code)"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirInlineValueClassSyntaxChecker.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirInlineValueClassSyntaxChecker.kt\n@@ -79,0 +81,16 @@\n+            }\n+\n+            // Only an explicit 'value' modifier needs '@JvmInline' / 'inline': deprecated 'inline class' syntax does not.\n+            annotation == null && hasValueModifier -> {\n+                // 'inline value class' syntax (since 2.5) already states that the class is inline.\n+                if (hasInlineModifier && LanguageFeature.ExplicitInlineValueClassesSyntax.isEnabled()) return\n+                // Value objects are never inline single-field classes.\n+                if (declaration.classKind != CLASS) return\n+                // With FVCs enabled, a 'value class' without '@JvmInline' / 'inline' is a full value class, not an inline one.\n+                if (LanguageFeature.FullValueClasses.isEnabled()) return\n+                // A wrong number of primary constructor parameters is reported separately, no need to suggest syntax here.\n+                // TODO: hint to use FVCs if class has > 1 parameters\n+                if (!declaration.canBeInlineByNumberOfParameters) return\n+\n+                val diagnostic = when {\n+                    LanguageFeature.ExplicitInlineValueClassesSyntax.isEnabled() &&\n@@ -82,17 +107,0 @@\n-        } else if (\n-            annotation == null &&\n-            valueModifier != null &&\n-            !(hasInlineModifier && LanguageFeature.ExplicitInlineValueClassesSyntax.isEnabled()) &&\n-            declaration.classKind == CLASS &&\n-            LanguageFeature.FullValueClasses.isDisabled() &&\n-            declaration.canBeInlineByNumberOfParameters\n-        ) {\n-            // If FVCs are disabled (otherwise, such a class would be considered full) and a class\n-            //   - has explicit 'value' modifier (because deprecated 'inline class' syntax does not require '@JvmInline' anyway)\n-            //   - has no '@JvmInline' annotation\n-            //   - is not 'inline value class' syntax in >= 2.5\n-            // it is an inline class that requires '@JvmInline' / 'inline'.\n-            // Other conditions are just to filter out cases when we know other diagnostics will be reported.\n-            // TODO: hint to use FVCs if class has > 1 parameters\n-            val diagnostic = when {\n-                LanguageFeature.ExplicitInlineValueClassesSyntax.isEnabled() && !declaration.isExpect &&\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9428#discussion_r4444245824"
+    },
+    "label": "POSITIVE",
+    "description": "A single compound condition bundles independent reasons to skip the missing-inline diagnostic, while the comments below mostly restate the tests.",
+    "provenance": {
+        "workItemId": "pr-9428-caf0ba79ed239480",
+        "analysisBatchId": "a53ab708990a484eb82321b1"
+    }
+}

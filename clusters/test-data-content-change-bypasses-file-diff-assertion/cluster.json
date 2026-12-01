@@ -1,0 +1,5 @@
+{
+    "id": "test-data-content-change-bypasses-file-diff-assertion",
+    "language": "Kotlin",
+    "status": "Pending"
+}
