@@ -1,3 +1,5 @@
+package org.jetbrains.kotlin.showcase.feedback.abstractionWithOneSameFileImplementingClass
+
 abstract class LabelFormatter {
     enum class Style { SHORT, LONG }
 
