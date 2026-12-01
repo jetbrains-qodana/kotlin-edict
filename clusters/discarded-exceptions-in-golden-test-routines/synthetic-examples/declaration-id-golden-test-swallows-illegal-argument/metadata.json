@@ -1,0 +1,11 @@
+{
+    "id": "declaration-id-golden-test-swallows-illegal-argument",
+    "fileName": "DeclarationIdGoldenOutput.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 10,
+            "end": 11
+        }
+    ]
+}

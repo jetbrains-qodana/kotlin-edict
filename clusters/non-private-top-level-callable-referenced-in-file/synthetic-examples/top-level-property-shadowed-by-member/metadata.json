@@ -1,0 +1,6 @@
+{
+    "id": "top-level-property-shadowed-by-member",
+    "fileName": "TopLevelPropertyShadowedByMember.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

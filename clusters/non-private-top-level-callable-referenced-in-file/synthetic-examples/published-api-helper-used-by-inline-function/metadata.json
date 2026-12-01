@@ -1,0 +1,6 @@
+{
+    "id": "published-api-helper-used-by-inline-function",
+    "fileName": "PublishedApiHelperUsedByInlineFunction.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

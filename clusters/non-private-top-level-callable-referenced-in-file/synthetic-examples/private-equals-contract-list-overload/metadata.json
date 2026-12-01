@@ -1,0 +1,7 @@
+{
+    "id": "private-equals-contract-list-overload",
+    "fileName": "FirEqualsOverrideHelpers.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/FirEqualsOverrideContractCalculator.kt"
+}

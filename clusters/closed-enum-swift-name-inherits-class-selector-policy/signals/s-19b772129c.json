@@ -1,0 +1,31 @@
+{
+    "id": "s-19b772129c",
+    "idempotencyKey": "pr-9815-766464ac2afa30a8|0|POSITIVE|native/objcexport-header-generator/impl/k1/src/org/jetbrains/kotlin/backend/konan/objcexport/ObjCExportNamer.kt|4bdfe7ff6c4905ffe67cde6f91f83d27d7f5e425|360:361",
+    "fileRevision": {
+        "path": "native/objcexport-header-generator/impl/k1/src/org/jetbrains/kotlin/backend/konan/objcexport/ObjCExportNamer.kt",
+        "revision": "4bdfe7ff6c4905ffe67cde6f91f83d27d7f5e425",
+        "expectedRanges": [
+            {
+                "start": 360,
+                "end": 361
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9815,
+        "title": "[ObjCExport] Don't mangle swift names of entries in `NS_CLOSED_ENUM`-s",
+        "discussionMessages": [
+            "So, we basically extend `EnumNameMapping` and `ClassSelectorNameMapping`, but throw most of their behavior away.\n\nMoreover, `ClassSelectorNameMapping` seems misused here: it targets class selectors (that's why it prohibits using reserved names), and we don't handle those here.\n\n`EnumNameMapping` just has a misleading name.\n\nI suggest subclassing `Mapping` directly and defining `override fun conflict`.",
+            "Done."
+        ],
+        "diffPositiveToNegative": "--- a/native/objcexport-header-generator/impl/k1/src/org/jetbrains/kotlin/backend/konan/objcexport/ObjCExportNamer.kt\n+++ b/native/objcexport-header-generator/impl/k1/src/org/jetbrains/kotlin/backend/konan/objcexport/ObjCExportNamer.kt\n@@ -349,16 +349,17 @@\n         override fun conflict(first: ClassDescriptor, second: ClassDescriptor) = false\n     }\n \n-    private open inner class EnumNameMapping : ClassSelectorNameMapping<DeclarationDescriptor>() {\n+    private inner class EnumNameMapping : ClassSelectorNameMapping<DeclarationDescriptor>() {\n         override fun conflict(first: DeclarationDescriptor, second: DeclarationDescriptor) =\n             first.containingDeclaration == second.containingDeclaration\n     }\n \n     private val enumClassSelectors = EnumNameMapping()\n     private val enumClassSwiftNames = EnumNameMapping()\n     private val closedEnumEntryNames = GlobalNameMapping<ClassDescriptor, String>()\n-    private val closedEnumSwiftNames = object : EnumNameMapping() {\n-        override fun reserved(name: String): Boolean = false\n+    private val closedEnumSwiftNames = object : Mapping<ClassDescriptor, String>() {\n+        override fun conflict(first: ClassDescriptor, second: ClassDescriptor): Boolean =\n+            first.containingDeclaration == second.containingDeclaration\n     }\n \n     override fun getFileClassName(file: SourceFile): ObjCExportNamer.ClassOrProtocolName {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9815#discussion_r4588951872"
+    },
+    "label": "POSITIVE",
+    "description": "Closed-enum Swift name mapping inherits Objective-C class-selector policy through EnumNameMapping and immediately disables its reserved-name check.",
+    "provenance": {
+        "workItemId": "pr-9815-766464ac2afa30a8",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

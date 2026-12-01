@@ -1,0 +1,12 @@
+{
+    "id": "public-java-value-class-type-predicate",
+    "fileName": "FirHelpers.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 16,
+            "end": 16
+        }
+    ],
+    "contextPath": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/FirKeywordUtils.kt"
+}

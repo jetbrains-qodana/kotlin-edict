@@ -1,0 +1,31 @@
+{
+    "id": "s-d9340b2745",
+    "idempotencyKey": "pr-9712-a951fa55e0595355|6|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/test/kotlin/model/JavaTest.kt|04a89fa844abd770c91192bdb234dc70f8488f87|883:883",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/test/kotlin/model/JavaTest.kt",
+        "revision": "04a89fa844abd770c91192bdb234dc70f8488f87",
+        "expectedRanges": [
+            {
+                "start": 883,
+                "end": 883
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9712,
+        "title": "[KDM] KT-91427 Remove PSI-based Java translator in favor of Java symbols",
+        "discussionMessages": [
+            "Nice first step!\n\nLeft some minor comments, but my main concern here is that we still analyze Java types via PSI, and I thought that we would be able to get rid of it almost completely. Are there specific things blocking us from doing it right now?\nThough that could be done separately.",
+            "Well, with KDM, we should represent them as `kotlin.Int`, or am I missing something?\n\nIf I understand correctly, for this, we will just need to drop the use of `toJavaBound` on types, right? This will also reduce our reliance on PSI, and everything will go through AA `KaType`."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/test/kotlin/model/JavaTest.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/test/kotlin/model/JavaTest.kt\n@@ -273,7 +273,7 @@\n                         type.name equals \"Array\"\n                         with(parameters.firstOrNull().assertNotNull(\"parameters\")) {\n                             name equals \"data\"\n-                            type.name equals \"Array\"\n+                            type.name equals \"IntArray\"\n                         }\n                     }\n                 }\n@@ -416,7 +416,7 @@\n                         name equals \"bar\"\n                         with(parameters.firstOrNull().assertNotNull(\"parameter\")) {\n                             name equals \"x\"\n-                            type.name equals \"Array\"\n+                            type.name equals \"String\"\n                             assertEquals(\n                                 setOf(ExtraModifiers.KotlinOnlyModifiers.VarArg),\n                                 extra[AdditionalModifiers]?.content?.values?.first(),\n@@ -659,7 +659,7 @@\n         ) {\n             documentablesTransformationStage = { module ->\n                 with((module / \"java\" / \"Test\" / \"fn\").cast<DFunction>()) {\n-                    assertTrue(type is JavaObject)\n+                    assertEquals(DRI(\"kotlin\", \"Any\"), type.driOrNull)\n                 }\n             }\n         }\n@@ -844,12 +844,8 @@\n             \"\"\".trimIndent(), configuration\n         ) {\n             documentablesTransformationStage = { module ->\n-                with((module / \"java\" / \"Foo\" / \"a\").cast< DProperty>()) {\n-                    val expectedDRI = DRI(\n-                        packageName = \"java.lang\", classNames = \"String\",\n-                        target = PointingToDeclaration,\n-                    )\n-                    assertEquals(expectedDRI, this.type.driOrNull)\n+                with((module / \"java\" / \"Foo\" / \"a\").cast<DProperty>()) {\n+                    assertEquals(DRI(\"kotlin\", \"String\"), this.type.driOrNull)\n                 }\n             }\n         }\n@@ -876,11 +872,11 @@\n             documentablesTransformationStage = { module ->\n                 val child = module / \"test\" / \"Child\"\n \n-                // Symbols analysis intentionally displays unmapped Java types as Java types (#4564)\n-                (child / \"s\").cast<DProperty>().type.driOrNull equals DRI(\"java.lang\", \"String\")\n+                // Java types are mapped to Kotlin types by the Analysis API\n+                (child / \"s\").cast<DProperty>().type.driOrNull equals DRI(\"kotlin\", \"String\")\n                 (child / \"i\").cast<DProperty>().type.driOrNull equals DRI(\"kotlin\", \"Int\")\n-                (child / \"integer\").cast<DProperty>().type.driOrNull equals DRI(\"java.lang\", \"Integer\")\n-                (child / \"method\").cast<DFunction>().type.driOrNull equals DRI(\"java.lang\", \"Integer\")\n+                (child / \"integer\").cast<DProperty>().type.driOrNull equals DRI(\"kotlin\", \"Int\")\n+                (child / \"method\").cast<DFunction>().type.driOrNull equals DRI(\"kotlin\", \"Int\")\n             }\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9712#discussion_r4551068430"
+    },
+    "label": "POSITIVE",
+    "description": "An assertion expects a Java method inherited into a Kotlin class to document its boxed Integer return type as java.lang.Integer.",
+    "provenance": {
+        "workItemId": "pr-9712-a951fa55e0595355",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

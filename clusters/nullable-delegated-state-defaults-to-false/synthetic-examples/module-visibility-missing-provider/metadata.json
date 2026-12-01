@@ -1,0 +1,11 @@
+{
+    "id": "module-visibility-missing-provider",
+    "fileName": "ModuleVisibilityProvider.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 29,
+            "end": 29
+        }
+    ]
+}

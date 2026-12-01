@@ -1,0 +1,11 @@
+{
+    "id": "delegated-state-labeled-predicate-return",
+    "fileName": "DelegatedStateLabeledPredicateReturn.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 30,
+            "end": 30
+        }
+    ]
+}

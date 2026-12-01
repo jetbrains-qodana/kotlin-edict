@@ -1,0 +1,12 @@
+{
+    "id": "tagged-and-direct-calls-on-same-codec-parameter",
+    "fileName": "EntryCodec.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 26,
+            "end": 26
+        }
+    ],
+    "contextPath": "compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/serialization/WasmSerializer.kt"
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-71ce908d74",
+    "idempotencyKey": "pr-9721-7031fa72beeffc17|0|POSITIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt|0409112dcb5b0d5752bac326a1fc843dcf9251b5|513:513",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt",
+        "revision": "0409112dcb5b0d5752bac326a1fc843dcf9251b5",
+        "expectedRanges": [
+            {
+                "start": 513,
+                "end": 513
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9721,
+        "title": "[IR] Don't use descriptors in friend module visibility checks",
+        "discussionMessages": [
+            " The only usage of this property is `thisModule.friendLibraries?.contains(toModuleKlib) == true`. I think, we can make it a `Set<KotlinLibrary>`"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt\n@@ -510,14 +511,15 @@\n  * It is present only when [IrModuleFragment.kotlinLibrary] is present, i.e. in module fragments deserialized with IR linker.\n  * In practice, it's present at the 2-nd stage of compilation. Friend dependencies on the 1-st stage are tracked by frontend structures.\n  */\n-internal var IrModuleFragment.friendLibraries: Collection<KotlinLibrary>? by irAttribute(copyByDefault = true)\n+internal var IrModuleFragment.friendLibraries: Set<KotlinLibrary>? by irAttribute(copyByDefault = true)\n \n private object IrLinkerModuleVisibilityProvider : ModuleVisibilityProvider {\n     override fun canSeeInternals(thisModule: IrModuleFragment, otherModule: IrModuleFragment): Boolean {\n         if (otherModule.moduleVisibilityProvider !is IrLinkerModuleVisibilityProvider) return false\n+        if (thisModule == otherModule) return true\n \n-        val fromModuleKlib = thisModule.kotlinLibrary\n-        val toModuleKlib = otherModule.kotlinLibrary\n+        val fromModuleKlib = thisModule.kotlinLibrary ?: return false\n+        val toModuleKlib = otherModule.kotlinLibrary ?: return false\n         return fromModuleKlib == toModuleKlib || thisModule.friendLibraries?.contains(toModuleKlib) == true\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9721#discussion_r4537047846"
+    },
+    "label": "POSITIVE",
+    "description": "Declares friend libraries as a general collection even though the only use of the attribute is a membership test.",
+    "provenance": {
+        "workItemId": "pr-9721-7031fa72beeffc17",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

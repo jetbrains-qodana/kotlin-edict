@@ -1,0 +1,11 @@
+{
+    "id": "wasm-package-manager-tag-with-trigger-todo",
+    "fileName": "WasmPackageManagerTagWithTriggerTodo.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 25,
+            "end": 25
+        }
+    ]
+}

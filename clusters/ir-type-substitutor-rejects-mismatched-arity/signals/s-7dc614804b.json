@@ -1,0 +1,34 @@
+{
+    "id": "s-7dc614804b",
+    "idempotencyKey": "pr-9704-ddcf56e1884a7fa1|5|NEGATIVE|compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/types/IrTypeSubstitutor.kt|2484973463bce5be0f54a8c14a1a28c3547a319e|73:76",
+    "fileRevision": {
+        "path": "compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/types/IrTypeSubstitutor.kt",
+        "revision": "2484973463bce5be0f54a8c14a1a28c3547a319e",
+        "expectedRanges": [
+            {
+                "start": 73,
+                "end": 76
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9704,
+        "title": "[IR] KT-91111: Fix local class TP leak in AvoidLocalFakeOverridesLowering, make FileLocalSymbolProvider strict, add per-file IC tests",
+        "discussionMessages": [
+            "That code is expontential on complicated class hierarhies. Let me have a look. I think we can just fix some bug in AbstractIrTypeSubstitutor creation instead to handle local classes correctly there. ",
+            "It looks like the better fix would be using extractTypeParameters instead of typeConstructorParameters inside AbstractIrTypeSubstitutor. \n\ntypeConstructorParameters is a really strange function, which replicates some K1 bugs. Probably we should just get rid of it everywhere except IrBasedDescritpros. \n\nAnd we have independent problem with incorrect handling of local classes in generic inline functions in general. That should be fixed separately inside inliner. ",
+            "Like [this](https://github.com/JetBrains/kotlin/commit/2c199e9b405d2c70c5dbae68d8f1dca36dac846c)?",
+            "Yes, and than we don't need this function at all, and can just use the common one?",
+            "Fixed"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/types/IrTypeSubstitutor.kt\n+++ b/compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/types/IrTypeSubstitutor.kt\n@@ -52,12 +52,28 @@\n         /**\n          * Returns a substitutor, which would be able to substitute type parameters\n          * of [IrType::classifier] of the given type with its arguments.\n+         *\n+         * The type parameters are those of the class itself followed by the ones captured from the enclosing declarations,\n+         * see [extractTypeParameters]. They are matched with the arguments of the type by position.\n+         *\n+         * The number of arguments is supposed to be equal to the number of type parameters. The cases below are bugs,\n+         * which are tolerated here only as a safeguard:\n+         * - The type may have no arguments for some of the captured type parameters. For example, [starProjectedType] of\n+         *   an anonymous object declared in a generic function has no arguments at all.\n+         * - The type may have more arguments than the class has type parameters, if a lowering has moved the class to a declaration\n+         *   where some of the captured type parameters are not available. For example, on JVM, an anonymous object in the default\n+         *   value of a parameter of a generic member function is moved to a static function, which has no type parameters\n+         *   of the containing class.\n+         *\n+         * A type parameter that has no argument is not substituted, and an argument that has no type parameter is ignored.\n          */\n         fun forType(type: IrSimpleType): AbstractIrTypeSubstitutor {\n             val clazz = type.classOrNull ?: return Empty\n-            val typeParameters = clazz.owner.typeConstructorParameters.map { it.symbol }.toList()\n-            if (typeParameters.isEmpty()) return Empty\n-            return IrTypeSubstitutor(typeParameters, type.arguments, allowEmptySubstitution = true)\n+            val substitution = extractTypeParameters(clazz.owner)\n+                .zip(type.arguments) { typeParameter, argument -> typeParameter.symbol to argument }\n+                .toMap()\n+            if (substitution.isEmpty()) return Empty\n+            return IrTypeSubstitutor(substitution, allowEmptySubstitution = true)\n         }\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9704#discussion_r4548414624"
+    },
+    "label": "NEGATIVE",
+    "description": "The shared substitutor builds a map from matching positional pairs, leaving unmatched parameters unsubstituted and ignoring unmatched arguments.",
+    "provenance": {
+        "workItemId": "pr-9704-ddcf56e1884a7fa1",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

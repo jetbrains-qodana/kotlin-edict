@@ -1,0 +1,38 @@
+{
+    "id": "s-d8119d83b8",
+    "idempotencyKey": "pr-9377-476824a237a2de73|0|NEGATIVE|compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeNextToken.kt|e384a4ac2b417f06df92fe15742f0c2675d20ad0|4:5,7:7,10:11",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeNextToken.kt",
+        "revision": "e384a4ac2b417f06df92fe15742f0c2675d20ad0",
+        "expectedRanges": [
+            {
+                "start": 4,
+                "end": 5
+            },
+            {
+                "start": 7,
+                "end": 7
+            },
+            {
+                "start": 10,
+                "end": 11
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9377,
+        "title": "KT-77525: [FIR] Keep a dangling context list of an incomplete function type",
+        "discussionMessages": [
+            "Minor: `UNRESOLVED_REFERENCE` is reported on an overly large piece of text:\n\n```\nSubject: [PATCH] [FIR] Add a test for a token parsed as the type after a context list\n---\nIndex: compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeNextToken.kt\nIDEA additional info:\nSubsystem: com.intellij.openapi.diff.impl.patch.CharsetEP\n<+>UTF-8\n===================================================================\ndiff --git a/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeNextToken.kt b/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeNextToken.kt\nnew file mode 100644\n--- /dev/null\t(revision edb838c1ca61c3488d70e846992454f95c8f61ff)\n+++ b/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeNextToken.kt\t(revision edb838c1ca61c3488d70e846992454f95c8f61ff)\n@@ -0,0 +1,14 @@\n+// RUN_PIPELINE_TILL: FRONTEND\n+// LANGUAGE: +ContextParameters\n+\n+var withAccessor: context(Int)\n+    <!UNRESOLVED_REFERENCE!>get<!><!SYNTAX!>(<!><!SYNTAX!>) = TODO()<!>\n+\n+val delegated: context(Int) <!UNRESOLVED_REFERENCE!>by<!> <!SYNTAX!>lazy<!><!SYNTAX!><!> <!FUNCTION_DECLARATION_WITH_NO_NAME!><!SYNTAX!><!>{ TODO() }<!>\n+\n+fun body() {\n+    val local: context(Int)\n+    <!UNRESOLVED_REFERENCE!>println<!><!SYNTAX!>(<!><!SYNTAX!>)<!>\n+}\n+\n+/* GENERATED_FIR_TAGS: functionDeclaration, functionalType, localProperty, propertyDeclaration, typeWithContext */\n```"
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeNextToken.kt\n@@ -0,0 +1,14 @@\n+// RUN_PIPELINE_TILL: FRONTEND\n+// LANGUAGE: +ContextParameters\n+\n+var withAccessor: context(Int)\n+    <!UNRESOLVED_REFERENCE!>get<!><!SYNTAX!>(<!><!SYNTAX!>) = TODO()<!>\n+\n+val delegated: context(Int) <!UNRESOLVED_REFERENCE!>by<!> <!SYNTAX!>lazy<!><!SYNTAX!><!> <!FUNCTION_DECLARATION_WITH_NO_NAME!><!SYNTAX!><!>{ TODO() }<!>\n+\n+fun body() {\n+    val local: context(Int)\n+    <!UNRESOLVED_REFERENCE!>println<!><!SYNTAX!>(<!><!SYNTAX!>)<!>\n+}\n+\n+/* GENERATED_FIR_TAGS: functionDeclaration, functionalType, localProperty, propertyDeclaration, typeWithContext */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9377#discussion_r4440008181"
+    },
+    "label": "NEGATIVE",
+    "description": "Regression tests require the unresolved-reference diagnostic to highlight only the token parsed as the type after a dangling context list.",
+    "provenance": {
+        "workItemId": "pr-9377-476824a237a2de73",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

@@ -1,0 +1,34 @@
+{
+    "id": "s-c481a7abf7",
+    "idempotencyKey": "pr-9704-ddcf56e1884a7fa1|1|NEGATIVE|compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/lower/inline/AvoidLocalFOsInInlineFunctionsLowering.kt|2484973463bce5be0f54a8c14a1a28c3547a319e|75:78",
+    "fileRevision": {
+        "path": "compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/lower/inline/AvoidLocalFOsInInlineFunctionsLowering.kt",
+        "revision": "2484973463bce5be0f54a8c14a1a28c3547a319e",
+        "expectedRanges": [
+            {
+                "start": 75,
+                "end": 78
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9704,
+        "title": "[IR] KT-91111: Fix local class TP leak in AvoidLocalFakeOverridesLowering, make FileLocalSymbolProvider strict, add per-file IC tests",
+        "discussionMessages": [
+            "That code is expontential on complicated class hierarhies. Let me have a look. I think we can just fix some bug in AbstractIrTypeSubstitutor creation instead to handle local classes correctly there. ",
+            "It looks like the better fix would be using extractTypeParameters instead of typeConstructorParameters inside AbstractIrTypeSubstitutor. \n\ntypeConstructorParameters is a really strange function, which replicates some K1 bugs. Probably we should just get rid of it everywhere except IrBasedDescritpros. \n\nAnd we have independent problem with incorrect handling of local classes in generic inline functions in general. That should be fixed separately inside inliner. ",
+            "Like [this](https://github.com/JetBrains/kotlin/commit/2c199e9b405d2c70c5dbae68d8f1dca36dac846c)?",
+            "Yes, and than we don't need this function at all, and can just use the common one?",
+            "Fixed"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/lower/inline/AvoidLocalFOsInInlineFunctionsLowering.kt\n+++ b/compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/lower/inline/AvoidLocalFOsInInlineFunctionsLowering.kt\n@@ -22,10 +16,9 @@\n import org.jetbrains.kotlin.ir.symbols.IrPropertySymbol\n import org.jetbrains.kotlin.ir.symbols.IrSimpleFunctionSymbol\n import org.jetbrains.kotlin.ir.symbols.IrSymbol\n+import org.jetbrains.kotlin.ir.types.AbstractIrTypeSubstitutor\n import org.jetbrains.kotlin.ir.types.IrSimpleType\n-import org.jetbrains.kotlin.ir.types.IrTypeSubstitutor\n-import org.jetbrains.kotlin.ir.types.classOrNull\n-import org.jetbrains.kotlin.ir.types.typeConstructorParameters\n+import org.jetbrains.kotlin.ir.util.defaultType\n import org.jetbrains.kotlin.ir.util.isLocal\n import org.jetbrains.kotlin.ir.util.parentAsClass\n import org.jetbrains.kotlin.ir.visitors.IrVisitorVoid\n@@ -68,10 +61,10 @@\n \n             override fun visitCall(expression: IrCall) {\n                 val callee = expression.symbol.owner\n-                findOverriddenNonLocalFo(callee)?.let { newSymbol ->\n-                    expression.symbol = newSymbol as IrSimpleFunctionSymbol\n-                    newSymbol.owner.dispatchReceiverParameter?.let { dispatchParam ->\n-                        val superClass = newSymbol.owner.parentAsClass\n+                findOverriddenNonLocalFo(callee)?.let { overriddenFunction ->\n+                    expression.symbol = overriddenFunction as IrSimpleFunctionSymbol\n+                    overriddenFunction.owner.dispatchReceiverParameter?.let { dispatchParam ->\n+                        val superClass = overriddenFunction.owner.parentAsClass\n                         // The call now targets a member of `superClass`, so the dispatch receiver (currently typed as the local class)\n                         // has to be cast to the corresponding supertype. The supertype is computed from the actual receiver type\n                         // rather than from the local class declaration, because for a generic local class the declared supertype\n@@ -79,7 +72,10 @@\n                         // into the call site. Substituting through the receiver type gives the specialized one (e.g. `Base<Int>`).\n                         // If the receiver type is not a class type, the receiver is left without a cast.\n                         val dispatchReceiver = expression.arguments[dispatchParam]\n-                        val newDispatcherType = (dispatchReceiver?.type as? IrSimpleType)?.substitutedSupertype(superClass.symbol)\n+                        val receiverType = dispatchReceiver?.type as? IrSimpleType\n+                        val newDispatcherType = receiverType\n+                            ?.let { AbstractIrTypeSubstitutor.forSuperClass(superClass.symbol, it) }\n+                            ?.substitute(superClass.defaultType)\n                         expression.arguments[dispatchParam] = dispatchReceiver?.implicitCastTo(newDispatcherType)\n                     }\n                 }\n@@ -118,8 +99,0 @@\n-                if (clazz == superClass) return this\n-                val typeParameters = clazz.owner.typeConstructorParameters.map { it.symbol }\n-                val substitutor = IrTypeSubstitutor(typeParameters.zip(arguments.asSequence()).toMap(), allowEmptySubstitution = true)\n-                return clazz.owner.superTypes.firstNotNullOfOrNull { superType ->\n-                    (substitutor.substitute(superType) as? IrSimpleType)?.substitutedSupertype(superClass)\n-                }\n-            }\n-\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9704#discussion_r4548414624"
+    },
+    "label": "NEGATIVE",
+    "description": "The lowering computes the dispatch receiver's specialized supertype using the shared superclass substitutor with visited-class tracking instead of a private recursive walk.",
+    "provenance": {
+        "workItemId": "pr-9704-ddcf56e1884a7fa1",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

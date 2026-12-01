@@ -1,0 +1,12 @@
+{
+    "id": "tagged-writer-with-payloadless-sentinel-branch",
+    "fileName": "SentinelEntryWriter.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 10,
+            "end": 10
+        }
+    ],
+    "contextPath": "compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/serialization/WasmSerializer.kt"
+}

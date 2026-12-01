@@ -1,0 +1,24 @@
+{
+    "id": "s-460da2b814",
+    "idempotencyKey": "github.com/JetBrains/kotlin|top-level-internal-declaration-referenced-in-file|commit-72d1b5d399135fca|0|POSITIVE|compiler/fir/semantics/src/org/jetbrains/kotlin/fir/FirEqualsOverrideHelpers.kt|2b98694ef17b329fb763f728978f70b2373fe683|64:64",
+    "fileRevision": {
+        "path": "compiler/fir/semantics/src/org/jetbrains/kotlin/fir/FirEqualsOverrideHelpers.kt",
+        "revision": "2b98694ef17b329fb763f728978f70b2373fe683",
+        "expectedRanges": [
+            {
+                "start": 64,
+                "end": 64
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "72d1b5d399135fca3b7f578a9259b80e753f6e58"
+    },
+    "label": "POSITIVE",
+    "description": "The top-level list-of-symbols overload is public even though its callers are all in the same file.",
+    "provenance": {
+        "workItemId": "commit-72d1b5d399135fca"
+    },
+    "syntheticExampleId": "public-equals-contract-list-overload"
+}

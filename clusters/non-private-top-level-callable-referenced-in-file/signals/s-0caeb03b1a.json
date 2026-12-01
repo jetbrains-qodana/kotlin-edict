@@ -1,0 +1,24 @@
+{
+    "id": "s-0caeb03b1a",
+    "idempotencyKey": "github.com/JetBrains/kotlin|top-level-internal-declaration-referenced-in-file|commit-72d1b5d399135fca|1|NEGATIVE|compiler/fir/semantics/src/org/jetbrains/kotlin/fir/FirEqualsOverrideHelpers.kt|72d1b5d399135fca3b7f578a9259b80e753f6e58|62:62",
+    "fileRevision": {
+        "path": "compiler/fir/semantics/src/org/jetbrains/kotlin/fir/FirEqualsOverrideHelpers.kt",
+        "revision": "72d1b5d399135fca3b7f578a9259b80e753f6e58",
+        "expectedRanges": [
+            {
+                "start": 62,
+                "end": 62
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "72d1b5d399135fca3b7f578a9259b80e753f6e58"
+    },
+    "label": "NEGATIVE",
+    "description": "The list-of-symbols overload is private while the separately used type overload remains public.",
+    "provenance": {
+        "workItemId": "commit-72d1b5d399135fca"
+    },
+    "syntheticExampleId": "private-equals-contract-list-overload"
+}

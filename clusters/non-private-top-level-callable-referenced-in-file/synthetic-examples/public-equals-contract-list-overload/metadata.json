@@ -1,0 +1,12 @@
+{
+    "id": "public-equals-contract-list-overload",
+    "fileName": "FirEqualsOverrideHelpers.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 18,
+            "end": 18
+        }
+    ],
+    "contextPath": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/FirEqualsOverrideContractCalculator.kt"
+}

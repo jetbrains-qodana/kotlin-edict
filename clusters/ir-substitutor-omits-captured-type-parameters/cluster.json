@@ -1,0 +1,5 @@
+{
+    "id": "ir-substitutor-omits-captured-type-parameters",
+    "language": "Kotlin",
+    "status": "Pending"
+}

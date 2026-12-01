@@ -1,0 +1,11 @@
+{
+    "id": "delegated-boolean-result-in-when-entry",
+    "fileName": "DelegatedBooleanResultInWhenEntry.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 26,
+            "end": 26
+        }
+    ]
+}

@@ -1,0 +1,7 @@
+{
+    "id": "tagged-write-and-different-direct-handler",
+    "fileName": "MixedEntryWriter.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/serialization/WasmSerializer.kt"
+}

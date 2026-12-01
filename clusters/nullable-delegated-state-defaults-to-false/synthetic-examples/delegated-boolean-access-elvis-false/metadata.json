@@ -1,0 +1,11 @@
+{
+    "id": "delegated-boolean-access-elvis-false",
+    "fileName": "DelegatedBooleanAccessElvisFalse.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 24,
+            "end": 24
+        }
+    ]
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-2d7a9f341b",
+    "idempotencyKey": "pr-9826-adde2eee23510519|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/wasiadapter/toolchain/WasiAdapterToolchainManagementDslImpl.kt|df53c781736c3f0402a9f956a72b2b6365f1ae2d|19:19",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/wasiadapter/toolchain/WasiAdapterToolchainManagementDslImpl.kt",
+        "revision": "df53c781736c3f0402a9f956a72b2b6365f1ae2d",
+        "expectedRanges": [
+            {
+                "start": 19,
+                "end": 19
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9826,
+        "title": "[Gradle] Fix ambiguous toolchain management DSL calls from Groovy",
+        "discussionMessages": [
+            "I'd prefer managed types to be `abstract` rather than `open`.\n\nThe Gradle docs also use `abstract`\nhttps://docs.gradle.org/current/userguide/properties_providers.html#managed_types\n\nSince I don't think there's any practical difference I will let this be a 'nitpick'.",
+            "Agree, `abstract` feels safer - no way to instantiate these types manually. Fixed in 31e00d8eab7ad5b24cac3acc5a1d417223cb641b."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/wasiadapter/toolchain/WasiAdapterToolchainManagementDslImpl.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/wasiadapter/toolchain/WasiAdapterToolchainManagementDslImpl.kt\n@@ -16,7 +16,7 @@\n \n @ExperimentalWasmDsl\n @InternalKotlinGradlePluginApi\n-open class WasiAdapterToolchainManagementDslImpl @Inject constructor(\n+abstract class WasiAdapterToolchainManagementDslImpl @Inject internal constructor(\n     private val gradle: Gradle,\n ) : WasiAdapterToolchainManagementDsl {\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9826#discussion_r4590586247"
+    },
+    "label": "POSITIVE",
+    "description": "The Gradle-managed DSL implementation is open and concrete, so it can be instantiated directly without Gradle's decoration.",
+    "provenance": {
+        "workItemId": "pr-9826-adde2eee23510519",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

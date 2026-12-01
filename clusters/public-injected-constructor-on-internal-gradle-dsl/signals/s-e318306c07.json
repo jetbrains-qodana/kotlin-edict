@@ -1,0 +1,31 @@
+{
+    "id": "s-e318306c07",
+    "idempotencyKey": "pr-9826-0e5ec158d7c10e5c|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/wasiadapter/toolchain/WasiAdapterToolchainManagementDslImpl.kt|df53c781736c3f0402a9f956a72b2b6365f1ae2d|19:19",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/wasiadapter/toolchain/WasiAdapterToolchainManagementDslImpl.kt",
+        "revision": "df53c781736c3f0402a9f956a72b2b6365f1ae2d",
+        "expectedRanges": [
+            {
+                "start": 19,
+                "end": 19
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9826,
+        "title": "[Gradle] Fix ambiguous toolchain management DSL calls from Groovy",
+        "discussionMessages": [
+            "Please make the constructors `internal`.",
+            "Done! 31e00d8eab7ad5b24cac3acc5a1d417223cb641b"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/wasiadapter/toolchain/WasiAdapterToolchainManagementDslImpl.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/wasm/wasiadapter/toolchain/WasiAdapterToolchainManagementDslImpl.kt\n@@ -16,7 +16,7 @@\n \n @ExperimentalWasmDsl\n @InternalKotlinGradlePluginApi\n-open class WasiAdapterToolchainManagementDslImpl @Inject constructor(\n+abstract class WasiAdapterToolchainManagementDslImpl @Inject internal constructor(\n     private val gradle: Gradle,\n ) : WasiAdapterToolchainManagementDsl {\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9826#discussion_r4590558084"
+    },
+    "label": "POSITIVE",
+    "description": "A Gradle-managed DSL implementation marked as internal API exposes an implicitly public injected constructor.",
+    "provenance": {
+        "workItemId": "pr-9826-0e5ec158d7c10e5c",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

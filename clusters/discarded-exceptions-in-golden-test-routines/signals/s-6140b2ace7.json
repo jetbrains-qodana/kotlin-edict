@@ -1,0 +1,31 @@
+{
+    "id": "s-6140b2ace7",
+    "idempotencyKey": "pr-9466-e936f21e7c5b97f1|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt|d188ae5f9e1fe04b95afb073aaa916ad57e19fb9|73:74",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt",
+        "revision": "d188ae5f9e1fe04b95afb073aaa916ad57e19fb9",
+        "expectedRanges": [
+            {
+                "start": 73,
+                "end": 74
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "well, why we ignore exception here??"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n@@ -70,8 +111,7 @@\n-            generateDeclarationId(symbol, hashSignature = false)?.let { id ->\n-                ids.getOrPut(id) { mutableListOf() }.add(symbol.realPsi)\n-            }\n-        } catch (_: IllegalArgumentException) {\n+            val id = generateDeclarationId(symbol, hashSignature = hashSignature)\n+            ids.getOrPut(id) { mutableListOf() }.add(symbol.realPsi)\n+        } catch (e: IllegalArgumentException) {\n+            error(\"Failed to generate a declaration ID for $symbol: ${e.message}\")\n         }\n     }\n \n-    // Visiting the class scopes also picks up symbols with no declaration in the source; symbols already\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4480553803"
+    },
+    "label": "POSITIVE",
+    "description": "The golden test swallows IllegalArgumentException from declaration ID generation, silently omitting the offending symbol from the output.",
+    "provenance": {
+        "workItemId": "pr-9466-e936f21e7c5b97f1",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    },
+    "syntheticExampleId": "declaration-id-golden-test-swallows-illegal-argument"
+}

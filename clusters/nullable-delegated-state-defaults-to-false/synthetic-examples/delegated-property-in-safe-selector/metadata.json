@@ -1,0 +1,11 @@
+{
+    "id": "delegated-property-in-safe-selector",
+    "fileName": "DelegatedPropertyInSafeSelector.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 29,
+            "end": 29
+        }
+    ]
+}

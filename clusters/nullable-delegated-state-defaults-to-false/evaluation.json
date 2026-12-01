@@ -1,0 +1,80 @@
+{
+    "inspectionHash": "9e3b93751fcbead6e92711594274ba08f459dd0e221ad0d74a25d1b081ab9f77",
+    "exampleSetDigest": "7f946510465d96059503bfb902b25fe09e72925b44540f10401845e2117338cd",
+    "examples": {
+        "delegated-boolean-access-elvis-false": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "delegated-boolean-result-in-when-entry": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "delegated-property-in-safe-selector": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "delegated-state-labeled-predicate-return": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "fir-visibility-requires-leaf-module": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "fir-visibility-swallows-missing-leaf-module": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "module-visibility-missing-provider": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "module-visibility-requires-provider": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "non-klib-module-is-not-a-friend-klib": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 3,
+            "weight": 3
+        },
+        "ordinary-method-has-no-default-impl-original": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/mbrV00"
+    },
+    "inspectionName": "Nullable delegated state defaults to false",
+    "inspectionDescription": "<html><body>\nReports Boolean results that become false when a safe access encounters a null mutable delegated property.\nIt checks safe accesses whose nullable result is compared to a Boolean literal, defaulted to false,\nor guarded by an Elvis expression that returns false.\nIf the property is required for the decision, a null check that fails explicitly can distinguish\nmissing initialization from an ordinary false result.\n</body></html>",
+    "tp": 5,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.8333333333333334,
+    "f1": 0.9090909090909091
+}

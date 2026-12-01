@@ -1,0 +1,11 @@
+{
+    "id": "tagged-property-signature-read-with-cast",
+    "fileName": "WasmDeserializer.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 11
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+{
+    "id": "target-annotation-directly-applied",
+    "fileName": "TargetAnnotationDirectlyApplied.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

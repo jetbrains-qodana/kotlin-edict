@@ -1,0 +1,30 @@
+{
+    "id": "s-2263e8d8e2",
+    "idempotencyKey": "pr-9377-4ffb882e3401c0c3|0|NEGATIVE|compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeAnnotated.kt|e384a4ac2b417f06df92fe15742f0c2675d20ad0|9:12",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeAnnotated.kt",
+        "revision": "e384a4ac2b417f06df92fe15742f0c2675d20ad0",
+        "expectedRanges": [
+            {
+                "start": 9,
+                "end": 12
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9377,
+        "title": "KT-77525: [FIR] Keep a dangling context list of an incomplete function type",
+        "discussionMessages": [
+            "Checkers fail for annotated types, and for types in a lambda parameter position:\n\n```\nSubject: [PATCH] [FIR] Add failing tests for a dangling context list with a replaced type\n---\nIndex: compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeAnnotated.kt\nIDEA additional info:\nSubsystem: com.intellij.openapi.diff.impl.patch.CharsetEP\n<+>UTF-8\n===================================================================\ndiff --git a/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeAnnotated.kt b/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeAnnotated.kt\nnew file mode 100644\n--- /dev/null\t(revision 3f26c65342698d91a3a55f552f87b6c6fdba05f1)\n+++ b/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeAnnotated.kt\t(revision 3f26c65342698d91a3a55f552f87b6c6fdba05f1)\n@@ -0,0 +1,11 @@\n+// RUN_PIPELINE_TILL: FRONTEND\n+// LANGUAGE: +ContextParameters\n+\n+@Target(AnnotationTarget.TYPE)\n+annotation class Anno\n+\n+val annotated: @Anno context(Int)<!SYNTAX!><!>\n+val annotatedWithType: @Anno context(Int) String<!SYNTAX!><!>\n+val annotatedUnresolved: @Anno context(<!UNRESOLVED_REFERENCE!>Unresolved<!>)<!SYNTAX!><!>\n+\n+fun after() {}\nIndex: compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeLambdaParameter.kt\nIDEA additional info:\nSubsystem: com.intellij.openapi.diff.impl.patch.CharsetEP\n<+>UTF-8\n===================================================================\ndiff --git a/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeLambdaParameter.kt b/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeLambdaParameter.kt\nnew file mode 100644\n--- /dev/null\t(revision 3f26c65342698d91a3a55f552f87b6c6fdba05f1)\n+++ b/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeLambdaParameter.kt\t(revision 3f26c65342698d91a3a55f552f87b6c6fdba05f1)\n@@ -0,0 +1,5 @@\n+// RUN_PIPELINE_TILL: FRONTEND\n+// LANGUAGE: +ContextParameters\n+\n+val lambda = { p: context(Int)<!SYNTAX!><!> -> }\n+val anonymousFunction = fun(p: context(Int)<!SYNTAX!><!>) {}\n```"
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeAnnotated.kt\n@@ -0,0 +1,35 @@\n+// RUN_PIPELINE_TILL: FRONTEND\n+// LANGUAGE: +ContextParameters\n+\n+@Target(AnnotationTarget.TYPE)\n+annotation class Anno(val value: String = \"\")\n+\n+@Target(AnnotationTarget.TYPE)\n+annotation class Other\n+\n+val annotated: @Anno context(Int)<!SYNTAX!><!>\n+val annotatedWithType: @Anno context(Int) String<!SYNTAX!><!>\n+val annotatedUnresolved: @Anno context(<!UNRESOLVED_REFERENCE!>Unresolved<!>)<!SYNTAX!><!>\n+val annotatedUnresolvedType: @Anno context(Int) <!UNRESOLVED_REFERENCE!>Unresolved<!><!SYNTAX!><!>\n+\n+fun after() {}\n+\n+interface Forms {\n+    val simple: @Anno context(Int)<!SYNTAX!><!>\n+    val withArguments: @Anno(\"1\" + \"2\") context(Int)<!SYNTAX!><!>\n+    val several: @Anno @Other context(Int)<!SYNTAX!><!>\n+    val bracketed: @[Anno Other] context(Int)<!SYNTAX!><!>\n+    val useSiteTarget: <!WRONG_ANNOTATION_TARGET_WITH_USE_SITE_TARGET!>@receiver:Anno<!> context(Int)<!SYNTAX!><!>\n+    val suspendAfter: @Anno suspend context(Int)<!SYNTAX!><!>\n+    val suspendBefore: suspend @Anno context(Int)<!SYNTAX!><!>\n+}\n+\n+interface InsideList {\n+    val inside: context(@Anno Int)<!SYNTAX!><!>\n+    val insideUnresolved: context(@Anno <!UNRESOLVED_REFERENCE!>Unresolved<!>)<!SYNTAX!><!>\n+    val bothSides: @Anno context(@Other Int, @Anno(\"x\") String)<!SYNTAX!><!>\n+    val named: @Anno context(a: @Other Int)<!SYNTAX!><!>\n+}\n+\n+interface TypeAfterList {\n+    val type: @Anno context(Int) String<!SYNTAX!><!>\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9377#discussion_r4439989629"
+    },
+    "label": "NEGATIVE",
+    "description": "Regression coverage asserts that annotated types with dangling context lists report the syntax error and still diagnose unresolved component types.",
+    "provenance": {
+        "workItemId": "pr-9377-4ffb882e3401c0c3",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

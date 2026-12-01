@@ -1,0 +1,32 @@
+{
+    "id": "s-3d7f576b3f",
+    "idempotencyKey": "pr-9712-9582f2ec6e376129|8|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/dokka/analysis/kotlin/symbols/translators/DefaultSymbolToDocumentableTranslator.kt|04a89fa844abd770c91192bdb234dc70f8488f87|847:848",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/dokka/analysis/kotlin/symbols/translators/DefaultSymbolToDocumentableTranslator.kt",
+        "revision": "04a89fa844abd770c91192bdb234dc70f8488f87",
+        "expectedRanges": [
+            {
+                "start": 847,
+                "end": 848
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9712,
+        "title": "[KDM] KT-91427 Remove PSI-based Java translator in favor of Java symbols",
+        "discussionMessages": [
+            "Nice first step!\n\nLeft some minor comments, but my main concern here is that we still analyze Java types via PSI, and I thought that we would be able to get rid of it almost completely. Are there specific things blocking us from doing it right now?\nThough that could be done separately.",
+            "What will happen if we drop those usages?",
+            "Let's drop them"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/dokka/analysis/kotlin/symbols/translators/DefaultSymbolToDocumentableTranslator.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/dokka/analysis/kotlin/symbols/translators/DefaultSymbolToDocumentableTranslator.kt\n@@ -9,7 +9,5 @@\n import com.intellij.psi.PsiJavaFile\n import com.intellij.psi.PsiMethod\n import com.intellij.psi.PsiNamedElement\n-import com.intellij.psi.PsiParameter\n-import com.intellij.psi.PsiType\n import org.jetbrains.dokka.analysis.java.util.PsiHelper\n import org.jetbrains.dokka.analysis.kotlin.symbols.plugin.*\n@@ -844,8 +838,7 @@\n     ) = DParameter(\n         dri = dri.copy(target = PointingToCallableParameters(index)),\n         name = valueParameterSymbol.name.asString(),\n-        type = (valueParameterSymbol.psi as? PsiParameter)?.type?.toJavaBound()\n-            ?: toBoundFrom(valueParameterSymbol.returnType, valueParameterSymbol),\n+        type = toBoundFrom(valueParameterSymbol.returnType, valueParameterSymbol),\n         expectPresentInSet = null,\n         documentation = getDocumentation(valueParameterSymbol)?.toSourceSetDependent() ?: emptyMap(),\n         sourceSets = setOf(sourceSet),\n@@ -975,7 +968,3 @@\n         return with(typeTranslator) { toBoundFrom(type, Location(containingSymbol)) }\n     }\n \n-    private fun PsiType.toJavaBound(): Bound = psiHelper.getBound(this)\n-\n-    private fun PsiMethod.javaReturnType(): Bound =\n-        returnType?.let { psiHelper.getBound(it) } ?: Void\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9712#discussion_r4551075074"
+    },
+    "label": "POSITIVE",
+    "description": "A value parameter's documentation type prefers the underlying PSI parameter type over the type exposed by its Analysis API symbol.",
+    "provenance": {
+        "workItemId": "pr-9712-9582f2ec6e376129",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

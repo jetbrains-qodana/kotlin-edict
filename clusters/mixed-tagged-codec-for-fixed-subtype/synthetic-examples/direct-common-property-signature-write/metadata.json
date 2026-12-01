@@ -1,0 +1,6 @@
+{
+    "id": "direct-common-property-signature-write",
+    "fileName": "WasmSerializer.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

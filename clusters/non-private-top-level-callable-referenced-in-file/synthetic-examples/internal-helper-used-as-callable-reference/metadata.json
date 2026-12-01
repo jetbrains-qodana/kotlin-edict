@@ -1,0 +1,11 @@
+{
+    "id": "internal-helper-used-as-callable-reference",
+    "fileName": "InternalHelperUsedAsCallableReference.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 1,
+            "end": 1
+        }
+    ]
+}

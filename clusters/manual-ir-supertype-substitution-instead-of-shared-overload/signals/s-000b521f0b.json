@@ -1,0 +1,31 @@
+{
+    "id": "s-000b521f0b",
+    "idempotencyKey": "pr-9704-a643cdcc9bcfe129|1|NEGATIVE|compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/lower/inline/AvoidLocalFOsInInlineFunctionsLowering.kt|2484973463bce5be0f54a8c14a1a28c3547a319e|77:77",
+    "fileRevision": {
+        "path": "compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/lower/inline/AvoidLocalFOsInInlineFunctionsLowering.kt",
+        "revision": "2484973463bce5be0f54a8c14a1a28c3547a319e",
+        "expectedRanges": [
+            {
+                "start": 77,
+                "end": 77
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9704,
+        "title": "[IR] KT-91111: Fix local class TP leak in AvoidLocalFakeOverridesLowering, make FileLocalSymbolProvider strict, add per-file IC tests",
+        "discussionMessages": [
+            "Shoudln't this also be extractTypeParameters?",
+            "And is it different from AbstractIrTypeSubstitutor.forType?"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/lower/inline/AvoidLocalFOsInInlineFunctionsLowering.kt\n+++ b/compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/lower/inline/AvoidLocalFOsInInlineFunctionsLowering.kt\n@@ -80,11 +70,11 @@\n                         // rather than from the local class declaration, because for a generic local class the declared supertype\n                         // is expressed via the class's own type parameters (e.g. `Base<T of Local>`), and those must not leak\n                         // into the call site. Substituting through the receiver type gives the specialized one (e.g. `Base<Int>`).\n-                        // If the receiver type is not a simple type, fall back to the declared (unsubstituted) supertype.\n+                        // If the receiver type is not a class type, the receiver is left without a cast.\n                         val dispatchReceiver = expression.arguments[dispatchParam]\n                         val receiverType = dispatchReceiver?.type as? IrSimpleType\n                         val newDispatcherType = receiverType\n-                            ?.let { createSupertypeSubstitutor(superClass.symbol, it) }\n+                            ?.let { AbstractIrTypeSubstitutor.forSuperClass(superClass.symbol, it) }\n                             ?.substitute(superClass.defaultType)\n                         expression.arguments[dispatchParam] = dispatchReceiver?.implicitCastTo(newDispatcherType)\n                     }\n@@ -109,14 +99,2 @@\n \n-            private fun createSupertypeSubstitutor(superClass: IrClassSymbol, receiverType: IrSimpleType): AbstractIrTypeSubstitutor? {\n-                val receiverClass = receiverType.classOrNull ?: return null\n-                val typeParameters = receiverClass.owner.typeConstructorParameters.map { it.symbol }.toList()\n-                // The type of a local class may carry more arguments than the class has type constructor parameters: in addition to\n-                // its own type parameters, the frontend also captures the type parameters of the enclosing declarations, including\n-                // those outside an enclosing anonymous object (where `typeConstructorParameters` stops). The own type parameters\n-                // always come first, so only the leading arguments are used for the substitution.\n-                val typeArguments = receiverType.arguments.take(typeParameters.size)\n-                return AbstractIrTypeSubstitutor.forSuperClass(superClass, receiverClass)\n-                    ?.chainedWith(IrTypeSubstitutor(typeParameters, typeArguments, allowEmptySubstitution = true))\n-            }\n-\n             private fun findOverriddenNonLocalFo(member: IrOverridableDeclaration<*>): IrSymbol? {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9704#discussion_r4584572833"
+    },
+    "label": "NEGATIVE",
+    "description": "Inline lowering delegates supertype substitution to the shared IR substitutor overload that accepts the actual receiver type.",
+    "provenance": {
+        "workItemId": "pr-9704-a643cdcc9bcfe129",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

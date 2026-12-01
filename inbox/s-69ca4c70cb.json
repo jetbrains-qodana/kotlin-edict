@@ -1,0 +1,33 @@
+{
+    "id": "s-69ca4c70cb",
+    "idempotencyKey": "pr-9712-b233f868d8c88819|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts|04a89fa844abd770c91192bdb234dc70f8488f87|97:97",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts",
+        "revision": "04a89fa844abd770c91192bdb234dc70f8488f87",
+        "expectedRanges": [
+            {
+                "start": 97,
+                "end": 97
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9712,
+        "title": "[KDM] KT-91427 Remove PSI-based Java translator in favor of Java symbols",
+        "discussionMessages": [
+            "Nice first step!\n\nLeft some minor comments, but my main concern here is that we still analyze Java types via PSI, and I thought that we would be able to get rid of it almost completely. Are there specific things blocking us from doing it right now?\nThough that could be done separately.",
+            "Maybe it's better to use JDK_17, meaning just drop the argument and use the default value like it was before?\n\nI saw that, at least in the compiler FE tests, using JDK 17 slightly improved test execution time, and we don't really have any JDK-dependent tests aside from those related to built-in types.",
+            "We have already had a bug on JDK 8 \r\nhttps://youtrack.jetbrains.com/issue/IDEA-392386/Dokka-fails-on-JDK-8-due-to-removeLast-usage. ",
+            "Yeah, but the compiler from 2.5.20 will require JDK 17 (https://github.com/JetBrains/kotlin/pull/9054), so it's fine for us to do the same, and so test on JDK 17+ only.\n\nNo need anymore to support running our analyzer on JDK 17-, if compiler doesn't support it. :)"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts\n@@ -93,9 +93,6 @@\n     testData(project.isolated, \"src/test/resources\")\n \n     // Single test task running tests with symbols java analysis (K2).\n-    testTask(\n-        javaLauncher = JdkMajorVersion.JDK_1_8,\n-        maxHeapSize = testMaxHeapSizeLarge,\n-    )\n+    testTask()\n }\n //endregion\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9712#discussion_r4550985090"
+    },
+    "label": "POSITIVE",
+    "description": "The documentation analyzer test task explicitly selects JDK 8 even though the compiler it runs has moved to a JDK 17 minimum.",
+    "provenance": {
+        "workItemId": "pr-9712-b233f868d8c88819",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

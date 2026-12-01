@@ -1,0 +1,62 @@
+{
+    "inspectionHash": "93379b866c41ab62b7e1211677f89b18e70472e82cc9811d010bd6437eeb046c",
+    "exampleSetDigest": "b13594cd08cd4359d4f9898b7c9e06504cf80bb7aa8cbd46ea76e2396d29dcfe",
+    "examples": {
+        "declaration-id-golden-test-fails-with-exception-message": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "declaration-id-golden-test-swallows-illegal-argument": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "get-or-null-checked-for-failure": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "get-or-null-skips-golden-row": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "null-catch-in-golden-comparator": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "pointer-creation-exception-rendered-in-golden-output": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "safe-pointer-creation-exception-becomes-null": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/9E5K9j"
+    },
+    "inspectionName": "Discarded exceptions in golden-test routines",
+    "inspectionDescription": "<html><body>\n<p>Reports empty or null-only catches and direct <code>runCatching { ... }.getOrNull()</code>\nconversions in routines that perform a recognized golden-file comparison, call such a routine,\nor are directly called by one in the same file. Immediate null guards such as <code>!!</code>,\n<code>checkNotNull</code>, and a throwing Elvis fallback are excluded. The check does not trace\nvalues into the comparison.</p>\n<p>Discarding failures can make a crash look like missing output. Let unexpected exceptions fail\nthe test, or preserve their details when the failure is part of the expected output.</p>\n</body></html>",
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

@@ -1,0 +1,6 @@
+{
+    "id": "wasm-npm-tooling-test-without-trigger-todo",
+    "fileName": "WasmNpmToolingTestWithoutTriggerTodo.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

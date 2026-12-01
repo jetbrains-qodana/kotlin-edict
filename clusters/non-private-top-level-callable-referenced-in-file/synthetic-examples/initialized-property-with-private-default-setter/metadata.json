@@ -1,0 +1,11 @@
+{
+    "id": "initialized-property-with-private-default-setter",
+    "fileName": "InitializedPropertyWithPrivateDefaultSetter.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 1,
+            "end": 1
+        }
+    ]
+}

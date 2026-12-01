@@ -1,0 +1,30 @@
+{
+    "id": "s-9fd2caeead",
+    "idempotencyKey": "pr-9377-4ffb882e3401c0c3|2|NEGATIVE|compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeLambdaParameter.kt|e384a4ac2b417f06df92fe15742f0c2675d20ad0|5:5",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeLambdaParameter.kt",
+        "revision": "e384a4ac2b417f06df92fe15742f0c2675d20ad0",
+        "expectedRanges": [
+            {
+                "start": 5,
+                "end": 5
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9377,
+        "title": "KT-77525: [FIR] Keep a dangling context list of an incomplete function type",
+        "discussionMessages": [
+            "Checkers fail for annotated types, and for types in a lambda parameter position:\n\n```\nSubject: [PATCH] [FIR] Add failing tests for a dangling context list with a replaced type\n---\nIndex: compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeAnnotated.kt\nIDEA additional info:\nSubsystem: com.intellij.openapi.diff.impl.patch.CharsetEP\n<+>UTF-8\n===================================================================\ndiff --git a/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeAnnotated.kt b/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeAnnotated.kt\nnew file mode 100644\n--- /dev/null\t(revision 3f26c65342698d91a3a55f552f87b6c6fdba05f1)\n+++ b/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeAnnotated.kt\t(revision 3f26c65342698d91a3a55f552f87b6c6fdba05f1)\n@@ -0,0 +1,11 @@\n+// RUN_PIPELINE_TILL: FRONTEND\n+// LANGUAGE: +ContextParameters\n+\n+@Target(AnnotationTarget.TYPE)\n+annotation class Anno\n+\n+val annotated: @Anno context(Int)<!SYNTAX!><!>\n+val annotatedWithType: @Anno context(Int) String<!SYNTAX!><!>\n+val annotatedUnresolved: @Anno context(<!UNRESOLVED_REFERENCE!>Unresolved<!>)<!SYNTAX!><!>\n+\n+fun after() {}\nIndex: compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeLambdaParameter.kt\nIDEA additional info:\nSubsystem: com.intellij.openapi.diff.impl.patch.CharsetEP\n<+>UTF-8\n===================================================================\ndiff --git a/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeLambdaParameter.kt b/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeLambdaParameter.kt\nnew file mode 100644\n--- /dev/null\t(revision 3f26c65342698d91a3a55f552f87b6c6fdba05f1)\n+++ b/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeLambdaParameter.kt\t(revision 3f26c65342698d91a3a55f552f87b6c6fdba05f1)\n@@ -0,0 +1,5 @@\n+// RUN_PIPELINE_TILL: FRONTEND\n+// LANGUAGE: +ContextParameters\n+\n+val lambda = { p: context(Int)<!SYNTAX!><!> -> }\n+val anonymousFunction = fun(p: context(Int)<!SYNTAX!><!>) {}\n```"
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeLambdaParameter.kt\n@@ -0,0 +1,13 @@\n+// RUN_PIPELINE_TILL: FRONTEND\n+// LANGUAGE: +ContextParameters\n+\n+val lambda = { p: context(Int)<!SYNTAX!><!> -> }\n+val anonymousFunction = fun(p: context(Int)<!SYNTAX!><!>) {}\n+\n+val lambdaUnresolved = { p: context(<!UNRESOLVED_REFERENCE!>Unresolved<!>)<!SYNTAX!><!> -> }\n+val anonymousFunctionUnresolved = fun(p: context(Int) <!UNRESOLVED_REFERENCE!>Unresolved<!><!SYNTAX!><!>) {}\n+\n+val nullableLambda = { p: (context(<!UNRESOLVED_REFERENCE!>Unresolved<!>)<!SYNTAX!><!>)? -> }\n+val nullableAnonymousFunction = fun(p: (context(Int) <!UNRESOLVED_REFERENCE!>Unresolved<!><!SYNTAX!><!>)?) {}\n+\n+/* GENERATED_FIR_TAGS: anonymousFunction, lambdaLiteral, propertyDeclaration */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9377#discussion_r4439989629"
+    },
+    "label": "NEGATIVE",
+    "description": "A regression test expects the syntax diagnostic for a dangling context list used as an anonymous function parameter type.",
+    "provenance": {
+        "workItemId": "pr-9377-4ffb882e3401c0c3",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

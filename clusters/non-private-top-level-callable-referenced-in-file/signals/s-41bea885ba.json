@@ -1,0 +1,24 @@
+{
+    "id": "s-41bea885ba",
+    "idempotencyKey": "github.com/JetBrains/kotlin|top-level-internal-declaration-referenced-in-file|commit-b014b1592e4c56d1|0|POSITIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/FirHelpers.kt|2feec9818524124b44257703af8f58cbde1c7773|146:146",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/FirHelpers.kt",
+        "revision": "2feec9818524124b44257703af8f58cbde1c7773",
+        "expectedRanges": [
+            {
+                "start": 146,
+                "end": 146
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "b014b1592e4c56d11628dad333ca028e263d6cc8"
+    },
+    "label": "POSITIVE",
+    "description": "A top-level type predicate for Java value classes is public despite being used only in its source file.",
+    "provenance": {
+        "workItemId": "commit-b014b1592e4c56d1"
+    },
+    "syntheticExampleId": "public-java-value-class-type-predicate"
+}

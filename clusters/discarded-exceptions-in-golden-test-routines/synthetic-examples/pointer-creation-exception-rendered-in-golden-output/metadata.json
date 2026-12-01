@@ -1,0 +1,6 @@
+{
+    "id": "pointer-creation-exception-rendered-in-golden-output",
+    "fileName": "SymbolPointerExceptionGoldenOutput.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,34 @@
+{
+    "id": "s-185a538305",
+    "idempotencyKey": "pr-9704-ddcf56e1884a7fa1|0|POSITIVE|compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/lower/inline/AvoidLocalFOsInInlineFunctionsLowering.kt|25d705f2966813d5d2da8c7ab62b078c4c2f1071|121:122",
+    "fileRevision": {
+        "path": "compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/lower/inline/AvoidLocalFOsInInlineFunctionsLowering.kt",
+        "revision": "25d705f2966813d5d2da8c7ab62b078c4c2f1071",
+        "expectedRanges": [
+            {
+                "start": 121,
+                "end": 122
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9704,
+        "title": "[IR] KT-91111: Fix local class TP leak in AvoidLocalFakeOverridesLowering, make FileLocalSymbolProvider strict, add per-file IC tests",
+        "discussionMessages": [
+            "That code is expontential on complicated class hierarhies. Let me have a look. I think we can just fix some bug in AbstractIrTypeSubstitutor creation instead to handle local classes correctly there. ",
+            "It looks like the better fix would be using extractTypeParameters instead of typeConstructorParameters inside AbstractIrTypeSubstitutor. \n\ntypeConstructorParameters is a really strange function, which replicates some K1 bugs. Probably we should just get rid of it everywhere except IrBasedDescritpros. \n\nAnd we have independent problem with incorrect handling of local classes in generic inline functions in general. That should be fixed separately inside inliner. ",
+            "Like [this](https://github.com/JetBrains/kotlin/commit/2c199e9b405d2c70c5dbae68d8f1dca36dac846c)?",
+            "Yes, and than we don't need this function at all, and can just use the common one?",
+            "Fixed"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/lower/inline/AvoidLocalFOsInInlineFunctionsLowering.kt\n+++ b/compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/lower/inline/AvoidLocalFOsInInlineFunctionsLowering.kt\n@@ -22,10 +16,9 @@\n import org.jetbrains.kotlin.ir.symbols.IrPropertySymbol\n import org.jetbrains.kotlin.ir.symbols.IrSimpleFunctionSymbol\n import org.jetbrains.kotlin.ir.symbols.IrSymbol\n+import org.jetbrains.kotlin.ir.types.AbstractIrTypeSubstitutor\n import org.jetbrains.kotlin.ir.types.IrSimpleType\n-import org.jetbrains.kotlin.ir.types.IrTypeSubstitutor\n-import org.jetbrains.kotlin.ir.types.classOrNull\n-import org.jetbrains.kotlin.ir.types.typeConstructorParameters\n+import org.jetbrains.kotlin.ir.util.defaultType\n import org.jetbrains.kotlin.ir.util.isLocal\n import org.jetbrains.kotlin.ir.util.parentAsClass\n import org.jetbrains.kotlin.ir.visitors.IrVisitorVoid\n@@ -79,4 +72,6 @@\n                         // into the call site. Substituting through the receiver type gives the specialized one (e.g. `Base<Int>`).\n                         // If the receiver type is not a class type, the receiver is left without a cast.\n                         val dispatchReceiver = expression.arguments[dispatchParam]\n-                        val newDispatcherType = (dispatchReceiver?.type as? IrSimpleType)?.substitutedSupertype(superClass.symbol)\n+                        val receiverType = dispatchReceiver?.type as? IrSimpleType\n+                        val newDispatcherType = receiverType\n+                            ?.let { AbstractIrTypeSubstitutor.forSuperClass(superClass.symbol, it) }\n@@ -101,28 +97,6 @@\n                 }\n             }\n \n-            /**\n-             * Returns this type viewed as its supertype of class [superClass], with type parameters of all classes in between\n-             * substituted, or `null` if this type is not a subtype of [superClass].\n-             *\n-             * The type of a local class (both a receiver type and a declared supertype, e.g. `L1<T, R>` in `class L2<T> : L1<T>`)\n-             * may carry more arguments than the class has type constructor parameters: in addition to its own type parameters,\n-             * the frontend also captures the type parameters of the enclosing declarations, including those outside an enclosing\n-             * anonymous object (where `typeConstructorParameters` stops). Such extra arguments always come last and are just\n-             * the captured type parameters themselves, which are in scope at the call site, so they don't need substitution.\n-             * That's why the generic [org.jetbrains.kotlin.ir.types.AbstractIrTypeSubstitutor.forSuperClass], which requires\n-             * an exact match of type parameters and arguments, can't be used here.\n-             */\n-            private fun IrSimpleType.substitutedSupertype(superClass: IrClassSymbol): IrSimpleType? {\n-                val clazz = classOrNull ?: return null\n-                if (clazz == superClass) return this\n-                val typeParameters = clazz.owner.typeConstructorParameters.map { it.symbol }\n-                val substitutor = IrTypeSubstitutor(typeParameters.zip(arguments.asSequence()).toMap(), allowEmptySubstitution = true)\n-                return clazz.owner.superTypes.firstNotNullOfOrNull { superType ->\n-                    (substitutor.substitute(superType) as? IrSimpleType)?.substitutedSupertype(superClass)\n-                }\n-            }\n-\n             private fun findOverriddenNonLocalFo(member: IrOverridableDeclaration<*>): IrSymbol? {\n                 var properMember: IrOverridableDeclaration<*> = member\n                 while (properMember.isFakeOverride && properMember.isLocal) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9704#discussion_r4548414624"
+    },
+    "label": "POSITIVE",
+    "description": "The lowering's private supertype substitution recurses through every candidate parent without tracking previously visited classes, revisiting shared ancestors in complex hierarchies.",
+    "provenance": {
+        "workItemId": "pr-9704-ddcf56e1884a7fa1",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

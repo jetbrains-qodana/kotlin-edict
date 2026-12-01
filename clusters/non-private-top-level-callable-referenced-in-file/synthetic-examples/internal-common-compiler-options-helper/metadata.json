@@ -1,0 +1,11 @@
+{
+    "id": "internal-common-compiler-options-helper",
+    "fileName": "CompilerOptionsExample.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 8,
+            "end": 8
+        }
+    ]
+}

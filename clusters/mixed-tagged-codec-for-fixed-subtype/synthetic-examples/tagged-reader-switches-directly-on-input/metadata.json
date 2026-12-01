@@ -1,0 +1,12 @@
+{
+    "id": "tagged-reader-switches-directly-on-input",
+    "fileName": "InlineTagDecoder.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ],
+    "contextPath": "compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/serialization/WasmDeserializer.kt"
+}

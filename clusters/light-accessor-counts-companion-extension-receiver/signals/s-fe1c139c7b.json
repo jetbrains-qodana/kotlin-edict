@@ -1,0 +1,32 @@
+{
+    "id": "s-fe1c139c7b",
+    "idempotencyKey": "pr-9729-0d9a287ecf6d16bd|1|NEGATIVE|analysis/light-classes-base/src/org/jetbrains/kotlin/asJava/lightClassUtils.kt|a28851bfc5e45fcd7ef5cd7e047981a0e18485fd|108:108",
+    "fileRevision": {
+        "path": "analysis/light-classes-base/src/org/jetbrains/kotlin/asJava/lightClassUtils.kt",
+        "revision": "a28851bfc5e45fcd7ef5cd7e047981a0e18485fd",
+        "expectedRanges": [
+            {
+                "start": 108,
+                "end": 108
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9729,
+        "title": "[LC] Find the light members of a declaration by their Kotlin origin",
+        "discussionMessages": [
+            "Great work! Minor thing: some over-detailed AI commit messages for complex changes are extremely hard to read. E.g., 0f41db4c23a153ca7088a6fdbad3028f487788d3 took me a couple of attempts. But maybe it's good for other agents to pick up later? We could have some kind of policy of whether we should target human / ai commit readers or find a balance in between ",
+            "Unrelated to your changes: the following two tests fail because of incorrect index calculation in `org.jetbrains.kotlin.asJava.LightClassUtilsKt#toPsiParameters`\n\n```\nIndex: analysis/symbol-light-classes/testData/lightElements/contextParameterFunctionParameter.kt\nIDEA additional info:\nSubsystem: com.intellij.openapi.diff.impl.patch.CharsetEP\n<+>UTF-8\n===================================================================\ndiff --git a/analysis/symbol-light-classes/testData/lightElements/contextParameterFunctionParameter.kt b/analysis/symbol-light-classes/testData/lightElements/contextParameterFunctionParameter.kt\nnew file mode 100644\n--- /dev/null\t(date 1794512022946)\n+++ b/analysis/symbol-light-classes/testData/lightElements/contextParameterFunctionParameter.kt\t(date 1794512022946)\n@@ -0,0 +1,5 @@\n+// LANGUAGE: +ContextParameters\n+// EXPECTED: org.jetbrains.kotlin.light.classes.symbol.parameters.SymbolLightValueParameter(xx)\n+// EXPECTED_BY_PSI: org.jetbrains.kotlin.light.classes.symbol.parameters.SymbolLightValueParameter(xx)\n+context(cc: String)\n+fun function(x<caret>x: Int) {}\nIndex: analysis/symbol-light-classes/testData/lightElements/contextParameterPropertySetterParameter.kt\nIDEA additional info:\nSubsystem: com.intellij.openapi.diff.impl.patch.CharsetEP\n<+>UTF-8\n===================================================================\ndiff --git a/analysis/symbol-light-classes/testData/lightElements/contextParameterPropertySetterParameter.kt b/analysis/symbol-light-classes/testData/lightElements/contextParameterPropertySetterParameter.kt\nnew file mode 100644\n--- /dev/null\t(date 1794512023366)\n+++ b/analysis/symbol-light-classes/testData/lightElements/contextParameterPropertySetterParameter.kt\t(date 1794512023366)\n@@ -0,0 +1,7 @@\n+// LANGUAGE: +ContextParameters\n+// EXPECTED: org.jetbrains.kotlin.light.classes.symbol.parameters.SymbolLightValueParameter(value)\n+// EXPECTED_BY_PSI: org.jetbrains.kotlin.light.classes.symbol.parameters.SymbolLightValueParameter(value)\n+context(cc: String)\n+var property: Int\n+    get() = 2\n+    set(va<caret>lue) {}\n```",
+            "https://github.com/JetBrains/kotlin/commit/197ef1f85c945753c29387c2d49dd1470380bf0d"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/light-classes-base/src/org/jetbrains/kotlin/asJava/lightClassUtils.kt\n+++ b/analysis/light-classes-base/src/org/jetbrains/kotlin/asJava/lightClassUtils.kt\n@@ -17,6 +17,7 @@\n import org.jetbrains.kotlin.asJava.elements.KtLightElementBase\n import org.jetbrains.kotlin.asJava.elements.KtLightMethod\n import org.jetbrains.kotlin.asJava.elements.PsiElementWithOrigin\n+import org.jetbrains.kotlin.asJava.elements.leadingJvmParameterCount\n import org.jetbrains.kotlin.builtins.jvm.JavaToKotlinClassMap\n import org.jetbrains.kotlin.lexer.KtTokens\n import org.jetbrains.kotlin.load.java.JvmAbi\n@@ -100,7 +101,13 @@\n     val paramIndex = paramList.parameters.indexOf(this)\n     if (paramIndex < 0) return emptyList()\n     val owner = paramList.parent\n-    val lightParamIndex = if (owner is KtDeclaration && owner.isExtensionDeclaration()) paramIndex + 1 else paramIndex\n+    val callable = when (owner) {\n+        is KtPropertyAccessor -> owner.property\n+        is KtCallableDeclaration -> owner\n+        else -> null\n+    }\n+\n+    val lightParamIndex = paramIndex + (callable?.leadingJvmParameterCount ?: 0)\n \n     val methods: Collection<PsiMethod> = when (owner) {\n         is KtFunction -> LightClassUtil.getLightClassMethods(owner)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9729#discussion_r4555703257"
+    },
+    "label": "NEGATIVE",
+    "description": "Function value-parameter lookup offsets the source index by the function's leading JVM parameters, including context parameters.",
+    "provenance": {
+        "workItemId": "pr-9729-0d9a287ecf6d16bd",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

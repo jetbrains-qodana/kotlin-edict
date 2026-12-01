@@ -1,0 +1,33 @@
+{
+    "id": "s-61009c69e0",
+    "idempotencyKey": "pr-9729-961d9959f16cd0bf|1|NEGATIVE|analysis/light-classes-base/src/org/jetbrains/kotlin/asJava/elements/KotlinLightMethodUtils.kt|a28851bfc5e45fcd7ef5cd7e047981a0e18485fd|43:43",
+    "fileRevision": {
+        "path": "analysis/light-classes-base/src/org/jetbrains/kotlin/asJava/elements/KotlinLightMethodUtils.kt",
+        "revision": "a28851bfc5e45fcd7ef5cd7e047981a0e18485fd",
+        "expectedRanges": [
+            {
+                "start": 43,
+                "end": 43
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9729,
+        "title": "[LC] Find the light members of a declaration by their Kotlin origin",
+        "discussionMessages": [
+            "Great work! Minor thing: some over-detailed AI commit messages for complex changes are extremely hard to read. E.g., 0f41db4c23a153ca7088a6fdbad3028f487788d3 took me a couple of attempts. But maybe it's good for other agents to pick up later? We could have some kind of policy of whether we should target human / ai commit readers or find a balance in between ",
+            "Context receivers should probably be included as well? Otherwise, this test has duplicate accessors:\n\n```\nIndex: analysis/symbol-light-classes/testData/lightElements/companionObjectContextReceiverProperty.kt\nIDEA additional info:\nSubsystem: com.intellij.openapi.diff.impl.patch.CharsetEP\n<+>UTF-8\n===================================================================\ndiff --git a/analysis/symbol-light-classes/testData/lightElements/companionObjectContextReceiverProperty.kt b/analysis/symbol-light-classes/testData/lightElements/companionObjectContextReceiverProperty.kt\nnew file mode 100644\n--- /dev/null\t(date 1794513534726)\n+++ b/analysis/symbol-light-classes/testData/lightElements/companionObjectContextReceiverProperty.kt\t(date 1794513534726)\n@@ -0,0 +1,13 @@\n+// LANGUAGE: +ContextReceivers\n+// EXPECTED: org.jetbrains.kotlin.light.classes.symbol.methods.SymbolLightAccessorMethod(getProperty)\n+// EXPECTED: org.jetbrains.kotlin.light.classes.symbol.methods.SymbolLightAccessorMethod(setProperty)\n+// EXPECTED_BY_PSI: org.jetbrains.kotlin.light.classes.symbol.methods.SymbolLightAccessorMethod(getProperty)\n+// EXPECTED_BY_PSI: org.jetbrains.kotlin.light.classes.symbol.methods.SymbolLightAccessorMethod(setProperty)\n+class C {\n+    companion object {\n+        context(String)\n+        var prop<caret>erty: Int\n+            get() = 2\n+            set(value) {}\n+    }\n+}\n```",
+            "The feature is obsolete and will be dropped completely soon, but I will cover it since it's not a big change",
+            "https://github.com/JetBrains/kotlin/commit/0018cc9cc0093490b8541817a84d7af3fa464537"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/light-classes-base/src/org/jetbrains/kotlin/asJava/elements/KotlinLightMethodUtils.kt\n+++ b/analysis/light-classes-base/src/org/jetbrains/kotlin/asJava/elements/KotlinLightMethodUtils.kt\n@@ -6,6 +6,7 @@\n package org.jetbrains.kotlin.asJava.elements\n \n import com.intellij.psi.util.PsiTreeUtil\n+import org.jetbrains.kotlin.lexer.KtTokens\n import org.jetbrains.kotlin.psi.KtCallableDeclaration\n import org.jetbrains.kotlin.psi.KtClassOrObject\n import org.jetbrains.kotlin.psi.KtNamedFunction\n@@ -30,12 +31,32 @@\n fun KtLightMethod.isAccessor(getter: Boolean): Boolean {\n     val origin = kotlinOrigin as? KtCallableDeclaration ?: return false\n     if (origin !is KtProperty && origin !is KtParameter) return false\n-    val expectedParametersCount = (if (getter) 0 else 1) +\n-            (if (origin.receiverTypeReference != null) 1 else 0) +\n-            origin.contextParameters.size\n+    val expectedParametersCount = (if (getter) 0 else 1) + origin.leadingJvmParameterCount\n     return parameterList.parametersCount == expectedParametersCount\n }\n \n+/**\n+ * The number of parameters before the value parameters in the JVM methods of this callable:\n+ * its context parameters, context receivers and extension receiver.\n+ */\n+internal val KtCallableDeclaration.leadingJvmParameterCount: Int\n+    get() = contextParameters.size + contextReceivers.size + (if (hasReceiverParameter()) 1 else 0)\n+\n+/**\n+ * Whether the JVM methods of this callable have a receiver parameter.\n+ * A companion extension has a receiver type but no receiver parameter.\n+ */\n+private fun KtCallableDeclaration.hasReceiverParameter(): Boolean {\n+    if (receiverTypeReference == null) return false\n+    val isTopLevel = when (this) {\n+        is KtProperty -> isTopLevel\n+        is KtNamedFunction -> isTopLevel\n+        else -> false\n+    }\n+\n+    return !(isTopLevel && hasModifier(KtTokens.COMPANION_KEYWORD))\n+}\n+\n val KtLightMethod.isGetter: Boolean\n     get() = isAccessor(true)\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9729#discussion_r4555667471"
+    },
+    "label": "NEGATIVE",
+    "description": "Light-method accessor classification includes legacy context receivers in the leading JVM parameter count used for getter and setter arity.",
+    "provenance": {
+        "workItemId": "pr-9729-961d9959f16cd0bf",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

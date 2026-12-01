@@ -1,0 +1,34 @@
+{
+    "id": "s-63857026ee",
+    "idempotencyKey": "pr-9715-b5fa2f8eed43ed23|0|POSITIVE|plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuPropertyChecker.kt|6af3f86493e75b1536791884812ff46948e39ae3|148:148",
+    "fileRevision": {
+        "path": "plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuPropertyChecker.kt",
+        "revision": "6af3f86493e75b1536791884812ff46948e39ae3",
+        "expectedRanges": [
+            {
+                "start": 148,
+                "end": 148
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9715,
+        "title": "[AFU] Diagnose property delegation to atomics in another container",
+        "discussionMessages": [
+            "This call is already made by `isInDifferentContainerThan`, it's possible to only make it once and use its result here and pass it to `isInDifferentContainerThan`.",
+            "THat would be nice",
+            "Missed that, will take care of it in a fixup comment.",
+            "Not a blocker for me, though",
+            "Addressed."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuPropertyChecker.kt\n+++ b/plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuPropertyChecker.kt\n@@ -126,0 +130,9 @@\n+        val delegatePropertyAccess = delegateExpression as? FirPropertyAccessExpression ?: return\n+        val delegateProperty = delegatePropertyAccess.calleeReference.toResolvedPropertySymbol() ?: return\n+\n+        val declarationOwner = declaration.symbol.getContainingSymbol(context.session)\n+        // Check if the property and its delegate are in the same container.\n+        if (declarationOwner != delegateProperty.getContainingSymbol(context.session)) {\n+            if (delegateProperty is FirLocalPropertySymbol) {\n+                // This checker reports an `ATOMIC_LOCALS_ARE_FORBIDDEN` error at the delegate property\n+                // because it's local, highlighting a high-priority issue for the user to deal with.\n@@ -127,7 +140,10 @@\n+                return\n+            }\n+\n-        if (declaration.symbol.isInDifferentContainerThan(delegateProperty)) {\n             reporter.reportOn(\n                 declaration.source,\n-                AtomicfuErrors.ATOMIC_DELEGATE_MUST_BE_IN_SAME_CONTAINER,\n+                AtomicfuErrors.PROPERTIES_DELEGATED_TO_ATOMICS_MUST_BE_IN_SAME_CONTAINER,\n+                delegateProperty.name.asString(),\n                 delegateProperty.inSameContainerMessage(),\n             )\n             return\n@@ -139,28 +155,19 @@\n             return\n         }\n \n-        // The instance receiver must be checked to recognize & report the following pattern:\n-        // class Holder {\n-        //     private val state = atomic(0);\n-        //     internal val currentState by Holder().state\n-        // }\n-        val receiver = delegatePropertyAccess.dispatchReceiver?.unwrapSmartcastExpression()\n-        val expectedOwner = declaration.symbol.getContainingSymbol(context.session)\n-        val receiverIsAllowed = when (receiver) {\n-            null -> expectedOwner is FirFileSymbol\n-            is FirThisReceiverExpression ->\n-                receiver.calleeReference.boundSymbol == expectedOwner\n-            // This branch is needed to allow companion object references like ClassName.companionObjectProperty.\n-            is FirResolvedQualifier ->\n-                receiver.accessedObjectSymbol == expectedOwner\n-            else -> false\n-        }\n-\n-        if (!receiverIsAllowed) {\n-            reporter.reportOn(\n-                declaration.source,\n-                AtomicfuErrors.PROPERTY_DELEGATED_TO_ATOMIC_MUST_BE_IN_SAME_INSTANCE,\n-            )\n+        if (!delegatePropertyAccess.accessesOwnInstance(declarationOwner)) {\n+            if (declaration.isCompanionBlockMember) {\n+                reporter.reportOn(\n+                    declaration.source,\n+                    AtomicfuErrors.COMPANION_PROPERTIES_CAN_ONLY_DELEGATE_TO_ATOMICS_IN_COMPANION_BLOCK,\n+                )\n+            } else {\n+                reporter.reportOn(\n+                    declaration.source,\n+                    AtomicfuErrors.INSTANCE_PROPERTIES_DELEGATED_TO_ATOMICS_CAN_ONLY_ACCESS_SAME_INSTANCE,\n+                    delegateProperty.name.asString()\n+                )\n+            }\n         }\n     }\n \n@@ -176,7 +183,1 @@\n \n-    context(context: CheckerContext)\n-    private fun FirPropertySymbol.isInDifferentContainerThan(other: FirPropertySymbol): Boolean {\n-        val containingSymbol = this.getContainingSymbol(context.session)\n-        val otherContainingSymbol = other.getContainingSymbol(context.session)\n-\n-        if (containingSymbol != null || otherContainingSymbol != null) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9715#discussion_r4566445131"
+    },
+    "label": "POSITIVE",
+    "description": "The checker resolves the declaration's containing symbol again for receiver validation after already resolving it for the same-container comparison.",
+    "provenance": {
+        "workItemId": "pr-9715-b5fa2f8eed43ed23",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

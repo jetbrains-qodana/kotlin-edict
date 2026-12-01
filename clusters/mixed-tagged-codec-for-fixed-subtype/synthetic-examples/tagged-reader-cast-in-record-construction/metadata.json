@@ -1,0 +1,12 @@
+{
+    "id": "tagged-reader-cast-in-record-construction",
+    "fileName": "EntryPairDecoder.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 11
+        }
+    ],
+    "contextPath": "compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/serialization/WasmDeserializer.kt"
+}

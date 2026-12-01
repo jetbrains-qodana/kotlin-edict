@@ -1,0 +1,31 @@
+{
+    "id": "s-20c0a84639",
+    "idempotencyKey": "pr-9218-d4c706beab1bf817|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/WasmPackageManagerGradlePluginIT.kt|dba92a8ba100c9a431065024893c82cfbbf7bb18|192:192",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/WasmPackageManagerGradlePluginIT.kt",
+        "revision": "dba92a8ba100c9a431065024893c82cfbbf7bb18",
+        "expectedRanges": [
+            {
+                "start": 192,
+                "end": 192
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9218,
+        "title": "[Gradle] Test Federation: Wasm, ABI validation, MPP DSL ITs",
+        "discussionMessages": [
+            "Should remove now or what? Note that these changes should not assume presence of `@MustRunOnChangesInWasm` on `@WasmJsGradlePluginTests` - we've removed it once test federation markup is done"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/WasmPackageManagerGradlePluginIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/WasmPackageManagerGradlePluginIT.kt\n@@ -189,7 +189,7 @@\n }\n \n @MustRunOnChangesInGradle\n-@WasmJsGradlePluginTests // TODO Should remove `@MustRunOnChangesInWasm`. These tests are unaffected by Wasm compiler.\n+@WasmJsGradlePluginTests\n abstract class WasmPackageManagerGradlePluginIT : KGPBaseTest() {\n \n     abstract val yarn: Boolean\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9218#discussion_r4613925155"
+    },
+    "label": "NEGATIVE",
+    "description": "The package-manager integration test class retains its Wasm JS test tag without a stale TODO about removing a Wasm compiler change trigger.",
+    "provenance": {
+        "workItemId": "pr-9218-d4c706beab1bf817",
+        "analysisBatchId": "15da8d6cfcd43c341e74bb57"
+    },
+    "syntheticExampleId": "wasm-package-manager-tag-without-trigger-todo"
+}

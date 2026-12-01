@@ -1,0 +1,37 @@
+{
+    "id": "s-6b597ff26d",
+    "idempotencyKey": "pr-9715-b405083eab2b8015|0|POSITIVE|plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuPropertyChecker.kt|fc33bc5b624fd9e4d522d58bc9688148b7c957d3|121:121,124:126",
+    "fileRevision": {
+        "path": "plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuPropertyChecker.kt",
+        "revision": "fc33bc5b624fd9e4d522d58bc9688148b7c957d3",
+        "expectedRanges": [
+            {
+                "start": 121,
+                "end": 121
+            },
+            {
+                "start": 124,
+                "end": 126
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9715,
+        "title": "[AFU] Diagnose property delegation to atomics in another container",
+        "discussionMessages": [
+            "I don't like that some parts of the error message are here, not in `AtomicfuErrorMessages`.",
+            "What if I added a subobject to `AtomicfuErrorMessages` that will provide these building blocks?",
+            "I don't mind if you believe it will improve the code.",
+            "5c38779f6cee859c9aa782bd837205cdbb7215ee"
+        ],
+        "diffPositiveToNegative": "--- a/plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuPropertyChecker.kt\n+++ b/plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuPropertyChecker.kt\n@@ -34,4 +38,6 @@\n+import org.jetbrains.kotlin.fir.types.resolvedType\n import org.jetbrains.kotlin.text\n import org.jetbrains.kotlinx.atomicfu.compiler.backend.AtomicfuStandardClassIds\n+import org.jetbrains.kotlinx.atomicfu.compiler.diagnostic.AtomicfuErrorMessages.DeclarationInSame\n \n-private fun FirProperty.isKotlinxAtomicfu(): Boolean = returnTypeRef.coneType.classId?.packageFqName == AtomicfuStandardClassIds.BASE_ATOMICFU_PACKAGE\n+private fun FirProperty.isKotlinxAtomicfu(): Boolean =\n@@ -111,5 +143,9 @@\n             reporter.reportOn(\n                 declaration.source,\n-                AtomicfuErrors.ATOMIC_DELEGATE_MUST_BE_IN_SAME_CONTAINER,\n-                delegateProperty.declarationLocation()\n+                AtomicfuErrors.PROPERTIES_DELEGATED_TO_ATOMICS_MUST_BE_IN_SAME_CONTAINER,\n+                delegateProperty.name.asString(),\n+                delegateProperty.inSameContainerMessage(),\n             )\n+            return\n+        }\n+\n@@ -118,9 +173,8 @@\n \n     context(context: CheckerContext)\n-    private fun FirPropertySymbol.declarationLocation(): String {\n-        if (isCompanionBlockMember) return \"in the same companion block\"\n+    private fun FirPropertySymbol.inSameContainerMessage(): String {\n+        if (isCompanionBlockMember) return DeclarationInSame.COMPANION_BLOCK\n \n-        val containingClass = context.session.firProvider.getContainingClass(this) as? FirClassSymbol<*>\n-            ?: return \"at the top level of the same file\"\n-        if (containingClass.isCompanion && containingClass.classKind == ClassKind.OBJECT) return \"in the same companion object\"\n-        return \"in the same ${containingClass.classKind.codeRepresentation ?: \"enum entry\"}\"\n+        val containingClass = getContainingSymbol(context.session) as? FirClassSymbol<*>\n+            ?: return DeclarationInSame.FILE\n+        if (containingClass.isCompanion) return DeclarationInSame.COMPANION_OBJECT\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9715#discussion_r4526660126"
+    },
+    "label": "POSITIVE",
+    "description": "The Atomicfu property checker constructs the container-location text for its diagnostic instead of leaving diagnostic wording in the message renderer.",
+    "provenance": {
+        "workItemId": "pr-9715-b405083eab2b8015",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

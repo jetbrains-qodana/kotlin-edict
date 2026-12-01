@@ -1,0 +1,32 @@
+{
+    "id": "s-1c9bc80cc6",
+    "idempotencyKey": "pr-9729-69581e8ce3c49378|1|NEGATIVE|analysis/light-classes-base/src/org/jetbrains/kotlin/asJava/elements/KotlinLightMethodUtils.kt|a28851bfc5e45fcd7ef5cd7e047981a0e18485fd|57:57",
+    "fileRevision": {
+        "path": "analysis/light-classes-base/src/org/jetbrains/kotlin/asJava/elements/KotlinLightMethodUtils.kt",
+        "revision": "a28851bfc5e45fcd7ef5cd7e047981a0e18485fd",
+        "expectedRanges": [
+            {
+                "start": 57,
+                "end": 57
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9729,
+        "title": "[LC] Find the light members of a declaration by their Kotlin origin",
+        "discussionMessages": [
+            "Great work! Minor thing: some over-detailed AI commit messages for complex changes are extremely hard to read. E.g., 0f41db4c23a153ca7088a6fdbad3028f487788d3 took me a couple of attempts. But maybe it's good for other agents to pick up later? We could have some kind of policy of whether we should target human / ai commit readers or find a balance in between ",
+            "This receiver shape check is incorrect for companion extensions. They have a type reference but don't actually take any receiver. So no getter / setter is found. \n\nCheck out these tests:\n```\nIndex: analysis/symbol-light-classes/testData/lightElements/companionExtensionPropertySetterWithJvmName.kt\nIDEA additional info:\nSubsystem: com.intellij.openapi.diff.impl.patch.CharsetEP\n<+>UTF-8\n===================================================================\ndiff --git a/analysis/symbol-light-classes/testData/lightElements/companionExtensionPropertySetterWithJvmName.kt b/analysis/symbol-light-classes/testData/lightElements/companionExtensionPropertySetterWithJvmName.kt\nnew file mode 100644\n--- /dev/null\t(date 1794510546552)\n+++ b/analysis/symbol-light-classes/testData/lightElements/companionExtensionPropertySetterWithJvmName.kt\t(date 1794510546552)\n@@ -0,0 +1,9 @@\n+// LANGUAGE: +CompanionBlocks +CompanionExtensions\n+// EXPECTED: org.jetbrains.kotlin.light.classes.symbol.methods.SymbolLightAccessorMethod(renamedSetter)\n+// EXPECTED_BY_PSI: org.jetbrains.kotlin.light.classes.symbol.methods.SymbolLightAccessorMethod(renamedSetter)\n+class Foo\n+\n+companion var Foo.property: Int\n+    get() = 2\n+    @JvmName(\"renamedSetter\")\n+    s<caret>et(value) {}\nIndex: analysis/symbol-light-classes/testData/lightElements/companionExtensionPropertyGetterWithJvmName.kt\nIDEA additional info:\nSubsystem: com.intellij.openapi.diff.impl.patch.CharsetEP\n<+>UTF-8\n===================================================================\ndiff --git a/analysis/symbol-light-classes/testData/lightElements/companionExtensionPropertyGetterWithJvmName.kt b/analysis/symbol-light-classes/testData/lightElements/companionExtensionPropertyGetterWithJvmName.kt\nnew file mode 100644\n--- /dev/null\t(date 1794510546451)\n+++ b/analysis/symbol-light-classes/testData/lightElements/companionExtensionPropertyGetterWithJvmName.kt\t(date 1794510546451)\n@@ -0,0 +1,8 @@\n+// LANGUAGE: +CompanionBlocks +CompanionExtensions\n+// EXPECTED: org.jetbrains.kotlin.light.classes.symbol.methods.SymbolLightAccessorMethod(renamedGetter)\n+// EXPECTED_BY_PSI: org.jetbrains.kotlin.light.classes.symbol.methods.SymbolLightAccessorMethod(renamedGetter)\n+class Foo\n+\n+companion val Foo.property: Int\n+    @JvmName(\"renamedGetter\")\n+    g<caret>et() = 2\n```",
+            "https://github.com/JetBrains/kotlin/pull/9729/changes/0018cc9cc0093490b8541817a84d7af3fa464537"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/light-classes-base/src/org/jetbrains/kotlin/asJava/elements/KotlinLightMethodUtils.kt\n+++ b/analysis/light-classes-base/src/org/jetbrains/kotlin/asJava/elements/KotlinLightMethodUtils.kt\n@@ -6,6 +6,7 @@\n package org.jetbrains.kotlin.asJava.elements\n \n import com.intellij.psi.util.PsiTreeUtil\n+import org.jetbrains.kotlin.lexer.KtTokens\n import org.jetbrains.kotlin.psi.KtCallableDeclaration\n import org.jetbrains.kotlin.psi.KtClassOrObject\n import org.jetbrains.kotlin.psi.KtNamedFunction\n@@ -30,12 +31,32 @@\n fun KtLightMethod.isAccessor(getter: Boolean): Boolean {\n     val origin = kotlinOrigin as? KtCallableDeclaration ?: return false\n     if (origin !is KtProperty && origin !is KtParameter) return false\n-    val expectedParametersCount = (if (getter) 0 else 1) +\n-            (if (origin.receiverTypeReference != null) 1 else 0) +\n-            origin.contextParameters.size\n+    val expectedParametersCount = (if (getter) 0 else 1) + origin.leadingJvmParameterCount\n     return parameterList.parametersCount == expectedParametersCount\n }\n \n+/**\n+ * The number of parameters before the value parameters in the JVM methods of this callable:\n+ * its context parameters, context receivers and extension receiver.\n+ */\n+internal val KtCallableDeclaration.leadingJvmParameterCount: Int\n+    get() = contextParameters.size + contextReceivers.size + (if (hasReceiverParameter()) 1 else 0)\n+\n+/**\n+ * Whether the JVM methods of this callable have a receiver parameter.\n+ * A companion extension has a receiver type but no receiver parameter.\n+ */\n+private fun KtCallableDeclaration.hasReceiverParameter(): Boolean {\n+    if (receiverTypeReference == null) return false\n+    val isTopLevel = when (this) {\n+        is KtProperty -> isTopLevel\n+        is KtNamedFunction -> isTopLevel\n+        else -> false\n+    }\n+\n+    return !(isTopLevel && hasModifier(KtTokens.COMPANION_KEYWORD))\n+}\n+\n val KtLightMethod.isGetter: Boolean\n     get() = isAccessor(true)\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9729#discussion_r4555325977"
+    },
+    "label": "NEGATIVE",
+    "description": "Excludes the receiver of a top-level companion extension from the JVM parameter count used to identify light getters and setters.",
+    "provenance": {
+        "workItemId": "pr-9729-69581e8ce3c49378",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "wasm-npm-tooling-test-with-trigger-todo",
+    "fileName": "WasmNpmToolingTestWithTriggerTodo.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 62,
+            "end": 62
+        }
+    ]
+}

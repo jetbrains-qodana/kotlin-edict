@@ -1,0 +1,33 @@
+{
+    "id": "s-42d46aaab6",
+    "idempotencyKey": "pr-9721-5c92e75e39d0adf2|0|POSITIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt|36b593231acc76cebcc79009ee382eb3d86bde83|519:521",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt",
+        "revision": "36b593231acc76cebcc79009ee382eb3d86bde83",
+        "expectedRanges": [
+            {
+                "start": 519,
+                "end": 521
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9721,
+        "title": "[IR] Don't use descriptors in friend module visibility checks",
+        "discussionMessages": [
+            "So, if two distinct module fragments don't have assigned libraries they can see internals of each other?",
+            "`kotlinLibrary` is assigned when this provider is, so it won't be null. But true, let's prepare for such case.",
+            "FTR this and other comments about handling null should be solved by [KT-91534](https://youtrack.jetbrains.com/issue/KT-91534).",
+            "Sorry, KotlinIrLinker always assigns kotlinLibrary, but it may assign it to null for `KonanForwardDeclarationModuleDeserializer`. Technically forward declarations are not internal, so it won't be called, but still better to allow nulls."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt\n@@ -510,14 +511,15 @@\n  * It is present only when [IrModuleFragment.kotlinLibrary] is present, i.e. in module fragments deserialized with IR linker.\n  * In practice, it's present at the 2-nd stage of compilation. Friend dependencies on the 1-st stage are tracked by frontend structures.\n  */\n-internal var IrModuleFragment.friendLibraries: Collection<KotlinLibrary>? by irAttribute(copyByDefault = true)\n+internal var IrModuleFragment.friendLibraries: Set<KotlinLibrary>? by irAttribute(copyByDefault = true)\n \n private object IrLinkerModuleVisibilityProvider : ModuleVisibilityProvider {\n     override fun canSeeInternals(thisModule: IrModuleFragment, otherModule: IrModuleFragment): Boolean {\n         if (otherModule.moduleVisibilityProvider !is IrLinkerModuleVisibilityProvider) return false\n+        if (thisModule == otherModule) return true\n \n-        val fromModuleKlib = thisModule.kotlinLibrary\n-        val toModuleKlib = otherModule.kotlinLibrary\n+        val fromModuleKlib = thisModule.kotlinLibrary ?: return false\n+        val toModuleKlib = otherModule.kotlinLibrary ?: return false\n         return fromModuleKlib == toModuleKlib || thisModule.friendLibraries?.contains(toModuleKlib) == true\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9721#discussion_r4538233398"
+    },
+    "label": "POSITIVE",
+    "description": "Compares nullable Klib references, so distinct module fragments with two missing libraries are treated as sharing a library.",
+    "provenance": {
+        "workItemId": "pr-9721-5c92e75e39d0adf2",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

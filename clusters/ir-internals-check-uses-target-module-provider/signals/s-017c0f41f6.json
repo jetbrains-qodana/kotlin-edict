@@ -1,0 +1,31 @@
+{
+    "id": "s-017c0f41f6",
+    "idempotencyKey": "pr-9721-dd71f74b6596d4f7|0|POSITIVE|compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/util/ModuleVisibilityProvider.kt|0409112dcb5b0d5752bac326a1fc843dcf9251b5|16:16",
+    "fileRevision": {
+        "path": "compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/util/ModuleVisibilityProvider.kt",
+        "revision": "0409112dcb5b0d5752bac326a1fc843dcf9251b5",
+        "expectedRanges": [
+            {
+                "start": 16,
+                "end": 16
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9721,
+        "title": "[IR] Don't use descriptors in friend module visibility checks",
+        "discussionMessages": [
+            "I think it's more correct to take the visibility provider of `this` module, because it's only the type of the `otherModule`s provider is checked in both implementations of `canSeeInternals()`",
+            "Yup, that was a left-over hack."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/util/ModuleVisibilityProvider.kt\n+++ b/compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/util/ModuleVisibilityProvider.kt\n@@ -13,5 +13,5 @@\n }\n \n fun IrModuleFragment.canSeeInternalsOf(otherModule: IrModuleFragment): Boolean {\n-    return otherModule.moduleVisibilityProvider?.canSeeInternals(this, otherModule) == true\n+    return moduleVisibilityProvider!!.canSeeInternals(this, otherModule)\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9721#discussion_r4537026372"
+    },
+    "label": "POSITIVE",
+    "description": "Dispatches an IR internals visibility check through the target module's provider rather than the module requesting access.",
+    "provenance": {
+        "workItemId": "pr-9721-dd71f74b6596d4f7",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

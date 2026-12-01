@@ -1,0 +1,11 @@
+{
+    "id": "tagged-read-in-constructor-with-close-callback",
+    "fileName": "CloseableEntryPair.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 17,
+            "end": 17
+        }
+    ]
+}

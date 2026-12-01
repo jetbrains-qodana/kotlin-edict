@@ -1,0 +1,11 @@
+{
+    "id": "tagged-write-for-common-property-signature",
+    "fileName": "WasmSerializer.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 13,
+            "end": 13
+        }
+    ]
+}

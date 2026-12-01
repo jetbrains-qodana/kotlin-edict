@@ -1,0 +1,68 @@
+{
+    "inspectionHash": "413c478f94e52b34e6f6209b6ebc7b7c53de4b7bec58ec04f85be9f94ef304d6",
+    "exampleSetDigest": "d4c4c059b178efe2c5757a23cb7cb3028dc7baa9f6d6978ed55d70abd53d7b2e",
+    "examples": {
+        "bracketed-annotation-group-removal-todo": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "conditional-annotation-removal-todo": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "issue-tagged-removal-todo": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "target-annotation-directly-applied": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "wasm-npm-tooling-test-with-trigger-todo": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "wasm-npm-tooling-test-without-trigger-todo": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "wasm-package-manager-tag-with-trigger-todo": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "wasm-package-manager-tag-without-trigger-todo": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/earyyD"
+    },
+    "inspectionName": "Removal TODO for an annotation not applied here",
+    "inspectionDescription": "<html><body>\nReports an inline TODO on an annotation that asks to remove an annotation not applied directly to the same declaration.\nA different annotation may supply the named annotation indirectly; the inspection does not determine indirect effects.\nClarify where the annotation should be removed, or delete the TODO if it no longer applies.\n</body></html>",
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

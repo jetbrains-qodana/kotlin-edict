@@ -1,0 +1,30 @@
+{
+    "id": "s-b20dfcc9ab",
+    "idempotencyKey": "pr-9715-f973d4a8d400c0ab|0|POSITIVE|plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuPropertyChecker.kt|fc33bc5b624fd9e4d522d58bc9688148b7c957d3|137:139",
+    "fileRevision": {
+        "path": "plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuPropertyChecker.kt",
+        "revision": "fc33bc5b624fd9e4d522d58bc9688148b7c957d3",
+        "expectedRanges": [
+            {
+                "start": 137,
+                "end": 139
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9715,
+        "title": "[AFU] Diagnose property delegation to atomics in another container",
+        "discussionMessages": [
+            "I'm not quite sure about this part, need to check in what conditions `containingFileSymbol` or `getFirCallableContainerFile` can return `null`."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuPropertyChecker.kt\n+++ b/plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuPropertyChecker.kt\n@@ -105,4 +127,9 @@\n+        }\n+\n+        // Check if the property delegate is an expression pointing to another property.\n         val delegatePropertyAccess = delegateExpression as? FirPropertyAccessExpression ?: return\n         val delegateProperty = delegatePropertyAccess.calleeReference.toResolvedPropertySymbol() ?: return\n-        if (delegateProperty.isLocal) return\n-        if (delegateProperty.resolvedReturnType.classId?.isAtomicType() != true) return\n+\n+        val declarationOwner = declaration.symbol.getContainingSymbol(context.session)\n+        // Check if the property and its delegate are in the same container.\n+        if (declarationOwner != delegateProperty.getContainingSymbol(context.session)) {\n@@ -127,8 +182,5 @@\n     }\n \n-    context(context: CheckerContext)\n-    private fun FirPropertySymbol.isInDifferentContainerThan(other: FirPropertySymbol): Boolean {\n-        val containingClassId = context.session.firProvider.getContainingClass(this)?.classId\n-        val otherContainingClassId = context.session.firProvider.getContainingClass(other)?.classId\n-        if (containingClassId != null || otherContainingClassId != null) {\n-            return containingClassId != otherContainingClassId\n+    /**\n+     * Checks whether this access to an atomic property goes through the instance owned by [expectedOwner], that is,\n+     * its dispatch receiver is one of:\n@@ -135,8 +202,6 @@\n+            is FirResolvedQualifier ->\n+                receiver.accessedObjectSymbol == expectedOwner\n+            else -> false\n         }\n-\n-        val containingFileSymbol = context.containingFileSymbol ?: return false\n-        val otherContainingFileSymbol = context.session.firProvider.getFirCallableContainerFile(other)?.symbol\n-            ?: return false\n-        return containingFileSymbol != otherContainingFileSymbol\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9715#discussion_r4526651341"
+    },
+    "label": "POSITIVE",
+    "description": "Lets a top-level atomic delegation pass the same-container check whenever either containing-file lookup is null, even if the other lookup succeeds.",
+    "provenance": {
+        "workItemId": "pr-9715-f973d4a8d400c0ab",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

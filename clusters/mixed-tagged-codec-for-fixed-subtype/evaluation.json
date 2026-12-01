@@ -1,0 +1,86 @@
+{
+    "inspectionHash": "4da55bf2733b1eebcbdfd4db10b68ddb031bfbe1389a772c9b55fb308f56b929",
+    "exampleSetDigest": "7ded17965ca94fc7ab7aaf45cbad97df90540cfd011c7a00ba644e57e96bb8d6",
+    "examples": {
+        "direct-common-property-signature-read": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "direct-common-property-signature-write": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "size-based-reader-without-wire-tag": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "tagged-and-direct-calls-on-same-codec-parameter": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "tagged-property-signature-read-with-cast": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "tagged-read-in-constructor-with-close-callback": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "tagged-reader-cast-in-record-construction": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "tagged-reader-switches-directly-on-input": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "tagged-write-and-different-direct-handler": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "tagged-write-for-common-property-signature": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "tagged-writer-with-payloadless-sentinel-branch": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/EqbR0N"
+    },
+    "inspectionName": "Mixed tagged and direct codec use for a fixed subtype",
+    "inspectionDescription": "<html><body>\n<p>Reports a tagged dispatch call for a fixed subtype when another call in the same block or\nconstructor argument list invokes the same subtype handler directly. Calls qualified by a\nparameter must use the same parameter. It recognizes a writer dispatching on the runtime type and\nsupplying a tag to the branch wrapper, or a cast reader dispatching on a wrapper's tag parameter\nor the result of a recognized consuming scalar read.</p>\n<p>Review both sides of the codec before changing either call. Switching encodings can change the wire format.</p>\n</body></html>",
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

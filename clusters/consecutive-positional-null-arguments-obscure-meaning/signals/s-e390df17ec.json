@@ -1,0 +1,30 @@
+{
+    "id": "s-e390df17ec",
+    "idempotencyKey": "pr-9879-6d5e2b08cf062d48|0|POSITIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/expression/FirForLoopChecker.kt|a67685c8aeb1bb9bbf7ae273d6172f2e5dfb44e1|123:123",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/expression/FirForLoopChecker.kt",
+        "revision": "a67685c8aeb1bb9bbf7ae273d6172f2e5dfb44e1",
+        "expectedRanges": [
+            {
+                "start": 123,
+                "end": 123
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9879,
+        "title": "[FIR] Fix false negative diagnostics on desugared loop operator calls KT-91430",
+        "discussionMessages": [
+            "nit: I'd prefer \n\n`calleeReference.diagnostic.toFirDiagnostics(context.session, reportSource, callOrAssignmentSource = null)`"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/expression/FirForLoopChecker.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/expression/FirForLoopChecker.kt\n@@ -120,7 +120,9 @@\n                 if (specialDiagnostic != null) {\n                     reporter.report(specialDiagnostic, context)\n                 } else {\n-                    for (ktDiagnostic in calleeReference.diagnostic.toFirDiagnostics(context.session, reportSource, null, null)) {\n+                    val fallbackDiagnostics =\n+                        calleeReference.diagnostic.toFirDiagnostics(context.session, reportSource, callOrAssignmentSource = null)\n+                    for (ktDiagnostic in fallbackDiagnostics) {\n                         reporter.report(ktDiagnostic, context)\n                     }\n                 }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9879#discussion_r4597687471"
+    },
+    "label": "POSITIVE",
+    "description": "The diagnostic conversion call uses two positional nulls, obscuring which source is intentionally absent and spelling out a defaulted argument.",
+    "provenance": {
+        "workItemId": "pr-9879-6d5e2b08cf062d48",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

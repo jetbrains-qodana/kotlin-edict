@@ -1,0 +1,30 @@
+{
+    "id": "s-009d8ef9f8",
+    "idempotencyKey": "pr-9679-a46e08767fb3ad02|1|NEGATIVE|compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt|00fbd4c5951709a77eb7168ed6783dd268982173|455:455",
+    "fileRevision": {
+        "path": "compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt",
+        "revision": "00fbd4c5951709a77eb7168ed6783dd268982173",
+        "expectedRanges": [
+            {
+                "start": 455,
+                "end": 455
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9679,
+        "title": "[K/N] Fix missing C exports of IC-cached libraries in IR discovery mode",
+        "discussionMessages": [
+            "Minor. I would propose to change this name to `ALL_DECLARATION_HEADERS` and also to change `ONLY_DECLARATION_HEADERS` to `ONLY_REFERENCED_DECLARATION_HEADERS`. This way it is easier to understand what these strategies have similar semantic."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt\n+++ b/compiler/ir/serialization.common/src/org/jetbrains/kotlin/backend/common/serialization/KotlinIrLinker.kt\n@@ -452,7 +452,7 @@\n      * from this library, e.g. when a library is fully present in the compiler cache, but we still need to\n      * walk every declaration of it.\n      */\n-    ALL_WITHOUT_BODIES(theWholeWorld = true),\n+    ALL_DECLARATION_HEADERS(theWholeWorld = true),\n \n     /**\n      * Only declarations reachable from elsewhere, plus explicitly exported ones, are deserialized,\n@@ -472,7 +472,7 @@\n      * known for linkage, e.g. a library that is fully present in the Kotlin/Native cache. This is also\n      * the default strategy of [IrModuleDeserializer].\n      */\n-    ONLY_DECLARATION_HEADERS,\n+    ONLY_REFERENCED_DECLARATION_HEADERS,\n \n     /**\n      * Only declarations reachable from elsewhere are deserialized, and only inline functions get their bodies.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9679#discussion_r4597221961"
+    },
+    "label": "NEGATIVE",
+    "description": "The name ALL_DECLARATION_HEADERS makes clear that the strategy loads every declaration header, including unreferenced ones, without loading bodies.",
+    "provenance": {
+        "workItemId": "pr-9679-a46e08767fb3ad02",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

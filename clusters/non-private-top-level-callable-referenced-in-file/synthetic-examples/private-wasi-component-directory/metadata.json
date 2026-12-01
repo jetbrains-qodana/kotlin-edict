@@ -1,0 +1,6 @@
+{
+    "id": "private-wasi-component-directory",
+    "fileName": "WasiComponentDirectory.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

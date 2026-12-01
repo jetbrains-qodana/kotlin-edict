@@ -1,0 +1,30 @@
+{
+    "id": "s-d148532a84",
+    "idempotencyKey": "pr-9377-026ab298f71373f8|0|NEGATIVE|compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeVararg.kt|e384a4ac2b417f06df92fe15742f0c2675d20ad0|6:6",
+    "fileRevision": {
+        "path": "compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeVararg.kt",
+        "revision": "e384a4ac2b417f06df92fe15742f0c2675d20ad0",
+        "expectedRanges": [
+            {
+                "start": 6,
+                "end": 6
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9377,
+        "title": "KT-77525: [FIR] Keep a dangling context list of an incomplete function type",
+        "discussionMessages": [
+            "Checkers crash if such a type appears on a `vararg` parameter:\n\n```\nSubject: [PATCH] [FIR] Add a failing test for a dangling context list in a vararg\n---\nIndex: compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeVararg.kt\nIDEA additional info:\nSubsystem: com.intellij.openapi.diff.impl.patch.CharsetEP\n<+>UTF-8\n===================================================================\ndiff --git a/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeVararg.kt b/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeVararg.kt\nnew file mode 100644\n--- /dev/null\t(revision d588482e179feb2e7b1aad5c996db8c228316c45)\n+++ b/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeVararg.kt\t(revision d588482e179feb2e7b1aad5c996db8c228316c45)\n@@ -0,0 +1,4 @@\n+// RUN_PIPELINE_TILL: FRONTEND\n+// LANGUAGE: +ContextParameters\n+\n+fun withVararg(vararg p: context(Int)<!SYNTAX!><!>) {}\n```"
+        ],
+        "diffPositiveToNegative": "--- /dev/null\n+++ b/compiler/testData/diagnostics/tests/contextParameters/diagnostics/danglingContextInFunctionTypeVararg.kt\n@@ -0,0 +1,16 @@\n+// RUN_PIPELINE_TILL: FRONTEND\n+// LANGUAGE: +ContextParameters\n+\n+@Target(AnnotationTarget.TYPE)\n+annotation class Anno\n+\n+fun withVararg(vararg p: context(Int)<!SYNTAX!><!>) {}\n+\n+fun withVarargUnresolved(vararg p: context(<!UNRESOLVED_REFERENCE!>Unresolved<!>)<!SYNTAX!><!>) {}\n+fun withVarargType(vararg p: context(Int) String<!SYNTAX!><!>) {}\n+fun withVarargUnresolvedType(vararg p: context(Int) <!UNRESOLVED_REFERENCE!>Unresolved<!><!SYNTAX!><!>) {}\n+fun withAnnotatedVararg(vararg p: @Anno context(<!UNRESOLVED_REFERENCE!>Unresolved<!>)<!SYNTAX!><!>) {}\n+fun withAnnotatedVarargType(vararg p: @Anno context(@Anno Int) <!UNRESOLVED_REFERENCE!>Unresolved<!><!SYNTAX!><!>) {}\n+fun withNullableVararg(vararg p: (@Anno context(<!UNRESOLVED_REFERENCE!>Unresolved<!>) <!UNRESOLVED_REFERENCE!>Unresolved<!><!SYNTAX!><!>)?) {}\n+\n+/* GENERATED_FIR_TAGS: annotationDeclaration, functionDeclaration, vararg */\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9377#discussion_r4439998127"
+    },
+    "label": "NEGATIVE",
+    "description": "A regression test expects a syntax diagnostic rather than a checker crash for a vararg parameter whose type is a dangling context list.",
+    "provenance": {
+        "workItemId": "pr-9377-026ab298f71373f8",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

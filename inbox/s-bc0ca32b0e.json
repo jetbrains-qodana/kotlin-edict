@@ -1,0 +1,30 @@
+{
+    "id": "s-bc0ca32b0e",
+    "idempotencyKey": "pr-9160-bc3971dff76fc977|0|NEGATIVE|build.gradle.kts|af2b48e958e78be0abe19882a197f4b951fdd936|452:452",
+    "fileRevision": {
+        "path": "build.gradle.kts",
+        "revision": "af2b48e958e78be0abe19882a197f4b951fdd936",
+        "expectedRanges": [
+            {
+                "start": 452,
+                "end": 452
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9160,
+        "title": " Transform fun interface method in composable SAM references",
+        "discussionMessages": [
+            "@CristianGM Another addition, the dependency on the nativeTest here to make sure it runs in tc"
+        ],
+        "diffPositiveToNegative": "--- a/build.gradle.kts\n+++ b/build.gradle.kts\n@@ -449,6 +449,7 @@\n         dependsOn(\":compiler:ir.serialization.native:test\")\n         dependsOn(\":kotlin-atomicfu-compiler-plugin:nativeTest\")\n         dependsOn(\":plugins:plugin-sandbox:nativeTest\")\n+        dependsOn(\":plugins:compose-compiler-plugin:compiler-hosted:nativeTest\")\n         dependsOn(\":libraries:tools:analysis-api-based-klib-reader:check\")\n         dependsOn(\":native:native.tests:test\")\n         dependsOn(\":native:native.tests:cli-tests:check\")\n@@ -909,6 +910,11 @@\n     checkExpectedGradlePropertyValues()\n }\n \n+// workaround for KT-68482\n+tasks.withType<org.jetbrains.kotlin.gradle.targets.js.npm.tasks.KotlinNpmInstallTask>().configureEach {\n+    notCompatibleWithConfigurationCache(\"KotlinNpmInstallTask is not compatible with Configuration Cache\")\n+}\n+\n plugins.withType<YarnPlugin> {\n     extensions.configure<YarnRootEnvSpec> {\n         version = libs.versions.yarn\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9160#discussion_r4383662384"
+    },
+    "label": "NEGATIVE",
+    "description": "Adds the Compose compiler plugin's Native tests as a dependency of the Native compiler test lifecycle task so TeamCity runs them.",
+    "provenance": {
+        "workItemId": "pr-9160-bc3971dff76fc977",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

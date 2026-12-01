@@ -1,0 +1,31 @@
+{
+    "id": "s-04ed6c9228",
+    "idempotencyKey": "pr-9715-0dfd19c23051b107|0|POSITIVE|plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuErrorMessages.kt|b4cf6e29ffc1e9708630eceb74555c602ae90cd8|111:111",
+    "fileRevision": {
+        "path": "plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuErrorMessages.kt",
+        "revision": "b4cf6e29ffc1e9708630eceb74555c602ae90cd8",
+        "expectedRanges": [
+            {
+                "start": 111,
+                "end": 111
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9715,
+        "title": "[AFU] Diagnose property delegation to atomics in another container",
+        "discussionMessages": [
+            "> in the same companion block\n\nThis is probably incorrect as you can have multiple companion blocks in a class.\n\nProbably you mean something like\n\n> to atomic companion properties in the same class.",
+            "Thanks, updated."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuErrorMessages.kt\n+++ b/plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuErrorMessages.kt\n@@ -108,7 +108,7 @@\n         \"Instance property delegated to atomic property ''{0}'' in the same class can only access the same instance (''this'').\"\n \n     private const val COMPANION_PROPERTIES_CAN_ONLY_DELEGATE_TO_ATOMICS_IN_COMPANION_BLOCK_MESSAGE =\n-        \"Companion property can only delegate to atomic property in the same companion block.\"\n+        \"Companion property can only delegate to atomic companion properties in the same class.\"\n \n     override val MAP: KtDiagnosticFactoryToRendererMap by KtDiagnosticFactoryToRendererMap(\"Atomicfu Plugin\") { map ->\n         map.put(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9715#discussion_r4599267699"
+    },
+    "label": "POSITIVE",
+    "description": "The diagnostic incorrectly limits atomic delegation to a single companion block even though a class can declare companion properties in several blocks.",
+    "provenance": {
+        "workItemId": "pr-9715-0dfd19c23051b107",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "id": "declaration-id-golden-test-fails-with-exception-message",
+    "fileName": "DeclarationIdFailureGoldenOutput.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

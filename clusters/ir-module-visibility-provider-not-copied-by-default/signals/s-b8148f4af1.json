@@ -1,0 +1,31 @@
+{
+    "id": "s-b8148f4af1",
+    "idempotencyKey": "pr-9721-8af5e73b52ebca44|0|POSITIVE|compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/CommonIrAttributes.kt|36b593231acc76cebcc79009ee382eb3d86bde83|70:70",
+    "fileRevision": {
+        "path": "compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/CommonIrAttributes.kt",
+        "revision": "36b593231acc76cebcc79009ee382eb3d86bde83",
+        "expectedRanges": [
+            {
+                "start": 70,
+                "end": 70
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9721,
+        "title": "[IR] Don't use descriptors in friend module visibility checks",
+        "discussionMessages": [
+            "This attribute is not `copyByDefault = true`, which means it will be lost in some cases. For example, here: https://github.com/JetBrains/kotlin/blob/53de41f6d6c08dbd3dbe2d4e7f36bcf76f66379b/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/driver/phases/TopLevelPhases.kt#L351\n\nBTW, have you considered making `ModuleVisibilityProvider` to be not an optional attribute but the mandatory property of `IrModuleFragment`? This could prevent accidentally losing it when cloning a fragment or creating a fragment w/o a selected provider.",
+            "About making `ModuleVisibilityProvider` a property, that's a good idea. I think [KT-91534](https://youtrack.jetbrains.com/issue/KT-91534) would be even clearer, so if we agree on it, let's do that instead."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/CommonIrAttributes.kt\n+++ b/compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/CommonIrAttributes.kt\n@@ -67,4 +67,4 @@\n /**\n  * Defines how visibility between modules should behave. It may be different e.g. between the compiler's frontend and backend.\n  */\n-var IrModuleFragment.moduleVisibilityProvider: ModuleVisibilityProvider? by irAttribute(copyByDefault = false)\n+var IrModuleFragment.moduleVisibilityProvider: ModuleVisibilityProvider? by irAttribute(copyByDefault = true)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9721#discussion_r4538152600"
+    },
+    "label": "POSITIVE",
+    "description": "Excludes the IR module visibility provider from default attribute copies, so a copied module fragment can lose its provider.",
+    "provenance": {
+        "workItemId": "pr-9721-8af5e73b52ebca44",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

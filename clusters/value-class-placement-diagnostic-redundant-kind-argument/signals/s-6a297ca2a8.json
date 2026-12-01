@@ -1,0 +1,30 @@
+{
+    "id": "s-6a297ca2a8",
+    "idempotencyKey": "pr-9835-ff872d38ce2d2577|1|NEGATIVE|compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt|e187a5a3b3b39f33323c74cd2b88a661fc943e54|139:139",
+    "fileRevision": {
+        "path": "compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt",
+        "revision": "e187a5a3b3b39f33323c74cd2b88a661fc943e54",
+        "expectedRanges": [
+            {
+                "start": 139,
+                "end": 139
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9835,
+        "title": "Add placement parameter to VALUE_CLASS_NOT_TOP_LEVEL diagnostic",
+        "discussionMessages": [
+            "I'd just refactor the message to say \"inner classes cannot be inner or local\""
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt\n+++ b/compiler/fir/checkers/checkers.common/src/org/jetbrains/kotlin/fir/analysis/checkers/declaration/FirValueClassDeclarationChecker.kt\n@@ -136,8 +136,7 @@\n         if (declaration.isInner || declaration.isLocal) {\n             reportOn(\n                 declaration.source, kind.isWillBecomeValueClass,\n-                FirErrors.VALUE_CLASS_NOT_TOP_LEVEL, if (declaration.isInner) \"inner\" else \"local\",\n-                FirErrors.WILL_BECOME_VALUE_CLASS_NOT_TOP_LEVEL,\n+                FirErrors.VALUE_CLASS_NOT_TOP_LEVEL, FirErrors.WILL_BECOME_VALUE_CLASS_NOT_TOP_LEVEL,\n             )\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9835#discussion_r4583985118"
+    },
+    "label": "NEGATIVE",
+    "description": "Reports invalid inner or local value-class placement without passing a placement-specific string.",
+    "provenance": {
+        "workItemId": "pr-9835-ff872d38ce2d2577",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

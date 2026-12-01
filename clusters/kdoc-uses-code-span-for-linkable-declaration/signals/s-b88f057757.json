@@ -1,0 +1,36 @@
+{
+    "id": "s-b88f057757",
+    "idempotencyKey": "pr-9729-ecacfff67029d312|3|NEGATIVE|analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/utils/LightClassMemberUtils.kt|a28851bfc5e45fcd7ef5cd7e047981a0e18485fd|189:189,191:191",
+    "fileRevision": {
+        "path": "analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/utils/LightClassMemberUtils.kt",
+        "revision": "a28851bfc5e45fcd7ef5cd7e047981a0e18485fd",
+        "expectedRanges": [
+            {
+                "start": 189,
+                "end": 189
+            },
+            {
+                "start": 191,
+                "end": 191
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9729,
+        "title": "[LC] Find the light members of a declaration by their Kotlin origin",
+        "discussionMessages": [
+            "Great work! Minor thing: some over-detailed AI commit messages for complex changes are extremely hard to read. E.g., 0f41db4c23a153ca7088a6fdbad3028f487788d3 took me a couple of attempts. But maybe it's good for other agents to pick up later? We could have some kind of policy of whether we should target human / ai commit readers or find a balance in between ",
+            "Minor: KDoc links could be used for all references in this doc",
+            "https://github.com/JetBrains/kotlin/commit/1fd62b7af8d505de6e91d772e236384cefaa11d9"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/utils/LightClassMemberUtils.kt\n+++ b/analysis/symbol-light-classes/src/org/jetbrains/kotlin/light/classes/symbol/utils/LightClassMemberUtils.kt\n@@ -13,11 +13,15 @@\n import org.jetbrains.kotlin.analysis.api.symbols.*\n import org.jetbrains.kotlin.analysis.api.symbols.pointers.KaSymbolPointer\n import org.jetbrains.kotlin.analysis.decompiled.light.classes.KtLightMethodForDecompiledDeclaration\n+import org.jetbrains.kotlin.asJava.LightClassUtil\n import org.jetbrains.kotlin.asJava.classes.KtExtensibleLightClass\n import org.jetbrains.kotlin.asJava.elements.KtLightMethod\n import org.jetbrains.kotlin.analysis.api.javaInterop.KaElementJavaView\n import org.jetbrains.kotlin.analysis.api.javaInterop.KaSymbolJavaView\n-import org.jetbrains.kotlin.light.classes.symbol.classes.SymbolLightClassBaseImpl\n+import org.jetbrains.kotlin.light.classes.symbol.classes.SymbolLightClassForClassOrObject\n+import org.jetbrains.kotlin.light.classes.symbol.fields.SymbolLightFieldForProperty\n+import org.jetbrains.kotlin.light.classes.symbol.methods.SymbolLightAccessorMethod\n+import org.jetbrains.kotlin.light.classes.symbol.methods.SymbolLightMethod\n import org.jetbrains.kotlin.psi.KtCallableDeclaration\n import org.jetbrains.kotlin.psi.KtDeclaration\n import org.jetbrains.kotlin.psi.KtElement\n@@ -155,6 +159,7 @@\n      * Members without a pointer match by [symbolPsi] instead, so all members are returned if it differs from that `kotlinOrigin`\n      * and some member has it as its `kotlinOrigin`.\n      */\n+    @OptIn(KtImplementationDetail::class)\n     context(_: KaSession)\n     private inline fun <T : PsiMember> PsiClass.candidateMembers(\n         symbol: KaSymbol,\n@@ -162,16 +167,16 @@\n         allMembers: PsiClass.() -> Array<T>,\n         membersByKotlinOrigin: KtExtensibleLightClass.(KtElement) -> List<T>,\n     ): List<T> {\n-        // Light classes of decompiled declarations compute `kotlinOrigin` by a search in the compiled file\n-        if (this !is SymbolLightClassBaseImpl<*>) return allMembers().asList()\n+        @Suppress(\"DEPRECATION\")\n+        val lightClass = with(LightClassUtil) { asLightClassWithKotlinOriginLookup() } ?: return allMembers().asList()\n         val kotlinOrigin = symbol.lightMemberKotlinOrigin() ?: return allMembers().asList()\n \n         val psiForMatching = symbolPsi.value\n-        if (psiForMatching != null && psiForMatching != kotlinOrigin && membersByKotlinOrigin(psiForMatching).isNotEmpty()) {\n+        if (psiForMatching != null && psiForMatching != kotlinOrigin && lightClass.membersByKotlinOrigin(psiForMatching).isNotEmpty()) {\n             return allMembers().asList()\n         }\n \n-        return membersByKotlinOrigin(kotlinOrigin)\n+        return lightClass.membersByKotlinOrigin(kotlinOrigin)\n     }\n \n     /**\n@@ -180,10 +185,10 @@\n      *\n      * A member which [isCreatedFrom] matches by its pointer was created from the same symbol, and its `kotlinOrigin` is computed\n      * from that symbol as here:\n-     * - named functions: [SymbolLightMethod][org.jetbrains.kotlin.light.classes.symbol.methods.SymbolLightMethod];\n-     * - property accessors: `SymbolLightAccessorMethod.getLightMemberOriginForAccessor`;\n-     * - backing fields: [SymbolLightFieldForProperty][org.jetbrains.kotlin.light.classes.symbol.fields.SymbolLightFieldForProperty];\n-     * - enum entries: `SymbolLightClassForClassOrObject.addFieldsForEnumEntries`.\n+     * - named functions: [SymbolLightMethod];\n+     * - property accessors: [SymbolLightAccessorMethod.Companion.getLightMemberOriginForAccessor];\n+     * - backing fields: [SymbolLightFieldForProperty];\n+     * - enum entries: [SymbolLightClassForClassOrObject.addFieldsForEnumEntries].\n      *\n      * A change there must be mirrored here.\n      * Other symbols, such as constructors and non-source declarations, are matched against all members.\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9729#discussion_r4555340936"
+    },
+    "label": "NEGATIVE",
+    "description": "KDoc links to the property-accessor and enum-entry origin helper declarations.",
+    "provenance": {
+        "workItemId": "pr-9729-ecacfff67029d312",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

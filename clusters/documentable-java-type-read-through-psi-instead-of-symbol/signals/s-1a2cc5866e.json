@@ -1,0 +1,32 @@
+{
+    "id": "s-1a2cc5866e",
+    "idempotencyKey": "pr-9712-9582f2ec6e376129|6|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/dokka/analysis/kotlin/symbols/translators/DefaultSymbolToDocumentableTranslator.kt|04a89fa844abd770c91192bdb234dc70f8488f87|813:814",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/dokka/analysis/kotlin/symbols/translators/DefaultSymbolToDocumentableTranslator.kt",
+        "revision": "04a89fa844abd770c91192bdb234dc70f8488f87",
+        "expectedRanges": [
+            {
+                "start": 813,
+                "end": 814
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9712,
+        "title": "[KDM] KT-91427 Remove PSI-based Java translator in favor of Java symbols",
+        "discussionMessages": [
+            "Nice first step!\n\nLeft some minor comments, but my main concern here is that we still analyze Java types via PSI, and I thought that we would be able to get rid of it almost completely. Are there specific things blocking us from doing it right now?\nThough that could be done separately.",
+            "What will happen if we drop those usages?",
+            "Let's drop them"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/dokka/analysis/kotlin/symbols/translators/DefaultSymbolToDocumentableTranslator.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/dokka/analysis/kotlin/symbols/translators/DefaultSymbolToDocumentableTranslator.kt\n@@ -810,8 +805,7 @@\n                 generics = generics,\n                 documentation = getDocumentation(functionSymbol)?.toSourceSetDependent() ?: emptyMap(),\n                 modifier = functionSymbol.getDokkaModality().toSourceSetDependent(),\n-                type = (functionSymbol.psi as? PsiMethod)?.javaReturnType()\n-                    ?: toBoundFrom(functionSymbol.returnType, functionSymbol),\n+                type = toBoundFrom(functionSymbol.returnType, functionSymbol),\n                 sourceSets = setOf(sourceSet),\n                 isExpectActual = (isExpect || isActual),\n                 extra = PropertyContainer.withAll(\n@@ -977,8 +970,3 @@\n \n-    private fun PsiType.toJavaBound(): Bound = psiHelper.getBound(this)\n-\n-    private fun PsiMethod.javaReturnType(): Bound =\n-        returnType?.let { psiHelper.getBound(it) } ?: Void\n-\n     /**\n      * `createDRI` returns the DRI of the exact element and potential DRI of an element that is overriding it\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9712#discussion_r4551075074"
+    },
+    "label": "POSITIVE",
+    "description": "A named function backed by a PSI method takes its documented return type from a separate PSI conversion rather than the function symbol's Analysis API type.",
+    "provenance": {
+        "workItemId": "pr-9712-9582f2ec6e376129",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

@@ -1,0 +1,44 @@
+{
+    "id": "non-private-top-level-callable-referenced-in-file",
+    "language": "Kotlin",
+    "status": "Generated",
+    "promotions": [
+        {
+            "id": "p-43bf224365c1af5102fe1de6",
+            "inspectionDigest": "9a3119f54b9fd279a0b41ea7cfff8df734c07305358b6d6876da159658bc9c40",
+            "targetBranch": "main",
+            "targetPath": "inspections/non-private-top-level-callable-referenced-in-file.inspection.kts",
+            "pullRequest": {
+                "provider": "github",
+                "owner": "jetbrains-qodana",
+                "repository": "kotlin-edict",
+                "id": "9",
+                "url": "https://github.com/jetbrains-qodana/kotlin-edict/pull/9"
+            },
+            "state": "ON_REVIEW",
+            "createdAt": "2026-12-01T03:48:19.244102819Z",
+            "updatedAt": "2026-12-01T03:48:19.244102819Z"
+        }
+    ],
+    "processedSignalIds": [
+        "s-0caeb03b1a",
+        "s-2941992b6c",
+        "s-2f9a45adda",
+        "s-321defb5ef",
+        "s-3fb07f0315",
+        "s-41bea885ba",
+        "s-460da2b814",
+        "s-565a26b710",
+        "s-9a88294352",
+        "s-a84c6c9dcf",
+        "s-b3b3709553",
+        "s-b7b73df333",
+        "s-c6e43a3e91",
+        "s-cc3beac42c",
+        "s-d9f031ee3f",
+        "s-dfdb668798",
+        "s-eed05587a0",
+        "s-f6f75ceb5e",
+        "s-fd0229874e"
+    ]
+}

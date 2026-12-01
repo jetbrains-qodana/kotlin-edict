@@ -1,0 +1,11 @@
+{
+    "id": "public-os-independent-source-lookup",
+    "fileName": "HmppCliModule.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 12,
+            "end": 17
+        }
+    ]
+}

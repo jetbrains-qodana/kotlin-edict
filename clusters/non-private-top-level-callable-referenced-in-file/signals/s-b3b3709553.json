@@ -1,0 +1,24 @@
+{
+    "id": "s-b3b3709553",
+    "idempotencyKey": "github.com/JetBrains/kotlin|top-level-internal-declaration-referenced-in-file|commit-b309d20515a90390|1|NEGATIVE|compiler/fir/fir-serialization/src/org/jetbrains/kotlin/fir/serialization/constant/FirToConstantValueTransformer.kt|b309d20515a90390aec534b0104e54c01f0ed39b|140:140",
+    "fileRevision": {
+        "path": "compiler/fir/fir-serialization/src/org/jetbrains/kotlin/fir/serialization/constant/FirToConstantValueTransformer.kt",
+        "revision": "b309d20515a90390aec534b0104e54c01f0ed39b",
+        "expectedRanges": [
+            {
+                "start": 140,
+                "end": 140
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "b309d20515a90390aec534b0104e54c01f0ed39b"
+    },
+    "label": "NEGATIVE",
+    "description": "The top-level empty-array helper is private to its source file.",
+    "provenance": {
+        "workItemId": "commit-b309d20515a90390"
+    },
+    "syntheticExampleId": "private-annotation-empty-array-helper"
+}

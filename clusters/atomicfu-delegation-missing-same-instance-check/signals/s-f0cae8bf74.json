@@ -1,0 +1,31 @@
+{
+    "id": "s-f0cae8bf74",
+    "idempotencyKey": "pr-9715-2a372b1117da32d1|0|POSITIVE|plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuPropertyChecker.kt|13de03b30f1acc693b155c716b26f235986ce3b2|122:122",
+    "fileRevision": {
+        "path": "plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuPropertyChecker.kt",
+        "revision": "13de03b30f1acc693b155c716b26f235986ce3b2",
+        "expectedRanges": [
+            {
+                "start": 122,
+                "end": 122
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9715,
+        "title": "[AFU] Diagnose property delegation to atomics in another container",
+        "discussionMessages": [
+            "Apparently, something like `internal val wtf by ClassMint().coinsAtomic` will pass the checker. 😿 \n\n",
+            "Resolved."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuPropertyChecker.kt\n+++ b/plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuPropertyChecker.kt\n@@ -119,7 +126,19 @@\n             return\n         }\n \n+        // Check if the property delegate is an expression pointing to another property.\n+        val delegatePropertyAccess = delegateExpression as? FirPropertyAccessExpression ?: return\n+        val delegateProperty = delegatePropertyAccess.calleeReference.toResolvedPropertySymbol() ?: return\n+\n+        val declarationOwner = declaration.symbol.getContainingSymbol(context.session)\n+        // Check if the property and its delegate are in the same container.\n+        if (declarationOwner != delegateProperty.getContainingSymbol(context.session)) {\n+            if (delegateProperty is FirLocalPropertySymbol) {\n+                // This checker reports an `ATOMIC_LOCALS_ARE_FORBIDDEN` error at the delegate property\n+                // because it's local, highlighting a high-priority issue for the user to deal with.\n+                // Any diagnostics on top of that on the delegated property itself might be confusing.\n+                return\n+            }\n+\n-        if (declaration.symbol.isInDifferentContainerThan(delegateProperty)) {\n             reporter.reportOn(\n                 declaration.source,\n-                AtomicfuErrors.ATOMIC_DELEGATE_MUST_BE_IN_SAME_CONTAINER,\n@@ -140,8 +183,4 @@\n \n-    context(context: CheckerContext)\n-    private fun FirPropertySymbol.isInDifferentContainerThan(other: FirPropertySymbol): Boolean {\n-        val containingSymbol = this.getContainingSymbol(context.session)\n-        val otherContainingSymbol = other.getContainingSymbol(context.session)\n-\n-        if (containingSymbol != null || otherContainingSymbol != null) {\n-            return containingSymbol != otherContainingSymbol\n+    /**\n+     * Checks whether this access to an atomic property goes through the instance owned by [expectedOwner], that is,\n+     * its dispatch receiver is one of:\n@@ -148,3 +194,12 @@\n+     * itself is declared in [expectedOwner] (it could be inherited, or declared in another file).\n+     */\n+    private fun FirPropertyAccessExpression.accessesOwnInstance(expectedOwner: FirBasedSymbol<*>?): Boolean {\n+        return when (val receiver = dispatchReceiver?.unwrapSmartcastExpression()) {\n+            null -> expectedOwner is FirFileSymbol\n+            is FirThisReceiverExpression ->\n+                receiver.calleeReference.boundSymbol == expectedOwner\n+            // This branch is needed to allow object references like `by ClassName.companionObjectProperty` or `by Object.objectProperty`.\n+            is FirResolvedQualifier ->\n+                receiver.accessedObjectSymbol == expectedOwner\n+            else -> false\n         }\n-\n-        return false\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9715#discussion_r4564163543"
+    },
+    "label": "POSITIVE",
+    "description": "A checker that tests only the declarations' containing symbols accepts delegation to an atomic on a different instance of the same class.",
+    "provenance": {
+        "workItemId": "pr-9715-2a372b1117da32d1",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

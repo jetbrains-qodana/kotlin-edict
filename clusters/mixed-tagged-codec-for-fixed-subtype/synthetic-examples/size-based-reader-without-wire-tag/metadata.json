@@ -1,0 +1,6 @@
+{
+    "id": "size-based-reader-without-wire-tag",
+    "fileName": "SizeBasedFieldReader.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

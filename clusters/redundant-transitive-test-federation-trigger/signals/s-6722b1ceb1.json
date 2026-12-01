@@ -1,0 +1,30 @@
+{
+    "id": "s-6722b1ceb1",
+    "idempotencyKey": "pr-9202-341355d304012703|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/IncrementalCompilationBaseIT.kt|846163ba15836867d700e68898c68293ceddaff0|20:20",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/IncrementalCompilationBaseIT.kt",
+        "revision": "846163ba15836867d700e68898c68293ceddaff0",
+        "expectedRanges": [
+            {
+                "start": 20,
+                "end": 20
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9202,
+        "title": "KT-87614: Mark various Gradle integration tests with MustRunOnChangesInBuildToolsApi and Gradle",
+        "discussionMessages": [
+            "> @MustRunOnChangesInCompilerInfrastructure\n\nI think we should remove this; all other domains depend on it anyway and this is just too low level"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/IncrementalCompilationBaseIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/IncrementalCompilationBaseIT.kt\n@@ -5,19 +5,17 @@\n \n package org.jetbrains.kotlin.gradle\n \n-import org.gradle.api.logging.LogLevel\n import org.gradle.util.GradleVersion\n+import org.jetbrains.kotlin.gradle.report.BuildReportType\n import org.jetbrains.kotlin.gradle.testbase.BuildOptions\n import org.jetbrains.kotlin.gradle.testbase.KGPBaseTest\n import org.jetbrains.kotlin.gradle.testbase.TestProject\n import org.jetbrains.kotlin.gradle.testbase.project\n import org.jetbrains.kotlin.testFederation.MustRunOnChangesInBuildToolsApi\n-import org.jetbrains.kotlin.testFederation.MustRunOnChangesInCompilerInfrastructure\n import org.jetbrains.kotlin.testFederation.MustRunOnChangesInGradle\n import kotlin.io.path.appendText\n \n @MustRunOnChangesInGradle\n-@MustRunOnChangesInCompilerInfrastructure\n @MustRunOnChangesInBuildToolsApi\n abstract class IncrementalCompilationBaseIT : KGPBaseTest() {\n \n@@ -48,6 +46,6 @@\n \n     override val defaultBuildOptions = super.defaultBuildOptions.copy(\n         incremental = true,\n-        logLevel = LogLevel.DEBUG\n+        buildReport = listOf(BuildReportType.FILE),\n     )\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9202#discussion_r4347975765"
+    },
+    "label": "POSITIVE",
+    "description": "The incremental-compilation test base explicitly registers a compiler-infrastructure trigger even though its existing test domains already depend on that domain.",
+    "provenance": {
+        "workItemId": "pr-9202-341355d304012703",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

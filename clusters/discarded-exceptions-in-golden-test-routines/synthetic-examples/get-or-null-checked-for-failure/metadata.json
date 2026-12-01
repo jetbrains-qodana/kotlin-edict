@@ -1,0 +1,6 @@
+{
+    "id": "get-or-null-checked-for-failure",
+    "fileName": "GoldenRenderFailureTest.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

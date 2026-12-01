@@ -1,0 +1,6 @@
+{
+    "id": "wasm-package-manager-tag-without-trigger-todo",
+    "fileName": "WasmPackageManagerTagWithoutTriggerTodo.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

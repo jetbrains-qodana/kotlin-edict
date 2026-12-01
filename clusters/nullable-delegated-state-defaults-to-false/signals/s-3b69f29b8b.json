@@ -1,0 +1,32 @@
+{
+    "id": "s-3b69f29b8b",
+    "idempotencyKey": "pr-9721-21c8430c98b4d8b5|0|POSITIVE|compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/util/ModuleVisibilityProvider.kt|36b593231acc76cebcc79009ee382eb3d86bde83|16:16",
+    "fileRevision": {
+        "path": "compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/util/ModuleVisibilityProvider.kt",
+        "revision": "36b593231acc76cebcc79009ee382eb3d86bde83",
+        "expectedRanges": [
+            {
+                "start": 16,
+                "end": 16
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9721,
+        "title": "[IR] Don't use descriptors in friend module visibility checks",
+        "discussionMessages": [
+            "I think each implementation of `ModuleVisibilityProvider.canSeeInternals()` should guarantee that `x.canSeeInternals(x)` is always true. That's not hold if there is no assigned visibility provider.",
+            "I think we should rather enforce that ModuleVisibilityProvider is always present."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/util/ModuleVisibilityProvider.kt\n+++ b/compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/util/ModuleVisibilityProvider.kt\n@@ -13,5 +13,5 @@\n }\n \n fun IrModuleFragment.canSeeInternalsOf(otherModule: IrModuleFragment): Boolean {\n-    return otherModule.moduleVisibilityProvider?.canSeeInternals(this, otherModule) == true\n+    return moduleVisibilityProvider!!.canSeeInternals(this, otherModule)\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9721#discussion_r4538195000"
+    },
+    "label": "POSITIVE",
+    "description": "Silently returns false when a visibility provider is missing, making a broken invariant indistinguishable from denied access even in a module self-check.",
+    "provenance": {
+        "workItemId": "pr-9721-21c8430c98b4d8b5",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    },
+    "syntheticExampleId": "module-visibility-missing-provider"
+}

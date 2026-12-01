@@ -1,0 +1,7 @@
+{
+    "id": "ordinary-method-has-no-default-impl-original",
+    "fileName": "OptionalDefaultImplOriginal.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/ir/backend.jvm/src/org/jetbrains/kotlin/backend/jvm/mapping/MethodSignatureMapper.kt"
+}

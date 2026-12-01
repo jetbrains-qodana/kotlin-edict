@@ -1,0 +1,30 @@
+{
+    "id": "s-1a08363d30",
+    "idempotencyKey": "pr-9815-f69a2f7e7560c736|0|POSITIVE|native/objcexport-header-generator/impl/analysis-api/src/org/jetbrains/kotlin/objcexport/translateEnumMembers.kt|3e5fb73c35314080873b6b8563a719cccf15b909|97:98",
+    "fileRevision": {
+        "path": "native/objcexport-header-generator/impl/analysis-api/src/org/jetbrains/kotlin/objcexport/translateEnumMembers.kt",
+        "revision": "3e5fb73c35314080873b6b8563a719cccf15b909",
+        "expectedRanges": [
+            {
+                "start": 97,
+                "end": 98
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9815,
+        "title": "[ObjCExport] Don't mangle swift names of entries in `NS_CLOSED_ENUM`-s",
+        "discussionMessages": [
+            "Renamed to `canMangleNames` since it controls Swift name mangling, too."
+        ],
+        "diffPositiveToNegative": "--- a/native/objcexport-header-generator/impl/analysis-api/src/org/jetbrains/kotlin/objcexport/translateEnumMembers.kt\n+++ b/native/objcexport-header-generator/impl/analysis-api/src/org/jetbrains/kotlin/objcexport/translateEnumMembers.kt\n@@ -26,9 +26,9 @@\n \n     val staticMembers = with(analysisSession) { symbol.staticDeclaredMemberScope }.callables.toList()\n     return staticMembers.filterIsInstance<KaEnumEntrySymbol>().map { entry ->\n \n-        val entryName = getEnumEntryName(entry, false, mangleObjCName = true)\n-        val swiftName = getEnumEntryName(entry, true, mangleObjCName = true)\n+        val entryName = getEnumEntryName(entry, false, canMangleNames = true)\n+        val swiftName = getEnumEntryName(entry, true, canMangleNames = true)\n         ObjCProperty(\n             name = entryName,\n             comment = null,\n@@ -88,14 +88,14 @@\n private fun ObjCExportContext.getNSEnumEntryBaseName(symbol: KaEnumEntrySymbol, forSwift: Boolean): String {\n     val objCEnumEntryNameAnnotation = symbol.resolveObjCEnumEntryNameAnnotation()\n     val name = (if (forSwift) objCEnumEntryNameAnnotation?.swiftName?.ifEmpty { null } else null) ?: objCEnumEntryNameAnnotation?.objCName\n-    return name?.ifEmpty { null } ?: getEnumEntryName(symbol, forSwift, mangleObjCName = false)\n+    return name?.ifEmpty { null } ?: getEnumEntryName(symbol, forSwift, canMangleNames = false)\n }\n \n /**\n  * See K1 implementation as [org.jetbrains.kotlin.backend.konan.objcexport.ObjCExportNamerImpl.getEnumEntryName]\n  */\n-internal fun ObjCExportContext.getEnumEntryName(symbol: KaEnumEntrySymbol, forSwift: Boolean, mangleObjCName: Boolean): String {\n-    val name = getObjCPropertyName(symbol, mangleObjCName) {\n+internal fun ObjCExportContext.getEnumEntryName(symbol: KaEnumEntrySymbol, forSwift: Boolean, canMangleNames: Boolean): String {\n+    val name = getObjCPropertyName(symbol, canMangleNames) {\n         it.split('_').mapIndexed { index, s ->\n             // This is the transformation block that'd run if the @ObjCName annotation was not present.\n             // If present, we'd use the user provided name as-is.\n@@ -114,6 +114,10 @@\n     }\n \n     return if (name in objCSpecialNames) name.handleSpecialNames(\"the\")\n-    else if (name.isReservedPropertyName) name + \"_\"\n+    // canMangleNames is set to false if we're fetching name(s) for NS closed enum entries.\n+    // Their ObjC names are prefixed with the NS closed enum name, and their corresponding\n+    // Swift names can be of reserved names, as they don't cause any compilation errors.\n+    // Either way, mangling them becomes unnecessary.\n+    else if (canMangleNames && name.isReservedPropertyName) name + \"_\"\n     else name\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9815#discussion_r4598490922"
+    },
+    "label": "POSITIVE",
+    "description": "The enum-entry naming flag mangleObjCName implies an Objective-C-only scope even though callers also use it when requesting Swift names.",
+    "provenance": {
+        "workItemId": "pr-9815-f69a2f7e7560c736",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

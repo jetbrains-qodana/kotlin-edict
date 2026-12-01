@@ -1,0 +1,31 @@
+{
+    "id": "s-95b3e3a432",
+    "idempotencyKey": "pr-9897-c5033bf83dd98081|0|POSITIVE|js/js.tests/testFixtures/org/jetbrains/kotlin/js/test/handlers/D8BasedDebugRunner.kt|b160bf617655bfaaba186e0242a5661b034282d7|31:31",
+    "fileRevision": {
+        "path": "js/js.tests/testFixtures/org/jetbrains/kotlin/js/test/handlers/D8BasedDebugRunner.kt",
+        "revision": "b160bf617655bfaaba186e0242a5661b034282d7",
+        "expectedRanges": [
+            {
+                "start": 31,
+                "end": 31
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9897,
+        "title": "[Wasm, JS] fix jsModule assignment in index.html of stepping steps",
+        "discussionMessages": [
+            "LGTM, let's see what the CI says :)\n\n/final",
+            "super nit: maybe call it `makeExportsAvailableInScope`? (also not a perfect name, but `getExports` is very opaque for me)"
+        ],
+        "diffPositiveToNegative": "--- a/js/js.tests/testFixtures/org/jetbrains/kotlin/js/test/handlers/D8BasedDebugRunner.kt\n+++ b/js/js.tests/testFixtures/org/jetbrains/kotlin/js/test/handlers/D8BasedDebugRunner.kt\n@@ -28,7 +28,7 @@\n     private val includeLocalVariableInformation: Boolean = false,\n ) : BinaryArtifactHandler<A>(testServices, artifactKind, failureDisablesNextSteps, doNotRunIfThereWerePreviousFailures) {\n     abstract val debugMode: DebugMode\n-    abstract val getExports: String\n+    abstract val jsBindingsForRunningBox: String\n     abstract val htmlCodeToIncludeBinaryArtifact: String\n \n     abstract fun saveEntryFile(outputDir: File, content: String)\n@@ -266,7 +266,7 @@\n                 }\n             }\n             \n-            $getExports\n+            $jsBindingsForRunningBox\n             \n             enableDebugger();\n             setBreakpoint(box);\n@@ -295,7 +295,7 @@\n                             <script type=\"module\">\n                                 let test = document.getElementById(\"test\")\n                                 try {\n-                                    $getExports\n+                                    $jsBindingsForRunningBox\n                                     try { \n                                       if (box.length) {\n                                         box(makeEmptyContinuation());\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9897#discussion_r4597615948"
+    },
+    "label": "POSITIVE",
+    "description": "The abstract string property getExports is named like a retrieval operation even though it supplies JavaScript bindings inserted to run box.",
+    "provenance": {
+        "workItemId": "pr-9897-c5033bf83dd98081",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

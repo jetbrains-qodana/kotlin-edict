@@ -1,0 +1,32 @@
+{
+    "id": "s-cb044b79e9",
+    "idempotencyKey": "pr-10058-79d6eac619b5146e|1|NEGATIVE|compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/serialization/WasmSerializer.kt|339ce44b5defc2332e5db43765bc68e71add890f|480:480",
+    "fileRevision": {
+        "path": "compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/serialization/WasmSerializer.kt",
+        "revision": "339ce44b5defc2332e5db43765bc68e71add890f",
+        "expectedRanges": [
+            {
+                "start": 480,
+                "end": 480
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10058,
+        "title": "[IR] Clean up `IdSignature`: drop dead code, narrow accessor type",
+        "discussionMessages": [
+            "Could you please fix [serializer](https://github.com/JetBrains/kotlin/blob/master/compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/serialization/WasmSerializer.kt#L479) a bit to have it consistent with the deserialiser having this:\r\n```\r\ndeserializeCommonSignature(propertySignature)\r\ndeserializeCommonSignature(accessorSignature)\r\n\r\n```\r\nAnd here use \r\n```\r\nval propertySignature = serializeCommonSignature(propertySignature)\r\nval accessorSignature = serializeCommonSignature(accessorSignature)\r\n```\r\n",
+            "Fixed"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/serialization/WasmSerializer.kt\n+++ b/compiler/ir/backend.wasm/src/org/jetbrains/kotlin/backend/wasm/serialization/WasmSerializer.kt\n@@ -477,7 +477,7 @@\n \n     private fun serializeAccessorSignature(accessor: IdSignature.AccessorSignature) {\n         with(accessor) {\n-            serializeIdSignature(propertySignature)\n+            serializeCommonSignature(propertySignature)\n             serializeCommonSignature(accessorSignature)\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10058#discussion_r4665483508"
+    },
+    "label": "NEGATIVE",
+    "description": "Serializes the accessor's property and accessor signatures with the same direct CommonSignature encoding that their reader expects.",
+    "provenance": {
+        "workItemId": "pr-10058-79d6eac619b5146e",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    },
+    "syntheticExampleId": "direct-common-property-signature-write"
+}

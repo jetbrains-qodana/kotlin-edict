@@ -1,0 +1,7 @@
+{
+    "id": "non-klib-module-is-not-a-friend-klib",
+    "fileName": "NonKlibModuleVisibility.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "compiler/ir/serialization.native/src/org/jetbrains/kotlin/backend/konan/serialization/KonanIrLinker.kt"
+}

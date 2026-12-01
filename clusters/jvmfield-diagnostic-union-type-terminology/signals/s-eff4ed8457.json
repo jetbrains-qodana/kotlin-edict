@@ -1,0 +1,30 @@
+{
+    "id": "s-eff4ed8457",
+    "idempotencyKey": "pr-9893-cd2b3da5199454a5|0|POSITIVE|core/compiler.common.jvm/src/org/jetbrains/kotlin/JvmFieldApplicabilityProblem.kt|f9a13ff579f2421f5078b366d59a00417d0a71e5|23:23",
+    "fileRevision": {
+        "path": "core/compiler.common.jvm/src/org/jetbrains/kotlin/JvmFieldApplicabilityProblem.kt",
+        "revision": "f9a13ff579f2421f5078b366d59a00417d0a71e5",
+        "expectedRanges": [
+            {
+                "start": 23,
+                "end": 23
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9893,
+        "title": "[FIR] Prohibit @JvmField on properties of error union type",
+        "discussionMessages": [
+            "So far, we've been calling it just \"union\", not \"error union\". Sometimes we say \"pure error union\" when a union type only contains error components and no primary type."
+        ],
+        "diffPositiveToNegative": "--- a/core/compiler.common.jvm/src/org/jetbrains/kotlin/JvmFieldApplicabilityProblem.kt\n+++ b/core/compiler.common.jvm/src/org/jetbrains/kotlin/JvmFieldApplicabilityProblem.kt\n@@ -20,6 +20,6 @@\n     PROPERTY_WITH_EXPLICIT_FIELD(\"'@JvmField' cannot be applied to a property with an explicit backing field\"),\n     DELEGATE(\"'@JvmField' cannot be applied to a delegated property\"),\n     RETURN_TYPE_IS_VALUE_CLASS(\"'@JvmField' cannot be applied to a property of a value class type\"),\n-    RETURN_TYPE_IS_ERROR_UNION(\"'@JvmField' cannot be applied to a property of a error union type\"),\n+    RETURN_TYPE_IS_UNION(\"'@JvmField' cannot be applied to a property of a union type\"),\n     ANNOTATION(\"'@JvmField' has no effect on an annotation property\"),\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9893#discussion_r4597176607"
+    },
+    "label": "POSITIVE",
+    "description": "The JvmField applicability enum names the general union-type case as an error union, which is not the established name for that case.",
+    "provenance": {
+        "workItemId": "pr-9893-cd2b3da5199454a5",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

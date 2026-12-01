@@ -1,0 +1,32 @@
+{
+    "id": "s-e737b0b55c",
+    "idempotencyKey": "pr-9820-71930959f04ae210|1|NEGATIVE|analysis/analysis-api-fir/testFixtures/org/jetbrains/kotlin/analysis/api/fir/test/cases/symbols/AbstractSymbolTest.kt|110b3ac34be4dd14fe91ae58bbc4a74d3f7d7263|418:418",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/testFixtures/org/jetbrains/kotlin/analysis/api/fir/test/cases/symbols/AbstractSymbolTest.kt",
+        "revision": "110b3ac34be4dd14fe91ae58bbc4a74d3f7d7263",
+        "expectedRanges": [
+            {
+                "start": 418,
+                "end": 418
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9820,
+        "title": "[Analysis API] KT-91558: Reuse class pointers in `KaFirSamConstructorSymbolPointer`",
+        "discussionMessages": [
+            "This makes `createPointer()` throw for the SAM constructor of a local `fun interface`. `functionalInterface` goes through `classId.toLookupTag()` and crashes on a local class (KT-91766, the stack trace above). Before this change, `createPointer()` returned a pointer that just didn't restore.\n\nThe local tests don't show it because `AbstractSymbolTest.safePointer` wraps `createPointer` in `runCatching`, so a throwing pointer and a non-restorable one produce the same `.nonRestorable.txt`. If `safePointer` rethrows the failure for `KaSamConstructorSymbol`, `testLocalSamConstructor` and `testLocalSamConstructorNestedInClass` fail with `AssertionError: You should use ConeClassLikeLookupTagWithFixedSymbol for local <local>/LocalSam!`. They pass before the fix commit.\n\nCould you take the owner from the return type's lookup tag instead? For a local class it carries the fixed symbol. Something like:\n```kotlin\nval lookupTag = (firSymbol.resolvedReturnType as ConeClassLikeType).lookupTag\nbuilder.classifierBuilder.buildClassLikeSymbolByLookupTag(lookupTag)\n```\nAlternatively, fix `functionalInterface` the same way first; that is most of KT-91766.",
+            "Added exception rendering to tests https://github.com/JetBrains/kotlin/pull/9820/changes/8d343cb6c680bdca069bdf9343b0e2b0d1821e86. We only got one test failure atm"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/testFixtures/org/jetbrains/kotlin/analysis/api/fir/test/cases/symbols/AbstractSymbolTest.kt\n+++ b/analysis/analysis-api-fir/testFixtures/org/jetbrains/kotlin/analysis/api/fir/test/cases/symbols/AbstractSymbolTest.kt\n@@ -100,12 +104,10 @@\n         }\n \n-        fun safePointer(ktSymbol: KaSymbol): KaSymbolPointer<*>? = when {\n-            else -> ktSymbol.runCatching {\n-                createPointerForTest(disablePsiBasedLogic = disablePsiBasedLogic)\n-            }.getOrNull()?.also {\n-                assertSymbolPointer(it, testServices)\n-            }\n+        fun safePointer(ktSymbol: KaSymbol): Result<KaSymbolPointer<*>> = ktSymbol.runCatching {\n+            createPointerForTest(disablePsiBasedLogic = disablePsiBasedLogic)\n+        }.onSuccess {\n+            assertSymbolPointer(it, testServices)\n         }\n \n         val pointersWithRendered = executeOnPooledThreadInReadAction {\n             analyzeForTest(analyzeContext ?: mainFile) {\n@@ -337,7 +387,7 @@\n-            pointersWithRendered.mapNotNull { (val pointer, val expectedRender = rendered, val shouldBeRendered, val psiOnly) ->\n-                fun addNonRestoredSymbol() {\n+            pointersWithRendered.mapNotNull { (val pointerResult, val expectedRender = rendered, val shouldBeRendered, val psiOnly) ->\n+                fun addNonRestoredSymbol(exceptionRender: String? = null) {\n                     if (!psiOnly || !disablePsiBasedLogic) {\n-                        nonRestoredSymbols += expectedRender\n+                        nonRestoredSymbols += listOfNotNull(exceptionRender, expectedRender).joinToString(separator = \"\\n\")\n                     }\n                 }\n \n@@ -354,2 +412,10 @@\n+                    }\n                 } else {\n-                    addNonRestoredSymbol()\n+                    val creationException = pointerResult.exceptionOrNull()\n+                    val restorationException = restoredResult?.exceptionOrNull()\n+                    addNonRestoredSymbol(\n+                        exceptionRender = when {\n+                            creationException != null -> creationException.renderPointerException(EXCEPTION_ON_CREATION)\n+                            restorationException != null -> restorationException.renderPointerException(EXCEPTION_ON_RESTORATION)\n+                            else -> null\n+                        }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9820#discussion_r4618559584"
+    },
+    "label": "NEGATIVE",
+    "description": "The symbol-pointer test renders a retained creation exception in its golden output, distinguishing a creation crash from a pointer that simply does not restore.",
+    "provenance": {
+        "workItemId": "pr-9820-71930959f04ae210",
+        "analysisBatchId": "d0b1f36cd7716a4037f54f40"
+    },
+    "syntheticExampleId": "pointer-creation-exception-rendered-in-golden-output"
+}

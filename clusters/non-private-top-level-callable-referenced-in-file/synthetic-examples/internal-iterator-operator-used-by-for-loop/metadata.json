@@ -1,0 +1,11 @@
+{
+    "id": "internal-iterator-operator-used-by-for-loop",
+    "fileName": "InternalIteratorOperatorUsedByForLoop.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ]
+}

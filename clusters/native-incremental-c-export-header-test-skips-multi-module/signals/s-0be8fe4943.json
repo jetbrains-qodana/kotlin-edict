@@ -1,0 +1,31 @@
+{
+    "id": "s-0be8fe4943",
+    "idempotencyKey": "pr-9679-22d06df8e3dc9f39|0|POSITIVE|native/native.tests/testFixtures/org/jetbrains/kotlin/konan/test/blackbox/AbstractNativeCExportInterfaceV1HeaderTest.kt|bf835fade004b562e454f5dd06d25f19da4f0712|123:123",
+    "fileRevision": {
+        "path": "native/native.tests/testFixtures/org/jetbrains/kotlin/konan/test/blackbox/AbstractNativeCExportInterfaceV1HeaderTest.kt",
+        "revision": "bf835fade004b562e454f5dd06d25f19da4f0712",
+        "expectedRanges": [
+            {
+                "start": 123,
+                "end": 123
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9679,
+        "title": "[K/N] Fix missing C exports of IC-cached libraries in IR discovery mode",
+        "discussionMessages": [
+            "I don't really understand what that means. In both cases (`MultiModule` and the rest) we eventually call the compiler with `-produce dynamic/static`, passing a bunch of klibs there. So, what is the difference? Is it related to the test infra handling the caches itself, bypassing the logic in the compiler?",
+            "Yeah, GLM gaslighted me into believing that the IC test makes no sense for multi-module test cases."
+        ],
+        "diffPositiveToNegative": "--- a/native/native.tests/testFixtures/org/jetbrains/kotlin/konan/test/blackbox/AbstractNativeCExportInterfaceV1HeaderTest.kt\n+++ b/native/native.tests/testFixtures/org/jetbrains/kotlin/konan/test/blackbox/AbstractNativeCExportInterfaceV1HeaderTest.kt\n@@ -96,10 +96,8 @@\n }\n \n /**\n- * Same as [AbstractNativeCExportInterfaceV1HeaderIrTest], but the library is built with IC, so the main klib is\n- * served from the freshly built per-file IC caches at the final link.\n- *\n- * Module-based fixtures are excluded.\n+ * Same as [AbstractNativeCExportInterfaceV1HeaderIrTest], but the library is built with IC, so the exported\n+ * klibs are served from the freshly built per-file IC caches at the final link.\n  */\n @Tag(\"caches\")\n abstract class AbstractNativeCExportInterfaceV1HeaderIrIncrementalTest : AbstractNativeCExportInterfaceV1HeaderIrTest() {\n@@ -119,12 +117,8 @@\n     }\n \n     override fun runTest(@TestDataFile testFile: String) {\n-        val testPath = File(ForTestCompileRuntime.transformTestDataPath(testFile).path)\n-        Assumptions.assumeTrue(HeaderTestModuleMarkers.parse(testPath) !is HeaderTestModuleMarkers.HeaderTest.MultiModule) {\n-            \"A `// MODULE:` fixture links a binary with no sources of its own, so incremental compilation has nothing to cache\"\n-        }\n-\n-        val icCacheDir = buildDir.resolve(\"${testPath.nameWithoutExtension}-ic_cache\").apply {\n+        val testName = File(ForTestCompileRuntime.transformTestDataPath(testFile).path).nameWithoutExtension\n+        val icCacheDir = buildDir.resolve(\"$testName-ic_cache\").apply {\n             deleteRecursively()\n             mkdirs()\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9679#discussion_r4523710672"
+    },
+    "label": "POSITIVE",
+    "description": "The incremental C-export header test skips multi-module fixtures, even though their exported libraries can exercise the per-file cache path at final link.",
+    "provenance": {
+        "workItemId": "pr-9679-22d06df8e3dc9f39",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

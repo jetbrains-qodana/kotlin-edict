@@ -1,0 +1,182 @@
+{
+    "inspectionHash": "9a3119f54b9fd279a0b41ea7cfff8df734c07305358b6d6876da159658bc9c40",
+    "exampleSetDigest": "93ab7c2f6d30c7ff53f44593f0e89281e5b7f55ef7bc19b12b78f507ce56f165",
+    "examples": {
+        "file-local-resolve-static-member-reference": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 4,
+            "weight": 4
+        },
+        "file-private-resolve-qualified-member-reference": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "initialized-property-with-private-default-setter": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-binary-operator-used-in-file": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-common-compiler-options-helper": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 4,
+            "weight": 4
+        },
+        "internal-component-operator-used-in-file": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-delegate-get-value-used-in-file": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-file-local-array-of-name-constant": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "internal-helper-used-as-callable-reference": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-index-operator-used-in-file": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-iterator-operator-used-by-for-loop": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "internal-wasi-component-directory": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 2,
+            "weight": 2
+        },
+        "private-annotation-empty-array-helper": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "private-array-of-name-constant": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "private-common-compiler-options-helper": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "private-equals-contract-list-overload": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "private-java-value-class-type-predicate": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "private-rich-error-classifier-overload": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "private-wasi-component-directory": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "public-annotation-empty-array-helper": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "public-equals-contract-list-overload": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 1,
+            "weight": 1
+        },
+        "public-java-value-class-type-predicate": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 7,
+            "weight": 7
+        },
+        "public-os-independent-source-lookup": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "public-rich-error-classifier-overload": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "published-api-helper-used-by-inline-function": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "same-named-class-factory-function": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "top-level-property-shadowed-by-member": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 3643,
+        "reviewedFindings": 20,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/0ZyboB"
+    },
+    "inspectionName": "Non-private top-level callable referenced in its file",
+    "inspectionDescription": "<html><body>\nReports public and internal top-level Kotlin functions and initialized properties with default accessors\nthat have a resolved code reference from another declaration in the same file. Annotated declarations,\nexternal declarations, and expect/actual declarations are excluded. A reference from a private overload\nby itself is not evidence for reviewing the visibility of its same-named public overload.\nThis is a prompt to review visibility, not proof that the declaration can be made private.\nCheck for uses outside the file and any API obligations first.\n</body></html>",
+    "tp": 26,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.896551724137931,
+    "f1": 0.9454545454545454
+}

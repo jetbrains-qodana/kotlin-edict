@@ -1,0 +1,31 @@
+{
+    "id": "s-59c6259758",
+    "idempotencyKey": "pr-9341-bf9b54c137a1fdce|0|POSITIVE|compiler/build-tools/kotlin-build-tools-api-tests/build.gradle.kts|4084a0f1bffa31000c919a8ca963751a062c15cf|305:307",
+    "fileRevision": {
+        "path": "compiler/build-tools/kotlin-build-tools-api-tests/build.gradle.kts",
+        "revision": "4084a0f1bffa31000c919a8ca963751a062c15cf",
+        "expectedRanges": [
+            {
+                "start": 305,
+                "end": 307
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9341,
+        "title": "[BTA] Initial support for K/N .kt -> .klib compilation",
+        "discussionMessages": [
+            "/final",
+            "[Minor] I hard a pretty hard time understanding this part 😛 Could be refactor it to something like this?\r\n```kotlin\r\nif (this@configureSuit.name == \"testNative\") {\r\n    addSpecificBuildToolsImpl(extraCompilerClasspath = nativeCompilerClasspath)\r\n} else {\r\n    addSpecificBuildToolsImpl()\r\n}\r\n```\r\n\r\nBTW. there's a typo in label name: `configureSuit` -> `configureSuite`"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/build-tools/kotlin-build-tools-api-tests/build.gradle.kts\n+++ b/compiler/build-tools/kotlin-build-tools-api-tests/build.gradle.kts\n@@ -107,6 +107,7 @@\n             attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage::class, \"kotlin-runtime\"))\n             attribute(Attribute.of(\"org.jetbrains.kotlin.platform.type\", String::class.java), \"wasm\")\n             attribute(Attribute.of(\"org.jetbrains.kotlin.wasm.target\", String::class.java), \"wasi\")\n+            attribute(ArtifactTypeDefinition.ARTIFACT_TYPE_ATTRIBUTE, \"klib\")\n         },\n         \"kotlin.build-tools-api.test.wasmWasiStdlibClasspath\",\n     ),\n@@ -292,8 +293,8 @@\n             }\n         }\n \n-        withType<JvmTestSuite>().configureEach configureSuit@{\n-            val isRegular = this@configureSuit.name in businessLogicTestSuits\n+        withType<JvmTestSuite>().configureEach configureSuite@{\n+            val isRegular = this@configureSuite.name in businessLogicTestSuits\n             dependencies {\n                 useJUnitJupiter(libs.versions.junit5.get())\n \n@@ -302,9 +303,11 @@\n                 implementation(project(\":compiler:build-tools:kotlin-build-tools-api\"))\n                 implementation(project(\":compiler:arguments\"))\n                 if (isRegular) {\n-                    addSpecificBuildToolsImpl(\n-                        extraCompilerClasspath = nativeCompilerClasspath.takeIf { this@configureSuit.name == \"testNative\" }\n-                    )\n+                    if (this@configureSuite.name == \"testNative\") {\n+                        addSpecificBuildToolsImpl(extraCompilerClasspath = nativeCompilerClasspath)\n+                    } else {\n+                        addSpecificBuildToolsImpl()\n+                    }\n                 }\n             }\n \n@@ -474,6 +477,7 @@\n \n tasks.register(\"resolveDependencies\") {\n     description = \"Resolves dependencies (for dependency verification or populating caches) in detached configurations.\"\n+    notCompatibleWithConfigurationCache(\"Uses project during task execution\")\n     doNotTrackState(\"The task must always re-run to ensure that all dependencies are downloaded.\")\n     doLast {\n         platforms.flatMap { platform -> platform.configurationsCache.values }.forEach { it.resolve() }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9341#discussion_r4564930485"
+    },
+    "label": "POSITIVE",
+    "description": "The dependency setup hides the native-only classpath choice in a nullable takeIf argument to a single call.",
+    "provenance": {
+        "workItemId": "pr-9341-bf9b54c137a1fdce",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "id": "fir-visibility-requires-leaf-module",
+    "fileName": "FirVisibilityRequiresLeafModule.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

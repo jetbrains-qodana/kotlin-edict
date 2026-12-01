@@ -1,0 +1,11 @@
+{
+    "id": "internal-wasi-component-directory",
+    "fileName": "WasiComponentDirectory.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 27,
+            "end": 27
+        }
+    ]
+}

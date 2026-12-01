@@ -1,0 +1,30 @@
+{
+    "id": "s-c4e1843c74",
+    "idempotencyKey": "pr-9893-cc96d929685062f8|1|NEGATIVE|core/compiler.common.jvm/src/org/jetbrains/kotlin/JvmFieldApplicabilityProblem.kt|41eaab36f41b1945a4646ee6876c298a0ac951aa|23:23",
+    "fileRevision": {
+        "path": "core/compiler.common.jvm/src/org/jetbrains/kotlin/JvmFieldApplicabilityProblem.kt",
+        "revision": "41eaab36f41b1945a4646ee6876c298a0ac951aa",
+        "expectedRanges": [
+            {
+                "start": 23,
+                "end": 23
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9893,
+        "title": "[FIR] Prohibit @JvmField on properties of error union type",
+        "discussionMessages": [
+            "```suggestion\n    RETURN_TYPE_IS_ERROR_UNION(\"'@JvmField' cannot be applied to a property of a union type\"),\n```"
+        ],
+        "diffPositiveToNegative": "--- a/core/compiler.common.jvm/src/org/jetbrains/kotlin/JvmFieldApplicabilityProblem.kt\n+++ b/core/compiler.common.jvm/src/org/jetbrains/kotlin/JvmFieldApplicabilityProblem.kt\n@@ -20,6 +20,6 @@\n     PROPERTY_WITH_EXPLICIT_FIELD(\"'@JvmField' cannot be applied to a property with an explicit backing field\"),\n     DELEGATE(\"'@JvmField' cannot be applied to a delegated property\"),\n     RETURN_TYPE_IS_VALUE_CLASS(\"'@JvmField' cannot be applied to a property of a value class type\"),\n-    RETURN_TYPE_IS_ERROR_UNION(\"'@JvmField' cannot be applied to a property of a error union type\"),\n+    RETURN_TYPE_IS_UNION(\"'@JvmField' cannot be applied to a property of a union type\"),\n     ANNOTATION(\"'@JvmField' has no effect on an annotation property\"),\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9893#discussion_r4597158136"
+    },
+    "label": "NEGATIVE",
+    "description": "The user-facing JvmField diagnostic uses the established term 'union type' with a grammatical article.",
+    "provenance": {
+        "workItemId": "pr-9893-cc96d929685062f8",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

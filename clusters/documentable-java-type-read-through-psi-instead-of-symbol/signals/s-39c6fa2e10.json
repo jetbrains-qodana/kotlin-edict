@@ -1,0 +1,32 @@
+{
+    "id": "s-39c6fa2e10",
+    "idempotencyKey": "pr-9712-9582f2ec6e376129|3|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/dokka/analysis/kotlin/symbols/translators/DefaultSymbolToDocumentableTranslator.kt|670536cdf50bf308e43fe364a23a08604f9d1a9f|628:628",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/dokka/analysis/kotlin/symbols/translators/DefaultSymbolToDocumentableTranslator.kt",
+        "revision": "670536cdf50bf308e43fe364a23a08604f9d1a9f",
+        "expectedRanges": [
+            {
+                "start": 628,
+                "end": 628
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9712,
+        "title": "[KDM] KT-91427 Remove PSI-based Java translator in favor of Java symbols",
+        "discussionMessages": [
+            "Nice first step!\n\nLeft some minor comments, but my main concern here is that we still analyze Java types via PSI, and I thought that we would be able to get rid of it almost completely. Are there specific things blocking us from doing it right now?\nThough that could be done separately.",
+            "What will happen if we drop those usages?",
+            "Let's drop them"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/dokka/analysis/kotlin/symbols/translators/DefaultSymbolToDocumentableTranslator.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/dokka/analysis/kotlin/symbols/translators/DefaultSymbolToDocumentableTranslator.kt\n@@ -628,8 +625,7 @@\n                 visibility = getDokkaVisibility(javaFieldSymbol, isJavaContext).toSourceSetDependent(),\n                 documentation = getDocumentation(javaFieldSymbol)?.toSourceSetDependent() ?: emptyMap(), // TODO\n                 modifier = javaFieldSymbol.getDokkaModality().toSourceSetDependent(),\n-                type = (javaFieldSymbol.psi as? PsiField)?.type?.toJavaBound()\n-                    ?: toBoundFrom(javaFieldSymbol.returnType, javaFieldSymbol),\n+                type = toBoundFrom(javaFieldSymbol.returnType, javaFieldSymbol),\n                 expectPresentInSet = sourceSet.takeIf { isExpect },\n                 sourceSets = setOf(sourceSet),\n                 generics = emptyList(),\n@@ -975,7 +968,3 @@\n         return with(typeTranslator) { toBoundFrom(type, Location(containingSymbol)) }\n     }\n \n-    private fun PsiType.toJavaBound(): Bound = psiHelper.getBound(this)\n-\n-    private fun PsiMethod.javaReturnType(): Bound =\n-        returnType?.let { psiHelper.getBound(it) } ?: Void\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9712#discussion_r4551075074"
+    },
+    "label": "NEGATIVE",
+    "description": "Documentation type translation for a Java field directly uses the field symbol's Analysis API type rather than the underlying PSI field type.",
+    "provenance": {
+        "workItemId": "pr-9712-9582f2ec6e376129",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

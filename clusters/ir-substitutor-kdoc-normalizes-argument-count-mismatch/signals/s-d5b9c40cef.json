@@ -1,0 +1,30 @@
+{
+    "id": "s-d5b9c40cef",
+    "idempotencyKey": "pr-9704-5bf1229017b26426|0|POSITIVE|compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/types/IrTypeSubstitutor.kt|92477e1e40c689e439a4064f0c584cd7d062b6d4|59:59",
+    "fileRevision": {
+        "path": "compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/types/IrTypeSubstitutor.kt",
+        "revision": "92477e1e40c689e439a4064f0c584cd7d062b6d4",
+        "expectedRanges": [
+            {
+                "start": 59,
+                "end": 59
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9704,
+        "title": "[IR] KT-91111: Fix local class TP leak in AvoidLocalFakeOverridesLowering, make FileLocalSymbolProvider strict, add per-file IC tests",
+        "discussionMessages": [
+            "Minor: I'd be more explicit, that it's a safeguard of bugs, not \"it's how suppposed to be in that cases\" we don't want to fix now (or maybe at all, because no-one is relying on type arguments)"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/types/IrTypeSubstitutor.kt\n+++ b/compiler/ir/ir.tree/src/org/jetbrains/kotlin/ir/types/IrTypeSubstitutor.kt\n@@ -56,7 +56,8 @@\n          * The type parameters are those of the class itself followed by the ones captured from the enclosing declarations,\n          * see [extractTypeParameters]. They are matched with the arguments of the type by position.\n          *\n-         * The number of arguments may differ from the number of type parameters:\n+         * The number of arguments is supposed to be equal to the number of type parameters. The cases below are bugs,\n+         * which are tolerated here only as a safeguard:\n          * - The type may have no arguments for some of the captured type parameters. For example, [starProjectedType] of\n          *   an anonymous object declared in a generic function has no arguments at all.\n          * - The type may have more arguments than the class has type parameters, if a lowering has moved the class to a declaration\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9704#discussion_r4597196557"
+    },
+    "label": "POSITIVE",
+    "description": "The type substitutor's KDoc presents a mismatch between type-argument and type-parameter counts as ordinary behavior rather than malformed IR tolerated by a safeguard.",
+    "provenance": {
+        "workItemId": "pr-9704-5bf1229017b26426",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

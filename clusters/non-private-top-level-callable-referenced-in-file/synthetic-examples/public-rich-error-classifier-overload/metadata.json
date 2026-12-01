@@ -1,0 +1,12 @@
+{
+    "id": "public-rich-error-classifier-overload",
+    "fileName": "SupertypeUtils.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 16,
+            "end": 16
+        }
+    ],
+    "contextPath": "compiler/fir/semantics.api/src/org/jetbrains/kotlin/fir/resolve/SupertypeUtils.kt"
+}

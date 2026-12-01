@@ -1,0 +1,32 @@
+{
+    "id": "s-142aec5266",
+    "idempotencyKey": "pr-9712-9582f2ec6e376129|4|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/dokka/analysis/kotlin/symbols/translators/DefaultSymbolToDocumentableTranslator.kt|04a89fa844abd770c91192bdb234dc70f8488f87|708:709",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/dokka/analysis/kotlin/symbols/translators/DefaultSymbolToDocumentableTranslator.kt",
+        "revision": "04a89fa844abd770c91192bdb234dc70f8488f87",
+        "expectedRanges": [
+            {
+                "start": 708,
+                "end": 709
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9712,
+        "title": "[KDM] KT-91427 Remove PSI-based Java translator in favor of Java symbols",
+        "discussionMessages": [
+            "Nice first step!\n\nLeft some minor comments, but my main concern here is that we still analyze Java types via PSI, and I thought that we would be able to get rid of it almost completely. Are there specific things blocking us from doing it right now?\nThough that could be done separately.",
+            "What will happen if we drop those usages?",
+            "Let's drop them"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/dokka/analysis/kotlin/symbols/translators/DefaultSymbolToDocumentableTranslator.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/dokka/analysis/kotlin/symbols/translators/DefaultSymbolToDocumentableTranslator.kt\n@@ -705,8 +701,7 @@\n             generics = generics,\n             documentation = getAccessorSymbolDocumentation(propertyAccessorSymbol)?.toSourceSetDependent() ?: emptyMap(),\n             modifier = propertyAccessorSymbol.getDokkaModality().toSourceSetDependent(),\n-            type = (propertyAccessorSymbol.psi as? PsiMethod)?.returnType?.toJavaBound()\n-                ?: toBoundFrom(propertyAccessorSymbol.returnType, propertyAccessorSymbol),\n+            type = toBoundFrom(propertyAccessorSymbol.returnType, propertyAccessorSymbol),\n             sourceSets = setOf(sourceSet),\n             isExpectActual = false,\n             extra = PropertyContainer.withAll(\n@@ -975,7 +968,3 @@\n         return with(typeTranslator) { toBoundFrom(type, Location(containingSymbol)) }\n     }\n \n-    private fun PsiType.toJavaBound(): Bound = psiHelper.getBound(this)\n-\n-    private fun PsiMethod.javaReturnType(): Bound =\n-        returnType?.let { psiHelper.getBound(it) } ?: Void\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9712#discussion_r4551075074"
+    },
+    "label": "POSITIVE",
+    "description": "Documentation type translation for a property accessor prefers the backing PSI method's return type over the accessor symbol's Analysis API type.",
+    "provenance": {
+        "workItemId": "pr-9712-9582f2ec6e376129",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-4b5d8ef864",
+    "idempotencyKey": "pr-9721-e75afb2f8accbf6b|1|NEGATIVE|compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/Fir2IrModuleVisibilityProvider.kt|62edf47a2a594a7de2db5ad9cf669a540fc4fadf|28:28",
+    "fileRevision": {
+        "path": "compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/Fir2IrModuleVisibilityProvider.kt",
+        "revision": "62edf47a2a594a7de2db5ad9cf669a540fc4fadf",
+        "expectedRanges": [
+            {
+                "start": 28,
+                "end": 28
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9721,
+        "title": "[IR] Don't use descriptors in friend module visibility checks",
+        "discussionMessages": [
+            "`?: return false` on a missing `leafModule` turns a broken invariant into \"not visible\" without any signal. `checkNotNull` would surface it."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/Fir2IrModuleVisibilityProvider.kt\n+++ b/compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/Fir2IrModuleVisibilityProvider.kt\n@@ -25,7 +25,7 @@\n          * backend point of view all sources belong to the same module. So in this situation we also should\n          * consider if the other declaration is visible from the leaf source module.\n          */\n-        val leafModuleDescriptor = (otherModule.leafModule?.descriptor as FirModuleDescriptor?) ?: return false\n+        val leafModuleDescriptor = otherModule.leafModule!!.descriptor as FirModuleDescriptor\n         if (thisModuleDesc.session.kind == FirSession.Kind.Source && thisModuleDesc != leafModuleDescriptor) {\n             return leafModuleDescriptor.shouldSeeInternalsOf(otherModuleDesc)\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9721#discussion_r4538216331"
+    },
+    "label": "NEGATIVE",
+    "description": "Requires the leaf module when checking visibility through its descriptor, making a missing leaf fail rather than returning false.",
+    "provenance": {
+        "workItemId": "pr-9721-e75afb2f8accbf6b",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    },
+    "syntheticExampleId": "fir-visibility-requires-leaf-module"
+}

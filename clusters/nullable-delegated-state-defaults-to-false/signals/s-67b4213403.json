@@ -1,0 +1,31 @@
+{
+    "id": "s-67b4213403",
+    "idempotencyKey": "pr-9721-e75afb2f8accbf6b|0|POSITIVE|compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/Fir2IrModuleVisibilityProvider.kt|36b593231acc76cebcc79009ee382eb3d86bde83|28:28",
+    "fileRevision": {
+        "path": "compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/Fir2IrModuleVisibilityProvider.kt",
+        "revision": "36b593231acc76cebcc79009ee382eb3d86bde83",
+        "expectedRanges": [
+            {
+                "start": 28,
+                "end": 28
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9721,
+        "title": "[IR] Don't use descriptors in friend module visibility checks",
+        "discussionMessages": [
+            "`?: return false` on a missing `leafModule` turns a broken invariant into \"not visible\" without any signal. `checkNotNull` would surface it."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/Fir2IrModuleVisibilityProvider.kt\n+++ b/compiler/fir/fir2ir/src/org/jetbrains/kotlin/fir/backend/Fir2IrModuleVisibilityProvider.kt\n@@ -25,7 +25,7 @@\n          * backend point of view all sources belong to the same module. So in this situation we also should\n          * consider if the other declaration is visible from the leaf source module.\n          */\n-        val leafModuleDescriptor = (otherModule.leafModule?.descriptor as FirModuleDescriptor?) ?: return false\n+        val leafModuleDescriptor = otherModule.leafModule!!.descriptor as FirModuleDescriptor\n         if (thisModuleDesc.session.kind == FirSession.Kind.Source && thisModuleDesc != leafModuleDescriptor) {\n             return leafModuleDescriptor.shouldSeeInternalsOf(otherModuleDesc)\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9721#discussion_r4538216331"
+    },
+    "label": "POSITIVE",
+    "description": "Treats a missing required leaf module as an ordinary visibility denial, hiding an invariant violation.",
+    "provenance": {
+        "workItemId": "pr-9721-e75afb2f8accbf6b",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    },
+    "syntheticExampleId": "fir-visibility-swallows-missing-leaf-module"
+}

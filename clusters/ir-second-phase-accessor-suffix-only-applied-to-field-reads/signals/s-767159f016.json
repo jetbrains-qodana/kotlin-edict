@@ -1,0 +1,31 @@
+{
+    "id": "s-767159f016",
+    "idempotencyKey": "pr-9761-c43ef6bc71834551|1|NEGATIVE|compiler/ir/ir.inline/src/org/jetbrains/kotlin/ir/inline/SyntheticAccessorLowering.kt|807231aeb9f7a39dbf0a00c8d58e0380f31b018e|69:72",
+    "fileRevision": {
+        "path": "compiler/ir/ir.inline/src/org/jetbrains/kotlin/ir/inline/SyntheticAccessorLowering.kt",
+        "revision": "807231aeb9f7a39dbf0a00c8d58e0380f31b018e",
+        "expectedRanges": [
+            {
+                "start": 69,
+                "end": 72
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9761,
+        "title": "[IR] Route static field reads outside the container through accessors",
+        "discussionMessages": [
+            "Would it be difficult for you to apply the additional suffix to all accessors generated on 2nd stage? This could make the naming of accessors more uniform and also increase desuggability.",
+            "Done"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/ir.inline/src/org/jetbrains/kotlin/ir/inline/SyntheticAccessorLowering.kt\n+++ b/compiler/ir/ir.inline/src/org/jetbrains/kotlin/ir/inline/SyntheticAccessorLowering.kt\n@@ -50,18 +50,6 @@\n )\n class SyntheticAccessorLowering(private val context: LoweringContext, isExecutedOnFirstPhase: Boolean = false) : FileLoweringPass {\n     /**\n-     * The name suffix of the accessors for static field reads outside the container generated on the second phase.\n-     *\n-     * Such reads in a KLIB produced with an older compiler may coexist with first-phase accessors of the same fields\n-     * (e.g. a read in the original body of a private inline function, which is kept in the KLIB, and an accessor for its copy\n-     * inlined into an internal inline function). The generator doesn't know about the deserialized accessors, so without the suffix\n-     * it would generate clashing duplicates. Accessors for inline functions don't get the suffix, since other modules that inline\n-     * these functions on the second phase refer to them by their names; they don't clash, since in a KLIB produced with\n-     * the inliner on the first phase non-private inline functions don't read fields directly.\n-     */\n-    private val staticFieldOutsideContainerAccessorNameSuffix = runIf(!isExecutedOnFirstPhase) { \"s\" }\n-\n-    /**\n      * Whether the visibility of a generated accessor should be narrowed from _public_ to _internal_ if an accessor is only used\n      * in _internal_ inline functions and therefore is not a part of public ABI.\n      * This \"narrowing\" is supposed to be used only during the first phase of compilation.\n@@ -75,7 +63,13 @@\n      */\n     private val emitExplicitApiModeWarnings = isExecutedOnFirstPhase\n \n-    private val accessorGenerator = KlibSyntheticAccessorGenerator(context)\n+    /**\n+     * Second-phase accessors get a name suffix, so they never clash with first-phase accessors deserialized from KLIBs.\n+     */\n+    private val accessorGenerator = KlibSyntheticAccessorGenerator(\n+        context,\n+        accessorNameSuffix = runIf(!isExecutedOnFirstPhase) { SECOND_PHASE_ACCESSOR_NAME_SUFFIX },\n+    )\n \n     override fun lower(irFile: IrFile) {\n         val transformer = Transformer(irFile)\n@@ -243,7 +237,7 @@\n                 if (!expression.isStaticFieldReadOutsideContainer())\n                     return super.visitGetField(expression, data = null)\n \n-                val accessor = getOrCreateGetterAccessor(expression, nameSuffix = staticFieldOutsideContainerAccessorNameSuffix)\n+                val accessor = getOrCreateGetterAccessor(expression)\n                 generatedAccessors.memoize(accessor, expression.symbol)\n                 return super.visitExpression(accessorGenerator.modifyGetterExpression(expression, accessor.symbol), data = null)\n             }\n@@ -258,15 +252,12 @@\n         }\n \n         /**\n-         * Generates and memoizes the accessor. The visibility can be narrowed later.\n+         * The visibility of the accessor can be narrowed later.\n          */\n-        private fun getOrCreateGetterAccessor(\n-            expression: IrGetField,\n-            nameSuffix: String? = null,\n-        ): IrSimpleFunction {\n+        private fun getOrCreateGetterAccessor(expression: IrGetField): IrSimpleFunction {\n             val targetField = expression.symbol.owner\n             val accessor = targetField.factory.stageController.restrictTo(targetField) {\n-                accessorGenerator.getSyntheticGetter(expression, null, nameSuffix)\n+                accessorGenerator.getSyntheticGetter(expression, null)\n             }\n             return accessor\n         }\n@@ -340,7 +331,9 @@\n     }\n \n     companion object {\n+        private const val SECOND_PHASE_ACCESSOR_NAME_SUFFIX = \"s\"\n+\n         private fun IrFunction.isNonLocalPrivateFunction(): Boolean =\n             isPrivate(visibility) && !isLocal\n \n         private fun IrField.isNonLocalBackingField(): Boolean =\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9761#discussion_r4554861953"
+    },
+    "label": "NEGATIVE",
+    "description": "Synthetic accessor lowering configures the shared generator with a suffix only in the second phase, consistently distinguishing new accessors from deserialized first-phase accessors.",
+    "provenance": {
+        "workItemId": "pr-9761-c43ef6bc71834551",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

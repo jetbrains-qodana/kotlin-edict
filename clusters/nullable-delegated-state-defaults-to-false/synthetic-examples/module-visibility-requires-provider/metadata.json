@@ -1,0 +1,6 @@
+{
+    "id": "module-visibility-requires-provider",
+    "fileName": "ModuleVisibilityProvider.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

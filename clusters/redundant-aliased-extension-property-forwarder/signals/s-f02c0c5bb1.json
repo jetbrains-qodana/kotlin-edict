@@ -1,0 +1,31 @@
+{
+    "id": "s-f02c0c5bb1",
+    "idempotencyKey": "pr-9898-4974d84c71aaabf2|1|POSITIVE|kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/CompilerOutput.kt|f689a75d6292ac33905343401c78e4e4113e47e0|77:78",
+    "fileRevision": {
+        "path": "kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/CompilerOutput.kt",
+        "revision": "f689a75d6292ac33905343401c78e4e4113e47e0",
+        "expectedRanges": [
+            {
+                "start": 77,
+                "end": 78
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9898,
+        "title": "[K/N] Remove the duplicate ObjCExportedInterface and cache-kind predicates",
+        "discussionMessages": [
+            "What do we need those wrappers for? Can we just remove them instead?",
+            "Only to limit the direct imports elsewhere. I've amended it with the version where the wrappers are removed."
+        ],
+        "diffPositiveToNegative": "--- a/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/CompilerOutput.kt\n+++ b/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/CompilerOutput.kt\n@@ -18,9 +18,6 @@\n import org.jetbrains.kotlin.konan.library.components.bitcode\n import org.jetbrains.kotlin.konan.library.linkerOpts\n import org.jetbrains.kotlin.konan.target.CompilerOutputKind\n-import org.jetbrains.kotlin.konan.target.isCache as targetIsCache\n-import org.jetbrains.kotlin.konan.target.isFullCache as targetIsFullCache\n-import org.jetbrains.kotlin.konan.target.isHeaderCache as targetIsHeaderCache\n import org.jetbrains.kotlin.konan.target.Family\n import org.jetbrains.kotlin.konan.target.supportsCoreSymbolication\n import org.jetbrains.kotlin.konan.target.supportsLibBacktrace\n@@ -71,15 +68,6 @@\n internal val NativeGenerationState.shouldLinkRuntimeNativeLibraries: Boolean\n     get() = producedLlvmModuleContainsStdlib && cacheDeserializationStrategy.containsRuntime\n \n-val CompilerOutputKind.isFullCache: Boolean\n-    get() = this.targetIsFullCache\n-\n-val CompilerOutputKind.isHeaderCache: Boolean\n-    get() = this.targetIsHeaderCache\n-\n-val CompilerOutputKind.isCache: Boolean\n-    get() = this.targetIsCache\n-\n internal fun produceCStubs(generationState: NativeGenerationState) {\n     generationState.cStubsManager.compile(\n             generationState.config.clang,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9898#discussion_r4597992555"
+    },
+    "label": "POSITIVE",
+    "description": "The backend redeclares the header-cache predicate as an extension that only forwards to the identical shared target predicate.",
+    "provenance": {
+        "workItemId": "pr-9898-4974d84c71aaabf2",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

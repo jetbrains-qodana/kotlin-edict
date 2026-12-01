@@ -1,0 +1,31 @@
+{
+    "id": "s-a5e509afca",
+    "idempotencyKey": "pr-9715-3b534ffa966adb34|1|NEGATIVE|plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuPropertyChecker.kt|e407ab95d0564f8255ae96927cbaf211fc12c6de|113:113",
+    "fileRevision": {
+        "path": "plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuPropertyChecker.kt",
+        "revision": "e407ab95d0564f8255ae96927cbaf211fc12c6de",
+        "expectedRanges": [
+            {
+                "start": 113,
+                "end": 113
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9715,
+        "title": "[AFU] Diagnose property delegation to atomics in another container",
+        "discussionMessages": [
+            "Speaking of local properties and delegates, one can declare something like:\n```\nfun foo() {\n    val bar by atomic(0)\n}\n```\n\nSo if the `delegateExpression` is not a `FirPropertyAccessExpression`, but a `FirFunctionCall` and the symbol is local property, and call's reference is the atomic factory (`isAtomicFactory`; or should we report any callable returning atomics?), then it's an error.\n\nWe can handle it in a follow-up PR, though.",
+            "Addressed by checking the delegate expression type and then the declaration locality before narrowing the delegate to property delegate."
+        ],
+        "diffPositiveToNegative": "--- a/plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuPropertyChecker.kt\n+++ b/plugins/atomicfu/atomicfu-compiler/src/org/jetbrains/kotlinx/atomicfu/compiler/diagnostic/AtomicfuPropertyChecker.kt\n@@ -98,24 +104,33 @@\n     }\n \n     context(context: CheckerContext, reporter: DiagnosticReporter)\n-    private fun checkDelegatedPropertyContainer(declaration: FirProperty) {\n+    private fun checkDelegatedProperty(declaration: FirProperty) {\n         val delegate = declaration.delegate\n-        val delegateExpression = if (delegate is FirWrappedDelegateExpression) delegate.expression else delegate\n-        val delegatePropertyAccess = delegateExpression as? FirPropertyAccessExpression ?: return\n-        // Check if the property delegate is an expression pointing to another property,\n-        val delegateProperty = delegatePropertyAccess.calleeReference.toResolvedPropertySymbol() ?: return\n-        // and check that that other property has an atomic type.\n-        if (delegateProperty.resolvedReturnType.classId?.isAtomicType() != true) return\n-        // At this point, we certainly are dealing with a property delegated to an atomic property.\n+        val delegateExpression = (if (delegate is FirWrappedDelegateExpression) delegate.expression else delegate)\n+            ?.unwrapSmartcastExpression()\n+        // Check if the delegate expression (whatever it is) has an atomic type.\n+        if (delegateExpression?.resolvedType?.classId?.isAtomicType() != true) return\n+\n+        // At this point, we certainly are dealing with a property delegated to an atomic.\n         if (declaration.symbol is FirLocalPropertySymbol) {\n-            // Explicitly report local properties delegated to atomic properties as forbidden because there is no scenario where they can\n-            // work. The delegate property can't be local, and if it's not local, it and our local property are definitely in different\n-            // containers. Even though the both cases produce their own diagnostics, reporting local delegated properties as unsupported\n-            // is a more targeted diagnostics.\n+            // Local properties delegated to atomics can never be compiled, whatever the delegate is:\n+            // - a local atomic property: it is itself reported with ATOMIC_LOCALS_ARE_FORBIDDEN;\n+            // - a non-local atomic property: it is necessarily in a different container than the local property;\n+            // - an atomic factory call (`by atomic(0)`): the backend reports ATOMIC_LOCALS_ARE_FORBIDDEN on it.\n+            // Report a dedicated diagnostic in the frontend, which is more targeted than the errors above\n+            // and surfaces the problem without having to run the backend.\n             reporter.reportOn(\n                 declaration.source,\n-                AtomicfuErrors.LOCALS_DELEGATED_TO_ATOMICS_ARE_FORBIDDEN,\n+                AtomicfuErrors.LOCAL_PROPERTIES_DELEGATED_TO_ATOMICS_ARE_FORBIDDEN,\n             )\n             return\n         }\n \n+        // Check if the property delegate is an expression pointing to another property.\n+        val delegatePropertyAccess = delegateExpression as? FirPropertyAccessExpression ?: return\n+        val delegateProperty = delegatePropertyAccess.calleeReference.toResolvedPropertySymbol() ?: return\n+\n+        val declarationOwner = declaration.symbol.getContainingSymbol(context.session)\n+        // Check if the property and its delegate are in the same container.\n+        if (declarationOwner != delegateProperty.getContainingSymbol(context.session)) {\n+            if (delegateProperty is FirLocalPropertySymbol) {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9715#discussion_r4564133640"
+    },
+    "label": "NEGATIVE",
+    "description": "Checking the delegate expression's resolved atomic type before narrowing to a property access lets the checker diagnose local properties delegated to atomic factory calls.",
+    "provenance": {
+        "workItemId": "pr-9715-3b534ffa966adb34",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

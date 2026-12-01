@@ -1,0 +1,6 @@
+{
+    "id": "direct-common-property-signature-read",
+    "fileName": "WasmDeserializer.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

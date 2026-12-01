@@ -1,0 +1,11 @@
+{
+    "id": "safe-pointer-creation-exception-becomes-null",
+    "fileName": "SymbolPointerGoldenOutput.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 11
+        }
+    ]
+}

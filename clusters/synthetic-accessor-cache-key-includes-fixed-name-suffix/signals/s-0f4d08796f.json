@@ -1,0 +1,31 @@
+{
+    "id": "s-0f4d08796f",
+    "idempotencyKey": "pr-9761-686ca9090c367e1e|0|POSITIVE|compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/lower/inline/SyntheticAccessorGenerator.kt|b5581d69f50045a195e6e864ebd1f19ca9f8e417|40:40",
+    "fileRevision": {
+        "path": "compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/lower/inline/SyntheticAccessorGenerator.kt",
+        "revision": "b5581d69f50045a195e6e864ebd1f19ca9f8e417",
+        "expectedRanges": [
+            {
+                "start": 40,
+                "end": 40
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9761,
+        "title": "[IR] Route static field reads outside the container through accessors",
+        "discussionMessages": [
+            "I think `nameSuffix` is not needed here as any accessor is expected to have the same suffix",
+            "Removed"
+        ],
+        "diffPositiveToNegative": "--- a/compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/lower/inline/SyntheticAccessorGenerator.kt\n+++ b/compiler/ir/backend.common/src/org/jetbrains/kotlin/backend/common/lower/inline/SyntheticAccessorGenerator.kt\n@@ -34,11 +34,7 @@\n     protected val context: Context,\n     protected val accessorNameSuffix: String? = null,\n ) {\n-    private data class AccessorKey(\n-        val parent: IrDeclarationParent,\n-        val superQualifierSymbol: IrClassSymbol?,\n-        val nameSuffix: String?,\n-    )\n+    private data class AccessorKey(val parent: IrDeclarationParent, val superQualifierSymbol: IrClassSymbol?)\n \n     protected class AccessorNameBuilder {\n         private val nameParts = mutableListOf(ACCESSOR_PREFIX)\n@@ -132,7 +128,7 @@\n         // cannot use the function symbol (A.g in the example) by itself as the key since there should be\n         // one accessor per dispatch receiver (i.e., parent of the accessor).\n         val functionMap = function.syntheticAccessors ?: hashMapOf<AccessorKey, IrFunction>().also { function.syntheticAccessors = it }\n-        return functionMap.getOrPut(AccessorKey(parent, superQualifierSymbol, accessorNameSuffix)) {\n+        return functionMap.getOrPut(AccessorKey(parent, superQualifierSymbol)) {\n             when (function) {\n                 is IrConstructor ->\n                     function.makeConstructorAccessor()\n@@ -209,7 +205,7 @@\n         val [field, parent] = extractFieldAndParent(expression, scopeInfo)\n         val getterMap =\n             field.getterSyntheticAccessors ?: hashMapOf<AccessorKey, IrSimpleFunction>().also { field.getterSyntheticAccessors = it }\n-        return getterMap.getOrPut(AccessorKey(parent, expression.superQualifierSymbol, accessorNameSuffix)) {\n+        return getterMap.getOrPut(AccessorKey(parent, expression.superQualifierSymbol)) {\n             makeGetterAccessor(field, parent, expression.superQualifierSymbol)\n         }\n     }\n@@ -269,7 +265,7 @@\n         val [field, parent] = extractFieldAndParent(expression, scopeInfo)\n         val setterMap =\n             field.setterSyntheticAccessors ?: hashMapOf<AccessorKey, IrSimpleFunction>().also { field.setterSyntheticAccessors = it }\n-        return setterMap.getOrPut(AccessorKey(parent, expression.superQualifierSymbol, accessorNameSuffix)) {\n+        return setterMap.getOrPut(AccessorKey(parent, expression.superQualifierSymbol)) {\n             makeSetterAccessor(field, parent, expression.superQualifierSymbol)\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9761#discussion_r4591612213"
+    },
+    "label": "POSITIVE",
+    "description": "The synthetic-accessor cache key includes a name suffix that is fixed for the generator and does not distinguish its accessors.",
+    "provenance": {
+        "workItemId": "pr-9761-686ca9090c367e1e",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

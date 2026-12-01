@@ -1,0 +1,30 @@
+{
+    "id": "s-3f61938afb",
+    "idempotencyKey": "pr-9202-c453463419609bf7|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationKmpMavenPublicationsIT.kt|53edb6fbc4cb939cdc3316467e8b8940fa585ad9|24:24",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationKmpMavenPublicationsIT.kt",
+        "revision": "53edb6fbc4cb939cdc3316467e8b8940fa585ad9",
+        "expectedRanges": [
+            {
+                "start": 24,
+                "end": 24
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9202,
+        "title": "KT-87614: Mark various Gradle integration tests with MustRunOnChangesInBuildToolsApi and Gradle",
+        "discussionMessages": [
+            "Should this one also have `@MustRunOnChangesInBuildToolsApi`, like the other ABI validation tests?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationKmpMavenPublicationsIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/abi/AbiValidationKmpMavenPublicationsIT.kt\n@@ -16,12 +16,12 @@\n import org.jetbrains.kotlin.gradle.plugin.diagnostics.KotlinToolingDiagnostics\n import org.jetbrains.kotlin.gradle.testbase.*\n import org.jetbrains.kotlin.test.TestMetadata\n-import org.jetbrains.kotlin.testFederation.MustRunOnChangesInGradle\n+import org.jetbrains.kotlin.testFederation.MustRunOnChangesInBuildToolsApi\n import kotlin.test.assertContains\n import kotlin.test.assertEquals\n \n @MppGradlePluginTests\n-@MustRunOnChangesInGradle\n+@MustRunOnChangesInBuildToolsApi\n class AbiValidationKmpMavenPublicationsIT : KGPBaseTest() {\n     @TestMetadata(\"base-kotlin-multiplatform-library\")\n     @GradleTest\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9202#discussion_r4583585172"
+    },
+    "label": "POSITIVE",
+    "description": "The multiplatform Maven-publication ABI validation suite is registered for Gradle changes rather than Build Tools API changes.",
+    "provenance": {
+        "workItemId": "pr-9202-c453463419609bf7",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

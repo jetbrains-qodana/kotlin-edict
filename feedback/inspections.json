@@ -104,6 +104,14 @@
         "precision": 1.0
     },
     {
+        "clusterId": "discarded-exceptions-in-golden-test-routines",
+        "digest": "93379b866c41ab62b7e1211677f89b18e70472e82cc9811d010bd6437eeb046c",
+        "path": "inspections/discarded-exceptions-in-golden-test-routines.inspection.kts",
+        "inspectionName": "Discarded exceptions in golden-test routines",
+        "inspectionDescription": "<html><body>\n<p>Reports empty or null-only catches and direct <code>runCatching { ... }.getOrNull()</code>\nconversions in routines that perform a recognized golden-file comparison, call such a routine,\nor are directly called by one in the same file. Immediate null guards such as <code>!!</code>,\n<code>checkNotNull</code>, and a throwing Elvis fallback are excluded. The check does not trace\nvalues into the comparison.</p>\n<p>Discarding failures can make a crash look like missing output. Let unexpected exceptions fail\nthe test, or preserve their details when the failure is part of the expected output.</p>\n</body></html>",
+        "precision": 1.0
+    },
+    {
         "clusterId": "fir-status-construction-needs-qualified-modality-and-visibility",
         "digest": "1a052311028b9bfbb3b675e6b083bdf60cefb91ca4d46d87bf234f50b68e3d6b",
         "path": "inspections/fir-status-construction-needs-qualified-modality-and-visibility.inspection.kts",
@@ -176,12 +184,28 @@
         "precision": 1.0
     },
     {
+        "clusterId": "mixed-tagged-codec-for-fixed-subtype",
+        "digest": "4da55bf2733b1eebcbdfd4db10b68ddb031bfbe1389a772c9b55fb308f56b929",
+        "path": "inspections/mixed-tagged-codec-for-fixed-subtype.inspection.kts",
+        "inspectionName": "Mixed tagged and direct codec use for a fixed subtype",
+        "inspectionDescription": "<html><body>\n<p>Reports a tagged dispatch call for a fixed subtype when another call in the same block or\nconstructor argument list invokes the same subtype handler directly. Calls qualified by a\nparameter must use the same parameter. It recognizes a writer dispatching on the runtime type and\nsupplying a tag to the branch wrapper, or a cast reader dispatching on a wrapper's tag parameter\nor the result of a recognized consuming scalar read.</p>\n<p>Review both sides of the codec before changing either call. Switching encodings can change the wire format.</p>\n</body></html>",
+        "precision": 1.0
+    },
+    {
         "clusterId": "native-interop-reuse-shared-array-factory-matcher",
         "digest": "5fa2e135448f5f99c33219248e45386461856f84031b917dec9e78e5e2d8b67b",
         "path": "inspections/native-interop-reuse-shared-array-factory-matcher.inspection.kts",
         "inspectionName": "IR array-factory checks using class or symbol identity",
         "inspectionDescription": "<html><body>\nReports class-identity checks for <code>Array.of</code> alongside the common IR array-factory helper,\nand Native IR spread checks that call a local identity-based matcher for <code>arrayOf</code> and <code>Array.of</code>.\nSkips a Native check when its <code>else</code> branch or the next guard after a direct return\nalready tests the shared matcher on the same call.\nPrefer <code>isArrayOfOrArrayDotOf()</code> where primitive-array factories are also allowed or have already\nbeen ruled out. The common helper recognizes primitive-array factories as well, so it is not a drop-in\nreplacement where the narrower contract matters.\n</body></html>",
         "precision": 0.8
+    },
+    {
+        "clusterId": "nullable-delegated-state-defaults-to-false",
+        "digest": "9e3b93751fcbead6e92711594274ba08f459dd0e221ad0d74a25d1b081ab9f77",
+        "path": "inspections/nullable-delegated-state-defaults-to-false.inspection.kts",
+        "inspectionName": "Nullable delegated state defaults to false",
+        "inspectionDescription": "<html><body>\nReports Boolean results that become false when a safe access encounters a null mutable delegated property.\nIt checks safe accesses whose nullable result is compared to a Boolean literal, defaulted to false,\nor guarded by an Elvis expression that returns false.\nIf the property is required for the decision, a null check that fails explicitly can distinguish\nmissing initialization from an ordinary false result.\n</body></html>",
+        "precision": 1.0
     },
     {
         "clusterId": "overgeneralized-aliased-annotation-comment",
@@ -224,6 +248,14 @@
         "precision": 1.0
     },
     {
+        "clusterId": "removal-todo-for-missing-annotation",
+        "digest": "413c478f94e52b34e6f6209b6ebc7b7c53de4b7bec58ec04f85be9f94ef304d6",
+        "path": "inspections/removal-todo-for-missing-annotation.inspection.kts",
+        "inspectionName": "Removal TODO for an annotation not applied here",
+        "inspectionDescription": "<html><body>\nReports an inline TODO on an annotation that asks to remove an annotation not applied directly to the same declaration.\nA different annotation may supply the named annotation indirectly; the inspection does not determine indirect effects.\nClarify where the annotation should be removed, or delete the TODO if it no longer applies.\n</body></html>",
+        "precision": 1.0
+    },
+    {
         "clusterId": "split-analysis-api-test-suites",
         "digest": "8ddb0240f29385bbdaa53e7540390ce80676b8c70befabd5e9cb11b86f0b6a49",
         "path": "inspections/split-analysis-api-test-suites.inspection.kts",
@@ -245,14 +277,6 @@
         "path": "inspections/syntax-id-holder-missing-kotlin-prefix.inspection.kts",
         "inspectionName": "Kotlin syntax token ID holder lacks the full Kotlin prefix",
         "inspectionDescription": "<html>\n<body>\n    Reports objects in the <code>org.jetbrains.kotlin</code> package namespace that store syntax token IDs\n    but whose names do not start with the full <code>Kotlin</code> prefix. The full language name distinguishes shared syntax-model\n    infrastructure from generic platform concepts and from PSI declarations conventionally\n    prefixed with <code>Kt</code>.\n</body>\n</html>",
-        "precision": 1.0
-    },
-    {
-        "clusterId": "top-level-internal-declaration-referenced-in-file",
-        "digest": "b74a9ae17864a5bcb1f0a9111b617506b3700808f3ef070edb79a8afac1406fe",
-        "path": "inspections/top-level-internal-declaration-referenced-in-file.inspection.kts",
-        "inspectionName": "Top-level internal declaration referenced in its file",
-        "inspectionDescription": "<html>\n<body>\n    Reports top-level Kotlin functions and properties that use <code>internal</code> visibility and are referenced\n    from the same file. A same-file reference can indicate that the declaration is a candidate for narrower\n    visibility; callers outside the file must still be considered before changing it to <code>private</code>.\n</body>\n</html>",
         "precision": 1.0
     }
 ]

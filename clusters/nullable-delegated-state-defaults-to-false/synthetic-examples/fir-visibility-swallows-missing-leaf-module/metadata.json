@@ -1,0 +1,11 @@
+{
+    "id": "fir-visibility-swallows-missing-leaf-module",
+    "fileName": "FirVisibilitySwallowsMissingLeafModule.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 131,
+            "end": 131
+        }
+    ]
+}

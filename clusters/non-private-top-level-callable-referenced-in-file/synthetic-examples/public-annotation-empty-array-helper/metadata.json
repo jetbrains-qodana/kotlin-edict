@@ -1,0 +1,12 @@
+{
+    "id": "public-annotation-empty-array-helper",
+    "fileName": "FirToConstantValueTransformer.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 37,
+            "end": 37
+        }
+    ],
+    "contextPath": "compiler/fir/fir-serialization/src/org/jetbrains/kotlin/fir/serialization/constant/FirToConstantValueTransformer.kt"
+}

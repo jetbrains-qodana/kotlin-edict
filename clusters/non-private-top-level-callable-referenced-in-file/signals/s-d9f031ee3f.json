@@ -1,0 +1,24 @@
+{
+    "id": "s-d9f031ee3f",
+    "idempotencyKey": "github.com/JetBrains/kotlin|top-level-internal-declaration-referenced-in-file|commit-c7a812a92a9d2497|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/NpmDependency.kt|c7a812a92a9d2497843e2863ff7ff55db156a259|76:76",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/NpmDependency.kt",
+        "revision": "c7a812a92a9d2497843e2863ff7ff55db156a259",
+        "expectedRanges": [
+            {
+                "start": 76,
+                "end": 76
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "c7a812a92a9d2497843e2863ff7ff55db156a259"
+    },
+    "label": "NEGATIVE",
+    "description": "The top-level file-version formatter is private to the file containing its only caller.",
+    "provenance": {
+        "workItemId": "commit-c7a812a92a9d2497"
+    },
+    "syntheticExampleId": "file-private-resolve-qualified-member-reference"
+}

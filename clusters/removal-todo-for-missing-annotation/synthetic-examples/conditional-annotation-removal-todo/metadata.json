@@ -1,0 +1,11 @@
+{
+    "id": "conditional-annotation-removal-todo",
+    "fileName": "ConditionalAnnotationRemovalTodo.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 3,
+            "end": 3
+        }
+    ]
+}

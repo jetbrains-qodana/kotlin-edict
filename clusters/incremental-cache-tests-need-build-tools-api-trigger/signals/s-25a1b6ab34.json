@@ -1,0 +1,42 @@
+{
+    "id": "s-25a1b6ab34",
+    "idempotencyKey": "pr-9202-d8acd45db464d4bb|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/BuildCacheIT.kt|43baf6d228cec526c3dbd9e2d013896ddc4b7b1a|193:193,222:222,263:263,317:317",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/BuildCacheIT.kt",
+        "revision": "43baf6d228cec526c3dbd9e2d013896ddc4b7b1a",
+        "expectedRanges": [
+            {
+                "start": 193,
+                "end": 193
+            },
+            {
+                "start": 222,
+                "end": 222
+            },
+            {
+                "start": 263,
+                "end": 263
+            },
+            {
+                "start": 317,
+                "end": 317
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9202,
+        "title": "KT-87614: Mark various Gradle integration tests with MustRunOnChangesInBuildToolsApi and Gradle",
+        "discussionMessages": [
+            "A bunch of checks here are about IC; should this be marked affected by Native or BTA?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/BuildCacheIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/BuildCacheIT.kt\n@@ -27,5 +27,7 @@\n import org.jetbrains.kotlin.statistics.metrics.BooleanMetrics\n+import org.jetbrains.kotlin.test.TestMetadata\n+import org.jetbrains.kotlin.testFederation.MustRunOnChangesInBuildToolsApi\n import org.jetbrains.kotlin.testFederation.MustRunOnChangesInGradle\n import org.junit.jupiter.api.DisplayName\n import org.junit.jupiter.api.io.TempDir\n import java.nio.file.Path\n@@ -182,5 +190,7 @@\n+    @TestMetadata(\"incrementalMultiproject\")\n     @DisplayName(\"Restore from build cache should not break incremental compilation\")\n     @GradleTest\n+    @MustRunOnChangesInBuildToolsApi\n     fun testIncrementalCompilationAfterCacheHit(gradleVersion: GradleVersion) {\n         project(\n             \"incrementalMultiproject\",\n@@ -209,5 +219,7 @@\n+    @TestMetadata(\"incrementalMultiproject\")\n     @DisplayName(\"Restore from build cache and consequent compilation error should not break incremental compilation\")\n     @GradleTest\n+    @MustRunOnChangesInBuildToolsApi\n     fun testIncrementalCompilationAfterCacheHitAndCompilationError(gradleVersion: GradleVersion) {\n         project(\n             \"incrementalMultiproject\",\n@@ -248,5 +260,7 @@\n+    @TestMetadata(\"kapt/kaptAvoidance\")\n     @DisplayName(\"A compilation error doesn't break kapt incremental compilation after restoring from build cache\")\n     @GradleTest\n+    @MustRunOnChangesInBuildToolsApi\n     fun testKaptIncrementalCompilationAfterCacheHitAndCompilationError(gradleVersion: GradleVersion) {\n         project(\n             \"kapt/kaptAvoidance\",\n@@ -300,5 +314,7 @@\n+    @TestMetadata(\"kapt/kaptAvoidance\")\n     @DisplayName(\"A compilation error doesn't break kapt incremental compilation in test sources after restoring from build cache\")\n     @GradleTest\n+    @MustRunOnChangesInBuildToolsApi\n     fun testKaptIncrementalCompilationInTestSourcesAfterCacheHit(gradleVersion: GradleVersion) {\n         project(\"kapt/kaptAvoidance\", gradleVersion) {\n             enableLocalBuildCache(localBuildCacheDir)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9202#discussion_r4347938156"
+    },
+    "label": "NEGATIVE",
+    "description": "Integration tests that verify incremental compilation after a build-cache hit are marked to run when the Build Tools API changes.",
+    "provenance": {
+        "workItemId": "pr-9202-d8acd45db464d4bb",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

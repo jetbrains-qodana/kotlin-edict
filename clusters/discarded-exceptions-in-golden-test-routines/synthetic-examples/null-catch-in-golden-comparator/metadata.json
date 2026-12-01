@@ -1,0 +1,11 @@
+{
+    "id": "null-catch-in-golden-comparator",
+    "fileName": "GoldenRenderTest.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 9
+        }
+    ]
+}

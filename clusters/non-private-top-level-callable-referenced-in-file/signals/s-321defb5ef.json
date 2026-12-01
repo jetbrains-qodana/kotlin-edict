@@ -1,0 +1,24 @@
+{
+    "id": "s-321defb5ef",
+    "idempotencyKey": "github.com/JetBrains/kotlin|top-level-internal-declaration-referenced-in-file|commit-c7a812a92a9d2497|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/NpmDependency.kt|2440b1efc63e936adb482e659bb37ee800f3e0d1|75:75",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/NpmDependency.kt",
+        "revision": "2440b1efc63e936adb482e659bb37ee800f3e0d1",
+        "expectedRanges": [
+            {
+                "start": 75,
+                "end": 75
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "c7a812a92a9d2497843e2863ff7ff55db156a259"
+    },
+    "label": "POSITIVE",
+    "description": "The top-level file-version formatter is internal although its only caller is in the same file.",
+    "provenance": {
+        "workItemId": "commit-c7a812a92a9d2497"
+    },
+    "syntheticExampleId": "file-local-resolve-static-member-reference"
+}

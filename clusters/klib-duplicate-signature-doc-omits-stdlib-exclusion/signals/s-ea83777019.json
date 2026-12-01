@@ -1,0 +1,33 @@
+{
+    "id": "s-ea83777019",
+    "idempotencyKey": "pr-9768-21490db891c2b82b|0|NEGATIVE|native/cinterop.deserialization/src/main/kotlin/org/jetbrains/kotlin/backend/konan/library/KlibDAG.kt|e670796b12d824469e676f60d7e22119bcb66c78|333:334",
+    "fileRevision": {
+        "path": "native/cinterop.deserialization/src/main/kotlin/org/jetbrains/kotlin/backend/konan/library/KlibDAG.kt",
+        "revision": "e670796b12d824469e676f60d7e22119bcb66c78",
+        "expectedRanges": [
+            {
+                "start": 333,
+                "end": 334
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9768,
+        "title": "KLIB: Report duplicated signatures when building KLIB DAG",
+        "discussionMessages": [
+            "/final",
+            "Since we don't index stdlib we won't detect duplicated signatures for it if any. Probably, not an issue, but it's worth noting that anyway.",
+            "Thanks. I'll update the KDoc on this property.",
+            "Done"
+        ],
+        "diffPositiveToNegative": "--- a/native/cinterop.deserialization/src/main/kotlin/org/jetbrains/kotlin/backend/konan/library/KlibDAG.kt\n+++ b/native/cinterop.deserialization/src/main/kotlin/org/jetbrains/kotlin/backend/konan/library/KlibDAG.kt\n@@ -327,8 +327,14 @@\n     /**\n      * Signatures that are declared in more than one library, mapped to the libraries that declare them.\n      *\n-     * Note: Each list holds at least two libraries. The libraries appear in the same order as in\n+     * Note 1: Each list holds at least two libraries. The libraries appear in the same order as in\n      * [KlibDAGBuilder.Parameters.libraries].\n+     *\n+     * Note 2: This map does not take stdlib into account, so clashes between stdlib and other libraries go\n+     * undetected. This is a side effect of an optimization: we don't extract signatures from stdlib, as it is\n+     * known to be a dependency of every library. In practice, such clashes are unlikely, because the `kotlin`\n+     * and `kotlinx.cinterop` packages are reserved for stdlib: the compiler rejects sources in the `kotlin`\n+     * package, and the cinterop tool rejects bindings in either of them.\n      */\n     private val duplicatedSignatures: MutableMap<IdSignature, MutableList<KotlinLibrary>> = hashMapOf()\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9768#discussion_r4590283673"
+    },
+    "label": "NEGATIVE",
+    "description": "The duplicate-signature index documents that standard-library signatures are not indexed, so clashes with the standard library go undetected.",
+    "provenance": {
+        "workItemId": "pr-9768-21490db891c2b82b",
+        "analysisBatchId": "afb953e4b8bec7018304b341"
+    }
+}

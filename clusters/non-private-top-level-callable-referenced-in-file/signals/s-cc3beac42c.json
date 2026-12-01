@@ -1,0 +1,24 @@
+{
+    "id": "s-cc3beac42c",
+    "idempotencyKey": "github.com/JetBrains/kotlin|top-level-internal-declaration-referenced-in-file|commit-cf8ab853c7b1502d|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/utils/compilerOptions.kt|cf8ab853c7b1502d0946801e06e06466ba77d364|53:53",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/utils/compilerOptions.kt",
+        "revision": "cf8ab853c7b1502d0946801e06e06466ba77d364",
+        "expectedRanges": [
+            {
+                "start": 53,
+                "end": 53
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "cf8ab853c7b1502d0946801e06e06466ba77d364"
+    },
+    "label": "NEGATIVE",
+    "description": "The top-level compiler-options helper is private to the file that contains all its callers.",
+    "provenance": {
+        "workItemId": "commit-cf8ab853c7b1502d"
+    },
+    "syntheticExampleId": "private-common-compiler-options-helper"
+}
