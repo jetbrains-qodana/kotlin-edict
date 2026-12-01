@@ -1,0 +1,23 @@
+{
+    "id": "f-7cf900226d0cd4d53fe4b341",
+    "clusterId": "boolean-accumulation-loop-can-use-any",
+    "inspectionDigest": "380d81dad855b0bb57a110f8179131f0d084627c7b72234f2011584178a2e8ed",
+    "pullRequest": {
+        "provider": "github",
+        "owner": "jetbrains-qodana",
+        "repository": "kotlin-edict",
+        "id": "13",
+        "url": "https://github.com/jetbrains-qodana/kotlin-edict/pull/13"
+    },
+    "revision": "378b2fbb678606aefa3481b48108696f669ff617",
+    "path": "compiler/util-io/src/org/jetbrains/kotlin/showcase/feedback/boolean-accumulation-loop-can-use-any/GuardedSearchFlagStillUsesAny.kt",
+    "lines": {
+        "start": 6,
+        "end": 6
+    },
+    "commentLine": 6,
+    "inspectionName": "Boolean accumulation loop can use any",
+    "inspectionDescription": "<html>\n<body>\nReports a mutable Boolean initialized to <code>false</code>, set to <code>true</code> by the\nsole statement of a <code>for</code> loop, and returned immediately afterwards. Such an\naccumulating search flag can be expressed directly with <code>any</code>, avoiding a mutable\nvariable and making the search intent explicit. A leading <code>!flag</code> guard is allowed.\nLoops that perform another action, reset the flag, or invoke an unqualified condition helper\nwhose repeated effects may be required are not reported.\n</body>\n</html>",
+    "message": "This loop only accumulates whether an element matches; express the search with any",
+    "createdAt": "2026-12-01T17:25:49.712337856Z"
+}

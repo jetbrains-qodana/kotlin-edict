@@ -1,0 +1,23 @@
+{
+    "id": "f-8c5ee8f3041ed07509b9b870",
+    "clusterId": "boolean-operator-sample-incomplete-truth-table",
+    "inspectionDigest": "573e89554b1ef069c5144cb723146736c760aae5b3977a90794f1687f53db0c5",
+    "pullRequest": {
+        "provider": "github",
+        "owner": "jetbrains-qodana",
+        "repository": "kotlin-edict",
+        "id": "13",
+        "url": "https://github.com/jetbrains-qodana/kotlin-edict/pull/13"
+    },
+    "revision": "378b2fbb678606aefa3481b48108696f669ff617",
+    "path": "libraries/tools/kotlin-tooling-core/src/test/kotlin/org/jetbrains/kotlin/showcase/feedback/boolean-operator-sample-incomplete-truth-table/BooleanAndIncompleteTruthTable.kt",
+    "lines": {
+        "start": 6,
+        "end": 6
+    },
+    "commentLine": 6,
+    "inspectionName": "Boolean operator sample has an incomplete or unordered truth table",
+    "inspectionDescription": "<html>\n<body>\nReports truth-table-like Kotlin samples for the Boolean infix functions\n<code>and</code>, <code>or</code>, and <code>xor</code> when their direct\nassertions do not cover all four literal operand combinations in the\ncanonical order: false/false, false/true, true/false, true/true.\n</body>\n</html>",
+    "message": "Boolean 'and' sample should cover all four literal operand combinations in canonical truth-table order",
+    "createdAt": "2026-12-01T17:25:49.712337856Z"
+}

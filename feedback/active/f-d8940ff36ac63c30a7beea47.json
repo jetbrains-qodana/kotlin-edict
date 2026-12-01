@@ -1,0 +1,23 @@
+{
+    "id": "f-d8940ff36ac63c30a7beea47",
+    "clusterId": "boolean-truth-table-comment-inside-assertions",
+    "inspectionDigest": "3b1b5e6e200d4e3e3e398020cc83a27e5da66be35a3d4a64e696160da06b1ba1",
+    "pullRequest": {
+        "provider": "github",
+        "owner": "jetbrains-qodana",
+        "repository": "kotlin-edict",
+        "id": "13",
+        "url": "https://github.com/jetbrains-qodana/kotlin-edict/pull/13"
+    },
+    "revision": "378b2fbb678606aefa3481b48108696f669ff617",
+    "path": "compiler/util-io/src/org/jetbrains/kotlin/showcase/feedback/boolean-truth-table-comment-inside-assertions/BooleanCommentWithMessage.kt",
+    "lines": {
+        "start": 11,
+        "end": 11
+    },
+    "commentLine": 11,
+    "inspectionName": "Boolean truth-table comment interrupts assertions",
+    "inspectionDescription": "<html>\n<body>\n    Reports comments placed between assertions that exercise the same Boolean operator with\n    literal operands. A comment that introduces a Boolean truth table belongs before the\n    assertion sequence so that it does not interrupt the table.\n</body>\n</html>",
+    "message": "Place the Boolean truth-table comment before the assertion sequence",
+    "createdAt": "2026-12-01T17:25:49.712337856Z"
+}
