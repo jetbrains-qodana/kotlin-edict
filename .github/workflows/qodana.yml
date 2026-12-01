@@ -10,9 +10,7 @@ jobs:
     # Only pull requests from branches of this repository run: a fork's pull request gets no secrets and a read-only token,
     # and it would still take a runner.
     if: github.event.pull_request.head.repo.full_name == github.repository
-    # The same runner as the daily Edict routine. The routine's TeamCity caches and sre-eqx-kata runner are not used here,
-    # because TeamCity artifacts are reachable only from JetBrains networks.
-    runs-on: ubuntu-24.04-gh-managed
+    runs-on: ubuntu-latest-4-cores-x64
     timeout-minutes: 120
     env:
       QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
@@ -30,6 +28,36 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Set up the JDK 17 toolchain
+        # As in setup-project: Gradle finds the JDK 17 toolchain of the Kotlin build through JDK_17_0.
+        shell: bash
+        run: |
+          echo "JDK_17_0=$JAVA_HOME" >> "$GITHUB_ENV"
+          echo "The runner has $(nproc) CPUs and $(free -g | awk '/^Mem:/ {print $2}') GiB of memory"
+      - name: Restore the Kotlin caches
+        # The same caches as setup-project's, but only restored: the Gradle and Kotlin/Native caches and the .idea files
+        # that the IDE's first Kotlin import creates, so the import starts from them. Nothing is saved from a pull request.
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ~/.gradle/jdks
+            ~/.konan
+            .idea/gradle.xml
+            .idea/modules.xml
+            .idea/modules
+            .idea/libraries
+            .idea/compiler.xml
+            .idea/misc.xml
+            .idea/jarRepositories.xml
+            .idea/workspace.xml
+          key: kotlin-${{ runner.os }}-${{ hashFiles('gradle.properties', 'kotlin-native/gradle.properties', 'gradle/libs.versions.toml', 'gradle/verification-metadata.xml', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: kotlin-${{ runner.os }}-
       - name: Install the nightly Qodana CLI
         # The same nightly CLI as the daily routine: the highest version among the -nightly releases.
         shell: bash
@@ -49,5 +77,11 @@ jobs:
       - uses: JetBrains/qodana-action@edict-master
         with:
           use-installed-cli: true
+          # Natively, as the daily routine runs its IDE: without --within-docker=false, `linter: qodana-jvm` runs in Docker,
+          # which sees neither the restored caches nor the nightly feed. -Xmx8g is the routine's heap: the default 70% of
+          # memory leaves too little for the Gradle daemon of the import.
+          args: --within-docker=false --property=-Xmx8g
+          # The Kotlin caches above are only restored; the action's own IDE cache is neither restored nor saved.
+          use-caches: false
           enable-edict-feedback: true
           upload-result: true
