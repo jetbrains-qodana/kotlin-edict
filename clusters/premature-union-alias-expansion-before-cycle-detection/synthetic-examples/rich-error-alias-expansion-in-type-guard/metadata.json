@@ -1,0 +1,11 @@
+{
+    "id": "rich-error-alias-expansion-in-type-guard",
+    "fileName": "RichErrorAliasExpansionInTypeGuard.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 13,
+            "end": 13
+        }
+    ]
+}

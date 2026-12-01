@@ -1,0 +1,32 @@
+{
+    "id": "s-5f45af746d",
+    "idempotencyKey": "pr-9466-8f12433592bf462f|4|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt|d188ae5f9e1fe04b95afb073aaa916ad57e19fb9|138:139",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt",
+        "revision": "d188ae5f9e1fe04b95afb073aaa916ad57e19fb9",
+        "expectedRanges": [
+            {
+                "start": 138,
+                "end": 139
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "while `none` can't really clash with any rendered type, maybe we can just not encode it here at all, if there is no receiver? ",
+            "It would be great to have an common approach here. Should we show an empty `context=[]` or `typeParameters=[]` ?",
+            "Yes, I would go then for omitting them too. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n@@ -135,1 +158,11 @@\n-    fun render(type: KaType): String = type.render(renderer, Variance.INVARIANT)\n+private fun callableSignature(declaration: KaCallableSymbol, kind: CallableKind): String {\n+\n+    fun <T> StringBuilder.printList(list: List<T>, name: String, transform: ((T) -> CharSequence)? = null) {\n+        if (list.isNotEmpty()) {\n+            append(name)\n+            append(\"=\")\n+            list.joinTo(this, prefix = \"[\", postfix = \"]\") { transform?.invoke(it) ?: it.toString() }\n+            append(\"; \")\n+        }\n+    }\n+\n@@ -136,7 +170,7 @@\n+        @OptIn(KaExperimentalApi::class) type.render(idTypeRenderer, Variance.INVARIANT)\n \n     return buildString {\n-        append(\"typeParameters=\")\n-        append(declaration.typeParameters.joinToString(prefix = \"[\", postfix = \"]\") { parameter ->\n+        append(\"kind=\").append(kind.id).append(\"; \")\n+\n+        printList(declaration.typeParameters, \"typeParameters\") { parameter ->\n             val bounds = parameter.upperBounds.map { render(it) }.sorted().joinToString(\" & \")\n-            \"${typeParameterNames.getValue(parameter)}: $bounds\"\n-        })\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4479596365"
+    },
+    "label": "POSITIVE",
+    "description": "The declaration-ID signature emits an empty type-parameter list field even when the callable declares no type parameters.",
+    "provenance": {
+        "workItemId": "pr-9466-8f12433592bf462f",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

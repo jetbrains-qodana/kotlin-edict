@@ -1,0 +1,56 @@
+{
+    "inspectionHash": "8ddb0240f29385bbdaa53e7540390ce80676b8c70befabd5e9cb11b86f0b6a49",
+    "exampleSetDigest": "c5544d49acc3dafe1a938b6c9039dc92529b2c20e9e2597f52a3cc9607e8f30a",
+    "examples": {
+        "duplicate-declaration-id-suite-registration": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "golden-assertion-same-default-extension": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "golden-diagnostics-collected-by-map": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "separate-declaration-id-errors-runner": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "split-suite-indirect-analysis-runner": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unified-declaration-id-golden-test": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/jPrRwj"
+    },
+    "inspectionName": "Split suites for shared Analysis API test behavior",
+    "inspectionDescription": "<html><body>\nReports a separately named test suite when it and the default suite in the same group use the same Analysis API test\nrunner and default model settings for different fixture directories. It also reports a golden-test hook with a\ndiagnostics query and an extra renderer argument when a sibling hook uses the same rendering function with that\nargument omitted and checks the same output extension. Review whether the fixtures can share a suite or the\nrunners can share their golden-test logic.\n</body></html>",
+    "tp": 4,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.888888888888889
+}

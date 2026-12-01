@@ -1,0 +1,11 @@
+{
+    "id": "psi-kind-assigned-through-apply-label",
+    "fileName": "LabeledApplyPsiConfiguration.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 9
+        }
+    ]
+}

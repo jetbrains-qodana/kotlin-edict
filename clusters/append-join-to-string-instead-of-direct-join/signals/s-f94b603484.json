@@ -1,0 +1,30 @@
+{
+    "id": "s-f94b603484",
+    "idempotencyKey": "pr-9466-ba5f0c0254bc562a|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt|d188ae5f9e1fe04b95afb073aaa916ad57e19fb9|139:139",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt",
+        "revision": "d188ae5f9e1fe04b95afb073aaa916ad57e19fb9",
+        "expectedRanges": [
+            {
+                "start": 139,
+                "end": 139
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "minor: `joinTo(StringBuilder, ...)` overload could be used here to save a bit on allocations"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n@@ -116,44 +149,47 @@\n-            is KaCallableSymbol -> current.typeParameters\n-            is KaNamedClassSymbol -> current.typeParameters\n-            else -> emptyList()\n-        }\n-        parameters.forEachIndexed { index, parameter -> names.putIfAbsent(parameter, \"T${depth}_$index\") }\n-        current = current.containingDeclaration\n+    var current: KaSymbol? = owner.containingSymbol\n+    while (current != null && current !is KaFileSymbol) {\n         depth++\n+        current = current.containingSymbol\n     }\n-    return names\n+    return \"<T${depth}_$index>\"\n }\n \n-/**\n- * Uses labeled fields and balanced type syntax so signatures can be inspected without decoding lengths.\n- * Names inside types and ObjC selector names are escaped, so they cannot introduce field separators.\n- */\n context(session: KaSession)\n-private fun callableSignature(declaration: KaCallableSymbol): String {\n-    val typeParameterNames = typeParameterNames(declaration)\n-    val renderer = idTypeRenderer(typeParameterNames)\n-    fun render(type: KaType): String = type.render(renderer, Variance.INVARIANT)\n+private fun callableSignature(declaration: KaCallableSymbol, kind: CallableKind): String {\n+\n+    fun <T> StringBuilder.printList(list: List<T>, name: String, transform: ((T) -> CharSequence)? = null) {\n+        if (list.isNotEmpty()) {\n+            append(name)\n+            append(\"=\")\n+            list.joinTo(this, prefix = \"[\", postfix = \"]\") { transform?.invoke(it) ?: it.toString() }\n+            append(\"; \")\n+        }\n+    }\n+\n+    fun render(type: KaType): String =\n+        @OptIn(KaExperimentalApi::class) type.render(idTypeRenderer, Variance.INVARIANT)\n \n     return buildString {\n-        append(\"typeParameters=\")\n-        append(declaration.typeParameters.joinToString(prefix = \"[\", postfix = \"]\") { parameter ->\n+        append(\"kind=\").append(kind.id).append(\"; \")\n+\n+        printList(declaration.typeParameters, \"typeParameters\") { parameter ->\n             val bounds = parameter.upperBounds.map { render(it) }.sorted().joinToString(\" & \")\n-            \"${typeParameterNames.getValue(parameter)}: $bounds\"\n-        })\n+            \"${typeParameterIdName(parameter)}: $bounds\"\n+        }\n+        printList(declaration.contextParameters, \"contextParameters\") { parameter ->\n+            render(parameter.returnType)\n+        }\n \n-        append(\"; context=\")\n-        append(declaration.contextParameters.joinToString(prefix = \"[\", postfix = \"]\") { render(it.returnType) })\n+        declaration.receiverType?.let { append(\"receiver=\").append(render(it)).append(\"; \") }\n \n-        append(\"; receiver=\").append(declaration.receiverType?.let { render(it) } ?: \"none\")\n         val parameters = (declaration as? KaFunctionSymbol)?.valueParameters.orEmpty()\n+        printList(parameters, \"parameters\") { parameter ->\n+            (if (parameter.isVararg) \"vararg \" else \"\") + render(parameter.returnType)\n+        }\n \n-        append(\"; parameters=\")\n-        append(parameters.joinToString(prefix = \"[\", postfix = \"]\") {\n-            (if (it.isVararg) \"vararg \" else \"\") + render(it.returnType)\n-        })\n-        append(\";\")\n-        if ((declaration as? KaNamedFunctionSymbol)?.isSuspend == true) append(\" suspend;\")\n-        if (declaration.isCompanion) append(\" companion;\")\n+        if ((declaration as? KaNamedFunctionSymbol)?.isSuspend == true) append(\"suspend; \")\n+        @OptIn(KaExperimentalApi::class)\n+        if (declaration.isCompanion) append(\"companion; \")\n \n         // ObjC overload resolution is selector-based, so two overloads can differ only in parameter\n         // names (unlike ordinary Kotlin overloads, where names never affect binary compatibility).\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4479531577"
+    },
+    "label": "POSITIVE",
+    "description": "Appending joinToString output to the signature builder allocates an intermediate string for the rendered type-parameter list.",
+    "provenance": {
+        "workItemId": "pr-9466-ba5f0c0254bc562a",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

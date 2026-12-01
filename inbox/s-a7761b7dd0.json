@@ -1,0 +1,31 @@
+{
+    "id": "s-a7761b7dd0",
+    "idempotencyKey": "pr-9466-d951c6569691cc74|1|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts|d188ae5f9e1fe04b95afb073aaa916ad57e19fb9|90:90",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts",
+        "revision": "d188ae5f9e1fe04b95afb073aaa916ad57e19fb9",
+        "expectedRanges": [
+            {
+                "start": 90,
+                "end": 90
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "why do we need `cli-base` and `:core:language.targets.jvm` here?",
+            "No, I'll remove"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts\n@@ -87,7 +82,4 @@\n     // Brings in the Analysis API test framework (via its testFixtures API) and the standalone-mode configurator.\n     testFixturesApi(testFixtures(project(\":analysis:analysis-api-standalone\")))\n-    testFixturesImplementation(project(\":compiler:cli-base\"))\n-    testFixturesImplementation(project(\":core:language.targets.jvm\"))\n-    testFixturesImplementation(intellijCore())\n     testFixturesApi(kotlinTest(\"junit5\"))\n     testFixturesImplementation(testFixtures(project(\":generators:test-generator\")))\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4480415635"
+    },
+    "label": "POSITIVE",
+    "description": "The analyzer's test fixtures declare a direct dependency on the JVM language-targets project that they do not need.",
+    "provenance": {
+        "workItemId": "pr-9466-d951c6569691cc74",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

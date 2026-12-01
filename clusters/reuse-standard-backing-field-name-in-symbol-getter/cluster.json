@@ -1,0 +1,5 @@
+{
+    "id": "reuse-standard-backing-field-name-in-symbol-getter",
+    "language": "Kotlin",
+    "status": "Pending"
+}

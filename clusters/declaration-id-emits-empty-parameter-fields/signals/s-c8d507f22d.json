@@ -1,0 +1,32 @@
+{
+    "id": "s-c8d507f22d",
+    "idempotencyKey": "pr-9466-8f12433592bf462f|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt|d188ae5f9e1fe04b95afb073aaa916ad57e19fb9|147:147",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt",
+        "revision": "d188ae5f9e1fe04b95afb073aaa916ad57e19fb9",
+        "expectedRanges": [
+            {
+                "start": 147,
+                "end": 147
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "while `none` can't really clash with any rendered type, maybe we can just not encode it here at all, if there is no receiver? ",
+            "It would be great to have an common approach here. Should we show an empty `context=[]` or `typeParameters=[]` ?",
+            "Yes, I would go then for omitting them too. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n@@ -145,4 +183,5 @@\n-        append(declaration.contextParameters.joinToString(prefix = \"[\", postfix = \"]\") { render(it.returnType) })\n+        declaration.receiverType?.let { append(\"receiver=\").append(render(it)).append(\"; \") }\n \n-        append(\"; receiver=\").append(declaration.receiverType?.let { render(it) } ?: \"none\")\n         val parameters = (declaration as? KaFunctionSymbol)?.valueParameters.orEmpty()\n+        printList(parameters, \"parameters\") { parameter ->\n+            (if (parameter.isVararg) \"vararg \" else \"\") + render(parameter.returnType)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4479596365"
+    },
+    "label": "POSITIVE",
+    "description": "A callable without a receiver still gets a receiver field containing the sentinel none in its declaration-ID signature.",
+    "provenance": {
+        "workItemId": "pr-9466-8f12433592bf462f",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-403b63bcb1",
+    "idempotencyKey": "pr-9466-bf69ed6539bae833|1|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt|29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72|266:266",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt",
+        "revision": "29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72",
+        "expectedRanges": [
+            {
+                "start": 266,
+                "end": 266
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "Probably it should be name `escaped`?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n@@ -200,21 +255,22 @@\n private fun hasObjCSelectorNames(symbol: KaFunctionSymbol): Boolean =\n     symbol.isObjCImported() || symbol.allOverriddenSymbols.any { it.isObjCImported() }\n \n-private fun ClassId.encode(): String = packageFqName.encode() + \"/\" + relativeClassName.encode()\n+private fun ClassId.escape(): String = packageFqName.escape() + \"/\" + relativeClassName.escape()\n \n-private fun FqName.encode(): String = pathSegments().joinToString(\".\") { it.asString().encodeName() }\n+private fun FqName.escape(): String = pathSegments().joinToString(\".\") { it.asString().escapeName() }\n \n /** The root package's name is empty, so it is identified by the `/` separator alone. */\n-private fun FqName.encodePackageId(): String = if (isRoot) \"/\" else encode()\n+private fun FqName.escapePackageId(): String = if (isRoot) \"/\" else escape()\n \n /** Normalize form encoding to preserve percent-encoded spaces and escaped structural separators. */\n-private fun String.encodeName(): String =\n+private fun String.escapeName(): String =\n     URLEncoder.encode(this, Charsets.UTF_8.name())\n         .replace(\"+\", \"%20\")\n         .replace(\".\", \"%2E\")\n         .replace(\"*\", \"%2A\")\n \n-private fun idTypeRenderer(parameters: Map<KaTypeParameterSymbol, String>): KaTypeRenderer =\n+@OptIn(KaExperimentalApi::class)\n+private val idTypeRenderer: KaTypeRenderer =\n     KaTypeRendererForSource.WITH_QUALIFIED_NAMES.with {\n         expandedTypeRenderingMode = KaExpandedTypeRenderingMode.RENDER_ABBREVIATED_TYPE\n         typeApproximator = KaRendererTypeApproximator.NO_APPROXIMATION\n@@ -251,5 +312,7 @@\n+                val classType = type as? KaClassType ?: return\n+                printer.append(classType.classId.packageFqName.escape()).append('/')\n                 printer.printCollection(qualifiers, separator = \".\") { qualifier ->\n-                    append(qualifier.name.asString().encodeName())\n+                    append(qualifier.name.asString().escapeName())\n                     printCollectionIfNotEmpty(qualifier.typeArguments, prefix = \"<\", postfix = \">\") {\n                         typeRenderer.typeProjectionRenderer.renderTypeProjection(analysisSession, it, typeRenderer, this)\n                     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4480374377"
+    },
+    "label": "NEGATIVE",
+    "description": "The declaration-ID name helper is named escapeName to describe its role in escaping names for the ID format.",
+    "provenance": {
+        "workItemId": "pr-9466-bf69ed6539bae833",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

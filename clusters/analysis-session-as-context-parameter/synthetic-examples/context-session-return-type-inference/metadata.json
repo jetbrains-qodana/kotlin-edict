@@ -1,0 +1,6 @@
+{
+    "id": "context-session-return-type-inference",
+    "fileName": "ContextSessionReturnTypeInference.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

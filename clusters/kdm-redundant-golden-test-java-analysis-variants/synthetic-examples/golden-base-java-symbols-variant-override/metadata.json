@@ -1,0 +1,11 @@
+{
+    "id": "golden-base-java-symbols-variant-override",
+    "fileName": "GoldenTestSupport.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 8,
+            "end": 11
+        }
+    ]
+}

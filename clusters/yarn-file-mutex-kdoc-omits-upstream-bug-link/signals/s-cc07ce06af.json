@@ -1,0 +1,36 @@
+{
+    "id": "s-cc07ce06af",
+    "idempotencyKey": "pr-10160-94ce80036d4f3d98|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/yarn/YarnBasics.kt|0dde70b001d0b0c7bc1c94b6264e25de5ab7fd91|28:28",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/yarn/YarnBasics.kt",
+        "revision": "0dde70b001d0b0c7bc1c94b6264e25de5ab7fd91",
+        "expectedRanges": [
+            {
+                "start": 28,
+                "end": 28
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10160,
+        "title": "[Gradle][Js, Wasm] Use file-based mutex for yarn",
+        "discussionMessages": [
+            "From the PR and the KT issue, I don't follow at all why the file lock would be better than the TCP socket lock that was used before. Both are a machine global resource and \n> may silently exit without doing anything on Node.js\n\nsounds like a timeout issue; why would this timeout not be an issue with a file lock?",
+            "It is a timeout issue indeed, but the timeout issue of Node.js server, not Yarn itself.\nSince Node.js 18+ Node.js sets up a server with the timeout. It leads to refusals of incoming connections if they only wait for a long time (60-90s) without reading and writing anything. After that Node.js refuses the connection with something written into the socket. This socket is never read by Yarn, and Yarn just silently exits (because it does not close socket correctly)\nNo such issue with files.",
+            "The problem with network is described by Adam in the issue. I thought it is better to keep only link to the issue instead of full description",
+            "> because it does not close socket correctly\n\nCan we reference a Yarn GitHub issue for this to make it clear that this file lock is a workaround for that?",
+            "IIUC eventually it is a yarn bug because you would expect it to not exit 0 if it was unable to acquire a lock for whatever reason",
+            "> IIUC eventually it is a yarn bug because you would expect it to not exit 0 if it was unable to acquire a lock for whatever reason\n\nYes, exactly. I will link this issue\nhttps://github.com/yarnpkg/yarn/issues/8960",
+            "Added, thanks"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/yarn/YarnBasics.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/yarn/YarnBasics.kt\n@@ -25,6 +25,7 @@\n      *\n      * The network mutex (`--mutex network`) is not used, because Yarn waiting for it may silently exit\n      * without doing anything on Node.js 18+ (KT-82693).\n+     * See https://github.com/yarnpkg/yarn/issues/8960.\n      */\n     private val mutexFile: File,\n ) : NpmApiExecution<YarnEnvironment> {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10160#discussion_r4718464533"
+    },
+    "label": "NEGATIVE",
+    "description": "The file-mutex workaround documentation links the upstream Yarn issue for the failure of the network mutex.",
+    "provenance": {
+        "workItemId": "pr-10160-94ce80036d4f3d98",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

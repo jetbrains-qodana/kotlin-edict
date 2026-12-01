@@ -1,0 +1,12 @@
+{
+    "id": "resolve-symbols-session-receiver",
+    "fileName": "ResolveSymbolsSessionReceiver.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 30,
+            "end": 30
+        }
+    ],
+    "contextPath": "analysis/analysis-api-fir/testFixtures/org/jetbrains/kotlin/analysis/api/fir/test/cases/components/resolver/AbstractResolveSymbolTest.kt"
+}

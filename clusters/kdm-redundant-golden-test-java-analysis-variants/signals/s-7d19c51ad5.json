@@ -35,5 +35,6 @@
     "provenance": {
         "workItemId": "pr-9280-4d3477a48430decb",
         "analysisBatchId": "15da8d6cfcd43c341e74bb57"
-    }
+    },
+    "syntheticExampleId": "plain-golden-test-base-with-direct-file-assertion"
 }

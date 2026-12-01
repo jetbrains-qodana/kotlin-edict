@@ -1,0 +1,34 @@
+{
+    "id": "s-7838f6a15a",
+    "idempotencyKey": "pr-9466-93dc90be57fed9dc|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt|65b9f3a64682c8bd5df2c7f8f8d05b7b364e6eaa|58:58",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt",
+        "revision": "65b9f3a64682c8bd5df2c7f8f8d05b7b364e6eaa",
+        "expectedRanges": [
+            {
+                "start": 58,
+                "end": 58
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "Mostly minor remarks and a bunch of questions to better understand the intention in some places.",
+            "Why it worked without them before? Or am I missing something?",
+            " It affects only the diagnostics. AA does not depend on `LanguageSettingsDirectives`. By the same reasoning, it works in Dokka without any flags.",
+            "Ah, okay, thanks!\nMaybe we should provide them in the same way as in the compiler via the `// LANGUAGE` directive? Just for consistency?\nAlso, it will allow us to better encapsulate testing of experimental features in the future?",
+            "Oh... I forgot about this directive. "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n@@ -31,17 +31,16 @@\n import org.jetbrains.kotlin.psi.KtTypeParameter\n import org.jetbrains.kotlin.psi.psiUtil.parentsWithSelf\n-import org.jetbrains.kotlin.test.builders.TestConfigurationBuilder\n-import org.jetbrains.kotlin.test.directives.LanguageSettingsDirectives\n import org.jetbrains.kotlin.test.services.TestServices\n \n /**\n- * Compares the unhashed declaration IDs of every symbol reachable from the fixture with a golden `.txt` file,\n- * in source order, and checks that each ID identifies a single declaration.\n+ * Compares the declaration IDs — unhashed and hashed — of every symbol reachable from the fixture with golden\n+ * files, in source order, and checks that each ID identifies a single declaration.\n  *\n- * Declarations that the compiler reports ERROR diagnostics on get those diagnostics appended to their line in\n- * the golden file. This pins down how declaration ID generation behaves on code that does not compile:\n- * erroneous declarations still get IDs, and the IDs stay unique even when the errors are about declarations\n- * clashing.\n+ * The unhashed IDs go to `<name>.txt`, the hashed ones to `<name>.hashed.txt`; line-by-line, the two files\n+ * correspond, so a signature change shows as the same affected lines in both. Declarations that the compiler\n+ * reports ERROR diagnostics on get those diagnostics appended to their line in the golden files. This pins\n+ * down how declaration ID generation behaves on code that does not compile: erroneous declarations still get\n+ * IDs, and the IDs stay unique even when the errors are about declarations clashing.\n  *\n  * Runs on the Analysis API test framework in standalone mode, matching the sessions the KDM analyzer itself\n  * creates.\n@@ -51,13 +50,6 @@\n         object : AnalysisApiTestConfigurator by StandaloneModeConfigurator() {\n             override val testPrefixes: List<String> = emptyList()\n         }\n-\n-    override fun configureTest(builder: TestConfigurationBuilder) {\n-        super.configureTest(builder)\n-        builder.defaultDirectives {\n-            LanguageSettingsDirectives.LANGUAGE with listOf(\"+CompanionBlocks\", \"+CompanionExtensions\")\n-        }\n-    }\n \n     override fun doTestByMainModuleAndOptionalMainFile(\n         mainFile: KtFile?,\n@@ -65,7 +57,7 @@\n         testServices: TestServices,\n     ) {\n         val contextFile = mainFile ?: mainModule.ktFiles.firstOrNull() ?: error(\"The fixture must contain a Kotlin file\")\n-        val actual = analyzeForTest(contextFile) {\n+        analyzeForTest(contextFile) {\n             val errorsByDeclaration = HashMap<PsiElement, MutableList<String>>()\n             for (file in mainModule.psiFiles.filterIsInstance<KtFile>()) {\n                 for (diagnostic in @OptIn(KaExperimentalApi::class) file.diagnostics()) {\n@@ -74,7 +66,9 @@\n                     errorsByDeclaration.getOrPut(declaration) { mutableListOf() }.add(diagnostic.factoryName)\n                 }\n             }\n-            dumpUnhashedIds(mainModule.psiFiles, errorsByDeclaration)\n+            val unhashed = dumpDeclarationIds(mainModule.psiFiles, errorsByDeclaration, hashSignature = false)\n+            assertEqualsToTestOutputFile(unhashed, \".txt\")\n+            val hashed = dumpDeclarationIds(mainModule.psiFiles, errorsByDeclaration, hashSignature = true)\n+            assertEqualsToTestOutputFile(hashed, \".hashed.txt\")\n         }\n-        assertEqualsToTestOutputFile(actual, \".txt\", variantChain = dokkaJavaSymbolsVariantChain)\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4599723875"
+    },
+    "label": "POSITIVE",
+    "description": "The golden-test base class enables experimental companion features for every fixture instead of scoping language directives to fixtures that need them.",
+    "provenance": {
+        "workItemId": "pr-9466-93dc90be57fed9dc",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

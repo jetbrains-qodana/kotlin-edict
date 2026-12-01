@@ -1,0 +1,11 @@
+{
+    "id": "redundant-imperative-lookup-comment",
+    "fileName": "RedundantImperativeLookupComment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 6
+        }
+    ]
+}

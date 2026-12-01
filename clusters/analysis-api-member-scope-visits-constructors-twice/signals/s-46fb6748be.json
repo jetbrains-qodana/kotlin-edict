@@ -1,0 +1,30 @@
+{
+    "id": "s-46fb6748be",
+    "idempotencyKey": "pr-9466-c2020ca4ebbbd1a6|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt|d188ae5f9e1fe04b95afb073aaa916ad57e19fb9|80:81",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt",
+        "revision": "d188ae5f9e1fe04b95afb073aaa916ad57e19fb9",
+        "expectedRanges": [
+            {
+                "start": 80,
+                "end": 81
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "this line is redundant, as `declarations` includes `constructors`"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n@@ -59,46 +90,34 @@\n+ * reads like the test data it was generated from. Each file first contributes the ID of its package; files\n  * sharing a package contribute it once, at the first file that declares it. Symbols with no declaration of their\n  * own (default constructors, enum `values`/`valueOf`/`entries`, synthetic Java properties) follow the class body\n- * that owns them. The order of the files themselves is not part of the contract.\n+ * that owns them; property accessors have no ID and are skipped. The order of the files themselves is not part\n+ * of the contract.\n+ *\n+ * When [errorsByDeclaration] is supplied, every line whose declaration has compiler errors gets them appended\n+ * after the ID, as `// ERROR_NAME, ...`.\n  */\n-private fun KaSession.dumpUnhashedIds(files: Collection<PsiFile>): String {\n+context(session: KaSession)\n+internal fun dumpDeclarationIds(\n+    files: Collection<PsiFile>,\n+    errorsByDeclaration: Map<PsiElement, List<String>> = emptyMap(),\n+    hashSignature: Boolean,\n+): String {\n     // ID -> the real PSI of every visited declaration. Compiler-generated symbols (default constructors,\n     // enum `values`/`entries`, synthetic Java properties) and packages have no real PSI; the generated symbols\n     // are reached exactly once, through member scopes.\n     val ids = LinkedHashMap<String, MutableList<PsiElement?>>()\n     fun add(symbol: KaSymbol) {\n         try {\n-            generateDeclarationId(symbol, hashSignature = false)?.let { id ->\n-                ids.getOrPut(id) { mutableListOf() }.add(symbol.realPsi)\n-            }\n-        } catch (_: IllegalArgumentException) {\n+            val id = generateDeclarationId(symbol, hashSignature = hashSignature)\n+            ids.getOrPut(id) { mutableListOf() }.add(symbol.realPsi)\n+        } catch (e: IllegalArgumentException) {\n+            error(\"Failed to generate a declaration ID for $symbol: ${e.message}\")\n         }\n     }\n \n-    // Visiting the class scopes also picks up symbols with no declaration in the source; symbols already\n-    // reached through PSI are kept once by [ids].\n-    fun addClassScopeSymbols(classSymbol: KaNamedClassSymbol) {\n-        classSymbol.combinedDeclaredMemberScope.declarations.forEach(::add)\n-        classSymbol.combinedDeclaredMemberScope.constructors.forEach(::add)\n-        classSymbol.defaultType.syntheticJavaPropertiesScope\n-            ?.getCallableSignatures()\n-            ?.forEach { add(it.symbol) }\n-    }\n+    // Scopes do not promise source order, so it is restored here. A stable sort keeps symbols with no PSI\n+    // (compiler-generated) after the declarations of the class that owns them, in scope order.\n+    fun KaSymbol.sourceOrderKey(): Int = realPsi?.textOffset ?: Int.MAX_VALUE\n \n-    fun walkKtDeclaration(declaration: KtDeclaration) {\n-        val symbol = declaration.symbol\n+    fun walkDeclaration(symbol: KaDeclarationSymbol) {\n         add(symbol)\n-        if (symbol is KaPropertySymbol) {\n-            symbol.getter?.let(::add)\n-            symbol.setter?.let(::add)\n-        }\n-        if (declaration is KtClassOrObject) {\n-            // The primary constructor is declared in the class header, before the body declarations.\n-            declaration.primaryConstructor?.let { add(it.symbol) }\n-            declaration.declarations.forEach { walkKtDeclaration(it) }\n-        }\n-        if (symbol is KaNamedClassSymbol) addClassScopeSymbols(symbol)\n-    }\n-\n-    fun walkJavaClass(psiClass: PsiClass) {\n-        val classSymbol = psiClass.namedClassSymbol ?: return\n-        add(classSymbol)\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4480585696"
+    },
+    "label": "POSITIVE",
+    "description": "The class member scope is traversed once for all declarations and again for constructors, even though declarations already includes constructors.",
+    "provenance": {
+        "workItemId": "pr-9466-c2020ca4ebbbd1a6",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

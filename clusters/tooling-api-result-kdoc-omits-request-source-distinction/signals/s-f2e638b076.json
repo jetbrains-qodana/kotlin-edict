@@ -1,0 +1,32 @@
+{
+    "id": "s-f2e638b076",
+    "idempotencyKey": "pr-9881-be40cc3a936a88a7|0|NEGATIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsToolingApi.kt|4e7dc5fc4f7e71a2331f5d29ed4dd76a51857953|52:53",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsToolingApi.kt",
+        "revision": "4e7dc5fc4f7e71a2331f5d29ed4dd76a51857953",
+        "expectedRanges": [
+            {
+                "start": 52,
+                "end": 53
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9881,
+        "title": "[Gradle] Serve the import models through a Tooling API builder",
+        "discussionMessages": [
+            "What is the difference between `enumeratedResponses` and `probeResponses`?",
+            "`enumeratedResponses` holds results for enumerated requests, and `probeResponses` holds responses for explicit custom requests tests send, e.g. to check errors",
+            "Maybe worth to add it into KDoc"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsToolingApi.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/importModelsToolingApi.kt\n@@ -18,7 +18,6 @@\n /**\n  * One model request the project serves, as the Tooling API client sees it:\n  * the model id and its serialized parameters, or null when the request has none.\n- * A Tooling API model value, so an interface; [KotlinImportModelRequestImpl] carries the values.\n  */\n interface KotlinImportModelRequest : Serializable {\n     val modelId: String?\n@@ -32,7 +31,6 @@\n \n /**\n  * The requests a project serves, fetched through [exposeKotlinImportModelRequests].\n- * A Tooling API model type, so an interface; [KotlinImportModelRequestsImpl] carries the values.\n  */\n interface KotlinImportModelRequests : Serializable {\n     val requests: List<KotlinImportModelRequest>\n@@ -51,6 +49,8 @@\n /**\n  * The responses of one Tooling API walk: one per enumerated request, one per probe request,\n  * plus the bytes of the call that passes no request at all.\n+ * Enumerated requests come from the project's own [KotlinImportModelProducer.enumerateRequests] list;\n+ * probe requests are explicit custom requests the test sends, e.g. to check error responses.\n  */\n class KotlinImportModelsBuildActionResult(\n     val enumeratedResponses: List<KotlinImportModelResponse>,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9881#discussion_r4709149987"
+    },
+    "label": "NEGATIVE",
+    "description": "The result type's KDoc distinguishes responses for requests enumerated by the project from responses for explicit probes supplied by the test.",
+    "provenance": {
+        "workItemId": "pr-9881-be40cc3a936a88a7",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

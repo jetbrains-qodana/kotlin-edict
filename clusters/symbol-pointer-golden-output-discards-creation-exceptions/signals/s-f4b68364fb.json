@@ -1,0 +1,30 @@
+{
+    "id": "s-f4b68364fb",
+    "idempotencyKey": "pr-9466-e936f21e7c5b97f1|1|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt|29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72|113:114",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt",
+        "revision": "29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72",
+        "expectedRanges": [
+            {
+                "start": 113,
+                "end": 114
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "well, why we ignore exception here??"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n@@ -73,4 +111,7 @@\n-        } catch (_: IllegalArgumentException) {\n+            val id = generateDeclarationId(symbol, hashSignature = hashSignature)\n+            ids.getOrPut(id) { mutableListOf() }.add(symbol.realPsi)\n+        } catch (e: IllegalArgumentException) {\n+            error(\"Failed to generate a declaration ID for $symbol: ${e.message}\")\n         }\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4480553803"
+    },
+    "label": "NEGATIVE",
+    "description": "The golden test fails on IllegalArgumentException from declaration ID generation and reports the offending symbol and the exception message.",
+    "provenance": {
+        "workItemId": "pr-9466-e936f21e7c5b97f1",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

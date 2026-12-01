@@ -1,7 +1,8 @@
 {
     "id": "kdoc-repeats-implementation-details",
     "language": "Kotlin",
-    "status": "Generated",
+    "status": "Pending",
+    "predecessorId": "kdoc-repeats-implementation-details",
     "promotions": [
         {
             "id": "p-b13eba4696c629e137d67336",

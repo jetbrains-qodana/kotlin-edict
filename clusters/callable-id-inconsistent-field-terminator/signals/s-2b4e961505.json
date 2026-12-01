@@ -1,0 +1,31 @@
+{
+    "id": "s-2b4e961505",
+    "idempotencyKey": "pr-9466-8f5c1db511261eff|1|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt|29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72|197:198",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt",
+        "revision": "29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72",
+        "expectedRanges": [
+            {
+                "start": 197,
+                "end": 198
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "Mostly minor remarks and a bunch of questions to better understand the intention in some places.",
+            "minor: we could add `; ` in the end for consistency with other parameters."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n@@ -140,3 +157,12 @@\n context(session: KaSession)\n private fun callableSignature(declaration: KaCallableSymbol, kind: CallableKind): String {\n \n+    fun <T> StringBuilder.printList(list: List<T>, name: String, transform: ((T) -> CharSequence)? = null) {\n+        if (list.isNotEmpty()) {\n+            append(name)\n+            append(\"=\")\n+            list.joinTo(this, prefix = \"[\", postfix = \"]\") { transform?.invoke(it) ?: it.toString() }\n+            append(\"; \")\n+        }\n+    }\n+\n@@ -179,7 +194,8 @@\n         // ObjC overload resolution is selector-based, so two overloads can differ only in parameter\n         // names (unlike ordinary Kotlin overloads, where names never affect binary compatibility).\n         if (declaration is KaFunctionSymbol && hasObjCSelectorNames(declaration)) {\n-            append(\"objcParameterNames=\")\n-            parameters.joinTo(this, prefix = \"[\", postfix = \"]\") { it.name.asString().escapeName() }\n+            printList(parameters, \"objcParameterNames\") {\n+                it.name.asString().escapeName()\n+            }\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4599400738"
+    },
+    "label": "NEGATIVE",
+    "description": "When present, the Objective-C selector parameter-name list is rendered with the same semicolon-and-space terminator as other signature lists.",
+    "provenance": {
+        "workItemId": "pr-9466-8f5c1db511261eff",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

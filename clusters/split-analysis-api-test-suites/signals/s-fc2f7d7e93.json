@@ -1,0 +1,34 @@
+{
+    "id": "s-fc2f7d7e93",
+    "idempotencyKey": "pr-9466-825260d0a93dc411|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/GenerateDocumentationAnalyzerTests.kt|65b9f3a64682c8bd5df2c7f8f8d05b7b364e6eaa|37:38",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/GenerateDocumentationAnalyzerTests.kt",
+        "revision": "65b9f3a64682c8bd5df2c7f8f8d05b7b364e6eaa",
+        "expectedRanges": [
+            {
+                "start": 37,
+                "end": 38
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "Mostly minor remarks and a bunch of questions to better understand the intention in some places.",
+            "Do we really need to split them?\nI mean, currently, `escapedNames` contains error diagnostics while it's in `declarationIds`, so I'm missing a reason for having two tests and two folders...",
+            "There is no strict separation, so we simply avoid too many tests in the same folder.",
+            "But then we can have nested folders in test data with just a single root `declarationIds` and a single **test** for it, and an `error` subfolder with definitely problematic cases?\n\nI just don't understand why we need separate test here."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/GenerateDocumentationAnalyzerTests.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/GenerateDocumentationAnalyzerTests.kt\n@@ -10,33 +10,36 @@\n fun main(args: Array<String>) {\n     generateTestGroupSuiteWithJUnit5(args) {\n         testGroup(\n-            testsRoot = \"libraries/tools/kotlin-documentation-model/analyzer/src/tests-gen\",\n-            testDataRoot = \"libraries/tools/kotlin-documentation-model/analyzer/src/test/resources/testData/analyzer\",\n+            testsRoot = args[0],\n+            testDataRoot = \"libraries/tools/kotlin-documentation-model/analyzer/src/testData\",\n         ) {\n             testClass<AbstractProjectsGoldenTest> {\n                 model(\"projects\")\n             }\n             testClass<AbstractKdmTypesGoldenTest> {\n-                model(\"types\")\n+                model(\"elementFields/types\")\n+            }\n+            testClass<AbstractAnnotationsGoldenTest> {\n+                model(\"elementFields/annotations\")\n+            }\n+            testClass<AbstractDeprecatedGoldenTest> {\n+                model(\"elementFields/deprecated\")\n+            }\n+            testClass<AbstractSinceGoldenTest> {\n+                model(\"elementFields/since\")\n+            }\n+            testClass<AbstractThrowsGoldenTest> {\n+                model(\"elementFields/throws\")\n             }\n-            // ElementFieldsGoldenTestGenerated compares one selected KdElement field per fixture.\n-            testClass<AbstractElementFieldsGoldenTest> {\n-                model(\"elementFields\")\n+            testClass<AbstractOverridensGoldenTest> {\n+                model(\"elementFields/overridens\")\n             }\n             testClass<AbstractKdmKotlinSourceRoundTripTest> {\n                 model(\"roundTrip\")\n             }\n-            testClass<AbstractKdmJavaSourceRoundTripTest> {\n-                model(\"roundTrip\", extension = \"java\")\n-            }\n             testClass<AbstractUniqueDeclarationIdGoldenTest> {\n                 model(\"declarationIds\")\n             }\n-            // Same abstract class as declarationIds, kept as a separate generated class so the\n-            // erroneous-declaration fixtures stay in their own test data directory.\n-            testClass<AbstractUniqueDeclarationIdGoldenTest>(suiteTestClassName = \"DeclarationIdErrorsGoldenTestGenerated\") {\n-                model(\"declarationIdErrors\")\n-            }\n         }\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4599742815"
+    },
+    "label": "POSITIVE",
+    "description": "The generator registers a second suite of the same declaration-ID test class solely to group erroneous fixtures, although the main suite already handles fixtures with diagnostics.",
+    "provenance": {
+        "workItemId": "pr-9466-825260d0a93dc411",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    },
+    "syntheticExampleId": "duplicate-declaration-id-suite-registration"
+}

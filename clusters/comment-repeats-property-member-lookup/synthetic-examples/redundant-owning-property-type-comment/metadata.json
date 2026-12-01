@@ -1,0 +1,11 @@
+{
+    "id": "redundant-owning-property-type-comment",
+    "fileName": "RedundantOwningPropertyTypeComment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 42,
+            "end": 42
+        }
+    ]
+}

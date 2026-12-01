@@ -1,0 +1,11 @@
+{
+    "id": "rich-error-alias-expansion-in-bound-when-subject",
+    "fileName": "RichErrorAliasExpansionInBoundWhenSubject.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 11
+        }
+    ]
+}

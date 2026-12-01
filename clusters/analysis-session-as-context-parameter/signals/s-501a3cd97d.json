@@ -1,0 +1,31 @@
+{
+    "id": "s-501a3cd97d",
+    "idempotencyKey": "pr-9466-2dcd55b0beb111ff|1|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt|29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72|99:100",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt",
+        "revision": "29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72",
+        "expectedRanges": [
+            {
+                "start": 99,
+                "end": 100
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "the function should use context parameter `context(sessions: KaSession)` and import extensions, as this is the correct way to use AA"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n@@ -47,4 +58,5 @@\n     ) {\n         val contextFile = mainFile ?: mainModule.ktFiles.firstOrNull() ?: error(\"The fixture must contain a Kotlin file\")\n-        val actual = analyzeForTest(contextFile) {\n-            with(useSiteSession) { dumpUnhashedIds(mainModule.psiFiles) }\n+        analyzeForTest(contextFile) {\n+            val errorsByDeclaration = HashMap<PsiElement, MutableList<String>>()\n+            for (file in mainModule.psiFiles.filterIsInstance<KtFile>()) {\n@@ -51,2 +66,8 @@\n+                    errorsByDeclaration.getOrPut(declaration) { mutableListOf() }.add(diagnostic.factoryName)\n+                }\n+            }\n+            val unhashed = dumpDeclarationIds(mainModule.psiFiles, errorsByDeclaration, hashSignature = false)\n+            assertEqualsToTestOutputFile(unhashed, \".txt\")\n+            val hashed = dumpDeclarationIds(mainModule.psiFiles, errorsByDeclaration, hashSignature = true)\n+            assertEqualsToTestOutputFile(hashed, \".hashed.txt\")\n         }\n-        assertEqualsToTestOutputFile(actual, \".txt\")\n@@ -62,2 +96,8 @@\n+ * When [errorsByDeclaration] is supplied, every line whose declaration has compiler errors gets them appended\n+ * after the ID, as `// ERROR_NAME, ...`.\n  */\n-private fun KaSession.dumpUnhashedIds(files: Collection<PsiFile>): String {\n+context(session: KaSession)\n+internal fun dumpDeclarationIds(\n+    files: Collection<PsiFile>,\n+    errorsByDeclaration: Map<PsiElement, List<String>> = emptyMap(),\n+    hashSignature: Boolean,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4480483224"
+    },
+    "label": "NEGATIVE",
+    "description": "The declaration-ID dump helper declares the Analysis API session as a context parameter and is called directly from the active analysis block.",
+    "provenance": {
+        "workItemId": "pr-9466-2dcd55b0beb111ff",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    },
+    "syntheticExampleId": "dump-declaration-ids-with-session-context"
+}

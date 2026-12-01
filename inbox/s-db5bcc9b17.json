@@ -1,0 +1,31 @@
+{
+    "id": "s-db5bcc9b17",
+    "idempotencyKey": "pr-10179-03cad265dc953b80|2|NEGATIVE|compiler/cli/cli-metadata/build.gradle.kts|34c92cd6f102c2bdf5dccfc9a715c53a17fcab2b|12:12",
+    "fileRevision": {
+        "path": "compiler/cli/cli-metadata/build.gradle.kts",
+        "revision": "34c92cd6f102c2bdf5dccfc9a715c53a17fcab2b",
+        "expectedRanges": [
+            {
+                "start": 12,
+                "end": 12
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10179,
+        "title": "Prepare the Analysis API artifacts for migration in IntelliJ IDEA",
+        "discussionMessages": [
+            "`cli-base` doesn't use `CommonPlatforms`. The `api(\":core:language.targets.common\")` edge exists only so that `:compiler:cli` and `cli-metadata` compile through it, so those two could declare it themselves. Likewise, `language.targets.common` exposes the four platform projects as `api`, although its public signatures only use `TargetPlatform`.",
+            "Extracted the dependency into its clients in https://github.com/JetBrains/kotlin/pull/10179/changes/ee6bd6aeb6db10070ed670c4848eb974e99a59fb."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-metadata/build.gradle.kts\n+++ b/compiler/cli/cli-metadata/build.gradle.kts\n@@ -9,6 +9,7 @@\n     implementation(project(\":compiler:util\"))\n     implementation(project(\":compiler:cli\"))\n     implementation(project(\":compiler:config.jvm\"))\n+    implementation(project(\":core:language.targets.common\"))\n     implementation(project(\":core:descriptors\"))\n     implementation(project(\":core:descriptors.jvm\"))\n     implementation(project(\":compiler:ir.backend.common\"))\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10179#discussion_r4721668183"
+    },
+    "label": "NEGATIVE",
+    "description": "The CLI metadata module declares its own direct implementation dependency on common targets rather than relying on a transitive CLI base export.",
+    "provenance": {
+        "workItemId": "pr-10179-03cad265dc953b80",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

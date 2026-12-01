@@ -1,0 +1,6 @@
+{
+    "id": "provisionally-accept-unexpanded-alias",
+    "fileName": "FirTypeResolverImpl.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

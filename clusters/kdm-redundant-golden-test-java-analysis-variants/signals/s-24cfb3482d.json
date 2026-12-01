@@ -1,0 +1,33 @@
+{
+    "id": "s-24cfb3482d",
+    "idempotencyKey": "pr-9466-679b17fdd4017ad9|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/GoldenTestSupport.kt|65b9f3a64682c8bd5df2c7f8f8d05b7b364e6eaa|21:24",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/GoldenTestSupport.kt",
+        "revision": "65b9f3a64682c8bd5df2c7f8f8d05b7b364e6eaa",
+        "expectedRanges": [
+            {
+                "start": 21,
+                "end": 24
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "Mostly minor remarks and a bunch of questions to better understand the intention in some places.",
+            "This will be removed after PSI analyzer will be removed, right? Just checking, why we need to explicitly provide it in `assertEqualsToTestOutputFile` in `AbstractUniqueDeclarationIdGoldenTest`",
+            "Yes"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/GoldenTestSupport.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/GoldenTestSupport.kt\n@@ -5,43 +5,19 @@\n \n package org.jetbrains.kotlin.documentation.analyzer\n \n-import kotlinx.serialization.json.Json\n+import kotlinx.serialization.json.JsonPrimitive\n import org.jetbrains.kotlin.documentation.*\n import org.jetbrains.kotlin.documentation.analyzer.internal.visitElementIds\n-import org.jetbrains.kotlin.analysis.test.data.manager.ManagedTest\n-import org.jetbrains.kotlin.analysis.test.data.manager.assertEqualsToTestDataFile\n+import org.jetbrains.kotlin.test.services.JUnit5Assertions\n import java.io.File\n+import kotlin.text.ifEmpty\n \n-/**\n- * Variant chain for tests whose output depends on the Dokka Java analysis mode: `java-symbols` when the\n- * experimental symbols-based Java analysis is enabled (see [AbstractKdmGoldenTest]), empty for the default\n- * Java PSI mode, so the latter compares against the plain golden files.\n- */\n-internal val dokkaJavaSymbolsVariantChain: List<String>\n-    get() = if (java.lang.Boolean.getBoolean(\"org.jetbrains.dokka.analysis.enableExperimentalSymbolsJavaAnalysis\")) {\n-        listOf(\"java-symbols\")\n-    } else {\n-        emptyList()\n-    }\n-\n-/** Shared golden-file assertions for both Dokka Java analysis modes. */\n-abstract class AbstractKdmGoldenTest : ManagedTest {\n-    override val variantChain: List<String>\n-        get() = dokkaJavaSymbolsVariantChain\n-\n+/** Shared golden-file assertions for the golden test suites. */\n+abstract class AbstractKdmGoldenTest {\n     protected fun assertMatchesGoldenFile(bundle: KdBundle, testDataFile: File) {\n-        val actual = Json(from = KdJson) { prettyPrint = true }\n-            .encodeToString(KdBundle.serializer(), bundle.canonicalized()) + \"\\n\"\n+        val actual = json\n+            .encodeToString(KdBundle.serializer(), bundle) + \"\\n\"\n         assertMatchesGoldenTextFile(actual, testDataFile, \".kdm.json\")\n     }\n \n     protected fun assertMatchesGoldenTextFile(actual: String, testDataFile: File, extension: String) {\n-        assertEqualsToTestDataFile(testDataFile.toPath(), actual, extension)\n-    }\n-}\n-\n-/** Compact view of the stored KDM structure; references are shown without resolving or duplicating their targets. */\n-internal fun KdBundle.shortTreeView(): String = buildString {\n-    fun appendNode(label: String, indent: String, isLast: Boolean): String {\n-        append(indent).append(if (isLast) \"└── \" else \"├── \").append(label).append('\\n')\n-        return indent + if (isLast) \"    \" else \"│   \"\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4599780167"
+    },
+    "label": "POSITIVE",
+    "description": "Golden-test support keeps a temporary system-property switch for choosing between Dokka Java analyzer output variants.",
+    "provenance": {
+        "workItemId": "pr-9466-679b17fdd4017ad9",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    },
+    "syntheticExampleId": "java-symbols-system-property-switch"
+}

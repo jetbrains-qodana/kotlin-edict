@@ -1,0 +1,11 @@
+{
+    "id": "unique-declaration-id-explicit-java-variant-chain",
+    "fileName": "AbstractUniqueDeclarationIdGoldenTest.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 43,
+            "end": 43
+        }
+    ]
+}

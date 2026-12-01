@@ -32,5 +32,6 @@
     "provenance": {
         "workItemId": "pr-9481-f338b7ba643e675d",
         "analysisBatchId": "92200247e87a1c3acabe2d94"
-    }
+    },
+    "syntheticExampleId": "fir-rich-error-classifier-reexpands-alias"
 }

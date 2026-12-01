@@ -1,0 +1,11 @@
+{
+    "id": "disabled-expansion-in-dedicated-union-resolver",
+    "fileName": "DisabledExpansionInDedicatedUnionResolver.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 11
+        }
+    ]
+}

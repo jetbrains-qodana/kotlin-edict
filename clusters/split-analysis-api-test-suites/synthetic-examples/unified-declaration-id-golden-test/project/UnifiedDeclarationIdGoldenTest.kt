@@ -1,0 +1,50 @@
+package org.jetbrains.kotlin.documentation.analyzer
+
+import com.intellij.psi.PsiElement
+import org.jetbrains.kotlin.analysis.api.KaExperimentalApi
+import org.jetbrains.kotlin.analysis.api.diagnostics.KaSeverity
+import org.jetbrains.kotlin.analysis.api.diagnostics.diagnostics
+import org.jetbrains.kotlin.analysis.api.standalone.fir.test.configurators.StandaloneModeConfigurator
+import org.jetbrains.kotlin.analysis.test.framework.base.AbstractAnalysisApiBasedTest
+import org.jetbrains.kotlin.analysis.test.framework.projectStructure.KtTestModule
+import org.jetbrains.kotlin.analysis.test.framework.test.configurators.AnalysisApiTestConfigurator
+import org.jetbrains.kotlin.psi.KtDeclaration
+import org.jetbrains.kotlin.psi.KtFile
+import org.jetbrains.kotlin.psi.KtParameter
+import org.jetbrains.kotlin.psi.KtTypeParameter
+import org.jetbrains.kotlin.psi.psiUtil.parentsWithSelf
+import org.jetbrains.kotlin.test.services.TestServices
+
+abstract class AbstractUniqueDeclarationIdGoldenTest : AbstractAnalysisApiBasedTest() {
+    override val configurator: AnalysisApiTestConfigurator =
+        object : AnalysisApiTestConfigurator by StandaloneModeConfigurator() {
+            override val testPrefixes: List<String> = emptyList()
+        }
+
+    override fun doTestByMainModuleAndOptionalMainFile(
+        mainFile: KtFile?,
+        mainModule: KtTestModule,
+        testServices: TestServices,
+    ) {
+        val contextFile = mainFile ?: mainModule.ktFiles.firstOrNull() ?: error("The fixture must contain a Kotlin file")
+        analyzeForTest(contextFile) {
+            val errorsByDeclaration = HashMap<PsiElement, MutableList<String>>()
+            for (file in mainModule.psiFiles.filterIsInstance<KtFile>()) {
+                for (diagnostic in @OptIn(KaExperimentalApi::class) file.diagnostics()) {
+                    if (diagnostic.severity != KaSeverity.ERROR) continue
+                    val declaration = owningDeclaration(diagnostic.psi) ?: continue
+                    errorsByDeclaration.getOrPut(declaration) { mutableListOf() }.add(diagnostic.factoryName)
+                }
+            }
+            val unhashed = dumpDeclarationIds(mainModule.psiFiles, errorsByDeclaration, hashSignature = false)
+            assertEqualsToTestOutputFile(unhashed, ".txt")
+            val hashed = dumpDeclarationIds(mainModule.psiFiles, errorsByDeclaration, hashSignature = true)
+            assertEqualsToTestOutputFile(hashed, ".hashed.txt")
+        }
+    }
+
+    private fun owningDeclaration(psi: PsiElement): KtDeclaration? =
+        psi.parentsWithSelf
+            .filterIsInstance<KtDeclaration>()
+            .firstOrNull { it !is KtParameter && it !is KtTypeParameter }
+}

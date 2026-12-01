@@ -1,0 +1,11 @@
+{
+    "id": "lookup-comment-on-differently-named-property",
+    "fileName": "LookupCommentOnDifferentlyNamedProperty.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 6
+        }
+    ]
+}

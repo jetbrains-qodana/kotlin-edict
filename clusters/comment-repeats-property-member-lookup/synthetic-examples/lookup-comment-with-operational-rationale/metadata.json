@@ -1,0 +1,6 @@
+{
+    "id": "lookup-comment-with-operational-rationale",
+    "fileName": "LookupCommentWithOperationalRationale.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

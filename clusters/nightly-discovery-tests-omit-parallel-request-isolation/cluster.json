@@ -1,0 +1,5 @@
+{
+    "id": "nightly-discovery-tests-omit-parallel-request-isolation",
+    "language": "Kotlin",
+    "status": "Pending"
+}

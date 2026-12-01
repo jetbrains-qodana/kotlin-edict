@@ -1,0 +1,31 @@
+{
+    "id": "s-9e1b5b77ec",
+    "idempotencyKey": "pr-10160-34602d62b98b346a|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/tasks/KotlinNpmInstallTask.kt|7fc4529350b8946d61ada002957105b8cd09a6dc|64:65",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/tasks/KotlinNpmInstallTask.kt",
+        "revision": "7fc4529350b8946d61ada002957105b8cd09a6dc",
+        "expectedRanges": [
+            {
+                "start": 64,
+                "end": 65
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10160,
+        "title": "[Gradle][Js, Wasm] Use file-based mutex for yarn",
+        "discussionMessages": [
+            "Probably nit, but the fact that this is `@Internal` looks like a broken edge case around build reproducibility  (e.g. if you get a build cache hit, then build works, but without build cache hit it will fail because of the check below)",
+            "Yes, I removed this property, moved to check only for Yarn branch"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/tasks/KotlinNpmInstallTask.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/npm/tasks/KotlinNpmInstallTask.kt\n@@ -6,10 +6,8 @@\n package org.jetbrains.kotlin.gradle.targets.js.npm.tasks\n \n import org.gradle.api.DefaultTask\n-import org.gradle.api.GradleException\n import org.gradle.api.file.ConfigurableFileCollection\n import org.gradle.api.file.DirectoryProperty\n-import org.gradle.api.file.RegularFileProperty\n import org.gradle.api.provider.Property\n import org.gradle.api.tasks.*\n import org.gradle.work.DisableCachingByDefault\n@@ -57,13 +55,6 @@\n     @get:Internal // tracks below\n     internal val withForce: Property<Boolean> = project.objects.property<Boolean>().convention(false)\n \n-    /**\n-     * Lock file which Yarn is expected to create during the installation.\n-     * If it is set and does not exist after the installation, the task fails.\n-     */\n-    @get:Internal\n-    internal abstract val expectedLockFile: RegularFileProperty\n-\n     init {\n         // When --force flag is set, task must re-run; when not set, use previous state\n         outputs.upToDateWhen { !withForce.get() }\n@@ -85,19 +76,6 @@\n                 nodeJsEnvironment.get(),\n                 packageManagerEnv.get(),\n             ) ?: throw (npmResolutionManager.get().state as KotlinNpmResolutionManager.ResolutionState.Error).wrappedException\n-\n-        val expectedLockFile = expectedLockFile.orNull?.asFile\n-        if (expectedLockFile != null && !expectedLockFile.exists()) {\n-            throw GradleException(\n-                \"Yarn finished without errors, but did not create '$expectedLockFile'. \" +\n-                        \"Most likely the Yarn process exited before installing the dependencies. \" +\n-                        \"Try to rerun the build. \" +\n-                        \"If the problem persists, please submit an issue at https://kotl.in/issue \" +\n-                        \"and attach the build log produced with '--debug'. \" +\n-                        \"Note that the default package manager is going to be switched to npm (https://kotl.in/issue/KT-84662). \" +\n-                        \"You can switch to npm now by setting 'kotlin.js.yarn=false' in 'gradle.properties'.\"\n-            )\n-        }\n     }\n \n     companion object {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10160#discussion_r4719359097"
+    },
+    "label": "POSITIVE",
+    "description": "The shared package-install task marks the expected lockfile internal even though it uses that property to decide whether its task action fails.",
+    "provenance": {
+        "workItemId": "pr-10160-34602d62b98b346a",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

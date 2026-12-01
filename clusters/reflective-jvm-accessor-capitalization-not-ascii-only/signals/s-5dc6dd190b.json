@@ -1,0 +1,35 @@
+{
+    "id": "s-5dc6dd190b",
+    "idempotencyKey": "pr-10179-c144c5e0fc4afbdc|0|POSITIVE|compiler/cli/cli-arguments/src/org/jetbrains/kotlin/cli/common/arguments/parseCommandLineArguments.kt|d9fe15a30f0df147f7e0841adeda34e7d4f42ea7|244:244,247:247",
+    "fileRevision": {
+        "path": "compiler/cli/cli-arguments/src/org/jetbrains/kotlin/cli/common/arguments/parseCommandLineArguments.kt",
+        "revision": "d9fe15a30f0df147f7e0841adeda34e7d4f42ea7",
+        "expectedRanges": [
+            {
+                "start": 244,
+                "end": 244
+            },
+            {
+                "start": 247,
+                "end": 247
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10179,
+        "title": "Prepare the Analysis API artifacts for migration in IntelliJ IDEA",
+        "discussionMessages": [
+            "Minor: the comment says these helpers follow `JvmAbi.getterName`/`setterName`, but `replaceFirstChar(Char::uppercaseChar)` also capitalizes non-ASCII first letters, while `JvmAbi` (and the generated accessors) capitalize only `a`–`z`",
+            "Fixed capitalization rules in https://github.com/JetBrains/kotlin/pull/10179/changes/836fea3a00f4722f69484eee1cd988219084014f."
+        ],
+        "diffPositiveToNegative": "--- a/compiler/cli/cli-arguments/src/org/jetbrains/kotlin/cli/common/arguments/parseCommandLineArguments.kt\n+++ b/compiler/cli/cli-arguments/src/org/jetbrains/kotlin/cli/common/arguments/parseCommandLineArguments.kt\n@@ -241,13 +241,15 @@\n \n // The accessor names follow 'JvmAbi.getterName' and 'JvmAbi.setterName', which this module cannot depend on\n private fun getterName(propertyName: String): String =\n-    if (startsWithIsPrefix(propertyName)) propertyName else \"get\" + propertyName.replaceFirstChar(Char::uppercaseChar)\n+    if (startsWithIsPrefix(propertyName)) propertyName else \"get\" + capitalizeAsciiOnly(propertyName)\n \n private fun setterName(propertyName: String): String =\n-    \"set\" + if (startsWithIsPrefix(propertyName)) propertyName.removePrefix(\"is\") else propertyName.replaceFirstChar(Char::uppercaseChar)\n+    \"set\" + if (startsWithIsPrefix(propertyName)) propertyName.removePrefix(\"is\") else capitalizeAsciiOnly(propertyName)\n \n private fun startsWithIsPrefix(name: String): Boolean = name.length > 2 && name.startsWith(\"is\") && name[2] !in 'a'..'z'\n \n+private fun capitalizeAsciiOnly(name: String): String = name.replaceFirstChar { if (it in 'a'..'z') it.uppercaseChar() else it }\n+\n private fun <A : CommonToolArguments> parsePreprocessedCommandLineArguments(\n     args: List<String>,\n     result: A,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10179#discussion_r4721582186"
+    },
+    "label": "POSITIVE",
+    "description": "Reflective CLI getter and setter name generation can uppercase a non-ASCII initial, unlike the JVM accessor naming convention it mirrors.",
+    "provenance": {
+        "workItemId": "pr-10179-c144c5e0fc4afbdc",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

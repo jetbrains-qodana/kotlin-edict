@@ -1,0 +1,31 @@
+{
+    "id": "s-369cc1d7e7",
+    "idempotencyKey": "pr-10179-266b39379031dc57|1|NEGATIVE|settings.gradle.kts|34c92cd6f102c2bdf5dccfc9a715c53a17fcab2b|860:860",
+    "fileRevision": {
+        "path": "settings.gradle.kts",
+        "revision": "34c92cd6f102c2bdf5dccfc9a715c53a17fcab2b",
+        "expectedRanges": [
+            {
+                "start": 860,
+                "end": 860
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10179,
+        "title": "Prepare the Analysis API artifacts for migration in IntelliJ IDEA",
+        "discussionMessages": [
+            "Doesn't that mean that now we're going to have two JPMS modules with the same package? Isn't that a problem?",
+            "The word \"native\" was clashing with the Java identifier so this hack appeared similarly to `native/utils`. I decided to rename the module to `kotlin-konan-utils`. Now, it doesn't require specifying the `Automatic-Module-Name`.\r\n\r\nThe changes are in https://github.com/JetBrains/kotlin/pull/10179/changes/c0a61da18bf4b3feafc92667f2d3da9090f3a1bf and https://github.com/JetBrains/kotlin/pull/10179/changes/2c7c29bec1e9699d83e66895dd599a8ac0206e99. Also, I rewrote the message in the original commit (https://github.com/JetBrains/kotlin/pull/10179/changes/5b81f85ad275a791f6388ca61f345b5acbce70d2).\r\n"
+        ],
+        "diffPositiveToNegative": "--- a/settings.gradle.kts\n+++ b/settings.gradle.kts\n@@ -209,6 +209,7 @@\n     \":compiler:plugin-api\",\n     \":compiler:java-direct\",\n     \":compiler:cli:cli-arguments-generator\",\n+    \":compiler:cli-arguments\",\n     \":compiler:cli-base\",\n     \":compiler:cli\",\n     \":compiler:cli-jvm\",\n@@ -232,7 +233,7 @@\n     \":js:js.tests:klib-compatibility\",\n     \":native:unsafe-mem\",\n     \":native:kotlin-native-utils\",\n-    \":native:kotlin-native-targets\",\n+    \":native:kotlin-konan-targets\",\n     \":native:frontend.native\",\n     \":native:kotlin-klib-commonizer\",\n     \":native:kotlin-klib-commonizer-api\",\n@@ -256,10 +257,15 @@\n     \":native:cinterop.deserialization\",\n     \":core:error.handling\",\n     \":core:names\",\n+    \":core:names.jvm\",\n     \":core:language.model\",\n     \":core:language.syntax\",\n     \":core:language.targets\",\n     \":core:language.targets.jvm\",\n+    \":core:language.targets.js\",\n+    \":core:language.targets.wasm\",\n+    \":core:language.targets.native\",\n+    \":core:language.targets.common\",\n     \":core:language.version-settings\",\n     \":core:compiler.common\",\n     \":core:compiler.common.jvm\",\n@@ -645,6 +651,8 @@\n     \":prepare:analysis-api:kotlin-analysis-api-standalone-surface\",\n     \":prepare:analysis-api:kotlin-analysis-api-standalone-implementation\",\n     \":prepare:analysis-api:kotlin-analysis-api-scripting-support\",\n+    \":prepare:analysis-api:kotlin-analysis-api-implementation-cli-options\",\n+    \":prepare:analysis-api:kotlin-analysis-api-implementation-light-classes\",\n     \":prepare:analysis-api:kotlin-analysis-api-intellij-api-surface-components\",\n     \":prepare:analysis-api:kotlin-analysis-api-intellij-implementation-components\",\n     \":prepare:analysis-api:kotlin-analysis-api-internal-test-framework\",\n@@ -730,6 +738,7 @@\n     \":analysis:stubs\",\n     \":analysis:symbol-light-classes\",\n     \":analysis:light-classes-base\",\n+    \":analysis:light-classes-surface\",\n     \":analysis:analysis-api-standalone\",\n     \":analysis:analysis-api-standalone:analysis-api-standalone-fir\",\n     \":analysis:decompiled:decompiler\",\n@@ -811,6 +820,7 @@\n project(\":kotlin-klib-abi-reader\").projectDir = File(\"$rootDir/libraries/tools/klib-abi-reader\")\n project(\":kotlin-preloader\").projectDir = File(\"$rootDir/compiler/preloader\")\n project(\":kotlin-build-common\").projectDir = File(\"$rootDir/build-common\")\n+project(\":compiler:cli-arguments\").projectDir = File(\"$rootDir/compiler/cli/cli-arguments\")\n project(\":compiler:cli-base\").projectDir = File(\"$rootDir/compiler/cli/cli-base\")\n project(\":compiler:cli-jvm\").projectDir = File(\"$rootDir/compiler/cli/cli-jvm\")\n project(\":compiler:cli-js\").projectDir = File(\"$rootDir/compiler/cli/cli-js\")\n@@ -847,7 +857,7 @@\n project(\":kotlin-util-klib-metadata\").projectDir = File(\"$rootDir/compiler/util-klib-metadata\")\n project(\":kotlin-util-klib-abi\").projectDir = File(\"$rootDir/compiler/util-klib-abi\")\n project(\":native:kotlin-native-utils\").projectDir = File(\"$rootDir/native/utils\")\n-project(\":native:kotlin-native-targets\").projectDir = File(\"$rootDir/native/targets\")\n+project(\":native:kotlin-konan-targets\").projectDir = File(\"$rootDir/native/targets\")\n project(\":native:frontend.native\").projectDir = File(\"$rootDir/native/frontend\")\n project(\":native:kotlin-klib-commonizer\").projectDir = File(\"$rootDir/native/commonizer\")\n project(\":native:kotlin-klib-commonizer-api\").projectDir = File(\"$rootDir/native/commonizer-api\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10179#discussion_r4721957709"
+    },
+    "label": "NEGATIVE",
+    "description": "The Native targets artifact uses the konan name component, allowing a valid derived JPMS module name without a manifest override.",
+    "provenance": {
+        "workItemId": "pr-10179-266b39379031dc57",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

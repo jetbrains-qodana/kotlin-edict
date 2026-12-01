@@ -1,0 +1,104 @@
+{
+    "inspectionHash": "0bd1fb3b25f9f3c4f7db1d8f65225ad2706e878882ad27e419b19bde14983295",
+    "exampleSetDigest": "22745eb5d296737a270dd99f497838ed031f469dcc394021e5fbc901efed76f8",
+    "examples": {
+        "disabled-expansion-in-dedicated-union-resolver": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "disabled-expansion-in-implicit-union-receiver-map": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "disabled-expansion-of-cast-union-component": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "disabled-union-alias-expansion-retains-component": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "disabled-union-expansion-in-map-return": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "fir-rich-error-classifier-reexpands-alias": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "independent-bound-expansion-in-union-helper": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "initial-supertype-resolution-loses-union-alias-edge": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "initial-supertype-resolution-preserves-union-alias-edges": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "provisionally-accept-unexpanded-alias": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "rerun-union-resolution-during-loop-search": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "rich-error-alias-expansion-in-bound-when-subject": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "rich-error-alias-expansion-in-type-guard": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "union-resolution-expands-with-supplier-in-disabled-mode": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/Gr897E"
+    },
+    "inspectionName": "Premature FIR union type-alias expansion",
+    "inspectionDescription": "<html><body>\n<p>Reports alias expansion of a directly mapped FIR union component in a branch where expansion is disabled,\nand rich-error classification that explicitly expands an alias symbol to classify its expansion again.</p>\n<p>Supertype cycle detection needs the original alias edges. Leave components unexpanded in the first pass\nand defer expansion-dependent rich-error validation until the pass that resolves non-cyclic unions.</p>\n</body></html>",
+    "tp": 6,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.6666666666666666,
+    "f1": 0.8
+}

@@ -1,0 +1,6 @@
+{
+    "id": "declaration-id-default-golden-assertion",
+    "fileName": "AbstractUniqueDeclarationIdGoldenTest.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

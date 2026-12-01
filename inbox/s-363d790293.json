@@ -1,0 +1,31 @@
+{
+    "id": "s-363d790293",
+    "idempotencyKey": "pr-9466-111984941974bf40|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts|d188ae5f9e1fe04b95afb073aaa916ad57e19fb9|124:124",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts",
+        "revision": "d188ae5f9e1fe04b95afb073aaa916ad57e19fb9",
+        "expectedRanges": [
+            {
+                "start": 124,
+                "end": 124
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "Do we really need all of them for our tests? Just curious.\n\nThe list looks legit, but the comment doesn't look future-proof. :)\nAlso, I see that different modules in AA use different `with*` things here, so it's a bit hard to understand what \"The Analysis API's own modules wire the same set.\" means.\n",
+            ">  Do we really need all of them for our tests? Just curious.\r\n\r\nYes, although some are unnecessary.\r\n\r\n> \"The Analysis API's own modules wire the same set.\"  .\r\n\r\nI'll remove the comment, it does not make sense"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/build.gradle.kts\n@@ -105,43 +142,19 @@\n }\n //endregion\n \n-// Dokka chooses Java analysis globally, so run managed test data separately for each mode.\n-tasks.withType<AbstractTestDataModuleTask>().configureEach {\n-    systemProperty(\n-        \"org.jetbrains.dokka.analysis.enableExperimentalSymbolsJavaAnalysis\",\n-        providers.gradleProperty(\"kdm.test.javaSymbols\").getOrElse(\"false\"),\n-    )\n-}\n-\n \n projectTests {\n     // Test code reads these resources directly by file path (not via the classpath), so they must be\n     // declared explicitly or `test-inputs-check` flags them as undeclared inputs.\n     testData(project.isolated, \"src/test/resources\")\n+    testData(project.isolated, \"src/testData\")\n+\n+    testGenerator(\"org.jetbrains.kotlin.documentation.analyzer.GenerateDocumentationAnalyzerTestsKt\", generateTestsInBuildDirectory = true)\n \n     // The declaration ID golden tests run on the Analysis API test framework, whose JVM environment\n     // configurator builds module classpaths from these stdlib, JDK, and annotations locations.\n-    // The Analysis API's own modules wire the same set.\n-    withJvmStdlibAndReflect()\n-    withStdlibCommon()\n     withTestJar()\n     withAnnotations()\n     withMockJdkRuntime()\n     withMockJdkAnnotationsJar()\n \n-    testGenerator(\"org.jetbrains.kotlin.documentation.analyzer.GenerateDocumentationAnalyzerTestsKt\")\n-\n-    testing {\n-        suites {\n-            named<JvmTestSuite>(\"test\").configure {\n-\n-                // JUnit tags for Java analysis (PSI vs symbols) are defined with annotations in test classes.\n-                val onlyJavaPsiTags = listOf(\"onlyJavaPsi\")\n-                val onlyJavaSymbolsTags = listOf(\"onlyJavaSymbols\")\n-\n-                // Create a new target for _only_ running test compatible with symbols-analysis (K2).\n-                val testSymbolsTarget = targets.register(\"testSymbols\") {\n-\n-                    testTask(\n-                        taskName = testTask.name,\n-                        javaLauncher = JdkMajorVersion.JDK_1_8,\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4480808942"
+    },
+    "label": "POSITIVE",
+    "description": "The Gradle test setup comment claims Analysis API modules all wire the same set of test inputs, even though the modules use different setup helpers.",
+    "provenance": {
+        "workItemId": "pr-9466-111984941974bf40",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

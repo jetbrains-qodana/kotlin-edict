@@ -1,0 +1,32 @@
+{
+    "id": "s-24fb4e80a8",
+    "idempotencyKey": "pr-9466-bc0b36f9f3100039|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt|f09f24dba25f5dfb3e973e0084316af233fa579b|164:164",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt",
+        "revision": "f09f24dba25f5dfb3e973e0084316af233fa579b",
+        "expectedRanges": [
+            {
+                "start": 164,
+                "end": 164
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "Mostly minor remarks and a bunch of questions to better understand the intention in some places.",
+            "```suggestion\n        declaration.receiverType?.let { append(\"receiver=\").append(render(it)).append(\"; \") }\n```",
+            "Still an issue"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n@@ -146,41 +172,31 @@\n     return buildString {\n         append(\"kind=\").append(kind.id).append(\"; \")\n \n-        if (declaration.typeParameters.isNotEmpty()) {\n-            append(\"typeParameters=\")\n-            declaration.typeParameters.joinTo(this, prefix = \"[\", postfix = \"]\") { parameter ->\n-                val bounds = parameter.upperBounds.map { render(it) }.sorted().joinToString(\" & \")\n-                \"${typeParameterIdName(parameter)}: $bounds\"\n-            }\n-            append(\"; \")\n+        printList(declaration.typeParameters, \"typeParameters\") { parameter ->\n+            val bounds = parameter.upperBounds.map { render(it) }.sorted().joinToString(\" & \")\n+            \"${typeParameterIdName(parameter)}: $bounds\"\n         }\n-\n-        if (declaration.typeParameters.isNotEmpty()) {\n-            append(\"context=\")\n-            declaration.contextParameters.joinTo(this, prefix = \"[\", postfix = \"]\") { render(it.returnType) }\n-            append(\"; \")\n+        printList(declaration.contextParameters, \"contextParameters\") { parameter ->\n+            render(parameter.returnType)\n         }\n \n-        declaration.receiverType?.let { append(\"receiver=\").append(render(it)) }\n+        declaration.receiverType?.let { append(\"receiver=\").append(render(it)).append(\"; \") }\n \n         val parameters = (declaration as? KaFunctionSymbol)?.valueParameters.orEmpty()\n-        if (parameters.isNotEmpty()) {\n-            append(\"parameters=\")\n-            parameters.joinTo(this, prefix = \"[\", postfix = \"]\") {\n-                (if (it.isVararg) \"vararg \" else \"\") + render(it.returnType)\n-            }\n-            append(\"; \")\n+        printList(parameters, \"parameters\") { parameter ->\n+            (if (parameter.isVararg) \"vararg \" else \"\") + render(parameter.returnType)\n         }\n \n-        if ((declaration as? KaNamedFunctionSymbol)?.isSuspend == true) append(\" suspend;\")\n+        if ((declaration as? KaNamedFunctionSymbol)?.isSuspend == true) append(\"suspend; \")\n         @OptIn(KaExperimentalApi::class)\n         if (declaration.isCompanion) append(\"companion; \")\n \n         // ObjC overload resolution is selector-based, so two overloads can differ only in parameter\n         // names (unlike ordinary Kotlin overloads, where names never affect binary compatibility).\n         if (declaration is KaFunctionSymbol && hasObjCSelectorNames(declaration)) {\n-            append(\"objcParameterNames=\")\n-            parameters.joinTo(this, prefix = \"[\", postfix = \"]\") { it.name.asString().escapeName() }\n+            printList(parameters, \"objcParameterNames\") {\n+                it.name.asString().escapeName()\n+            }\n         }\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4599348336"
+    },
+    "label": "POSITIVE",
+    "description": "Rendering the receiver type without a field terminator lets the following callable-signature field run into the receiver.",
+    "provenance": {
+        "workItemId": "pr-9466-bc0b36f9f3100039",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

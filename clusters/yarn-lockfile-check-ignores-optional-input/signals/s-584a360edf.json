@@ -1,0 +1,32 @@
+{
+    "id": "s-584a360edf",
+    "idempotencyKey": "pr-10160-c48f9ec71bcaf479|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/yarn/YarnWorkspaces.kt|ada428ab4b0a616317e42e8c77182b987b2a33de|90:91",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/yarn/YarnWorkspaces.kt",
+        "revision": "ada428ab4b0a616317e42e8c77182b987b2a33de",
+        "expectedRanges": [
+            {
+                "start": 90,
+                "end": 91
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10160,
+        "title": "[Gradle][Js, Wasm] Use file-based mutex for yarn",
+        "discussionMessages": [
+            "Apparently a bunch of flags like `--no-lockfile` and `--pure-lockfile` will not write a lock file. Does this matter? Do we respect these if they are written in a `.yarnrc` or something like that?",
+            "That's good catch.\nIt is a bit more complicated, `storeTask` requires `inputFile`, if this property is presented it has to exist. Even if a user uses `--no-lockfile` and `--pure-lockfile` it is already broken. However, a user can unset `inputFile` for this case, it was not broken, now it was. So I will fix this exact case with checking of set/unset of `inputFile` property of the store task\n",
+            "I added a check if store task has `inputFile`.\nIt achieves the parity with previous behaviour. In case if `inputFile` is set and no `yarn.lock`, it was an error"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/yarn/YarnWorkspaces.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/yarn/YarnWorkspaces.kt\n@@ -6,8 +6,10 @@\n package org.jetbrains.kotlin.gradle.targets.js.yarn\n \n import org.gradle.api.GradleException\n+import org.gradle.api.file.RegularFile\n import org.gradle.api.logging.Logger\n import org.gradle.api.model.ObjectFactory\n+import org.gradle.api.provider.Provider\n import org.gradle.process.ExecOperations\n import org.jetbrains.kotlin.gradle.targets.js.npm.*\n import org.jetbrains.kotlin.gradle.targets.js.npm.resolved.PreparedKotlinCompilationNpmResolution\n@@ -20,6 +22,11 @@\n     execOps: ExecOperations,\n     objects: ObjectFactory,\n     mutexFile: File,\n+    /**\n+     * Lock file which Yarn is expected to create during the installation.\n+     * If it is set and does not exist after the installation, the installation fails (KT-82693).\n+     */\n+    private val expectedLockFile: Provider<RegularFile>,\n ) : YarnBasics(\n     execOps = execOps,\n     objects = objects,\n@@ -87,13 +94,16 @@\n             cliArgs\n         )\n \n-        val yarnLock = nodeJsWorldDir.get().resolve(LockCopyTask.YARN_LOCK)\n-        if (!yarnLock.exists()) {\n+        val expectedLockFile = expectedLockFile.orNull?.asFile\n+        if (expectedLockFile != null && !expectedLockFile.exists()) {\n             throw GradleException(\n-                \"Yarn finished without errors, but did not create '$yarnLock'. \" +\n+                \"Yarn finished without errors, but did not create '$expectedLockFile'. \" +\n                         \"Most likely the Yarn process exited before installing the dependencies. \" +\n                         \"Try to rerun the build. \" +\n-                        \"If the problem persists, switch to npm by setting 'kotlin.js.yarn=false' in 'gradle.properties'.\"\n+                        \"If the problem persists, please submit an issue at https://kotl.in/issue \" +\n+                        \"and attach the build log produced with '--debug'. \" +\n+                        \"Note that the default package manager is going to be switched to npm (https://kotl.in/issue/KT-84662). \" +\n+                        \"You can switch to npm now by setting 'kotlin.js.yarn=false' in 'gradle.properties'.\"\n             )\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10160#discussion_r4718552539"
+    },
+    "label": "POSITIVE",
+    "description": "The Yarn install check requires a hardcoded yarn.lock even when the store task has no lockfile input configured.",
+    "provenance": {
+        "workItemId": "pr-10160-c48f9ec71bcaf479",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

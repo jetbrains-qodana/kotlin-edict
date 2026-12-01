@@ -1,0 +1,11 @@
+{
+    "id": "session-receiver-member-symbol-restoration",
+    "fileName": "SessionReceiverMemberSymbolRestoration.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 33,
+            "end": 33
+        }
+    ]
+}

@@ -1,0 +1,34 @@
+{
+    "id": "s-7bc62573ea",
+    "idempotencyKey": "pr-9466-2dcd55b0beb111ff|3|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt|29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72|125:125,131:131",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt",
+        "revision": "29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72",
+        "expectedRanges": [
+            {
+                "start": 125,
+                "end": 125
+            },
+            {
+                "start": 131,
+                "end": 131
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "the function should use context parameter `context(sessions: KaSession)` and import extensions, as this is the correct way to use AA"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n@@ -17,4 +14,11 @@\n+import org.jetbrains.kotlin.analysis.api.diagnostics.KaSeverity\n+import org.jetbrains.kotlin.analysis.api.diagnostics.diagnostics\n+import org.jetbrains.kotlin.analysis.api.javaInterop.namedClassSymbol\n+import org.jetbrains.kotlin.analysis.api.scopes.combinedDeclaredMemberScope\n+import org.jetbrains.kotlin.analysis.api.scopes.fileScope\n+import org.jetbrains.kotlin.analysis.api.scopes.syntheticJavaPropertiesScope\n import org.jetbrains.kotlin.analysis.api.symbols.*\n+import org.jetbrains.kotlin.analysis.api.types.defaultType\n import org.jetbrains.kotlin.analysis.api.standalone.fir.test.configurators.StandaloneModeConfigurator\n import org.jetbrains.kotlin.analysis.test.framework.base.AbstractAnalysisApiBasedTest\n import org.jetbrains.kotlin.analysis.test.framework.projectStructure.KtTestModule\n@@ -62,2 +96,6 @@\n+ * When [errorsByDeclaration] is supplied, every line whose declaration has compiler errors gets them appended\n+ * after the ID, as `// ERROR_NAME, ...`.\n  */\n-private fun KaSession.dumpUnhashedIds(files: Collection<PsiFile>): String {\n+context(session: KaSession)\n+internal fun dumpDeclarationIds(\n+    files: Collection<PsiFile>,\n@@ -105,3 +124,11 @@\n-        for (member in psiClass.children.filterIsInstance<PsiMember>()) {\n-            if (member is PsiClass) walkJavaClass(member) else member.callableSymbol?.let(::add)\n+        if (symbol is KaNamedClassSymbol) {\n+            val scope = symbol.combinedDeclaredMemberScope\n+            for (member in scope.declarations.sortedBy(KaSymbol::sourceOrderKey)) {\n+                walkDeclaration(member)\n+            }\n+            // Symbols with no declaration of their own: synthetic Java properties of this class.\n+            @OptIn(KaExperimentalApi::class)\n+            symbol.defaultType.syntheticJavaPropertiesScope\n+                ?.getCallableSignatures()\n+                ?.forEach { add(it.symbol) }\n         }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4480483224"
+    },
+    "label": "NEGATIVE",
+    "description": "Declaration traversal explicitly imports the Analysis API member-scope, default-type, and synthetic Java property-scope extensions used under the analysis context.",
+    "provenance": {
+        "workItemId": "pr-9466-2dcd55b0beb111ff",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

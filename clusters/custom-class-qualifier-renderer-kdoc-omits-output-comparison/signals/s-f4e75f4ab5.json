@@ -1,0 +1,30 @@
+{
+    "id": "s-f4e75f4ab5",
+    "idempotencyKey": "pr-9466-77acb3aa9c42425b|1|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt|29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72|299:301",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt",
+        "revision": "29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72",
+        "expectedRanges": [
+            {
+                "start": 299,
+                "end": 301
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "It would be nice to provide an example of how the output is differs between default (`WITH_QUALIFIED_NAMES`) and our implementation here, and why specifically we need it."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n@@ -229,15 +285,21 @@\n                 typeRenderer: KaTypeRenderer,\n                 printer: PrettyPrinter,\n             ) {\n-                printer.append(\"<\")\n-                printer.append(parameters.getValue(type.symbol)) // e.g. renders as <T_0_0>\n-                printer.append(\">\")\n                 with(analysisSession) {\n+                    printer.append(typeParameterIdName(type.symbol)) // e.g. renders as <T0_0>\n                     if (type.isMarkedNullable) printer.append('?')\n                 }\n             }\n         }\n-        /** [KaClassTypeQualifierRenderer.WITH_QUALIFIED_NAMES] without [encode] and uses `.` instead of `/` */\n+        /**\n+         * Like [KaClassTypeQualifierRenderer.WITH_QUALIFIED_NAMES], but tailored to the ID format:\n+         * the package is percent-encoded and separated from class qualifiers by `/`, nested\n+         * qualifiers keep `.` as separator, and every name is [encoded][escapeName].\n+         *\n+         * For `kotlin.collections.List<T>`, the stock `WITH_QUALIFIED_NAMES` renders\n+         * `kotlin.collections.List<T>`. This renderer produces\n+         * `kotlin.collections/List<T>`, which is unambiguous.\n+         */\n         classIdRenderer = object : KaClassTypeQualifierRenderer {\n             override fun renderClassTypeQualifier(\n                 analysisSession: KaSession,\n@@ -246,10 +308,11 @@\n                 typeRenderer: KaTypeRenderer,\n                 printer: PrettyPrinter,\n             ) {\n-                val classType = type as KaClassType\n-                printer.append(classType.classId.packageFqName.encode()).append('/')\n+                // TODO KT-90413 KDM: Handling of unresolved references\n+                val classType = type as? KaClassType ?: return\n+                printer.append(classType.classId.packageFqName.escape()).append('/')\n                 printer.printCollection(qualifiers, separator = \".\") { qualifier ->\n-                    append(qualifier.name.asString().encodeName())\n+                    append(qualifier.name.asString().escapeName())\n                     printCollectionIfNotEmpty(qualifier.typeArguments, prefix = \"<\", postfix = \">\") {\n                         typeRenderer.typeProjectionRenderer.renderTypeProjection(analysisSession, it, typeRenderer, this)\n                     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4479748519"
+    },
+    "label": "NEGATIVE",
+    "description": "The custom class-qualifier renderer's KDoc compares standard and custom output for the same generic type and explains that the slash makes the package boundary unambiguous.",
+    "provenance": {
+        "workItemId": "pr-9466-77acb3aa9c42425b",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

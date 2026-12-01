@@ -1,0 +1,35 @@
+{
+    "id": "s-c6122f71c0",
+    "idempotencyKey": "pr-10034-aca0851e27f8a8d0|0|NEGATIVE|repo/test-runtime/src/test/kotlin/org/jetbrains/kotlin/test/nightly/NightlyTestPostDiscoveryFilterTest.kt|6cf4c9de451a42c9649939bea532ba83714cb062|194:198,201:215",
+    "fileRevision": {
+        "path": "repo/test-runtime/src/test/kotlin/org/jetbrains/kotlin/test/nightly/NightlyTestPostDiscoveryFilterTest.kt",
+        "revision": "6cf4c9de451a42c9649939bea532ba83714cb062",
+        "expectedRanges": [
+            {
+                "start": 194,
+                "end": 198
+            },
+            {
+                "start": 201,
+                "end": 215
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10034,
+        "title": "Modify behaviour of the @NightlyTest annotation",
+        "discussionMessages": [
+            "If I understand correctly, the `ThreadLocal` is needed because JUnit may run multiple discoveries in parallel 👍 \n\nHowever, after removing the `ThreadLocal` wrapper, no tests in `NightlyTestPostDiscoveryFilterTest` fail. Maybe it would make sense to add a test case for this scenario?",
+            "I have added `parallel discoveries are checked against their own requests` test for this and have checked if fails if ThreadLocal is removed."
+        ],
+        "diffPositiveToNegative": "--- a/repo/test-runtime/src/test/kotlin/org/jetbrains/kotlin/test/nightly/NightlyTestPostDiscoveryFilterTest.kt\n+++ b/repo/test-runtime/src/test/kotlin/org/jetbrains/kotlin/test/nightly/NightlyTestPostDiscoveryFilterTest.kt\n@@ -5,6 +5,9 @@\n \n package org.jetbrains.kotlin.test.nightly\n \n+import kotlinx.coroutines.Dispatchers\n+import kotlinx.coroutines.launch\n+import kotlinx.coroutines.runBlocking\n import org.jetbrains.kotlin.test.sharding.TestShardingPostDiscoveryFilter\n import org.jetbrains.kotlin.test.sharding.testFixtureTag\n import org.jetbrains.kotlin.testFederation.NightlyTest\n@@ -13,4 +16,7 @@\n import org.junit.jupiter.api.DynamicTest.dynamicTest\n import org.junit.jupiter.api.Tag\n import org.junit.jupiter.api.Test\n import org.junit.jupiter.api.TestFactory\n+import org.junit.jupiter.params.ParameterizedTest\n+import org.junit.jupiter.params.provider.ValueSource\n+import org.junit.platform.engine.UniqueId\n@@ -25,5 +31,7 @@\n import org.junit.platform.launcher.core.LauncherDiscoveryRequestBuilder\n import org.junit.platform.launcher.core.LauncherFactory\n-import java.util.ServiceLoader\n+import java.util.*\n+import java.util.concurrent.CyclicBarrier\n+import java.util.concurrent.TimeUnit\n import kotlin.jvm.optionals.getOrNull\n import kotlin.test.assertEquals\n@@ -167,0 +191,28 @@\n+        // The test reacts if there's no thread local used in the NightlyTestAssertPostDiscoveryFilter.kt\n+        runBlocking {\n+            /* Both discoveries register their requests before any of them applies the post-discovery filters */\n+            val barrier = CyclicBarrier(2)\n+            val awaitOtherDiscovery = object : LauncherDiscoveryListener {\n+                override fun engineDiscoveryStarted(engineId: UniqueId) {\n+                    barrier.await(10, TimeUnit.SECONDS)\n+                }\n+            }\n+\n+            launch(Dispatchers.IO) {\n+                assertEquals(\n+                    sortedSetOf(\"NightlyClass.a_nightly\", \"NightlyClass.b_nightly\"),\n+                    discover(\n+                        listOf(excludeTags(\"!$nightlyTagKey\")),\n+                        listOf(NightlyClass::class.java),\n+                        true,\n+                        listOf(awaitOtherDiscovery),\n+                    ),\n+                )\n+            }\n+            launch(Dispatchers.IO) {\n+                assertFailsWith<InsufficientNightlyFilteringException> {\n+                    discover(noFilters, listOf(NightlyClass::class.java), true, listOf(awaitOtherDiscovery))\n+                }\n+            }\n+        }\n+    }\n@@ -205,6 +275,7 @@\n             requestFilters: List<PostDiscoveryFilter>,\n             testClasses: List<Class<*>>,\n             isTeamCity: Boolean,\n+            additionalListeners: List<LauncherDiscoveryListener> = emptyList(),\n         ): Set<String> {\n             val launcher = LauncherFactory.create(\n                 LauncherConfig.builder()\n@@ -212,6 +283,6 @@\n                     .enableLauncherDiscoveryListenerAutoRegistration(false)\n                     .addPostDiscoveryFilters(NightlyTestAssertPostDiscoveryFilter(isCheckEnabled = isTeamCity))\n-                    .addLauncherDiscoveryListeners(NightlyTestDiscoveryListener())\n+                    .addLauncherDiscoveryListeners(NightlyTestDiscoveryListener(), *additionalListeners.toTypedArray())\n                     .build()\n             )\n             val request = LauncherDiscoveryRequestBuilder.request()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10034#discussion_r4670959488"
+    },
+    "label": "NEGATIVE",
+    "description": "The regression test overlaps two discoveries with different tag filters and checks that each discovery is evaluated against its own request.",
+    "provenance": {
+        "workItemId": "pr-10034-aca0851e27f8a8d0",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

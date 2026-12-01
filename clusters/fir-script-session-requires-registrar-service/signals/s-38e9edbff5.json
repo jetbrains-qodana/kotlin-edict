@@ -1,0 +1,31 @@
+{
+    "id": "s-38e9edbff5",
+    "idempotencyKey": "pr-10179-b459f64b6031c35a|1|NEGATIVE|analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/sessions/factory/LLFirSessionFactory.kt|34c92cd6f102c2bdf5dccfc9a715c53a17fcab2b|417:417",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/sessions/factory/LLFirSessionFactory.kt",
+        "revision": "34c92cd6f102c2bdf5dccfc9a715c53a17fcab2b",
+        "expectedRanges": [
+            {
+                "start": 417,
+                "end": 417
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10179,
+        "title": "Prepare the Analysis API artifacts for migration in IntelliJ IDEA",
+        "discussionMessages": [
+            "Shouldn't we fail loudly if a script module was requested while the actual support isn't included?",
+            "Now, the exception is thrown on a missing service: https://github.com/JetBrains/kotlin/pull/10179/changes/26c6b80e22701932da7dee47202aec6ce53367b8"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/sessions/factory/LLFirSessionFactory.kt\n+++ b/analysis/low-level-api-fir/src/org/jetbrains/kotlin/analysis/low/level/api/fir/sessions/factory/LLFirSessionFactory.kt\n@@ -414,7 +414,7 @@\n     }\n \n     private fun FirSessionConfigurator.registerScriptExtensions(module: KaScriptModule) {\n-        val provider = LLFirScriptExtensionRegistrarProvider.getInstance(project) ?: return\n+        val provider = LLFirScriptExtensionRegistrarProvider.instance\n         provider.getExtensionRegistrars(module).forEach { registerExtensions(it.configure()) }\n     }\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10179#discussion_r4721242924"
+    },
+    "label": "NEGATIVE",
+    "description": "FIR script-session setup requires the scripting registrar service, surfacing a missing service instead of silently skipping registration.",
+    "provenance": {
+        "workItemId": "pr-10179-b459f64b6031c35a",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

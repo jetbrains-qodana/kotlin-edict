@@ -1,0 +1,6 @@
+{
+    "id": "dump-declaration-ids-with-session-context",
+    "fileName": "DumpDeclarationIds.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

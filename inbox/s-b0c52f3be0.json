@@ -1,0 +1,30 @@
+{
+    "id": "s-b0c52f3be0",
+    "idempotencyKey": "pr-10034-0b203a8e1fb7a3ad|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/build.gradle.kts|257a07ade31ad68e9dc08db72425f018595b683e|395:395",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/build.gradle.kts",
+        "revision": "257a07ade31ad68e9dc08db72425f018595b683e",
+        "expectedRanges": [
+            {
+                "start": 395,
+                "end": 395
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10034,
+        "title": "Modify behaviour of the @NightlyTest annotation",
+        "discussionMessages": [
+            "Maybe \"all non-nightly tests\"?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/build.gradle.kts\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/build.gradle.kts\n@@ -128,6 +128,7 @@\n     testImplementation(project(\":kotlin-gradle-plugin-idea\"))\n     testImplementation(testFixtures(project(\":kotlin-gradle-plugin-idea\")))\n     testImplementation(project(\":kotlin-gradle-plugin-idea-proto\"))\n+    testImplementation(project(\":kotlin-import-models\"))\n     // the IDE side of the Kotlin/JS browser debug session, used to drive the session in JsBrowserDebugSessionIT\n     testImplementation(project(\":kotlin-gradle-plugin-idea-browser-debug\"))\n     testImplementation(project(\":gradle:kotlin-gradle-ecosystem-plugin\"))\n@@ -144,6 +145,7 @@\n \n     testImplementation(project(\":compiler:build-tools:kotlin-build-statistics\"))\n     testImplementation(project(\":compiler:build-tools:kotlin-build-tools-api\"))\n+    testImplementation(project(\":kotlin-ic-event-report\"))\n     testRuntimeOnly(project(\":compiler:build-tools:kotlin-build-tools-impl\"))\n     testImplementation(project(\":kotlin-compiler-embeddable\"))\n     testRuntimeOnly(libs.org.tukaani.xz)\n@@ -392,7 +394,7 @@\n                 description = if (isNightly) {\n                     \"Runs all nightly tests for Kotlin Gradle plugins against Gradle $gradleVersion\"\n                 } else {\n-                    \"Runs all tests for Kotlin Gradle plugins against Gradle $gradleVersion\"\n+                    \"Runs all non-nightly tests for Kotlin Gradle plugins against Gradle $gradleVersion\"\n                 }\n                 maxParallelForks = if (junitTag.maxParallelForks > 0) junitTag.maxParallelForks else maxParallelTestForks\n \n@@ -596,6 +598,11 @@\n fun Test.applyIntegrationTestConfiguration() {\n     shardTestsByMethod(kotlinBuildProperties.booleanProperty(\"kotlin.test.gradle.it.shardByMethod\", false).get())\n \n+    systemProperty(\n+        \"kotlin.test.update.test.data\",\n+        kotlinBuildProperties.booleanProperty(\"kotlin.test.update.test.data\", false).get(),\n+    )\n+\n     // Disable KONAN_DATA_DIR env variable for all integration tests\n     // because we are using `konan.data.dir` gradle property instead\n     environment.remove(\"KONAN_DATA_DIR\")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10034#discussion_r4677749788"
+    },
+    "label": "POSITIVE",
+    "description": "The regular Gradle integration-test task description claims to run all tests even when nightly-tagged tests are filtered out into a separate task.",
+    "provenance": {
+        "workItemId": "pr-10034-0b203a8e1fb7a3ad",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

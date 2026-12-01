@@ -1,0 +1,31 @@
+{
+    "id": "s-b66e0c47e7",
+    "idempotencyKey": "pr-9466-dadfa89a04540088|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt|f09f24dba25f5dfb3e973e0084316af233fa579b|199:199",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt",
+        "revision": "f09f24dba25f5dfb3e973e0084316af233fa579b",
+        "expectedRanges": [
+            {
+                "start": 199,
+                "end": 199
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "Mostly minor remarks and a bunch of questions to better understand the intention in some places.",
+            "```suggestion\n    for (byte in encodeToByteArray()) {\n```\n\nMinor: there is a nicer-looking Kotlin version!\n\nAlso, minor^2: the hash is really working over `ByteArray`, so it could be declared as `ByteArray.fnv1Hash64`, but it's just a nitpick."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n@@ -179,30 +194,38 @@\n         // ObjC overload resolution is selector-based, so two overloads can differ only in parameter\n         // names (unlike ordinary Kotlin overloads, where names never affect binary compatibility).\n         if (declaration is KaFunctionSymbol && hasObjCSelectorNames(declaration)) {\n-            append(\"objcParameterNames=\")\n-            parameters.joinTo(this, prefix = \"[\", postfix = \"]\") { it.name.asString().escapeName() }\n+            printList(parameters, \"objcParameterNames\") {\n+                it.name.asString().escapeName()\n+            }\n         }\n     }\n }\n \n-\n-/** Unpadded URL-safe Base64 encoding of the big-endian bytes of the full FNV-1 64-bit hash. */\n+/** Unpadded URL-safe Base64 encoding of the big-endian bytes of the full FNV-1a 64-bit hash. */\n private fun String.shortHash(): String {\n-    val hash = fnv1Hash64()\n-    return Base64.getUrlEncoder().withoutPadding()\n-        .encodeToString(ByteArray(Long.SIZE_BYTES) { (hash shr (8 * (Long.SIZE_BYTES - 1 - it))).toByte() })\n+    val hash = fnv1aHash64()\n+    val bytes = ByteArray(ULong.SIZE_BYTES) { (hash shr (8 * (Long.SIZE_BYTES - 1 - it))).toByte() }\n+    return Base64.UrlSafe.encode(bytes).trimEnd('=')\n }\n \n-/** FNV-1 64-bit hash (offset basis 14695981039346656037, prime 1099511628211) of the UTF-8 bytes. */\n-private fun String.fnv1Hash64(): ULong {\n-    var hash = 0xcbf29ce484222325UL\n-    for (byte in toByteArray(Charsets.UTF_8)) {\n-        hash = (hash * 0x100000001b3UL) and 0xffffffffffffffffUL\n+/**\n+ * FNV-1a 64-bit hash of the UTF-8 bytes, as specified in\n+ * [RFC 9923](https://www.rfc-editor.org/info/rfc9923), with the offset basis and prime taken from\n+ * its [FNV parameter table](https://www.rfc-editor.org/info/rfc9923/#section-5).\n+ */\n+private fun String.fnv1aHash64(): ULong {\n+    var hash = FNV_64_OFFSET_BASIS\n+    for (byte in encodeToByteArray()) {\n         hash = hash xor (byte.toULong() and 0xffUL)\n+        hash *= FNV_64_PRIME\n     }\n     return hash\n }\n \n+/** The FNV-1a 64-bit offset basis and prime from RFC 9923, §5. */\n+private const val FNV_64_OFFSET_BASIS = 0xcbf29ce484222325UL\n+private const val FNV_64_PRIME = 0x100000001b3UL\n+\n /**\n  * Whether the callable is imported from ObjC: the Kotlin/Native cinterop stub generator marks every\n  * Kotlin binding it generates for an Objective-C method, `init`, or factory with one of these\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4599617428"
+    },
+    "label": "POSITIVE",
+    "description": "String-to-byte conversion explicitly selects UTF-8 in the hash loop even though Kotlin has a direct UTF-8 encoding operation.",
+    "provenance": {
+        "workItemId": "pr-9466-dadfa89a04540088",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

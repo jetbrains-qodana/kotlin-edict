@@ -1,0 +1,25 @@
+{
+    "id": "s-3dd9b903f2",
+    "idempotencyKey": "github.com/JetBrains/kotlin|psi-type-inference-session-as-context-parameter|commit-aa55aa8be101087c|2|NEGATIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/pointers/KaFirMemberSymbolPointer.kt|aa55aa8be101087c6c759accc5da2c76a61ca64e|37:38",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/pointers/KaFirMemberSymbolPointer.kt",
+        "revision": "aa55aa8be101087c6c759accc5da2c76a61ca64e",
+        "expectedRanges": [
+            {
+                "start": 37,
+                "end": 38
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "aa55aa8be101087c6c759accc5da2c76a61ca64e",
+        "url": "https://github.com/JetBrains/kotlin/commit/aa55aa8be101087c6c759accc5da2c76a61ca64e"
+    },
+    "label": "NEGATIVE",
+    "description": "The member-symbol restoration helper declares KaFirSession as a context parameter and takes only the search scope and FIR session as ordinary arguments.",
+    "provenance": {
+        "workItemId": "commit-aa55aa8be101087c"
+    },
+    "syntheticExampleId": "choose-member-candidate-with-session-context"
+}

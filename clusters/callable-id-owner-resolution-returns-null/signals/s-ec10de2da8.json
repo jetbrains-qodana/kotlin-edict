@@ -1,0 +1,32 @@
+{
+    "id": "s-ec10de2da8",
+    "idempotencyKey": "pr-9466-5c427906b1010f1e|3|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt|29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72|71:72",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt",
+        "revision": "29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72",
+        "expectedRanges": [
+            {
+                "start": 71,
+                "end": 72
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "Mostly minor remarks and a bunch of questions to better understand the intention in some places.",
+            "WDYT about making this function return a non-nullable `String` and throw errors (with the concrete message) in cases where an incorrect declaration is passed?\n\nI mean, for me, it feels like we don't really have a use case for \"not being able to generate an ID\" (e.g., returning `null`) as well, since the current implementation sometimes throws, but sometimes returns `null`, and based on reading the code, I wasn't really able to infer the heuristic for when one or the other happens.",
+            "The function still returns a nullable string."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n@@ -57,12 +60,22 @@\n     symbol: KaSymbol,\n     typeAliasClassId: ClassId? = null,\n     hashSignature: Boolean = true,\n-): String? = when (symbol) {\n+): String = when (symbol) {\n     is KaPackageSymbol -> symbol.fqName.escapePackageId()\n-    is KaNamedClassSymbol -> symbol.takeUnless { it.isLocal }?.classId?.escape()\n-    is KaTypeAliasSymbol -> symbol.takeUnless { it.isLocal }?.classId?.escape()\n+    is KaNamedClassSymbol -> {\n+        symbol.classId?.escape() ?: throw IllegalStateException(\n+            \"Non-local classifier has no ClassId: ${@OptIn(KaExperimentalApi::class) symbol.render()}\"\n+        )\n+    }\n+    is KaTypeAliasSymbol -> {\n+        symbol.classId?.escape() ?: throw IllegalStateException(\n+            \"Non-local type alias has no ClassId: ${@OptIn(KaExperimentalApi::class) symbol.render()}\"\n+        )\n+    }\n     is KaCallableSymbol -> generateCallableId(symbol, typeAliasClassId, hashSignature)\n-    else -> throw IllegalArgumentException(\"Unknown symbol kind: $symbol\")\n+    else -> throw IllegalArgumentException(\n+        \"Unknown symbol kind: $symbol\"\n+    )\n }\n \n context(session: KaSession)\n@@ -70,9 +83,9 @@\n     symbol: KaCallableSymbol,\n     typeAliasClassId: ClassId?,\n     hashSignature: Boolean,\n-): String? {\n-    val kind = callableKind(symbol) ?: return null\n-    val prefix = callableIdPrefix(symbol, typeAliasClassId) ?: return null\n+): String {\n+    val kind = callableKind(symbol)\n+    val prefix = callableIdPrefix(symbol, typeAliasClassId)\n     val signature = callableSignature(symbol, kind)\n     return \"$prefix#${if (hashSignature) signature.shortHash() else signature}\"\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4600718709"
+    },
+    "label": "NEGATIVE",
+    "description": "The type-alias ID branch returns an ID or throws with a diagnostic that renders the type alias whose class ID is missing.",
+    "provenance": {
+        "workItemId": "pr-9466-5c427906b1010f1e",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

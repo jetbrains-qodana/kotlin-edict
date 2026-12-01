@@ -1,0 +1,32 @@
+{
+    "id": "s-173bdce302",
+    "idempotencyKey": "pr-9466-a13e6382b0ed6287|1|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt|29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72|325:325",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt",
+        "revision": "29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72",
+        "expectedRanges": [
+            {
+                "start": 325,
+                "end": 325
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "I don't think, it's a good idea to use `<` and `>` here, if we do URL encoding, as it will be replaced by `%3C` and `%3E` all the time...",
+            "I think it should contain illegal characters to avoid clashes with ```fun `<init>`()```.\r\n Otherwise, I see the following options:\r\n- reusing the containing class name  `[kind]:[containing ClassId or package for top-level]#[containing Class name]#[signature hash]`\r\n- an empty name for constructors  `[kind]:[containing ClassId or package for top-level]##[signature hash]`\r\n- an unescaped name for constructors  `[kind]:[containing ClassId or package for top-level]#<init>#[signature hash]`",
+            "I do like an empty name here, as it will for sure not clash with anything else, and feels \"logical\"."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n@@ -98,7 +127,7 @@\n \n-    val owner = (typeAliasClassId ?: classId)?.encode() ?: callableId!!.packageName.encode()\n+    val owner = (typeAliasClassId ?: classId)?.escape() ?: callableId!!.packageName.escape()\n     val name = if (declaration is KaConstructorSymbol) CONSTRUCTOR_NAME else callableId!!.callableName.asString()\n-    return \"$kind:$owner#${name.encodeName()}\"\n+    return \"$owner#${name.escapeName()}\"\n }\n \n /** Narrows the opt-in for [ClassId.isLocal] (see its KDoc) to this single accessor. */\n@@ -246,10 +308,11 @@\n                 typeRenderer: KaTypeRenderer,\n                 printer: PrettyPrinter,\n             ) {\n-                val classType = type as KaClassType\n-                printer.append(classType.classId.packageFqName.encode()).append('/')\n+                // TODO KT-90413 KDM: Handling of unresolved references\n+                val classType = type as? KaClassType ?: return\n+                printer.append(classType.classId.packageFqName.escape()).append('/')\n                 printer.printCollection(qualifiers, separator = \".\") { qualifier ->\n-                    append(qualifier.name.asString().encodeName())\n+                    append(qualifier.name.asString().escapeName())\n                     printCollectionIfNotEmpty(qualifier.typeArguments, prefix = \"<\", postfix = \">\") {\n                         typeRenderer.typeProjectionRenderer.renderTypeProjection(analysisSession, it, typeRenderer, this)\n                     }\n@@ -258,7 +321,5 @@\n         }\n     }\n \n-private const val CONSTRUCTOR_NAME = \"<init>\"\n \n-/** Leading digest bytes kept in the encoded signature hash. */\n-internal const val SIGNATURE_HASH_BYTES = 8\n+private const val CONSTRUCTOR_NAME = \"\"\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4469787454"
+    },
+    "label": "NEGATIVE",
+    "description": "The constructor name segment uses an empty string, reserving an unambiguous value without percent-escaping a marker.",
+    "provenance": {
+        "workItemId": "pr-9466-a13e6382b0ed6287",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

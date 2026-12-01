@@ -1,7 +1,8 @@
 {
     "id": "todo-missing-concrete-issue-reference",
     "language": "Kotlin",
-    "status": "Generated",
+    "status": "Pending",
+    "predecessorId": "todo-missing-concrete-issue-reference",
     "promotions": [
         {
             "id": "p-beca43ad82d5b927ddf175d7",

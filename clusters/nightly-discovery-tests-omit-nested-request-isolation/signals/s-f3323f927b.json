@@ -1,0 +1,35 @@
+{
+    "id": "s-f3323f927b",
+    "idempotencyKey": "pr-10034-d737d238860140eb|0|NEGATIVE|repo/test-runtime/src/test/kotlin/org/jetbrains/kotlin/test/nightly/NightlyTestPostDiscoveryFilterTest.kt|6cf4c9de451a42c9649939bea532ba83714cb062|223:228,232:236",
+    "fileRevision": {
+        "path": "repo/test-runtime/src/test/kotlin/org/jetbrains/kotlin/test/nightly/NightlyTestPostDiscoveryFilterTest.kt",
+        "revision": "6cf4c9de451a42c9649939bea532ba83714cb062",
+        "expectedRanges": [
+            {
+                "start": 223,
+                "end": 228
+            },
+            {
+                "start": 232,
+                "end": 236
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10034,
+        "title": "Modify behaviour of the @NightlyTest annotation",
+        "discussionMessages": [
+            "This KDoc nicely explains why we need to keep requests in `ArrayDeque`, but there are no tests for checking that (after making it a single nullable field, all tests pass).\n\nHow about implementing a test case for the nested discovery?",
+            "Well, I have added `nested discovery does not affect the request of the outer discovery` with AI, but to be honest, not sure how artificial it is. "
+        ],
+        "diffPositiveToNegative": "--- a/repo/test-runtime/src/test/kotlin/org/jetbrains/kotlin/test/nightly/NightlyTestPostDiscoveryFilterTest.kt\n+++ b/repo/test-runtime/src/test/kotlin/org/jetbrains/kotlin/test/nightly/NightlyTestPostDiscoveryFilterTest.kt\n@@ -13,4 +16,7 @@\n import org.junit.jupiter.api.DynamicTest.dynamicTest\n import org.junit.jupiter.api.Tag\n import org.junit.jupiter.api.Test\n import org.junit.jupiter.api.TestFactory\n+import org.junit.jupiter.params.ParameterizedTest\n+import org.junit.jupiter.params.provider.ValueSource\n+import org.junit.platform.engine.UniqueId\n@@ -168,3 +200,40 @@\n+\n+            launch(Dispatchers.IO) {\n+                assertEquals(\n+                    sortedSetOf(\"NightlyClass.a_nightly\", \"NightlyClass.b_nightly\"),\n+                    discover(\n+                        listOf(excludeTags(\"!$nightlyTagKey\")),\n+                        listOf(NightlyClass::class.java),\n+                        true,\n+                        listOf(awaitOtherDiscovery),\n+                    ),\n+                )\n+            }\n+            launch(Dispatchers.IO) {\n+                assertFailsWith<InsufficientNightlyFilteringException> {\n+                    discover(noFilters, listOf(NightlyClass::class.java), true, listOf(awaitOtherDiscovery))\n+                }\n+            }\n+        }\n+    }\n+\n+    @Test\n+    fun `nested discovery does not affect the request of the outer discovery`() {\n+        /* Emulates the JUnit Platform Suite Engine, which discovers the suite tests during the engine discovery */\n+        var nestedTests: Set<String>? = null\n+        val nestedDiscovery = object : LauncherDiscoveryListener {\n+            override fun engineDiscoveryStarted(engineId: UniqueId) {\n+                if (nestedTests == null) {\n+                    nestedTests = discover(noFilters, listOf(RegularClass::class.java), isTeamCity = true)\n+                }\n+            }\n+        }\n+\n+        assertEquals(\n+            sortedSetOf(\"NightlyClass.a_nightly\", \"NightlyClass.b_nightly\"),\n+            discover(listOf(excludeTags(\"!$nightlyTagKey\")), listOf(NightlyClass::class.java), true, listOf(nestedDiscovery)),\n+        )\n+        assertEquals(sortedSetOf(\"RegularClass.normal\"), nestedTests)\n     }\n \n     @Test\n@@ -205,6 +275,7 @@\n             requestFilters: List<PostDiscoveryFilter>,\n             testClasses: List<Class<*>>,\n             isTeamCity: Boolean,\n+            additionalListeners: List<LauncherDiscoveryListener> = emptyList(),\n         ): Set<String> {\n             val launcher = LauncherFactory.create(\n                 LauncherConfig.builder()\n@@ -212,6 +283,6 @@\n                     .enableLauncherDiscoveryListenerAutoRegistration(false)\n                     .addPostDiscoveryFilters(NightlyTestAssertPostDiscoveryFilter(isCheckEnabled = isTeamCity))\n-                    .addLauncherDiscoveryListeners(NightlyTestDiscoveryListener())\n+                    .addLauncherDiscoveryListeners(NightlyTestDiscoveryListener(), *additionalListeners.toTypedArray())\n                     .build()\n             )\n             val request = LauncherDiscoveryRequestBuilder.request()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10034#discussion_r4671000456"
+    },
+    "label": "NEGATIVE",
+    "description": "The regression test starts a nested discovery from the outer discovery listener and checks that the outer discovery resumes using its own nightly tag filter.",
+    "provenance": {
+        "workItemId": "pr-10034-d737d238860140eb",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "id": "s-0554d25a60",
+    "idempotencyKey": "pr-9466-46ff6100d16a35e6|1|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt|29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72|273:274",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt",
+        "revision": "29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72",
+        "expectedRanges": [
+            {
+                "start": 273,
+                "end": 274
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "WDYT about creating top-level `val` renderer with all properties already created/configured (to not re-create those all the time, e.g. `classIdRenderer`), and have this function (or renamed) to just set the `typeParameterTypeRenderer` which, is the only one depending on `parameters`.\n\nOverall, it's a bit sad, that we need to create a new renderer, for every callable declaration anyway, but it looks like there is no other way..."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n@@ -200,22 +255,23 @@\n private fun hasObjCSelectorNames(symbol: KaFunctionSymbol): Boolean =\n     symbol.isObjCImported() || symbol.allOverriddenSymbols.any { it.isObjCImported() }\n \n-private fun ClassId.encode(): String = packageFqName.encode() + \"/\" + relativeClassName.encode()\n+private fun ClassId.escape(): String = packageFqName.escape() + \"/\" + relativeClassName.escape()\n \n-private fun FqName.encode(): String = pathSegments().joinToString(\".\") { it.asString().encodeName() }\n+private fun FqName.escape(): String = pathSegments().joinToString(\".\") { it.asString().escapeName() }\n \n /** The root package's name is empty, so it is identified by the `/` separator alone. */\n-private fun FqName.encodePackageId(): String = if (isRoot) \"/\" else encode()\n+private fun FqName.escapePackageId(): String = if (isRoot) \"/\" else escape()\n \n /** Normalize form encoding to preserve percent-encoded spaces and escaped structural separators. */\n-private fun String.encodeName(): String =\n+private fun String.escapeName(): String =\n     URLEncoder.encode(this, Charsets.UTF_8.name())\n         .replace(\"+\", \"%20\")\n         .replace(\".\", \"%2E\")\n         .replace(\"*\", \"%2A\")\n \n-private fun idTypeRenderer(parameters: Map<KaTypeParameterSymbol, String>): KaTypeRenderer =\n+@OptIn(KaExperimentalApi::class)\n+private val idTypeRenderer: KaTypeRenderer =\n     KaTypeRendererForSource.WITH_QUALIFIED_NAMES.with {\n         expandedTypeRenderingMode = KaExpandedTypeRenderingMode.RENDER_ABBREVIATED_TYPE\n         typeApproximator = KaRendererTypeApproximator.NO_APPROXIMATION\n         annotationsRenderer = annotationsRenderer.with { annotationFilter = KaRendererAnnotationsFilter.NONE }\n@@ -229,12 +285,13 @@\n                 typeRenderer: KaTypeRenderer,\n                 printer: PrettyPrinter,\n             ) {\n-                printer.append(\"<\")\n-                printer.append(parameters.getValue(type.symbol)) // e.g. renders as <T_0_0>\n-                printer.append(\">\")\n                 with(analysisSession) {\n+                    printer.append(typeParameterIdName(type.symbol)) // e.g. renders as <T0_0>\n                     if (type.isMarkedNullable) printer.append('?')\n                 }\n             }\n         }\n-        /** [KaClassTypeQualifierRenderer.WITH_QUALIFIED_NAMES] without [encode] and uses `.` instead of `/` */\n+        /**\n+         * Like [KaClassTypeQualifierRenderer.WITH_QUALIFIED_NAMES], but tailored to the ID format:\n+         * the package is percent-encoded and separated from class qualifiers by `/`, nested\n+         * qualifiers keep `.` as separator, and every name is [encoded][escapeName].\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4479731988"
+    },
+    "label": "NEGATIVE",
+    "description": "Callable ID rendering reuses one configured type renderer and derives type-parameter IDs from symbols as they are rendered, without capturing a per-call map.",
+    "provenance": {
+        "workItemId": "pr-9466-46ff6100d16a35e6",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

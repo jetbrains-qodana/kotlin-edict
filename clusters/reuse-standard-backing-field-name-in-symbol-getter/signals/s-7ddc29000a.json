@@ -1,0 +1,31 @@
+{
+    "id": "s-7ddc29000a",
+    "idempotencyKey": "pr-10179-47ef30994af556d7|1|NEGATIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirBackingFieldSymbol.kt|34c92cd6f102c2bdf5dccfc9a715c53a17fcab2b|46:46",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirBackingFieldSymbol.kt",
+        "revision": "34c92cd6f102c2bdf5dccfc9a715c53a17fcab2b",
+        "expectedRanges": [
+            {
+                "start": 46,
+                "end": 46
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10179,
+        "title": "Prepare the Analysis API artifacts for migration in IntelliJ IDEA",
+        "discussionMessages": [
+            "Minor: how about moving it to the impl? To avoid allocation on each access",
+            "Moved `name` to the implementation in https://github.com/JetBrains/kotlin/pull/10179/changes/7024ce94e27461d0a7c429e4172836b8d9208674."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirBackingFieldSymbol.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/KaFirBackingFieldSymbol.kt\n@@ -9,15 +9,17 @@\n import org.jetbrains.kotlin.analysis.api.fir.KaFirSession\n import org.jetbrains.kotlin.analysis.api.fir.annotations.KaFirAnnotationListForDeclaration\n import org.jetbrains.kotlin.analysis.api.fir.annotations.KaFirEmptyAnnotationList\n+import org.jetbrains.kotlin.analysis.api.fir.entryPointImplementation\n import org.jetbrains.kotlin.analysis.api.fir.symbols.pointers.KaFirBackingFieldSymbolPointer\n-import org.jetbrains.kotlin.analysis.api.lifetime.withValidityAssertion\n import org.jetbrains.kotlin.analysis.api.symbols.KaBackingFieldSymbol\n import org.jetbrains.kotlin.analysis.api.symbols.KaKotlinPropertySymbol\n import org.jetbrains.kotlin.analysis.api.symbols.KaSymbolOrigin\n import org.jetbrains.kotlin.analysis.api.symbols.pointers.KaSymbolPointer\n import org.jetbrains.kotlin.analysis.api.types.KaType\n+import org.jetbrains.kotlin.builtins.StandardNames\n import org.jetbrains.kotlin.descriptors.annotations.AnnotationUseSiteTarget\n import org.jetbrains.kotlin.fir.symbols.impl.FirBackingFieldSymbol\n+import org.jetbrains.kotlin.name.Name\n import org.jetbrains.kotlin.psi.KtBackingField\n \n internal class KaFirBackingFieldSymbol private constructor(\n@@ -40,31 +42,34 @@\n         backingOwningProperty = owningProperty\n     )\n \n+    override val name: Name\n+        get() = entryPointImplementation { StandardNames.BACKING_FIELD }\n+\n     override val owningProperty: KaKotlinPropertySymbol\n-        get() = withValidityAssertion { backingOwningProperty }\n+        get() = entryPointImplementation { backingOwningProperty }\n \n     override val isNotDefault: Boolean\n-        get() = withValidityAssertion { true }\n+        get() = entryPointImplementation { true }\n \n     override val origin: KaSymbolOrigin\n-        get() = withValidityAssertion { KaSymbolOrigin.PROPERTY_BACKING_FIELD }\n+        get() = entryPointImplementation { KaSymbolOrigin.PROPERTY_BACKING_FIELD }\n \n     override val isVal: Boolean\n-        get() = withValidityAssertion { backingOwningProperty.isVal }\n+        get() = entryPointImplementation { backingOwningProperty.isVal }\n \n     override val returnType: KaType\n-        get() = withValidityAssertion { firSymbol.returnType(analysisSession.firSymbolBuilder) }\n+        get() = entryPointImplementation { firSymbol.returnType() }\n \n     override val annotations: KaAnnotationList\n-        get() = withValidityAssertion {\n+        get() = entryPointImplementation {\n             if (!backingPsi?.annotationEntries.isNullOrEmpty() || backingOwningProperty.mayHaveBackingFieldAnnotation()) {\n-                KaFirAnnotationListForDeclaration.create(firSymbol, builder)\n+                KaFirAnnotationListForDeclaration.create(firSymbol)\n             } else {\n-                KaFirEmptyAnnotationList(token)\n+                KaFirEmptyAnnotationList(this.token)\n             }\n         }\n \n-    override fun createPointer(): KaSymbolPointer<KaBackingFieldSymbol> = withValidityAssertion {\n+    override fun createPointer(): KaSymbolPointer<KaBackingFieldSymbol> = entryPointImplementation {\n         psiBasedSymbolPointerOfTypeIfSource<KaBackingFieldSymbol>()\n             ?: KaFirBackingFieldSymbolPointer(backingOwningProperty.createPointer(), this)\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10179#discussion_r4721079969"
+    },
+    "label": "NEGATIVE",
+    "description": "The FIR backing-field symbol getter returns the shared backing-field Name instead of allocating a new one on each access.",
+    "provenance": {
+        "workItemId": "pr-10179-47ef30994af556d7",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

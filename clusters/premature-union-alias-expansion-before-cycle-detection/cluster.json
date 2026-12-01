@@ -1,5 +1,14 @@
 {
     "id": "premature-union-alias-expansion-before-cycle-detection",
     "language": "Kotlin",
-    "status": "Pending"
+    "status": "Generated",
+    "processedSignalIds": [
+        "s-319d513322",
+        "s-63168b7b32",
+        "s-9194702fb1",
+        "s-9ab4779105",
+        "s-b7f6d96f51",
+        "s-d762d8d317",
+        "s-e41a61e46d"
+    ]
 }

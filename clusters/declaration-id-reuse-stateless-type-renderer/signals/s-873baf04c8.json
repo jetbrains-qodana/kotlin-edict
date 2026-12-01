@@ -1,0 +1,31 @@
+{
+    "id": "s-873baf04c8",
+    "idempotencyKey": "pr-9466-1f713704b2d6f4ca|2|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt|d188ae5f9e1fe04b95afb073aaa916ad57e19fb9|133:134",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt",
+        "revision": "d188ae5f9e1fe04b95afb073aaa916ad57e19fb9",
+        "expectedRanges": [
+            {
+                "start": 133,
+                "end": 134
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "WDYT about including `<` and `>` inside the `typeParameterNames` function and call it in all places, something like `typeParameterReplacements`? So that it will be more clear, that we **replace** original type parameter names, with special symbols?",
+            "To reuse the renderer, we should extract this logic into a separate function here."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n@@ -130,6 +157,3 @@\n- */\n context(session: KaSession)\n-private fun callableSignature(declaration: KaCallableSymbol): String {\n-    val typeParameterNames = typeParameterNames(declaration)\n-    val renderer = idTypeRenderer(typeParameterNames)\n-    fun render(type: KaType): String = type.render(renderer, Variance.INVARIANT)\n+private fun callableSignature(declaration: KaCallableSymbol, kind: CallableKind): String {\n+\n@@ -136,3 +167,6 @@\n+    }\n+\n+    fun render(type: KaType): String =\n+        @OptIn(KaExperimentalApi::class) type.render(idTypeRenderer, Variance.INVARIANT)\n \n     return buildString {\n-        append(\"typeParameters=\")\n@@ -214,8 +269,9 @@\n         .replace(\".\", \"%2E\")\n         .replace(\"*\", \"%2A\")\n \n-private fun idTypeRenderer(parameters: Map<KaTypeParameterSymbol, String>): KaTypeRenderer =\n+@OptIn(KaExperimentalApi::class)\n+private val idTypeRenderer: KaTypeRenderer =\n     KaTypeRendererForSource.WITH_QUALIFIED_NAMES.with {\n         expandedTypeRenderingMode = KaExpandedTypeRenderingMode.RENDER_ABBREVIATED_TYPE\n         typeApproximator = KaRendererTypeApproximator.NO_APPROXIMATION\n         annotationsRenderer = annotationsRenderer.with { annotationFilter = KaRendererAnnotationsFilter.NONE }\n@@ -230,9 +286,7 @@\n                 printer: PrettyPrinter,\n             ) {\n-                printer.append(\"<\")\n-                printer.append(parameters.getValue(type.symbol)) // e.g. renders as <T_0_0>\n-                printer.append(\">\")\n                 with(analysisSession) {\n+                    printer.append(typeParameterIdName(type.symbol)) // e.g. renders as <T0_0>\n                     if (type.isMarkedNullable) printer.append('?')\n                 }\n             }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4479697817"
+    },
+    "label": "POSITIVE",
+    "description": "The signature builder creates a new configured type renderer for each callable because the renderer captures that callable's type-parameter name map.",
+    "provenance": {
+        "workItemId": "pr-9466-1f713704b2d6f4ca",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

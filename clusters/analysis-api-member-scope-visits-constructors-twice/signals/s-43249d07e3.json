@@ -1,0 +1,30 @@
+{
+    "id": "s-43249d07e3",
+    "idempotencyKey": "pr-9466-c2020ca4ebbbd1a6|1|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt|29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72|125:127",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt",
+        "revision": "29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72",
+        "expectedRanges": [
+            {
+                "start": 125,
+                "end": 127
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "this line is redundant, as `declarations` includes `constructors`"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n@@ -67,45 +108,30 @@\n     val ids = LinkedHashMap<String, MutableList<PsiElement?>>()\n     fun add(symbol: KaSymbol) {\n         try {\n-            generateDeclarationId(symbol, hashSignature = false)?.let { id ->\n-                ids.getOrPut(id) { mutableListOf() }.add(symbol.realPsi)\n-            }\n-        } catch (_: IllegalArgumentException) {\n+            val id = generateDeclarationId(symbol, hashSignature = hashSignature)\n+            ids.getOrPut(id) { mutableListOf() }.add(symbol.realPsi)\n+        } catch (e: IllegalArgumentException) {\n+            error(\"Failed to generate a declaration ID for $symbol: ${e.message}\")\n         }\n     }\n \n-    // Visiting the class scopes also picks up symbols with no declaration in the source; symbols already\n-    // reached through PSI are kept once by [ids].\n-    fun addClassScopeSymbols(classSymbol: KaNamedClassSymbol) {\n-        classSymbol.combinedDeclaredMemberScope.declarations.forEach(::add)\n-        classSymbol.combinedDeclaredMemberScope.constructors.forEach(::add)\n-        classSymbol.defaultType.syntheticJavaPropertiesScope\n-            ?.getCallableSignatures()\n-            ?.forEach { add(it.symbol) }\n-    }\n+    // Scopes do not promise source order, so it is restored here. A stable sort keeps symbols with no PSI\n+    // (compiler-generated) after the declarations of the class that owns them, in scope order.\n+    fun KaSymbol.sourceOrderKey(): Int = realPsi?.textOffset ?: Int.MAX_VALUE\n \n-    fun walkKtDeclaration(declaration: KtDeclaration) {\n-        val symbol = declaration.symbol\n+    fun walkDeclaration(symbol: KaDeclarationSymbol) {\n         add(symbol)\n-        if (symbol is KaPropertySymbol) {\n-            symbol.getter?.let(::add)\n-            symbol.setter?.let(::add)\n-        }\n-        if (declaration is KtClassOrObject) {\n-            // The primary constructor is declared in the class header, before the body declarations.\n-            declaration.primaryConstructor?.let { add(it.symbol) }\n-            declaration.declarations.forEach { walkKtDeclaration(it) }\n-        }\n-        if (symbol is KaNamedClassSymbol) addClassScopeSymbols(symbol)\n-    }\n-\n-    fun walkJavaClass(psiClass: PsiClass) {\n-        val classSymbol = psiClass.namedClassSymbol ?: return\n-        add(classSymbol)\n-        for (member in psiClass.children.filterIsInstance<PsiMember>()) {\n-            if (member is PsiClass) walkJavaClass(member) else member.callableSymbol?.let(::add)\n+        if (symbol is KaNamedClassSymbol) {\n+            val scope = symbol.combinedDeclaredMemberScope\n+            for (member in scope.declarations.sortedBy(KaSymbol::sourceOrderKey)) {\n+                walkDeclaration(member)\n+            }\n+            // Symbols with no declaration of their own: synthetic Java properties of this class.\n+            @OptIn(KaExperimentalApi::class)\n+            symbol.defaultType.syntheticJavaPropertiesScope\n+                ?.getCallableSignatures()\n+                ?.forEach { add(it.symbol) }\n         }\n-        addClassScopeSymbols(classSymbol)\n     }\n \n     fun addPackage(fqName: FqName) {\n@@ -117,6 +143,8 @@\n         when (file) {\n             is KtFile -> {\n                 addPackage(file.packageFqName)\n-                file.declarations.forEach { walkKtDeclaration(it) }\n+                for (symbol in file.symbol.fileScope.declarations.sortedBy(KaSymbol::sourceOrderKey)) {\n+                    walkDeclaration(symbol)\n+                }\n             }\n             is PsiJavaFile -> {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4480585696"
+    },
+    "label": "NEGATIVE",
+    "description": "The class member traversal visits scope declarations, including constructors, without a separate pass over scope constructors.",
+    "provenance": {
+        "workItemId": "pr-9466-c2020ca4ebbbd1a6",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

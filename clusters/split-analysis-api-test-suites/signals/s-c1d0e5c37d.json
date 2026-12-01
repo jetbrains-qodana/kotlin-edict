@@ -1,0 +1,32 @@
+{
+    "id": "s-c1d0e5c37d",
+    "idempotencyKey": "pr-9466-15788299965753bd|1|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt|29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72|61:66",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt",
+        "revision": "29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72",
+        "expectedRanges": [
+            {
+                "start": 61,
+                "end": 66
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "Nice, we are almost done here, mostly minor things, I think.\n\nBut do you think we could unlink this PR from the model generation? I mean, it feels independent, and it's probably faster to finalize it. The only thing it depends on from another PR is a bit of build and test configuration for the test framework, which should be easy to resolve conflicts for.",
+            "You've already pointed on it in your comment:\n\n> Probably we should combine declarationId and declarationIdError\n\nI agree, that it makes sense to have a single test for this."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n@@ -32,3 +38,9 @@\n+ *\n+ * The unhashed IDs go to `<name>.txt`, the hashed ones to `<name>.hashed.txt`; line-by-line, the two files\n+ * correspond, so a signature change shows as the same affected lines in both. Declarations that the compiler\n+ * reports ERROR diagnostics on get those diagnostics appended to their line in the golden files. This pins\n+ * down how declaration ID generation behaves on code that does not compile: erroneous declarations still get\n+ * IDs, and the IDs stay unique even when the errors are about declarations clashing.\n  *\n  * Runs on the Analysis API test framework in standalone mode, matching the sessions the KDM analyzer itself\n  * creates.\n@@ -45,11 +57,32 @@\n         testServices: TestServices,\n     ) {\n         val contextFile = mainFile ?: mainModule.ktFiles.firstOrNull() ?: error(\"The fixture must contain a Kotlin file\")\n-        val actual = analyzeForTest(contextFile) {\n-            dumpUnhashedIds(mainModule.psiFiles)\n+        analyzeForTest(contextFile) {\n+            val errorsByDeclaration = HashMap<PsiElement, MutableList<String>>()\n+            for (file in mainModule.psiFiles.filterIsInstance<KtFile>()) {\n+                for (diagnostic in @OptIn(KaExperimentalApi::class) file.diagnostics()) {\n+                    if (diagnostic.severity != KaSeverity.ERROR) continue\n+                    val declaration = owningDeclaration(diagnostic.psi) ?: continue\n+                    errorsByDeclaration.getOrPut(declaration) { mutableListOf() }.add(diagnostic.factoryName)\n+                }\n+            }\n+            val unhashed = dumpDeclarationIds(mainModule.psiFiles, errorsByDeclaration, hashSignature = false)\n+            assertEqualsToTestOutputFile(unhashed, \".txt\")\n+            val hashed = dumpDeclarationIds(mainModule.psiFiles, errorsByDeclaration, hashSignature = true)\n+            assertEqualsToTestOutputFile(hashed, \".hashed.txt\")\n         }\n-        assertEqualsToTestOutputFile(actual, \".txt\")\n     }\n+\n+    /**\n+     * A diagnostic is reported on a precise element (a name reference, a type reference in a parameter, ...);\n+     * the ID lines are per declaration. The error is attributed to the nearest enclosing declaration, skipping\n+     * parameters and type parameters so that an error in a signature (e.g. an unresolved parameter type)\n+     * annotates the callable's line, not the parameter's.\n+     */\n+    private fun owningDeclaration(psi: PsiElement): KtDeclaration? =\n+        psi.parentsWithSelf\n+            .filterIsInstance<KtDeclaration>()\n+            .firstOrNull { it !is KtParameter && it !is KtTypeParameter }\n }\n \n /**\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4563553318"
+    },
+    "label": "NEGATIVE",
+    "description": "One declaration-ID golden test collects compiler errors when present and uses the same ID generation and assertions for both valid and erroneous fixtures.",
+    "provenance": {
+        "workItemId": "pr-9466-15788299965753bd",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    },
+    "syntheticExampleId": "unified-declaration-id-golden-test"
+}

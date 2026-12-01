@@ -1,0 +1,30 @@
+{
+    "id": "s-9927831223",
+    "idempotencyKey": "pr-9881-0c171f71cad94ab8|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/testDsl.kt|32e16955dde6d9821259363bdad8231a09f73bf2|470:470",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/testDsl.kt",
+        "revision": "32e16955dde6d9821259363bdad8231a09f73bf2",
+        "expectedRanges": [
+            {
+                "start": 470,
+                "end": 470
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9881,
+        "title": "[Gradle] Serve the import models through a Tooling API builder",
+        "discussionMessages": [
+            "Could you create an issue for this and reference it here?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/testDsl.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/testbase/testDsl.kt\n@@ -447,9 +450,12 @@\n fun <T> TestProject.runBuildAction(\n     action: BuildAction<T>,\n     buildOptions: BuildOptions = this.buildOptions,\n-    progressListener: ((ProgressEvent) -> Unit)? = null,\n ): T {\n     assumeBuildActionsSupported()\n+    val executedTaskNames = mutableListOf<String>()\n+    val taskProgress: (ProgressEvent) -> Unit = { event ->\n+        if (event is TaskFinishEvent) executedTaskNames += event.descriptor.name\n+    }\n     val buildParams = commonBuildSetup(\n         buildArguments = pathReferenceArguments, // the request travels in the action; the arguments carry the path references\n         buildOptions = buildOptions,\n@@ -466,13 +472,16 @@\n     )\n     assertBuildScriptsDoNotReferenceTestTempDirectories()\n     writePathReferencesToGradleProperties()\n-    return withToolingConnection { connection ->\n-        // TODO pass the project's environment variables to the action run, like buildModel does\n+    val result = withToolingConnection { connection ->\n+        // TODO KT-92152 pass the project's environment variables to the action run, like buildModel does\n         connection.action(action)\n-            .applyIf(progressListener != null) { addProgressListener(progressListener) }\n+            .addProgressListener(taskProgress)\n             .withArguments(buildParams)\n             .run()\n     }\n+    // Retrieval observes the configured project: no task executes, not even the build's defaults\n+    assertEquals(emptyList<String>(), executedTaskNames)\n+    return result\n }\n \n private fun validateDebuggingSocketIsListeningForTestsWithEnv(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9881#discussion_r4709063176"
+    },
+    "label": "POSITIVE",
+    "description": "The TODO for passing the test project's environment variables to a Tooling API build action does not reference a tracking issue.",
+    "provenance": {
+        "workItemId": "pr-9881-0c171f71cad94ab8",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

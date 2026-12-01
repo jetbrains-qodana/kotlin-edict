@@ -1,0 +1,12 @@
+{
+    "id": "disabled-expansion-of-cast-union-component",
+    "fileName": "DisabledExpansionOfCastUnionComponent.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 12,
+            "end": 12
+        }
+    ],
+    "contextPath": "compiler/fir/resolve/src/org/jetbrains/kotlin/fir/resolve/providers/impl/FirTypeResolverImpl.kt"
+}

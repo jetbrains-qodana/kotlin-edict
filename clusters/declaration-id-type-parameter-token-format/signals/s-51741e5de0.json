@@ -1,0 +1,35 @@
+{
+    "id": "s-51741e5de0",
+    "idempotencyKey": "pr-9466-1f713704b2d6f4ca|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt|d188ae5f9e1fe04b95afb073aaa916ad57e19fb9|141:141,232:234",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt",
+        "revision": "d188ae5f9e1fe04b95afb073aaa916ad57e19fb9",
+        "expectedRanges": [
+            {
+                "start": 141,
+                "end": 141
+            },
+            {
+                "start": 232,
+                "end": 234
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "WDYT about including `<` and `>` inside the `typeParameterNames` function and call it in all places, something like `typeParameterReplacements`? So that it will be more clear, that we **replace** original type parameter names, with special symbols?",
+            "To reuse the renderer, we should extract this logic into a separate function here."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n@@ -117,5 +149,2 @@\n-            is KaNamedClassSymbol -> current.typeParameters\n-            else -> emptyList()\n-        }\n-        parameters.forEachIndexed { index, parameter -> names.putIfAbsent(parameter, \"T${depth}_$index\") }\n-        current = current.containingDeclaration\n+    var current: KaSymbol? = owner.containingSymbol\n+    while (current != null && current !is KaFileSymbol) {\n@@ -123,5 +152,5 @@\n+        current = current.containingSymbol\n     }\n-    return names\n+    return \"<T${depth}_$index>\"\n }\n \n-/**\n@@ -140,3 +174,7 @@\n+\n+        printList(declaration.typeParameters, \"typeParameters\") { parameter ->\n             val bounds = parameter.upperBounds.map { render(it) }.sorted().joinToString(\" & \")\n-            \"${typeParameterNames.getValue(parameter)}: $bounds\"\n-        })\n+            \"${typeParameterIdName(parameter)}: $bounds\"\n+        }\n+        printList(declaration.contextParameters, \"contextParameters\") { parameter ->\n+            render(parameter.returnType)\n@@ -229,10 +285,8 @@\n                 typeRenderer: KaTypeRenderer,\n                 printer: PrettyPrinter,\n             ) {\n-                printer.append(\"<\")\n-                printer.append(parameters.getValue(type.symbol)) // e.g. renders as <T_0_0>\n-                printer.append(\">\")\n                 with(analysisSession) {\n+                    printer.append(typeParameterIdName(type.symbol)) // e.g. renders as <T0_0>\n                     if (type.isMarkedNullable) printer.append('?')\n                 }\n             }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4479697817"
+    },
+    "label": "POSITIVE",
+    "description": "The type renderer adds angle brackets around synthetic type-parameter names itself, while the signature's declaration list uses the same names without those delimiters.",
+    "provenance": {
+        "workItemId": "pr-9466-1f713704b2d6f4ca",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "id": "rerun-union-resolution-during-loop-search",
+    "fileName": "RerunUnionResolution.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-e4c1aa4106",
+    "idempotencyKey": "pr-9466-c8fbbb9bc3e5945a|1|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt|29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72|146:147",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt",
+        "revision": "29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72",
+        "expectedRanges": [
+            {
+                "start": 146,
+                "end": 147
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "is there a reason, why here, and for java, we start from PSI, and then do use a mix of PSI and symbols? \nCan't we just get AA symbol and work only with it?\n\nIt's really very confusing and hard to read those function, when you need to care, if it has `Ka` or `Kt` prefix...",
+            "AI("
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n@@ -76,8 +117,1 @@\n \n-    // Visiting the class scopes also picks up symbols with no declaration in the source; symbols already\n-    // reached through PSI are kept once by [ids].\n-    fun addClassScopeSymbols(classSymbol: KaNamedClassSymbol) {\n-        classSymbol.combinedDeclaredMemberScope.declarations.forEach(::add)\n-        classSymbol.combinedDeclaredMemberScope.constructors.forEach(::add)\n-        classSymbol.defaultType.syntheticJavaPropertiesScope\n-            ?.getCallableSignatures()\n@@ -105,7 +124,14 @@\n-        for (member in psiClass.children.filterIsInstance<PsiMember>()) {\n-            if (member is PsiClass) walkJavaClass(member) else member.callableSymbol?.let(::add)\n+        if (symbol is KaNamedClassSymbol) {\n+            val scope = symbol.combinedDeclaredMemberScope\n+            for (member in scope.declarations.sortedBy(KaSymbol::sourceOrderKey)) {\n+                walkDeclaration(member)\n+            }\n+            // Symbols with no declaration of their own: synthetic Java properties of this class.\n+            @OptIn(KaExperimentalApi::class)\n+            symbol.defaultType.syntheticJavaPropertiesScope\n+                ?.getCallableSignatures()\n+                ?.forEach { add(it.symbol) }\n         }\n-        addClassScopeSymbols(classSymbol)\n     }\n \n     fun addPackage(fqName: FqName) {\n@@ -117,17 +143,26 @@\n         when (file) {\n             is KtFile -> {\n                 addPackage(file.packageFqName)\n-                file.declarations.forEach { walkKtDeclaration(it) }\n+                for (symbol in file.symbol.fileScope.declarations.sortedBy(KaSymbol::sourceOrderKey)) {\n+                    walkDeclaration(symbol)\n+                }\n             }\n             is PsiJavaFile -> {\n                 addPackage(FqName(file.packageName))\n-                file.classes.forEach { walkJavaClass(it) }\n+                file.classes.forEach { psiClass -> psiClass.namedClassSymbol?.let(::walkDeclaration) }\n             }\n         }\n     }\n \n-    checkUniqueDeclarationIds(ids)\n-    return ids.keys.joinToString(\"\\n\", postfix = \"\\n\")\n+    checkUniqueDeclarationIds(ids, errorsByDeclaration)\n+    return ids.entries.joinToString(\"\\n\", postfix = \"\\n\") { (id, declarations) ->\n+        val errors = declarations\n+            .filterNotNull()\n+            .flatMap { errorsByDeclaration[it].orEmpty() }\n+            .distinct()\n+            .sorted()\n+        if (errors.isEmpty()) id else \"$id  // ${errors.joinToString(\", \")}\"\n+    }\n }\n \n /**\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4480700191"
+    },
+    "label": "NEGATIVE",
+    "description": "The Kotlin fixture gets top-level declaration symbols from the file scope and uses the shared symbol-based member walk instead of recursing through class PSI.",
+    "provenance": {
+        "workItemId": "pr-9466-c8fbbb9bc3e5945a",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

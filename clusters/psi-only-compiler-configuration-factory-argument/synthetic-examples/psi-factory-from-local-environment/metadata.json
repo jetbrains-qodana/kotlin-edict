@@ -1,0 +1,11 @@
+{
+    "id": "psi-factory-from-local-environment",
+    "fileName": "LocalPsiFactory.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 12,
+            "end": 12
+        }
+    ]
+}

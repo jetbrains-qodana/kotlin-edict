@@ -1,0 +1,32 @@
+{
+    "id": "s-2b79060992",
+    "idempotencyKey": "pr-9466-ffdbfe53f304e766|1|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt|29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72|208:208",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt",
+        "revision": "29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72",
+        "expectedRanges": [
+            {
+                "start": 208,
+                "end": 208
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "Mostly minor remarks and a bunch of questions to better understand the intention in some places.",
+            "Let's use kotlin's `Base64`?",
+            "JIC https://youtrack.jetbrains.com/issue/KT-91356 "
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n@@ -22,7 +22,6 @@\n import org.jetbrains.kotlin.name.FqName\n import org.jetbrains.kotlin.types.Variance\n import java.net.URLEncoder\n-import java.util.Base64\n+import kotlin.io.encoding.Base64\n \n /**\n- * Generates an opaque identifier, or null for unsupported or local symbols.\n@@ -173,36 +187,45 @@\n+            (if (parameter.isVararg) \"vararg \" else \"\") + render(parameter.returnType)\n         }\n \n-        if ((declaration as? KaNamedFunctionSymbol)?.isSuspend == true) append(\" suspend;\")\n+        if ((declaration as? KaNamedFunctionSymbol)?.isSuspend == true) append(\"suspend; \")\n         @OptIn(KaExperimentalApi::class)\n         if (declaration.isCompanion) append(\"companion; \")\n \n         // ObjC overload resolution is selector-based, so two overloads can differ only in parameter\n         // names (unlike ordinary Kotlin overloads, where names never affect binary compatibility).\n         if (declaration is KaFunctionSymbol && hasObjCSelectorNames(declaration)) {\n-            append(\"objcParameterNames=\")\n-            parameters.joinTo(this, prefix = \"[\", postfix = \"]\") { it.name.asString().escapeName() }\n+            printList(parameters, \"objcParameterNames\") {\n+                it.name.asString().escapeName()\n+            }\n         }\n     }\n }\n \n-\n-/** Unpadded URL-safe Base64 encoding of the big-endian bytes of the full FNV-1 64-bit hash. */\n+/** Unpadded URL-safe Base64 encoding of the big-endian bytes of the full FNV-1a 64-bit hash. */\n private fun String.shortHash(): String {\n-    val hash = fnv1Hash64()\n-    return Base64.getUrlEncoder().withoutPadding()\n-        .encodeToString(ByteArray(Long.SIZE_BYTES) { (hash shr (8 * (Long.SIZE_BYTES - 1 - it))).toByte() })\n+    val hash = fnv1aHash64()\n+    val bytes = ByteArray(ULong.SIZE_BYTES) { (hash shr (8 * (Long.SIZE_BYTES - 1 - it))).toByte() }\n+    return Base64.UrlSafe.encode(bytes).trimEnd('=')\n }\n \n-/** FNV-1 64-bit hash (offset basis 14695981039346656037, prime 1099511628211) of the UTF-8 bytes. */\n-private fun String.fnv1Hash64(): ULong {\n-    var hash = 0xcbf29ce484222325UL\n-    for (byte in toByteArray(Charsets.UTF_8)) {\n-        hash = (hash * 0x100000001b3UL) and 0xffffffffffffffffUL\n+/**\n+ * FNV-1a 64-bit hash of the UTF-8 bytes, as specified in\n+ * [RFC 9923](https://www.rfc-editor.org/info/rfc9923), with the offset basis and prime taken from\n+ * its [FNV parameter table](https://www.rfc-editor.org/info/rfc9923/#section-5).\n+ */\n+private fun String.fnv1aHash64(): ULong {\n+    var hash = FNV_64_OFFSET_BASIS\n+    for (byte in encodeToByteArray()) {\n         hash = hash xor (byte.toULong() and 0xffUL)\n+        hash *= FNV_64_PRIME\n     }\n     return hash\n }\n \n+/** The FNV-1a 64-bit offset basis and prime from RFC 9923, §5. */\n+private const val FNV_64_OFFSET_BASIS = 0xcbf29ce484222325UL\n+private const val FNV_64_PRIME = 0x100000001b3UL\n+\n /**\n  * Whether the callable is imported from ObjC: the Kotlin/Native cinterop stub generator marks every\n  * Kotlin binding it generates for an Objective-C method, `init`, or factory with one of these\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4599599129"
+    },
+    "label": "NEGATIVE",
+    "description": "The signature encoder uses Kotlin's URL-safe Base64 implementation and strips trailing padding.",
+    "provenance": {
+        "workItemId": "pr-9466-ffdbfe53f304e766",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

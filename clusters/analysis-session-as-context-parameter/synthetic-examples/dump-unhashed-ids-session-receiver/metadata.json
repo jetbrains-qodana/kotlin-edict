@@ -1,0 +1,11 @@
+{
+    "id": "dump-unhashed-ids-session-receiver",
+    "fileName": "DumpUnhashedIds.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 33,
+            "end": 33
+        }
+    ]
+}

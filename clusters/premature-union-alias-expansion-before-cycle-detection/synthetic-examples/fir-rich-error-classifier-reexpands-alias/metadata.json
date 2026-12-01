@@ -1,0 +1,11 @@
+{
+    "id": "fir-rich-error-classifier-reexpands-alias",
+    "fileName": "FirTypeResolverImpl.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 25,
+            "end": 27
+        }
+    ]
+}

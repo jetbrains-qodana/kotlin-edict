@@ -1,0 +1,32 @@
+{
+    "id": "s-1dcc7d7ba9",
+    "idempotencyKey": "pr-9466-5c427906b1010f1e|4|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt|f09f24dba25f5dfb3e973e0084316af233fa579b|98:98",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt",
+        "revision": "f09f24dba25f5dfb3e973e0084316af233fa579b",
+        "expectedRanges": [
+            {
+                "start": 98,
+                "end": 98
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "Mostly minor remarks and a bunch of questions to better understand the intention in some places.",
+            "WDYT about making this function return a non-nullable `String` and throw errors (with the concrete message) in cases where an incorrect declaration is passed?\n\nI mean, for me, it feels like we don't really have a use case for \"not being able to generate an ID\" (e.g., returning `null`) as well, since the current implementation sometimes throws, but sometimes returns `null`, and based on reading the code, I wasn't really able to infer the heuristic for when one or the other happens.",
+            "The function still returns a nullable string."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n@@ -71,7 +84,7 @@\n     typeAliasClassId: ClassId?,\n     hashSignature: Boolean,\n-): String? {\n-    val kind = callableKind(symbol) ?: return null\n-    val prefix = callableIdPrefix(symbol, typeAliasClassId) ?: return null\n+): String {\n+    val kind = callableKind(symbol)\n+    val prefix = callableIdPrefix(symbol, typeAliasClassId)\n     val signature = callableSignature(symbol, kind)\n     return \"$prefix#${if (hashSignature) signature.shortHash() else signature}\"\n@@ -83,22 +96,22 @@\n  */\n internal enum class CallableKind(val id: String) {\n     PROPERTY(\"property\"),\n-    FIELD(\"field\"),\n     ENUM_ENTRY(\"enum-entry\"),\n     FUNCTION(\"function\"),\n }\n \n-private fun callableKind(symbol: KaCallableSymbol): CallableKind? = when (symbol) {\n-    is KaConstructorSymbol -> CallableKind.FUNCTION\n-    is KaNamedFunctionSymbol -> CallableKind.FUNCTION\n-    is KaSyntheticJavaPropertySymbol -> CallableKind.PROPERTY\n-    is KaPropertySymbol -> CallableKind.PROPERTY\n-    is KaJavaFieldSymbol -> CallableKind.FIELD\n-    is KaEnumEntrySymbol -> CallableKind.ENUM_ENTRY\n-    else -> null\n+context(session: KaSession)\n+private fun callableKind(symbol: KaCallableSymbol): CallableKind = when (symbol) {\n+    is KaFunctionSymbol -> FUNCTION\n+    is KaPropertySymbol, is KaJavaFieldSymbol -> PROPERTY\n+    is KaEnumEntrySymbol -> ENUM_ENTRY\n+    is KaBackingFieldSymbol, is KaLocalVariableSymbol, is KaContextParameterSymbol, is KaReceiverParameterSymbol, is KaValueParameterSymbol -> throw IllegalArgumentException(\n+        \"Unknown symbol kind: ${@OptIn(KaExperimentalApi::class) symbol.render()}\"\n+    )\n }\n \n-private fun callableIdPrefix(declaration: KaCallableSymbol, typeAliasClassId: ClassId?): String? {\n+context(session: KaSession)\n+private fun callableIdPrefix(declaration: KaCallableSymbol, typeAliasClassId: ClassId?): String {\n     require(typeAliasClassId?.isLocalClassId != true) { \"Type alias class ID cannot be local\" }\n \n     val classId = when (declaration) {\n@@ -106,7 +119,11 @@\n         else -> declaration.callableId?.classId\n     }\n     val callableId = declaration.callableId\n-    if (classId?.isLocalClassId == true || (classId == null && callableId == null)) return null\n+    if (classId?.isLocalClassId == true || (classId == null && callableId == null)) {\n+        throw IllegalStateException(\n+            \"Cannot determine the owner of the local or containerless callable: ${@OptIn(KaExperimentalApi::class) declaration.render()}\"\n+        )\n+    }\n \n     val owner = (typeAliasClassId ?: classId)?.escape() ?: callableId!!.packageName.escape()\n     val name = if (declaration is KaConstructorSymbol) CONSTRUCTOR_NAME else callableId!!.callableName.asString()\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4600718709"
+    },
+    "label": "POSITIVE",
+    "description": "Callable-kind dispatch returns null for unrecognized symbols, making declaration ID generation silently return no result for unsupported callables.",
+    "provenance": {
+        "workItemId": "pr-9466-5c427906b1010f1e",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "local-dokka-variant-chain-before-managed-assertion",
+    "fileName": "LocalGoldenVariant.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 6
+        }
+    ]
+}

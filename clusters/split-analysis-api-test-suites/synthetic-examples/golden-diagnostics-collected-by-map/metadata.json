@@ -1,0 +1,11 @@
+{
+    "id": "golden-diagnostics-collected-by-map",
+    "fileName": "GoldenDiagnosticsCollectedByMap.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 34,
+            "end": 34
+        }
+    ]
+}

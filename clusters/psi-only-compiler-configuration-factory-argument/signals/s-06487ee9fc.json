@@ -26,5 +26,6 @@
     "provenance": {
         "workItemId": "pr-10053-b3413b49d297ab51",
         "analysisBatchId": "15da8d6cfcd43c341e74bb57"
-    }
+    },
+    "syntheticExampleId": "compose-facade-psi-factory-argument"
 }

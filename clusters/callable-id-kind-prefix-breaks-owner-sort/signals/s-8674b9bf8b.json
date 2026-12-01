@@ -1,0 +1,36 @@
+{
+    "id": "s-8674b9bf8b",
+    "idempotencyKey": "pr-9466-081cd1a9dfdb1cd0|1|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt|29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72|130:130,173:173",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt",
+        "revision": "29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72",
+        "expectedRanges": [
+            {
+                "start": 130,
+                "end": 130
+            },
+            {
+                "start": 173,
+                "end": 173
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "WDYT: if we will use `kind` not as a prefix, but as suffix, or even inside of a hash?\n\nThe main benefit it will give is better sortability of an ID, and a bit more consistency with package and class ID. ",
+            "\r\nI like it. For the sake of readability, `kind` should not be a prefix.\r\nwhat's about `[Containing Class ID or Package for top-level]#[NAME]#[HASH]:kind`?",
+            "If we consider the fact that for `constructor` we will use a special name (e.g., \"\"), so no special kind might be needed for it at all, and we don't need to have IDs for `getter` and `setter` (as per our discussion yesterday), the only disambiguation factor for callables will be: property, field, enum-entry, function.\nSo I think, for simplicity, we can include it in the `hash` computation, rather than strictly specifying that `kind` can be from a rather incomplete set of all callables.\n"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n@@ -72,5 +86,7 @@\n-    val signature = callableSignature(declaration)\n+): String {\n+    val kind = callableKind(symbol)\n+    val prefix = callableIdPrefix(symbol, typeAliasClassId)\n+    val signature = callableSignature(symbol, kind)\n     return \"$prefix#${if (hashSignature) signature.shortHash() else signature}\"\n }\n \n-private fun callableKind(symbol: KaCallableSymbol): String? = when (symbol) {\n@@ -99,6 +128,6 @@\n-    val owner = (typeAliasClassId ?: classId)?.encode() ?: callableId!!.packageName.encode()\n+    val owner = (typeAliasClassId ?: classId)?.escape() ?: callableId!!.packageName.escape()\n     val name = if (declaration is KaConstructorSymbol) CONSTRUCTOR_NAME else callableId!!.callableName.asString()\n-    return \"$kind:$owner#${name.encodeName()}\"\n+    return \"$owner#${name.escapeName()}\"\n }\n \n /** Narrows the opt-in for [ClassId.isLocal] (see its KDoc) to this single accessor. */\n@@ -136,5 +170,7 @@\n+        @OptIn(KaExperimentalApi::class) type.render(idTypeRenderer, Variance.INVARIANT)\n \n     return buildString {\n-        append(\"typeParameters=\")\n-        append(declaration.typeParameters.joinToString(prefix = \"[\", postfix = \"]\") { parameter ->\n+        append(\"kind=\").append(kind.id).append(\"; \")\n+\n+        printList(declaration.typeParameters, \"typeParameters\") { parameter ->\n             val bounds = parameter.upperBounds.map { render(it) }.sorted().joinToString(\" & \")\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4469878741"
+    },
+    "label": "NEGATIVE",
+    "description": "A callable ID starts with its owner and name and includes kind in the signature used for hashing, preserving kind disambiguation without sorting by kind first.",
+    "provenance": {
+        "workItemId": "pr-9466-081cd1a9dfdb1cd0",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

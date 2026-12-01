@@ -1,0 +1,30 @@
+{
+    "id": "s-85f6828702",
+    "idempotencyKey": "pr-9466-4700fbabf73bd599|1|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt|29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72|32:34",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt",
+        "revision": "29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72",
+        "expectedRanges": [
+            {
+                "start": 32,
+                "end": 34
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "it might make sense to restructure description of what ID is into a list like:\n\n- package: ...\n- class: ...\n- callable: ...\n\nTo make it a bit more readable and comparable"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n@@ -22,17 +22,27 @@\n import org.jetbrains.kotlin.name.FqName\n import org.jetbrains.kotlin.types.Variance\n import java.net.URLEncoder\n-import java.security.MessageDigest\n-import java.util.Base64\n+import kotlin.io.encoding.Base64\n \n /**\n- * Generates an opaque identifier, or null for unsupported or local symbols.\n+ * Generates an opaque identifier.\n+ * Local and unsupported symbols make the function throw.\n  *\n- * Packages use their escaped FQ name, with the root package, whose name is empty, identified by the\n- * `/` separator alone. Classifiers use their escaped class ID. Callables use `kind:owner#name#signature`.\n- * By default, [hashSignature] replaces the readable signature with an unpadded URL-safe Base64 encoding\n- * of the first [SIGNATURE_HASH_BYTES] bytes of its SHA-256 digest.\n- * Set it to false to inspect the signature used to calculate the digest. Package and classifier IDs are unaffected.\n+ * The format depends on the symbol kind:\n+ * - Package: `[escaped FQ name]`, e.g. `kotlin.text`; the root package is `/` alone.\n+ * - Classifier: `[escaped ClassId]`, e.g. `kotlin.collections/List`.\n+ * - Callable: `[containing ClassId or package for top-level]#[escaped name]#[signature hash]`,\n+ *   e.g. `kotlin.text#repeat#<hash>`. The callable [kind][CallableKind] is one of `property`,\n+ *   `enum-entry`, `function`; constructors are `function`, while Java fields and synthetic Java\n+ *   properties are `property`. The kind participates in the ID only through the signature hash.\n+ *   Property accessors have no ID.\n+ *\n+ * For callables, when [hashSignature] is true (default), the callable part of the signature is hashed with\n+ * [FNV-1a 64](https://www.rfc-editor.org/info/rfc9923) and encoded as unpadded URL-safe Base64.\n+ * When false, the readable signature is kept instead,\n+ * e.g. `kotlin.text#repeat#kind=function; receiver=kotlin/String; parameters=[kotlin/Int];`\n+ * for `fun String.repeat(n: Int): String`. The flag does not affect package and classifier IDs.\n+ *\n  * Return types, ordinary parameter names, annotations, and expect/actual modifiers do not participate\n  * in the signature. The exception is callables imported from ObjC — those annotated with\n  * `kotlinx.cinterop.ObjCMethod`/`ObjCConstructor`/`ObjCFactory`, or overriding one that is — whose\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4479453324"
+    },
+    "label": "NEGATIVE",
+    "description": "The declaration ID KDoc lists package, classifier, and callable formats as separate labeled bullets so readers can scan and compare them.",
+    "provenance": {
+        "workItemId": "pr-9466-4700fbabf73bd599",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "lookup-comment-with-from-address-noun",
+    "fileName": "LookupCommentWithFromAddressNoun.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 6
+        }
+    ]
+}

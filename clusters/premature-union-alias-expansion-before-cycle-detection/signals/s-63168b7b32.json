@@ -28,5 +28,6 @@
     "provenance": {
         "workItemId": "pr-9481-21ae032b08f782cd",
         "analysisBatchId": "92200247e87a1c3acabe2d94"
-    }
+    },
+    "syntheticExampleId": "rerun-union-resolution-during-loop-search"
 }

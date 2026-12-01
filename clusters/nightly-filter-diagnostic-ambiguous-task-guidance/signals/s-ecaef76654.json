@@ -1,0 +1,30 @@
+{
+    "id": "s-ecaef76654",
+    "idempotencyKey": "pr-10034-8f0635e79f2e2f3f|1|NEGATIVE|repo/test-runtime/src/main/kotlin/org/jetbrains/kotlin/test/nightly/NightlyTestAssertPostDiscoveryFilter.kt|6cf4c9de451a42c9649939bea532ba83714cb062|66:66",
+    "fileRevision": {
+        "path": "repo/test-runtime/src/main/kotlin/org/jetbrains/kotlin/test/nightly/NightlyTestAssertPostDiscoveryFilter.kt",
+        "revision": "6cf4c9de451a42c9649939bea532ba83714cb062",
+        "expectedRanges": [
+            {
+                "start": 66,
+                "end": 66
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10034,
+        "title": "Modify behaviour of the @NightlyTest annotation",
+        "discussionMessages": [
+            "```suggestion\n                * Exclude  the`nightly` tag from other test tasks: `useJUnitPlatform { excludeTags(\"$nightlyTagKey\") }`\n```"
+        ],
+        "diffPositiveToNegative": "--- a/repo/test-runtime/src/main/kotlin/org/jetbrains/kotlin/test/nightly/NightlyTestAssertPostDiscoveryFilter.kt\n+++ b/repo/test-runtime/src/main/kotlin/org/jetbrains/kotlin/test/nightly/NightlyTestAssertPostDiscoveryFilter.kt\n@@ -18,7 +18,8 @@\n \n private val nightlyTag = TestTag.create(nightlyTagKey)\n \n-private val isTeamCityBuild: Boolean = System.getenv(\"TEAMCITY_VERSION\") != null\n+private val isTeamCityBuild: Boolean =\n+    System.getProperty(\"kotlin.build.teamcity\")?.toBoolean() ?: (System.getenv(\"TEAMCITY_VERSION\") != null)\n \n class InsufficientNightlyFilteringException(message: String) : IllegalStateException(message)\n \n@@ -40,6 +41,7 @@\n \n         val isTestMethod = descriptor.type == TestDescriptor.Type.TEST || descriptor.mayRegisterTests()\n         if (!isTestMethod) {\n+            // It's more important to check tests than containers, skip the check for them\n             return included(\"Containers are checked by their tests\")\n         }\n \n@@ -60,10 +62,9 @@\n             throw InsufficientNightlyFilteringException(\n                 \"\"\"\n                 The nightly test \"${descriptor.uniqueId}\" execution without explicit include \"$nightlyTagKey\" tag.\n-                * Create a separate task in the selected module\n-                * Exclude non-nightly tags: `useJUnitPlatform { excludeTags(\"!$nightlyTagKey\") }`\n-                * Exclude it from other test tasks which are triggered on TeamCity with `useJUnitPlatform { excludeTags(\"$nightlyTagKey\") }`\n-                Created task should be then registered to `testLifecycleTask`.\n+                * Create a dedicated nightly task which excludes non-nightly tags: `useJUnitPlatform { excludeTags(\"!$nightlyTagKey\") }`\n+                * Exclude the `nightly` tag from other test tasks: `useJUnitPlatform { excludeTags(\"$nightlyTagKey\") }`\n+                The nightly task should be added as dependency to `testLifecycleTask`.\n                 \"\"\".trimIndent()\n             )\n         }\n@@ -87,7 +88,6 @@\n     override fun launcherDiscoveryFinished(request: LauncherDiscoveryRequest) {\n         val requests = discoveryRequests.get()\n         requests.removeLastOrNull()\n-        if (requests.isEmpty()) discoveryRequests.remove()\n     }\n \n     companion object {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10034#discussion_r4678098080"
+    },
+    "label": "NEGATIVE",
+    "description": "The filtering error explicitly tells readers to exclude the nightly tag from other test tasks and shows the corresponding tag filter.",
+    "provenance": {
+        "workItemId": "pr-10034-8f0635e79f2e2f3f",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

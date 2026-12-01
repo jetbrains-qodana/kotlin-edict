@@ -1,0 +1,11 @@
+{
+    "id": "typealiased-required-analysis-session",
+    "fileName": "TypealiasedRequiredAnalysisSession.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 7,
+            "end": 7
+        }
+    ]
+}

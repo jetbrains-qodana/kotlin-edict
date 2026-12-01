@@ -1,0 +1,11 @@
+{
+    "id": "psi-test-parser-default-kind-5f1c68e767",
+    "fileName": "PsiTestParser.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 16,
+            "end": 16
+        }
+    ]
+}

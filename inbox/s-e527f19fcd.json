@@ -1,0 +1,31 @@
+{
+    "id": "s-e527f19fcd",
+    "idempotencyKey": "pr-10179-46493ad84b4a8558|0|POSITIVE|analysis/low-level-api-fir-scripting/resources/META-INF/analysis-api/low-level-api-fir-scripting.xml|68267fb30746c61ea595458d1aeadbf23ee25a6b|3:3",
+    "fileRevision": {
+        "path": "analysis/low-level-api-fir-scripting/resources/META-INF/analysis-api/low-level-api-fir-scripting.xml",
+        "revision": "68267fb30746c61ea595458d1aeadbf23ee25a6b",
+        "expectedRanges": [
+            {
+                "start": 3,
+                "end": 3
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10179,
+        "title": "Prepare the Analysis API artifacts for migration in IntelliJ IDEA",
+        "discussionMessages": [
+            "Shouldn't it be an application one? It accepts `KaModule`, which already has a project inside",
+            "Migrated to the application service in https://github.com/JetBrains/kotlin/pull/10179/changes/4dd21f010f89b09c173ae06ba2d166a23f3b19b4."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/low-level-api-fir-scripting/resources/META-INF/analysis-api/low-level-api-fir-scripting.xml\n+++ b/analysis/low-level-api-fir-scripting/resources/META-INF/analysis-api/low-level-api-fir-scripting.xml\n@@ -1,6 +1,6 @@\n <idea-plugin>\n   <extensions defaultExtensionNs=\"com.intellij\">\n-    <projectService\n+    <applicationService\n         serviceInterface=\"org.jetbrains.kotlin.analysis.low.level.api.fir.sessions.LLFirScriptExtensionRegistrarProvider\"\n         serviceImplementation=\"org.jetbrains.kotlin.analysis.low.level.api.fir.scripting.LLFirScriptingExtensionRegistrarProvider\"/>\n   </extensions>\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10179#discussion_r4721216474"
+    },
+    "label": "POSITIVE",
+    "description": "The scripting extension registrar provider is registered as a project service even though its KaModule argument already supplies the project.",
+    "provenance": {
+        "workItemId": "pr-10179-46493ad84b4a8558",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

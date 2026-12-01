@@ -1,0 +1,31 @@
+{
+    "id": "s-0451fe0c84",
+    "idempotencyKey": "pr-10160-e06491ef88bceddd|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/yarn/YarnWorkspaces.kt|0dde70b001d0b0c7bc1c94b6264e25de5ab7fd91|103:106",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/yarn/YarnWorkspaces.kt",
+        "revision": "0dde70b001d0b0c7bc1c94b6264e25de5ab7fd91",
+        "expectedRanges": [
+            {
+                "start": 103,
+                "end": 106
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10160,
+        "title": "[Gradle][Js, Wasm] Use file-based mutex for yarn",
+        "discussionMessages": [
+            "I feel like the suggestion to disable yarn because something in yarn's state is messed up is a bit annoying. Maybe we can at least ask to also file a KT ticket and provide a way to dump the yarn state, so that we can understand what went wrong?",
+            "I changed a message a bit, I suggest submitting an issue and note that the default package manager is going to change"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/yarn/YarnWorkspaces.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/yarn/YarnWorkspaces.kt\n@@ -6,8 +6,10 @@\n package org.jetbrains.kotlin.gradle.targets.js.yarn\n \n import org.gradle.api.GradleException\n+import org.gradle.api.file.RegularFile\n import org.gradle.api.logging.Logger\n import org.gradle.api.model.ObjectFactory\n+import org.gradle.api.provider.Provider\n import org.gradle.process.ExecOperations\n import org.jetbrains.kotlin.gradle.targets.js.npm.*\n import org.jetbrains.kotlin.gradle.targets.js.npm.resolved.PreparedKotlinCompilationNpmResolution\n@@ -20,6 +22,11 @@\n     execOps: ExecOperations,\n     objects: ObjectFactory,\n     mutexFile: File,\n+    /**\n+     * Lock file which Yarn is expected to create during the installation.\n+     * If it is set and does not exist after the installation, the installation fails (KT-82693).\n+     */\n+    private val expectedLockFile: Provider<RegularFile>,\n ) : YarnBasics(\n     execOps = execOps,\n     objects = objects,\n@@ -87,13 +94,16 @@\n             cliArgs\n         )\n \n-        val yarnLock = nodeJsWorldDir.get().resolve(LockCopyTask.YARN_LOCK)\n-        if (!yarnLock.exists()) {\n+        val expectedLockFile = expectedLockFile.orNull?.asFile\n+        if (expectedLockFile != null && !expectedLockFile.exists()) {\n             throw GradleException(\n-                \"Yarn finished without errors, but did not create '$yarnLock'. \" +\n+                \"Yarn finished without errors, but did not create '$expectedLockFile'. \" +\n                         \"Most likely the Yarn process exited before installing the dependencies. \" +\n                         \"Try to rerun the build. \" +\n-                        \"If the problem persists, switch to npm by setting 'kotlin.js.yarn=false' in 'gradle.properties'.\"\n+                        \"If the problem persists, please submit an issue at https://kotl.in/issue \" +\n+                        \"and attach the build log produced with '--debug'. \" +\n+                        \"Note that the default package manager is going to be switched to npm (https://kotl.in/issue/KT-84662). \" +\n+                        \"You can switch to npm now by setting 'kotlin.js.yarn=false' in 'gradle.properties'.\"\n             )\n         }\n     }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10160#discussion_r4718620399"
+    },
+    "label": "NEGATIVE",
+    "description": "The missing-lockfile error asks users to report recurring failures with a debug build log and presents the npm switch as an optional workaround.",
+    "provenance": {
+        "workItemId": "pr-10160-e06491ef88bceddd",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

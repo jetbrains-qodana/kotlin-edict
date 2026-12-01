@@ -1,0 +1,6 @@
+{
+    "id": "plain-golden-test-base-with-direct-file-assertion",
+    "fileName": "GoldenTestSupport.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

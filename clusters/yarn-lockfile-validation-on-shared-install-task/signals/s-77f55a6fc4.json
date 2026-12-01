@@ -1,0 +1,31 @@
+{
+    "id": "s-77f55a6fc4",
+    "idempotencyKey": "pr-10160-34602d62b98b346a|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/yarn/YarnWorkspaces.kt|0dde70b001d0b0c7bc1c94b6264e25de5ab7fd91|97:99",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/yarn/YarnWorkspaces.kt",
+        "revision": "0dde70b001d0b0c7bc1c94b6264e25de5ab7fd91",
+        "expectedRanges": [
+            {
+                "start": 97,
+                "end": 99
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10160,
+        "title": "[Gradle][Js, Wasm] Use file-based mutex for yarn",
+        "discussionMessages": [
+            "Probably nit, but the fact that this is `@Internal` looks like a broken edge case around build reproducibility  (e.g. if you get a build cache hit, then build works, but without build cache hit it will fail because of the check below)",
+            "Yes, I removed this property, moved to check only for Yarn branch"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/yarn/YarnWorkspaces.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/js/yarn/YarnWorkspaces.kt\n@@ -5,8 +5,11 @@\n \n package org.jetbrains.kotlin.gradle.targets.js.yarn\n \n+import org.gradle.api.GradleException\n+import org.gradle.api.file.RegularFile\n import org.gradle.api.logging.Logger\n import org.gradle.api.model.ObjectFactory\n+import org.gradle.api.provider.Provider\n import org.gradle.process.ExecOperations\n import org.jetbrains.kotlin.gradle.targets.js.npm.*\n import org.jetbrains.kotlin.gradle.targets.js.npm.resolved.PreparedKotlinCompilationNpmResolution\n@@ -19,6 +22,11 @@\n     execOps: ExecOperations,\n     objects: ObjectFactory,\n     mutexFile: File,\n+    /**\n+     * Lock file which Yarn is expected to create during the installation.\n+     * If it is set and does not exist after the installation, the installation fails (KT-82693).\n+     */\n+    private val expectedLockFile: Provider<RegularFile>,\n ) : YarnBasics(\n     execOps = execOps,\n     objects = objects,\n@@ -85,6 +93,19 @@\n             NpmApiExecution.resolveOperationDescription(\"yarn\"),\n             cliArgs\n         )\n+\n+        val expectedLockFile = expectedLockFile.orNull?.asFile\n+        if (expectedLockFile != null && !expectedLockFile.exists()) {\n+            throw GradleException(\n+                \"Yarn finished without errors, but did not create '$expectedLockFile'. \" +\n+                        \"Most likely the Yarn process exited before installing the dependencies. \" +\n+                        \"Try to rerun the build. \" +\n+                        \"If the problem persists, please submit an issue at https://kotl.in/issue \" +\n+                        \"and attach the build log produced with '--debug'. \" +\n+                        \"Note that the default package manager is going to be switched to npm (https://kotl.in/issue/KT-84662). \" +\n+                        \"You can switch to npm now by setting 'kotlin.js.yarn=false' in 'gradle.properties'.\"\n+            )\n+        }\n     }\n \n     private fun saveRootProjectWorkspacesPackageJson(\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10160#discussion_r4719359097"
+    },
+    "label": "NEGATIVE",
+    "description": "Expected-lockfile validation runs immediately after the Yarn workspace install, rather than depending on an internal property on the shared package-install task.",
+    "provenance": {
+        "workItemId": "pr-10160-34602d62b98b346a",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

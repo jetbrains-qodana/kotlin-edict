@@ -1,0 +1,11 @@
+{
+    "id": "java-symbols-system-property-switch",
+    "fileName": "GoldenTestSupport.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 4,
+            "end": 7
+        }
+    ]
+}

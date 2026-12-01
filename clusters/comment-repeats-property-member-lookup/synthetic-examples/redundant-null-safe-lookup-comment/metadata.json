@@ -1,0 +1,11 @@
+{
+    "id": "redundant-null-safe-lookup-comment",
+    "fileName": "RedundantNullSafeLookupComment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 6,
+            "end": 6
+        }
+    ]
+}

@@ -27,5 +27,6 @@
     "provenance": {
         "workItemId": "pr-9481-253a4be20b22b073",
         "analysisBatchId": "92200247e87a1c3acabe2d94"
-    }
+    },
+    "syntheticExampleId": "union-resolution-expands-with-supplier-in-disabled-mode"
 }

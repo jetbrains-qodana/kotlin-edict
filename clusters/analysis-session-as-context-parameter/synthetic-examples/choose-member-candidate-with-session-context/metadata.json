@@ -1,0 +1,6 @@
+{
+    "id": "choose-member-candidate-with-session-context",
+    "fileName": "ChooseMemberCandidate.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

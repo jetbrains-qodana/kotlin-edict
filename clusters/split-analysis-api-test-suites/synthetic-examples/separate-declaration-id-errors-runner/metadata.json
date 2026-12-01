@@ -1,0 +1,12 @@
+{
+    "id": "separate-declaration-id-errors-runner",
+    "fileName": "SeparateDeclarationIdErrorsRunner.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 32,
+            "end": 43
+        }
+    ],
+    "contextPath": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/GenerateDocumentationAnalyzerTests.kt"
+}

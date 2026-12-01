@@ -1,0 +1,6 @@
+{
+    "id": "initial-supertype-resolution-preserves-union-alias-edges",
+    "fileName": "InitialAliasEdgePreservation.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

@@ -1,0 +1,32 @@
+{
+    "id": "s-dc3914c525",
+    "idempotencyKey": "pr-9466-15788299965753bd|0|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractDeclarationIdErrorsGoldenTest.kt|37dfcb0e6ed219f879ac66e447904bdbad8ca7d8|43:54",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractDeclarationIdErrorsGoldenTest.kt",
+        "revision": "37dfcb0e6ed219f879ac66e447904bdbad8ca7d8",
+        "expectedRanges": [
+            {
+                "start": 43,
+                "end": 54
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "Nice, we are almost done here, mostly minor things, I think.\n\nBut do you think we could unlink this PR from the model generation? I mean, it feels independent, and it's probably faster to finalize it. The only thing it depends on from another PR is a bit of build and test configuration for the test framework, which should be easy to resolve conflicts for.",
+            "You've already pointed on it in your comment:\n\n> Probably we should combine declarationId and declarationIdError\n\nI agree, that it makes sense to have a single test for this."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractDeclarationIdErrorsGoldenTest.kt\n+++ /dev/null\n@@ -1,67 +0,0 @@\n-/*\n- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.\n- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.\n- */\n-\n-package org.jetbrains.kotlin.documentation.analyzer\n-\n-import com.intellij.psi.PsiElement\n-import org.jetbrains.kotlin.analysis.api.KaExperimentalApi\n-import org.jetbrains.kotlin.analysis.api.diagnostics.KaSeverity\n-import org.jetbrains.kotlin.analysis.api.diagnostics.diagnostics\n-import org.jetbrains.kotlin.analysis.api.standalone.fir.test.configurators.StandaloneModeConfigurator\n-import org.jetbrains.kotlin.analysis.test.framework.base.AbstractAnalysisApiBasedTest\n-import org.jetbrains.kotlin.analysis.test.framework.projectStructure.KtTestModule\n-import org.jetbrains.kotlin.analysis.test.framework.test.configurators.AnalysisApiTestConfigurator\n-import org.jetbrains.kotlin.psi.KtDeclaration\n-import org.jetbrains.kotlin.psi.KtFile\n-import org.jetbrains.kotlin.psi.KtParameter\n-import org.jetbrains.kotlin.psi.KtTypeParameter\n-import org.jetbrains.kotlin.psi.psiUtil.parentsWithSelf\n-import org.jetbrains.kotlin.test.services.TestServices\n-\n-/**\n- * Like [AbstractUniqueDeclarationIdGoldenTest], but the fixtures contain compiler errors. Each declaration ID\n- * line is annotated with the ERROR diagnostics of that declaration, collected the same way the Analysis API\n- * does it.\n- *\n- * This pins down how declaration ID generation behaves on code that does not compile: erroneous declarations\n- * still get IDs, and the IDs stay unique even when the errors are about declarations clashing.\n- */\n-abstract class AbstractDeclarationIdErrorsGoldenTest : AbstractAnalysisApiBasedTest() {\n-    override val configurator: AnalysisApiTestConfigurator =\n-        object : AnalysisApiTestConfigurator by StandaloneModeConfigurator() {\n-            override val testPrefixes: List<String> = emptyList()\n-        }\n-\n-    override fun doTestByMainModuleAndOptionalMainFile(\n-        mainFile: KtFile?,\n-        mainModule: KtTestModule,\n-        testServices: TestServices,\n-    ) {\n-        val contextFile = mainFile ?: mainModule.ktFiles.firstOrNull() ?: error(\"The fixture must contain a Kotlin file\")\n-        val actual = analyzeForTest(contextFile) {\n-            val errorsByDeclaration = HashMap<PsiElement, MutableList<String>>()\n-            for (file in mainModule.psiFiles.filterIsInstance<KtFile>()) {\n-                for (diagnostic in @OptIn(KaExperimentalApi::class) file.diagnostics()) {\n-                    if (diagnostic.severity != KaSeverity.ERROR) continue\n-                    val declaration = owningDeclaration(diagnostic.psi) ?: continue\n-                    errorsByDeclaration.getOrPut(declaration) { mutableListOf() }.add(diagnostic.factoryName)\n-                }\n-            }\n-            dumpUnhashedIds(mainModule.psiFiles, errorsByDeclaration)\n-        }\n-        assertEqualsToTestOutputFile(actual, \".txt\")\n-    }\n-\n-    /**\n-     * A diagnostic is reported on a precise element (a name reference, a type reference in a parameter, ...);\n-     * the ID lines are per declaration. The error is attributed to the nearest enclosing declaration, skipping\n-     * parameters and type parameters so that an error in a signature (e.g. an unresolved parameter type)\n-     * annotates the callable's line, not the parameter's.\n-     */\n-    private fun owningDeclaration(psi: PsiElement): KtDeclaration? =\n-        psi.parentsWithSelf\n-            .filterIsInstance<KtDeclaration>()\n-            .firstOrNull { it !is KtParameter && it !is KtTypeParameter }\n-}\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4563553318"
+    },
+    "label": "POSITIVE",
+    "description": "Fixtures with compiler errors run through a separate declaration-ID golden test that duplicates the normal fixture analysis and output assertion.",
+    "provenance": {
+        "workItemId": "pr-9466-15788299965753bd",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    },
+    "syntheticExampleId": "separate-declaration-id-errors-runner"
+}

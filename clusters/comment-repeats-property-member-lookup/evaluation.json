@@ -1,0 +1,62 @@
+{
+    "inspectionHash": "05c0d6d4b3be9fd7806fc355f92b05f528df9b4be09ad092f79659c14f2c8218",
+    "exampleSetDigest": "bfcb1f8dea5086702422b94a5af67f469ae8cdfe9fd35a5fb4f2e056d6f4de9b",
+    "examples": {
+        "lookup-comment-names-different-config-member": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "lookup-comment-on-differently-named-property": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "lookup-comment-with-from-address-noun": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "lookup-comment-with-operational-rationale": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "redundant-imperative-lookup-comment": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "redundant-null-safe-lookup-comment": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "redundant-owning-property-type-comment": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/LJ8x7r"
+    },
+    "inspectionName": "Comment repeats a property member lookup",
+    "inspectionDescription": "<html><body>\nReports standalone line comments above a Kotlin property that appear to restate a member lookup visible in its initializer or getter.\nThe comment must name the receiver and member using their full identifier words or the ending of the main noun phrase before a qualifier.\nThe lookup may use a safe call, appear before a fallback, or appear inside a simple inline callback.\nConsider removing the comment or explaining a reason or constraint that the lookup itself does not convey.\n</body></html>",
+    "tp": 4,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.888888888888889
+}

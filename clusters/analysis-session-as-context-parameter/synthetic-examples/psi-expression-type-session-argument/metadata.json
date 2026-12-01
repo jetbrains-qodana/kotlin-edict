@@ -1,0 +1,11 @@
+{
+    "id": "psi-expression-type-session-argument",
+    "fileName": "PsiExpressionTypeSessionArgument.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 11,
+            "end": 11
+        }
+    ]
+}

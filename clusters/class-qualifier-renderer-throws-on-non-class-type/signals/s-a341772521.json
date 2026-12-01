@@ -1,0 +1,30 @@
+{
+    "id": "s-a341772521",
+    "idempotencyKey": "pr-9466-2fd638f4e36610f1|1|NEGATIVE|libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt|29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72|312:312",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt",
+        "revision": "29edc5d1a14b3fa4a68c2f0cdd49eeb897f24f72",
+        "expectedRanges": [
+            {
+                "start": 312,
+                "end": 312
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "I'm not sure, that I understand, why it's safe to do a cast here, could you add a comment?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/main/kotlin/org/jetbrains/kotlin/documentation/analyzer/ids/DeclarationId.kt\n@@ -237,7 +291,15 @@\n                 }\n             }\n         }\n-        /** [KaClassTypeQualifierRenderer.WITH_QUALIFIED_NAMES] without [encode] and uses `.` instead of `/` */\n+        /**\n+         * Like [KaClassTypeQualifierRenderer.WITH_QUALIFIED_NAMES], but tailored to the ID format:\n+         * the package is percent-encoded and separated from class qualifiers by `/`, nested\n+         * qualifiers keep `.` as separator, and every name is [encoded][escapeName].\n+         *\n+         * For `kotlin.collections.List<T>`, the stock `WITH_QUALIFIED_NAMES` renders\n+         * `kotlin.collections.List<T>`. This renderer produces\n+         * `kotlin.collections/List<T>`, which is unambiguous.\n+         */\n         classIdRenderer = object : KaClassTypeQualifierRenderer {\n             override fun renderClassTypeQualifier(\n                 analysisSession: KaSession,\n@@ -246,10 +308,11 @@\n                 typeRenderer: KaTypeRenderer,\n                 printer: PrettyPrinter,\n             ) {\n-                val classType = type as KaClassType\n-                printer.append(classType.classId.packageFqName.encode()).append('/')\n+                // TODO KT-90413 KDM: Handling of unresolved references\n+                val classType = type as? KaClassType ?: return\n+                printer.append(classType.classId.packageFqName.escape()).append('/')\n                 printer.printCollection(qualifiers, separator = \".\") { qualifier ->\n-                    append(qualifier.name.asString().encodeName())\n+                    append(qualifier.name.asString().escapeName())\n                     printCollectionIfNotEmpty(qualifier.typeArguments, prefix = \"<\", postfix = \">\") {\n                         typeRenderer.typeProjectionRenderer.renderTypeProjection(analysisSession, it, typeRenderer, this)\n                     }\n@@ -258,7 +321,5 @@\n         }\n     }\n \n-private const val CONSTRUCTOR_NAME = \"<init>\"\n \n-/** Leading digest bytes kept in the encoded signature hash. */\n-internal const val SIGNATURE_HASH_BYTES = 8\n+private const val CONSTRUCTOR_NAME = \"\"\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4479770410"
+    },
+    "label": "NEGATIVE",
+    "description": "The class-qualifier renderer uses a safe cast and returns early when its input is not a class type.",
+    "provenance": {
+        "workItemId": "pr-9466-2fd638f4e36610f1",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

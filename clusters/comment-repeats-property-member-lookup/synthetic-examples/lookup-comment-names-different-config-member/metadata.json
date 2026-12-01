@@ -1,0 +1,6 @@
+{
+    "id": "lookup-comment-names-different-config-member",
+    "fileName": "LookupCommentNamesDifferentConfigMember.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

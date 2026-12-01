@@ -1,0 +1,31 @@
+{
+    "id": "s-9e07380cbb",
+    "idempotencyKey": "pr-9881-e0ce3e3282d2e2fa|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinImportModelsToolingApiIT.kt|32e16955dde6d9821259363bdad8231a09f73bf2|94:94",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinImportModelsToolingApiIT.kt",
+        "revision": "32e16955dde6d9821259363bdad8231a09f73bf2",
+        "expectedRanges": [
+            {
+                "start": 94,
+                "end": 94
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9881,
+        "title": "[Gradle] Serve the import models through a Tooling API builder",
+        "discussionMessages": [
+            "Should it be  the default check inside `runBuildAction` call?",
+            "Done: `runBuildAction` now collects task events itself and fails when a task executes"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinImportModelsToolingApiIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinImportModelsToolingApiIT.kt\n@@ -43,12 +38,8 @@\n                         KotlinImportModelRequestImpl(KotlinImportModelIds.BASE, byteArrayOf(0)),\n                     )\n                 )\n-                val executedTaskNames = mutableListOf<String>()\n-                val taskProgress: (ProgressEvent) -> Unit = { event ->\n-                    if (event is TaskFinishEvent) executedTaskNames += event.descriptor.name\n-                }\n-                val first = runBuildAction(action, progressListener = taskProgress)\n-                val second = runBuildAction(action, progressListener = taskProgress)\n+                val first = runBuildAction(action)\n+                val second = runBuildAction(action)\n \n                 val servedIds = first.enumeratedResponses.map { it.request.modelId }\n                 assertTrue(KotlinImportModelIds.BASE in servedIds)\n@@ -89,15 +80,11 @@\n                     assertContentEquals(firstResponse.resultBytes, secondResponse.resultBytes)\n                 }\n                 assertContentEquals(first.resultWithoutRequest, second.resultWithoutRequest)\n-\n-                // Retrieval observes the configured project; no task executes, not even the build's defaults\n-                assertEquals(emptyList<String>(), executedTaskNames)\n             }\n         }\n     }\n \n     @GradleTest\n-    @GradleTestVersions(minVersion = TestVersions.Gradle.G_9_0)\n     @JvmGradlePluginTests\n     fun `a project without the Kotlin plugin serves no model`(gradleVersion: GradleVersion) {\n         project(projectName = \"empty\", gradleVersion = gradleVersion) {\n@@ -108,10 +95,3 @@\n             assertIs<UnknownModelException>(failure.cause)\n         }\n     }\n-\n-    @GradleTest\n-    @GradleTestVersions(minVersion = TestVersions.Gradle.G_9_0)\n-    @MppGradlePluginTests\n-    fun `serves base of a Kotlin Multiplatform project over the Tooling API`(gradleVersion: GradleVersion) {\n-        project(projectName = \"empty\", gradleVersion = gradleVersion) {\n-            plugins { kotlin(\"multiplatform\") }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9881#discussion_r4709115698"
+    },
+    "label": "POSITIVE",
+    "description": "The model retrieval test has to collect Gradle task events and assert that no task executed at the call site because the shared build-action helper does not enforce that invariant.",
+    "provenance": {
+        "workItemId": "pr-9881-e0ce3e3282d2e2fa",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

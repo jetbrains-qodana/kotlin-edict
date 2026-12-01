@@ -1,0 +1,31 @@
+{
+    "id": "s-db73cf9bba",
+    "idempotencyKey": "pr-10034-d2477542de75b349|0|POSITIVE|repo/test-runtime/src/main/kotlin/org/jetbrains/kotlin/test/nightly/NightlyTestAssertPostDiscoveryFilter.kt|ad21b282fd21504b79c379df799fbfe91b30dc89|91:91",
+    "fileRevision": {
+        "path": "repo/test-runtime/src/main/kotlin/org/jetbrains/kotlin/test/nightly/NightlyTestAssertPostDiscoveryFilter.kt",
+        "revision": "ad21b282fd21504b79c379df799fbfe91b30dc89",
+        "expectedRanges": [
+            {
+                "start": 91,
+                "end": 91
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10034,
+        "title": "Modify behaviour of the @NightlyTest annotation",
+        "discussionMessages": [
+            "/final",
+            "I think this line is redundant because running `ThreadLocal.remove()` just re-initializes it with its initial value lambda (which is empty `ArrayDeque` so exactly the same as we already have)"
+        ],
+        "diffPositiveToNegative": "--- a/repo/test-runtime/src/main/kotlin/org/jetbrains/kotlin/test/nightly/NightlyTestAssertPostDiscoveryFilter.kt\n+++ b/repo/test-runtime/src/main/kotlin/org/jetbrains/kotlin/test/nightly/NightlyTestAssertPostDiscoveryFilter.kt\n@@ -88,7 +88,6 @@\n     override fun launcherDiscoveryFinished(request: LauncherDiscoveryRequest) {\n         val requests = discoveryRequests.get()\n         requests.removeLastOrNull()\n-        if (requests.isEmpty()) discoveryRequests.remove()\n     }\n \n     companion object {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10034#discussion_r4738690092"
+    },
+    "label": "POSITIVE",
+    "description": "Removing the thread-local discovery stack after its last pop makes the next access allocate another empty deque instead of reusing the existing empty one.",
+    "provenance": {
+        "workItemId": "pr-10034-d2477542de75b349",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

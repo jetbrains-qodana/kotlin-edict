@@ -1,0 +1,31 @@
+{
+    "id": "s-ea61885409",
+    "idempotencyKey": "pr-9801-9bdaaeb1fbd81129|0|POSITIVE|libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/SharedNpmSubprojectTest.kt|835b3a489849283baf10f03218958802006ca529|25:27",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/SharedNpmSubprojectTest.kt",
+        "revision": "835b3a489849283baf10f03218958802006ca529",
+        "expectedRanges": [
+            {
+                "start": 25,
+                "end": 27
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9801,
+        "title": "[Gradle] KT-91337 npm dependency reports of test compilations trigger main compilation",
+        "discussionMessages": [
+            "LGTM! Only have a few naming/doc/code style comments which are optional to fix.\n\n/final",
+            "nit: doesn't look like these imports are needed, the `org.jetbrains.kotlin.gradle.util.*` above covers them."
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/SharedNpmSubprojectTest.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/functionalTest/kotlin/org/jetbrains/kotlin/gradle/targets/web/npm/SharedNpmSubprojectTest.kt\n@@ -21,10 +21,7 @@\n import org.jetbrains.kotlin.gradle.targets.web.npm.shared.CompilationNpmDependencies\n import org.jetbrains.kotlin.gradle.targets.web.npm.shared.KotlinNpmDependencyReportTask\n import org.jetbrains.kotlin.gradle.targets.web.npm.shared.npmDependencyReportFiles\n import org.jetbrains.kotlin.gradle.util.*\n-import org.jetbrains.kotlin.gradle.util.buildProject\n-import org.jetbrains.kotlin.gradle.util.buildProjectWithMPP\n-import org.jetbrains.kotlin.gradle.util.kotlin\n import org.junit.jupiter.api.Test\n import java.io.File\n import kotlin.test.assertEquals\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9801#discussion_r4696816396"
+    },
+    "label": "POSITIVE",
+    "description": "The explicit imports of buildProject, buildProjectWithMPP, and kotlin are redundant because the same file already imports their package with a wildcard.",
+    "provenance": {
+        "workItemId": "pr-9801-9bdaaeb1fbd81129",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "id": "s-fc508f7dc0",
+    "idempotencyKey": "pr-10179-266b39379031dc57|0|POSITIVE|native/targets/build.gradle.kts|39a560ba71b737ac8eead5dbfb7e58d6df798fef|34:34",
+    "fileRevision": {
+        "path": "native/targets/build.gradle.kts",
+        "revision": "39a560ba71b737ac8eead5dbfb7e58d6df798fef",
+        "expectedRanges": [
+            {
+                "start": 34,
+                "end": 34
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10179,
+        "title": "Prepare the Analysis API artifacts for migration in IntelliJ IDEA",
+        "discussionMessages": [
+            "Doesn't that mean that now we're going to have two JPMS modules with the same package? Isn't that a problem?",
+            "The word \"native\" was clashing with the Java identifier so this hack appeared similarly to `native/utils`. I decided to rename the module to `kotlin-konan-utils`. Now, it doesn't require specifying the `Automatic-Module-Name`.\r\n\r\nThe changes are in https://github.com/JetBrains/kotlin/pull/10179/changes/c0a61da18bf4b3feafc92667f2d3da9090f3a1bf and https://github.com/JetBrains/kotlin/pull/10179/changes/2c7c29bec1e9699d83e66895dd599a8ac0206e99. Also, I rewrote the message in the original commit (https://github.com/JetBrains/kotlin/pull/10179/changes/5b81f85ad275a791f6388ca61f345b5acbce70d2).\r\n"
+        ],
+        "diffPositiveToNegative": "--- a/native/targets/build.gradle.kts\n+++ b/native/targets/build.gradle.kts\n@@ -29,14 +29,8 @@\n \n publish()\n \n-runtimeJar {\n-    // JPMS can't handle the jar file name. Fix that by specifying a valid module name in the manifest:\n-    manifest.attributes[\"Automatic-Module-Name\"] = \"kotlin.native_targets\"\n-}\n-\n-sourcesJar()\n-javadocJar()\n+standardPublicJars()\n \n registerForeignClassUsageTasks {\n-    outputFile = file(\"api/kotlin-native-targets-api.foreign\")\n+    outputFile = file(\"api/kotlin-konan-targets-api.foreign\")\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10179#discussion_r4721957709"
+    },
+    "label": "POSITIVE",
+    "description": "The Native targets jar needs a manifest module-name override because its artifact name would derive a JPMS name with the Java keyword native as a component.",
+    "provenance": {
+        "workItemId": "pr-10179-266b39379031dc57",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

@@ -1,0 +1,92 @@
+{
+    "inspectionHash": "28758d8e91f2310cce0a473f0510e24d35905c6720d0ab78658c4ceb0d008d62",
+    "exampleSetDigest": "4a4089b08def4637e73a4c5c4ee34cd6d9b59777b6c18ca799c289e5243b30e0",
+    "examples": {
+        "choose-member-candidate-with-session-context": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "context-session-return-type-inference": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "dump-declaration-ids-with-session-context": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "dump-unhashed-ids-session-receiver": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 2,
+            "weight": 2
+        },
+        "explicit-session-return-type-inference": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 4,
+            "weight": 4
+        },
+        "nullable-analysis-session-receiver": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "psi-expression-type-context-session": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "psi-expression-type-session-argument": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 9,
+            "weight": 9
+        },
+        "resolve-symbols-session-receiver": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "session-receiver-member-symbol-restoration": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 5,
+            "weight": 5
+        },
+        "try-resolve-symbols-with-session-context": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "typealiased-required-analysis-session": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 34,
+        "reviewedFindings": 20,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/dlgDRM"
+    },
+    "inspectionName": "Analysis session declared as an ordinary parameter or extension receiver",
+    "inspectionDescription": "<html><body>\nReports Kotlin functions that declare a non-null Analysis API session as an extension receiver or\nas a required ordinary parameter on a non-virtual function. Recognizes direct references and\nsame-file type aliases. Ignores overriding declarations and signatures with multiple recognized\nsessions. For a helper using the caller's active session, a context parameter\nlets the caller invoke the helper directly in its analysis context.\n</body></html>",
+    "tp": 22,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+}

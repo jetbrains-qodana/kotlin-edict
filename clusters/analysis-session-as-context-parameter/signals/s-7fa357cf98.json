@@ -1,0 +1,32 @@
+{
+    "id": "s-7fa357cf98",
+    "idempotencyKey": "pr-9764-03cf3f5693fe092c|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/psiTypeInference.kt|2d3ebfb87338dcf8ad31c124dcfc839b8c10bb62|21:21",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/psiTypeInference.kt",
+        "revision": "2d3ebfb87338dcf8ad31c124dcfc839b8c10bb62",
+        "expectedRanges": [
+            {
+                "start": 21,
+                "end": 21
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9764,
+        "title": "KT-73212, KT-91513: [Analysis API] Infer simple implicit return types of symbols by PSI",
+        "discussionMessages": [
+            "It would be more ideomatic to use the context parameter",
+            "Done: 5c9d8fa769ba"
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/psiTypeInference.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/utils/psiTypeInference.kt\n@@ -15,29 +15,33 @@\n import org.jetbrains.kotlin.psi.psiUtil.unwrapParenthesesLabelsAndAnnotations\n \n /**\n- * Optimization: try to determine the return type of the declaration (function, property, or property getter)\n- * by inspecting its body expression if it has an implicit return type.\n+ * Optimization: try to determine the return type of the declaration by its PSI if the type is implicit, so FIR doesn't have to be\n+ * built and resolved.\n  */\n-internal fun KtDeclarationWithReturnType.inferReturnTypeByPsi(analysisSession: KaFirSession): KaType? {\n-    fun KtDeclarationWithReturnType.isPropertyGetter() = this is KtPropertyAccessor && isGetter\n+context(analysisSession: KaFirSession)\n+internal fun KtDeclaration.inferReturnTypeByPsi(): KaType? {\n+    val singleExpression = when (this) {\n+        is KtNamedFunction -> when {\n+            hasDeclaredReturnType() -> return null\n \n-    fun KtDeclarationWithReturnType.hasDeclaredReturnType() = when (this) {\n-        is KtNamedFunction -> typeReference != null\n-        is KtProperty -> typeReference != null || getter?.typeReference != null\n-        is KtPropertyAccessor -> typeReference != null || property.typeReference != null\n-        else -> false\n-    }\n+            // A function with a block body returns `Unit` unless it declares the return type\n+            hasBlockBody() -> return analysisSession.builtinTypes.unit\n \n-    fun KtDeclarationWithReturnType.isEmptyFunction() =\n-        this is KtNamedFunction && hasBlockBody() && bodyBlockExpression?.statements?.isEmpty() == true\n+            // An anonymous function takes its return type from the expected type, like a lambda\n+            isAnonymous -> return null\n \n-    if (this !is KtNamedFunction && this !is KtProperty && !isPropertyGetter()) return null\n-    if (hasDeclaredReturnType()) return null\n+            else -> bodyExpression\n+        }\n \n-    if (isEmptyFunction()) return analysisSession.builtinTypes.unit\n+        // FIR takes the type of the initializer first\n+        is KtProperty -> when {\n+            typeReference != null || getter?.typeReference != null -> return null\n+            else -> initializer ?: getter?.bodyExpression\n+        }\n \n-    // An anonymous function takes its return type from the expected type, like a lambda\n-    if (this is KtNamedFunction && isAnonymous) return null\n+        // A setter parameter without a declared type has the type of its property\n+        is KtParameter -> return when (val accessor = ownerFunction) {\n+            is KtPropertyAccessor if typeReference == null -> accessor.property.inferReturnTypeByPsi()\n+            else -> null\n+        }\n \n-    val singleExpression = when (this) {\n-        is KtNamedFunction -> bodyExpression\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9764#discussion_r4588002906"
+    },
+    "label": "POSITIVE",
+    "description": "The PSI declaration return-type helper takes its analysis session as an ordinary argument.",
+    "provenance": {
+        "workItemId": "pr-9764-03cf3f5693fe092c",
+        "analysisBatchId": "96c4c791d2ef80fcf728ab5c"
+    },
+    "syntheticExampleId": "explicit-session-return-type-inference"
+}

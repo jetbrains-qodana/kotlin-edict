@@ -1,0 +1,62 @@
+{
+    "inspectionHash": "82a839273f8673de4d47255926820964da8977dcf1207b485da232bdeb1c22e1",
+    "exampleSetDigest": "ddab59dcf9b112ca4eeb446b321cde1064454659c70d94100cc446291ca96787",
+    "examples": {
+        "declaration-id-default-golden-assertion": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "golden-base-java-symbols-variant-override": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "inline-dokka-variant-selector-in-managed-assertion": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "java-symbols-system-property-switch": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "local-dokka-variant-chain-before-managed-assertion": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "plain-golden-test-base-with-direct-file-assertion": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "unique-declaration-id-explicit-java-variant-chain": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/Ng8aky"
+    },
+    "inspectionName": "Obsolete Dokka Java analyzer golden variant",
+    "inspectionDescription": "<html><body>\nReports property getters and variable initializers that use the retired Dokka Java analyzer mode flag\nto choose between the <code>java-symbols</code> variant and the default output. Also reports variant-chain\narguments to supported golden assertions when they make that choice inline or directly reference a\nmatching top-level getter in the same file.\nUse the default golden output where the two analyzer modes are no longer tested separately.\n</body></html>",
+    "tp": 4,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.888888888888889
+}

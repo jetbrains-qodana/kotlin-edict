@@ -1,0 +1,30 @@
+{
+    "id": "s-cdf148a449",
+    "idempotencyKey": "pr-9466-2dcd55b0beb111ff|2|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt|d188ae5f9e1fe04b95afb073aaa916ad57e19fb9|80:82",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt",
+        "revision": "d188ae5f9e1fe04b95afb073aaa916ad57e19fb9",
+        "expectedRanges": [
+            {
+                "start": 80,
+                "end": 82
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "the function should use context parameter `context(sessions: KaSession)` and import extensions, as this is the correct way to use AA"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n@@ -17,4 +14,11 @@\n+import org.jetbrains.kotlin.analysis.api.diagnostics.KaSeverity\n+import org.jetbrains.kotlin.analysis.api.diagnostics.diagnostics\n+import org.jetbrains.kotlin.analysis.api.javaInterop.namedClassSymbol\n+import org.jetbrains.kotlin.analysis.api.scopes.combinedDeclaredMemberScope\n+import org.jetbrains.kotlin.analysis.api.scopes.fileScope\n+import org.jetbrains.kotlin.analysis.api.scopes.syntheticJavaPropertiesScope\n import org.jetbrains.kotlin.analysis.api.symbols.*\n+import org.jetbrains.kotlin.analysis.api.types.defaultType\n import org.jetbrains.kotlin.analysis.api.standalone.fir.test.configurators.StandaloneModeConfigurator\n import org.jetbrains.kotlin.analysis.test.framework.base.AbstractAnalysisApiBasedTest\n import org.jetbrains.kotlin.analysis.test.framework.projectStructure.KtTestModule\n@@ -62,2 +96,6 @@\n+ * When [errorsByDeclaration] is supplied, every line whose declaration has compiler errors gets them appended\n+ * after the ID, as `// ERROR_NAME, ...`.\n  */\n-private fun KaSession.dumpUnhashedIds(files: Collection<PsiFile>): String {\n+context(session: KaSession)\n+internal fun dumpDeclarationIds(\n+    files: Collection<PsiFile>,\n@@ -77,9 +117,0 @@\n-    // Visiting the class scopes also picks up symbols with no declaration in the source; symbols already\n-    // reached through PSI are kept once by [ids].\n-    fun addClassScopeSymbols(classSymbol: KaNamedClassSymbol) {\n-        classSymbol.combinedDeclaredMemberScope.declarations.forEach(::add)\n-        classSymbol.combinedDeclaredMemberScope.constructors.forEach(::add)\n-        classSymbol.defaultType.syntheticJavaPropertiesScope\n-            ?.getCallableSignatures()\n-            ?.forEach { add(it.symbol) }\n-    }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4480483224"
+    },
+    "label": "POSITIVE",
+    "description": "Declaration traversal gets Analysis API scope and type extensions implicitly through the session receiver rather than importing the extensions it uses.",
+    "provenance": {
+        "workItemId": "pr-9466-2dcd55b0beb111ff",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

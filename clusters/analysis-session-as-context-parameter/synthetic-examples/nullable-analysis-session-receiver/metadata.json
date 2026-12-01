@@ -1,0 +1,6 @@
+{
+    "id": "nullable-analysis-session-receiver",
+    "fileName": "NullableAnalysisSessionReceiver.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

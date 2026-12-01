@@ -1,0 +1,25 @@
+{
+    "id": "s-f924036d4f",
+    "idempotencyKey": "github.com/JetBrains/kotlin|psi-type-inference-session-as-context-parameter|commit-aa55aa8be101087c|1|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/pointers/KaFirMemberSymbolPointer.kt|0a13f9bcd1dbb9092dbd2584adb962f5aac35454|38:38",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/symbols/pointers/KaFirMemberSymbolPointer.kt",
+        "revision": "0a13f9bcd1dbb9092dbd2584adb962f5aac35454",
+        "expectedRanges": [
+            {
+                "start": 38,
+                "end": 38
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "aa55aa8be101087c6c759accc5da2c76a61ca64e",
+        "url": "https://github.com/JetBrains/kotlin/commit/aa55aa8be101087c6c759accc5da2c76a61ca64e"
+    },
+    "label": "POSITIVE",
+    "description": "The member-symbol restoration helper declares the active KaFirSession as its extension receiver, so its caller invokes the helper on the session.",
+    "provenance": {
+        "workItemId": "commit-aa55aa8be101087c"
+    },
+    "syntheticExampleId": "session-receiver-member-symbol-restoration"
+}

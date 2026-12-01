@@ -1,0 +1,6 @@
+{
+    "id": "default-kind-without-psi-factory",
+    "fileName": "LazyParserEnvironment.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

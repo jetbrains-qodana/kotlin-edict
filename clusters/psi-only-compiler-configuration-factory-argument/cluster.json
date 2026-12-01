@@ -1,5 +1,11 @@
 {
     "id": "psi-only-compiler-configuration-factory-argument",
     "language": "Kotlin",
-    "status": "Pending"
+    "status": "Generated",
+    "processedSignalIds": [
+        "s-06487ee9fc",
+        "s-42129d4dd0",
+        "s-5f1c68e767",
+        "s-fa3ffbb187"
+    ]
 }

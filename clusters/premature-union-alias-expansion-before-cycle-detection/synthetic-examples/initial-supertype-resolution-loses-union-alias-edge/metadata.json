@@ -1,0 +1,11 @@
+{
+    "id": "initial-supertype-resolution-loses-union-alias-edge",
+    "fileName": "FirSupertypesResolution.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 23,
+            "end": 23
+        }
+    ]
+}

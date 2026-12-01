@@ -1,0 +1,31 @@
+{
+    "id": "s-3199b0907f",
+    "idempotencyKey": "pr-10179-5ade1753b22e667d|0|POSITIVE|analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/diagnostics/KaDiagnosticArgumentMappers.kt|d9fe15a30f0df147f7e0841adeda34e7d4f42ea7|30:30",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/diagnostics/KaDiagnosticArgumentMappers.kt",
+        "revision": "d9fe15a30f0df147f7e0841adeda34e7d4f42ea7",
+        "expectedRanges": [
+            {
+                "start": 30,
+                "end": 30
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10179,
+        "title": "Prepare the Analysis API artifacts for migration in IntelliJ IDEA",
+        "discussionMessages": [
+            "It seems as designed, but `EffectiveVisibility.toVisibility` for `PackagePrivate` is `Private`, while it's mapped to `KaSymbolVisibility.PACKAGE_PRIVATE`.\nMaybe the KDoc should be adjusted a bit?",
+            "Adjusted the KDoc in https://github.com/JetBrains/kotlin/pull/10179/changes/ba4ae966033672d61d60775b6784cb0802e8dd43."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/diagnostics/KaDiagnosticArgumentMappers.kt\n+++ b/analysis/analysis-api-fir/src/org/jetbrains/kotlin/analysis/api/fir/diagnostics/KaDiagnosticArgumentMappers.kt\n@@ -7,6 +7,7 @@\n \n package org.jetbrains.kotlin.analysis.api.fir.diagnostics\n \n+import org.jetbrains.kotlin.analysis.api.annotations.KaAnnotationTarget\n import org.jetbrains.kotlin.analysis.api.fir.KaSymbolByFirBuilder\n import org.jetbrains.kotlin.analysis.api.fir.symbols.toKtClassKind\n import org.jetbrains.kotlin.analysis.api.fir.toKaAnnotation\n@@ -18,6 +19,7 @@\n import org.jetbrains.kotlin.descriptors.ClassKind\n import org.jetbrains.kotlin.descriptors.EffectiveVisibility\n import org.jetbrains.kotlin.descriptors.RelationToType\n+import org.jetbrains.kotlin.descriptors.annotations.KotlinTarget\n import org.jetbrains.kotlin.fir.FirModuleData\n import org.jetbrains.kotlin.fir.expressions.FirAnnotation\n import org.jetbrains.kotlin.metadata.deserialization.VersionRequirement\n@@ -27,7 +29,10 @@\n import org.jetbrains.kotlin.serialization.deserialization.IncompatibleVersionErrorData\n \n /**\n- * Converts the effective visibility to the closest [KaSymbolVisibility], as [EffectiveVisibility.toVisibility] does.\n+ * Converts the effective visibility to the closest [KaSymbolVisibility].\n+ *\n+ * It works mostly the same as [EffectiveVisibility.toVisibility] does, but this implementation returns [KaSymbolVisibility.PACKAGE_PRIVATE]\n+ * for [EffectiveVisibility.PackagePrivate].\n  */\n internal fun EffectiveVisibility.toKaSymbolVisibility(): KaSymbolVisibility = when (this) {\n     EffectiveVisibility.Public -> KaSymbolVisibility.PUBLIC\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10179#discussion_r4721615796"
+    },
+    "label": "POSITIVE",
+    "description": "The visibility converter's KDoc equates its mapping with toVisibility without disclosing that PackagePrivate maps differently.",
+    "provenance": {
+        "workItemId": "pr-10179-5ade1753b22e667d",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

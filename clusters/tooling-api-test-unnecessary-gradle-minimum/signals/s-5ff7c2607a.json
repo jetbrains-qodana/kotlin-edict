@@ -1,0 +1,35 @@
+{
+    "id": "s-5ff7c2607a",
+    "idempotencyKey": "pr-9881-90609abee4eea280|0|POSITIVE|libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinImportModelsToolingApiIT.kt|32e16955dde6d9821259363bdad8231a09f73bf2|32:32,100:100",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinImportModelsToolingApiIT.kt",
+        "revision": "32e16955dde6d9821259363bdad8231a09f73bf2",
+        "expectedRanges": [
+            {
+                "start": 32,
+                "end": 32
+            },
+            {
+                "start": 100,
+                "end": 100
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9881,
+        "title": "[Gradle] Serve the import models through a Tooling API builder",
+        "discussionMessages": [
+            "Why is `minVersion` needed here?",
+            "Good catch, looks like it's not, just picked from the POC"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinImportModelsToolingApiIT.kt\n+++ b/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/kotlin/org/jetbrains/kotlin/gradle/KotlinImportModelsToolingApiIT.kt\n@@ -9,14 +8,11 @@\n import org.gradle.tooling.BuildAction\n import org.gradle.tooling.BuildController\n import org.gradle.tooling.UnknownModelException\n-import org.gradle.tooling.events.ProgressEvent\n-import org.gradle.tooling.events.task.TaskFinishEvent\n import org.gradle.util.GradleVersion\n import org.jetbrains.kotlin.gradle.testbase.*\n import org.jetbrains.kotlin.importmodels.KotlinGradleModel\n import org.jetbrains.kotlin.importmodels.KotlinImportModelIds\n import org.jetbrains.kotlin.importmodels.ModelRequest\n-import org.jetbrains.kotlin.importmodels.proto.BaseModel\n import org.jetbrains.kotlin.importmodels.proto.Error\n import org.jetbrains.kotlin.importmodels.proto.Result\n import org.jetbrains.kotlin.testFederation.MustRunOnChangesInGradle\n@@ -29,7 +25,6 @@\n @MustRunOnChangesInGradle\n class KotlinImportModelsToolingApiIT : KGPBaseTest() {\n     @GradleTest\n-    @GradleTestVersions(minVersion = TestVersions.Gradle.G_9_0)\n     @JvmGradlePluginTests\n     fun `serves the enumerated requests over the Tooling API`(gradleVersion: GradleVersion) {\n         modelRetrievalBuildOptions().forEach { buildOptions ->\n@@ -43,12 +38,8 @@\n                         KotlinImportModelRequestImpl(KotlinImportModelIds.BASE, byteArrayOf(0)),\n                     )\n                 )\n-                val executedTaskNames = mutableListOf<String>()\n-                val taskProgress: (ProgressEvent) -> Unit = { event ->\n-                    if (event is TaskFinishEvent) executedTaskNames += event.descriptor.name\n-                }\n-                val first = runBuildAction(action, progressListener = taskProgress)\n-                val second = runBuildAction(action, progressListener = taskProgress)\n+                val first = runBuildAction(action)\n+                val second = runBuildAction(action)\n \n                 val servedIds = first.enumeratedResponses.map { it.request.modelId }\n                 assertTrue(KotlinImportModelIds.BASE in servedIds)\n@@ -89,15 +80,11 @@\n                     assertContentEquals(firstResponse.resultBytes, secondResponse.resultBytes)\n                 }\n                 assertContentEquals(first.resultWithoutRequest, second.resultWithoutRequest)\n-\n-                // Retrieval observes the configured project; no task executes, not even the build's defaults\n-                assertEquals(emptyList<String>(), executedTaskNames)\n             }\n         }\n     }\n \n     @GradleTest\n-    @GradleTestVersions(minVersion = TestVersions.Gradle.G_9_0)\n     @JvmGradlePluginTests\n     fun `a project without the Kotlin plugin serves no model`(gradleVersion: GradleVersion) {\n         project(projectName = \"empty\", gradleVersion = gradleVersion) {\n@@ -108,16 +95,3 @@\n             assertIs<UnknownModelException>(failure.cause)\n         }\n     }\n-\n-    @GradleTest\n-    @GradleTestVersions(minVersion = TestVersions.Gradle.G_9_0)\n-    @MppGradlePluginTests\n-    fun `serves base of a Kotlin Multiplatform project over the Tooling API`(gradleVersion: GradleVersion) {\n-        project(projectName = \"empty\", gradleVersion = gradleVersion) {\n-            plugins { kotlin(\"multiplatform\") }\n-            buildScriptInjection { kotlinMultiplatform.jvm() }\n-            exposeKotlinImportModelRequests()\n-\n-            val served = runBuildAction(\n-                KotlinImportModelsBuildAction(\n-                    probeRequests = listOf(KotlinImportModelRequestImpl(KotlinImportModelIds.PROJECT_INFORMATION, null)),\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9881#discussion_r4709081132"
+    },
+    "label": "POSITIVE",
+    "description": "The JVM Tooling API model retrieval tests unnecessarily override the default Gradle test matrix with a Gradle 9.0 minimum.",
+    "provenance": {
+        "workItemId": "pr-9881-90609abee4eea280",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

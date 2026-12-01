@@ -1,0 +1,62 @@
+{
+    "inspectionHash": "5a38ef4631fbae588076a7e758527afd30018f3a876668b437cff84b49984433",
+    "exampleSetDigest": "da0ed779fafc953d7de59390d6376ce615b45a7f691eb32bd4e6a21850597680",
+    "examples": {
+        "compose-facade-psi-block-assignment": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "compose-facade-psi-factory-argument": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "default-kind-without-psi-factory": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "psi-factory-from-local-environment": {
+            "label": "POSITIVE",
+            "satisfied": false,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "psi-kind-assigned-through-apply-label": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "psi-test-parser-default-kind-5f1c68e767": {
+            "label": "POSITIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        },
+        "psi-test-parser-explicit-kind-fa3ffbb187": {
+            "label": "NEGATIVE",
+            "satisfied": true,
+            "projectFindings": 0,
+            "weight": 1
+        }
+    },
+    "projectReview": {
+        "projectRevision": "ead6ebe8c422628d494bfc747dd7b302ddaf0847",
+        "totalFindings": 0,
+        "reviewedFindings": 0,
+        "reportUrl": "https://qodana.cloud/projects/4064M/reports/VY8oxa"
+    },
+    "inspectionName": "PSI parse-tree kind not specified at configuration creation",
+    "inspectionDescription": "<html><body>\n<p>Reports a compiler configuration created without an explicit parse-tree kind when the configuration's\n<code>apply</code> block ends by assigning <code>PsiParseTreeKind</code>, or when the configuration is passed\ndirectly to the compiler environment providing the project for a <code>KtPsiFactory</code>.</p>\n<p>Choose <code>PsiParseTreeKind</code> at creation for configurations intended to process PSI.\nThis makes the intended mode explicit instead of relying on the factory's default.</p>\n</body></html>",
+    "tp": 3,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.8571428571428571
+}

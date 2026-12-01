@@ -1,0 +1,6 @@
+{
+    "id": "independent-bound-expansion-in-union-helper",
+    "fileName": "IndependentBoundExpansionInUnionHelper.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

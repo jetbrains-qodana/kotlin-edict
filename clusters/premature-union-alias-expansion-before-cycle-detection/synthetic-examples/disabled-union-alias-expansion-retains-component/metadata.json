@@ -1,0 +1,6 @@
+{
+    "id": "disabled-union-alias-expansion-retains-component",
+    "fileName": "RetainedUnionComponent.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": []
+}

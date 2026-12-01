@@ -1,0 +1,31 @@
+{
+    "id": "s-bbead80f9d",
+    "idempotencyKey": "pr-10179-47ef30994af556d7|0|POSITIVE|analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/symbols/KaVariableSymbol.kt|587aba4a14bf311538fe7d0bb50b8673be2f5ee1|82:82",
+    "fileRevision": {
+        "path": "analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/symbols/KaVariableSymbol.kt",
+        "revision": "587aba4a14bf311538fe7d0bb50b8673be2f5ee1",
+        "expectedRanges": [
+            {
+                "start": 82,
+                "end": 82
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10179,
+        "title": "Prepare the Analysis API artifacts for migration in IntelliJ IDEA",
+        "discussionMessages": [
+            "Minor: how about moving it to the impl? To avoid allocation on each access",
+            "Moved `name` to the implementation in https://github.com/JetBrains/kotlin/pull/10179/changes/7024ce94e27461d0a7c429e4172836b8d9208674."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/symbols/KaVariableSymbol.kt\n+++ b/analysis/analysis-api/src/org/jetbrains/kotlin/analysis/api/symbols/KaVariableSymbol.kt\n@@ -79,8 +79,6 @@\n     abstract override fun createPointer(): KaSymbolPointer<KaBackingFieldSymbol>\n \n     //region Implementation details\n-    final override val name: Name get() = withValidityAssertion { Name.identifier(\"field\") }\n-\n     final override val location: KaSymbolLocation get() = withValidityAssertion { KaSymbolLocation.PROPERTY }\n     final override val callableId: CallableId? get() = withValidityAssertion { null }\n     final override val isExtension: Boolean get() = withValidityAssertion { false }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10179#discussion_r4721079969"
+    },
+    "label": "POSITIVE",
+    "description": "The shared backing-field symbol getter allocates a new Name for the fixed backing-field identifier on each access.",
+    "provenance": {
+        "workItemId": "pr-10179-47ef30994af556d7",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

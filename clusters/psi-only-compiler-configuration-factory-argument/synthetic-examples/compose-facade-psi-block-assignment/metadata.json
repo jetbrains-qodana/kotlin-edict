@@ -1,0 +1,11 @@
+{
+    "id": "compose-facade-psi-block-assignment",
+    "fileName": "ComposeFacadePsiBlockAssignment.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 108,
+            "end": 108
+        }
+    ]
+}

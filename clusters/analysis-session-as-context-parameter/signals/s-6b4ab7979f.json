@@ -1,0 +1,25 @@
+{
+    "id": "s-6b4ab7979f",
+    "idempotencyKey": "github.com/JetBrains/kotlin|psi-type-inference-session-as-context-parameter|commit-3b4654c52c92e079|2|NEGATIVE|analysis/analysis-api-impl-base/testFixtures/org/jetbrains/kotlin/analysis/api/impl/base/test/cases/components/resolver/AbstractResolveSymbolTest.kt|3b4654c52c92e0794049f80cf8a82a34bf86ebbb|92:93",
+    "fileRevision": {
+        "path": "analysis/analysis-api-impl-base/testFixtures/org/jetbrains/kotlin/analysis/api/impl/base/test/cases/components/resolver/AbstractResolveSymbolTest.kt",
+        "revision": "3b4654c52c92e0794049f80cf8a82a34bf86ebbb",
+        "expectedRanges": [
+            {
+                "start": 92,
+                "end": 93
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "3b4654c52c92e0794049f80cf8a82a34bf86ebbb",
+        "url": "https://github.com/JetBrains/kotlin/commit/3b4654c52c92e0794049f80cf8a82a34bf86ebbb"
+    },
+    "label": "NEGATIVE",
+    "description": "The symbol-resolution test helper receives KaSession as a context parameter and takes the PSI element as its only ordinary argument.",
+    "provenance": {
+        "workItemId": "commit-3b4654c52c92e079"
+    },
+    "syntheticExampleId": "try-resolve-symbols-with-session-context"
+}

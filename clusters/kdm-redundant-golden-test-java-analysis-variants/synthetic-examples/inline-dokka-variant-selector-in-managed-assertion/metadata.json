@@ -1,0 +1,11 @@
+{
+    "id": "inline-dokka-variant-selector-in-managed-assertion",
+    "fileName": "InlineGoldenVariant.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 9,
+            "end": 13
+        }
+    ]
+}

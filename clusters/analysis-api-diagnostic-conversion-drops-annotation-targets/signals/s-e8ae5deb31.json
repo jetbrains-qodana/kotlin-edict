@@ -1,0 +1,35 @@
+{
+    "id": "s-e8ae5deb31",
+    "idempotencyKey": "pr-10179-1e7631a863327cee|0|POSITIVE|analysis/analysis-api-fir-diagnostics/analysis-api-fir-diagnostics-generator/src/org/jetbrains/kotlin/analysis/api/fir/generator/HLDiagnosticConverter.kt|d9fe15a30f0df147f7e0841adeda34e7d4f42ea7|418:418,421:421",
+    "fileRevision": {
+        "path": "analysis/analysis-api-fir-diagnostics/analysis-api-fir-diagnostics-generator/src/org/jetbrains/kotlin/analysis/api/fir/generator/HLDiagnosticConverter.kt",
+        "revision": "d9fe15a30f0df147f7e0841adeda34e7d4f42ea7",
+        "expectedRanges": [
+            {
+                "start": 418,
+                "end": 418
+            },
+            {
+                "start": 421,
+                "end": 421
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10179,
+        "title": "Prepare the Analysis API artifacts for migration in IntelliJ IDEA",
+        "discussionMessages": [
+            "`allowedTargets` of the `WRONG_ANNOTATION_TARGET*` diagnostics now silently drops targets that have no `KaAnnotationTarget` counterpart. For example, `BACKING_FIELD` is in the default target set, so an annotation without `@Target` used on a type reports a shorter list than the compiler does. \nIf that's intended, the property's KDoc could say so.",
+            "I found out that the Lombok compiler plugin reports `ANNOTATION_HAS_NO_EFFECT` on precise targets (e.g. `COMPANION_OBJECT`). I see two ways of preventing those targets from being dropped:\r\n1) create something like `KaKotlinTarget` that would be exactly the same, but the enum itself will rest in `analysis-api-fir-diagnostics`;\r\n2) map precise targets to less precise in `KaAnnotationTarget`.\r\n\r\nI chose the second solution (https://github.com/JetBrains/kotlin/pull/10179/changes/7cca37118cbee3c41654bf17051fb501c470b8ef) as `WRONG_ANNOTATION_TARGET` (the main compiler diagnostic) doesn't use precise targets, and targets are rarely pulled from diagnostics in the first place."
+        ],
+        "diffPositiveToNegative": "--- a/analysis/analysis-api-fir-diagnostics/analysis-api-fir-diagnostics-generator/src/org/jetbrains/kotlin/analysis/api/fir/generator/HLDiagnosticConverter.kt\n+++ b/analysis/analysis-api-fir-diagnostics/analysis-api-fir-diagnostics-generator/src/org/jetbrains/kotlin/analysis/api/fir/generator/HLDiagnosticConverter.kt\n@@ -145,7 +145,11 @@\n             )\n             put(\n                 Collection::class,\n-                HLCollectionParameterConversion(\"value\", conversionForCollectionValues)\n+                HLUntypedCollectionParameterConversion(\n+                    \"value\",\n+                    conversionForCollectionValues,\n+                    narrowedTypes = typeMapping.filterValues { it.isNarrowing }.keys,\n+                )\n             )\n             put(\n                 Pair::class,\n@@ -415,10 +419,9 @@\n             KaClassKind::class.createType()\n         ),\n         KotlinTarget::class to HLFunctionCallConversion(\n-            \"{0}.toKaAnnotationTarget()\",\n+            \"{0}.toClosestKaAnnotationTarget()\",\n             KaAnnotationTarget::class.createType(),\n-            importsToAdd = listOf(\"org.jetbrains.kotlin.analysis.api.fir.components.toKaAnnotationTarget\"),\n-            dropsUnsupportedValues = true,\n+            isNarrowing = true,\n         ),\n         FunctionTypeKind::class to HLFunctionCallConversion(\n             \"KaFirFunctionTypeFamily({0})\",\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10179#discussion_r4721649107"
+    },
+    "label": "POSITIVE",
+    "description": "Diagnostic argument conversion drops fine-grained annotation targets such as BACKING_FIELD when they lack an exact public target, even when a broader target represents them.",
+    "provenance": {
+        "workItemId": "pr-10179-1e7631a863327cee",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

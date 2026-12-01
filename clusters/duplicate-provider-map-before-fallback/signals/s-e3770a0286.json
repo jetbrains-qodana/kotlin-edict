@@ -1,0 +1,30 @@
+{
+    "id": "s-e3770a0286",
+    "idempotencyKey": "pr-10034-e2af116276c0e4bc|1|NEGATIVE|repo/gradle-build-conventions/project-tests-convention/src/main/kotlin/configureTestCacheDisabling.kt|6cf4c9de451a42c9649939bea532ba83714cb062|18:20",
+    "fileRevision": {
+        "path": "repo/gradle-build-conventions/project-tests-convention/src/main/kotlin/configureTestCacheDisabling.kt",
+        "revision": "6cf4c9de451a42c9649939bea532ba83714cb062",
+        "expectedRanges": [
+            {
+                "start": 18,
+                "end": 20
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10034,
+        "title": "Modify behaviour of the @NightlyTest annotation",
+        "discussionMessages": [
+            "[Minor] It may be simplified a bit:\n```suggestion\n        val isNightlyBuild: Boolean = providers.gradleProperty(\"nightly\")\n            .orElse(providers.environmentVariable(\"NIGHTLY\"))\n            .map { it.toBooleanStrict() }\n            .getOrElse(false)\n```"
+        ],
+        "diffPositiveToNegative": "--- a/repo/gradle-build-conventions/project-tests-convention/src/main/kotlin/configureTestCacheDisabling.kt\n+++ b/repo/gradle-build-conventions/project-tests-convention/src/main/kotlin/configureTestCacheDisabling.kt\n@@ -15,10 +15,10 @@\n         // `kotlin.build.cache.tests.disabled` property is used for master builds to always run the tests\n         val testCacheDisabled = providers.gradleProperty(\"kotlin.build.cache.tests.disabled\").orElse(\"false\").get().toBoolean()\n \n-        val isNightlyBuild: Boolean = providers.gradleProperty(\"nightly\").map { it.toBooleanStrict() }\n-            .orElse(providers.environmentVariable(\"NIGHTLY\").map { it.toBooleanStrict() })\n-            .orElse(false)\n-            .get()\n+        val isNightlyBuild: Boolean = providers.gradleProperty(\"nightly\")\n+            .orElse(providers.environmentVariable(\"NIGHTLY\"))\n+            .map { it.toBooleanStrict() }\n+            .getOrElse(false)\n \n         val doNotUseCaches = testCacheDisabled || isNightlyBuild\n \n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10034#discussion_r4670548628"
+    },
+    "label": "NEGATIVE",
+    "description": "The Gradle property provider falls back to the environment variable provider before applying one shared strict Boolean conversion.",
+    "provenance": {
+        "workItemId": "pr-10034-e2af116276c0e4bc",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

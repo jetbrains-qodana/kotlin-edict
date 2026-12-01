@@ -1,0 +1,31 @@
+{
+    "id": "s-5a51c009a0",
+    "idempotencyKey": "pr-10179-03cad265dc953b80|3|POSITIVE|core/language.targets.common/build.gradle.kts|d9fe15a30f0df147f7e0841adeda34e7d4f42ea7|15:18",
+    "fileRevision": {
+        "path": "core/language.targets.common/build.gradle.kts",
+        "revision": "d9fe15a30f0df147f7e0841adeda34e7d4f42ea7",
+        "expectedRanges": [
+            {
+                "start": 15,
+                "end": 18
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 10179,
+        "title": "Prepare the Analysis API artifacts for migration in IntelliJ IDEA",
+        "discussionMessages": [
+            "`cli-base` doesn't use `CommonPlatforms`. The `api(\":core:language.targets.common\")` edge exists only so that `:compiler:cli` and `cli-metadata` compile through it, so those two could declare it themselves. Likewise, `language.targets.common` exposes the four platform projects as `api`, although its public signatures only use `TargetPlatform`.",
+            "Extracted the dependency into its clients in https://github.com/JetBrains/kotlin/pull/10179/changes/ee6bd6aeb6db10070ed670c4848eb974e99a59fb."
+        ],
+        "diffPositiveToNegative": "--- a/core/language.targets.common/build.gradle.kts\n+++ b/core/language.targets.common/build.gradle.kts\n@@ -12,10 +12,10 @@\n dependencies {\n     api(kotlinStdlib())\n     api(project(\":core:language.targets\"))\n-    api(project(\":core:language.targets.jvm\"))\n-    api(project(\":core:language.targets.js\"))\n-    api(project(\":core:language.targets.wasm\"))\n-    api(project(\":core:language.targets.native\"))\n+    implementation(project(\":core:language.targets.jvm\"))\n+    implementation(project(\":core:language.targets.js\"))\n+    implementation(project(\":core:language.targets.wasm\"))\n+    implementation(project(\":core:language.targets.native\"))\n }\n \n kotlin {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/10179#discussion_r4721668183"
+    },
+    "label": "POSITIVE",
+    "description": "The common-targets module exports concrete platform projects even though its public signatures require only the shared TargetPlatform abstraction.",
+    "provenance": {
+        "workItemId": "pr-10179-03cad265dc953b80",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "id": "golden-assertion-same-default-extension",
+    "fileName": "GoldenAssertionSameDefaultExtension.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 34,
+            "end": 34
+        }
+    ]
+}

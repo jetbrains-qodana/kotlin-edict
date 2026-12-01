@@ -1,0 +1,31 @@
+{
+    "id": "s-566d3862ce",
+    "idempotencyKey": "pr-9801-4504bf52404373d1|3|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/compilationImpl/KotlinCompilationAssociator.kt|6aae6ec16b88457b711bf14d85e796a603968fb1|77:77",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/compilationImpl/KotlinCompilationAssociator.kt",
+        "revision": "6aae6ec16b88457b711bf14d85e796a603968fb1",
+        "expectedRanges": [
+            {
+                "start": 77,
+                "end": 77
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9801,
+        "title": "[Gradle] KT-91337 npm dependency reports of test compilations trigger main compilation",
+        "discussionMessages": [
+            "LGTM! Only have a few naming/doc/code style comments which are optional to fix.\n\n/final",
+            "I'm not sure I like the main/auxiliary naming, as it's not clear what the directionality of configuration extension is. Can we maybe change the signature naming as follows?\n\n\n```suggestion\nprivate fun extendCompilationConfigurations(project: Project, compilation: InternalKotlinCompilation<*>, extendFrom: InternalKotlinCompilation<*>) {\n```"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/compilationImpl/KotlinCompilationAssociator.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/mpp/compilationImpl/KotlinCompilationAssociator.kt\n@@ -52,12 +52,13 @@\n             project.filesProvider { main.defaultSourceSet.kotlin.classesDirectory.orNull?.asFile }\n         )\n \n-        extendDeclaredDependencies(project, auxiliary, main)\n+        extendCompilationConfigurations(project, auxiliary, main)\n     }\n }\n \n /**\n  * Puts 'main' output in the dependency files of 'auxiliary', not in its configurations.\n+ * Npm resolvers extend those configurations, so main output there would compile main during npm resolution.\n  */\n internal object KotlinJsCompilationAssociator : KotlinCompilationAssociator {\n     override fun associate(target: KotlinTarget, auxiliary: InternalKotlinCompilation<*>, main: InternalKotlinCompilation<*>) {\n@@ -67,20 +68,24 @@\n         auxiliary.compileDependencyFiles = project.files(main.output.classesDirs, auxiliary.compileDependencyFiles)\n         auxiliary.runtimeDependencyFiles = project.files(main.output.allOutputs, auxiliary.runtimeDependencyFiles)\n \n-        extendDeclaredDependencies(project, auxiliary, main)\n+        extendCompilationConfigurations(project, auxiliary, main)\n     }\n }\n \n-private fun extendDeclaredDependencies(project: Project, auxiliary: InternalKotlinCompilation<*>, main: InternalKotlinCompilation<*>) {\n-    fun extend(aux: String, main: String) {\n-        project.configurations.matching { it.name == aux }.configureEach { configuration ->\n-            configuration.extendsFrom(project.configurations.getByName(main))\n+private fun extendCompilationConfigurations(\n+    project: Project,\n+    compilation: InternalKotlinCompilation<*>,\n+    extendFrom: InternalKotlinCompilation<*>,\n+) {\n+    fun extend(configurationName: String, extendFromName: String) {\n+        project.configurations.matching { it.name == configurationName }.configureEach { configuration ->\n+            configuration.extendsFrom(project.configurations.getByName(extendFromName))\n         }\n     }\n-    extend(auxiliary.legacyApiConfigurationName, main.legacyApiConfigurationName)\n-    extend(auxiliary.legacyImplementationConfigurationName, main.legacyImplementationConfigurationName)\n-    extend(auxiliary.legacyCompileOnlyConfigurationName, main.legacyCompileOnlyConfigurationName)\n-    extend(auxiliary.legacyRuntimeOnlyConfigurationName, main.legacyRuntimeOnlyConfigurationName)\n+    extend(compilation.legacyApiConfigurationName, extendFrom.legacyApiConfigurationName)\n+    extend(compilation.legacyImplementationConfigurationName, extendFrom.legacyImplementationConfigurationName)\n+    extend(compilation.legacyCompileOnlyConfigurationName, extendFrom.legacyCompileOnlyConfigurationName)\n+    extend(compilation.legacyRuntimeOnlyConfigurationName, extendFrom.legacyRuntimeOnlyConfigurationName)\n }\n \n internal object KotlinNativeCompilationAssociator : KotlinCompilationAssociator {\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9801#discussion_r4697103977"
+    },
+    "label": "NEGATIVE",
+    "description": "The helper names the receiving argument compilation, distinguishing the compilation whose configurations are extended from the source argument named extendFrom.",
+    "provenance": {
+        "workItemId": "pr-9801-4504bf52404373d1",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

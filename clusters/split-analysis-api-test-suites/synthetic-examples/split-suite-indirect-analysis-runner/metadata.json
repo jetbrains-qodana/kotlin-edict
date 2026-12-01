@@ -1,0 +1,11 @@
+{
+    "id": "split-suite-indirect-analysis-runner",
+    "fileName": "SplitSuiteIndirectAnalysisRunner.kt",
+    "label": "POSITIVE",
+    "expectedRanges": [
+        {
+            "start": 13,
+            "end": 13
+        }
+    ]
+}

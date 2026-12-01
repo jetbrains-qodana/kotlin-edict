@@ -28,5 +28,6 @@
     "provenance": {
         "workItemId": "pr-9481-7436baa0478a145b",
         "analysisBatchId": "92200247e87a1c3acabe2d94"
-    }
+    },
+    "syntheticExampleId": "initial-supertype-resolution-loses-union-alias-edge"
 }

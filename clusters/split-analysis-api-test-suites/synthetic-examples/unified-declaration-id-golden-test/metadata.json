@@ -1,0 +1,7 @@
+{
+    "id": "unified-declaration-id-golden-test",
+    "fileName": "UnifiedDeclarationIdGoldenTest.kt",
+    "label": "NEGATIVE",
+    "expectedRanges": [],
+    "contextPath": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/GenerateDocumentationAnalyzerTests.kt"
+}

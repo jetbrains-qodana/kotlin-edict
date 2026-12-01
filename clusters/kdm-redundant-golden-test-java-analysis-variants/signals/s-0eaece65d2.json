@@ -1,0 +1,33 @@
+{
+    "id": "s-0eaece65d2",
+    "idempotencyKey": "pr-9466-679b17fdd4017ad9|1|POSITIVE|libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt|65b9f3a64682c8bd5df2c7f8f8d05b7b364e6eaa|79:79",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt",
+        "revision": "65b9f3a64682c8bd5df2c7f8f8d05b7b364e6eaa",
+        "expectedRanges": [
+            {
+                "start": 79,
+                "end": 79
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9466,
+        "title": "[KDM] KT-90192 Implement a unique declaration identifier generation",
+        "discussionMessages": [
+            "Mostly minor remarks and a bunch of questions to better understand the intention in some places.",
+            "This will be removed after PSI analyzer will be removed, right? Just checking, why we need to explicitly provide it in `assertEqualsToTestOutputFile` in `AbstractUniqueDeclarationIdGoldenTest`",
+            "Yes"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n+++ b/libraries/tools/kotlin-documentation-model/analyzer/src/testFixtures/kotlin/org/jetbrains/kotlin/documentation/analyzer/AbstractUniqueDeclarationIdGoldenTest.kt\n@@ -56,8 +53,3 @@\n-        super.configureTest(builder)\n-        builder.defaultDirectives {\n-            LanguageSettingsDirectives.LANGUAGE with listOf(\"+CompanionBlocks\", \"+CompanionExtensions\")\n-        }\n-    }\n \n     override fun doTestByMainModuleAndOptionalMainFile(\n         mainFile: KtFile?,\n@@ -65,7 +57,7 @@\n         testServices: TestServices,\n     ) {\n         val contextFile = mainFile ?: mainModule.ktFiles.firstOrNull() ?: error(\"The fixture must contain a Kotlin file\")\n-        val actual = analyzeForTest(contextFile) {\n+        analyzeForTest(contextFile) {\n             val errorsByDeclaration = HashMap<PsiElement, MutableList<String>>()\n             for (file in mainModule.psiFiles.filterIsInstance<KtFile>()) {\n                 for (diagnostic in @OptIn(KaExperimentalApi::class) file.diagnostics()) {\n@@ -74,9 +66,11 @@\n                     errorsByDeclaration.getOrPut(declaration) { mutableListOf() }.add(diagnostic.factoryName)\n                 }\n             }\n-            dumpUnhashedIds(mainModule.psiFiles, errorsByDeclaration)\n+            val unhashed = dumpDeclarationIds(mainModule.psiFiles, errorsByDeclaration, hashSignature = false)\n+            assertEqualsToTestOutputFile(unhashed, \".txt\")\n+            val hashed = dumpDeclarationIds(mainModule.psiFiles, errorsByDeclaration, hashSignature = true)\n+            assertEqualsToTestOutputFile(hashed, \".hashed.txt\")\n         }\n-        assertEqualsToTestOutputFile(actual, \".txt\", variantChain = dokkaJavaSymbolsVariantChain)\n     }\n \n     /**\n@@ -92,8 +86,8 @@\n }\n \n /**\n- * One unhashed declaration ID per line, in the order the declarations appear in each source file, so the golden\n- * file reads like the test data it was generated from. Each file first contributes the ID of its package; files\n+ * One declaration ID per line, in the order the declarations appear in each source file, so the golden file\n+ * reads like the test data it was generated from. Each file first contributes the ID of its package; files\n  * sharing a package contribute it once, at the first file that declares it. Symbols with no declaration of their\n  * own (default constructors, enum `values`/`valueOf`/`entries`, synthetic Java properties) follow the class body\n  * that owns them; property accessors have no ID and are skipped. The order of the files themselves is not part\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9466#discussion_r4599780167"
+    },
+    "label": "POSITIVE",
+    "description": "The declaration-ID golden assertion explicitly supplies the temporary Dokka Java analyzer variant chain.",
+    "provenance": {
+        "workItemId": "pr-9466-679b17fdd4017ad9",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    },
+    "syntheticExampleId": "unique-declaration-id-explicit-java-variant-chain"
+}

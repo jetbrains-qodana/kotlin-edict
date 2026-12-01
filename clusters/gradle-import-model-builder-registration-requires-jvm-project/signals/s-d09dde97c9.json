@@ -1,0 +1,30 @@
+{
+    "id": "s-d09dde97c9",
+    "idempotencyKey": "pr-9881-4f22f97eb24f527d|1|NEGATIVE|libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/registerKotlinPluginExtensions.kt|4e7dc5fc4f7e71a2331f5d29ed4dd76a51857953|89:90",
+    "fileRevision": {
+        "path": "libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/registerKotlinPluginExtensions.kt",
+        "revision": "4e7dc5fc4f7e71a2331f5d29ed4dd76a51857953",
+        "expectedRanges": [
+            {
+                "start": 89,
+                "end": 90
+            }
+        ]
+    },
+    "source": {
+        "type": "FromPR",
+        "prNumber": 9881,
+        "title": "[Gradle] Serve the import models through a Tooling API builder",
+        "discussionMessages": [
+            "Should we register it for now only for JVM project type? And add it to KMP once we will start working on support in this plugin?"
+        ],
+        "diffPositiveToNegative": "--- a/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/registerKotlinPluginExtensions.kt\n+++ b/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/plugin/registerKotlinPluginExtensions.kt\n@@ -86,7 +86,9 @@\n \n         register(project, KotlinImportModelsDumpTaskSetupAction)\n \n-        register(project, KotlinImportModelBuilderSetupAction)\n+        if (isJvm) {\n+            register(project, KotlinImportModelBuilderSetupAction)\n+        }\n \n         if (isJvm || isMultiplatform) {\n             register(project, ScriptingGradleSubpluginSetupAction)\n@@ -214,6 +216,7 @@\n         register(project, TestApiDependenciesChecker)\n         register(project, ConfigurationOnDemandSupportChecker)\n         register(project, NpmDependencyInGradleScopeChecker)\n+        register(project, KotlinCompilerVersionWithKotlinDslChecker)\n         if (isMultiplatform) {\n             register(project, NativeVersionChecker)\n             register(project, SupportedNativeHostChecker)\n@@ -223,6 +226,7 @@\n             register(project, SwiftExportDslDeprecationChecker)\n             register(project, CinteropCrossCompilationChecker)\n             register(project, NativeBinaryConfigurationChecker)\n+            register(project, KotlinCompilerVersionTargetsChecker)\n         }\n     }\n }\n",
+        "url": "https://github.com/JetBrains/kotlin/pull/9881#discussion_r4707953571"
+    },
+    "label": "NEGATIVE",
+    "description": "The import-model builder setup registers only on JVM projects, leaving unsupported project types unregistered.",
+    "provenance": {
+        "workItemId": "pr-9881-4f22f97eb24f527d",
+        "analysisBatchId": "e3ab13ebc4e652a7c839ee14"
+    }
+}

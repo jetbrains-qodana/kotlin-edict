@@ -1,0 +1,25 @@
+{
+    "id": "s-758e5e015d",
+    "idempotencyKey": "github.com/JetBrains/kotlin|psi-type-inference-session-as-context-parameter|commit-3b4654c52c92e079|1|POSITIVE|analysis/analysis-api-impl-base/testFixtures/org/jetbrains/kotlin/analysis/api/impl/base/test/cases/components/resolver/AbstractResolveSymbolTest.kt|fd9d781597fdfe73471977eab8bd461d0d8784fb|90:90",
+    "fileRevision": {
+        "path": "analysis/analysis-api-impl-base/testFixtures/org/jetbrains/kotlin/analysis/api/impl/base/test/cases/components/resolver/AbstractResolveSymbolTest.kt",
+        "revision": "fd9d781597fdfe73471977eab8bd461d0d8784fb",
+        "expectedRanges": [
+            {
+                "start": 90,
+                "end": 90
+            }
+        ]
+    },
+    "source": {
+        "type": "FromCommit",
+        "commitRevision": "3b4654c52c92e0794049f80cf8a82a34bf86ebbb",
+        "url": "https://github.com/JetBrains/kotlin/commit/3b4654c52c92e0794049f80cf8a82a34bf86ebbb"
+    },
+    "label": "POSITIVE",
+    "description": "The symbol-resolution test helper uses the active KaSession as its extension receiver.",
+    "provenance": {
+        "workItemId": "commit-3b4654c52c92e079"
+    },
+    "syntheticExampleId": "resolve-symbols-session-receiver"
+}

@@ -1,5 +1,12 @@
 {
     "id": "kdm-redundant-golden-test-java-analysis-variants",
     "language": "Kotlin",
-    "status": "Pending"
+    "status": "Generated",
+    "processedSignalIds": [
+        "s-0eaece65d2",
+        "s-1da85ba4b2",
+        "s-24cfb3482d",
+        "s-65452f9f9c",
+        "s-7d19c51ad5"
+    ]
 }

@@ -8,6 +8,14 @@
         "precision": 1.0
     },
     {
+        "clusterId": "analysis-session-as-context-parameter",
+        "digest": "28758d8e91f2310cce0a473f0510e24d35905c6720d0ab78658c4ceb0d008d62",
+        "path": "inspections/analysis-session-as-context-parameter.inspection.kts",
+        "inspectionName": "Analysis session declared as an ordinary parameter or extension receiver",
+        "inspectionDescription": "<html><body>\nReports Kotlin functions that declare a non-null Analysis API session as an extension receiver or\nas a required ordinary parameter on a non-virtual function. Recognizes direct references and\nsame-file type aliases. Ignores overriding declarations and signatures with multiple recognized\nsessions. For a helper using the caller's active session, a context parameter\nlets the caller invoke the helper directly in its analysis context.\n</body></html>",
+        "precision": 1.0
+    },
+    {
         "clusterId": "annotation-enum-static-import-resolution",
         "digest": "aecbab798879bacc285261ed7f5ec20e5d344e8bf6f847255070a05bf142032f",
         "path": "inspections/annotation-enum-static-import-resolution.inspection.kts",
@@ -80,6 +88,14 @@
         "precision": 1.0
     },
     {
+        "clusterId": "comment-repeats-property-member-lookup",
+        "digest": "05c0d6d4b3be9fd7806fc355f92b05f528df9b4be09ad092f79659c14f2c8218",
+        "path": "inspections/comment-repeats-property-member-lookup.inspection.kts",
+        "inspectionName": "Comment repeats a property member lookup",
+        "inspectionDescription": "<html><body>\nReports standalone line comments above a Kotlin property that appear to restate a member lookup visible in its initializer or getter.\nThe comment must name the receiver and member using their full identifier words or the ending of the main noun phrase before a qualifier.\nThe lookup may use a safe call, appear before a fallback, or appear inside a simple inline callback.\nConsider removing the comment or explaining a reason or constraint that the lookup itself does not convey.\n</body></html>",
+        "precision": 1.0
+    },
+    {
         "clusterId": "compiler-diagnostic-supported-only-for-wording",
         "digest": "06d7da3eceb458ecca3ecf4a35d5fb9d8f0453a54dd209827cbb4d56cccefb29",
         "path": "inspections/compiler-diagnostic-supported-only-for-wording.inspection.kts",
@@ -136,6 +152,14 @@
         "precision": 1.0
     },
     {
+        "clusterId": "kdm-redundant-golden-test-java-analysis-variants",
+        "digest": "82a839273f8673de4d47255926820964da8977dcf1207b485da232bdeb1c22e1",
+        "path": "inspections/kdm-redundant-golden-test-java-analysis-variants.inspection.kts",
+        "inspectionName": "Obsolete Dokka Java analyzer golden variant",
+        "inspectionDescription": "<html><body>\nReports property getters and variable initializers that use the retired Dokka Java analyzer mode flag\nto choose between the <code>java-symbols</code> variant and the default output. Also reports variant-chain\narguments to supported golden assertions when they make that choice inline or directly reference a\nmatching top-level getter in the same file.\nUse the default golden output where the two analyzer modes are no longer tested separately.\n</body></html>",
+        "precision": 1.0
+    },
+    {
         "clusterId": "kdoc-retired-k1-virtual-file-consumer",
         "digest": "64e57de077d098afc69905bae94c15fd2496c2bc95ae731058f3607a1bdf5590",
         "path": "inspections/kdoc-retired-k1-virtual-file-consumer.inspection.kts",
@@ -181,6 +205,30 @@
         "path": "inspections/positional-boolean-argument-obscures-meaning.inspection.kts",
         "inspectionName": "Positional Boolean literal or condition",
         "inspectionDescription": "<p>Reports positional Boolean literals and inline conditions, including predicate calls, passed to fixed, non-null Boolean parameters of Kotlin calls.\nThe value shows whether a condition is true, but it may not show what the parameter controls.</p>\n<p>Name the argument to make that role visible at the call site, for example, use\n<code>configure(cacheEnabled = true)</code> instead of <code>configure(true)</code>.\nStandard Kotlin assertions, precondition checks, and Boolean operations already state the role of the operand.</p>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "premature-union-alias-expansion-before-cycle-detection",
+        "digest": "0bd1fb3b25f9f3c4f7db1d8f65225ad2706e878882ad27e419b19bde14983295",
+        "path": "inspections/premature-union-alias-expansion-before-cycle-detection.inspection.kts",
+        "inspectionName": "Premature FIR union type-alias expansion",
+        "inspectionDescription": "<html><body>\n<p>Reports alias expansion of a directly mapped FIR union component in a branch where expansion is disabled,\nand rich-error classification that explicitly expands an alias symbol to classify its expansion again.</p>\n<p>Supertype cycle detection needs the original alias edges. Leave components unexpanded in the first pass\nand defer expansion-dependent rich-error validation until the pass that resolves non-cyclic unions.</p>\n</body></html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "psi-only-compiler-configuration-factory-argument",
+        "digest": "5a38ef4631fbae588076a7e758527afd30018f3a876668b437cff84b49984433",
+        "path": "inspections/psi-only-compiler-configuration-factory-argument.inspection.kts",
+        "inspectionName": "PSI parse-tree kind not specified at configuration creation",
+        "inspectionDescription": "<html><body>\n<p>Reports a compiler configuration created without an explicit parse-tree kind when the configuration's\n<code>apply</code> block ends by assigning <code>PsiParseTreeKind</code>, or when the configuration is passed\ndirectly to the compiler environment providing the project for a <code>KtPsiFactory</code>.</p>\n<p>Choose <code>PsiParseTreeKind</code> at creation for configurations intended to process PSI.\nThis makes the intended mode explicit instead of relying on the factory's default.</p>\n</body></html>",
+        "precision": 1.0
+    },
+    {
+        "clusterId": "split-analysis-api-test-suites",
+        "digest": "8ddb0240f29385bbdaa53e7540390ce80676b8c70befabd5e9cb11b86f0b6a49",
+        "path": "inspections/split-analysis-api-test-suites.inspection.kts",
+        "inspectionName": "Split suites for shared Analysis API test behavior",
+        "inspectionDescription": "<html><body>\nReports a separately named test suite when it and the default suite in the same group use the same Analysis API test\nrunner and default model settings for different fixture directories. It also reports a golden-test hook with a\ndiagnostics query and an extra renderer argument when a sibling hook uses the same rendering function with that\nargument omitted and checks the same output extension. Review whether the fixtures can share a suite or the\nrunners can share their golden-test logic.\n</body></html>",
         "precision": 1.0
     },
     {
