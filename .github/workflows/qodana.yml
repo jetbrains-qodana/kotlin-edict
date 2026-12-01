@@ -1,0 +1,53 @@
+# Analyses pull requests with Qodana, with the native qodana-jvm linter the daily Edict routine uses, and comments on them
+# with findings of Edict inspections that are not promoted yet. Showcase: qodana.yaml runs only the FlexInspect group.
+name: Qodana
+
+on:
+  pull_request:
+
+jobs:
+  qodana:
+    # Only pull requests from branches of this repository run: a fork's pull request gets no secrets and a read-only token,
+    # and it would still take a runner.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    # The same runner as the daily Edict routine. The routine's TeamCity caches and sre-eqx-kata runner are not used here,
+    # because TeamCity artifacts are reachable only from JetBrains networks.
+    runs-on: ubuntu-latest-4-cores-x64
+    timeout-minutes: 120
+    env:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      # The feed of the nightly IDE builds, the same one the daily routine takes qodana-jvm from.
+      QD_PRODUCT_INTERNAL_FEED: https://download.jetbrains.com/qodana/nightly/2027.1
+    permissions:
+      checks: write
+      # Edict feedback commits its records to the edict/state branch.
+      contents: write
+      # The action marks the pull request's analysis status with a reaction.
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Install the nightly Qodana CLI
+        # The same nightly CLI as the daily routine: the highest version among the -nightly releases.
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          tag=$(gh release list -R JetBrains/qodana-cli --exclude-drafts --limit 50 --json tagName --jq '.[].tagName' |
+            grep -E '^v[0-9.]+-nightly$' | sort -V | tail -1)
+          cd "$RUNNER_TEMP"
+          gh release download "$tag" -R JetBrains/qodana-cli -p qodana_linux_x86_64.tar.gz -p checksums.txt --clobber
+          sha256sum --check --ignore-missing checksums.txt
+          mkdir -p ~/.local/bin
+          tar -xzf qodana_linux_x86_64.tar.gz -C ~/.local/bin qodana
+          echo ~/.local/bin >> "$GITHUB_PATH"
+          echo "Qodana CLI $tag"
+      - uses: JetBrains/qodana-action@edict-master
+        with:
+          use-installed-cli: true
+          enable-edict-feedback: true
+          upload-result: true

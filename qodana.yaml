@@ -2,10 +2,17 @@ version: "1.0"
 # The linter of Qodana scans; Edict starts its IDE from the workflow's --ide-linter, which does not read this.
 linter: qodana-jvm
 
-exclude:
-  - name: All
-    paths:
-      - log
+# Showcase: disable every inspection, then enable only the FlexInspect group.
+profile:
+  inspections:
+    - group: ALL
+      enabled: false
+    - group: "category:FlexInspect"
+      enabled: true
+    # Exclude all inspections for the log directory.
+    - group: ALL
+      ignore:
+        - "log"
 
 edict:
   calculatePrice: true
