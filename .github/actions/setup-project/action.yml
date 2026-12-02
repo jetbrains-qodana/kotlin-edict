@@ -77,7 +77,7 @@ runs:
         tar -xzf qodana_linux_x86_64.tar.gz -C ~/.local/bin qodana
         echo ~/.local/bin >> "$GITHUB_PATH"
         echo "Qodana CLI $tag"
-    - name: Select the extraction source
+    - name: Select the extraction sourceI
       shell: bash
       env:
         EXTRACTION_SOURCE: ${{ inputs.extraction-source }}
