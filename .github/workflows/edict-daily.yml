@@ -2,10 +2,7 @@
 name: Daily Edict routine
 
 on:
-  # Every two hours, so a new routine starts while the previous one may still be running; the concurrency group queues
-  # them. Raise the interval if the queue grows.
-  schedule:
-    - cron: "0 */2 * * *"
+  # Not scheduled: the routine runs in JetBrains/kotlin-edict, which has large runners, and its Edict state is there.
   workflow_dispatch:
     inputs:
       extraction-source:
